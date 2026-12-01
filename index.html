@@ -1274,6 +1274,12 @@ main.ns .checkin{grid-column:1/-1}
 .tl-dot{position:relative;z-index:1;flex:none;width:14px;height:14px;margin:5px;border-radius:50%;background:#fff;border:2px solid #CFD3CB}
 .tl3 .tl-now .tl-dot{background:#15261F;border-color:#15261F;box-shadow:0 0 0 4px #E3E8DD}
 @media (min-width:900px){main.ns .tl3::before{top:11px}}
+/* Bud as a quiet pill next to the date */
+.ns-top .buddy{flex-direction:row!important;gap:8px!important;align-items:center;padding:5px 12px 5px 5px;border-radius:999px;background:#F6F6F3}
+.ns-top .bud{width:26px!important;height:26px!important;box-shadow:none!important}
+.ns-top .bud i{width:3px!important;height:5px!important;top:38%!important}.ns-top .bud u{width:7px!important;height:3px!important;margin-left:-3.5px!important;border-width:1.5px!important;top:55%!important}.ns-top .bud em{width:5px;height:3px}
+.ns-top .bud-say{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;max-width:none!important}.ns-top .bud-say::before{display:none!important}
+.ns-top .bud-say b{font-size:13.5px!important;font-weight:600;white-space:nowrap!important;color:#15261F}
 </style>
 </head>
 <body>
@@ -2342,7 +2348,7 @@ function board(name,all,areas,demo,plan,bud){const now=demo?new Date("2026-11-24
 /* streak: days in a row with at least one step done (today can still be pending) */
 function streak(){const L=S.dayLog||{};let n=0,d=TODAY;if(!L[d])d=addDays(d,-1);while(L[d]){n++;d=addDays(d,-1)}return{n,today:!!L[TODAY]}}
 function buddy(){const st=streak(),any=Object.values(S.stepsDone||{}).some(Boolean),hop=UI.hop;UI.hop=0;
-  const msg=st.n>=1?`<b>🔥 ${st.n}-day streak${st.today?"!":""}</b>`:any?`<b>Tick a step to restart your streak</b>`:`<b>Hi, I’m Bud! Tick a step to start a streak</b>`;
+  const msg=st.n>=1?`<b>${st.n}-day streak${st.today?" 🔥":""}</b>`:`<b>${any?"Restart your streak":"Start a streak"}</b>`;
   return `<div class="buddy${hop?" hop":""}"><div class="bud" aria-hidden="true"><i class="e1"></i><i class="e2"></i><u></u><em class="c1"></em><em class="c2"></em></div><div class="bud-say">${msg}</div></div>`}
 /* the next few undone fixes, weakest area first, spread over the coming weeks */
 function nextPlan(areas){const dn=S.stepsDone||{},a=S.answers.arch||{},p=S.profile||{},lists=areas.map(x=>areaPairs(x.k,a,p).pairs.map(y=>({...y.fix,area:x.n,k:x.k})).filter(f=>!dn[f.key])),out=[];
