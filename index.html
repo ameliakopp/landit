@@ -1280,6 +1280,14 @@ main.ns .checkin{grid-column:1/-1}
 .ns-top .bud i{width:3px!important;height:5px!important;top:38%!important}.ns-top .bud u{width:7px!important;height:3px!important;margin-left:-3.5px!important;border-width:1.5px!important;top:55%!important}.ns-top .bud em{width:5px;height:3px}
 .ns-top .bud-say{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;max-width:none!important}.ns-top .bud-say::before{display:none!important}
 .ns-top .bud-say b{font-size:13.5px!important;font-weight:600;white-space:nowrap!important;color:#15261F}
+/* realistic timeline */
+.tl-sum{margin:0 0 14px;font-size:15px;color:var(--mute)}.tl-sum b{color:#15261F}
+.tl3 li>div span{font-size:13.5px;color:var(--mute);line-height:1.35}
+.tl3 .tl-done>div{opacity:.55}.tl3 .tl-done .tl-dot{background:#15261F;border-color:#15261F;color:#fff;font-size:9px;font-style:normal;display:grid;place-items:center;width:18px;height:18px;margin:3px}
+@media (min-width:900px){main.ns .tl3{grid-auto-columns:1fr}main.ns .tl3 li>div{min-height:104px!important}}
+@media (min-width:900px){main.ns .tl3{display:grid!important;grid-auto-flow:row!important;grid-template-columns:repeat(5,minmax(0,1fr))!important}
+  main.ns .tl3 li>div{flex-direction:column!important;align-items:flex-start!important;flex-wrap:nowrap!important;gap:4px!important}
+  main.ns .tl3 li>div span{padding-left:0!important;width:auto!important;margin-top:0!important}main.ns .tl3 em{min-width:0!important}}
 </style>
 </head>
 <body>
@@ -2355,13 +2363,25 @@ function nextPlan(areas){const dn=S.stepsDone||{},a=S.answers.arch||{},p=S.profi
   for(let r=0;out.length<3&&r<3;r++)lists.forEach(L=>{if(out.length<3&&L[r])out.push(L[r])});
   const when=["This week","Next week","In 2 weeks"];out.forEach((x,i)=>x.when=when[i]);
   const ab=applyBy(a);if(ab&&ab>TODAY)out.push({apply:true,t:"Start applying",when:new Date(ab+"T12:00").toLocaleDateString("en-US",{month:"short",day:"numeric"})});return out}
-function planBlock(plan){if(!plan.some(x=>!x.apply))return `<div class="ns-done">✓ All caught up. Nice.</div>`;let cur=false;
-  return `<ol class="tline tl2 tl3">${plan.map(x=>{const now=!x.apply&&!cur;if(now)cur=true;
-      return `<li class="${now?"tl-now":""}"><i class="tl-dot" aria-hidden="true"></i><div><em>${now?"Do this next":esc(x.when)}</em><b>${esc(x.t)}</b></div></li>`}).join("")}</ol>`}
+/* the realistic path: clarity first, then a specific job, a referral, a tailored resume, then apply */
+function realPlan(R){const a=S.answers.arch||{},p=S.profile||{},dn=S.stepsDone||{},role=roleText(),co=a.c_mode==="spec"?coName(a):"";
+  const areaDone=k=>R.dims[k]>=75||(()=>{const P=areaPairs(k,a,p).pairs;return P.length>0&&P.every(x=>dn[x.fix.key])})();
+  const st=[
+    {t:"Get clear on your career",d:role?`Commit to one role: ${role}.`:"Pick one role you can name in a sentence.",days:14,done:areaDone("cla"),k:"cla"},
+    {t:"Find a specific job",d:co?`You have one: ${role||"the role"} at ${co}.`:"Pick one real posting, not 50.",days:7,done:a.c_mode==="spec"&&linkOk(a.c_link),k:"str"},
+    {t:"Ask for a referral",d:co?`Find someone at ${co} and ask.`:"Find someone at that company and ask.",days:10,done:a.c_ref==="yes"||areaDone("net"),k:"net"},
+    {t:"Tailor your resume",d:"Match it to that one posting.",days:7,done:areaDone("art"),k:"art"},
+    {t:"Apply",d:"Now your application has a real shot.",days:0,done:false,k:"str"}];
+  let day=0;st.forEach(x=>{if(!x.done)day+=x.days;x.by=new Date(addDays(TODAY,day)+"T12:00").toLocaleDateString("en-US",{month:"short",day:"numeric"})});
+  const total=Math.max(1,Math.round(st.filter(x=>!x.done).reduce((n,x)=>n+x.days,0)/7)),ab=applyBy(a);
+  return {st,total,late:ab&&ab<addDays(TODAY,day)?new Date(ab+"T12:00").toLocaleDateString("en-US",{month:"short",day:"numeric"}):null}}
+function planBlock(P){const cur=P.st.findIndex(x=>!x.done);
+  return `<p class="tl-sum"><b>About ${P.total} week${P.total>1?"s":""} to a strong application.</b> ${P.late?`Your target is ${P.late}, so start today.`:"Each step makes the next one work. That’s why it takes time."}</p>
+    <ol class="tline tl2 tl3">${P.st.map((x,i)=>`<li class="${i===cur?"tl-now":""}${x.done?" tl-done":""}"><i class="tl-dot" aria-hidden="true">${x.done?"✓":""}</i><div><em>${x.done?"Done":i===P.st.length-1?`Around ${x.by}`:i===cur?`Now · by ${x.by}`:`By ${x.by}`}</em><b>${i+1}. ${esc(x.t)}</b><span>${esc(x.d)}</span></div></li>`).join("")}</ol>`}
 function vSteps(){const R=archR0();if(!R)return go("home"),"";const dn=S.stepsDone||{},p=S.profile||{};
   const areas=DIMS.map(d=>{const acts=areaActs(d.k,R),done=acts.filter(z=>dn[z.key]).length,v=R.dims[d.k];return{...d,pr:Math.round(v+(100-v)*(acts.length?done/acts.length:0))}}).sort((x,y)=>x.pr-y.pr);
   const all=Math.round(areas.reduce((n,x)=>n+x.pr*DIM_W[x.k],0));
-  return shell(`<main class="screen anim-in ns">${checkinBlock()}${board(p.first,all,areas,0,nextPlan(areas),buddy())}</main>`,{tabs:"me"})}
+  return shell(`<main class="screen anim-in ns">${checkinBlock()}${board(p.first,all,areas,0,realPlan(R),buddy())}</main>`,{tabs:"me"})}
 function vMe(){return vSteps()}
 function vMeOld(){const p=S.profile||{},R=archR0();if(!R)return go("home"),"";const a=S.answers.arch,pl=planFor(R),self=a.c_self!=null?+a.c_self:null,rc=S.results.career,c1=rc&&DIRS.find(d=>d.id===rc.top[0].id),ab=applyBy(a),days=ab?Math.round((new Date(ab)-new Date(TODAY))/DAY):null;
   return shell(`<main class="screen anim-in">
