@@ -1234,6 +1234,22 @@ main.pth{max-width:1200px!important;width:100%}
   main.pth .orgrow{grid-template-columns:repeat(3,1fr)}}
 @media (min-width:900px){main.pth .tline.tl2{max-width:none!important;width:100%}main.pth .tl2 a{padding:14px 16px!important}}
 main.pth .orgrow{align-items:start}
+/* compare options */
+.mx-hint{margin:-6px 0 12px;color:var(--mute);font-size:14.5px}
+.mx-non,.mx-gaps{display:grid;grid-template-columns:1fr;gap:8px}
+.mx-wrap{overflow-x:auto;margin:0 -4px;padding:4px}
+.mx-t{border-collapse:separate;border-spacing:6px;min-width:640px;width:100%}
+.mx-t th,.mx-t td{text-align:center;font-size:14px}
+.mx-t td:first-child{text-align:left;font-weight:600;min-width:150px}
+.mx-f{width:100%;border:1px solid var(--edge);border-radius:10px;padding:8px 10px;font:600 14px/1.2 inherit;background:#F6F6F3;color:#15261F;text-align:center}
+.mx-opt{text-align:left;background:#fff}
+.mx-n{border:1px solid var(--edge);border-radius:10px;padding:7px 6px;font:500 14px inherit;background:#fff;color:#15261F;min-width:52px}
+.mx-w td{color:var(--mute)}.mx-w td:first-child{font-weight:500;font-size:13px}.mx-w .mx-n{background:#EAF2E0;font-weight:700}
+.mx-o{font-weight:700;font-size:16px!important;min-width:64px}
+.mx-best td{background:#EAF2E0;border-radius:10px}.mx-best .mx-o{background:#15261F;color:#fff}
+.mx-acts{display:flex;gap:18px;margin:4px 0}
+.mx-res{margin:10px 0 0;padding:14px 16px;border-radius:16px;background:#F6F6F3;font-size:15.5px}
+@media (min-width:900px){.mx-non{grid-template-columns:repeat(3,1fr)}.mx-gaps{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -2345,6 +2361,7 @@ function vResCareer(){const C=careerCtx();if(!C)return go("home"),"";const{R,m1,
         <button class="btn" data-act="pickgo" data-v="${(tgt||m1.d).id}">${tgt?"See how hirable I am →":"Make this my target → see how hirable I am"}</button></div>
       </section>
     </div>
+    <a class="ppl-a pth-sug" href="#compare"><span class="ppl-i">⚖︎</span><b>Torn between options? Compare them side by side</b><i>→</i></a>
     ${(pk=>pk?`<a class="ppl-a pth-sug" href="#path-${pk}"><span class="ppl-i">${PATHS[pk].em}</span><b>Thinking about ${PATHS[pk].t.toLowerCase()} instead? See how to prepare</b><i>→</i></a>`:"")(PATH_FIELD[m1.d.id])}
     ${R.M.slice(0,3).some(x=>isPoli(x.d.id))?orgsBlock():""}
   </main>`,{tabs:"me"})}
@@ -2399,6 +2416,7 @@ const PATH_FIELD={legal:"law",health:"med",research:"grad",intl:"fellow",policy:
 function vPaths(){return shell(`<main class="screen anim-in pth">
     <a class="txt" href="#home" style="align-self:flex-start;padding-left:0">← Back</a>
     <h1 class="pth-h">Not going the internship route?</h1><p class="sub">Pick a path. We’ll show you how to prepare, step by step.</p>
+    <a class="ppl-a pth-sug" href="#compare" style="margin:16px 0 0"><span class="ppl-i">⚖︎</span><b>Torn between paths? Compare them side by side</b><i>→</i></a>
     <div class="pth-grid">${Object.entries(PATHS).map(([k,x])=>`<a class="pth-c ns-btn" href="#path-${k}"><span class="pth-em">${x.em}</span><b>${x.t}</b><span>${x.d}</span><span class="ns-cta">See the plan →</span></a>`).join("")}</div>
   </main>`,{tabs:S.profile&&S.profile.done?"me":undefined})}
 function vPath(k){const x=PATHS[k];if(!x)return go("paths"),"";const dn=S.stepsDone||{},mine=S.path===k,intl=isIntl(S.answers.arch||{});
@@ -2420,6 +2438,34 @@ function vPath(k){const x=PATHS[k];if(!x)return go("paths"),"";const dn=S.stepsD
     <h2 class="sech">Where to start</h2><div class="ppl">${x.links.map(([t,u])=>`<a class="ppl-a" href="${u}" target="_blank" rel="noopener"><span class="ppl-i">↗</span><b>${esc(t)}</b><i>↗</i></a>`).join("")}</div>
     <p class="ppl-n">Based on NYU Wasserman Center for Career Development guides.</p>
   </main>`,{tabs:S.profile&&S.profile.done?"me":undefined})}
+/* ---------- compare options: weighted decision matrix + non-negotiables (NYU Wasserman Market-Assessment Workbook) ---------- */
+function mxInit(){if(S.matrix)return S.matrix;const rc=S.results.career,opts=rc?rc.top.slice(0,3).map(x=>(DIRS.find(d=>d.id===x.id)||{}).t).filter(Boolean):[],t=targetDir(S.answers.arch||{});
+  if(t&&!opts.includes(t.t))opts.unshift(t.t);while(opts.length<2)opts.push("");
+  S.matrix={opts:opts.slice(0,4),facs:[["Salary",8],["Flexibility",7],["Work/life balance",8],["Growth",6],["Location",5]],sc:{},non:["","",""],gaps:[["",""],["",""]]};return S.matrix}
+function mxTotals(M){return M.opts.map((_,i)=>M.facs.reduce((n,f,j)=>n+(+f[1]||0)*(+(M.sc[i+":"+j]??5)||0),0))}
+function vCompare(){const M=mxInit(),T=mxTotals(M),V=T.filter((_,i)=>M.opts[i]),best=V.filter(n=>n===Math.max(...V)).length===1?Math.max(...V):-1;
+  const num=(attr,v)=>`<select class="mx-n" ${attr}>${Array.from({length:10},(_,k)=>`<option${+v===k+1?" selected":""}>${k+1}</option>`).join("")}</select>`;
+  return shell(`<main class="screen anim-in pth mx">
+    <a class="txt" href="javascript:history.back()" style="align-self:flex-start;padding-left:0">← Back</a>
+    <h1 class="pth-h">Compare your options</h1><p class="sub">Rate what matters to you, then how each option does. We do the math.</p>
+    <h2 class="sech">1. Your 3 non-negotiables</h2><p class="pth-p mx-hint">Things you won’t give up, even for a great offer.</p>
+    <div class="mx-non">${M.non.map((v,i)=>`<input class="in" data-mx="non:${i}" value="${esc(v)}" placeholder="${["e.g. Pays at least $25/hr","e.g. In New York","e.g. Work that helps people"][i]}">`).join("")}</div>
+    <h2 class="sech">2. Score your options</h2><p class="pth-p mx-hint">Top row: how much each factor matters (1–10). Then score each option on it (1–10).</p>
+    <div class="mx-wrap"><table class="mx-t"><thead><tr><th></th>${M.facs.map((f,j)=>`<th><input class="mx-f" data-mx="fac:${j}" value="${esc(f[0])}" aria-label="Factor ${j+1}"></th>`).join("")}<th class="mx-o">Total</th></tr>
+      <tr class="mx-w"><td>How much it matters</td>${M.facs.map((f,j)=>`<td>${num(`data-mx="w:${j}"`,f[1])}</td>`).join("")}<td></td></tr></thead>
+      <tbody>${M.opts.map((o,i)=>`<tr class="${o&&T[i]===best?"mx-best":""}" data-row="${i}"><td><input class="mx-f mx-opt" data-mx="opt:${i}" value="${esc(o)}" placeholder="Option ${i+1}"></td>${M.facs.map((f,j)=>`<td>${num(`data-mx="sc:${i}:${j}"`,M.sc[i+":"+j]??5)}</td>`).join("")}<td class="mx-o" data-out="${i}">${T[i]}</td></tr>`).join("")}</tbody></table></div>
+    <div class="mx-acts">${M.opts.length<5?`<button class="txt" data-act="mxadd">+ Add an option</button>`:""}<button class="txt" data-act="mxreset">Start over</button></div>
+    <p class="mx-res" id="mx-res">${mxVerdict(M,T)}</p>
+    <h2 class="sech">3. Skills you want to build</h2><p class="pth-p mx-hint">You don’t need the dream job now. Pick roles that fill these gaps.</p>
+    <div class="mx-gaps">${M.gaps.map((g,i)=>`<input class="in" data-mx="gap:${i}:0" value="${esc(g[0])}" placeholder="Skill, e.g. Public speaking"><input class="in" data-mx="gap:${i}:1" value="${esc(g[1])}" placeholder="Where to build it, e.g. Run a club meeting">`).join("")}</div>
+    <p class="ppl-n">Use it to think, not to decide for you. If the winner feels wrong, check your “how much it matters” numbers, or talk it through with a career coach. Based on the NYU Wasserman Center Market-Assessment Workbook.</p>
+  </main>`,{tabs:S.profile&&S.profile.done?"me":undefined})}
+function mxVerdict(M,T){const L=M.opts.map((o,i)=>[o,T[i]]).filter(x=>x[0]).sort((a,b)=>b[1]-a[1]);if(L.length<2)return "Add at least 2 options to compare.";
+  return L[0][1]===L[1][1]?`<b>${esc(L[0][0])}</b> and <b>${esc(L[1][0])}</b> are tied. Try adjusting what matters most.`:`<b>${esc(L[0][0])}</b> comes out on top (${L[0][1]} vs ${L[1][1]} for ${esc(L[1][0])}).`}
+function mxInput(t){const M=mxInit(),k=t.dataset.mx.split(":"),v=t.value;
+  if(k[0]==="non")M.non[+k[1]]=v;else if(k[0]==="gap")M.gaps[+k[1]][+k[2]]=v;else if(k[0]==="fac")M.facs[+k[1]][0]=v;else if(k[0]==="w")M.facs[+k[1]][1]=+v;else if(k[0]==="opt")M.opts[+k[1]]=v;else if(k[0]==="sc")M.sc[k[1]+":"+k[2]]=+v;
+  save();const T=mxTotals(M),V=T.filter((_,i)=>M.opts[i]),best=V.filter(n=>n===Math.max(...V)).length===1?Math.max(...V):-1;T.forEach((n,i)=>{const c=document.querySelector(`[data-out="${i}"]`);if(c)c.textContent=n;const r=document.querySelector(`[data-row="${i}"]`);if(r)r.classList.toggle("mx-best",!!M.opts[i]&&n===best)});
+  const r=document.getElementById("mx-res");if(r)r.innerHTML=mxVerdict(M,T)}
 function vNext(){const rc=S.results.career,p=S.profile||{},t=p.target&&DIRS.find(d=>d.id===p.target)||(rc&&DIRS.find(d=>d.id===rc.top[0].id));const f=t?t.t.toLowerCase():"your field";
   return shell(`<main class="screen anim-in nx">
     <p class="kick">Step 2 of 2</p>
@@ -2474,7 +2520,7 @@ function render0(){const r=route();let html;
   else if(r==="join")html=vJoin();else if(r==="setup")html=vSetup();
   else if(r==="q-arch"||r==="q-career")html=vQuiz(r.slice(2));
   else if(r==="r-arch")html=vResArch();else if(r==="r-career")html=vResCareer();else if(r==="r-career2")html=vResCareer2();else if(r==="r-career3")html=vResCareer3();
-  else if(r==="next")html=vNext();else if(r==="paths")html=vPaths();else if(r.startsWith("path-"))html=vPath(r.slice(5));else if(r==="me")html=vMe();else if(r==="steps")html=vSteps();else if(r==="about")html=vAbout();else if(r==="breakdown")html=vBreak();else if(r.startsWith("area-"))html=vArea(r.slice(5));else html=vHome();
+  else if(r==="next")html=vNext();else if(r==="paths")html=vPaths();else if(r==="compare")html=vCompare();else if(r.startsWith("path-"))html=vPath(r.slice(5));else if(r==="me")html=vMe();else if(r==="steps")html=vSteps();else if(r==="about")html=vAbout();else if(r==="breakdown")html=vBreak();else if(r.startsWith("area-"))html=vArea(r.slice(5));else html=vHome();
   const vk=UI.loading?"load":r+(r.startsWith("q-")&&S.draft[r.slice(2)]?":"+S.draft[r.slice(2)].i:"");document.body.classList.toggle("still",UI.lastView===vk);UI.lastView=vk;
   const same=UI.lastView===vk&&document.body.classList.contains("still"),y0=window.scrollY;
   const ae=document.activeElement,keep=ae&&ae.id&&/^(pf-|qz-text|au-|help-|paste)/.test(ae.id)?[ae.id,ae.selectionStart]:null;
@@ -2514,6 +2560,8 @@ const ACT={
     if(cs&&ns&&cs!==ns&&cs!=="Gut check"&&cs!=="Last one")fxPill("✓ "+cs+" done");else if(N>6&&bi+1===Math.floor(N/2))fxPill("Halfway there");else if(N>6&&bi+1===N-2)fxPill("Almost done")},
   qback:()=>{const k=route().slice(2);qBack(k)},
   qexit:()=>go(S.profile&&S.profile.done?"me":"home"),
+  mxadd:()=>{const M=mxInit();M.opts.push("");save();render()},
+  mxreset:()=>{S.matrix=null;save();render()},
   pickpath:el=>{S.path=el.dataset.v;save();toast("Saved. It’s on your dashboard.");render()},
   pickgo:el=>{const p=S.profile||(S.profile={});p.target=el.dataset.v;save();go("next")},
   pickdir:el=>{const p=S.profile||(S.profile={});p.target=el.dataset.v;save();toast("Saved as your target.");render()},
@@ -2538,6 +2586,7 @@ document.addEventListener("input",e=>{const t=e.target;
   else if(t.matches("[data-qtext]")){const k=route().slice(2),d=S.draft[k],q=QUIZ[k].qs[d.i];d.a[t.dataset.pid||q.id]=t.value;if((t.dataset.pid||q.id)==="c_lilink"&&liClean(t.value))(S.profile||(S.profile={})).linkedinUrl=liClean(t.value);save();footSync(k);if(q.kind==="combo"){clearTimeout(UI.revT);UI.revT=setTimeout(()=>{if(route()==="q-"+k&&(t.type==="url"||shownParts(q,d.a).length!==(UI.partsShown||{})[q.id]))render()},700)}}});
 document.addEventListener("input",e=>{if(e.target.matches("[data-slider]")){const k=route().slice(2),d=S.draft[k],q=QUIZ[k].qs[d.i],v=+e.target.value;d.a[e.target.dataset.pid||q.id]=v;save();$("#sl-n").textContent=v;$("#sl-l").textContent=selfLabel(v);footSync(k)}});
 function footSync(k){const d=S.draft[k],q=QUIZ[k].qs[d.i],ok=qOk(q,d.a),b=$(".qz-foot .go");if(!b)return;const last=qVisible(k,d.a).indexOf(q)===qVisible(k,d.a).length-1;b.disabled=!ok&&!q.optional;b.innerHTML=(!ok&&q.optional?"Skip":last?"Show me the truth":"Next")+"<i>→</i>"}
+document.addEventListener("input",e=>{if(e.target.matches&&e.target.matches("[data-mx]"))mxInput(e.target)});
 document.addEventListener("change",e=>{if(e.target.matches("[data-avatar]"))handleAvatar(e.target.files[0]);if(e.target.matches("[data-resume]"))handleResume(e.target.files[0]);if(e.target.matches("[data-qfile]"))handleQFile(e.target.files[0],e.target.dataset.qfile,e.target.dataset.pid)});
 async function handleQFile(file,doc,pid){if(!file)return;const k=route().slice(2),d=S.draft[k];UI.fileSt=UI.fileSt||{};
   if(!/pdf$/i.test(file.type)&&!/\.pdf$/i.test(file.name)){UI.fileSt[pid]={err:"That’s not a PDF. Export it as a PDF and try again."};render();return}
