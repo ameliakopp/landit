@@ -1210,6 +1210,30 @@ main.ns .ns-left.ns-top{display:flex!important;align-items:center;justify-conten
 @media (hover:hover){main.ns .ns-btn:hover .ns-n,.ns-row .ns-btn:hover .ns-n{color:#fff!important;background:rgba(255,255,255,.16)!important}}
 .intl-a .ppl-i{background:#EAF2E0;font-size:14px}.intl-t{flex:1;display:flex;flex-direction:column}.intl-t b{font-weight:600;font-size:15px}.intl-t small{font-size:13.5px;color:var(--mute)}
 span.src{display:block;margin-top:5px;font-size:12.5px;color:#5E8F4A}
+/* other paths */
+.alt-path{margin-top:18px;font-size:14.5px;color:#3F6E34;text-align:center}
+main.pth{max-width:1200px!important;width:100%}
+.pth-h{margin:12px 0 4px;font:600 clamp(30px,6vw,44px)/1.08 "Inter Tight",system-ui,sans-serif;letter-spacing:-.03em}
+.pth-grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:22px}
+.pth-c{display:flex;flex-direction:column;gap:6px;padding:20px;border-radius:24px;background:#EAF2E0;color:#15261F}
+.pth-c b{font:600 24px/1.1 "Inter Tight",system-ui,sans-serif;letter-spacing:-.02em}.pth-c>span:not(.ns-cta):not(.pth-em){font-size:14.5px;color:var(--mute)}
+.pth-c .ns-cta{align-self:flex-start;margin:10px 0 0}
+.pth-em{font-size:28px}.pth-em.big{font-size:44px}
+.pth-top{display:flex;gap:16px;align-items:center}
+.pth-row{display:flex;gap:10px;align-items:center;margin:16px 0 4px;flex-wrap:wrap}.pth-pick{width:auto;padding:10px 20px}
+.pth-p{margin:0;font-size:15.5px;line-height:1.5}
+.tl2 li a span{font-size:13.5px;color:var(--mute)}.tl2 .tl-now a span{color:rgba(255,255,255,.7)}
+.orgc .txt{padding:3px 0}
+.pth-sug{margin:22px 0 0;background:#EAF2E0;border-color:transparent}.pth-dash{margin:0 0 14px}
+@media (min-width:900px){.pth-grid{grid-template-columns:repeat(4,1fr)}
+  main.pth .tl2{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:14px;padding:0}
+  main.pth .tl2::before{left:12px;right:12px;top:12px;bottom:auto;width:auto;height:2px}
+  main.pth .tl2 li{flex-direction:column;align-items:flex-start;gap:10px;padding:0}
+  main.pth .tl2 a{width:100%;min-height:120px;box-sizing:border-box}
+  main.pth .ar-cols{display:flex;flex-direction:row;gap:28px;align-items:flex-start}main.pth .ar-col{flex:1}
+  main.pth .orgrow{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:900px){main.pth .tline.tl2{max-width:none!important;width:100%}main.pth .tl2 a{padding:14px 16px!important}}
+main.pth .orgrow{align-items:start}
 </style>
 </head>
 <body>
@@ -2031,6 +2055,7 @@ function vHome(){const ra=S.results.arch,rc=S.results.career;
       <button class="door main" data-act="begin" data-k="arch"><span><b>I have a role in mind</b></span><i>→</i></button>
       <button class="door" data-act="begin" data-k="career"><span><b>I’m not sure yet</b></span><i>→</i></button>
     </div>
+    <a class="txt alt-path" href="#paths">Not going the internship route? Grad, law, med school or fellowships →</a>
         <p class="tiny foot-note">A free tool for students</p>
   </main>`)}
 function vAbout(){return `<div class="aboutpg"><div class="ab-glow" aria-hidden="true"></div>
@@ -2066,7 +2091,7 @@ function resumeBlock(p){const an=analyzeResume(p);if(!an)return"";
   return `<div class="sw"><div class="sw-col"><h3>Strengths</h3>${an.good.length?an.good.map(x=>`<div class="swi">${ICON_OK}<div><b>${esc(x.t)}</b><span>${esc(x.d)}</span></div></div>`).join(""):`<p class="tiny">None yet. That’s what we’ll build.</p>`}</div>
     <div class="sw-col"><h3>Weaknesses</h3>${an.bad.length?an.bad.map(x=>`<div class="swi">${ICON_NO}<div><b>${esc(x.t)}</b><span>${esc(x.d)}</span></div></div>`).join(""):`<p class="tiny">Nothing obvious. Nice.</p>`}</div></div>`}
 function vProfile(){const p=S.profile||(S.profile={}),P=UI.parse||{},xp=p.experience||[],R=S.answers.arch&&archR0(),role=R&&roleText(),ini=esc((p.first||p.name||"?").charAt(0).toUpperCase());
-  const rows=[R&&["Hirable score",R.score+"%"],role&&["Aiming for",[role.charAt(0).toUpperCase()+role.slice(1),...[S.answers.arch.c_line2,S.answers.arch.c_line3].filter(x=>x&&String(x).trim()).map(x=>String(x).split(/,|\bbecause\b/i)[0].trim())].join(" · ")],["Resume",p.resume?p.resume.name:"Not added"],p.linkedinUrl&&["LinkedIn",p.linkedinUrl],profLangs().length&&["Languages",profLangs().join(", ")],isIntl(S.answers.arch)&&["Work authorization",{f1:"F-1 (CPT / OPT)",j1:"J-1 (Academic Training)",other:"Visa required"}[S.answers.arch.c_visa]]].filter(Boolean);
+  const rows=[R&&["Hirable score",R.score+"%"],role&&["Aiming for",[role.charAt(0).toUpperCase()+role.slice(1),...[S.answers.arch.c_line2,S.answers.arch.c_line3].filter(x=>x&&String(x).trim()).map(x=>String(x).split(/,|\bbecause\b/i)[0].trim())].join(" · ")],["Resume",p.resume?p.resume.name:"Not added"],p.linkedinUrl&&["LinkedIn",p.linkedinUrl],profLangs().length&&["Languages",profLangs().join(", ")],S.path&&PATHS[S.path]&&["Path",PATHS[S.path].t],isIntl(S.answers.arch)&&["Work authorization",{f1:"F-1 (CPT / OPT)",j1:"J-1 (Academic Training)",other:"Visa required"}[S.answers.arch.c_visa]]].filter(Boolean);
   return shell(`<main class="screen anim-in pf2">
     <div class="pf-head">
     <label class="pf-av" aria-label="${p.avatar?"Change":"Add"} profile photo"><input type="file" accept="image/*" data-avatar hidden>${p.avatar?`<img src="${esc(p.avatar)}" alt="">`:`<span>${ini}</span>`}<em>${p.avatar?"Change photo":"+ Add photo"}</em></label>
@@ -2244,7 +2269,7 @@ net:`<svg viewBox="0 0 120 120" aria-hidden="true"><g transform="rotate(5 60 60)
 const STK_BG={cla:"#F1F6EA",art:"#F1F6EA",str:"#F1F6EA",net:"#EEF4E6"};
 function areaActs(k,R){return areaPairs(k,S.answers.arch||{},S.profile||{}).pairs.map(x=>x.fix)}
 function board(name,all,areas,demo,plan,bud){const now=demo?new Date("2026-11-24T12:00:00"):new Date(),day=now.toLocaleDateString("en-US",{weekday:"long"}),date=now.toLocaleDateString("en-US",{day:"numeric",month:"long"});
-  if(!demo)return `<div class="ns-left ns-top"><p class="ns-d"><b>${day}</b><span>${date}</span></p>${bud||""}</div>
+  if(!demo)return `${S.path&&PATHS[S.path]?`<a class="ppl-a pth-sug pth-dash" href="#path-${S.path}"><span class="ppl-i">${PATHS[S.path].em}</span><b>Your ${PATHS[S.path].t.toLowerCase()} plan</b><i>→</i></a>`:""}<div class="ns-left ns-top"><p class="ns-d"><b>${day}</b><span>${date}</span></p>${bud||""}</div>
     <div class="ns-hero"><div class="ns-ringbox">${ring(all,"hirable")}<p class="ns-l">${name?esc(name)+"’s":"Your"} score</p></div>
     <div class="ns-mid">${plan?planBlock(plan):""}</div></div>
     <div class="ns-right"><h2 class="ns-h">Your 4 areas</h2><p class="ns-tap">Tap an area to see what to fix.</p>
@@ -2320,9 +2345,81 @@ function vResCareer(){const C=careerCtx();if(!C)return go("home"),"";const{R,m1,
         <button class="btn" data-act="pickgo" data-v="${(tgt||m1.d).id}">${tgt?"See how hirable I am →":"Make this my target → see how hirable I am"}</button></div>
       </section>
     </div>
+    ${(pk=>pk?`<a class="ppl-a pth-sug" href="#path-${pk}"><span class="ppl-i">${PATHS[pk].em}</span><b>Thinking about ${PATHS[pk].t.toLowerCase()} instead? See how to prepare</b><i>→</i></a>`:"")(PATH_FIELD[m1.d.id])}
     ${R.M.slice(0,3).some(x=>isPoli(x.d.id))?orgsBlock():""}
   </main>`,{tabs:"me"})}
 /* the pause between the career quiz and the readiness quiz */
+/* ---------- other paths: grad school, law school, med school, fellowships (from NYU Wasserman Center guides) ---------- */
+const GQ=q=>"https://www.google.com/search?q="+encodeURIComponent(q);
+const PATHS={
+ grad:{t:"Grad school",em:"🎓",d:"A master’s or PhD instead of (or before) a job.",test:"GRE, required by most master’s programs. Business schools use the GMAT.",
+  ask:["Am I ready to commit a lot of time to this topic, program and city?","Is an advanced degree actually needed in my field?","Should I work first, or during the program?"],
+  look:["Recommenders who know your recent work","A clear statement of purpose","Test scores","Research or relevant experience"],
+  steps:[["Jan–Mar","Pick what to study and start a list of programs","Take a practice test to see if you need a prep course."],
+   ["Apr–Jun","Tell 2–3 possible recommenders you’re applying","Most from professors, at least one from your field."],
+   ["Jul–Sep","Take the GRE/GMAT and draft your statement","Ask a professor to review it. Look up faculty at each school."],
+   ["Oct–Dec","Send transcripts and submit applications","Give recommenders your resume, statement and deadlines."],
+   ["Jan–May","Interviews, funding, then choose","Look into assistantships early. They interview months ahead."]],
+  tips:["Thank recommenders within 48 hours of a yes, then send them your statement, deadlines and work from their class.","Statement of purpose = your academic fit. Personal statement = your story. Tell a story, lead with a strong opening, stick to 1–2 themes.","Research funding early: fellowships, assistantships, grants and loans."],
+  links:[["GRE (ETS)","https://www.ets.org/gre"],["GMAT","https://www.mba.com/exams/gmat"],["Program rankings (U.S. News)","https://www.usnews.com/best-graduate-schools"],["Federal student aid","https://studentaid.gov"]]},
+ law:{t:"Law school",em:"⚖️",d:"A JD. Strong pay in some sectors and doors in and outside law.",test:"LSAT. Take it in June after junior year, or by Sept/Oct of senior year at the latest.",
+  ask:["Which area of law: corporate, public interest, family, environmental…?","Have I talked to or shadowed a lawyer?","Do my GPA and LSAT fit my target schools?"],
+  look:["Competitive LSAT","Strong GPA","2 faculty recommendation letters","Leadership","Legal internships or volunteering"],
+  steps:[["Junior year","Talk to a pre-law advisor and shadow a lawyer","Intern or volunteer with a firm or legal organization."],
+   ["Spring junior year","Make a top-10 list of law schools","Include the flagship school where you want to practice."],
+   ["June after junior year","Take the LSAT","Plan to take it once. Most schools average multiple scores."],
+   ["Late summer","Ask 2 professors for letters","At least one from your major’s department."],
+   ["By Thanksgiving","Submit applications","Admissions are rolling. Earlier gets faster, better answers."]],
+  tips:["Not there yet on LSAT or GPA? A gap year to raise your score or do a strong internship can help.","Leave high school off your resume. Focus on college: legal experience, relevant courses, GPA, leadership."],
+  links:[["Law School Admission Council (LSAC)","https://www.lsac.org"],["American Bar Association","https://www.americanbar.org"],["Discover Law","https://www.discoverlaw.org"]]},
+ med:{t:"Medical school",em:"🩺",d:"An MD (or DO, PA). Clinical and non-clinical paths in healthcare.",test:"MCAT. Earliest: late sophomore year or the summer before junior year, once most prerequisites are done.",
+  ask:["Have I shadowed a doctor and worked with patients?","Which specialty, or MD vs DO vs PA?","Am I on track with pre-med prerequisites?"],
+  look:["Competitive MCAT","Strong GPA","Pre-health committee letter","Clinical experience and shadowing","Research","Leadership and service"],
+  steps:[["Now","Meet your pre-health advisor","Do it as soon as you know you’re applying."],
+   ["Ongoing","Shadow doctors and volunteer at a clinic or hospital","Most schools expect hands-on patient experience."],
+   ["Sophomore–junior summer","Take the MCAT","After most prerequisites, so less to review."],
+   ["Early May","Start your AMCAS application","It opens the first week of May."],
+   ["Early June","Submit AMCAS","Then prepare for interviews, traditional or multiple mini-interviews (MMI)."]],
+  tips:["Get research experience in any health or science area. Ask your professors.","Not there yet on MCAT or GPA? A gap year or a strong job in health can make your application stand out."],
+  links:[["AAMC: Applying to medical school","https://students-residents.aamc.org/applying-medical-school"],["MCAT","https://students-residents.aamc.org/taking-mcat-exam"],["AMCAS","https://students-residents.aamc.org/applying-medical-school-amcas"]]},
+ fellow:{t:"Fellowships",em:"🌍",d:"Funded research, service, study abroad or grad school (Fulbright, Rhodes, Marshall…).",test:"No standard test. The application is the work: essays, a proposal, letters and often a school endorsement.",
+  ask:["What do I want: funding for grad school, research, travel or public service?","Where do I want to be, and how much does prestige matter?","Do I need my school’s endorsement, and will I meet the deadline?"],
+  look:["Academic merit and promise (many, like Fulbright, have no minimum GPA)","Leadership and public service","Determination: clear goals and a plan","A strong reason for this specific fellowship"],
+  steps:[["First year","Browse fellowships open to you now","Some study-abroad and research awards accept first-years."],
+   ["Sophomore year","Meet your school’s fellowships office","Ask what to do now if you want Rhodes, Marshall or Fulbright later."],
+   ["Junior year","Pick 2–3 fellowships and note deadlines","Check if they require your school’s nomination."],
+   ["3–6 months before","Draft your statement and proposal, ask for letters","Applications take 3 to 6 months to put together."],
+   ["Deadline","Submit, then prepare for interviews","Many include individual and group interviews."]],
+  tips:["Search for fellowships in Handshake: set Job Type to “Fellowship.”","The work you put into a fellowship application carries over to grad school and job applications."],
+  links:[["Fulbright U.S. Student Program","https://us.fulbrightonline.org"],["Rhodes Scholarship","https://www.rhodeshouse.ox.ac.uk"],["Marshall Scholarship","https://www.marshallscholarship.org"],["Find fellowships in Handshake","https://joinhandshake.com"]],
+  extra:[["Public service & policy",["Herbert Scoville Jr. Peace Fellowship","Carnegie Endowment Junior Fellows","Samuel Huntington Public Service Award","Charles Koch Summer Fellow Program","John Kenneth Galbraith Policy Fellowship"]],
+   ["Grad school & research",["Paul & Daisy Soros Fellowship for New Americans","Jack Kent Cooke Graduate Arts Award","Smithsonian Fellowships","Rotary Peace Fellowship","Gates Cambridge Scholarship"]]],
+  intl:["Fulbright Foreign Student Program","Chevening Scholarship","Gates Cambridge Scholarship","Rhodes Scholarship (for non-U.S. citizens)","Commonwealth Scholarship","AAUW International Fellowships","P.E.O. International Peace Scholarship","Obama Foundation Scholars"]}};
+const PATH_FIELD={legal:"law",health:"med",research:"grad",intl:"fellow",policy:"grad"};
+function vPaths(){return shell(`<main class="screen anim-in pth">
+    <a class="txt" href="#home" style="align-self:flex-start;padding-left:0">← Back</a>
+    <h1 class="pth-h">Not going the internship route?</h1><p class="sub">Pick a path. We’ll show you how to prepare, step by step.</p>
+    <div class="pth-grid">${Object.entries(PATHS).map(([k,x])=>`<a class="pth-c ns-btn" href="#path-${k}"><span class="pth-em">${x.em}</span><b>${x.t}</b><span>${x.d}</span><span class="ns-cta">See the plan →</span></a>`).join("")}</div>
+  </main>`,{tabs:S.profile&&S.profile.done?"me":undefined})}
+function vPath(k){const x=PATHS[k];if(!x)return go("paths"),"";const dn=S.stepsDone||{},mine=S.path===k,intl=isIntl(S.answers.arch||{});
+  const steps=x.steps.map((s,i)=>({when:s[0],t:s[1],sub:s[2],key:`path-${k}:${s[1]}`})),done=steps.filter(s=>dn[s.key]).length,cur=steps.findIndex(s=>!dn[s.key]);
+  return shell(`<main class="screen anim-in pth pth1">
+    <a class="txt" href="#paths" style="align-self:flex-start;padding-left:0">← All paths</a>
+    <div class="pth-top"><span class="pth-em big">${x.em}</span><div><h1 class="pth-h">${x.t}</h1><p class="sub">${x.d}</p></div></div>
+    <div class="pth-row"><span class="ns-n">${done}/${steps.length} steps done</span>${mine?`<span class="ns-n">✓ Your path</span>`:`<button class="btn pth-pick" data-act="pickpath" data-v="${k}">Make this my path</button>`}</div>
+    <h2 class="sech">Your plan</h2>
+    <ol class="tline tl2">${steps.map((s,i)=>`<li class="${i===cur?"tl-now":""}"><button class="ck" data-act="tick" data-k="${esc(s.key)}" aria-label="Mark done" aria-pressed="${!!dn[s.key]}">${dn[s.key]?"✓":""}</button><a><em>${esc(s.when)}</em><b>${esc(s.t)}</b><span>${esc(s.sub)}</span></a></li>`).join("")}</ol>
+    <div class="ar-cols">
+      <section class="ar-col"><h2 class="sech">Ask yourself</h2><div class="gcard">${x.ask.map(t=>`<div class="swi" style="padding:12px 16px"><i class="no">?</i><div><b>${esc(t)}</b></div></div>`).join("")}</div>
+        <h2 class="sech">The test</h2><p class="pth-p">${esc(x.test)}</p></section>
+      <section class="ar-col"><h2 class="sech">What they look for</h2><div class="chips">${x.look.map(t=>`<span class="okchip">${esc(t)}</span>`).join("")}</div>
+        <h2 class="sech">Good to know</h2><div class="gcard">${x.tips.map(t=>`<div class="swi" style="padding:12px 16px"><i class="ok">✓</i><div><b>${esc(t)}</b></div></div>`).join("")}</div></section>
+    </div>
+    ${x.extra?`<h2 class="sech">Fellowships to look at</h2><div class="orgrow">${x.extra.map(([h,L])=>`<div class="orgc"><b>${h}</b>${L.map(n=>`<a class="txt" href="${GQ(n)}" target="_blank" rel="noopener">${esc(n)} ↗</a>`).join("")}</div>`).join("")}
+      <div class="orgc${intl?" hot":""}"><b>Open to international students</b>${x.intl.map(n=>`<a class="txt" href="${GQ(n)}" target="_blank" rel="noopener">${esc(n)} ↗</a>`).join("")}<small>Eligibility changes. Check each one before applying.</small></div></div>`:""}
+    <h2 class="sech">Where to start</h2><div class="ppl">${x.links.map(([t,u])=>`<a class="ppl-a" href="${u}" target="_blank" rel="noopener"><span class="ppl-i">↗</span><b>${esc(t)}</b><i>↗</i></a>`).join("")}</div>
+    <p class="ppl-n">Based on NYU Wasserman Center for Career Development guides.</p>
+  </main>`,{tabs:S.profile&&S.profile.done?"me":undefined})}
 function vNext(){const rc=S.results.career,p=S.profile||{},t=p.target&&DIRS.find(d=>d.id===p.target)||(rc&&DIRS.find(d=>d.id===rc.top[0].id));const f=t?t.t.toLowerCase():"your field";
   return shell(`<main class="screen anim-in nx">
     <p class="kick">Step 2 of 2</p>
@@ -2377,7 +2474,7 @@ function render0(){const r=route();let html;
   else if(r==="join")html=vJoin();else if(r==="setup")html=vSetup();
   else if(r==="q-arch"||r==="q-career")html=vQuiz(r.slice(2));
   else if(r==="r-arch")html=vResArch();else if(r==="r-career")html=vResCareer();else if(r==="r-career2")html=vResCareer2();else if(r==="r-career3")html=vResCareer3();
-  else if(r==="next")html=vNext();else if(r==="me")html=vMe();else if(r==="steps")html=vSteps();else if(r==="about")html=vAbout();else if(r==="breakdown")html=vBreak();else if(r.startsWith("area-"))html=vArea(r.slice(5));else html=vHome();
+  else if(r==="next")html=vNext();else if(r==="paths")html=vPaths();else if(r.startsWith("path-"))html=vPath(r.slice(5));else if(r==="me")html=vMe();else if(r==="steps")html=vSteps();else if(r==="about")html=vAbout();else if(r==="breakdown")html=vBreak();else if(r.startsWith("area-"))html=vArea(r.slice(5));else html=vHome();
   const vk=UI.loading?"load":r+(r.startsWith("q-")&&S.draft[r.slice(2)]?":"+S.draft[r.slice(2)].i:"");document.body.classList.toggle("still",UI.lastView===vk);UI.lastView=vk;
   const same=UI.lastView===vk&&document.body.classList.contains("still"),y0=window.scrollY;
   const ae=document.activeElement,keep=ae&&ae.id&&/^(pf-|qz-text|au-|help-|paste)/.test(ae.id)?[ae.id,ae.selectionStart]:null;
@@ -2417,6 +2514,7 @@ const ACT={
     if(cs&&ns&&cs!==ns&&cs!=="Gut check"&&cs!=="Last one")fxPill("✓ "+cs+" done");else if(N>6&&bi+1===Math.floor(N/2))fxPill("Halfway there");else if(N>6&&bi+1===N-2)fxPill("Almost done")},
   qback:()=>{const k=route().slice(2);qBack(k)},
   qexit:()=>go(S.profile&&S.profile.done?"me":"home"),
+  pickpath:el=>{S.path=el.dataset.v;save();toast("Saved. It’s on your dashboard.");render()},
   pickgo:el=>{const p=S.profile||(S.profile={});p.target=el.dataset.v;save();go("next")},
   pickdir:el=>{const p=S.profile||(S.profile={});p.target=el.dataset.v;save();toast("Saved as your target.");render()},
   more:()=>{UI.more=true;render()},
