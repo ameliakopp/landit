@@ -1285,7 +1285,7 @@ main.ns .checkin{grid-column:1/-1}
 .tl3 li>div span{font-size:13.5px;color:var(--mute);line-height:1.35}
 .tl3 .tl-done>div{opacity:.55}.tl3 .tl-done .tl-dot{background:#15261F;border-color:#15261F;color:#fff;font-size:9px;font-style:normal;display:grid;place-items:center;width:18px;height:18px;margin:3px}
 @media (min-width:900px){main.ns .tl3{grid-auto-columns:1fr}main.ns .tl3 li>div{min-height:104px!important}}
-@media (min-width:900px){main.ns .tl3{display:grid!important;grid-auto-flow:row!important;grid-template-columns:repeat(5,minmax(0,1fr))!important}
+@media (min-width:900px){main.ns .tl3{display:grid!important;grid-auto-flow:row!important;grid-template-columns:repeat(4,minmax(0,1fr))!important}
   main.ns .tl3 li>div{flex-direction:column!important;align-items:flex-start!important;flex-wrap:nowrap!important;gap:4px!important}
   main.ns .tl3 li>div span{padding-left:0!important;width:auto!important;margin-top:0!important}main.ns .tl3 em{min-width:0!important}}
 /* scannable 5 steps */
@@ -2375,18 +2375,19 @@ function nextPlan(areas){const dn=S.stepsDone||{},a=S.answers.arch||{},p=S.profi
 /* the realistic path: clarity first, then a specific job, a referral, a tailored resume, then apply */
 function realPlan(R){const a=S.answers.arch||{},p=S.profile||{},dn=S.stepsDone||{},role=roleText(),co=a.c_mode==="spec"?coName(a):"";
   const areaDone=k=>R.dims[k]>=75||(()=>{const P=areaPairs(k,a,p).pairs;return P.length>0&&P.every(x=>dn[x.fix.key])})();
+  const cos=cosCount(a.c_cos3||"");
   const st=[
     {t:"Get clear",d:role?`Commit to one role: ${role}.`:"Pick one role you can name in a sentence.",days:14,done:areaDone("cla"),k:"cla"},
-    {t:"Find the job",d:co?`You have one: ${role||"the role"} at ${co}.`:"Pick one real posting, not 50.",days:7,done:a.c_mode==="spec"&&linkOk(a.c_link),k:"str"},
-    {t:"Get a referral",d:co?`Find someone at ${co} and ask.`:"Find someone at that company and ask.",days:10,done:a.c_ref==="yes"||areaDone("net"),k:"net"},
-    {t:"Tailor resume",d:"Match it to that one posting.",days:7,done:areaDone("art"),k:"art"},
-    {t:"Apply",d:"Now your application has a real shot.",days:0,done:false,k:"str"}];
+    {t:"Find 1–3 targets",d:co?`You have one: ${co}. Add 1–2 more.`:"1 to 3 real postings or companies. Not 50.",days:7,done:(a.c_mode==="spec"&&linkOk(a.c_link))||(cos>=1&&cos<=3),k:"str"},
+    {t:"Network + referrals",d:"Talk to people there, then ask for a referral.",days:14,done:a.c_ref==="yes"||areaDone("net"),k:"net"},
+    {t:"Update artifacts & apply",d:"Resume, LinkedIn and cover letter for those targets. Then apply.",days:7,done:false,k:"art"}];
+  st.forEach((x,i)=>{if(i&&!st[i-1].done)x.done=false});
   let day=0;st.forEach(x=>{if(!x.done)day+=x.days;x.by=new Date(addDays(TODAY,day)+"T12:00").toLocaleDateString("en-US",{month:"short",day:"numeric"})});
   const total=Math.max(1,Math.round(st.filter(x=>!x.done).reduce((n,x)=>n+x.days,0)/7)),ab=applyBy(a);
   return {st,total,late:ab&&ab<addDays(TODAY,day)?new Date(ab+"T12:00").toLocaleDateString("en-US",{month:"short",day:"numeric"}):null}}
 function planBlock(P){const cur=P.st.findIndex(x=>!x.done);
-  return `<p class="tl-sum"><b>5 steps to hirable</b> · about ${P.total} week${P.total>1?"s":""}${P.late?` · your target is ${P.late}, start today`:""}</p>
-    <ol class="tline tl2 tl3 tl4">${P.st.map((x,i)=>`<li class="${i===cur?"tl-now":""}${x.done?" tl-done":""}" title="${esc(x.d)}"><i class="tl-dot" aria-hidden="true">${x.done?"✓":i+1}</i><div><b>${esc(x.t)}</b><em>${x.done?"Done":i===P.st.length-1?`~${x.by}`:i===cur?`Now → ${x.by}`:x.by}</em></div></li>`).join("")}</ol>`}
+  return `<p class="tl-sum"><b>Your 4 steps to be hirable</b> · about ${P.total} week${P.total>1?"s":""}${P.late?` · your target is ${P.late}, start today`:""}</p>
+    <ol class="tline tl2 tl3 tl4">${P.st.map((x,i)=>`<li class="${i===cur?"tl-now":""}${x.done?" tl-done":""}" title="${esc(x.d)}"><i class="tl-dot" aria-hidden="true">${x.done?"✓":i+1}</i><div><b>${esc(x.t)}</b><em>${x.done?"Done":i===cur?`Now → ${x.by}`:i===P.st.length-1?`Apply by ${x.by}`:x.by}</em></div></li>`).join("")}</ol>`}
 function vSteps(){const R=archR0();if(!R)return go("home"),"";const dn=S.stepsDone||{},p=S.profile||{};
   const areas=DIMS.map(d=>{const acts=areaActs(d.k,R),done=acts.filter(z=>dn[z.key]).length,v=R.dims[d.k];return{...d,pr:Math.round(v+(100-v)*(acts.length?done/acts.length:0))}}).sort((x,y)=>x.pr-y.pr);
   const all=Math.round(areas.reduce((n,x)=>n+x.pr*DIM_W[x.k],0));
