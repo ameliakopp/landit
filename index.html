@@ -1340,6 +1340,31 @@ main.ns .checkin{grid-column:1/-1}
   main.ns .tl4 li>div{padding:10px 14px!important}
 }
 main.ns:not(.pf-ns){padding-bottom:130px!important}
+/* bold score + more space */
+.ns-youare{margin:0 0 6px;text-align:center;font:800 clamp(40px,9vw,64px)/1 "Inter Tight",system-ui,sans-serif;letter-spacing:-.04em;text-transform:uppercase;color:#15261F}
+.ns-ringbox .ring .num b{font-weight:700!important;letter-spacing:-.05em}
+.ns-ringbox .ring .num span{font-size:20px!important;font-weight:800!important;color:#15261F!important;text-transform:uppercase;letter-spacing:.06em;margin-top:2px}
+.ns-ringbox .ring .val{stroke-width:12}.ns-ringbox .ring .trk{stroke-width:12}
+.ns-hero{gap:44px!important}.ns-plan{margin-top:44px!important}
+@media (min-width:900px){main.ns .ns-hero{gap:52px!important}main.ns .ns-plan{margin-top:52px!important}
+  main.ns .ns-ringbox .ring{width:250px!important}main.ns .ns-ringbox .ring .num b{font-size:88px!important}}
+.ns-youare{margin-top:18px!important}.ns-lab{font:800 20px/1.2 "Inter Tight",system-ui,sans-serif!important;letter-spacing:-.02em!important;color:#15261F!important;margin-bottom:14px!important}.ns-lab span{font-weight:500;color:var(--mute);font-size:15px;letter-spacing:0}
+@media (max-width:899px){main.ns .ns-plan{margin-top:40px!important}main.ns .ns-hero{gap:40px!important}}
+main.ns .ns-plan{display:block!important}
+/* dashboard v-final: You are [ring], streak top right, tastes on cards, locks */
+.ns-top2{justify-content:flex-end!important}
+.ns-streak{font-size:15px;font-weight:700;color:#15261F;padding:7px 14px;border-radius:999px;background:#F6F6F3}
+.ns-ya{display:flex!important;flex-direction:row!important;align-items:center;justify-content:center;gap:clamp(16px,4vw,48px)}
+.ns-ya .ns-youare{margin:0!important;text-align:right}
+.ns-ya .ring{margin:0!important}
+.ns-why{list-style:none;margin:8px 0 12px;padding:0;display:flex;flex-direction:column;gap:4px}
+.ns-why li{font-size:13.5px;line-height:1.3;color:#3B4A3F;padding-left:14px;position:relative}.ns-why li::before{content:"";position:absolute;left:2px;top:7px;width:5px;height:5px;border-radius:50%;background:#7FB069}
+.ns-why li.ok{color:#3F6E34;font-weight:600}
+.ns-btn:hover .ns-why li{color:rgba(255,255,255,.85)}
+.ns-areas .ns-c{min-height:0!important}.ns-areas .ns-c b{margin-bottom:0!important}
+.tl3 li>div{position:relative}.tl-lockic{position:absolute;right:12px;bottom:10px;width:18px;height:18px;color:var(--faint)}.tl-lockic svg{width:100%;height:100%}
+@media (min-width:900px){main.ns .ns-hero{gap:64px!important}main.ns .ns-plan{margin-top:64px!important}main.ns .ns-ya .ns-youare{font-size:72px}}
+@media (max-width:899px){.ns-ya .ns-youare{font-size:36px!important}.ns-ya .ring{width:min(52vw,220px)!important}.ns-areas .ns-c{flex-basis:72%!important}}
 </style>
 </head>
 <body>
@@ -2392,11 +2417,11 @@ net:`<svg viewBox="0 0 120 120" aria-hidden="true"><g transform="rotate(5 60 60)
 const STK_BG={cla:"#F1F6EA",art:"#F1F6EA",str:"#F1F6EA",net:"#EEF4E6"};
 function areaActs(k,R){return areaPairs(k,S.answers.arch||{},S.profile||{}).pairs.map(x=>x.fix)}
 function board(name,all,areas,demo,plan,bud){const now=demo?new Date("2026-11-24T12:00:00"):new Date(),day=now.toLocaleDateString("en-US",{weekday:"long"}),date=now.toLocaleDateString("en-US",{day:"numeric",month:"long"});
-  if(!demo)return `${S.path&&PATHS[S.path]?`<a class="ppl-a pth-sug pth-dash" href="#path-${S.path}"><span class="ppl-i">${PATHS[S.path].em}</span><b>Your ${PATHS[S.path].t.toLowerCase()} plan</b><i>→</i></a>`:""}<div class="ns-left ns-top"><p class="ns-d"><b>${day}</b><span>${date}</span></p>${bud||""}</div>
-    <div class="ns-hero"><div class="ns-ringbox">${ring(all,"hirable")}<p class="ns-l">${name?esc(name)+"’s":"Your"} score</p></div>
-    <div class="ns-right ns-areas"><p class="ns-lab">Your score, broken down · tap one to fix it</p>
+  if(!demo)return `${S.path&&PATHS[S.path]?`<a class="ppl-a pth-sug pth-dash" href="#path-${S.path}"><span class="ppl-i">${PATHS[S.path].em}</span><b>Your ${PATHS[S.path].t.toLowerCase()} plan</b><i>→</i></a>`:""}<div class="ns-left ns-top ns-top2">${(st=>`<span class="ns-streak">${st.n>=1?`🔥 ${st.n}-day streak`:"Start your streak today"}</span>`)(streak())}</div>
+    <div class="ns-hero"><div class="ns-ringbox ns-ya"><h1 class="ns-youare">You are</h1>${ring(all,"hirable")}</div>
+    <div class="ns-right ns-areas"><p class="ns-lab">Your score, broken down <span>(based on expert research) · tap one to fix it</span></p>
     <div class="ns-row">${areas.map((x,i)=>{const dn=S.stepsDone||{},left=areaPairs(x.k,S.answers.arch||{},S.profile||{}).pairs.filter(y=>!dn[y.fix.key]).length;
-      return `<a class="ns-c ns-btn" href="#area-${x.k}" style="animation-delay:${i*90}ms" aria-label="${esc(x.n)}: ${left?left+" to fix":"all good"}"><b>${esc(x.n).replace(" ","<br>")}</b><span class="ns-f"><span class="ns-n">${x.pr}%</span><span class="ns-cta ns-arrow${left?"":" ok"}" aria-hidden="true">${left?"→":"✓"}</span></span></a>`}).join("")}</div></div></div>
+      return `<a class="ns-c ns-btn" href="#area-${x.k}" style="animation-delay:${i*90}ms" aria-label="${esc(x.n)}: ${left?left+" to fix":"all good"}"><b>${esc(x.n).replace(" ","<br>")}</b>${(g=>`<ul class="ns-why">${g.length?g.map(t=>`<li>${esc(t)}</li>`).join(""):`<li class="ok">Looking strong</li>`}</ul>`)(areaPairs(x.k,S.answers.arch||{},S.profile||{}).pairs.filter(y=>!dn[y.fix.key]).slice(0,2).map(y=>gapShort(y.gap)))}<span class="ns-f"><span class="ns-n">${x.pr}%</span><span class="ns-cta ns-arrow${left?"":" ok"}" aria-hidden="true">${left?"→":"✓"}</span></span></a>`}).join("")}</div></div></div>
     <div class="ns-mid ns-plan">${plan?planBlock(plan):""}</div>`;
   return `<div class="ns-left"><p class="ns-d"><b>${day}</b><span>${date}</span></p>
     <div class="ns-scorerow"><div class="ns-big">${all}<small>%</small></div>${bud||""}</div>
@@ -2415,12 +2440,22 @@ function nextPlan(areas){const dn=S.stepsDone||{},a=S.answers.arch||{},p=S.profi
   for(let r=0;out.length<3&&r<3;r++)lists.forEach(L=>{if(out.length<3&&L[r])out.push(L[r])});
   const when=["This week","Next week","In 2 weeks"];out.forEach((x,i)=>x.when=when[i]);
   const ab=applyBy(a);if(ab&&ab>TODAY)out.push({apply:true,t:"Start applying",when:new Date(ab+"T12:00").toLocaleDateString("en-US",{month:"short",day:"numeric"})});return out}
+/* a few words on what's holding them back, for the dashboard cards */
+const GAP_SHORT=[[/would refer you|anyone would refer/,"No referral yet"],[/talked to anyone|only talked to 1/,"Connections not built out"],[/coffee chat/,"Networking confidence needs work"],[/don’t know anyone at/,"No contacts at your target"],
+  [/gotten 0 interviews|sending lots of applications/,"Mass-applying isn’t working"],[/knows your name/,"Applying cold, no contacts"],[/why this job|why .*\?” answer is too generic/,"“Why this job” answer is generic"],[/too late|wrong time/,"Timing may be off"],
+  [/sponsorship question/,"Sponsorship answer needs work"],[/hire international/,"Check which companies sponsor"],[/CPT|OPT|Academic Training/,"Work authorization unclear"],[/what your target companies are hiring/,"Haven’t checked open roles"],[/read anything/,"Haven’t researched the company"],
+  [/bullets? (have|has) a number|bullets have a number/,"Bullets need numbers"],[/starts? with “|action verb/,"Bullets need stronger verbs"],[/“I,” “my”/,"Pronouns in bullets"],[/pages long/,"Resume is over 1 page"],[/LinkedIn link|LinkedIn isn’t on your resume/,"LinkedIn not on resume"],
+  [/headline/,"LinkedIn headline is vague"],[/photo|About section/,"LinkedIn profile unfinished"],[/don’t have a LinkedIn/,"No LinkedIn yet"],[/invisible on LinkedIn/,"Not active on LinkedIn"],[/connections\./,"Few LinkedIn connections"],[/never mentions/,"Resume doesn’t name your field"],
+  [/skills (section|list)|soft skills/,"Skills section needs work"],[/Cover letter|No cover letter/,"Cover letter needs work"],[/resume yet|didn’t get a resume/,"No resume yet"],[/tailored/,"Resume not tailored yet"],[/GPA/,"GPA under 3.0 listed"],[/High school/,"High school still listed"],[/street address/,"Full address listed"],
+  [/say what job you want/,"Can’t name the role yet"],[/applying to everything/,"Applying to everything"],[/right direction/,"Unsure of your direction"],[/from someone who does it/,"Haven’t met anyone in the role"],[/normal day/,"Day-to-day still fuzzy"],
+  [/skills you picked|which skills/,"Unsure which skills matter"],[/company you’d want|picked those companies/,"No clear target companies"],[/team at/,"Don’t know the team yet"],[/best work/,"Strengths not defined"],[/pays|pay guess/,"Pay expectations unclear"],[/when to start/,"Start date undecided"],[/searching for the wrong job title/,"Searching the wrong titles"]];
+function gapShort(t){const h=GAP_SHORT.find(([r])=>r.test(t));if(h)return h[1];t=String(t).replace(/\.$/,"");return t.length>36?t.slice(0,34).replace(/\s\S*$/,"")+"…":t}
 /* the realistic path: clarity first, then a specific job, a referral, a tailored resume, then apply */
 function realPlan(R){const a=S.answers.arch||{},p=S.profile||{},dn=S.stepsDone||{},role=roleText(),co=a.c_mode==="spec"?coName(a):"";
   const areaDone=k=>R.dims[k]>=75||(()=>{const P=areaPairs(k,a,p).pairs;return P.length>0&&P.every(x=>dn[x.fix.key])})();
   const cos=cosCount(a.c_cos3||"");
   const st=[
-    {t:"Get clear",d:role?`Commit to one role: ${role}.`:"Pick one role you can name in a sentence.",days:14,done:areaDone("cla"),k:"cla"},
+    {t:"Get clear",d:role?`Commit to one role: ${role}.`:"Pick one role you can name in a sentence.",days:14,done:areaDone("cla")||!!S.results.career,k:"cla"},
     {t:"Find 1–3 targets",d:co?`You have one: ${co}. Add 1–2 more.`:"1 to 3 real postings or companies. Not 50.",days:7,done:(a.c_mode==="spec"&&linkOk(a.c_link))||(cos>=1&&cos<=3),k:"str"},
     {t:"Network + referrals",d:"Talk to people there, then ask for a referral.",days:14,done:a.c_ref==="yes"||areaDone("net"),k:"net"},
     {t:"Update artifacts & apply",d:"Resume, LinkedIn and cover letter for those targets. Then apply.",days:7,done:false,k:"art"}];
@@ -2430,9 +2465,9 @@ function realPlan(R){const a=S.answers.arch||{},p=S.profile||{},dn=S.stepsDone||
   const total=Math.max(1,Math.round(st.filter(x=>!x.done).reduce((n,x)=>n+x.days,0)/7)),ab=applyBy(a);
   return {st,total,late:ab&&ab<addDays(TODAY,day)?new Date(ab+"T12:00").toLocaleDateString("en-US",{month:"short",day:"numeric"}):null}}
 function planBlock(P){const cur=P.st.findIndex(x=>!x.done);
-  return `<p class="ns-lab">Next steps · about ${P.total} week${P.total>1?"s":""}${P.late?` · your target is ${P.late}, start today`:""}</p>
+  return `<p class="ns-lab">Next steps <span>· about ${P.total} week${P.total>1?"s":""}${P.late?` · your target is ${P.late}, start today`:""}</span></p>
     <ol class="tline tl2 tl3 tl4">${P.st.map((x,i)=>`<li class="${i===cur?"tl-now":""}${x.done?" tl-done":""}" title="${esc(x.d)}"><i class="tl-dot" aria-hidden="true">${x.done?"✓":i+1}</i><div><b>${esc(x.t)}</b><em>${x.done?"Done":i===cur?`Now → ${x.by}`:i===P.st.length-1?`Apply by ${x.by}`:x.by}</em>
-      ${x.done?`<button class="tl-btn tl-undo" data-act="stage" data-i="${i}" data-v="0">Undo</button>`:i===cur?`<button class="tl-btn tl-go" data-act="stage" data-i="${i}" data-v="1">Mark as done ✓</button>`:""}</div></li>`).join("")}</ol>`}
+      ${x.done?`<button class="tl-btn tl-undo" data-act="stage" data-i="${i}" data-v="0">Undo</button>`:i===cur?(i===0&&!S.results.career?`<button class="tl-btn tl-go" data-act="begin" data-k="career">Take the career diagnostic →</button>`:`<button class="tl-btn tl-go" data-act="stage" data-i="${i}" data-v="1">Mark as done ✓</button>`):`<span class="tl-lockic" aria-label="Locked"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>`}</div></li>`).join("")}</ol>`}
 function vSteps(){const R=archR0();if(!R)return go("home"),"";const dn=S.stepsDone||{},p=S.profile||{};
   const areas=DIMS.map(d=>{const acts=areaActs(d.k,R),done=acts.filter(z=>dn[z.key]).length,v=R.dims[d.k];return{...d,pr:Math.round(v+(100-v)*(acts.length?done/acts.length:0))}}).sort((x,y)=>x.pr-y.pr);
   const all=Math.round(areas.reduce((n,x)=>n+x.pr*DIM_W[x.k],0));
