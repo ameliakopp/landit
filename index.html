@@ -1316,6 +1316,30 @@ main.ns .checkin{grid-column:1/-1}
 .tl-undo{background:none;color:var(--mute);padding:4px 0;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
 .tl-lock{background:none;color:var(--faint);padding:4px 0;font-weight:500;font-size:13px}
 .tl3 .tl-done>div{opacity:1!important}.tl3 .tl-done b,.tl3 .tl-done em{opacity:.55}
+/* dashboard: big score → its 4 areas → next steps, one column */
+.ns-lab{margin:0 0 12px;font-size:14px;font-weight:600;letter-spacing:.02em;color:var(--mute);text-transform:none}
+.ns-hero{flex-direction:column!important;align-items:stretch!important;gap:18px!important}
+.ns-ringbox{align-self:center;margin:0!important}
+.ns-ringbox .ring{width:min(72vw,280px)!important;margin:0 auto 6px!important}
+.ns-ringbox .ring .num b{font-size:clamp(64px,18vw,92px)!important}.ns-ringbox .ring .num span{font-size:14px!important}
+.ns-ringbox .ns-l{font-size:15px!important}
+@media (min-width:900px){
+  main.ns .ns-hero{flex-direction:column!important;gap:22px!important}
+  main.ns .ns-ringbox{width:auto!important}
+  main.ns .ns-areas .ns-c{min-height:116px!important}
+  main.ns .ns-plan{margin-top:6px!important}
+}
+.ns-plan .ns-lab{margin-bottom:14px}
+@media (min-width:900px){
+  main.ns:not(.pf-ns){row-gap:10px!important;padding-bottom:130px}
+  main.ns .ns-ringbox .ring{width:220px!important;margin:0 auto 2px!important}main.ns .ns-ringbox .ring .num b{font-size:76px!important}
+  main.ns .ns-hero{gap:14px!important}
+  main.ns .ns-areas .ns-c{min-height:96px!important;padding:14px 16px!important;gap:10px!important}
+  main.ns .ns-areas .ns-c b{font-size:20px!important}
+  main.ns .ns-lab{margin-bottom:8px}
+  main.ns .tl4 li>div{padding:10px 14px!important}
+}
+main.ns:not(.pf-ns){padding-bottom:130px!important}
 </style>
 </head>
 <body>
@@ -2370,7 +2394,7 @@ function areaActs(k,R){return areaPairs(k,S.answers.arch||{},S.profile||{}).pair
 function board(name,all,areas,demo,plan,bud){const now=demo?new Date("2026-11-24T12:00:00"):new Date(),day=now.toLocaleDateString("en-US",{weekday:"long"}),date=now.toLocaleDateString("en-US",{day:"numeric",month:"long"});
   if(!demo)return `${S.path&&PATHS[S.path]?`<a class="ppl-a pth-sug pth-dash" href="#path-${S.path}"><span class="ppl-i">${PATHS[S.path].em}</span><b>Your ${PATHS[S.path].t.toLowerCase()} plan</b><i>→</i></a>`:""}<div class="ns-left ns-top"><p class="ns-d"><b>${day}</b><span>${date}</span></p>${bud||""}</div>
     <div class="ns-hero"><div class="ns-ringbox">${ring(all,"hirable")}<p class="ns-l">${name?esc(name)+"’s":"Your"} score</p></div>
-    <div class="ns-right ns-areas"><h2 class="ns-h">What makes up your score</h2><p class="ns-tap">Tap an area to see what to fix.</p>
+    <div class="ns-right ns-areas"><p class="ns-lab">Your score, broken down · tap one to fix it</p>
     <div class="ns-row">${areas.map((x,i)=>{const dn=S.stepsDone||{},left=areaPairs(x.k,S.answers.arch||{},S.profile||{}).pairs.filter(y=>!dn[y.fix.key]).length;
       return `<a class="ns-c ns-btn" href="#area-${x.k}" style="animation-delay:${i*90}ms" aria-label="${esc(x.n)}: ${left?left+" to fix":"all good"}"><b>${esc(x.n).replace(" ","<br>")}</b><span class="ns-f"><span class="ns-n">${x.pr}%</span><span class="ns-cta ns-arrow${left?"":" ok"}" aria-hidden="true">${left?"→":"✓"}</span></span></a>`}).join("")}</div></div></div>
     <div class="ns-mid ns-plan">${plan?planBlock(plan):""}</div>`;
@@ -2406,9 +2430,9 @@ function realPlan(R){const a=S.answers.arch||{},p=S.profile||{},dn=S.stepsDone||
   const total=Math.max(1,Math.round(st.filter(x=>!x.done).reduce((n,x)=>n+x.days,0)/7)),ab=applyBy(a);
   return {st,total,late:ab&&ab<addDays(TODAY,day)?new Date(ab+"T12:00").toLocaleDateString("en-US",{month:"short",day:"numeric"}):null}}
 function planBlock(P){const cur=P.st.findIndex(x=>!x.done);
-  return `<p class="tl-sum"><b>Your 4 steps to be hirable</b> · about ${P.total} week${P.total>1?"s":""}${P.late?` · your target is ${P.late}, start today`:""}</p>
+  return `<p class="ns-lab">Next steps · about ${P.total} week${P.total>1?"s":""}${P.late?` · your target is ${P.late}, start today`:""}</p>
     <ol class="tline tl2 tl3 tl4">${P.st.map((x,i)=>`<li class="${i===cur?"tl-now":""}${x.done?" tl-done":""}" title="${esc(x.d)}"><i class="tl-dot" aria-hidden="true">${x.done?"✓":i+1}</i><div><b>${esc(x.t)}</b><em>${x.done?"Done":i===cur?`Now → ${x.by}`:i===P.st.length-1?`Apply by ${x.by}`:x.by}</em>
-      ${x.done?`<button class="tl-btn tl-undo" data-act="stage" data-i="${i}" data-v="0">Undo</button>`:i===cur?`<button class="tl-btn tl-go" data-act="stage" data-i="${i}" data-v="1">Mark as done ✓</button>`:`<span class="tl-btn tl-lock">Finish step ${cur+1} first</span>`}</div></li>`).join("")}</ol>`}
+      ${x.done?`<button class="tl-btn tl-undo" data-act="stage" data-i="${i}" data-v="0">Undo</button>`:i===cur?`<button class="tl-btn tl-go" data-act="stage" data-i="${i}" data-v="1">Mark as done ✓</button>`:""}</div></li>`).join("")}</ol>`}
 function vSteps(){const R=archR0();if(!R)return go("home"),"";const dn=S.stepsDone||{},p=S.profile||{};
   const areas=DIMS.map(d=>{const acts=areaActs(d.k,R),done=acts.filter(z=>dn[z.key]).length,v=R.dims[d.k];return{...d,pr:Math.round(v+(100-v)*(acts.length?done/acts.length:0))}}).sort((x,y)=>x.pr-y.pr);
   const all=Math.round(areas.reduce((n,x)=>n+x.pr*DIM_W[x.k],0));
