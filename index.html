@@ -1208,6 +1208,8 @@ main.ns .ns-left.ns-top{display:flex!important;align-items:center;justify-conten
 }
 .ns-btn:focus-visible{outline:3px solid #A9D18C;outline-offset:3px}
 @media (hover:hover){main.ns .ns-btn:hover .ns-n,.ns-row .ns-btn:hover .ns-n{color:#fff!important;background:rgba(255,255,255,.16)!important}}
+.intl-a .ppl-i{background:#EAF2E0;font-size:14px}.intl-t{flex:1;display:flex;flex-direction:column}.intl-t b{font-weight:600;font-size:15px}.intl-t small{font-size:13.5px;color:var(--mute)}
+span.src{display:block;margin-top:5px;font-size:12.5px;color:#5E8F4A}
 </style>
 </head>
 <body>
@@ -1450,6 +1452,7 @@ function readiness(a){a=liNorm(a);const P={cla:[],art:[],net:[],str:[]},add=(k,v
   add("net",m({"0":0,"1":1,"3":2,"6":3},a.c_people));add("net",m({none:0,maybe:1.5,yes:3},a.c_ref));add("net",m({never:0,once:1,few:2,lots:3},a.c_chat));
   add("str",m({all:0,tweak:1,narrow:2,people:3},a.c_month));add("str",m({cold:0,fair:1.5,ref:3,none:1},a.c_how));add("str",a.c_apps&&a.c_apps!=="0"?m({"0":0,"1":2,"3":3,wait:1},a.c_reply):null);
   add("str",a.c_why!=null?whyScore(a.c_why):null);
+  if(isIntl(a)){add("str",m({yes:3,no:0,unsure:.5},a.c_sponsorq));add("str",m({yes:3,some:1.5,no:0},a.c_sponsor));add("str",m({yes:3,some:1.5,no:0},a.c_auth))}
   const dims={};DIMS.forEach(({k})=>dims[k]=P[k].length?Math.round(100*P[k].reduce((s,x)=>s+x,0)/(3*P[k].length)):0);
   const score=clamp(Math.round(DIMS.reduce((s,{k})=>s+dims[k]*DIM_W[k],0)),3,99);
   const mass=a.c_month==="all"||a.c_targets==="any"||(a.c_month==="tweak"&&manyApps(a));
@@ -1728,10 +1731,16 @@ const QUIZ={
       {id:"c_cos3",kind:"text",short:true,when:a=>a.c_mode==="type",l:"Which specific companies are you interested in?",ph:"e.g. Glossier, Spotify, Nike"},
       {id:"c_open",kind:"one",l:"When do applications usually open for this?",opts:o(["early","July–October"],["mid","August–December"],["late","November–March"],["idk","No idea"])}]},
     {id:"q_where",sec:"Your fit",kind:"combo",q:"Where, when and pay.",parts:[
+      {id:"c_visa",kind:"one",l:"Will you need a visa to work in the US?",opts:o(["no","No, I’m a US citizen or resident"],["f1","Yes, I’m on an F-1"],["j1","Yes, I’m on a J-1"],["other","Yes, another visa"])},
       {id:"c_city",kind:"many",l:"Where do you want to work? Pick all that apply.",opts:CITIES.map(([v,l])=>({v,l}))},
       {id:"c_when",kind:"one",l:"When do you want to start?",opts:()=>[...TARGETS().map(t=>({v:t.v,l:t.l})),{v:"unsure",l:"Not sure"}]},
       {id:"c_pay",kind:"one",l:a=>{const d=targetDir(a);return `What do ${d?d.t.toLowerCase():"interns in your target role"} interns usually make?`},opts:o(["0","Under $20/hr"],["1","$20–30/hr"],["2","$30–45/hr"],["3","$45+/hr"],["idk","No idea"])}],
       react:a=>{const d=targetDir(a);if(a.c_pay==="idk")return d?`Rough guide: ${d.t.toLowerCase()} interns make about ${PAY_L[PAY_BAND[d.id]]}. Knowing this helps you negotiate.`:"Knowing this helps you aim and negotiate. We’ll add it to your steps.";if(d&&+a.c_pay!==PAY_BAND[d.id])return `Rough guide: ${d.t.toLowerCase()} interns usually make ${PAY_L[PAY_BAND[d.id]]}.`;return d?"Spot on.":null}},
+    {id:"q_visa",sec:"How you apply",kind:"combo",when:a=>isIntl(a),q:"Working in the US.",sub:"International students search differently. 3 quick ones.",parts:[
+      {id:"c_auth",kind:"one",l:a=>a.c_visa==="j1"?"Do you know how Academic Training works for your internship?":"Do you know whether you’ll use CPT or OPT for your internship?",opts:o(["yes","Yes, I know my plan"],["some","Sort of"],["no","Not really"])},
+      {id:"c_sponsorq",kind:"one",l:"An application asks: “Will you now or in the future require sponsorship?” You answer…",opts:o(["yes","Yes"],["no","No, I don’t need it for an internship"],["unsure","I’m not sure"])},
+      {id:"c_sponsor",kind:"one",l:"Have you checked which of your target companies hire international students?",opts:o(["yes","Yes, I checked"],["some","A few of them"],["no","Not yet"])}],
+      react:a=>a.c_sponsorq==="yes"?"Right answer. Most employers mean long-term.":"Heads up: the right answer is almost always “Yes.” We’ll show you why."},
     {id:"q_apps",sec:"How you apply",kind:"combo",q:"Your track record so far.",parts:[
       {id:"c_apps",kind:"one",l:"Applications sent",opts:o(["0","None"],["1","1–10"],["11","11–50"],["51","51–100"],["101","101–200"],["200","200+"])},
       {id:"c_reply",kind:"one",l:"Interviews you got",when:a=>a.c_apps&&a.c_apps!=="0",opts:o(["0","None"],["1","1–2"],["3","3+"],["wait","Waiting"])},
@@ -1839,6 +1848,9 @@ function analyzeResume(p){const st=p&&p.resumeStats;if(!st)return null;const goo
 const APPS_L={"1":"Up to 10","11":"11 to 50","51":"51 to 100","101":"101 to 200","200":"200+","50":"50+"};
 const manyApps=a=>["11","51","101","200","50"].includes(a.c_apps);
 /* ---------- the 5 checks: gaps and wins per area, from the student's own answers ---------- */
+/* international students (F-1 / J-1 / other visas) */
+const isIntl=a=>!!a&&["f1","j1","other"].includes(a.c_visa);
+const authName=a=>a.c_visa==="j1"?"Academic Training":"CPT or OPT";
 /* ---------- sources: real, checkable research behind the "why it matters" lines ---------- */
 const SRC={
   referral:["Brown, Setren & Topa, Journal of Labor Economics (2016)","https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr568.html"],
@@ -1849,8 +1861,10 @@ const SRC={
   harvard:["Harvard Office of Career Services","https://careerservices.fas.harvard.edu/resources/create-a-strong-resume"],
   nace:["NACE Job Outlook survey of employers","https://naceweb.org/about-us/press/the-attributes-employers-look-for-on-new-grad-resumes-and-how-to-showcase-them"],
   pay:["NACE intern pay data (2025)","https://naceweb.org/job-market/compensation/average-hourly-wage-for-interns-exceeds-23-dollars"],
-  timing:["Duke Economics: finance internship recruiting","https://econ.duke.edu/dfe/summer-finance-internship-recruiting"]};
-function srcLink(k){const x=SRC[k];return x?`<a class="src" href="${x[1]}" target="_blank" rel="noopener">Source: ${esc(x[0])} ↗</a>`:""}
+  timing:["Duke Economics: finance internship recruiting","https://econ.duke.edu/dfe/summer-finance-internship-recruiting"],
+  intl:["NYU Wasserman Center, Job Search Guide for International Students (2024)",""],
+  h1b:["USCIS H-1B Employer Data Hub","https://www.uscis.gov/tools/reports-and-studies/h-1b-employer-data-hub"]};
+function srcLink(k){const x=SRC[k];return !x?"":x[1]?`<a class="src" href="${x[1]}" target="_blank" rel="noopener">Source: ${esc(x[0])} ↗</a>`:`<span class="src">Source: ${esc(x[0])}</span>`}
 /* each gap = plain problem + why it matters + ITS OWN fix [title, sub, quiz?]. Listed worst first; pages show the top 3.
    wins = short chips (2-5 words) */
 function areaGaps(k,a,p){a=liNorm(a||{});p=p||{};const G=[],Y=[],F=[],W=[],C=[],d=targetDir(a),an=analyzeResume(p),st=p.resumeStats,co=coName(a),fld=d?d.t.toLowerCase():"your field",r=roleText()||fld,q=(t,n)=>"“"+String(t||"").slice(0,n).trim()+(String(t||"").length>n?"…":"")+"”";
@@ -1884,6 +1898,11 @@ function areaGaps(k,a,p){a=liNorm(a||{});p=p||{};const G=[],Y=[],F=[],W=[],C=[],
     if(none)g(`You’ve sent ${APPS_L[a.c_apps]} applications and gotten 0 interviews.`,"People who send the most applications are 39% less likely to hear back. Fewer, targeted ones work better.",["Stop mass-applying for 2 weeks","Send 3 tailored applications instead."],"tailor");
     else if(mass)g("Your plan is to keep sending lots of applications.","People who send the most applications are 39% less likely to hear back. Fewer, targeted ones work better.",["Pick your 5 best-fit postings","Tailor each one. Skip the rest."],"tailor");
     else if(a.c_month==="people")w("Talk first, then apply");
+    if(isIntl(a)){
+      if(a.c_sponsorq&&a.c_sponsorq!=="yes")g("You might answer the sponsorship question wrong.","Answer “Yes.” Employers mean long-term, and a “No” can look dishonest when it comes up later.",["Practice your work-authorization answer","Say what you can work now, then that an H-1B petition can extend it."],"intl");
+      if(a.c_sponsor==="no"||a.c_sponsor==="some")g("You haven’t checked which companies hire international students.","Some employers never sponsor. Check first so your applications aren’t wasted.",["Look up your target companies on the H-1B Employer Data Hub","Free from USCIS. Search each company name."],"h1b");
+      if(a.c_auth==="no"||a.c_auth==="some")g(`You’re not sure how ${authName(a)} works for you.`,"You’ll need it approved before you start, and employers will ask.",[`Book a meeting with your international student office about ${authName(a)}`,"Ask about timing, deadlines and what the employer needs to do."],"intl");
+      if(a.c_sponsorq==="yes")w("Knows the sponsorship answer");if(a.c_sponsor==="yes")w("Targets sponsoring employers")}
     if(a.c_how==="cold")g("Nobody at these companies knows your name.","Referred applicants are more likely to get hired than people who apply cold.",["Before you apply, message 1 person there","Ask a question, not for a job."],"referral");else if(a.c_how==="ref")w("Applying through referrals");
     if(a.c_why!=null){if(whyScore(a.c_why)<1.5)g("Your “why this job?” answer sounds like everyone else’s.",`You said ${q(a.c_why,40)}. Recruiters hear that all day.`,["Rewrite your “why this job?” answer","One thing you did + why it points here."]);else w("Strong “why this job”")}
     {const ok=timingOk(a);if(ok===false&&d)g("You might be applying at the wrong time.",`${d.t} applications usually open ${postTime(d.id).replace(/^Posts early: usually |^Usually posts /,"")}.`,["Set a reminder for when applications open",`${d.t}: ${postTime(d.id).replace(/^Posts early: usually |^Usually posts /,"")}.`]);else if(a.c_open==="idk")g("You might be applying too late.","Some fields recruit early. Big banks start interviewing more than a year before the internship.",[d?`Look up when ${fld} roles open`:"Look up when your target roles open","Then set a reminder a week before."],"timing");else if(ok)w("Know when apps open")}
@@ -2047,7 +2066,7 @@ function resumeBlock(p){const an=analyzeResume(p);if(!an)return"";
   return `<div class="sw"><div class="sw-col"><h3>Strengths</h3>${an.good.length?an.good.map(x=>`<div class="swi">${ICON_OK}<div><b>${esc(x.t)}</b><span>${esc(x.d)}</span></div></div>`).join(""):`<p class="tiny">None yet. That’s what we’ll build.</p>`}</div>
     <div class="sw-col"><h3>Weaknesses</h3>${an.bad.length?an.bad.map(x=>`<div class="swi">${ICON_NO}<div><b>${esc(x.t)}</b><span>${esc(x.d)}</span></div></div>`).join(""):`<p class="tiny">Nothing obvious. Nice.</p>`}</div></div>`}
 function vProfile(){const p=S.profile||(S.profile={}),P=UI.parse||{},xp=p.experience||[],R=S.answers.arch&&archR0(),role=R&&roleText(),ini=esc((p.first||p.name||"?").charAt(0).toUpperCase());
-  const rows=[R&&["Hirable score",R.score+"%"],role&&["Aiming for",[role.charAt(0).toUpperCase()+role.slice(1),...[S.answers.arch.c_line2,S.answers.arch.c_line3].filter(x=>x&&String(x).trim()).map(x=>String(x).split(/,|\bbecause\b/i)[0].trim())].join(" · ")],["Resume",p.resume?p.resume.name:"Not added"],p.linkedinUrl&&["LinkedIn",p.linkedinUrl],profLangs().length&&["Languages",profLangs().join(", ")]].filter(Boolean);
+  const rows=[R&&["Hirable score",R.score+"%"],role&&["Aiming for",[role.charAt(0).toUpperCase()+role.slice(1),...[S.answers.arch.c_line2,S.answers.arch.c_line3].filter(x=>x&&String(x).trim()).map(x=>String(x).split(/,|\bbecause\b/i)[0].trim())].join(" · ")],["Resume",p.resume?p.resume.name:"Not added"],p.linkedinUrl&&["LinkedIn",p.linkedinUrl],profLangs().length&&["Languages",profLangs().join(", ")],isIntl(S.answers.arch)&&["Work authorization",{f1:"F-1 (CPT / OPT)",j1:"J-1 (Academic Training)",other:"Visa required"}[S.answers.arch.c_visa]]].filter(Boolean);
   return shell(`<main class="screen anim-in pf2">
     <div class="pf-head">
     <label class="pf-av" aria-label="${p.avatar?"Change":"Add"} profile photo"><input type="file" accept="image/*" data-avatar hidden>${p.avatar?`<img src="${esc(p.avatar)}" alt="">`:`<span>${ini}</span>`}<em>${p.avatar?"Change photo":"+ Add photo"}</em></label>
@@ -2186,6 +2205,11 @@ function peopleSearches(){const a=S.answers.arch||{},p=S.profile||{},d=targetDir
 function peopleBlock(){const L=peopleSearches();if(!L.length)return"";
   return `<h2 class="sech">People to reach out to</h2><div class="ppl">${L.map(x=>`<a class="ppl-a" href="${x.url}" target="_blank" rel="noopener"><span class="ppl-i">in</span><b>${esc(x.l)}</b><i>↗</i></a>`).join("")}</div>
     <p class="ppl-n">Opens LinkedIn search. Pick 2 people, then send the message from the step above.</p>`}
+function intlBlock(){const a=S.answers.arch||{},p=S.profile||{},nyu=/\bNYU\b|New York University/i.test(p.school||"");if(!isIntl(a))return"";
+  const L=[["Interstride","Find employers that sponsor and international-friendly jobs.","https://www.interstride.com"],["USCIS H-1B Employer Data Hub","See which companies have filed H-1B petitions.","https://www.uscis.gov/tools/reports-and-studies/h-1b-employer-data-hub"],
+    [nyu?"NYU Office of Global Services":"Your international student office",`The people to ask about ${authName(a)}.`,""],...(nyu?[["Violet Network","NYU alumni worldwide, open to mentoring students.",""]]:[])];
+  return `<h2 class="sech">For international students</h2><div class="ppl">${L.map(([t,d,u])=>`<${u?`a href="${u}" target="_blank" rel="noopener"`:"div"} class="ppl-a intl-a"><span class="ppl-i">🌍</span><span class="intl-t"><b>${t}</b><small>${d}</small></span>${u?"<i>↗</i>":""}</${u?"a":"div"}>`).join("")}</div>
+    <p class="ppl-n">At career fairs, research which employers hire international students first, and don’t pressure the ones that don’t. Source: NYU Wasserman Center guide.</p>`}
 function vArea(k){const R=archR0(),d=DIMS.find(x=>x.k===k);if(!R||!d)return go("me"),"";const a=S.answers.arch,p=S.profile||{},v=R.dims[k],A=areaPairs(k,a,p);
   return shell(`<main class="screen anim-in ar">
     <a class="txt" href="#me" style="align-self:flex-start;padding-left:0">← Back</a>
@@ -2193,7 +2217,7 @@ function vArea(k){const R=archR0(),d=DIMS.find(x=>x.k===k);if(!R||!d)return go("
     <div class="ar-sum"><div class="bk-v big">${v}<small>%</small></div><p>${esc(areaLine(k,v,A.pairs.length))}</p></div>
     <div class="bar2" style="margin-bottom:8px"><i style="width:${Math.max(3,v)}%"></i></div>
     <div class="ar-cols">
-      <section class="ar-col ar-main">${A.pairs.length?`<h2 class="sech">Fix this</h2>${A.pairs.map(x=>`<div class="gp"><div class="gp-p">${ICON_NO}<div><b>${esc(x.gap)}</b>${x.why?`<span>${esc(x.why)}</span>`:""}${x.src?srcLink(x.src):""}</div></div>${actRows([x.fix])}</div>`).join("")}`:`<h2 class="sech">Nothing to fix</h2><p class="sub">This is a strength. Keep it that way.</p>`}${k==="net"?peopleBlock():""}</section>
+      <section class="ar-col ar-main">${A.pairs.length?`<h2 class="sech">Fix this</h2>${A.pairs.map(x=>`<div class="gp"><div class="gp-p">${ICON_NO}<div><b>${esc(x.gap)}</b>${x.why?`<span>${esc(x.why)}</span>`:""}${x.src?srcLink(x.src):""}</div></div>${actRows([x.fix])}</div>`).join("")}`:`<h2 class="sech">Nothing to fix</h2><p class="sub">This is a strength. Keep it that way.</p>`}${k==="net"?peopleBlock():""}${k==="str"?intlBlock():""}</section>
       ${A.wins.length?`<section class="ar-col ar-side"><h2 class="sech">What’s working</h2><div class="chips">${A.wins.slice(0,6).map(t=>`<span class="okchip">✓ ${esc(t)}</span>`).join("")}</div></section>`:""}
     </div>
   </main>`,{tabs:"me"})}
@@ -2204,12 +2228,13 @@ function learnBlock(a){const L=learned(a);return L.length?`<h2 class="sech">What
 /* ready-to-send messages for outreach steps */
 function msgFor(title){const a=S.answers.arch||{},p=S.profile||{},t=String(title||""),d=targetDir(a),role=(a.c_mode==="spec"&&(a.c_role||slugRole(a.c_link)))||roleText()||"[Role]",co=a.c_mode==="spec"?coName(a):"[Company]",
     school=p.school?p.school.split(",")[0]:"[School]",field=d?d.t:(roleText()||"your field");
+  if(/work-authorization answer/i.test(t)){const auth=a.c_visa==="j1"?"Academic Training":"OPT";return `If they ask about work authorization: “Yes, I’m authorized to work in the US for [number] months on ${auth}, which needs no work on your part. After that, my authorization can be extended for three to six years through an H-1B petition.” Tip: say “petition” instead of “sponsor.”`}
   if(/referral/i.test(t))return `Hi [Name]! Hope you’re doing well. I’m applying for the ${role} internship at ${co}, and I’m really excited about it. Since you know my work from [how you know each other], would you be comfortable referring me or passing my resume to the hiring team? I’ve attached my resume, and here’s the posting: [link]. No pressure at all if it’s not a good fit. Thank you so much!`;
   if(/^connect with/i.test(t))return `Hi [Name], I’m a student at ${school} interested in ${field.toLowerCase()}. I’d love to connect and follow your work. Thanks!`;
   if(/message 1 person there/i.test(t))return `Hi [Name], I’m a student at ${school} and I’m really interested in the ${role} role at ${co}. Could I ask you one quick question about what the team looks for? Even a two-line answer would help a lot. Thank you!`;
   if(/coffee chat|message 2|message .*people|find 3 people|talk to one person/i.test(t))return chatMsg(field);
   return null}
-function actRows(acts){const dn=S.stepsDone||{};return acts.map(s=>`<div class="step${dn[s.key]?" done":""}"><button class="ck" data-act="tick" data-k="${esc(s.key)}" aria-label="Mark done" aria-pressed="${!!dn[s.key]}">${dn[s.key]?"✓":""}</button><div style="flex:1"><b>${esc(s.t)}</b><small>${esc(s.sub)}</small>${(m=>m?`<details class="tpl" data-k="${esc(s.key)}"${UI.tplOpen===s.key?" open":""}><summary>See a message you can send</summary><p>${esc(m)}</p><button class="btn glass" data-act="copytpl">Copy message</button></details>`:"")(msgFor(s.t))}</div>${s.quiz&&!S.results.career?`<button class="go2" data-act="begin" data-k="${s.quiz}">Start</button>`:""}</div>`).join("")}
+function actRows(acts){const dn=S.stepsDone||{};return acts.map(s=>`<div class="step${dn[s.key]?" done":""}"><button class="ck" data-act="tick" data-k="${esc(s.key)}" aria-label="Mark done" aria-pressed="${!!dn[s.key]}">${dn[s.key]?"✓":""}</button><div style="flex:1"><b>${esc(s.t)}</b><small>${esc(s.sub)}</small>${(m=>m?`<details class="tpl" data-k="${esc(s.key)}"${UI.tplOpen===s.key?" open":""}><summary>${/work-authorization answer/i.test(s.t)?"See what to say":"See a message you can send"}</summary><p>${esc(m)}</p><button class="btn glass" data-act="copytpl">Copy message</button></details>`:"")(msgFor(s.t))}</div>${s.quiz&&!S.results.career?`<button class="go2" data-act="begin" data-k="${s.quiz}">Start</button>`:""}</div>`).join("")}
 /* cute sticker art for the 4 areas */
 const STICK={
 cla:`<svg viewBox="0 0 120 120" aria-hidden="true"><g transform="rotate(-8 60 60)"><circle cx="60" cy="60" r="44" fill="#fff"/><circle cx="60" cy="60" r="38" fill="#EEF4E7"/><circle cx="60" cy="60" r="30" fill="#fff" stroke="#15261F" stroke-width="3"/><path d="M60 36 L68 60 L60 84 L52 60Z" fill="#5E8F4A" stroke="#15261F" stroke-width="3" stroke-linejoin="round"/><path d="M60 60 L68 60 L60 84Z" fill="#fff"/><circle cx="60" cy="60" r="4" fill="#15261F"/><path d="M60 22v6M60 92v6M22 60h6M92 60h6" stroke="#15261F" stroke-width="3" stroke-linecap="round"/></g></svg>`,
@@ -2451,6 +2476,13 @@ const DEV_SAMPLES={
         c_tuesday:"Planning a campaign, writing briefs, checking how posts did",c_src:"read",c_skills:["r|Copywriting","r|Campaign planning","f|Sales quotas"],c_cos3:"Glossier, Liquid Death, Duolingo",c_cowhy:"Their social voice is funny and people actually share it",
         c_open:"idk",c_env:{},c_best:"xp0",c_city:["nyc","la"],c_move:"some",c_when:"summer",c_pay:"1",c_apps:"11",c_reply:"1",c_how:"fair",c_people:"1",c_chat:"once",c_ref:"maybe",
         c_lilink:"https://linkedin.com/in/sample",c_lihead:"kinda",c_liprof:"one",c_liconn:"100",c_lipost:"rare",c_month:"narrow"}},
+    /* 4: international student on an F-1 (sponsorship + CPT/OPT checks) */
+    4:{label:"International (F-1)",
+      profile:{first:"Wei",name:"Wei Zhang",done:true,school:"New York University",experience:[{title:"Marketing Intern",company:"Startup"}],skills:["Excel","Canva"],resumeText:"marketing campaigns Languages: Mandarin (native)",languages:["Mandarin"],
+        resumeStats:{bullets:7,nums:3,weak:1,weakEx:"Helped with social media",pages:1,hasLi:true,roles:1,intern:true,lead:false,skills:2}},
+      answers:{c_self:65,c_mode:"type",c_line:"Brand marketing at a consumer company, because I love why people buy things",c_sure:"pretty",c_targets:"few",c_resfile:"ok",c_why:"I ran social for a startup and grew our following 2x by testing what content worked.",
+        c_src:"read",c_skills:["r|Copywriting","f|Sales quotas"],c_cos3:"Glossier, Spotify",c_open:"idk",c_visa:"f1",c_city:["nyc"],c_when:"summer",c_pay:"1",
+        c_auth:"some",c_sponsorq:"no",c_sponsor:"no",c_apps:"11",c_reply:"0",c_how:"cold",c_month:"tweak",c_people:"1",c_chat:"once",c_ref:"none",c_lilink:"https://linkedin.com/in/sample",c_lihead:"kinda",c_liprof:"one"}},
     /* 3: high, "You're ready to apply." (clear target, real network) */
     3:{label:"Ready (high)",
       profile:{first:"Sam",name:"Sam Rivera",done:true,experience:[{title:"Brand Marketing Intern",company:"Glossier"},{title:"Marketing Coordinator",company:"Agency"},{title:"President",company:"Marketing Club"}],skills:["Excel","Figma","Google Analytics","Canva"],resumeText:"brand marketing campaigns grew engagement 40% launched",
