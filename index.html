@@ -1188,6 +1188,15 @@ main.ns .ns-left.ns-top{display:flex!important;align-items:center;justify-conten
 .orgc b{font-weight:600;font-size:16px}.orgc span{font-size:14.5px}.orgc small{font-size:13px;color:var(--mute)}.orgc .txt{align-self:flex-start;padding:6px 0 0;font-size:14px;color:#3F6E34}
 @media (min-width:900px){.orgrow{grid-template-columns:repeat(3,1fr)}}
 .orgtag{align-self:flex-start;font-style:normal;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:#15261F;color:#fff;margin-bottom:4px}.orgc.need .orgtag{background:#fff;color:#15261F;border:1px solid var(--edge)}
+/* area cards read as buttons */
+.ns-btn{cursor:pointer;border:1.5px solid transparent;transition:transform .2s var(--ease),box-shadow .2s var(--ease),border-color .2s}
+.ns-btn .ns-f{gap:10px}
+.ns-cta{margin-left:auto;padding:8px 14px;border-radius:999px;background:#15261F;color:#fff;font-size:14px;font-weight:600;white-space:nowrap}
+.ns-cta.ok{background:#fff;color:#3F6E34}
+.ns-btn:active{transform:scale(.98)}
+@media (hover:hover){.ns-btn:hover{transform:translateY(-4px);box-shadow:0 16px 30px -18px rgba(21,38,31,.45);border-color:rgba(21,38,31,.15)}.ns-btn:hover .ns-cta:not(.ok){background:#3F6E34}}
+@media (min-width:900px){main.ns .ns-btn b{margin-top:0;margin-bottom:auto}main.ns .ns-c.ns-btn{justify-content:space-between}}
+@media (min-width:900px){main.ns .ns-c.ns-btn{min-height:150px;gap:18px}}
 </style>
 </head>
 <body>
@@ -2202,8 +2211,9 @@ function board(name,all,areas,demo,plan,bud){const now=demo?new Date("2026-11-24
   if(!demo)return `<div class="ns-left ns-top"><p class="ns-d"><b>${day}</b><span>${date}</span></p>${bud||""}</div>
     <div class="ns-hero"><div class="ns-ringbox">${ring(all,"hirable")}<p class="ns-l">${name?esc(name)+"’s":"Your"} score</p></div>
     <div class="ns-mid">${plan?planBlock(plan):""}</div></div>
-    <div class="ns-right"><h2 class="ns-h">Your 4 areas</h2><p class="ns-tap">Tap one to see what’s holding you back.</p>
-    <div class="ns-row">${areas.map((x,i)=>`<a class="ns-c" href="#area-${x.k}" style="animation-delay:${i*90}ms"><span class="ns-go">↗</span><b>${esc(x.n).replace(" ","<br>")}</b><span class="ns-f"><span class="ns-n">${x.pr}%</span></span></a>`).join("")}</div></div>`;
+    <div class="ns-right"><h2 class="ns-h">Your 4 areas</h2><p class="ns-tap">Tap an area to see what to fix.</p>
+    <div class="ns-row">${areas.map((x,i)=>{const dn=S.stepsDone||{},left=areaPairs(x.k,S.answers.arch||{},S.profile||{}).pairs.filter(y=>!dn[y.fix.key]).length;
+      return `<a class="ns-c ns-btn" href="#area-${x.k}" style="animation-delay:${i*90}ms" aria-label="${esc(x.n)}: ${left?left+" to fix":"all good"}"><b>${esc(x.n).replace(" ","<br>")}</b><span class="ns-f"><span class="ns-n">${x.pr}%</span><span class="ns-cta${left?"":" ok"}">${left?`${left} fix${left>1?"es":""} →`:"All good ✓"}</span></span></a>`}).join("")}</div></div>`;
   return `<div class="ns-left"><p class="ns-d"><b>${day}</b><span>${date}</span></p>
     <div class="ns-scorerow"><div class="ns-big">${all}<small>%</small></div>${bud||""}</div>
     <p class="ns-l">${name?esc(name)+"’s":"Your"} hirable score</p>${bud?bud.replace('class="buddy','class="buddy bud-m'):""}</div>
