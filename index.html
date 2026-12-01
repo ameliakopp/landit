@@ -1187,6 +1187,7 @@ main.ns .ns-left.ns-top{display:flex!important;align-items:center;justify-conten
 .orgc{display:flex;flex-direction:column;gap:4px;padding:16px;border-radius:18px;background:#F6F6F3}.orgc.hot{background:#EAF2E0}
 .orgc b{font-weight:600;font-size:16px}.orgc span{font-size:14.5px}.orgc small{font-size:13px;color:var(--mute)}.orgc .txt{align-self:flex-start;padding:6px 0 0;font-size:14px;color:#3F6E34}
 @media (min-width:900px){.orgrow{grid-template-columns:repeat(3,1fr)}}
+.orgtag{align-self:flex-start;font-style:normal;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:#15261F;color:#fff;margin-bottom:4px}.orgc.need .orgtag{background:#fff;color:#15261F;border:1px solid var(--edge)}
 </style>
 </head>
 <body>
@@ -1770,7 +1771,7 @@ DIR_KW.policy=/public policy|policy (intern|analyst|research)|think tank|\bpolic
 Object.assign(DIR_KW,{accounting:/accounting|audit|tax|cpa/i,supply:/supply chain|logistics|procurement/i,health:/health|clinical|hospital|patient|medical/i,edu:/teach|tutor|education|curriculum/i,legal:/legal|law|paralegal|compliance/i,ai:/machine learning|\bai\b|artificial intelligence|neural|pytorch|tensorflow/i,hardware:/mechanical|hardware|cad|solidworks|manufactur/i});
 Object.assign(PAY_BAND,{accounting:1,supply:1,health:0,edu:0,legal:1,ai:3,hardware:2});
 function resumeBoost(d){const p=S.profile||{},t=[p.resumeText||"",(p.experience||[]).map(x=>x.title+" "+x.company).join(" "),(p.skills||[]).join(" "),p.major||""].join(" ");const k=DIR_KW[d.id];
-  const L=profLangs().length,lb=L?(d.id==="intl"?2+Math.min(2,L):["advocacy","policy","polcomms","legis"].includes(d.id)?1:0):0;return (k&&k.test(t)?2:0)+lb}
+  const hasRes=!!(p.resumeText||p.resumeStats),L=profLangs().length,lb=L?(d.id==="intl"?2+Math.min(2,L):["advocacy","policy","polcomms","legis"].includes(d.id)?1:0):(d.id==="intl"&&hasRes?-3:0);return (k&&k.test(t)?2:0)+lb}
 function careerResult(w){const all=DIRS.map(d=>{const r=qScore(w,d),hit=d.tags.filter(t=>qWant(w).includes(t)),rb=resumeBoost(d),bonus=(w.c_skown&&DIR_KW[d.id]&&DIR_KW[d.id].test(w.c_skown)?2:0)+(d.tags.includes(w.q_top)?1.5:0)+(d.tags.includes(w.q_8h)?1.5:0)+(d.tags.includes(w.q_val1)?1:0);
     return{d,score:r.sc+rb+bonus,rb,loves:r.love.slice(0,2).map(l=>l.charAt(0).toLowerCase()+l.slice(1)),likes:hit.slice(0,2).map(t=>QLAB[t]).filter(Boolean)}}).sort((a,b)=>b.score-a.score);
   const top=Math.max(1,all[0].score);all.forEach((x,i)=>x.pct=Math.max(40,Math.min(97,Math.round(96*x.score/top-(i?3:0)))));return all.slice(0,6)}
@@ -2247,14 +2248,14 @@ const cWhy=x=>[x.loves.length?"You’d love to "+listJoin(x.loves)+".":"",x.rb?"
 function cPager(n){return `<div class="cpager">${[1,2,3].map(i=>`<i class="${i===n?"on":""}"></i>`).join("")}</div>`}
 /* politics: the three kinds of organizations */
 const ORG_TYPES=[
-  {k:"intl",t:"International organizations",d:"Work across many countries on global issues.",ex:"United Nations, World Bank, IMF, World Health Organization",q:"internship United Nations OR World Bank OR IMF OR WHO"},
+  {k:"intl",t:"International organizations",d:"Work across many countries on global issues. You’ll need to speak 2 languages.",ex:"United Nations, World Bank, IMF, World Health Organization",q:"internship United Nations OR World Bank OR IMF OR WHO"},
   {k:"reg",t:"Regional organizations",d:"Countries in one region working together.",ex:"European Union, African Union, Organization of American States, ASEAN",q:"internship European Union OR African Union OR Organization of American States OR ASEAN"},
   {k:"nat",t:"National organizations",d:"Government and policy work inside one country.",ex:"State Department, Congress, federal agencies, national advocacy groups",q:"government internship policy Congress OR \"State Department\""}];
 const isPoli=id=>POLI.has(id)||id==="policy";
 function orgsBlock(){const L=profLangs();
   return `<section class="orgs"><h2 class="sech">Where you could work</h2>
     ${L.length?`<div class="langflag"><b>🌍 You speak ${esc(listJoin(L))}.</b><span>That makes you a strong fit for international and regional organizations, where languages are often required.</span></div>`:""}
-    <div class="orgrow">${ORG_TYPES.map(o=>`<div class="orgc${L.length&&o.k!=="nat"?" hot":""}"><b>${o.t}</b><span>${o.d}</span><small>e.g. ${esc(o.ex)}</small><a class="txt" href="https://www.linkedin.com/jobs/search/?keywords=${encodeURIComponent(o.q)}" target="_blank" rel="noopener">Find internships ↗</a></div>`).join("")}</div></section>`}
+    <div class="orgrow">${ORG_TYPES.map(o=>`<div class="orgc${L.length&&o.k!=="nat"?" hot":""}${!L.length&&o.k==="intl"?" need":""}">${o.k==="intl"?`<em class="orgtag">${L.length?"✓ You have 2+ languages":"Needs a 2nd language"}</em>`:""}<b>${o.t}</b><span>${o.d}</span><small>e.g. ${esc(o.ex)}</small><a class="txt" href="https://www.linkedin.com/jobs/search/?keywords=${encodeURIComponent(o.q)}" target="_blank" rel="noopener">Find internships ↗</a></div>`).join("")}</div></section>`}
 function vResCareer(){const C=careerCtx();if(!C)return go("home"),"";const{R,m1,pick}=C,f1=m1.d.t.toLowerCase(),tgt=pick&&(DIRS.find(d=>d.id===pick)||m1.d);
   return shell(`<main class="screen anim-in crx cr1">
     <div class="cr-top">${cPager(1)}<button class="txt cr-retake" data-act="begin" data-k="career">Retake quiz</button></div>
