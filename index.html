@@ -1310,6 +1310,12 @@ main.ns .checkin{grid-column:1/-1}
 @media (max-width:899px){.ns-plan{margin-top:10px}}
 @media (min-width:900px){main.ns .ns-plan{margin-top:0!important}main.ns:not(.pf-ns){row-gap:22px!important}}
 @media (max-width:899px){.ns-areas .ns-c{aspect-ratio:auto!important;min-height:150px;flex-basis:62%!important}.ns-areas .ns-c b{font-size:26px!important;margin:0 0 auto!important}.ns-areas .ns-row{padding-bottom:6px}.ns-plan{margin-top:22px!important}}
+/* step buttons */
+.tl-btn{margin-top:10px;align-self:flex-start;border-radius:999px;font-family:inherit;font-weight:600;font-size:13px;line-height:1;padding:9px 14px;border:0}
+.tl-go{background:#15261F;color:#fff;cursor:pointer}.tl-go:hover{background:#3F6E34}
+.tl-undo{background:none;color:var(--mute);padding:4px 0;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.tl-lock{background:none;color:var(--faint);padding:4px 0;font-weight:500;font-size:13px}
+.tl3 .tl-done>div{opacity:1!important}.tl3 .tl-done b,.tl3 .tl-done em{opacity:.55}
 </style>
 </head>
 <body>
@@ -2394,13 +2400,15 @@ function realPlan(R){const a=S.answers.arch||{},p=S.profile||{},dn=S.stepsDone||
     {t:"Find 1–3 targets",d:co?`You have one: ${co}. Add 1–2 more.`:"1 to 3 real postings or companies. Not 50.",days:7,done:(a.c_mode==="spec"&&linkOk(a.c_link))||(cos>=1&&cos<=3),k:"str"},
     {t:"Network + referrals",d:"Talk to people there, then ask for a referral.",days:14,done:a.c_ref==="yes"||areaDone("net"),k:"net"},
     {t:"Update artifacts & apply",d:"Resume, LinkedIn and cover letter for those targets. Then apply.",days:7,done:false,k:"art"}];
+  const SD=S.stageDone||{};st.forEach((x,i)=>{if(SD[i]!=null)x.done=SD[i]});
   st.forEach((x,i)=>{if(i&&!st[i-1].done)x.done=false});
   let day=0;st.forEach(x=>{if(!x.done)day+=x.days;x.by=new Date(addDays(TODAY,day)+"T12:00").toLocaleDateString("en-US",{month:"short",day:"numeric"})});
   const total=Math.max(1,Math.round(st.filter(x=>!x.done).reduce((n,x)=>n+x.days,0)/7)),ab=applyBy(a);
   return {st,total,late:ab&&ab<addDays(TODAY,day)?new Date(ab+"T12:00").toLocaleDateString("en-US",{month:"short",day:"numeric"}):null}}
 function planBlock(P){const cur=P.st.findIndex(x=>!x.done);
   return `<p class="tl-sum"><b>Your 4 steps to be hirable</b> · about ${P.total} week${P.total>1?"s":""}${P.late?` · your target is ${P.late}, start today`:""}</p>
-    <ol class="tline tl2 tl3 tl4">${P.st.map((x,i)=>`<li class="${i===cur?"tl-now":""}${x.done?" tl-done":""}" title="${esc(x.d)}"><i class="tl-dot" aria-hidden="true">${x.done?"✓":i+1}</i><div><b>${esc(x.t)}</b><em>${x.done?"Done":i===cur?`Now → ${x.by}`:i===P.st.length-1?`Apply by ${x.by}`:x.by}</em></div></li>`).join("")}</ol>`}
+    <ol class="tline tl2 tl3 tl4">${P.st.map((x,i)=>`<li class="${i===cur?"tl-now":""}${x.done?" tl-done":""}" title="${esc(x.d)}"><i class="tl-dot" aria-hidden="true">${x.done?"✓":i+1}</i><div><b>${esc(x.t)}</b><em>${x.done?"Done":i===cur?`Now → ${x.by}`:i===P.st.length-1?`Apply by ${x.by}`:x.by}</em>
+      ${x.done?`<button class="tl-btn tl-undo" data-act="stage" data-i="${i}" data-v="0">Undo</button>`:i===cur?`<button class="tl-btn tl-go" data-act="stage" data-i="${i}" data-v="1">Mark as done ✓</button>`:`<span class="tl-btn tl-lock">Finish step ${cur+1} first</span>`}</div></li>`).join("")}</ol>`}
 function vSteps(){const R=archR0();if(!R)return go("home"),"";const dn=S.stepsDone||{},p=S.profile||{};
   const areas=DIMS.map(d=>{const acts=areaActs(d.k,R),done=acts.filter(z=>dn[z.key]).length,v=R.dims[d.k];return{...d,pr:Math.round(v+(100-v)*(acts.length?done/acts.length:0))}}).sort((x,y)=>x.pr-y.pr);
   const all=Math.round(areas.reduce((n,x)=>n+x.pr*DIM_W[x.k],0));
@@ -2699,6 +2707,9 @@ const ACT={
     if(cs&&ns&&cs!==ns&&cs!=="Gut check"&&cs!=="Last one")fxPill("✓ "+cs+" done");else if(N>6&&bi+1===Math.floor(N/2))fxPill("Halfway there");else if(N>6&&bi+1===N-2)fxPill("Almost done")},
   qback:()=>{const k=route().slice(2);qBack(k)},
   qexit:()=>go(S.profile&&S.profile.done?"me":"home"),
+  stage:el=>{const i=+el.dataset.i,v=el.dataset.v==="1",d=S.stageDone||(S.stageDone={});d[i]=v;
+    if(v){(S.dayLog||(S.dayLog={}))[TODAY]=1;UI.hop=1;for(let j=0;j<i;j++)if(d[j]===false)delete d[j];toast(i===3?"You applied. Huge. 🎉":"Step done. On to the next one.")}else{Object.keys(d).forEach(k=>{if(+k>i)delete d[k]})}
+    save();render()},
   ci:el=>{(UI.ci||(UI.ci={}))[el.dataset.k]=el.dataset.v;if(el.dataset.k==="applied"&&el.dataset.v==="0")delete UI.ci.heard;render()},
   ciskip:()=>{S.checkinSkip=TODAY;save();render()},
   cisave:()=>{const c=UI.ci||{},rc=S.results.career,ra=S.results.arch;(S.checkins||(S.checkins=[])).push({at:TODAY,...c,target:(S.profile||{}).target||null,match:rc?rc.top.slice(0,3).map(x=>x.id):null,score:ra?ra.score:null,quizAt:(ra||rc||{}).at||null});
