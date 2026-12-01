@@ -1266,6 +1266,7 @@ main.pth .orgrow{align-items:start}
 .ci-sub{margin:-6px 0 0;font-size:14.5px;color:var(--mute)}.ci-q p{margin:0 0 8px;font-weight:600;font-size:15px}.checkin .btn{align-self:flex-start;width:auto;padding-left:28px;padding-right:28px}
 main.ns .checkin{grid-column:1/-1}
 .roles-h .riacode{margin-bottom:14px}
+.ns-arrow{width:44px;height:44px;padding:0!important;display:grid;place-items:center;font-size:20px;border-radius:50%}
 </style>
 </head>
 <body>
@@ -2323,7 +2324,7 @@ function board(name,all,areas,demo,plan,bud){const now=demo?new Date("2026-11-24
     <div class="ns-mid">${plan?planBlock(plan):""}</div></div>
     <div class="ns-right"><h2 class="ns-h">Your 4 areas</h2><p class="ns-tap">Tap an area to see what to fix.</p>
     <div class="ns-row">${areas.map((x,i)=>{const dn=S.stepsDone||{},left=areaPairs(x.k,S.answers.arch||{},S.profile||{}).pairs.filter(y=>!dn[y.fix.key]).length;
-      return `<a class="ns-c ns-btn" href="#area-${x.k}" style="animation-delay:${i*90}ms" aria-label="${esc(x.n)}: ${left?left+" to fix":"all good"}"><b>${esc(x.n).replace(" ","<br>")}</b><span class="ns-f"><span class="ns-n">${x.pr}%</span><span class="ns-cta${left?"":" ok"}">${left?`${left} fix${left>1?"es":""} →`:"All good ✓"}</span></span></a>`}).join("")}</div></div>`;
+      return `<a class="ns-c ns-btn" href="#area-${x.k}" style="animation-delay:${i*90}ms" aria-label="${esc(x.n)}: ${left?left+" to fix":"all good"}"><b>${esc(x.n).replace(" ","<br>")}</b><span class="ns-f"><span class="ns-n">${x.pr}%</span><span class="ns-cta ns-arrow${left?"":" ok"}" aria-hidden="true">${left?"→":"✓"}</span></span></a>`}).join("")}</div></div>`;
   return `<div class="ns-left"><p class="ns-d"><b>${day}</b><span>${date}</span></p>
     <div class="ns-scorerow"><div class="ns-big">${all}<small>%</small></div>${bud||""}</div>
     <p class="ns-l">${name?esc(name)+"’s":"Your"} hirable score</p>${bud?bud.replace('class="buddy','class="buddy bud-m'):""}</div>
