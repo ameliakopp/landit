@@ -1267,6 +1267,13 @@ main.pth .orgrow{align-items:start}
 main.ns .checkin{grid-column:1/-1}
 .roles-h .riacode{margin-bottom:14px}
 .ns-arrow{width:44px;height:44px;padding:0!important;display:grid;place-items:center;font-size:20px;border-radius:50%}
+/* plan timeline: display only, one color */
+.tl3 li>div{background:#F6F6F3!important;color:#15261F!important;cursor:default}
+.tl3 em{color:var(--mute)!important;font-weight:500!important}.tl3 b{color:#15261F!important}
+.tl3 .tl-now em{color:#15261F!important;font-weight:700!important}
+.tl-dot{position:relative;z-index:1;flex:none;width:14px;height:14px;margin:5px;border-radius:50%;background:#fff;border:2px solid #CFD3CB}
+.tl3 .tl-now .tl-dot{background:#15261F;border-color:#15261F;box-shadow:0 0 0 4px #E3E8DD}
+@media (min-width:900px){main.ns .tl3::before{top:11px}}
 </style>
 </head>
 <body>
@@ -2343,8 +2350,8 @@ function nextPlan(areas){const dn=S.stepsDone||{},a=S.answers.arch||{},p=S.profi
   const when=["This week","Next week","In 2 weeks"];out.forEach((x,i)=>x.when=when[i]);
   const ab=applyBy(a);if(ab&&ab>TODAY)out.push({apply:true,t:"Start applying",when:new Date(ab+"T12:00").toLocaleDateString("en-US",{month:"short",day:"numeric"})});return out}
 function planBlock(plan){if(!plan.some(x=>!x.apply))return `<div class="ns-done">✓ All caught up. Nice.</div>`;let cur=false;
-  return `<ol class="tline tl2">${plan.map(x=>{if(x.apply)return `<li class="tl-apply"><i></i><div><em>${esc(x.when)}</em><b>${esc(x.t)}</b></div></li>`;const now=!cur;cur=true;
-      return `<li class="${now?"tl-now":""}"><button class="ck" data-act="tick" data-k="${esc(x.key)}" aria-label="Mark done"></button><a href="#area-${x.k}"><em>${now?"Do this next":esc(x.when)}</em><b>${esc(x.t)}</b></a></li>`}).join("")}</ol>`}
+  return `<ol class="tline tl2 tl3">${plan.map(x=>{const now=!x.apply&&!cur;if(now)cur=true;
+      return `<li class="${now?"tl-now":""}"><i class="tl-dot" aria-hidden="true"></i><div><em>${now?"Do this next":esc(x.when)}</em><b>${esc(x.t)}</b></div></li>`}).join("")}</ol>`}
 function vSteps(){const R=archR0();if(!R)return go("home"),"";const dn=S.stepsDone||{},p=S.profile||{};
   const areas=DIMS.map(d=>{const acts=areaActs(d.k,R),done=acts.filter(z=>dn[z.key]).length,v=R.dims[d.k];return{...d,pr:Math.round(v+(100-v)*(acts.length?done/acts.length:0))}}).sort((x,y)=>x.pr-y.pr);
   const all=Math.round(areas.reduce((n,x)=>n+x.pr*DIM_W[x.k],0));
