@@ -1297,6 +1297,19 @@ main.ns .checkin{grid-column:1/-1}
 .tl4 em{font-size:13.5px!important;color:var(--mute)!important;font-weight:500!important}.tl4 .tl-now em{color:#15261F!important;font-weight:700!important}
 .tl4::before{left:13px!important}
 @media (min-width:900px){main.ns .tl4::before{top:13px!important;left:14px!important;right:14px!important}main.ns .tl4 li>div{min-height:0!important}}
+/* score + its 4 areas on top, timeline below */
+.ns-areas{display:block}
+@media (min-width:900px){
+  main.ns .ns-hero{flex-direction:row;align-items:center;gap:40px}
+  main.ns .ns-areas{flex:1;min-width:0;grid-column:auto!important}
+  main.ns .ns-areas .ns-row{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:12px!important}
+  main.ns .ns-areas .ns-c{min-height:132px!important;padding:16px!important}
+  main.ns .ns-areas .ns-c b{font-size:clamp(19px,1.6vw,24px)!important}
+  main.ns .ns-plan{display:block!important;margin-top:28px}
+}
+@media (max-width:899px){.ns-plan{margin-top:10px}}
+@media (min-width:900px){main.ns .ns-plan{margin-top:0!important}main.ns:not(.pf-ns){row-gap:22px!important}}
+@media (max-width:899px){.ns-areas .ns-c{aspect-ratio:auto!important;min-height:150px;flex-basis:62%!important}.ns-areas .ns-c b{font-size:26px!important;margin:0 0 auto!important}.ns-areas .ns-row{padding-bottom:6px}.ns-plan{margin-top:22px!important}}
 </style>
 </head>
 <body>
@@ -2351,10 +2364,10 @@ function areaActs(k,R){return areaPairs(k,S.answers.arch||{},S.profile||{}).pair
 function board(name,all,areas,demo,plan,bud){const now=demo?new Date("2026-11-24T12:00:00"):new Date(),day=now.toLocaleDateString("en-US",{weekday:"long"}),date=now.toLocaleDateString("en-US",{day:"numeric",month:"long"});
   if(!demo)return `${S.path&&PATHS[S.path]?`<a class="ppl-a pth-sug pth-dash" href="#path-${S.path}"><span class="ppl-i">${PATHS[S.path].em}</span><b>Your ${PATHS[S.path].t.toLowerCase()} plan</b><i>→</i></a>`:""}<div class="ns-left ns-top"><p class="ns-d"><b>${day}</b><span>${date}</span></p>${bud||""}</div>
     <div class="ns-hero"><div class="ns-ringbox">${ring(all,"hirable")}<p class="ns-l">${name?esc(name)+"’s":"Your"} score</p></div>
-    <div class="ns-mid">${plan?planBlock(plan):""}</div></div>
-    <div class="ns-right"><h2 class="ns-h">Your 4 areas</h2><p class="ns-tap">Tap an area to see what to fix.</p>
+    <div class="ns-right ns-areas"><h2 class="ns-h">What makes up your score</h2><p class="ns-tap">Tap an area to see what to fix.</p>
     <div class="ns-row">${areas.map((x,i)=>{const dn=S.stepsDone||{},left=areaPairs(x.k,S.answers.arch||{},S.profile||{}).pairs.filter(y=>!dn[y.fix.key]).length;
-      return `<a class="ns-c ns-btn" href="#area-${x.k}" style="animation-delay:${i*90}ms" aria-label="${esc(x.n)}: ${left?left+" to fix":"all good"}"><b>${esc(x.n).replace(" ","<br>")}</b><span class="ns-f"><span class="ns-n">${x.pr}%</span><span class="ns-cta ns-arrow${left?"":" ok"}" aria-hidden="true">${left?"→":"✓"}</span></span></a>`}).join("")}</div></div>`;
+      return `<a class="ns-c ns-btn" href="#area-${x.k}" style="animation-delay:${i*90}ms" aria-label="${esc(x.n)}: ${left?left+" to fix":"all good"}"><b>${esc(x.n).replace(" ","<br>")}</b><span class="ns-f"><span class="ns-n">${x.pr}%</span><span class="ns-cta ns-arrow${left?"":" ok"}" aria-hidden="true">${left?"→":"✓"}</span></span></a>`}).join("")}</div></div></div>
+    <div class="ns-mid ns-plan">${plan?planBlock(plan):""}</div>`;
   return `<div class="ns-left"><p class="ns-d"><b>${day}</b><span>${date}</span></p>
     <div class="ns-scorerow"><div class="ns-big">${all}<small>%</small></div>${bud||""}</div>
     <p class="ns-l">${name?esc(name)+"’s":"Your"} hirable score</p>${bud?bud.replace('class="buddy','class="buddy bud-m'):""}</div>
