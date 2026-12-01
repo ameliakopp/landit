@@ -1197,6 +1197,17 @@ main.ns .ns-left.ns-top{display:flex!important;align-items:center;justify-conten
 @media (hover:hover){.ns-btn:hover{transform:translateY(-4px);box-shadow:0 16px 30px -18px rgba(21,38,31,.45);border-color:rgba(21,38,31,.15)}.ns-btn:hover .ns-cta:not(.ok){background:#3F6E34}}
 @media (min-width:900px){main.ns .ns-btn b{margin-top:0;margin-bottom:auto}main.ns .ns-c.ns-btn{justify-content:space-between}}
 @media (min-width:900px){main.ns .ns-c.ns-btn{min-height:150px;gap:18px}}
+/* stronger hover: whole card flips to dark green */
+.ns-btn{transition:transform .2s var(--ease),box-shadow .2s var(--ease),background .2s,color .2s}
+.ns-btn b,.ns-btn .ns-n,.ns-btn .ns-cta{transition:color .2s,background .2s}
+@media (hover:hover){
+  .ns-btn:hover{background:#15261F!important;border-color:#15261F!important}
+  .ns-btn:hover b{color:#fff}
+  .ns-btn:hover .ns-n{background:rgba(255,255,255,.14)!important;color:#fff}
+  .ns-btn:hover .ns-cta,.ns-btn:hover .ns-cta.ok{background:#A9D18C!important;color:#15261F!important}
+}
+.ns-btn:focus-visible{outline:3px solid #A9D18C;outline-offset:3px}
+@media (hover:hover){main.ns .ns-btn:hover .ns-n,.ns-row .ns-btn:hover .ns-n{color:#fff!important;background:rgba(255,255,255,.16)!important}}
 </style>
 </head>
 <body>
