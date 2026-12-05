@@ -1718,6 +1718,23 @@ main.qz-body .qz-l>figure{grid-column:2;grid-row:1/4;align-self:start;position:s
 main.qz-body .qz-l>figure img{width:100%!important;height:auto!important;max-height:68vh!important;object-fit:cover!important;border-radius:4px}
 main.qz-body .qq{font-size:44px!important;line-height:1.04!important}
 }
+.why{margin:-14px 0 30px;max-width:46ch}
+.why summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:15px;color:var(--ink)}
+.why summary::-webkit-details-marker{display:none}
+.why-pl{width:24px;height:24px;border:1.5px solid var(--ink);border-radius:50%;display:inline-grid;place-items:center;font-size:16px;line-height:1;transition:transform .2s}
+.why[open] .why-pl{transform:rotate(45deg)}
+.why-in{margin-top:16px;border-left:2px solid var(--line);padding-left:16px;display:grid;gap:14px}
+.why-r b{display:block;font-size:13px;font-weight:600;color:var(--ink-soft);margin-bottom:2px}
+.why-r p{margin:0;font-size:15px;line-height:1.45;color:var(--ink)}
+.why-n{margin:0;font-size:13px;color:var(--ink-soft)}
+.trait.t1{padding:18px 0!important}
+.t1-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:10px}
+.t1-h h3{margin:0!important;font-size:18px}
+.t1-h b{font-size:18px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.t1-bar{display:block;height:8px;border-radius:8px;background:#ECEDF0;overflow:hidden}
+.t1-bar i{display:block;height:100%;border-radius:8px;background:var(--blue)}
+.t1-s{margin:8px 0 0!important;font-size:14px!important;font-weight:400!important;text-align:left!important;color:var(--ink-soft)!important}
+.trait.t1,.trait.t1 h3{text-align:left!important}
 </style>
 </head>
 <body>
@@ -2887,10 +2904,9 @@ function vLoading(k){const q=UI.said||[],p=S.profile||{},T=Math.max(4,q.length)*
 function archR0(){const a=S.answers.arch;if(!a)return null;const R=readiness(a);R.weak=DIMS.slice().sort((x,y)=>R.dims[x.k]-R.dims[y.k])[0];return R}
 /* results at a glance: two-pole trait bars (like a personality report) */
 const POLES={cla:["Clear","Unsure"],art:["Recruiter-ready","Needs polish"],str:["Targeted","Scattered"],net:["Connected","On your own"]};
-function traitBar(name,desc,v,L,Rt){v=Math.max(0,Math.min(100,Math.round(v)));const strong=v>=50,w=strong?v:100-v;
-  return `<div class="trait"><h3>${esc(name)}</h3>
-    <div class="tb-row"><b class="${strong?"on":""}">${v}%</b><span class="tb-bar"><i class="${strong?"l":"r"}" style="width:${w}%"></i></span><b class="${strong?"":"on wk"}">${100-v}%</b></div>
-    <div class="tb-lab"><span class="${strong?"on":""}">${esc(L)}</span><span class="${strong?"":"on wk"}">${esc(Rt)}</span></div></div>`}
+function traitBar(name,desc,v,L,Rt){v=Math.max(0,Math.min(100,Math.round(v)));
+  return `<div class="trait t1"><div class="t1-h"><h3>${esc(name)}</h3><b>${v}%</b></div>
+    <span class="t1-bar"><i style="width:${v}%"></i></span><p class="t1-s">${esc(v>=50?L:Rt)}</p></div>`}
 function archGlance(R,a){return `<section class="glance"><h2 class="sech">Your results at a glance</h2><div class="traits">${DIMS.map(d=>traitBar(dimName(d,a),d.q,R.dims[d.k],...POLES[d.k])).join("")}</div>
   <a class="btn t2btn gl-go" href="#me">See how to fix it →</a></section>`}
 function careerGlance(R){return `<section class="glance cg"><h2 class="sech">Your top matches</h2>${R.M.slice(0,4).map((x,i)=>`<div class="cg-r${i?"":" top"}"><span>${esc(x.d.t)}</span><b>${x.pct}%</b><i><em style="width:${x.pct}%"></em></i></div>`).join("")}</section>`}
@@ -3103,6 +3119,18 @@ function checkinBlock(){if(!checkinDue())return"";const c=UI.ci||(UI.ci={}),rc=S
     ${c.applied&&c.applied!=="0"?q("heard","Heard back?",[["no","Not yet"],["interview","Got an interview"],["offer","Got an offer"]]):""}
     ${q("fit",`Does ${esc(f)} still feel right?`,[["yes","Yes"],["unsure","Not sure"],["no","No"]])}
     <button class="btn" data-act="cisave" ${c.applied&&c.fit?"":"disabled"}>Save</button></section>`}
+function whyMatch(C){const{a,R,m1}=C,w=flatPairs(a),d=m1.d,want=qWant(w),sc=qScore(w,d),lc=x=>x.charAt(0).toLowerCase()+x.slice(1);
+  const loves=sc.love.map(lc),tags=[...new Set(d.tags.filter(t=>want.includes(t)).map(t=>QLAB[t]).filter(Boolean))].slice(0,5),
+    inds=d.ind.filter(i=>(w.qind||[]).includes(i)).map(i=>QLAB[i]).filter(Boolean),r2=R.M[1],rows=[];
+  if(loves.length)rows.push(["Tasks you loved",`You said you’d love to ${esc(listJoin(loves.slice(0,4)))}. That’s the day-to-day work in ${esc(d.t.toLowerCase())}.`]);
+  if(tags.length)rows.push(["What you want from work",`You picked ${esc(listJoin(tags))}. This field scores high on all of them.`]);
+  if(inds.length)rows.push(["Industries you like",`You chose ${esc(listJoin(inds))}, where a lot of these roles are.`]);
+  if(m1.rb)rows.push(["Your resume","Your resume already has experience that fits this kind of role."]);
+  rows.push(["Roles to look for",esc(listJoin(m1.titles.slice(0,3)))+"."]);
+  if(r2)rows.push(["Close second",`${esc(r2.d.t)} at ${r2.pct}%. ${m1.pct-r2.pct<=6?"Very close, so it’s worth testing both.":"A clear gap, so this one fits you best."}`]);
+  return `<details class="why"><summary><span class="why-pl" aria-hidden="true">+</span>Why you got this</summary><div class="why-in">
+    ${rows.map(([h,t])=>`<div class="why-r"><b>${h}</b><p>${t}</p></div>`).join("")}
+    <p class="why-n">Your ${m1.pct}% compares ${DIRS.length} fields using the tasks you rated, what you want and your resume.</p></div></details>`}
 function vResCareer(){const C=careerCtx();if(!C)return go("home"),"";if(isTrack(C.a))return vResTrack(C.a);const{R,m1,pick}=C,f1=m1.d.t.toLowerCase(),tgt=pick&&(DIRS.find(d=>d.id===pick)||m1.d);
   const mk=FIELD_IMG[m1.d.id]||"lobby",fit=m1.loves.length?`You’d love to ${esc(m1.loves[0])}${m1.loves[1]?`, and ${esc(m1.loves[1])}`:""}.`:esc(cWhy(m1)),pk=PATH_FIELD[m1.d.id];
   return shell(`<main class="screen anim-in crx cr1 crs">${checkinBlock()}
@@ -3111,6 +3139,7 @@ function vResCareer(){const C=careerCtx();if(!C)return go("home"),"";if(isTrack(
       <div class="crs-txt"><p class="kick">Your top match · ${m1.pct}%</p>
         <h1 class="gap-top${f1.length>15?' long':''}">You’re built for<br><span class="nw"><b>${esc(f1)}</b>.</span></h1>
         <p class="crs-fit">${fit}</p>
+        ${whyMatch(C)}
         <button class="btn" data-act="pickgo" data-v="${(tgt||m1.d).id}">${tgt?"See how hirable I am →":"Make this my target →"}</button></div>
       <figure class="crs-fig"><img src="${isrc(mk)}" alt="${esc(IMG[mk])}"></figure>
     </section>
