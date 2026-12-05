@@ -1804,6 +1804,11 @@ a.chipc[href="#join"]:hover{border-color:var(--ink)!important}
 .blk .blk-b{margin:22px 0 0!important;font-size:clamp(20px,3.6vw,26px)!important;color:var(--ink)!important;font-weight:600;letter-spacing:-.02em}
 .blk .blk-b b{color:var(--blue);font-weight:800}
 .blk p:last-child{margin-top:8px!important}
+.ns-traits{display:grid;gap:24px;margin-top:8px}
+.ns-gl{text-align:left;margin:48px 0 16px}
+a.tc{color:inherit;text-decoration:none;transition:border-color .18s,box-shadow .18s}
+a.tc:hover{border-color:rgba(13,14,20,.35)!important;box-shadow:0 10px 30px -12px rgba(13,14,20,.18)}
+.tc-go{display:inline-block;margin-top:22px;font-size:16px;font-weight:600;color:var(--ink)}
 </style>
 </head>
 <body>
@@ -2976,12 +2981,12 @@ const POLES={cla:["Clear","Unsure"],art:["Recruiter-ready","Needs polish"],str:[
 function traitBar(name,desc,v,L,Rt){v=Math.max(0,Math.min(100,Math.round(v)));
   return `<div class="trait t1"><div class="t1-h"><h3>${esc(name)}</h3><b>${v}%</b></div>
     <span class="t1-bar"><i style="width:${v}%"></i></span><p class="t1-s">${esc(v>=50?L:Rt)}</p></div>`}
-function traitCard(d,a,v){v=Math.max(0,Math.min(100,Math.round(v)));const[L,Rt]=POLES[d.k],G=areaGaps(d.k,a,S.profile||{}),g=G.gaps[0],ok=!g||v>=75;
+function traitCard(d,a,v,href){v=Math.max(0,Math.min(100,Math.round(v)));const[L,Rt]=POLES[d.k],G=areaGaps(d.k,a,S.profile||{}),g=G.gaps[0],ok=!g||v>=75;
   const head=ok?(G.wins[0]?gapShort(G.wins[0]):"A real strength"):gapShort(g),body=ok?(G.wins[0]&&G.wins[0]!==head?G.wins[0]:"You’re in good shape here. Keep it up while you fix the rest."):(G.why[0]?g.replace(/\.?$/,". ")+G.why[0]:g);
   const bd=(body.match(/[^.!?]+[.!?]+/g)||[body]).slice(0,3).join("").trim();
-  return `<div class="tc"><div class="tc-l"><p class="tc-n">${v}<small>%</small></p><h3>${esc(dimName(d,a))}</h3>
+  const T=href?"a":"div";return `<${T} class="tc${href?" tc-a":""}"${href?` href="${href}"`:""}><div class="tc-l"><p class="tc-n">${v}<small>%</small></p><h3>${esc(dimName(d,a))}</h3>
     <span class="tc-bar"><i style="width:${v}%"></i><em style="left:${v}%"></em></span><div class="tc-lab"><span>${esc(Rt)}</span><span>${esc(L)}</span></div></div>
-    <div class="tc-why"><h4>${esc(head)}</h4><p>${esc(bd)}</p></div></div>`}
+    <div class="tc-why"><h4>${esc(head)}</h4><p>${esc(bd)}</p>${href?`<span class="tc-go">See how to fix it →</span>`:""}</div></${T}>`}
 function archGlance(R,a){return `<section class="glance"><h2 class="sech">Your results at a glance</h2><div class="traits">${DIMS.map(d=>traitCard(d,a,R.dims[d.k])).join("")}</div>
   <a class="btn t2btn gl-go" href="#me">See how to fix it →</a></section>`}
 function careerGlance(R){return `<section class="glance cg"><h2 class="sech">Your top matches</h2>${R.M.slice(0,4).map((x,i)=>`<div class="cg-r${i?"":" top"}"><span>${esc(x.d.t)}</span><b>${x.pct}%</b><i><em style="width:${x.pct}%"></em></i></div>`).join("")}</section>`}
@@ -2992,8 +2997,8 @@ function vResArch(){const R=archR0();if(!R)return go("home"),"";const a=S.answer
     <figure class="memefig big t2-fig"><img src="${isrc(SM[0])}" alt="${esc(IMG[SM[0]])}"></figure>
     <h1 class="gap-top">${H}</h1>
     ${self!=null?`<div class="gap"><div><span>You think</span><b>${self}<small>%</small></b></div><div class="gap-mid">→</div><div class="real"><span>Reality</span><b>${R.score}<small>%</small></b></div></div>`:`${ring(R.score,"hirable")}`}
-    <a class="btn t2btn" href="#glance" onclick="event.preventDefault();document.getElementById('glance').scrollIntoView({behavior:'smooth'})">See why ↓</a>
-  </main><div id="glance" class="gl-wrap">${archGlance(R,a)}</div>`)}
+    <a class="btn t2btn" href="#me">See why →</a>
+  </main>`)}
 const VCOL={y:"#0D0E14",a:"#0D0E14",n:"#0D0E14",x:"#0D0E14"};
 function dotbar(v,n){n=n||34;const on=Math.round(n*v/100),c=["#0D0E14"];return `<div class="dbar">${Array.from({length:n},(_,i)=>`<i style="${i<on?`background:${c[Math.min(c.length-1,Math.floor(i/n*c.length))]}`:""}"${i===on-1?' class="me"':""}></i>`).join("")}</div>`}
 function donut(v,c){const r=15,C=2*Math.PI*r;return `<svg class="dn" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="${r}" fill="none" stroke="rgba(13,14,20,.08)" stroke-width="5"/><circle cx="20" cy="20" r="${r}" fill="none" stroke="${VCOL[c]}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${(C*v/100).toFixed(1)} ${C.toFixed(1)}"${v?"":" opacity=\"0\""} transform="rotate(-90 20 20)"/></svg>`}
@@ -3062,9 +3067,7 @@ function areaActs(k,R){return areaPairs(k,S.answers.arch||{},S.profile||{}).pair
 function board(name,all,areas,demo,plan,bud){const now=demo?new Date("2026-11-24T12:00:00"):new Date(),day=now.toLocaleDateString("en-US",{weekday:"long"}),date=now.toLocaleDateString("en-US",{day:"numeric",month:"long"});
   if(!demo)return `${S.path&&PATHS[S.path]?`<a class="ppl-a pth-sug pth-dash" href="#path-${S.path}"><span class="ppl-i">${PATHS[S.path].em}</span><b>Your ${PATHS[S.path].t.toLowerCase()} plan</b><i>→</i></a>`:""}
     <div class="ns-hero"><div class="ns-ringbox ns-ya"><div class="ns-hi"><h1 class="ns-youare">Hi ${esc(((S.profile||{}).first||(S.profile||{}).name||"there").split(" ")[0])}</h1><p>Here’s how hirable you are right now.</p></div>${ring(all,"hirable")}</div>
-    <div class="ns-right ns-areas"><p class="ns-lab">Your score, broken down <span>(based on expert research) · tap one to fix it</span></p>
-    <div class="ns-row">${areas.map((x,i)=>{const dn=S.stepsDone||{},left=areaPairs(x.k,S.answers.arch||{},S.profile||{}).pairs.filter(y=>!dn[y.fix.key]).length;
-      return `<a class="ns-c ns-btn" href="#area-${x.k}" style="animation-delay:${i*90}ms" aria-label="${esc(x.n)}: ${left?left+" to fix":"all good"}"><span class="nc-top"><b>${esc(x.n)}</b><span class="nc-pct">${x.pr}%</span></span>${(g=>`<ul class="ns-why">${g.length?g.map(t=>`<li>${esc(t)}</li>`).join(""):`<li class="ok">Looking strong</li>`}</ul>`)(areaPairs(x.k,S.answers.arch||{},S.profile||{}).pairs.filter(y=>!dn[y.fix.key]).slice(0,2).map(y=>gapShort(y.gap)))}<span class="nc-bar"><i style="width:${x.pr}%"></i></span><span class="nc-go" aria-hidden="true">${left?"→":"✓"}</span></a>`}).join("")}</div></div></div>
+    <div class="ns-right ns-areas"><h2 class="sech ns-gl">Your results at a glance</h2><div class="traits ns-traits">${areas.map(x=>{const d=DIMS.find(z=>z.k===x.k);return d?traitCard(d,S.answers.arch||{},x.pr,"#area-"+x.k):""}).join("")}</div></div></div>
     <div class="ns-mid ns-plan">${plan?planBlock(plan):""}</div>`;
   return `<div class="ns-left"><p class="ns-d"><b>${day}</b><span>${date}</span></p>
     <div class="ns-scorerow"><div class="ns-big">${all}<small>%</small></div>${bud||""}</div>
