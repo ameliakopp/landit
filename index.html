@@ -2649,7 +2649,7 @@ const QUIZ={
   career:{n:"02",title:"What should you go for?",short:"Career",qs:[
     {id:"k_track",kind:"combo",q:"First, what are you considering?",sub:"We’ll tailor everything to your path.",parts:trackParts(true)},
     {id:"k_self",kind:"combo",q:"First: how well do you know yourself?",parts:[
-      {id:"c_kgood",kind:"one",l:"Could you name your top 3 strengths right now?",opts:o(["none","Honestly, no"],["one","Maybe one"],["three","Yes, easily"])},
+      {id:"c_kgood",kind:"one",l:"An interviewer asks, “What are your top 3 strengths?” What happens?",opts:o(["none","I blank"],["one","I say something generic, like “hard worker”"],["three","I name 3 and have a real example for each"])},
       {id:"c_kenv",kind:"one",l:"Do you know what kind of team and workplace you do best in?",opts:o(["none","No idea"],["some","Some idea"],["yes","Yes"])},
       {id:"c_kwork",kind:"one",l:"How many different kinds of work have you tried? Jobs, clubs and projects all count.",opts:o(["0","0 or 1"],["2","2 or 3"],["4","4 or more"])}]},
     {id:"k_strong",kind:"combo",q:"What are you genuinely good at?",sub:"Not what sounds good. What’s true.",parts:[
@@ -2870,7 +2870,7 @@ function careerReport(a){const w=flatPairs(a),M=careerResult(w).map(x=>({...x,ti
   const self=selfKnow(a),improve=[];
   if(a.c_kwork==="0")improve.push("You’ve only tried one kind of work. You can’t know what you like until you test it.");
   if(a.c_kgood==="none")improve.push("You couldn’t name your strengths. Ask 3 people what you’re best at. Their answers will surprise you.");
-  else if(a.c_kgood==="one")improve.push("You could only name one strength. Ask 3 people what you’re best at.");
+  else if(a.c_kgood==="one")improve.push("Your strengths sound generic. Pick 3 and tie each to a real example. Ask 3 people what you’re best at.");
   {const r=Object.keys(w).filter(k=>/^r_/.test(k)).map(k=>w[k]);if(r.length&&r.filter(v=>v==="maybe").length/r.length>.4)improve.push("Lots of “maybe” answers. That means you need real exposure, not more thinking.")}
   if(a.c_kenv==="none")improve.push("You don’t know where you work best yet. Notice which classes and groups make you feel sharp.");
   const tried=new Set(a.q_tried||[]),untested=M.slice(0,3).filter(x=>!tried.has(x.d.id));
