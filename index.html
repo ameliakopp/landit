@@ -1735,6 +1735,22 @@ main.qz-body .qq{font-size:44px!important;line-height:1.04!important}
 .t1-bar i{display:block;height:100%;border-radius:8px;background:var(--blue)}
 .t1-s{margin:8px 0 0!important;font-size:14px!important;font-weight:400!important;text-align:left!important;color:var(--ink-soft)!important}
 .trait.t1,.trait.t1 h3{text-align:left!important}
+.glance .traits{display:grid;gap:16px}
+.tc{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px 24px 26px;text-align:left}
+.tc-n{margin:0;font-family:"Inter",sans-serif;font-weight:800;font-size:52px;line-height:1;letter-spacing:-.04em;color:var(--ink)}
+.tc-n small{font-size:22px;margin-left:4px;font-weight:700}
+.tc h3{margin:10px 0 18px;font-size:20px;text-align:left}
+.tc-bar{position:relative;display:block;height:10px;border-radius:10px;background:#ECEDF0}
+.tc-bar i{position:absolute;left:0;top:0;bottom:0;border-radius:10px;background:var(--blue)}
+.tc-bar em{position:absolute;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#fff;border:3px solid var(--blue);box-sizing:border-box}
+.tc-lab{display:flex;justify-content:space-between;margin-top:10px;font-size:14px;color:var(--ink-soft)}
+.tc-why{border-top:1px solid var(--line);margin-top:20px;padding-top:18px}
+.tc-why h4{margin:0 0 6px;font-size:17px;font-weight:700;color:var(--ink)}
+.tc-why p{margin:0;font-size:15px;line-height:1.5;color:var(--ink-soft)}
+@media (min-width:900px){.glance .traits{grid-template-columns:1fr 1fr}}
+.glance:not(.cg){background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
+.glance:not(.cg) .sech{margin-bottom:16px}
+.glance:not(.cg) .gl-go{margin-top:24px}
 </style>
 </head>
 <body>
@@ -2907,7 +2923,13 @@ const POLES={cla:["Clear","Unsure"],art:["Recruiter-ready","Needs polish"],str:[
 function traitBar(name,desc,v,L,Rt){v=Math.max(0,Math.min(100,Math.round(v)));
   return `<div class="trait t1"><div class="t1-h"><h3>${esc(name)}</h3><b>${v}%</b></div>
     <span class="t1-bar"><i style="width:${v}%"></i></span><p class="t1-s">${esc(v>=50?L:Rt)}</p></div>`}
-function archGlance(R,a){return `<section class="glance"><h2 class="sech">Your results at a glance</h2><div class="traits">${DIMS.map(d=>traitBar(dimName(d,a),d.q,R.dims[d.k],...POLES[d.k])).join("")}</div>
+function traitCard(d,a,v){v=Math.max(0,Math.min(100,Math.round(v)));const[L,Rt]=POLES[d.k],G=areaGaps(d.k,a,S.profile||{}),g=G.gaps[0],ok=!g||v>=75;
+  const head=ok?(G.wins[0]?gapShort(G.wins[0]):"A real strength"):gapShort(g),body=ok?(G.wins[0]&&G.wins[0]!==head?G.wins[0]:"You’re in good shape here. Keep it up while you fix the rest."):(G.why[0]?g.replace(/\.?$/,". ")+G.why[0]:g);
+  const bd=(body.match(/[^.!?]+[.!?]+/g)||[body]).slice(0,2).join("").trim();
+  return `<div class="tc"><p class="tc-n">${v}<small>%</small></p><h3>${esc(dimName(d,a))}</h3>
+    <span class="tc-bar"><i style="width:${v}%"></i><em style="left:${v}%"></em></span><div class="tc-lab"><span>${esc(Rt)}</span><span>${esc(L)}</span></div>
+    <div class="tc-why"><h4>${esc(head)}</h4><p>${esc(bd)}</p></div></div>`}
+function archGlance(R,a){return `<section class="glance"><h2 class="sech">Your results at a glance</h2><div class="traits">${DIMS.map(d=>traitCard(d,a,R.dims[d.k])).join("")}</div>
   <a class="btn t2btn gl-go" href="#me">See how to fix it →</a></section>`}
 function careerGlance(R){return `<section class="glance cg"><h2 class="sech">Your top matches</h2>${R.M.slice(0,4).map((x,i)=>`<div class="cg-r${i?"":" top"}"><span>${esc(x.d.t)}</span><b>${x.pct}%</b><i><em style="width:${x.pct}%"></em></i></div>`).join("")}</section>`}
 function vResArch(){const R=archR0();if(!R)return go("home"),"";const a=S.answers.arch,self=a.c_self!=null?+a.c_self:null,
