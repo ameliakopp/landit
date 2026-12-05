@@ -1968,6 +1968,11 @@ main.ns:not(.ns-whyp) .ns-plan{margin-top:72px}
 @media (min-width:700px){.ns-ya .ns-sc .ring{margin-right:0!important}.ns-ya .ns-sc{margin-right:clamp(40px,6vw,96px)}}
 .still .indfig img,.still .memefig,.still .memefig img,.still figure img{animation:none!important}
 .slide .slide-n b{font-weight:600!important}
+.tc-more{margin-top:16px}
+.tc-more span{display:block;font-size:13px;font-weight:600;color:var(--ink-soft);margin-bottom:6px}
+.tc-more ul{margin:0;padding:0;list-style:none;display:grid;gap:4px}
+.tc-more li{position:relative;padding-left:16px;font-size:15px;color:var(--ink)}
+.tc-more li::before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--blue)}
 </style>
 </head>
 <body>
@@ -3144,10 +3149,10 @@ function traitBar(name,desc,v,L,Rt){v=Math.max(0,Math.min(100,Math.round(v)));
     <span class="t1-bar"><i style="width:${v}%"></i></span><p class="t1-s">${esc(v>=50?L:Rt)}</p></div>`}
 function traitCard(d,a,v,href){v=Math.max(0,Math.min(100,Math.round(v)));const[L,Rt]=POLES[d.k],G=areaGaps(d.k,a,S.profile||{}),g=G.gaps[0],ok=!g||v>=75;
   const head=ok?(G.wins[0]?gapShort(G.wins[0]):"A real strength"):gapShort(g),body=ok?(G.wins[0]&&G.wins[0]!==head?G.wins[0]:"You’re in good shape here. Keep it up while you fix the rest."):(G.why[0]?g.replace(/\.?$/,". ")+G.why[0]:g);
-  const bd=(body.match(/[^.!?]+[.!?]+/g)||[body]).slice(0,href?1:2).join("").trim();
+  const bd=(body.match(/[^.!?]+[.!?]+/g)||[body]).slice(0,3).join("").trim(),more=ok?[]:[...new Set(G.gaps.slice(1).map(gapShort))].filter(x=>x!==head).slice(0,2);
   const T=href?"a":"div";return `<${T} class="tc${href?" tc-a":""}"${href?` href="${href}"`:""}><div class="tc-l"><p class="tc-n">${v}<small>%</small></p><h3>${esc(dimName(d,a))}</h3>
     <span class="tc-bar"><i style="width:${v}%"></i><em style="left:${v}%"></em></span><div class="tc-lab"><span>${esc(Rt)}</span><span>${esc(L)}</span></div></div>
-    <div class="tc-why"><h4>${esc(head)}</h4><p>${esc(bd)}</p>${href?`<span class="tc-go">See how to fix it →</span>`:""}</div></${T}>`}
+    <div class="tc-why"><h4>${esc(head)}</h4><p>${esc(bd)}</p>${more.length?`<div class="tc-more"><span>Also holding you back</span><ul>${more.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:""}${href?`<span class="tc-go">See how to fix it →</span>`:""}</div></${T}>`}
 function archGlance(R,a){return `<section class="glance"><h2 class="sech">Your results at a glance</h2><div class="traits">${DIMS.map(d=>traitCard(d,a,R.dims[d.k])).join("")}</div>
   <a class="btn t2btn gl-go" href="#me">See how to fix it →</a></section>`}
 function careerGlance(R){return `<section class="glance cg"><h2 class="sech">Your top matches</h2>${R.M.slice(0,4).map((x,i)=>`<div class="cg-r${i?"":" top"}"><span>${esc(x.d.t)}</span><b>${x.pct}%</b><i><em style="width:${x.pct}%"></em></i></div>`).join("")}</section>`}
