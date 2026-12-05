@@ -1780,6 +1780,22 @@ a.chipc[href="#join"]:hover{border-color:var(--ink)!important}
 .ns-ya .ns-hi{flex:1 1 auto}
 .ns-ya .ring{margin-right:24px!important}
 .ns-ringbox.ns-ya{margin-top:28px!important}
+/* big score cards, one per screen */
+.glance:not(.cg){max-width:1100px!important;margin:0 auto!important}
+.glance .traits{grid-template-columns:1fr!important;gap:24px!important}
+.tc{display:grid;grid-template-columns:1fr;gap:28px;align-items:center;min-height:min(78vh,640px);padding:40px 28px!important;border-radius:20px!important}
+.tc-n{font-size:clamp(96px,22vw,160px)!important;letter-spacing:-.05em!important}
+.tc-n small{font-size:.3em!important}
+.tc h3{font-size:clamp(26px,6vw,36px)!important;margin:8px 0 28px!important;letter-spacing:-.02em}
+.tc-bar{height:12px!important}
+.tc-bar em{width:22px!important;height:22px!important;margin:-11px 0 0 -11px!important}
+.tc-lab{font-size:15px!important}
+.tc-why{border-top:1px solid var(--line);margin:0!important;padding-top:28px!important}
+.tc-why h4{font-size:clamp(22px,5vw,30px)!important;letter-spacing:-.02em;margin-bottom:14px!important;line-height:1.15}
+.tc-why p{font-size:clamp(17px,4.2vw,20px)!important;line-height:1.55!important}
+@media (min-width:900px){.tc{grid-template-columns:1fr 1fr;gap:72px;padding:56px 64px!important}
+.tc-why{border-top:0!important;border-left:1px solid var(--line);padding:8px 0 8px 64px!important}}
+@media (min-width:900px){.tc-why h4{font-size:36px!important}.tc-why p{font-size:22px!important}.tc h3{font-size:40px!important}.tc-lab{font-size:16px!important}}
 </style>
 </head>
 <body>
@@ -2954,9 +2970,9 @@ function traitBar(name,desc,v,L,Rt){v=Math.max(0,Math.min(100,Math.round(v)));
     <span class="t1-bar"><i style="width:${v}%"></i></span><p class="t1-s">${esc(v>=50?L:Rt)}</p></div>`}
 function traitCard(d,a,v){v=Math.max(0,Math.min(100,Math.round(v)));const[L,Rt]=POLES[d.k],G=areaGaps(d.k,a,S.profile||{}),g=G.gaps[0],ok=!g||v>=75;
   const head=ok?(G.wins[0]?gapShort(G.wins[0]):"A real strength"):gapShort(g),body=ok?(G.wins[0]&&G.wins[0]!==head?G.wins[0]:"You’re in good shape here. Keep it up while you fix the rest."):(G.why[0]?g.replace(/\.?$/,". ")+G.why[0]:g);
-  const bd=(body.match(/[^.!?]+[.!?]+/g)||[body]).slice(0,2).join("").trim();
-  return `<div class="tc"><p class="tc-n">${v}<small>%</small></p><h3>${esc(dimName(d,a))}</h3>
-    <span class="tc-bar"><i style="width:${v}%"></i><em style="left:${v}%"></em></span><div class="tc-lab"><span>${esc(Rt)}</span><span>${esc(L)}</span></div>
+  const bd=(body.match(/[^.!?]+[.!?]+/g)||[body]).slice(0,3).join("").trim();
+  return `<div class="tc"><div class="tc-l"><p class="tc-n">${v}<small>%</small></p><h3>${esc(dimName(d,a))}</h3>
+    <span class="tc-bar"><i style="width:${v}%"></i><em style="left:${v}%"></em></span><div class="tc-lab"><span>${esc(Rt)}</span><span>${esc(L)}</span></div></div>
     <div class="tc-why"><h4>${esc(head)}</h4><p>${esc(bd)}</p></div></div>`}
 function archGlance(R,a){return `<section class="glance"><h2 class="sech">Your results at a glance</h2><div class="traits">${DIMS.map(d=>traitCard(d,a,R.dims[d.k])).join("")}</div>
   <a class="btn t2btn gl-go" href="#me">See how to fix it →</a></section>`}
@@ -2968,8 +2984,8 @@ function vResArch(){const R=archR0();if(!R)return go("home"),"";const a=S.answer
     <figure class="memefig big t2-fig"><img src="${isrc(SM[0])}" alt="${esc(IMG[SM[0]])}"></figure>
     <h1 class="gap-top">${H}</h1>
     ${self!=null?`<div class="gap"><div><span>You think</span><b>${self}<small>%</small></b></div><div class="gap-mid">→</div><div class="real"><span>Reality</span><b>${R.score}<small>%</small></b></div></div>`:`${ring(R.score,"hirable")}`}
-    <a class="btn t2btn" href="#me">See why →</a>
-  </main>`)}
+    <a class="btn t2btn" href="#glance" onclick="event.preventDefault();document.getElementById('glance').scrollIntoView({behavior:'smooth'})">See why ↓</a>
+  </main><div id="glance" class="gl-wrap">${archGlance(R,a)}</div>`)}
 const VCOL={y:"#0D0E14",a:"#0D0E14",n:"#0D0E14",x:"#0D0E14"};
 function dotbar(v,n){n=n||34;const on=Math.round(n*v/100),c=["#0D0E14"];return `<div class="dbar">${Array.from({length:n},(_,i)=>`<i style="${i<on?`background:${c[Math.min(c.length-1,Math.floor(i/n*c.length))]}`:""}"${i===on-1?' class="me"':""}></i>`).join("")}</div>`}
 function donut(v,c){const r=15,C=2*Math.PI*r;return `<svg class="dn" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="${r}" fill="none" stroke="rgba(13,14,20,.08)" stroke-width="5"/><circle cx="20" cy="20" r="${r}" fill="none" stroke="${VCOL[c]}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${(C*v/100).toFixed(1)} ${C.toFixed(1)}"${v?"":" opacity=\"0\""} transform="rotate(-90 20 20)"/></svg>`}
