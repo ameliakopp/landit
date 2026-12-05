@@ -1460,6 +1460,13 @@ main.qz-body .memefig{width:min(100%,380px)}main.qz-body .memefig img{height:cla
   .qz-pick{display:block;margin:0 0 22px;font-size:22px;font-weight:600;letter-spacing:-.01em;color:var(--ink,#15261F)}
   .qz-r .part:first-of-type .plabel{margin-top:0}
   body:has(.qz-body) .qfoot .in{max-width:1180px}}
+@media (min-width:900px){
+  main.t2-split{display:grid!important;grid-template-columns:1.25fr .75fr;grid-template-areas:"h f" "g f" "b f";column-gap:56px;row-gap:0;align-content:center;min-height:calc(100vh - 140px);align-items:start;justify-items:start;text-align:left;padding-top:40px!important;max-width:1180px!important}
+  main.t2-split>h1{grid-area:h;margin:0 0 44px!important}
+  main.t2-split>.gap,main.t2-split>.ring,main.t2-split>div:not(.t2-fig){grid-area:g;justify-self:start}
+  main.t2-split>.t2btn{grid-area:b}
+  main.t2-split>.t2-fig{grid-area:f;align-self:center;justify-self:end;margin:0!important;width:min(100%,440px)!important}
+  main.t2-split>.t2-fig img{height:auto!important;aspect-ratio:auto}}
 </style>
 </head>
 <body>
@@ -2629,8 +2636,8 @@ function archR0(){const a=S.answers.arch;if(!a)return null;const R=readiness(a);
 function vResArch(){const R=archR0();if(!R)return go("home"),"";const a=S.answers.arch,self=a.c_self!=null?+a.c_self:null,
   H=R.score<65?"You’re not ready<br>to apply.":"You’re ready<br>to apply.";
   const SM=scoreMeme(R.score);
-  return shell(`<main class="screen center truth2 anim-in dsk-score">
-    <figure class="memefig big"><img src="${isrc(SM[0])}" alt="${esc(IMG[SM[0]])}"></figure>
+  return shell(`<main class="screen center truth2 anim-in dsk-score t2-split">
+    <figure class="memefig big t2-fig"><img src="${isrc(SM[0])}" alt="${esc(IMG[SM[0]])}"></figure>
     <h1 class="gap-top">${H}</h1>
     ${self!=null?`<div class="gap"><div><span>You think</span><b>${self}<small>%</small></b></div><div class="gap-mid">→</div><div class="real"><span>Reality</span><b>${R.score}<small>%</small></b></div></div>`:`${ring(R.score,"hirable")}`}
     <a class="btn t2btn" href="#me">See why →</a>
