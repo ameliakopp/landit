@@ -1662,6 +1662,7 @@ function readiness(a){a=liNorm(a);const P={cla:[],art:[],net:[],str:[]},add=(k,v
   add("str",m({all:0,tweak:1,narrow:2,people:3},a.c_month));add("str",m({cold:0,fair:1.5,ref:3,none:1},a.c_how));add("str",a.c_apps&&a.c_apps!=="0"?m({"0":0,"1":2,"3":3,wait:1},a.c_reply):null);
   add("str",a.c_why!=null?whyScore(a.c_why):null);
   if(isIntl(a)){add("str",m({yes:3,no:0,unsure:.5},a.c_sponsorq));add("str",m({yes:3,some:1.5,no:0},a.c_sponsor));add("str",m({yes:3,some:1.5,no:0},a.c_auth))}
+  if(isTrack(a))trackScore(a,add);
   const dims={};DIMS.forEach(({k})=>dims[k]=P[k].length?Math.round(100*P[k].reduce((s,x)=>s+x,0)/(3*P[k].length)):0);
   const score=clamp(Math.round(DIMS.reduce((s,{k})=>s+dims[k]*DIM_W[k],0)),3,99);
   const mass=a.c_month==="all"||a.c_targets==="any"||(a.c_month==="tweak"&&manyApps(a));
@@ -1907,10 +1908,110 @@ function qMatches(w,n){const all=DIRS.map(d=>{const r=qScore(w,d),hit=d.tags.fil
 
 /* ---------- quizzes ---------- */
 const o=(...xs)=>xs.map(x=>({v:x[0],l:x[1]}));
+/* ---------- career tracks: med, law, fellowships, grad school (built into both quizzes) ---------- */
+const TRACK_OPTS=[["job","An internship or job"],["med","Medical school or health"],["law","Law school or legal"],["fellow","A fellowship or scholarship"],["grad","Grad school (master’s or PhD)"]];
+const LETTERS=o(["0","None yet"],["1","One"],["2","Two or more"]),CYCLE=o(["now","This cycle"],["next","Next year"],["later","2+ years out"]),TEST=o(["none","Haven’t started"],["prep","Studying now"],["done","Taken it"]);
+const TRACKS={
+ med:{t:"medicine",path:"med",
+  subs:[["clinical","Clinical (MD, DO, PA, nursing)"],["research","Research positions (lab or clinical research)"],["rotation","Rotational or gap-year programs (scribe, CRC, post-bacc)"]],
+  decide:[["clinical","Being with patients"],["research","Running experiments and studies"],["rotation","Trying different areas before committing"]],
+  parts:[{id:"m_test",kind:"one",l:a=>a.c_sub==="clinical"||a.d_sub==="clinical"?"MCAT (or GRE for PA)?":"Any test you need (MCAT, GRE)?",opts:TEST},
+   {id:"m_clin",kind:"one",l:"Clinical or patient hours so far?",opts:o(["0","None"],["lt100","Under 100"],["100","100–500"],["500","500+"])},
+   {id:"m_res",kind:"one",l:"Research experience?",opts:o(["none","None"],["some","A semester or summer"],["lots","A year or more"])},
+   {id:"m_letters",kind:"one",l:"Professors or doctors who’d write you a letter?",opts:LETTERS},
+   {id:"m_cycle",kind:"one",l:"When are you applying?",opts:CYCLE}]},
+ law:{t:"law",path:"law",
+  subs:[["corp","Corporate or big law"],["public","Public interest or government"],["policy","Policy, judicial or advocacy"]],
+  decide:[["corp","Big deals and companies"],["public","Helping people who need it"],["policy","Changing rules and laws"]],
+  parts:[{id:"l_test",kind:"one",l:"LSAT?",opts:TEST},
+   {id:"l_exp",kind:"one",l:"Legal experience?",opts:o(["none","None yet"],["vol","Volunteering or mock trial"],["intern","Legal internship or job"])},
+   {id:"l_letters",kind:"one",l:"Professors who’d write you a letter?",opts:LETTERS},
+   {id:"l_cycle",kind:"one",l:"When are you applying?",opts:CYCLE}]},
+ fellow:{t:"fellowships",path:"fellow",
+  subs:[["research","Research (Fulbright research, NSF…)"],["service","Public service and policy (Scoville, Carnegie…)"],["intl","Study or teach abroad (Fulbright, Rhodes, Marshall…)"],["impact","Social impact and startups (Echoing Green…)"]],
+  decide:[["research","Researching a big question"],["service","Working in government or policy"],["intl","Living and working abroad"],["impact","Starting something new"]],
+  parts:[{id:"f_list",kind:"one",l:"Have you picked 1–3 specific fellowships?",opts:o(["yes","Yes"],["some","Still looking"],["no","Not yet"])},
+   {id:"f_draft",kind:"one",l:"Personal statement or proposal?",opts:o(["none","Not started"],["draft","Rough draft"],["done","Reviewed draft"])},
+   {id:"f_letters",kind:"one",l:"People who’d write you a strong letter?",opts:LETTERS},
+   {id:"f_endorse",kind:"one",l:"Do you know if it needs your school’s endorsement, and the internal deadline?",opts:o(["yes","Yes, I know"],["unsure","Not sure"],["no","Didn’t know that was a thing"])}]},
+ grad:{t:"grad school",path:"grad",
+  subs:[["masters","Master’s"],["phd","PhD"],["prof","Professional (MBA, MPP, MPH…)"]],
+  decide:[["masters","Getting skills for a job, faster"],["phd","Doing original research for years"],["prof","Leading teams or organizations"]],
+  parts:[{id:"g_test",kind:"one",l:"GRE or GMAT?",opts:o(["none","Haven’t started"],["prep","Studying now"],["done","Taken it"],["na","Not required"])},
+   {id:"g_list",kind:"one",l:"Programs picked?",opts:o(["yes","3 or more"],["some","1 or 2"],["no","Not yet"])},
+   {id:"g_res",kind:"one",when:a=>trackSub(a)==="phd",l:"Research experience?",opts:o(["none","None"],["some","A semester or summer"],["lots","A year or more"])},
+   {id:"g_letters",kind:"one",l:"Professors who’d write you a letter?",opts:LETTERS}]}};
+const isTrack=a=>!!a&&!!TRACKS[a.c_track];
+const trackSub=a=>a&&(a.c_sub&&a.c_sub!=="unsure"?a.c_sub:a.d_sub)||null;
+const subLabel=a=>{const T=TRACKS[a.c_track],s=trackSub(a);return T&&s?(T.subs.find(x=>x[0]===s)||[])[1]||"":""};
+const SUB_NAME={clinical:"clinical medicine",research:"research",rotation:"a gap-year program",corp:"corporate law",public:"public interest law",policy:"policy and advocacy law",service:"public service fellowships",intl:"international fellowships",impact:"social impact fellowships",masters:"a master’s",phd:"a PhD",prof:"a professional degree"};
+const subShort=a=>{const s=trackSub(a);if(!s)return"";if(a.c_track==="fellow"&&s==="research")return"research fellowships";if(a.c_track==="med"&&s==="research")return"medical research";return SUB_NAME[s]||subLabel(a).replace(/\s*\(.*\)$/,"")};
+const lcw=t=>String(t||"").split(" ").map(w=>/^[A-Z][a-z’']+$/.test(w)?w.toLowerCase():w).join(" ");
+const TRACK_KEYS=/^(c_track|c_sub|d_sub|[mlfg]_[a-z]+)$/;
+/* track parts for a quiz screen: pick a track, then a specific category, then its details */
+function trackParts(career){
+  const P=[{id:"c_track",kind:"one",l:career?"What are you considering?":"What are you applying for?",opts:career?o(["job","Not sure yet, show me options"],...TRACK_OPTS.slice(1)):o(...TRACK_OPTS)},
+   {id:"c_sub",kind:"one",when:isTrack,l:a=>`Which kind of ${TRACKS[a.c_track].t}?`,opts:a=>[...TRACKS[a.c_track].subs.map(([v,l])=>({v,l})),{v:"unsure",l:"Not sure yet"}]},
+   {id:"d_sub",kind:"one",when:a=>isTrack(a)&&a.c_sub==="unsure",l:"Which sounds most like you?",opts:a=>TRACKS[a.c_track].decide.map(([v,l])=>({v,l}))}];
+  Object.entries(TRACKS).forEach(([t,T])=>T.parts.forEach(x=>P.push({...x,when:a=>a.c_track===t&&!!trackSub(a)&&(!x.when||x.when(a))})));
+  return P}
+const TRACK_ICON={med:"🩺",law:"⚖️",fellow:"🌍",grad:"🎓"};
+const DIM_TRACK={cla:"Clarity on your path",art:"Experience and materials",str:"Application plan",net:"Letters and mentors"};
+const dimName=(d,a)=>isTrack(a)?DIM_TRACK[d.k]:d.n;
+/* readiness points for a track */
+function trackScore(a,add){const m=(map,v)=>v==null?null:map[v],t=a.c_track;
+  add("cla",a.c_sub&&a.c_sub!=="unsure"?3:a.d_sub?1.5:0);
+  if(t==="med"){add("art",m({none:0,prep:1.5,done:3},a.m_test));add("art",m({"0":0,lt100:1,"100":2,"500":3},a.m_clin));add("art",m({none:trackSub(a)==="research"?0:1,some:2,lots:3},a.m_res));add("net",m({"0":0,"1":1.5,"2":3},a.m_letters));add("str",m({now:a.m_test==="done"?3:1,next:2.5,later:3},a.m_cycle))}
+  if(t==="law"){add("art",m({none:0,prep:1.5,done:3},a.l_test));add("art",m({none:0,vol:1.5,intern:3},a.l_exp));add("net",m({"0":0,"1":1.5,"2":3},a.l_letters));add("str",m({now:a.l_test==="done"?3:1,next:2.5,later:3},a.l_cycle))}
+  if(t==="fellow"){add("str",m({yes:3,some:1.5,no:0},a.f_list));add("art",m({none:0,draft:1.5,done:3},a.f_draft));add("net",m({"0":0,"1":1.5,"2":3},a.f_letters));add("str",m({yes:3,unsure:1,no:0},a.f_endorse))}
+  if(t==="grad"){add("art",m({none:0,prep:1.5,done:3,na:3},a.g_test));add("str",m({yes:3,some:1.5,no:0},a.g_list));add("art",m({none:0,some:2,lots:3},a.g_res));add("net",m({"0":0,"1":1.5,"2":3},a.g_letters))}}
+/* gaps + fixes for a track (cla and str fully; art and net add to the resume/networking checks) */
+function trackGaps(k,a,g,w){const t=a.c_track,s=trackSub(a),T=TRACKS[t],sl=lcw(subShort(a)),lt=a.m_letters||a.l_letters||a.f_letters||a.g_letters;
+  if(k==="cla"){if(!s)g(`You haven’t picked which kind of ${T.t} yet.`,"Programs and committees want a clear direction.",[`Talk to 2 people in ${T.t}: one in each area you’re torn between`,"Ask what their week looks like."]);else if(a.c_sub==="unsure")g(`You’re leaning toward ${sl}, but not sure yet.`,"Test it before you commit time and money.",[`Shadow or talk to someone in ${sl}`,"One real conversation beats a month of guessing."]);else w(`Focused on ${sl}`);
+    if(a.c_why!=null&&whyScore(a.c_why)<1.5)g(`Your “why ${T.t}” answer is generic.`,"This is the heart of your personal statement.",["Write one story that shows why","Something you did, saw or built."])}
+  if(k==="art"){
+    if(t==="med"){if(a.m_test==="none")g("You haven’t started the MCAT.","Most schools require it. Plan 3–6 months of prep.",["Take a free practice MCAT","See where you stand, then pick a test date."]);else if(a.m_test==="done")w("Test taken");
+      if(a.m_clin==="0"||a.m_clin==="lt100")g("Not much clinical experience yet.","Schools expect real patient contact before you apply.",["Start a weekly clinical role","Scribe, EMT, hospice or clinic volunteering."]);else if(a.m_clin)w("Solid clinical hours");
+      if(s==="research"&&a.m_res==="none")g("No research experience yet.","Research roles want lab or study experience.",["Email 3 professors about their lab","Ask to help with an ongoing project."])}
+    if(t==="law"){if(a.l_test==="none")g("You haven’t started the LSAT.","It’s the biggest factor in admissions with your GPA.",["Take a free practice LSAT","Then plan 3+ months of prep."]);else if(a.l_test==="done")w("LSAT taken");
+      if(a.l_exp==="none")g("No legal experience yet.","It shows you know what lawyers actually do.",["Shadow a lawyer or join mock trial","Or volunteer at a legal aid clinic."])}
+    if(t==="fellow"){if(a.f_draft==="none")g("Your statement isn’t started.","Fellowship applications take 3–6 months to put together.",["Write a messy first draft this week","Then ask your fellowships office to read it."]);else if(a.f_draft==="done")w("Statement reviewed")}
+    if(t==="grad"){if(a.g_test==="none")g("You haven’t started the GRE or GMAT.","Check if your programs require it, then plan prep.",["Check each program’s test policy","Take a practice test if needed."]);if(s==="phd"&&a.g_res==="none")g("No research experience yet.","PhD programs look for it first.",["Join a professor’s research project","Even one semester counts."])}}
+  if(k==="str"){const cyc=a.m_cycle||a.l_cycle,test=a.m_test||a.l_test;
+    if(cyc==="now"&&test&&test!=="done")g("You’re applying this cycle without your test done.","That’s a tight timeline. Consider next cycle.",["Map out test date to application deadline","Work backwards from the deadline."]);else if(cyc)w("Timeline set");
+    if(a.f_list==="no"||a.g_list==="no")g(t==="fellow"?"You haven’t picked your fellowships.":"You haven’t picked your programs.","A short, specific list makes everything else easier.",[t==="fellow"?"Pick 1–3 fellowships and note deadlines":"Pick 3–6 programs and note deadlines","Use your school’s office to narrow it."]);
+    if(a.f_endorse==="no"||a.f_endorse==="unsure")g("You might miss your school’s internal deadline.","Many fellowships need a school endorsement weeks before the real deadline.",["Meet your school’s fellowships office","Ask about endorsement and internal deadlines."]);
+    if(a.c_why!=null&&whyScore(a.c_why)>=1.5)w("Clear reason why")}
+  if(k==="net"){if(lt==="0")g("Nobody lined up to write you a letter.","Letters are required, and strong ones take time.",["Go to office hours with 2 professors","Let them get to know your work first."]);else if(lt==="1")g("Only one letter writer so far.","Most applications need two or three.",["Ask one more professor or supervisor","Give them your resume and deadline."]);else if(lt)w("Letter writers lined up")}}
+/* the realistic plan for each track */
+function trackPlan(a){const t=a.c_track,s=trackSub(a),sl=lcw(subShort(a)),lt=a.m_letters||a.l_letters||a.f_letters||a.g_letters,tst=a.m_test||a.l_test||a.g_test;
+  const P={med:[["Get clear",`Commit to ${sl||"clinical, research or a gap-year program"}.`,14,!!s&&a.c_sub!=="unsure"],["Build experience","Clinical hours or research, every week.",90,a.m_clin==="500"||a.m_clin==="100"],["Test and letters","MCAT plus 2–3 strong letters.",120,a.m_test==="done"&&a.m_letters==="2"],["Apply","AMCAS opens in May.",30,false]],
+   law:[["Get clear",`Commit to ${sl||"an area of law"}.`,14,!!s&&a.c_sub!=="unsure"],["Get legal experience","Shadow, intern or join mock trial.",60,a.l_exp==="intern"],["LSAT and letters","LSAT plus 2 faculty letters.",120,a.l_test==="done"&&a.l_letters==="2"],["Apply","Submit by Thanksgiving. Admissions are rolling.",30,false]],
+   fellow:[["Get clear",`Commit to ${sl||"a type of fellowship"}.`,14,!!s&&a.c_sub!=="unsure"],["Pick 1–3 fellowships","Note deadlines and endorsement rules.",14,a.f_list==="yes"],["Statement and letters","Draft, get feedback, line up letters.",60,a.f_draft==="done"&&a.f_letters==="2"],["Apply","Submit, then prep for interviews.",14,false]],
+   grad:[["Get clear",`Commit to ${sl||"a master’s, PhD or professional degree"}.`,14,!!s&&a.c_sub!=="unsure"],["Pick programs","3–6 programs, with deadlines.",21,a.g_list==="yes"],["Tests and letters","GRE/GMAT if needed, 2–3 letters.",90,(tst==="done"||tst==="na")&&a.g_letters==="2"],["Apply","Statements, transcripts, submit.",30,false]]}[t];
+  return P.map(([t2,d,days,done],i)=>({t:t2,d,days,done,k:["cla","art","net","str"][i]}))}
+/* career-quiz result for a track */
+function vResTrack(a){const T=TRACKS[a.c_track],s=trackSub(a),sl=subShort(a),PA=PATHS[T.path],why=[];
+  if(a.c_sub==="unsure"&&a.d_sub)why.push(`You picked “${(T.decide.find(x=>x[0]===a.d_sub)||[])[1]}”`);
+  T.parts.forEach(x=>{const v=a[x.id];if(v==null||(x.when&&!x.when(a)))return;const op=x.opts.find(y=>y.v===v);if(op)why.push(`${typeof x.l==="function"?x.l(a):x.l} ${op.l}`)});
+  return shell(`<main class="screen anim-in crx cr1">
+    <div class="cr-top">${cPager(1)}<button class="txt cr-retake" data-act="begin" data-k="career">Retake quiz</button></div>
+    <div class="cr-hero"><div class="cr-txt"><p class="kick" style="text-align:center;margin-top:8px">Your path</p>
+    <h1 class="gap-top" style="margin-top:6px">${s?`You’re on the<br>${esc(lcw(subLabel(a).replace(/\s*\(.*\)$/,"")))} track.`:`You’re heading<br>into ${esc(T.t)}.`}</h1></div>
+    <span class="pth-em big" style="font-size:96px">${TRACK_ICON[a.c_track]}</span></div>
+    <div class="cr-cols">
+      <section class="cr-sec cr-side"><h2 class="sech">What you told us</h2><div class="whycard">${why.slice(0,5).map(t=>`<div class="swi"><i class="ok">✓</i><div><b>${esc(t)}</b></div></div>`).join("")||`<p class="sub">${esc(PA.d)}</p>`}</div>
+        <p class="cr-also">What they look for: ${PA.look.slice(0,4).map(esc).join(" · ")}</p></section>
+      <section class="cr-sec cr-next"><h2 class="sech">Your next step</h2>
+        <div class="nextcard"><p>See how ready you are for ${esc(s?lcw(sl):T.t)}. Under 5 minutes.</p>
+        <button class="btn" data-act="trackgo">See how ready I am →</button></div>
+        <a class="ppl-a pth-sug" href="#path-${T.path}"><span class="ppl-i">${TRACK_ICON[a.c_track]}</span><b>See the full ${esc(T.t)} plan</b><i>→</i></a></section>
+    </div></main>`,{tabs:"me"})}
 const STAGES=[["early","First or second year"],["junior","Third year"],["senior","Final year"],["grad","Graduated recently"]];
 const QUIZ={
   arch:{n:"01",title:"Where do you actually stand?",short:"Readiness",qs:[
-    {id:"q_self",sec:"Gut check",kind:"combo",q:"How ready are you to land an internship right now?",parts:[{id:"c_self",kind:"slider"}],
+    {id:"q_track",sec:"What you want",kind:"combo",q:"First, what are you going for?",parts:trackParts(false)},
+    {id:"q_self",sec:"Gut check",kind:"combo",q:a=>isTrack(a)?`How ready are you to apply for ${lcw(subShort(a))||TRACKS[a.c_track].t}?`:"How ready are you to land an internship right now?",parts:[{id:"c_self",kind:"slider"}],
       react:a=>+a.c_self>=60?"Noted. Let’s see if the answers agree.":"Noted. Let’s see where you really are."},
     {id:"q_target",sec:"What you want",kind:"combo",q:"What are you going for?",sub:a=>{const x=((S.profile||{}).experience||[])[0];return x&&x.title?`Your resume says ${x.title}${x.company?" at "+x.company:""}.`:""},parts:[
       {id:"c_mode",kind:"one",l:"Pick one",opts:o(["spec","A specific internship"],["type","A type of role"])},
@@ -1926,7 +2027,7 @@ const QUIZ={
       {id:"c_resfile",kind:"file",doc:"resume",l:a=>a.c_mode==="spec"?`The resume you’d send to ${coName(a)}`:"Your resume",none:"I don’t have one yet"},
       {id:"c_covfile",kind:"file",doc:"cover",when:a=>a.c_mode==="spec",l:a=>`Your cover letter for ${coName(a)}`,none:"No cover letter for this one"},
       {id:"c_exp",kind:"one",l:"Have you done anything related to the role you want?",when:a=>a.c_resfile!=null&&!(S.profile&&S.profile.resumeStats),opts:o(["none","Nothing yet"],["class","Class projects"],["club","Club or part-time job"],["real","Internship in it"])}]},
-    {id:"q_why",sec:"How you apply",kind:"combo",q:"Quick test. Why this role?",sub:"Answer like it’s a real interview. Two sentences.",parts:[
+    {id:"q_why",sec:"How you apply",kind:"combo",q:a=>isTrack(a)?`Quick test. Why ${lcw(subShort(a))||TRACKS[a.c_track].t}?`:"Quick test. Why this role?",sub:"Answer like it’s a real interview. Two sentences.",parts:[
       {id:"c_why",kind:"text",ph:"e.g. I ran our club’s Instagram and grew it 3x, and I loved testing what made people stop scrolling. That’s brand work."}],
       react:a=>{const n=whyScore(a.c_why);return n>=2.5?"Strong answer. Specific and real.":n>=1.5?"Decent. Add one thing you actually did.":"Interviewers hear this a lot. We’ll fix it."}},
     {id:"q_real",sec:"What you want",kind:"combo",q:a=>`How well do you know ${targetDir(a)?targetDir(a).t.toLowerCase():"this job"}?`,parts:[
@@ -1959,13 +2060,14 @@ const QUIZ={
     {id:"q_net",sec:"Your people",kind:"combo",q:"Who’s in your corner?",parts:[
       {id:"c_people",kind:"one",l:"People in your target field you’ve talked to in 3 months",opts:o(["0","Zero"],["1","1–2"],["3","3–5"],["6","6+"])},
       {id:"c_chat",kind:"one",l:"Coffee chats you’ve ever had",opts:o(["never","Never"],["once","One"],["few","A few"],["lots","Lots"])},
-      {id:"c_ref",kind:"one",l:"Anyone who’d refer you at a company you want?",opts:o(["none","No one"],["maybe","Maybe"],["yes","Yes"])}]},
+      {id:"c_ref",kind:"one",when:a=>!isTrack(a),l:"Anyone who’d refer you at a company you want?",opts:o(["none","No one"],["maybe","Maybe"],["yes","Yes"])}]},
     {id:"q_li",sec:"Your LinkedIn",kind:"combo",q:"How’s your LinkedIn?",parts:[
       {id:"c_lilink",kind:"url",none:"I don’t have LinkedIn",l:"Paste your LinkedIn profile link",ph:"linkedin.com/in/your-name"},
       {id:"c_lihead",kind:"one",when:a=>liHas(a),l:"What does your headline say?",opts:o(["student","Just “Student at…”"],["kinda","Sort of what I want"],["yes","Exactly the role I want"])},
       {id:"c_liprof",kind:"one",when:a=>liHas(a),l:"Do you have a photo and an About section?",opts:o(["both","Both"],["one","One of them"],["neither","Neither"])}]},
   ]},
   career:{n:"02",title:"What should you go for?",short:"Career",qs:[
+    {id:"k_track",kind:"combo",q:"First, what are you considering?",sub:"We’ll tailor everything to your path.",parts:trackParts(true)},
     {id:"k_self",kind:"combo",q:"First: how well do you know yourself?",parts:[
       {id:"c_kgood",kind:"one",l:"Could you name your top 3 strengths right now?",opts:o(["none","Honestly, no"],["one","Maybe one"],["three","Yes, easily"])},
       {id:"c_kenv",kind:"one",l:"Do you know what kind of team and workplace you do best in?",opts:o(["none","No idea"],["some","Some idea"],["yes","Yes"])},
@@ -2016,7 +2118,11 @@ function careerResult(w){const sv=studentRia(w);const all=DIRS.map(d=>{const r=q
 function flatPairs(a){const w=Object.assign({},a);["pairs1","pairs2"].forEach(k=>Object.assign(w,a[k]||{}));["rate1","rate2","rate3"].forEach(k=>Object.entries(a[k]||{}).forEach(([t,v])=>w["r_"+t]=v));return w}
 
 let QZ=null;
-function startQuiz(k){S.draft[k]=S.draft[k]||{i:0,a:{},stack:[]};if(S.draft[k].i>=QUIZ[k].qs.length)S.draft[k]={i:0,a:{},stack:[]};save();go("q-"+k)}
+/* tracks skip the job-search screens */
+["q_target","q_real","q_co","q_where","q_visa","q_apps","q_li"].forEach(id=>{const q=QUIZ.arch.qs.find(x=>x.id===id);if(!q)return;const w=q.when;q.when=a=>!isTrack(a)&&(!w||w(a))});
+QUIZ.career.qs.forEach(q=>{if(q.id==="k_track")return;const w=q.when;q.when=a=>!isTrack(a)&&(!w||w(a))});
+function startQuiz(k){S.draft[k]=S.draft[k]||{i:0,a:{},stack:[]};if(S.draft[k].i>=QUIZ[k].qs.length)S.draft[k]={i:0,a:{},stack:[]};
+  {const src=k==="arch"?S.answers.career:S.answers.arch,d=S.draft[k];if(src&&isTrack(src)&&!d.a.c_track&&d.i===0)Object.keys(src).forEach(x=>{if(TRACK_KEYS.test(x))d.a[x]=src[x]})}save();go("q-"+k)}
 function qVisible(k,a){return QUIZ[k].qs.filter(q=>!q.when||q.when(a))}
 function partsOf(q,a){return (q.parts||[]).filter(x=>!x.when||x.when(a))}
 function shownParts(q,a){const ps=partsOf(q,a),out=[];for(const x of ps){out.push(x);if(!x.optional&&!hasAns(x,a[x.id]))break}return out}
@@ -2025,7 +2131,7 @@ function hasAns(q,v){if(q.kind==="url"&&!q.optional)return v==="none"||linkOk(v)
 function qNext(k){const d=S.draft[k],qs=QUIZ[k].qs;d.stack.push(d.i);let n=d.i+1;while(n<qs.length&&qs[n].when&&!qs[n].when(d.a))n++;const cs=qs[d.i].sec,ns=n<qs.length?qs[n].sec:null,left=new Set(qs.slice(n).filter(x=>!x.when||x.when(d.a)).map(x=>x.sec).filter(x=>DIMS.some(dd=>dd.n===x))).size;const qr=qs[d.i].react?qs[d.i].react(d.a):null,ms=cs&&ns&&cs!==ns&&DIMS.some(dd=>dd.n===cs)?`${cs} done. ${left?left+" to go.":"Last one."}`:null;d.react=qr&&ms?qr+" "+ms:(qr||ms);d.i=n;save();
   if(n>=qs.length)finishQuiz(k);else render();window.scrollTo(0,0)}
 function qBack(k){const d=S.draft[k];if(!d.stack.length){go(S.profile?"me":"home");return}d.i=d.stack.pop();d.react=null;save();render();window.scrollTo(0,0)}
-function finishQuiz(k){const a=S.draft[k].a;S.answers[k]=a;
+function finishQuiz(k){const a=S.draft[k].a;S.answers[k]=a;{const p=S.profile||(S.profile={});if(isTrack(a)){p.track=a.c_track;p.sub=trackSub(a)}else if(a.c_track==="job"&&k==="arch"){p.track=null;p.sub=null}}
   if(k==="arch"){const p=S.profile||(S.profile={});if(a.c_resfile==="none"){p.noResume=true}if(a.c_covfile==="none"){delete p.cover;delete p.coverText}if(p.name)p.first=p.name.split(" ")[0];p.done=true;const R=readiness(a);S.results.arch={score:R.score,stage:R.stage,dims:R.dims,at:new Date().toISOString().slice(0,10)};S.stepsDone={}}
   else{const m=careerResult(flatPairs(a));S.results.career={top:m.map(x=>({id:x.d.id,pct:x.pct,loves:x.loves,likes:x.likes,rb:x.rb})),at:new Date().toISOString().slice(0,10)}}
   UI.loadSteps=loadSteps(k,a);UI.said=saidQuotes(k,a);S.draft[k]={i:0,a:{},stack:[]};save();UI.loading=k;render();setTimeout(()=>{UI.loading=null;go("r-"+k)},Math.max(4,(UI.said||[]).length)*1500+900)}
@@ -2091,6 +2197,7 @@ function srcLink(k){const x=SRC[k];return !x?"":x[1]?`<a class="src" href="${x[1
    wins = short chips (2-5 words) */
 function areaGaps(k,a,p){a=liNorm(a||{});p=p||{};const G=[],Y=[],F=[],W=[],C=[],d=targetDir(a),an=analyzeResume(p),st=p.resumeStats,co=coName(a),fld=d?d.t.toLowerCase():"your field",r=roleText()||fld,q=(t,n)=>"“"+String(t||"").slice(0,n).trim()+(String(t||"").length>n?"…":"")+"”";
   const g=(t,y,f,c)=>{G.push(t);Y.push(y||"");F.push(f||null);C.push(c||null)},w=t=>W.push(t);
+  if(isTrack(a)){trackGaps(k,a,g,w);if(k==="cla"||k==="str")return{gaps:G,why:Y,fixes:F,wins:W,src:C}}
   if(k==="cla"){
     if(a.c_mode==="spec"){if(linkOk(a.c_link))w("A specific posting")}
     else{const n=lineScore(a["c_line"]);if(n>=2)w("Clear goal");else g("You can’t say what job you want yet.",`You wrote ${q(a["c_line"]||"nothing",50)}. If you can’t say it, a recruiter can’t picture you in it.`,["Write one line: “I want to do ___ at ___.”","Say it out loud until it sounds true."])}
@@ -2254,10 +2361,9 @@ function vHome(){const ra=S.results.arch,rc=S.results.career;
     <h1 class="t1 hook"><span class="fit"><span class="ln">How <b>hirable</b></span> <span class="ln">are you?</span></span></h1>
     <p class="t2 hook2">Let’s find out.</p>
     <div class="doors">
-      <button class="door main" data-act="begin" data-k="arch"><span><b>I have a role in mind</b></span><i>→</i></button>
-      <button class="door" data-act="begin" data-k="career"><span><b>I’m not sure yet</b></span><i>→</i></button>
+      <button class="door main" data-act="begin" data-k="arch"><span><b>I’m applying for a specific role</b></span><i>→</i></button>
+      <button class="door" data-act="begin" data-k="career"><span><b>I don’t know what role to apply for</b></span><i>→</i></button>
     </div>
-    <a class="txt alt-path" href="#paths">Not going the internship route? Grad, law, med school or fellowships →</a>
         <p class="tiny foot-note">A free tool for students</p>
   </main>`)}
 function vAbout(){return `<div class="aboutpg"><div class="ab-glow" aria-hidden="true"></div>
@@ -2447,7 +2553,7 @@ function intlBlock(){const a=S.answers.arch||{},p=S.profile||{},nyu=/\bNYU\b|New
 function vArea(k){const R=archR0(),d=DIMS.find(x=>x.k===k);if(!R||!d)return go("me"),"";const a=S.answers.arch,p=S.profile||{},v=R.dims[k],A=areaPairs(k,a,p);
   return shell(`<main class="screen anim-in ar">
     <a class="txt" href="#me" style="align-self:flex-start;padding-left:0">← Back</a>
-    <h1 class="stp-h ar-h" style="text-align:center;font-size:38px;margin:14px 0 4px">${esc(d.n)}</h1>
+    <h1 class="stp-h ar-h" style="text-align:center;font-size:38px;margin:14px 0 4px">${esc(dimName(d,a))}</h1>
     <div class="ar-sum"><div class="bk-v big">${v}<small>%</small></div><p>${esc(areaLine(k,v,A.pairs.length))}</p></div>
     <div class="bar2" style="margin-bottom:8px"><i style="width:${Math.max(3,v)}%"></i></div>
     <div class="ar-cols">
@@ -2510,12 +2616,15 @@ const GAP_SHORT=[[/would refer you|anyone would refer/,"No referral yet"],[/talk
   [/skills (section|list)|soft skills/,"Skills section needs work"],[/Cover letter|No cover letter/,"Cover letter needs work"],[/resume yet|didn’t get a resume/,"No resume yet"],[/tailored/,"Resume not tailored yet"],[/GPA/,"GPA under 3.0 listed"],[/High school/,"High school still listed"],[/street address/,"Full address listed"],
   [/say what job you want/,"Can’t name the role yet"],[/applying to everything/,"Applying to everything"],[/right direction/,"Unsure of your direction"],[/from someone who does it/,"Haven’t met anyone in the role"],[/normal day/,"Day-to-day still fuzzy"],
   [/skills you picked|which skills/,"Unsure which skills matter"],[/company you’d want|picked those companies/,"No clear target companies"],[/team at/,"Don’t know the team yet"],[/best work/,"Strengths not defined"],[/pays|pay guess/,"Pay expectations unclear"],[/when to start/,"Start date undecided"],[/searching for the wrong job title/,"Searching the wrong titles"]];
+GAP_SHORT.unshift([/write you a letter|letter writer/,"Letters not lined up"],[/MCAT/,"MCAT not started"],[/clinical experience/,"Need more clinical hours"],[/research experience/,"No research experience"],[/LSAT/,"LSAT not started"],[/legal experience/,"No legal experience"],
+  [/statement isn’t started/,"Statement not started"],[/GRE or GMAT/,"GRE/GMAT not started"],[/this cycle without your test/,"Timeline is too tight"],[/picked your (fellowships|programs)/,"No list picked yet"],[/internal deadline/,"Check school endorsement"],
+  [/haven’t picked which kind/,"Path not chosen yet"],[/leaning toward/,"Still deciding your path"],[/“why [^”]+” answer is generic/,"Your “why” is generic"]);
 function gapShort(t){const h=GAP_SHORT.find(([r])=>r.test(t));if(h)return h[1];t=String(t).replace(/\.$/,"");return t.length>36?t.slice(0,34).replace(/\s\S*$/,"")+"…":t}
 /* the realistic path: clarity first, then a specific job, a referral, a tailored resume, then apply */
 function realPlan(R){const a=S.answers.arch||{},p=S.profile||{},dn=S.stepsDone||{},role=roleText(),co=a.c_mode==="spec"?coName(a):"";
   const areaDone=k=>R.dims[k]>=75||(()=>{const P=areaPairs(k,a,p).pairs;return P.length>0&&P.every(x=>dn[x.fix.key])})();
   const cos=cosCount(a.c_cos3||"");
-  const st=[
+  const st=isTrack(a)?trackPlan(a):[
     {t:"Get clear",d:role?`Commit to one role: ${role}.`:"Pick one role you can name in a sentence.",days:14,done:areaDone("cla")||!!S.results.career,k:"cla"},
     {t:"Find 1–3 targets",d:co?`You have one: ${co}. Add 1–2 more.`:"1 to 3 real postings or companies. Not 50.",days:7,done:(a.c_mode==="spec"&&linkOk(a.c_link))||(cos>=1&&cos<=3),k:"str"},
     {t:"Network + referrals",d:"Talk to people there, then ask for a referral.",days:14,done:a.c_ref==="yes"||areaDone("net"),k:"net"},
@@ -2530,7 +2639,7 @@ function planBlock(P){const cur=P.st.findIndex(x=>!x.done);
     <ol class="tline tl2 tl3 tl4">${P.st.map((x,i)=>`<li class="${i===cur?"tl-now":""}${x.done?" tl-done":""}" title="${esc(x.d)}"><i class="tl-dot" aria-hidden="true">${x.done?"✓":i+1}</i><div><b>${esc(x.t)}</b><em>${x.done?"Done":i===cur?`Now → ${x.by}`:i===P.st.length-1?`Apply by ${x.by}`:x.by}</em>
       ${x.done?`<button class="tl-btn tl-undo" data-act="stage" data-i="${i}" data-v="0">Undo</button>`:i===cur?(i===0&&!S.results.career?`<button class="tl-btn tl-go" data-act="begin" data-k="career">Take the career diagnostic →</button>`:`<button class="tl-btn tl-go" data-act="stage" data-i="${i}" data-v="1">Mark as done ✓</button>`):`<span class="tl-lockic" aria-label="Locked"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>`}</div></li>`).join("")}</ol>`}
 function vSteps(){const R=archR0();if(!R)return go("home"),"";const dn=S.stepsDone||{},p=S.profile||{};
-  const areas=DIMS.map(d=>{const acts=areaActs(d.k,R),done=acts.filter(z=>dn[z.key]).length,v=R.dims[d.k];return{...d,pr:Math.round(v+(100-v)*(acts.length?done/acts.length:0))}}).sort((x,y)=>x.pr-y.pr);
+  const areas=DIMS.map(d=>{const acts=areaActs(d.k,R),done=acts.filter(z=>dn[z.key]).length,v=R.dims[d.k];return{...d,n:dimName(d,S.answers.arch),pr:Math.round(v+(100-v)*(acts.length?done/acts.length:0))}}).sort((x,y)=>x.pr-y.pr);
   const all=Math.round(areas.reduce((n,x)=>n+x.pr*DIM_W[x.k],0));
   return shell(`<main class="screen anim-in ns">${checkinBlock()}${board(p.first,all,areas,0,realPlan(R),buddy())}</main>`,{tabs:"me"})}
 function vMe(){return vSteps()}
@@ -2609,7 +2718,7 @@ function checkinBlock(){if(!checkinDue())return"";const c=UI.ci||(UI.ci={}),rc=S
     ${c.applied&&c.applied!=="0"?q("heard","Heard back?",[["no","Not yet"],["interview","Got an interview"],["offer","Got an offer"]]):""}
     ${q("fit",`Does ${esc(f)} still feel right?`,[["yes","Yes"],["unsure","Not sure"],["no","No"]])}
     <button class="btn" data-act="cisave" ${c.applied&&c.fit?"":"disabled"}>Save</button></section>`}
-function vResCareer(){const C=careerCtx();if(!C)return go("home"),"";const{R,m1,pick}=C,f1=m1.d.t.toLowerCase(),tgt=pick&&(DIRS.find(d=>d.id===pick)||m1.d);
+function vResCareer(){const C=careerCtx();if(!C)return go("home"),"";if(isTrack(C.a))return vResTrack(C.a);const{R,m1,pick}=C,f1=m1.d.t.toLowerCase(),tgt=pick&&(DIRS.find(d=>d.id===pick)||m1.d);
   return shell(`<main class="screen anim-in crx cr1">${checkinBlock()}
     <div class="cr-top">${cPager(1)}<button class="txt cr-retake" data-act="begin" data-k="career">Retake quiz</button></div>
     <div class="cr-hero"><div class="cr-txt">
@@ -2836,6 +2945,7 @@ const ACT={
     UI.ci={};save();toast("Thanks! That helps Hirable get smarter.");render()},
   mxadd:()=>{const M=mxInit();M.opts.push("");save();render()},
   mxreset:()=>{S.matrix=null;save();render()},
+  trackgo:()=>{S.draft.arch={i:0,a:{},stack:[]};startQuiz("arch")},
   pickpath:el=>{S.path=el.dataset.v;save();toast("Saved. It’s on your dashboard.");render()},
   pickgo:el=>{const p=S.profile||(S.profile={});p.target=el.dataset.v;save();go("next")},
   pickdir:el=>{const p=S.profile||(S.profile={});p.target=el.dataset.v;save();toast("Saved as your target.");render()},
