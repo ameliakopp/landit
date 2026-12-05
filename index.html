@@ -1522,10 +1522,11 @@ function detectLangs(text){const t=String(text||""),out=[];const lines=t.split(/
 function profLangs(){const p=S.profile||{};return p.languages||detectLangs(p.resumeText)}
 function parseResume(lines){
   const txt=lines.join("\n"),R={name:"",email:"",phone:"",linkedinUrl:"",school:"",major:"",grad:"",experience:[],skills:[],bullets:[],lines:lines.length,text:txt.slice(0,12000)};
-  R.email=(txt.match(/[\w.+-]+@[\w-]+\.[\w.-]+/)||[""])[0];
-  R.phone=(txt.match(/(\+?1[\s.-]?)?\(?\d{3}\)?[\s.-]\d{3}[\s.-]\d{4}/)||[""])[0];
+  R.email=((txt.match(/[\w.+-]+@[\w-]+(\.[\w-]+)+/)||[""])[0]||((lines.links||[]).find(u=>/^mailto:/i.test(u))||"").replace(/^mailto:/i,"")).replace(/\.$/,"");
+  R.phone=((txt.slice(0,1500).match(/(\+?1[\s.-]?)?\(?\d{3}\)?[\s.-]?\d{3}[\s.-]\d{4}\b|\+\d{1,3}[\s.-]?\(?\d{1,4}\)?([\s.-]?\d{2,4}){2,4}/)||[""])[0]).trim();
   R.linkedinUrl=(txt.match(/linkedin\.com\/in\/[\w%-]+/i)||[""])[0]||liClean((lines.links||[]).find(u=>/linkedin\.com\/(in|pub)\/|lnkd\.in\//i.test(u))||"");
-  const first=lines.find(l=>l.length<40&&!/[@\d|]/.test(l)&&!HEAD_RX.test(l)&&l.split(" ").length<=4);if(first)R.name=first.replace(/\s+/g," ").replace(/\b([A-Z])([A-Z]+)\b/g,(m,a,b)=>a+b.toLowerCase());
+  {const top=lines.slice(0,6).map(l=>l.split(/\s*[|•·]\s*|\s{3,}/)[0].trim()),nm=top.find(l=>l.length>2&&l.length<40&&!/[@\d/:]|https?|www\.|linkedin/i.test(l)&&!HEAD_RX.test(l)&&!/\b(resume|curriculum vitae|cv)\b/i.test(l)&&/^[A-Za-zÀ-ÿ'’.\- ]+$/.test(l)&&l.split(/\s+/).length>=2&&l.split(/\s+/).length<=4);
+    if(nm)R.name=nm.replace(/\s+/g," ").replace(/[A-Za-zÀ-ÿ'’]+/g,w=>w===w.toUpperCase()&&w.length>1?w.charAt(0)+w.slice(1).toLowerCase():w)}
   const secs=[];let cur={k:"top",lines:[]};lines.forEach(l=>{const h=l.replace(/[|:]/g,"").trim();if(h.length<42&&HEAD_RX.test(h)){secs.push(cur);cur={k:SEC_OF(h),lines:[]}}else cur.lines.push(l)});secs.push(cur);
   const bullet=l=>/^[•●▪◦∙·\-–*]\s*/.test(l);
   secs.filter(s=>s.k==="edu").forEach(s=>{s.lines.forEach(l=>{const c=l.replace(/\s\|\s.*$/,"");
@@ -1545,8 +1546,8 @@ function parseResume(lines){
   secs.filter(s=>s.k==="skills").forEach(s=>s.lines.forEach(l=>l.replace(/^[A-Za-z &/]{2,24}:\s*/,"").split(/[,;•|]/).map(x=>x.replace(/^\s*(and|&)\s+/i,"").trim()).filter(x=>x.length>1&&x.length<32).forEach(x=>{if(!R.skills.some(y=>y.toLowerCase()===x.toLowerCase()))R.skills.push(x)})));
   R.experience=R.experience.slice(0,8);R.skills=R.skills.slice(0,24);return R}
 function applyResume(R,fileName){const p=S.profile||(S.profile={});p.resume={name:fileName||"Pasted text",at:new Date().toISOString().slice(0,10)};p.resumeText=R.text;
-  ["school","major","grad","phone","linkedinUrl"].forEach(k=>{if(R[k]&&!p[k])p[k]=R[k]});
-  if(R.name&&!p.name){p.name=R.name;p.first=R.name.split(" ")[0]}if(R.email&&!p.email)p.email=R.email;
+  ["school","major","grad","linkedinUrl"].forEach(k=>{if(R[k]&&!p[k])p[k]=R[k]});
+  {const auto=p.auto||(p.auto={});["name","email","phone"].forEach(k=>{if(R[k]&&(!p[k]||p[k]===auto[k])){p[k]=R[k];auto[k]=R[k]}});if(p.name&&(!p.first||p.first===auto.first)){p.first=p.name.split(" ")[0];auto.first=p.first}}
   if(R.experience.length)p.experience=R.experience;if(R.skills.length)p.skills=R.skills;p.languages=detectLangs(R.text);p.resumeStats=resumeStats(R,UI.pages||1);UI.pages=null;save();
   UI.parse={ok:true,n:R.experience.length,s:R.skills.length,school:R.school};UI.edit=false}
 async function handleResume(file){if(!file)return;if(!/pdf$/i.test(file.type)&&!/\.pdf$/i.test(file.name)){UI.parse={err:"That’s not a PDF. Export your resume as a PDF, or paste the text below."};render();return}
@@ -2274,7 +2275,7 @@ function vJoin(){if(AUTH.user)return go("me"),"";const up=UI.mode==="signup";
     <h1 class="t1">${up?"Don’t lose this.":"Welcome back."}</h1>
     <p class="t2">${up?"Save your score and your next steps so you can come back and tick them off.":"Log in to see your dashboard."}</p>
     <form class="stack" data-auth>
-      <input class="in" id="au-email" type="email" autocomplete="email" required placeholder="Email" aria-label="Email">
+      <input class="in" id="au-email" type="email" autocomplete="email" required placeholder="Email" aria-label="Email" value="${esc((S.profile||{}).email||"")}">
       <input class="in" id="au-pw" type="password" autocomplete="${up?"new-password":"current-password"}" minlength="6" required placeholder="${up?"Password (6+ characters)":"Password"}" aria-label="Password">
       ${UI.msg?`<p class="msg${/check your email/i.test(UI.msg)?"":" err"}" role="status">${esc(UI.msg)}</p>`:""}
       <button class="btn" type="submit" ${UI.busy?"disabled":""}>${UI.busy?"One sec…":up?"Save my results":"Log in"}</button>
@@ -2291,12 +2292,13 @@ function vProfile(){const p=S.profile||(S.profile={}),P=UI.parse||{},xp=p.experi
     <div class="pf-head">
     <label class="pf-av" aria-label="${p.avatar?"Change":"Add"} profile photo"><input type="file" accept="image/*" data-avatar hidden>${p.avatar?`<img src="${esc(p.avatar)}" alt="">`:`<span>${ini}</span>`}<em>${p.avatar?"Change photo":"+ Add photo"}</em></label>
     <div class="pf-id"><h1 class="pf-name">${esc(p.name||p.first||"You")}</h1>
-    ${p.school||p.grad?`<p class="pf-sub">${esc([p.school,p.grad&&"Class of "+p.grad].filter(Boolean).join(" · "))}</p>`:""}</div></div>
+    ${p.school||p.grad?`<p class="pf-sub">${esc([p.school,p.grad&&"Class of "+p.grad].filter(Boolean).join(" · "))}</p>`:""}${p.email||p.phone?`<p class="pf-sub pf-contact">${esc([p.email,p.phone].filter(Boolean).join(" · "))}</p>`:""}</div></div>
     <div class="gcard pf-rows">${rows.map(([k,v])=>`<div class="alt"><span>${k}</span><em>${esc(v)}</em></div>`).join("")}</div>
     <div class="pf-acts"><label class="btn glass pf-btn"><input type="file" accept="application/pdf,.pdf" data-resume hidden>${P.busy?"Reading…":p.resume?"Replace resume":"Add resume"}</label><button class="btn glass pf-btn" data-act="edit2">${UI.edit?"Done":"Edit details"}</button></div>
     ${P.err?`<p class="msg err">${esc(P.err)}</p>`:""}
     ${UI.edit?`<div class="found" style="display:flex;flex-direction:column;gap:8px;margin-top:14px;width:100%">
         <input class="in" id="pf-name" data-pf="name" value="${esc(p.name||"")}" placeholder="Your name" aria-label="Name">
+        <div class="grid2"><input class="in" id="pf-email" data-pf="email" type="email" value="${esc(p.email||"")}" placeholder="Email" aria-label="Email"><input class="in" id="pf-phone" data-pf="phone" type="tel" value="${esc(p.phone||"")}" placeholder="Phone" aria-label="Phone"></div>
         <div class="grid2"><input class="in" id="pf-school" data-pf="school" value="${esc(p.school||"")}" placeholder="School" aria-label="School"><input class="in" id="pf-grad" data-pf="grad" inputmode="numeric" value="${esc(p.grad||"")}" placeholder="Grad year" aria-label="Grad year"></div>
         <input class="in" id="pf-major" data-pf="major" value="${esc(p.major||"")}" placeholder="Major" aria-label="Major">
         ${xp.map((x,i)=>`<div class="xp"><input class="in" data-xp="${i}" data-f="title" value="${esc(x.title)}" placeholder="Title" aria-label="Title"><input class="in" data-xp="${i}" data-f="company" value="${esc(x.company)}" placeholder="Company" aria-label="Company"><button class="rm" data-act="rmxp" data-i="${i}" aria-label="Remove">×</button></div>`).join("")}
@@ -2757,7 +2759,7 @@ function helpUI(){if(!UI.help)return `<button class="help-fab" data-act="help" a
   if(h.sent)return `<div class="modal-bg" data-act="helpx"><div class="modal"><h2>Got it.</h2><p class="t2" style="margin:0">Your message was sent. We read every one.</p><button class="btn" data-act="helpx">Done</button></div></div>`;
   return `<div class="modal-bg" data-act="helpx"><div class="modal" role="dialog" aria-modal="true"><div style="display:flex;justify-content:space-between;align-items:center"><h2>Talk to us</h2><button class="circ" data-act="helpx" aria-label="Close">×</button></div>
     <div class="chips">${HELP_TYPES.map(([v,l])=>`<button class="chip" data-act="helptype" data-v="${v}" aria-pressed="${h.type===v}">${l}</button>`).join("")}</div>
-    <textarea class="in" id="help-msg" placeholder="Write your message…">${esc(h.msg||"")}</textarea><input class="in" id="help-email" type="email" value="${esc(h.email||(AUTH.user&&AUTH.user.email)||"")}" placeholder="Your email (so we can reply)">
+    <textarea class="in" id="help-msg" placeholder="Write your message…">${esc(h.msg||"")}</textarea><input class="in" id="help-email" type="email" value="${esc(h.email||(S.profile||{}).email||(AUTH.user&&AUTH.user.email)||"")}" placeholder="Your email (so we can reply)">
     ${h.err?`<p class="msg err">${esc(h.err)}</p>`:""}<button class="btn" data-act="helpsend" ${h.busy?"disabled":""}>${h.busy?"Sending…":"Send"}</button></div></div>`}
 async function helpSend(){const h=UI.help;h.msg=($("#help-msg").value||"").trim();h.email=($("#help-email").value||"").trim();if(!h.msg){h.err="Write a quick message first.";render();return}
   h.busy=true;h.err="";render();let ok=false;
