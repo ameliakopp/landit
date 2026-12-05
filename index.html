@@ -1664,6 +1664,26 @@ a{color:inherit}
   main.qz-body .qz-r{display:flex;flex-direction:column;min-height:100%}
   main.qz-body .qz-l figure,main.qz-body .indfig,main.qz-body .memefig{width:100%!important;max-width:none!important;margin:0!important}
   main.qz-body .indfig img,main.qz-body .memefig img{width:100%!important;height:auto!important;max-height:none!important;object-fit:contain!important}}
+/* blue only where it matters: selected answers, progress, the one key number/word */
+.btn,.go,.go2,.qz-foot .go,.t2btn,.tl-btn.tl-go{background:var(--ink)!important;box-shadow:4px 4px 0 rgba(13,14,20,.16)!important}
+.btn:hover,.go:hover:not([disabled]),.t2btn:hover,.tl-btn.tl-go:hover{box-shadow:6px 6px 0 rgba(13,14,20,.16)!important}
+.btn.glass,.pf-btn{box-shadow:4px 4px 0 rgba(13,14,20,.12)!important}
+.door,.door:hover{box-shadow:4px 4px 0 rgba(13,14,20,.12)!important}
+.door.main{background:var(--ink)!important;border-color:var(--ink)!important}
+.door.main i{color:var(--ink)!important}
+.qsec span{background:var(--ink)!important;box-shadow:none!important;transform:none!important}
+.qp-pct{color:var(--ink)!important}
+.tile .k{color:rgba(13,14,20,.4)!important}
+.tile[aria-pressed="true"],.rate-b button[aria-pressed="true"],.chip[aria-pressed="true"]{box-shadow:none!important;transform:none!important}
+.crs .kick,.rf-you,.nc-pct,.ns-c .nc-pct,.slide-n b{color:var(--ink)!important}
+.gap .real b{box-shadow:none!important;transform:none!important}
+.home .poster .hook b{box-shadow:none!important}
+.crs .gap-top b{box-shadow:none!important}
+.mark,.orbm{transform:none}
+.tb-lab .on,.tb-row b.on{color:var(--ink)!important}
+.tb-bar i.l{background:var(--blue)}
+.cg-r.top b{color:var(--ink)!important}
+.crs .gap-top b{display:inline!important;transform:none!important;padding:0 .1em!important;-webkit-box-decoration-break:clone;box-decoration-break:clone;line-height:1.12}
 </style>
 </head>
 <body>
@@ -3055,7 +3075,7 @@ function vResCareer(){const C=careerCtx();if(!C)return go("home"),"";if(isTrack(
     <div class="cr-top">${cPager(1)}<button class="txt cr-retake" data-act="begin" data-k="career">Retake quiz</button></div>
     <section class="crs-hero">
       <div class="crs-txt"><p class="kick">Your top match · ${m1.pct}%</p>
-        <h1 class="gap-top">You’re built for<br><b>${esc(f1)}</b>.</h1>
+        <h1 class="gap-top">You’re built for <b>${esc(f1)}</b></h1>
         <p class="crs-fit">${fit}</p>
         <button class="btn" data-act="pickgo" data-v="${(tgt||m1.d).id}">${tgt?"See how hirable I am →":"Make this my target →"}</button></div>
       <figure class="crs-fig"><img src="${isrc(mk)}" alt="${esc(IMG[mk])}"></figure>
