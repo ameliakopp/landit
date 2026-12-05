@@ -1809,6 +1809,19 @@ a.chipc[href="#join"]:hover{border-color:var(--ink)!important}
 a.tc{color:inherit;text-decoration:none;transition:border-color .18s,box-shadow .18s}
 a.tc:hover{border-color:rgba(13,14,20,.35)!important;box-shadow:0 10px 30px -12px rgba(13,14,20,.18)}
 .tc-go{display:inline-block;margin-top:22px;font-size:16px;font-weight:600;color:var(--ink)}
+.ns-sum-h{display:flex;justify-content:space-between;align-items:baseline;margin:48px 0 14px}
+.ns-sum-h .ns-gl{margin:0!important}
+.ns-full{font-size:15px;font-weight:600;color:var(--ink);text-decoration:none}
+.ns-sum{display:grid;gap:12px}
+.sr{display:block;padding:18px 20px;border:1px solid var(--line);border-radius:14px;background:#fff;color:inherit;text-decoration:none;transition:border-color .18s}
+.sr:hover{border-color:rgba(13,14,20,.35)}
+.sr-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.sr-h b{font-size:17px;font-weight:700}
+.sr-h em{font-style:normal;font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}
+.sr-c{display:block;margin-top:8px;font-size:14px;color:var(--ink-soft)}
+@media (min-width:900px){.ns-sum{grid-template-columns:repeat(4,1fr)}}
+.ns-plan-go{margin-top:28px;display:inline-flex!important;width:auto!important}
+.ns-full{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -2997,7 +3010,7 @@ function vResArch(){const R=archR0();if(!R)return go("home"),"";const a=S.answer
     <figure class="memefig big t2-fig"><img src="${isrc(SM[0])}" alt="${esc(IMG[SM[0]])}"></figure>
     <h1 class="gap-top">${H}</h1>
     ${self!=null?`<div class="gap"><div><span>You think</span><b>${self}<small>%</small></b></div><div class="gap-mid">→</div><div class="real"><span>Reality</span><b>${R.score}<small>%</small></b></div></div>`:`${ring(R.score,"hirable")}`}
-    <a class="btn t2btn" href="#me">See why →</a>
+    <a class="btn t2btn" href="#why">See why →</a>
   </main>`)}
 const VCOL={y:"#0D0E14",a:"#0D0E14",n:"#0D0E14",x:"#0D0E14"};
 function dotbar(v,n){n=n||34;const on=Math.round(n*v/100),c=["#0D0E14"];return `<div class="dbar">${Array.from({length:n},(_,i)=>`<i style="${i<on?`background:${c[Math.min(c.length-1,Math.floor(i/n*c.length))]}`:""}"${i===on-1?' class="me"':""}></i>`).join("")}</div>`}
@@ -3067,8 +3080,8 @@ function areaActs(k,R){return areaPairs(k,S.answers.arch||{},S.profile||{}).pair
 function board(name,all,areas,demo,plan,bud){const now=demo?new Date("2026-11-24T12:00:00"):new Date(),day=now.toLocaleDateString("en-US",{weekday:"long"}),date=now.toLocaleDateString("en-US",{day:"numeric",month:"long"});
   if(!demo)return `${S.path&&PATHS[S.path]?`<a class="ppl-a pth-sug pth-dash" href="#path-${S.path}"><span class="ppl-i">${PATHS[S.path].em}</span><b>Your ${PATHS[S.path].t.toLowerCase()} plan</b><i>→</i></a>`:""}
     <div class="ns-hero"><div class="ns-ringbox ns-ya"><div class="ns-hi"><h1 class="ns-youare">Hi ${esc(((S.profile||{}).first||(S.profile||{}).name||"there").split(" ")[0])}</h1><p>Here’s how hirable you are right now.</p></div>${ring(all,"hirable")}</div>
-    <div class="ns-right ns-areas"><h2 class="sech ns-gl">Your results at a glance</h2><div class="traits ns-traits">${areas.map(x=>{const d=DIMS.find(z=>z.k===x.k);return d?traitCard(d,S.answers.arch||{},x.pr,"#area-"+x.k):""}).join("")}</div></div></div>
-    <div class="ns-mid ns-plan">${plan?planBlock(plan):""}</div>`;
+    <div class="ns-right ns-areas">${BOARD_MODE==="why"?`<h2 class="sech ns-gl">Your results at a glance</h2><div class="traits ns-traits">${areas.map(x=>{const d=DIMS.find(z=>z.k===x.k);return d?traitCard(d,S.answers.arch||{},x.pr,"#area-"+x.k):""}).join("")}`:`<div class="ns-sum-h"><h2 class="sech ns-gl">Your score</h2><a class="ns-full" href="#why">Full breakdown →</a></div><div class="ns-sum">${areas.map(x=>{const g=areaGaps(x.k,S.answers.arch||{},S.profile||{}).gaps[0];return `<a class="sr" href="#area-${x.k}"><span class="sr-h"><b>${esc(x.n)}</b><em>${x.pr}%</em></span><span class="t1-bar"><i style="width:${x.pr}%"></i></span><span class="sr-c">${esc(g&&x.pr<75?gapShort(g):"Looking strong")}</span></a>`}).join("")}`}</div></div></div>
+    <div class="ns-mid ns-plan">${BOARD_MODE==="why"?`${blockCall()}<a class="btn ns-plan-go" href="#me">See your plan →</a>`:(plan?planBlock(plan):"")}</div>`;
   return `<div class="ns-left"><p class="ns-d"><b>${day}</b><span>${date}</span></p>
     <div class="ns-scorerow"><div class="ns-big">${all}<small>%</small></div>${bud||""}</div>
     <p class="ns-l">${name?esc(name)+"’s":"Your"} hirable score</p>${bud?bud.replace('class="buddy','class="buddy bud-m'):""}</div>
@@ -3125,6 +3138,8 @@ function vSteps(){const R=archR0();if(!R)return go("home"),"";const dn=S.stepsDo
   const areas=DIMS.map(d=>{const acts=areaActs(d.k,R),done=acts.filter(z=>dn[z.key]).length,v=R.dims[d.k];return{...d,n:dimName(d,S.answers.arch),pr:Math.round(v+(100-v)*(acts.length?done/acts.length:0))}}).sort((x,y)=>x.pr-y.pr);
   const all=Math.round(areas.reduce((n,x)=>n+x.pr*DIM_W[x.k],0));
   return shell(`<main class="screen anim-in ns">${checkinBlock()}${board(p.first,all,areas,0,realPlan(R),buddy())}</main>`,{tabs:"me"})}
+let BOARD_MODE="dash";
+function vWhy(){BOARD_MODE="why";try{return vSteps()}finally{BOARD_MODE="dash"}}
 function vMe(){return vSteps()}
 function vMeOld(){const p=S.profile||{},R=archR0();if(!R)return go("home"),"";const a=S.answers.arch,pl=planFor(R),self=a.c_self!=null?+a.c_self:null,rc=S.results.career,c1=rc&&DIRS.find(d=>d.id===rc.top[0].id),ab=applyBy(a),days=ab?Math.round((new Date(ab)-new Date(TODAY))/DAY):null;
   return shell(`<main class="screen anim-in">
@@ -3388,7 +3403,7 @@ function render0(){const r=route();let html;
   else if(r==="join")html=vJoin();else if(r==="setup")html=vSetup();
   else if(r==="q-arch"||r==="q-career")html=vQuiz(r.slice(2));
   else if(r==="r-arch")html=vResArch();else if(r==="r-career")html=vResCareer();else if(r==="r-career2")html=vResCareer2();else if(r==="r-career3")html=vResCareer3();
-  else if(r==="next")html=vNext();else if(r==="paths")html=vPaths();else if(r==="compare")html=vCompare();else if(r.startsWith("path-"))html=vPath(r.slice(5));else if(r==="me")html=vMe();else if(r==="steps")html=vSteps();else if(r==="about")html=vAbout();else if(r==="breakdown")html=vBreak();else if(r.startsWith("area-"))html=vArea(r.slice(5));else html=vHome();
+  else if(r==="next")html=vNext();else if(r==="paths")html=vPaths();else if(r==="compare")html=vCompare();else if(r.startsWith("path-"))html=vPath(r.slice(5));else if(r==="me")html=vMe();else if(r==="why")html=vWhy();else if(r==="steps")html=vSteps();else if(r==="about")html=vAbout();else if(r==="breakdown")html=vBreak();else if(r.startsWith("area-"))html=vArea(r.slice(5));else html=vHome();
   const vk=UI.loading?"load":r+(r.startsWith("q-")&&S.draft[r.slice(2)]?":"+S.draft[r.slice(2)].i:"");document.body.classList.toggle("still",UI.lastView===vk);UI.lastView=vk;
   const same=UI.lastView===vk&&document.body.classList.contains("still"),y0=window.scrollY;
   const ae=document.activeElement,keep=ae&&ae.id&&/^(pf-|qz-text|au-|help-|paste)/.test(ae.id)?[ae.id,ae.selectionStart]:null;
