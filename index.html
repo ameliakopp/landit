@@ -2707,24 +2707,41 @@ function trackFit(a){const L=TTASKS[a.c_track]||[],sub=trackSub(a),rates={...(a.
     if(ans)y.push(ans[1]+".");if(lv.length)y.push(`You’d love to ${lc(lv[0])}.`);if(tm.length)y.push(`On a team you bring ${listJoin([...new Set(tm)].slice(0,2))}.`);
     const st=ans?ans[0]:(lv.length||tm.length)?"ok":"gap";rows.push({r,d,st,y:y.join(" ")||"Nothing yet. This is one to build."})});
   return rows}
-function fitBlock(a){const rows=trackFit(a),n=rows.filter(x=>x.st==="ok").length,M={ok:["✓","You have this"],mid:["~","In progress"],gap:["!","To build"]};
+function careerFit(C){const{a,m1}=C,w=flatPairs(a),d=m1.d,sc=qScore(w,d),lc=x=>/^[A-Z][a-z]/.test(x)?x.charAt(0).toLowerCase()+x.slice(1):x,rows=[],f=d.t.toLowerCase();
+  const sk=(FIELD_SKILLS[d.id]||[]).slice(0,3),loves=sc.love.map(lc),nos=QTASKS.filter(t=>w["r_"+t[0]]==="no"&&!t[2].includes(d.id)).map(t=>t[1]),noIn=QTASKS.filter(t=>w["r_"+t[0]]==="no"&&t[2].includes(d.id)).map(t=>t[1]);
+  {const y=[];if(loves.length)y.push(`You’d love to ${listJoin(loves.slice(0,2))}.`);if(noIn.length)y.push(`You said no to “${lc(noIn[0])}”, which is part of it.`);else if(nos.length&&loves.length)y.push(`You said no to “${lc(nos[0])}”, and there’s little of that here.`);
+   rows.push({r:"The day-to-day work",d:sk.length?listJoin(sk.map((x,i)=>i?lc(x):x)):`The work of a ${d.role}`,st:loves.length?(noIn.length?"mid":"ok"):noIn.length?"gap":"mid",y:y.join(" ")||"You didn’t rate much of this work. Try a small project to see if you like it."})}
+  {const tr=["tr1","tr2","tr3","t3","t1"].map(k=>w[k]).filter(v=>TRAIT[v]),fit=tr.filter(v=>TRAIT[v][1].some(t=>d.tags.includes(t))).map(v=>TRAIT[v][0]),top=String(a.c_kgood||"").trim(),y=[];
+   if(top&&!/^(none|one|three)$/.test(top))y.push(`Your #1 skill: ${lc(top)}.`);if(fit.length)y.push(`On a team you bring ${listJoin([...new Set(fit)].slice(0,2))}.`);
+   rows.push({r:"The strengths it rewards",d:`What ${f} teams rely on every day`,st:fit.length?"ok":y.length?"mid":"gap",y:y.join(" ")||"Nothing yet. Name your top skill and tie it to a real example."})}
+  {const ex=((S.profile||{}).experience||[]).length;
+   rows.push({r:"Hands-on experience",d:"An internship, project or club in the field",st:m1.rb?"ok":ex?"gap":"mid",y:m1.rb?"Your resume already shows experience that fits.":ex?"Your resume doesn’t show this yet. One project or club role would change that.":"Add your resume so we can check."})}
+  {const pb=PAY_BAND[d.id]??1,h=HOURS[d.id]||1,vals=w.qval||[],wantMoney=payPref(w)==="high"||vals.includes("money"),wantBal=vals.includes("flex")||payPref(w)==="low"||vals.includes("stable");
+   const dd=`${["Pay starts lower than most","Pay is around average","Pay is good","Pay is among the highest for new grads"][pb]}, ${["","with mostly normal hours","with busy stretches","with long hours"][h]}`;
+   let st="ok",y="You didn’t say pay or hours were a priority, so this works either way.";
+   if(wantMoney&&pb>=2)y="You said pay matters a lot, and it lines up.";else if(wantMoney){st="mid";y="You said pay matters a lot. Aim for bigger companies in this field."}
+   else if(wantBal&&h<=1)y="You want balance, and this field usually gives it.";else if(wantBal){st="mid";y="You want balance, so look for teams with sane hours."}
+   rows.push({r:"Pay and hours",d:dd,st,y})}
+  return rows}
+function fitBlock(a,rows0){const rows=rows0||trackFit(a),n=rows.filter(x=>x.st==="ok").length,M={ok:["✓","You have this"],mid:["~","In progress"],gap:["!","To build"]};
   return `<section class="tfit"><div class="tfit-hd"><h2 class="sech">Why it’s a match</h2><p class="sub">${n} of ${rows.length} already in place.</p></div>
     <div class="tfit-cols" aria-hidden="true"><b>What this role requires</b><b>What you bring</b></div>
     ${rows.map(x=>`<div class="tfit-r s-${x.st}"><div class="tfit-l"><b>${esc(x.r)}</b><p>${esc(x.d)}</p></div>
       <div class="tfit-y"><span class="tfit-m" title="${M[x.st][1]}">${M[x.st][0]}</span><div><i>${M[x.st][1]}</i><p>${esc(x.y)}</p></div></div></div>`).join("")}
   </section>`}
 /* career-quiz result for a track */
-function vResTrack(a){const T=TRACKS[a.c_track],s=trackSub(a),sl=subShort(a),k=TRACK_IMG[a.c_track];
-  return shell(`<main class="screen anim-in crx cr1 trx">
+function vResTrack(a){const T=TRACKS[a.c_track],s=trackSub(a),sl=subShort(a),k=TRACK_IMG[a.c_track],nm=s?(SUB_NAME[s]||lcw(subLabel(a))).replace(/^an? /,"").replace(/ fellowships$/,""):T.t,lv=trackLoves(a);
+  return shell(`<main class="screen anim-in crx cr1 crs">
     <div class="cr-top">${cPager(1)}<button class="txt cr-retake" data-act="begin" data-k="career">Retake quiz</button></div>
-    <div class="trx-hero"><div><p class="kick">Your path</p>
-    <h1 style="margin-top:6px">${s?`You’re on the<br>${esc(lcw(subLabel(a).replace(/\s*\(.*\)$/,"")))} track.`:`You’re heading<br>into ${esc(T.t)}.`}</h1>
-    <p class="trx-why">${esc(IMG_WHY[k]||"")}</p></div>
-    <figure class="rf-main trx-img"><img src="${isrc(k)}" alt="${esc(IMG[k])}"></figure></div>
-    ${fitBlock(a)}
-    <section class="trx-next"><div class="nextcard"><p>See how ready you are for ${esc(s?lcw(sl):T.t)}. Under 5 minutes.</p>
+    <section class="crs-hero">
+      <div class="crs-txt"><p class="kick">Your path</p>
+        <h1 class="gap-top${nm.length>15?' long':''}">${s?"You’re on the":"You’re heading into"}<br><span class="nw"><b>${esc(nm)}</b></span>${s?" track":""}.</h1>
+        <p class="crs-fit">${lv.length?`You’d love to ${esc(listJoin(lv.slice(0,2).map(x=>x.charAt(0).toLowerCase()+x.slice(1))))}.`:esc(IMG_WHY[k]||"")}</p>
         <button class="btn" data-act="trackgo">See how ready I am →</button></div>
-        <a class="ppl-a pth-sug" href="#path-${T.path}"><span class="ppl-i">${TRACK_ICON[a.c_track]}</span><b>See the full ${esc(T.t)} plan</b><i>→</i></a></section>
+      <figure class="crs-fig"><img src="${isrc(k)}" alt="${esc(IMG[k])}"></figure>
+    </section>
+    ${fitBlock(a)}
+    <a class="ppl-a pth-sug" href="#path-${T.path}"><span class="ppl-i">${TRACK_ICON[a.c_track]}</span><b>See the full ${esc(T.t)} plan</b><i>→</i></a>
     </main>`,{tabs:"me"})}
 const STAGES=[["early","First or second year"],["junior","Third year"],["senior","Final year"],["grad","Graduated recently"]];
 const QUIZ={
@@ -3598,10 +3615,10 @@ function vResCareer(){const C=careerCtx();if(!C)return go("home"),"";if(isTrack(
       <div class="crs-txt"><p class="kick">Your top match · ${m1.pct}%</p>
         <h1 class="gap-top${f1.length>15?' long':''}">You’re built for<br><span class="nw"><b>${esc(f1)}</b>.</span></h1>
         <p class="crs-fit">${fit}</p>
-        ${whyMatch(C)}
         <button class="btn" data-act="pickgo" data-v="${(tgt||m1.d).id}">${tgt?"See how hirable I am →":"Make this my target →"}</button></div>
       <figure class="crs-fig"><img src="${isrc(mk)}" alt="${esc(IMG[mk])}"></figure>
     </section>
+    ${fitBlock(C.a,careerFit(C))}
     ${careerGlance(R)}
     <details class="more"><summary>More for you<span>Specific roles, other options</span></summary><div class="more-in">
     ${rolesBlock(R.M,flatPairs(C.a))}
