@@ -1412,6 +1412,12 @@ main.ns .ns-areas .ns-c .nc-top b{font-size:15px!important;white-space:normal!im
 *{text-transform:none!important}.ns-ringbox .ring .num span{letter-spacing:0!important;font-size:16px!important}
 main.ns .ns-ringbox .ring .num span{letter-spacing:0!important;font-size:16px!important;font-weight:600!important}
 @media (min-width:900px){main.ns .ns-hero{gap:56px!important}main.ns .ns-plan{margin-top:64px!important}main.ns:not(.pf-ns){padding-bottom:150px!important}}@media (max-width:899px){main.ns .ns-plan{margin-top:52px!important}main.ns .ns-hero{gap:48px!important}}
+/* quiz progress: one bar with a % */
+.qprog{display:flex;align-items:center;gap:16px;max-width:560px;width:calc(100% - 40px);margin:18px auto 0;padding:12px 18px;border-radius:18px;background:#fff;border:1px solid #E6E9E2}
+.qp-n{font-size:14px;font-weight:600;white-space:nowrap;color:#15261F}
+.qp-bar{flex:1;height:8px;border-radius:999px;background:#EEF0EB;overflow:hidden}.qp-bar i{display:block;height:100%;border-radius:999px;background:#15261F;transition:width .45s var(--ease)}
+.qp-pct{font-size:14px;font-weight:700;min-width:38px;text-align:right;font-variant-numeric:tabular-nums}
+@media (max-width:420px){.qprog{gap:10px;padding:10px 14px}.qp-n{font-size:13px}}
 </style>
 </head>
 <body>
@@ -2369,6 +2375,12 @@ function depthOk(id,t){t=String(t||"").trim();if(IDK_RX.test(t))return true;cons
 function depthFail(k){const d=S.draft[k],q=QUIZ[k].qs[d.i];if(!q||q.kind!=="combo")return null;const nd=UI.nudged||(UI.nudged={});
   for(const x of shownParts(q,d.a)){if(DEPTH_MSG[x.id]&&!nd[k+":"+x.id]&&d.a[x.id]!=null&&String(d.a[x.id]).trim()!==""&&!depthOk(x.id,d.a[x.id]))return x.id}return null}
 function qOk(q,a){if(q.kind==="rate"){const c=a[q.id]||{};return taskList(q,a).every(t=>c[t])}return q.kind==="combo"?comboOk(q,a):hasAns(q,a[q.id])}
+/* % complete: every answered part moves the bar a little */
+function qPct(k){const d=S.draft[k],a=d.a,vis=qVisible(k,a),q=QUIZ[k].qs[d.i],idx=Math.max(0,vis.indexOf(q)),N=vis.length||1;
+  let f=0;if(q.kind==="combo"){const P=partsOf(q,a).filter(x=>!x.optional);f=P.length?P.filter(x=>hasAns(x,a[x.id])).length/P.length:0}else if(q.kind==="rate"){const c=a[q.id]||{},T=taskList(q,a);f=T.length?T.filter(t=>c[t]).length/T.length:0}else f=hasAns(q,a[q.id])?1:0;
+  return Math.min(100,Math.round(100*(idx+f*.95)/N))}
+function qBar(k){const d=S.draft[k],vis=qVisible(k,d.a),idx=vis.indexOf(QUIZ[k].qs[d.i]),p=qPct(k);
+  return `<div class="qprog"><span class="qp-n">Question ${idx+1} of ${vis.length}</span><span class="qp-bar"><i style="width:${Math.max(2,p)}%"></i></span><b class="qp-pct">${p}%</b></div>`}
 function vQuiz(k){const Q=QUIZ[k],d=S.draft[k];if(!d)return startQuiz(k),"";if(d.i>=Q.qs.length)d.i=0;if(Q.qs[d.i].id==="q_li"&&d.a.c_lilink==null&&(S.profile||{}).linkedinUrl)d.a.c_lilink=S.profile.linkedinUrl;
   const q=Q.qs[d.i],a=d.a,vis=qVisible(k,a),idx=vis.indexOf(q),N=vis.length,ok=qOk(q,a),last=idx===N-1,V=x=>typeof x==="function"?x(a):x;
   const hint=q.kind==="combo"?(partsOf(q,a).length>1?`${partsOf(q,a).length} quick ones`:"Be honest"):q.kind==="many"?(q.max?`Pick up to ${q.max}`:"Pick all that apply"):q.kind==="one"?"Pick one":q.kind==="rate"?"Gut reaction":q.kind==="pairs"?"This or that":q.optional?"Optional":"In your own words";
@@ -2376,11 +2388,11 @@ function vQuiz(k){const Q=QUIZ[k],d=S.draft[k];if(!d)return startQuiz(k),"";if(d
   const sp=q.kind==="combo"?shownParts(q,a):[],prevN=(UI.partsShown||(UI.partsShown={}))[q.id]||1;if(q.kind==="combo")UI.partsShown[q.id]=sp.length;
   const body=q.kind==="combo"?sp.map((x,pi)=>`<div class="part${pi>=prevN?" pop":""}">${x.l?`<p class="plabel">${esc(V(x.l))}${x.kind==="many"&&x.max?` <span>${(a[x.id]||[]).length}/${x.max}</span>`:""}</p>`:""}${ctl(x,a[x.id],a,x.id)}</div>`).join(""):ctl(q,a[q.id],a,null);
   const cnt=q.kind==="many"&&q.max?`<span class="cnt">${(a[q.id]||[]).length} of ${q.max}</span>`:"";
-  return shell(`<div class="qbar">${vis.map((x,i)=>`<i class="${i<idx?"on":i===idx?"on now":""}"></i>`).join("")}</div><main class="screen qz-body anim-in" data-q="${q.id}">
+  return shell(`${qBar(k)}<main class="screen qz-body anim-in" data-q="${q.id}">
       <div class="qhead"><h1 class="qq">${esc(V(q.q))}</h1>${q.sub?`<p class="qsub">${esc(V(q.sub))}</p>`:""}</div>
       ${body}</main>
     <div class="qfoot qz-foot"><div class="in">${cnt}<button class="go" data-act="qnext" ${!ok&&!q.optional?"disabled":""}>${!ok&&q.optional?"Skip":last?"Show me the truth":"Next"}<i>→</i></button></div></div>`,
-    {top:`<button class="circ" data-act="qback" aria-label="Back">←</button><span class="chipc">${idx+1}/${N} · ${left} min left</span><button class="circ" data-act="qexit" aria-label="Close">×</button>`}).replace(WORD,"")}
+    {top:`<button class="circ" data-act="qback" aria-label="Back">←</button><span class="chipc">${left} min left</span><button class="circ" data-act="qexit" aria-label="Close">×</button>`}).replace(WORD,"")}
 function selfLabel(v){return v>=85?"“I’m basically ready.”":v>=65?"“I’m pretty close.”":v>=40?"“I’m getting there.”":v>=20?"“I’m behind.”":"“I haven’t started.”"}
 
 function vLoading(k){const q=UI.said||[],p=S.profile||{},T=Math.max(4,q.length)*1500+900;
@@ -2847,7 +2859,7 @@ document.addEventListener("input",e=>{const t=e.target;
   else if(t.dataset.xp!=null){S.profile.experience[+t.dataset.xp][t.dataset.f]=t.value;save()}
   else if(t.matches("[data-qtext]")){const k=route().slice(2),d=S.draft[k],q=QUIZ[k].qs[d.i];d.a[t.dataset.pid||q.id]=t.value;if((t.dataset.pid||q.id)==="c_lilink"&&liClean(t.value))(S.profile||(S.profile={})).linkedinUrl=liClean(t.value);save();footSync(k);if(q.kind==="combo"){clearTimeout(UI.revT);UI.revT=setTimeout(()=>{if(route()==="q-"+k&&(t.type==="url"||shownParts(q,d.a).length!==(UI.partsShown||{})[q.id]))render()},700)}}});
 document.addEventListener("input",e=>{if(e.target.matches("[data-slider]")){const k=route().slice(2),d=S.draft[k],q=QUIZ[k].qs[d.i],v=+e.target.value;d.a[e.target.dataset.pid||q.id]=v;save();$("#sl-n").textContent=v;$("#sl-l").textContent=selfLabel(v);footSync(k)}});
-function footSync(k){const d=S.draft[k],q=QUIZ[k].qs[d.i],ok=qOk(q,d.a),b=$(".qz-foot .go");if(!b)return;const last=qVisible(k,d.a).indexOf(q)===qVisible(k,d.a).length-1;b.disabled=!ok&&!q.optional;b.innerHTML=(!ok&&q.optional?"Skip":last?"Show me the truth":"Next")+"<i>→</i>"}
+function footSync(k){{const p=qPct(k),bi=$(".qp-bar i"),bn=$(".qp-pct");if(bi)bi.style.width=Math.max(2,p)+"%";if(bn)bn.textContent=p+"%"}const d=S.draft[k],q=QUIZ[k].qs[d.i],ok=qOk(q,d.a),b=$(".qz-foot .go");if(!b)return;const last=qVisible(k,d.a).indexOf(q)===qVisible(k,d.a).length-1;b.disabled=!ok&&!q.optional;b.innerHTML=(!ok&&q.optional?"Skip":last?"Show me the truth":"Next")+"<i>→</i>"}
 document.addEventListener("input",e=>{if(e.target.matches&&e.target.matches("[data-mx]"))mxInput(e.target)});
 document.addEventListener("change",e=>{if(e.target.matches("[data-avatar]"))handleAvatar(e.target.files[0]);if(e.target.matches("[data-resume]"))handleResume(e.target.files[0]);if(e.target.matches("[data-qfile]"))handleQFile(e.target.files[0],e.target.dataset.qfile,e.target.dataset.pid)});
 async function handleQFile(file,doc,pid){if(!file)return;const k=route().slice(2),d=S.draft[k];UI.fileSt=UI.fileSt||{};
