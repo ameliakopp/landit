@@ -1365,6 +1365,41 @@ main.ns .ns-plan{display:block!important}
 .tl3 li>div{position:relative}.tl-lockic{position:absolute;right:12px;bottom:10px;width:18px;height:18px;color:var(--faint)}.tl-lockic svg{width:100%;height:100%}
 @media (min-width:900px){main.ns .ns-hero{gap:64px!important}main.ns .ns-plan{margin-top:64px!important}main.ns .ns-ya .ns-youare{font-size:72px}}
 @media (max-width:899px){.ns-ya .ns-youare{font-size:36px!important}.ns-ya .ring{width:min(52vw,220px)!important}.ns-areas .ns-c{flex-basis:72%!important}}
+/* ===== cleaner dashboard ===== */
+main.ns .ns-streak{background:none;padding:0;font-size:14px;font-weight:600;color:var(--mute)}
+main.ns .ns-lab{font:700 17px/1.2 "Inter Tight",system-ui,sans-serif!important;margin-bottom:12px!important}
+main.ns .ns-lab span{font-size:14px!important}
+main.ns .ns-ringbox .ring .val,main.ns .ns-ringbox .ring .trk{stroke-width:7!important}
+main.ns .ns-ringbox .ring .trk{stroke:#EEF0EB}
+main.ns .ns-ringbox .ring .num b small{color:var(--faint)}
+main.ns .ns-ringbox .ring .num span{font-size:14px!important;letter-spacing:.14em!important;color:var(--mute)!important;font-weight:700!important}
+/* area cards: white, thin border, one line header */
+main.ns .ns-areas .ns-c{background:#fff!important;border:1px solid #E6E9E2!important;border-radius:20px!important;padding:18px!important;display:flex;flex-direction:column;gap:0!important;justify-content:flex-start!important;box-shadow:none;transform:none}
+main.ns .nc-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+main.ns .nc-top b{font:700 17px/1.2 "Inter Tight",system-ui,sans-serif!important;letter-spacing:-.01em;margin:0!important;color:#15261F}
+main.ns .nc-pct{font:700 17px/1 "Inter Tight",system-ui,sans-serif;color:#15261F;font-variant-numeric:tabular-nums}
+main.ns .nc-bar{display:block;height:4px;border-radius:2px;background:#EEF0EB;margin:12px 0 0;overflow:hidden}main.ns .nc-bar i{display:block;height:100%;background:#15261F;border-radius:2px}
+main.ns .ns-why{margin:12px 0 14px!important;gap:5px!important}
+main.ns .ns-why li{font-size:13.5px!important;color:var(--mute)!important;padding-left:0!important}main.ns .ns-why li::before{display:none}
+main.ns .ns-why li.ok{color:#3F6E34!important}
+main.ns .nc-go{margin-top:auto;align-self:flex-end;width:32px;height:32px;border-radius:50%;border:1px solid #D9DDD4;display:grid;place-items:center;font-size:15px;color:#15261F;transition:all .2s}
+main.ns .ns-areas .ns-c .nc-bar{order:2}main.ns .ns-areas .ns-c .ns-why{order:3}main.ns .ns-areas .ns-c .nc-go{order:4}
+@media (hover:hover){main.ns .ns-areas .ns-btn:hover{background:#fff!important;border-color:#15261F!important;transform:translateY(-2px);box-shadow:0 10px 24px -16px rgba(21,38,31,.4)}
+  main.ns .ns-areas .ns-btn:hover b,main.ns .ns-areas .ns-btn:hover .nc-pct{color:#15261F!important}main.ns .ns-areas .ns-btn:hover .ns-why li{color:var(--mute)!important}
+  main.ns .ns-areas .ns-btn:hover .nc-go{background:#15261F;border-color:#15261F;color:#fff}}
+/* step cards: same white + border */
+main.ns .tl4 li>div{background:#fff!important;border:1px solid #E6E9E2;border-radius:16px!important}
+main.ns .tl4 .tl-now>div{border-color:#15261F}
+main.ns .tl4::before{background:#E6E9E2!important}
+main.ns .tl4 .tl-dot{border-color:#D9DDD4!important}main.ns .tl4 .tl-now .tl-dot{box-shadow:none!important}
+main.ns .tl-lockic{width:15px;height:15px;color:#C5CAC0}
+main.ns .tl-go{font-size:13px}
+@media (max-width:899px){main.ns .ns-areas .ns-c{flex-basis:78%!important;min-height:0!important}}
+main.ns .nc-top b{font-size:16px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}main.ns .nc-pct{font-size:16px}
+main.ns .ns-areas .ns-c{min-height:0!important;padding:16px 18px!important}main.ns .ns-why{margin:12px 0 4px!important}main.ns .nc-go{margin-top:0}
+@media (min-width:900px){main.ns .ns-plan{margin-top:44px!important}main.ns .ns-hero{gap:44px!important}}
+@media (min-width:900px){main.ns .ns-ringbox .ring{width:205px!important}main.ns .ns-ringbox .ring .num b{font-size:74px!important}main.ns .ns-ya .ns-youare{font-size:62px!important}
+  main.ns .ns-hero{gap:34px!important}main.ns .ns-plan{margin-top:34px!important}main.ns .ns-top2{margin-bottom:-26px;position:relative;z-index:1}}
 </style>
 </head>
 <body>
@@ -2421,7 +2456,7 @@ function board(name,all,areas,demo,plan,bud){const now=demo?new Date("2026-11-24
     <div class="ns-hero"><div class="ns-ringbox ns-ya"><h1 class="ns-youare">You are</h1>${ring(all,"hirable")}</div>
     <div class="ns-right ns-areas"><p class="ns-lab">Your score, broken down <span>(based on expert research) · tap one to fix it</span></p>
     <div class="ns-row">${areas.map((x,i)=>{const dn=S.stepsDone||{},left=areaPairs(x.k,S.answers.arch||{},S.profile||{}).pairs.filter(y=>!dn[y.fix.key]).length;
-      return `<a class="ns-c ns-btn" href="#area-${x.k}" style="animation-delay:${i*90}ms" aria-label="${esc(x.n)}: ${left?left+" to fix":"all good"}"><b>${esc(x.n).replace(" ","<br>")}</b>${(g=>`<ul class="ns-why">${g.length?g.map(t=>`<li>${esc(t)}</li>`).join(""):`<li class="ok">Looking strong</li>`}</ul>`)(areaPairs(x.k,S.answers.arch||{},S.profile||{}).pairs.filter(y=>!dn[y.fix.key]).slice(0,2).map(y=>gapShort(y.gap)))}<span class="ns-f"><span class="ns-n">${x.pr}%</span><span class="ns-cta ns-arrow${left?"":" ok"}" aria-hidden="true">${left?"→":"✓"}</span></span></a>`}).join("")}</div></div></div>
+      return `<a class="ns-c ns-btn" href="#area-${x.k}" style="animation-delay:${i*90}ms" aria-label="${esc(x.n)}: ${left?left+" to fix":"all good"}"><span class="nc-top"><b>${esc(x.n)}</b><span class="nc-pct">${x.pr}%</span></span>${(g=>`<ul class="ns-why">${g.length?g.map(t=>`<li>${esc(t)}</li>`).join(""):`<li class="ok">Looking strong</li>`}</ul>`)(areaPairs(x.k,S.answers.arch||{},S.profile||{}).pairs.filter(y=>!dn[y.fix.key]).slice(0,2).map(y=>gapShort(y.gap)))}<span class="nc-bar"><i style="width:${x.pr}%"></i></span><span class="nc-go" aria-hidden="true">${left?"→":"✓"}</span></a>`}).join("")}</div></div></div>
     <div class="ns-mid ns-plan">${plan?planBlock(plan):""}</div>`;
   return `<div class="ns-left"><p class="ns-d"><b>${day}</b><span>${date}</span></p>
     <div class="ns-scorerow"><div class="ns-big">${all}<small>%</small></div>${bud||""}</div>
