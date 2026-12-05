@@ -1678,19 +1678,23 @@ a{color:inherit}
 .crs .kick,.rf-you,.nc-pct,.ns-c .nc-pct,.slide-n b{color:var(--ink)!important}
 .gap .real b{box-shadow:none!important;transform:none!important}
 .home .poster .hook b{box-shadow:none!important}
-.crs .gap-top b{box-shadow:none!important}
 .mark,.orbm{transform:none}
 .tb-lab .on,.tb-row b.on{color:var(--ink)!important}
 .tb-bar i.l{background:var(--blue)}
 .cg-r.top b{color:var(--ink)!important}
-.crs .gap-top b{display:inline!important;transform:none!important;padding:0 .1em!important;-webkit-box-decoration-break:clone;box-decoration-break:clone;line-height:1.12}
-.crs .gap-top b{background:none!important;color:var(--blue)!important;-webkit-text-fill-color:var(--blue)!important;padding:0!important}
 .crs-hero{margin:36px 0 64px!important}
 .crs .kick{margin-bottom:18px!important;display:block}
 .crs .gap-top{margin:0 0 30px!important}
 .crs-fit{margin:0 0 34px!important}
 .crs .glance{margin-top:24px}
 @media (min-width:900px){.crs-hero{margin:56px 0 88px!important}}
+.crs .gap-top b{-webkit-text-fill-color:#fff}
+.crs .gap-top.long{font-size:clamp(26px,7.2vw,48px)!important}
+.crs .gap-top .nw{white-space:nowrap}
+.door,.door.main,.door:hover,.door.main:hover{background:#fff!important;color:var(--ink)!important;border:1.5px solid rgba(13,14,20,.18)!important;box-shadow:none!important;transform:none!important}
+.door:hover,.door.main:hover{border-color:var(--ink)!important}
+.door i,.door.main i{background:none!important;color:var(--ink)!important}
+.door.main em{color:var(--ink-soft)!important}
 </style>
 </head>
 <body>
@@ -3082,7 +3086,7 @@ function vResCareer(){const C=careerCtx();if(!C)return go("home"),"";if(isTrack(
     <div class="cr-top">${cPager(1)}<button class="txt cr-retake" data-act="begin" data-k="career">Retake quiz</button></div>
     <section class="crs-hero">
       <div class="crs-txt"><p class="kick">Your top match · ${m1.pct}%</p>
-        <h1 class="gap-top">You’re built for <b>${esc(f1)}</b></h1>
+        <h1 class="gap-top${f1.length>15?' long':''}">You’re built for<br><span class="nw"><b>${esc(f1)}</b>.</span></h1>
         <p class="crs-fit">${fit}</p>
         <button class="btn" data-act="pickgo" data-v="${(tgt||m1.d).id}">${tgt?"See how hirable I am →":"Make this my target →"}</button></div>
       <figure class="crs-fig"><img src="${isrc(mk)}" alt="${esc(IMG[mk])}"></figure>
