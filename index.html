@@ -2565,7 +2565,7 @@ const lcw=t=>String(t||"").split(" ").map(w=>/^[A-Z][a-z’']+$/.test(w)?w.toLow
 const TRACK_KEYS=/^(c_track|c_sub|d_sub|[mlfg]_[a-z]+)$/;
 /* track parts for a quiz screen: pick a track, then a specific category, then its details */
 function trackParts(career){
-  const P=[{id:"c_track",kind:"one",l:career?"What are you considering?":"What are you applying for?",opts:career?o(["corp","A corporate internship"],["startup","A startup internship"],...TRACK_OPTS.slice(1),["job","Not sure yet, show me options"]):o(...TRACK_OPTS)},
+  const P=[{id:"c_track",kind:"one",l:career?"What are you considering?":"What are you applying for?",opts:career?o(["job","An internship or job"],...TRACK_OPTS.slice(1),["unsure","Not sure yet, show me options"]):o(...TRACK_OPTS)},
    {id:"c_sub",kind:"one",when:isTrack,l:a=>`Which kind of ${TRACKS[a.c_track].t}?`,opts:a=>[...TRACKS[a.c_track].subs.map(([v,l])=>({v,l})),{v:"unsure",l:"Not sure yet"}]},
    {id:"d_sub",kind:"one",when:a=>isTrack(a)&&a.c_sub==="unsure",l:"Which sounds most like you?",opts:a=>TRACKS[a.c_track].decide.map(([v,l])=>({v,l}))}];
   Object.entries(TRACKS).forEach(([t,T])=>T.parts.forEach(x=>P.push({...x,when:a=>a.c_track===t&&!!trackSub(a)&&(!x.when||x.when(a))})));
@@ -3451,18 +3451,36 @@ function checkinBlock(){if(!checkinDue())return"";const c=UI.ci||(UI.ci={}),rc=S
     ${c.applied&&c.applied!=="0"?q("heard","Heard back?",[["no","Not yet"],["interview","Got an interview"],["offer","Got an offer"]]):""}
     ${q("fit",`Does ${esc(f)} still feel right?`,[["yes","Yes"],["unsure","Not sure"],["no","No"]])}
     <div class="ci-acts"><button class="btn" data-act="cisave" ${c.applied&&c.fit?"":"disabled"}>Update my score</button><button class="txt" data-act="ciskip">Not now</button></div></section></div>`}
-function whyMatch(C){const{a,R,m1}=C,w=flatPairs(a),d=m1.d,want=qWant(w),sc=qScore(w,d),lc=x=>x.charAt(0).toLowerCase()+x.slice(1);
-  const loves=sc.love.map(lc),tags=[...new Set(d.tags.filter(t=>want.includes(t)).map(t=>QLAB[t]).filter(Boolean))].slice(0,5),
-    inds=d.ind.filter(i=>(w.qind||[]).includes(i)).map(i=>QLAB[i]).filter(Boolean),r2=R.M[1],rows=[];
-  if(loves.length)rows.push(["Tasks you loved",`You said you’d love to ${esc(listJoin(loves.slice(0,4)))}. That’s the day-to-day work in ${esc(d.t.toLowerCase())}.`]);
-  if(tags.length)rows.push(["What you want from work",`You picked ${esc(listJoin(tags))}. This field scores high on all of them.`]);
-  if(inds.length)rows.push(["Industries you like",`You chose ${esc(listJoin(inds))}, where a lot of these roles are.`]);
-  if(m1.rb)rows.push(["Your resume","Your resume already has experience that fits this kind of role."]);
+const TRAIT={lead:["leading",["org","closer","people","talking"]],support:["supporting the team",["help","trusted","people"]],ideas:["coming up with ideas",["creative","make","blank","design"]],execute:["execution",["doer","org","plan"]],bigpic:["big-picture thinking",["biz","voice","strategy","fig"]],detail:["attention to detail",["numbers","depth","clear","fig"]],plan:["planning ahead",["plan","org"]],improv:["thinking on your feet",["improv","fast"]],people:["working with people",["people","talking"]],alone:["working on your own",["alone","depth"]]};
+const HOURS={finance:3,consult:3,legal:3,legis:3,campaign:3,polcomms:3,events:3,vc:2,pm:2,social:2,journal:2,policy:2,sales:2,ops:2,strategy:2,creator:2,comms:2,health:2,advocacy:2,polling:2,intl:2,hardware:2,ai:2,accounting:2,swe:1,data:1,brand:1,partner:1,ux:1,research:1,people:1,recruit:1,visual:1,program:1,edu:1,sustain:1,supply:1};
+function whyMatch(C){const{a,R,m1}=C,w=flatPairs(a),d=m1.d,sc=qScore(w,d),lc=x=>/^[A-Z][a-z]/.test(x)?x.charAt(0).toLowerCase()+x.slice(1):x,r2=R.M[1],rows=[];
+  /* 1. what you bring */
+  const tr=["tr1","tr2","tr3","t3","t1"].map(k=>w[k]).filter(v=>TRAIT[v]),fitT=tr.filter(v=>TRAIT[v][1].some(t=>d.tags.includes(t))),top=String(a.c_kgood||"").trim();
+  const shown=(fitT.length?fitT:tr).slice(0,3).map(v=>TRAIT[v][0]);
+  let b1=top&&!/^(none|one|three)$/.test(top)?`Your #1 skill: ${esc(lc(top))}. `:"";
+  if(shown.length)b1+=`On a team you bring ${esc(listJoin(shown))}${fitT.length?`, which ${esc(d.t.toLowerCase())} teams rely on`:""}.`;
+  if(m1.rb)b1+=` Your resume already shows experience that fits.`;
+  if(b1)rows.push(["What you bring to the table",b1.trim()]);
+  /* 2. the work this field requires */
+  const sk=(FIELD_SKILLS[d.id]||[]).slice(0,4).map(lc),loves=sc.love.map(lc),nos=QTASKS.filter(t=>w["r_"+t[0]]==="no"&&!t[2].includes(d.id)).map(t=>t[1]);
+  let b2=sk.length?`Day to day it’s ${esc(listJoin(sk))}.`:`Day to day it’s the work of a ${esc(d.role)}.`;
+  if(loves.length)b2+=` You said you’d love to ${esc(listJoin(loves.slice(0,2)))}, which is a big part of it.`;
+  if(nos.length)b2+=` You said no to “${esc(nos[0])},” and there’s little of that here.`;
+  rows.push(["The work this field requires",b2]);
+  /* 3. what the industry prioritizes */
+  const pb=PAY_BAND[d.id]??1,h=HOURS[d.id]||1,vals=w.qval||[];
+  let b3=`${["Pay starts lower than most","Pay is around average","Pay is good","Pay is among the highest for new grads"][pb]}, and ${["","hours are mostly normal","there are busy stretches","long hours are normal"][h]}.`;
+  const wantMoney=w.k_pay==="high"||vals.includes("money"),wantBal=vals.includes("flex")||w.k_pay==="low"||vals.includes("stable");
+  if(wantMoney&&pb>=2)b3+=" You said pay matters a lot, so that lines up.";
+  else if(wantMoney)b3+=" You said pay matters a lot, so aim for bigger companies in this field.";
+  else if(wantBal&&h<=1)b3+=" You want balance, and this field usually gives it.";
+  else if(wantBal)b3+=" You want balance, so look for teams with sane hours.";
+  rows.push(["What this industry prioritizes",b3]);
   rows.push(["Roles to look for",esc(listJoin(m1.titles.slice(0,3)))+"."]);
   if(r2)rows.push(["Close second",`${esc(r2.d.t)} at ${r2.pct}%. ${m1.pct-r2.pct<=6?"Very close, so it’s worth testing both.":"A clear gap, so this one fits you best."}`]);
   return `<details class="why"><summary><span class="why-pl" aria-hidden="true">+</span>Why you got this</summary><div class="why-in">
     ${rows.map(([h,t])=>`<div class="why-r"><b>${h}</b><p>${t}</p></div>`).join("")}
-    <p class="why-n">Your ${m1.pct}% compares ${DIRS.length} fields using the tasks you rated, what you want and your resume.</p></div></details>`}
+    <p class="why-n">Your ${m1.pct}% compares ${DIRS.length} fields using what you bring, the work you rated and what you want.</p></div></details>`}
 function vResCareer(){const C=careerCtx();if(!C)return go("home"),"";if(isTrack(C.a))return vResTrack(C.a);const{R,m1,pick}=C,f1=m1.d.t.toLowerCase(),tgt=pick&&(DIRS.find(d=>d.id===pick)||m1.d);
   const mk=FIELD_IMG[m1.d.id]||"lobby",fit=m1.loves.length?`You’d love to ${esc(m1.loves[0])}${m1.loves[1]?`, and ${esc(m1.loves[1])}`:""}.`:esc(cWhy(m1)),pk=PATH_FIELD[m1.d.id];
   return shell(`<main class="screen anim-in crx cr1 crs">${checkinBlock()}
