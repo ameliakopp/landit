@@ -1695,6 +1695,29 @@ a{color:inherit}
 .door:hover,.door.main:hover{border-color:var(--ink)!important}
 .door i,.door.main i{background:none!important;color:var(--ink)!important}
 .door.main em{color:var(--ink-soft)!important}
+/* simplest quiz */
+.qz-body ~ * .circ,.top .circ,.top .chipc,.circ,.chipc{border:0!important;box-shadow:none!important;background:transparent!important}
+.chipc{color:var(--ink-soft)!important;font-size:14px!important}
+.qp-pct,.qz-pick{display:none!important}
+.qp-n{font-weight:500!important;color:var(--ink-soft)!important;letter-spacing:0!important;font-size:13px!important}
+.qp-bar{height:4px!important;border-radius:4px!important}
+.qp-bar i{border-radius:4px!important}
+.qsec span{background:none!important;color:var(--ink-soft)!important;padding:0!important;box-shadow:none!important;transform:none!important;font-weight:600!important}
+.qsec span::after{content:" ·";}
+@media (min-width:900px){main.qz-body .qz-r{background:transparent!important;border:0!important;box-shadow:none!important;padding:8px 0 0!important}}
+.qfoot .go:disabled{background:#E6E7EB!important;color:rgba(13,14,20,.4)!important;opacity:1!important;box-shadow:none!important}
+.qfoot .go{box-shadow:none!important}
+@media (min-width:900px){.qfoot,.qfoot .in{background:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important}.qfoot{pointer-events:none}.qfoot .go{pointer-events:auto}}
+@media (min-width:900px){
+main.screen.qz-body{max-width:1120px!important;grid-template-columns:minmax(0,1fr) minmax(0,.9fr)!important;grid-template-rows:auto auto 1fr;column-gap:88px!important;row-gap:0!important;align-items:start!important;padding-top:64px!important;padding-bottom:140px!important}
+main.qz-body .qz-l{display:contents!important}
+main.qz-body .qz-l>.qsec{grid-column:1;grid-row:1;margin:0 0 14px!important}
+main.qz-body .qz-l>.qhead{grid-column:1;grid-row:2;margin:0 0 32px!important}
+main.qz-body .qz-r{grid-column:1;grid-row:3;min-height:0!important;padding:0!important}
+main.qz-body .qz-l>figure{grid-column:2;grid-row:1/4;align-self:start;position:sticky;top:24px}
+main.qz-body .qz-l>figure img{width:100%!important;height:auto!important;max-height:68vh!important;object-fit:cover!important;border-radius:4px}
+main.qz-body .qq{font-size:44px!important;line-height:1.04!important}
+}
 </style>
 </head>
 <body>
