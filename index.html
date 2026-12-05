@@ -1796,6 +1796,14 @@ a.chipc[href="#join"]:hover{border-color:var(--ink)!important}
 @media (min-width:900px){.tc{grid-template-columns:1fr 1fr;gap:72px;padding:56px 64px!important}
 .tc-why{border-top:0!important;border-left:1px solid var(--line);padding:8px 0 8px 64px!important}}
 @media (min-width:900px){.tc-why h4{font-size:36px!important}.tc-why p{font-size:22px!important}.tc h3{font-size:40px!important}.tc-lab{font-size:16px!important}}
+.blk{margin:56px 0 40px;padding:0;max-width:820px;text-align:left}
+.blk-k{margin:0 0 12px;font-size:14px;font-weight:600;color:var(--ink-soft)}
+.blk h2{margin:0;font:800 clamp(28px,5vw,44px)/1.1 "Inter",system-ui,sans-serif;letter-spacing:-.035em;color:var(--ink)}
+.blk h2 b{color:var(--blue)}
+.blk p:last-child{margin:14px 0 0;font-size:17px;color:var(--ink-soft)}
+.blk .blk-b{margin:22px 0 0!important;font-size:clamp(20px,3.6vw,26px)!important;color:var(--ink)!important;font-weight:600;letter-spacing:-.02em}
+.blk .blk-b b{color:var(--blue);font-weight:800}
+.blk p:last-child{margin-top:8px!important}
 </style>
 </head>
 <body>
@@ -3102,8 +3110,12 @@ function realPlan(R){const a=S.answers.arch||{},p=S.profile||{},dn=S.stepsDone||
   let day=0;st.forEach(x=>{if(!x.done)day+=x.days;x.by=new Date(addDays(TODAY,day)+"T12:00").toLocaleDateString("en-US",{month:"short",day:"numeric"})});
   const total=Math.max(1,Math.round(st.filter(x=>!x.done).reduce((n,x)=>n+x.days,0)/7)),ab=applyBy(a);
   return {st,total,late:ab&&ab<addDays(TODAY,day)?new Date(ab+"T12:00").toLocaleDateString("en-US",{month:"short",day:"numeric"}):null}}
+function blockCall(){const R=S.answers.arch&&archR0();if(!R)return"";const a=S.answers.arch,d=DIMS.slice().sort((x,y)=>R.dims[x.k]-R.dims[y.k])[0],g=areaGaps(d.k,a,S.profile||{}).gaps[0];
+  return `<section class="blk"><h2>You’re ${R.score}% hirable. That won’t change until you fix what’s holding you back.</h2>
+    <p class="blk-b">Your biggest block: <b>${esc(g?gapShort(g):dimName(d,a))}</b></p>
+    <p>${esc(dimName(d,a))} is your lowest area, at ${Math.round(R.dims[d.k])}%.</p></section>`}
 function planBlock(P){const cur=P.st.findIndex(x=>!x.done);
-  return `<p class="ns-lab">Next steps <span>· about ${P.total} week${P.total>1?"s":""}${P.late?` · your target is ${P.late}, start today`:""}</span></p>
+  return `${blockCall()}<p class="ns-lab">Next steps <span>· about ${P.total} week${P.total>1?"s":""}${P.late?` · your target is ${P.late}, start today`:""}</span></p>
     <ol class="tline tl2 tl3 tl4">${P.st.map((x,i)=>`<li class="${i===cur?"tl-now":""}${x.done?" tl-done":""}" title="${esc(x.d)}"><i class="tl-dot" aria-hidden="true">${x.done?"✓":i+1}</i><div><b>${esc(x.t)}</b><em>${x.done?"Done":i===cur?`Now → ${x.by}`:i===P.st.length-1?`Apply by ${x.by}`:x.by}</em>
       ${x.done?`<button class="tl-btn tl-undo" data-act="stage" data-i="${i}" data-v="0">Undo</button>`:i===cur?(i===0&&!S.results.career?`<button class="tl-btn tl-go" data-act="begin" data-k="career">Take the career diagnostic →</button>`:`<button class="tl-btn tl-go" data-act="stage" data-i="${i}" data-v="1">Mark as done ✓</button>`):`<span class="tl-lockic" aria-label="Locked"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>`}</div></li>`).join("")}</ol>`}
 function vSteps(){const R=archR0();if(!R)return go("home"),"";const dn=S.stepsDone||{},p=S.profile||{};
