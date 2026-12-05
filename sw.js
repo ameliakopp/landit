@@ -1,5 +1,5 @@
 // Hirable offline support. Bump VERSION to force every phone to refresh cached images.
-const VERSION = "hirable-v44";
+const VERSION = "hirable-v45";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png"];
 
 self.addEventListener("install", e => {
@@ -22,6 +22,14 @@ self.addEventListener("fetch", e => {
     e.respondWith(fetch(req)
       .then(res => { const copy = res.clone(); caches.open(VERSION).then(c => c.put("./index.html", copy)); return res; })
       .catch(() => caches.match("./index.html")));
+    return;
+  }
+
+  // Career research data and the matching engine: newest first, saved copy offline.
+  if (url.origin === self.location.origin && (url.pathname.includes("/data/") || url.pathname.endsWith("/career-engine.js"))) {
+    e.respondWith(fetch(req)
+      .then(res => { if (res.ok) { const copy = res.clone(); caches.open(VERSION).then(c => c.put(req, copy)); } return res; })
+      .catch(() => caches.match(req)));
     return;
   }
 

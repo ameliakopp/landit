@@ -2078,11 +2078,47 @@ main.trx .trx-next{display:grid;grid-template-columns:1fr;gap:14px}main.trx .trx
 .dvc-none{flex:1;display:grid;place-items:center;background:#f1f1f1;border-radius:9px;font-size:13px;opacity:.6}
 .dvc h3{margin:6px 0 0;font-size:15px}.dvc-sub{margin:0;font-size:12px;opacity:.65}.dvc-sk{margin:2px 0;font-size:12px}
 .dvc-go{margin-top:auto;font-size:13px;font-weight:600;padding-top:6px}
+/* career intelligence: specialization match */
+.spx{gap:0}.spx .sp-back{align-self:flex-start;padding-left:0}
+.sp-sec{font-size:14px;color:var(--mute);margin:0 0 10px}
+.sp-skip{margin-top:14px;align-self:flex-start;padding-left:2px}
+.sp-h{font-size:clamp(30px,6vw,44px);line-height:1.05;margin:4px 0 6px;letter-spacing:-.02em}
+.sp-in{color:var(--mute);margin:0 0 14px;font-size:15px}
+.sp-sum{font-size:17px;line-height:1.5;margin:0 0 18px;max-width:640px}
+.sp-go{margin:0 0 26px;max-width:420px}
+.sp-conf{display:inline-block;padding:2px 10px;border-radius:99px;font-size:13px;background:#EEF3E6;color:#2F4A14}
+.sp-conf.sp-medium{background:#F6EFD9;color:#5A4410}.sp-conf.sp-low{background:#F1F1EC;color:var(--mute)}
+.sp-box{border:1px solid var(--line);border-radius:14px;background:#fff;padding:18px 20px;margin:0 0 16px}
+.sp-box h2,.sp-h2{font-size:19px;margin:0 0 10px;letter-spacing:-.01em}.sp-h2{margin:24px 0 12px}
+.sp-box h3{font-size:15px;margin:16px 0 6px}
+.sp-box p{margin:0 0 10px;line-height:1.55}
+.sp-ul{margin:0 0 10px;padding-left:20px;line-height:1.55}.sp-ul li{margin:0 0 6px}
+.sp-ul.neg li::marker{color:#B5482B}
+.sp-mute{color:var(--mute);font-size:14px;line-height:1.5}
+.sp-note{background:#F6EFD9;border-radius:10px;padding:10px 12px;font-size:14px}
+.sp-cards{display:grid;gap:12px;margin:0 0 24px}@media (min-width:760px){.sp-cards{grid-template-columns:1fr 1fr}}
+.sp-card{position:relative;display:flex;flex-direction:column;gap:5px;padding:16px 40px 16px 18px;border:1px solid var(--line);border-radius:14px;background:#fff;color:inherit;text-decoration:none}
+.sp-card b{font-size:17px}.sp-card .sp-f{font-size:13px;color:var(--mute)}.sp-card .sp-s{font-size:14.5px;line-height:1.45}.sp-card .sp-w{font-size:13.5px;color:var(--mute)}
+.sp-card i{position:absolute;right:16px;top:50%;transform:translateY(-50%);font-style:normal;color:var(--mute)}
+.sp-all{margin:0 0 20px}.sp-rank{list-style:none;margin:10px 0 0;padding:0}
+.sp-rank li{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.sp-rk{width:22px;color:var(--mute);font-size:14px}.sp-rn{flex:1;display:flex;flex-direction:column}.sp-rn small{color:var(--mute);font-size:12.5px;line-height:1.4}
+.sp-rt{font-variant-numeric:tabular-nums;font-weight:600}
+.sp-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}.sp-chips .sk-chip{text-decoration:none}
+.sp-tag{font-size:13px;padding:5px 11px;border-radius:99px;background:#F1F1EC}
+.sp-more{margin:8px 0 30px}
+.sp-sk{list-style:none;margin:0;padding:0}.sp-sk li{display:flex;flex-direction:column;gap:2px;padding:9px 0;border-top:1px solid var(--line)}.sp-sk li:first-child{border-top:0}
+.sp-sk span{font-size:13px;color:var(--mute)}.sp-sk small{font-size:13.5px;line-height:1.45}
+.sp-pay{display:flex;flex-wrap:wrap;gap:10px 26px;margin:0 0 12px}.sp-pay dt{font-size:13px;color:var(--mute)}.sp-pay dd{margin:0;font-size:20px;font-weight:600}
+.sp-src{font-size:13px;color:var(--mute)}.sp-src a,.sp-srcs a{color:inherit}
+.sp-srcs small{color:var(--mute)}
+.sp-cta{margin:0 0 22px}
 </style>
 </head>
 <body>
 <div id="app"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="career-engine.js?v=2"></script>
 <script>
 /* ================= Hirable ================= */
 const $=s=>document.querySelector(s);
@@ -3690,6 +3726,7 @@ function vResCareer(){const C=careerCtx();if(!C)return go("home"),"";if(isTrack(
         <button class="btn" data-act="pickgo" data-v="${(tgt||m1.d).id}">${tgt?"See how hirable I am →":"Make this my target →"}</button></div>
       <figure class="crs-fig"><img src="${isrc(mk)}" alt="${esc(IMG[mk])}"></figure>
     </section>
+    ${specCta()}
     ${fitBlock(C.a,careerFit(C))}
     ${careerGlance(R)}
     <details class="more"><summary>More for you<span>Specific roles, other options</span></summary><div class="more-in">
@@ -3853,7 +3890,7 @@ function render0(){const r=route();let html;
   else if(r==="auth")html=shell(`<main class="screen center"><div class="orb busy"></div><span class="loadpill"><i></i>Logging you in</span></main>`,{bare:true});
   else if(r==="join")html=vJoin();else if(r==="setup")html=vSetup();
   else if(r==="q-arch"||r==="q-career")html=vQuiz(r.slice(2));
-  else if(r==="dev-careers")html=vDevCareers();else if(r==="r-arch")html=vResArch();else if(r==="r-career")html=vResCareer();else if(r==="r-career2")html=vResCareer2();else if(r==="r-career3")html=vResCareer3();
+  else if(r==="dev-careers")html=vDevCareers();else if(r==="spec")html=vSpec();else if(r==="spec-r")html=vSpecR();else if(r.startsWith("spec-r-"))html=vSpecR(r.slice(7));else if(r.startsWith("spec-"))html=vSpec(r.slice(5));else if(r.startsWith("sp-"))html=vSpecP(r.slice(3));else if(r==="r-arch")html=vResArch();else if(r==="r-career")html=vResCareer();else if(r==="r-career2")html=vResCareer2();else if(r==="r-career3")html=vResCareer3();
   else if(r==="next")html=vNext();else if(r==="paths")html=vPaths();else if(r==="compare")html=vCompare();else if(r.startsWith("path-"))html=vPath(r.slice(5));else if(r==="me")html=vMe();else if(r==="why")html=vWhy();else if(r==="steps")html=vSteps();else if(r==="about")html=vAbout();else if(r==="breakdown")html=vBreak();else if(r.startsWith("area-"))html=vArea(r.slice(5));else html=vHome();
   const vk=UI.loading?"load":r+(r.startsWith("q-")&&S.draft[r.slice(2)]?":"+S.draft[r.slice(2)].i:"");document.body.classList.toggle("still",UI.lastView===vk);UI.lastView=vk;
   const same=UI.lastView===vk&&document.body.classList.contains("still"),y0=window.scrollY;
@@ -4031,6 +4068,96 @@ function vDevCareers(){if(!DEV_ON)return shell(`<main class="screen"><h1>Dev mod
   return shell(`<main class="screen devc"><h1>All careers <span class="dvc-n">${DIRS.length}</span></h1>
     <p class="dvc-sub">Each card shows the photo women and men see. "Open result page" previews that field as someone's top match (nothing is saved).</p>
     ${Object.entries(groups).map(([g,L])=>`<h2>${esc(g.charAt(0).toUpperCase()+g.slice(1))}</h2><div class="dvc-grid">${L.map(card).join("")}</div>`).join("")}</main>`)}
+/* ---------- career intelligence: specialization match (data from data/careers-index.json, engine in career-engine.js) ---------- */
+let CDB=null,CDB_P=null,CDB_ERR=false;const CFILE={},CFILE_P={};
+function cdbLoad(){if(CDB)return Promise.resolve(CDB);return CDB_P||(CDB_P=fetch("data/careers-index.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(j=>{CDB=j;CDB_ERR=false;return j}).catch(e=>{CDB_P=null;CDB_ERR=true;throw e}))}
+function cfileLoad(f){if(CFILE[f])return Promise.resolve(CFILE[f]);return CFILE_P[f]||(CFILE_P[f]=fetch(`data/careers/${encodeURIComponent(f)}.json`,{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(j=>CFILE[f]=j).catch(e=>{delete CFILE_P[f];throw e}))}
+const CE=()=>window.CareerEngine;
+function specWait(msg){if(!CDB_ERR)cdbLoad().then(render,render);return shell(`<main class="screen center">${CDB_ERR?`<h1>We couldn’t load the career data</h1><p class="kick">Check your connection and try again.</p><button class="btn" data-act="spretry">Try again</button>`:`<div class="orb busy"></div><span class="loadpill"><i></i>${esc(msg||"Loading careers")}</span>`}</main>`,{bare:false})}
+function specFieldsFor(){const rc=S.results.career;return rc&&rc.top?rc.top.map(x=>({id:x.id,pct:x.pct})):[]}
+function specNew(only){const a=S.answers.career||{},st=CE().start(CDB,specFieldsFor(),CE().studentFromAnswers(flatPairs(a)),only?{fields:[only]}:{});S.spec={st,only:only||null,v:CDB.v,at:new Date().toISOString().slice(0,10)};save();return S.spec}
+function specCur(only){let sp=S.spec;if(!sp||!sp.st||(only&&sp.only!==only)||(!only&&sp.only))sp=specNew(only);
+  // drop answers to questions that no longer exist after a data update
+  const Q=new Set(CDB.questions.map(q=>q.id)),P=new Set(CDB.profiles.map(p=>p.id));if(sp.st.asked.some(q=>!Q.has(q))||sp.st.cands.some(c=>!P.has(c))){sp=specNew(sp.only)}return sp}
+const fTitle=f=>(CDB&&CDB.fields[f]&&CDB.fields[f].title)||((DIRS.find(d=>d.id===f)||{}).t)||f;
+function vSpec(only){if(!CE())return shell(`<main class="screen center"><h1>Something didn’t load</h1><p class="kick">Refresh the page to try again.</p></main>`);if(!CDB)return specWait();
+  if(!only&&!S.results.career)return go("home"),"";
+  const sp=specCur(only),st=sp.st;
+  if(!st.cands.length)return shell(`<main class="screen anim-in spx"><a class="txt sp-back" href="#r-career">← Back</a><h1>We’re still researching ${esc(only?fTitle(only).toLowerCase():"your top fields")}</h1><p class="kick">Specializations for ${esc(only?fTitle(only).toLowerCase():"these fields")} aren’t in our research database yet. Check back soon.</p></main>`);
+  const q=CE().next(CDB,st);if(!q){go(only?"spec-r-"+only:"spec-r");return ""}
+  const n=st.asked.length+1,tot=Math.max(n,Math.min(CE().MAX_Q,n+2)),pct=Math.round(st.asked.length/CE().MAX_Q*100);
+  return shell(`<div class="qprog"><span class="qp-n">Question ${n} of up to ${CE().MAX_Q}</span><span class="qp-bar"><i style="width:${Math.max(2,pct)}%"></i></span><b class="qp-pct">${pct}%</b></div>
+    <main class="screen qz-body anim-in spq" data-q="${esc(q.id)}"><div class="qz-l"><p class="sp-sec">Narrowing down · ${esc(st.fields.map(fTitle).join(", "))}</p>
+      <div class="qhead"><h1 class="qq">${esc(q.p)}</h1><p class="qsub">Pick the one you’d actually want. There’s no right answer.</p></div></div>
+      <div class="qz-r"><p class="qz-pick">Choose your answer</p><div class="tiles one-col">${q.ch.map((c,i)=>`<button class="tile" data-act="spans" data-q="${esc(q.id)}" data-v="${esc(c.id)}"><span class="k">${String(i+1).padStart(2,"0")}</span><span>${esc(c.l)}</span></button>`).join("")}</div>
+      <button class="txt sp-skip" data-act="spans" data-q="${esc(q.id)}" data-v="">Not sure, skip this one</button></div></main>`,
+    {top:`<button class="circ" data-act="spback" aria-label="Back">←</button><span class="chipc">${tot-n+1>1?"About "+Math.max(1,Math.round((tot-n+1)*.25))+" min":"Almost done"}</span><button class="circ" data-act="spexit" aria-label="Close">×</button>`})}
+const CONF_L={high:"Strong match",medium:"Likely match",low:"Early read"};
+const money=v=>v==null?"?":"$"+(v>=1000?Math.round(v/1000)+"k":v);
+const range=r=>r&&r.low!=null&&r.high!=null?`${money(r.low)}–${money(r.high)}`:r&&r.low!=null?`${money(r.low)}+`:null;
+function payLine(p){const y=p.pay||{};if(y.c==="insufficient"||(!y.m&&!y.e))return "Pay data not available yet";return [y.e?`Entry ${money(y.e[0])}–${money(y.e[1])}`:"",y.m?`median ${money(y.m)}`:""].filter(Boolean).join(" · ")+(y.c==="estimated"?" (estimate)":"")}
+function vSpecR(only){if(!CE())return go("home"),"";if(!CDB)return specWait();const sp=S.spec;if(!sp||!sp.st||(only||null)!==(sp.only||null))return go(only?"spec-"+only:"spec"),"";
+  const R=CE().result(CDB,sp.st),m=R.primary;if(!m)return go("r-career"),"";const X=CE().explain(CDB,sp.st,m.id,R.ranked),c=R.confidence;
+  const card=x=>{const e=CE().explain(CDB,sp.st,x.id,R.ranked);return `<a class="sp-card" href="#sp-${esc(x.id)}"><span class="sp-f">${esc(fTitle(x.p.f))}${x.p.status==="emerging"?` · <em>emerging</em>`:""}</span><b>${esc(x.p.name)}</b><span class="sp-s">${esc(x.p.sum)}</span>${e.why[0]?`<span class="sp-w">${esc(e.why[0])}</span>`:""}<i>→</i></a>`};
+  const kindL={field:"Career match",dim:"How you like to work",mot:"What you want",avoid:"Things you don’t want",answer:"Your answers",answer_dim:"Your answers",answer_mot:"Your answers"};
+  const rows=R.ranked.map((x,i)=>{const g={};x.parts.forEach(p=>{const k=kindL[p.kind];g[k]=(g[k]||0)+p.v});
+    return `<li><span class="sp-rk">${i+1}</span><span class="sp-rn"><b>${esc(x.p.name)}</b><small>${esc(fTitle(x.p.f))} · ${Object.entries(g).map(([k,v])=>`${esc(k)} ${v>=0?"+":"−"}${Math.abs(v).toFixed(1)}`).join(" · ")}</small></span><span class="sp-rt">${x.total.toFixed(1)}</span></li>`}).join("");
+  return shell(`<main class="screen anim-in spx spr">
+    <div class="cr-top"><a class="txt sp-back" href="#r-career">← Your career match</a><button class="txt" data-act="spredo">Retake</button></div>
+    <p class="kick">Your best-fit specialization · <span class="sp-conf sp-${c.level}">${CONF_L[c.level]}</span></p>
+    <h1 class="sp-h">${esc(m.p.name)}</h1><p class="sp-in">${esc(fTitle(m.p.f))}${m.p.title?` · start as ${esc(m.p.title)}`:""}</p>
+    <p class="sp-sum">${esc(m.p.sum)}</p>
+    <a class="btn sp-go" href="#sp-${esc(m.id)}">See what the work is really like →</a>
+    <section class="sp-box"><h2>Why it fits</h2>${X.why.length?`<ul class="sp-ul">${X.why.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`:`<p class="sp-mute">Mostly from your career match. Answer more questions for a sharper read.</p>`}
+      ${X.against.length?`<h3>What might not fit</h3><ul class="sp-ul neg">${X.against.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`:""}
+      ${X.conflict?`<p class="sp-note">Some of your answers pulled in different directions on this one. Worth testing in real life before you commit.</p>`:""}
+      ${X.missing.length?`<h3>What we’d still want to know</h3><ul class="sp-ul">${X.missing.map(t=>`<li>${esc(t.text)}</li>`).join("")}</ul>`:""}
+      ${c.why.length?`<p class="sp-mute">${esc(CONF_L[c.level])}: ${esc(c.why.join(" "))}</p>`:""}</section>
+    ${R.secondary.length?`<h2 class="sp-h2">Also worth a look</h2><div class="sp-cards">${R.secondary.map(card).join("")}</div>`:""}
+    <details class="more sp-all"><summary>How every option scored<span>${R.ranked.length} specializations, with the math</span></summary><div class="more-in">
+      <p class="sp-mute">Each option starts from your career match, then gains or loses points from how you like to work, what you want, and each answer here. Higher is a better fit.</p><ol class="sp-rank">${rows}</ol></div></details>
+    <div class="sp-more"><p class="sp-mute">Curious about a different field?</p><div class="sp-chips">${specFieldsFor().slice(0,6).filter(f=>CDB.fields[f.id]&&f.id!==only).map(f=>`<a class="sk-chip" href="#spec-${esc(f.id)}">${esc(fTitle(f.id))}</a>`).join("")}</div></div>
+  </main>`,{tabs:"me"})}
+function vSpecP(id){if(!CDB)return specWait();const p=CDB.profiles.find(x=>x.id===id);if(!p)return go("spec-r"),"";const F=CFILE[p.f];
+  if(!F){cfileLoad(p.f).then(render,()=>{toast("Couldn’t load this profile. Check your connection.");render()});return shell(`<main class="screen center"><div class="orb busy"></div><span class="loadpill"><i></i>Loading ${esc(p.name)}</span></main>`)}
+  const P=F.specializations.find(x=>x.id===id);if(!P)return go("spec-r"),"";const W=P.work||{},E=P.experience||{},Y=P.pay||{},O=P.outlook||{},M=P.motivations||{},T=P.titles||{},src=Object.fromEntries((F.sources||[]).map(s=>[s.id,s]));
+  const L=(a,cls)=>a&&a.length?`<ul class="sp-ul${cls?" "+cls:""}">${a.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:"";
+  const srcA=ids=>(ids||[]).filter(i=>src[i]).map(i=>`<a href="${esc(src[i].url)}" target="_blank" rel="noopener">${esc(src[i].publisher||src[i].title)}${src[i].published?` (${esc(src[i].published)})`:""}</a>`).join(", ");
+  const sk=(P.skills||[]).slice().sort((a,b)=>b.importance-a.importance),skN=s=>esc((CDB.skills&&CDB.skills[s.id])||(F.new_skills||[]).find(x=>x.id===s.id)?.name||s.id.replace(/_/g," "));
+  const pr=[["Entry",Y.entry],["Mid-career",Y.mid],["Senior",Y.senior]].filter(([,r])=>range(r));
+  const DW=CE().DIMS.map(k=>({k,v:P.dims[k]})).filter(x=>Math.abs(x.v)===2).map(x=>CE().dimWord(x.k,x.v));
+  const back=S.spec?(S.spec.only?"#spec-r-"+S.spec.only:"#spec-r"):"#r-career";
+  return shell(`<main class="screen anim-in spx spp">
+    <a class="txt sp-back" href="${back}">← Back</a>
+    <p class="kick">${esc(F.field_title)}${P.subcategory?` · ${esc(P.subcategory)}`:""}${P.status==="emerging"?` · <em>emerging</em>`:""}</p>
+    <h1 class="sp-h">${esc(P.name)}</h1><p class="sp-sum">${esc(P.summary)}</p>
+    ${DW.length?`<div class="sp-chips">${DW.map(w=>`<span class="sp-tag">${esc(w)}</span>`).join("")}</div>`:""}
+    <section class="sp-box"><h2>What you’d actually do</h2><p>${esc(W.description)}</p>${W.day_to_day&&W.day_to_day.length?`<h3>A normal day</h3>${L(W.day_to_day)}`:""}${W.weekly&&W.weekly.length?`<h3>Every week</h3>${L(W.weekly)}`:""}${W.projects&&W.projects.length?`<h3>Projects you’d own</h3>${L(W.projects)}`:""}</section>
+    <section class="sp-box"><h2>How you’re judged</h2>${L(W.kpis)}${W.entry_vs_senior?`<p class="sp-mute">${esc(W.entry_vs_senior)}</p>`:""}</section>
+    <section class="sp-box"><h2>Skills</h2><ul class="sp-sk">${sk.map(s=>`<li><b>${skN(s)}</b><span>${s.essential?"Must-have":"Nice to have"} · ${s.level==="entry"?"needed from day one":"builds over time"}${s.trainable===false?" · hard to teach":""}</span>${s.usage?`<small>${esc(s.usage)}</small>`:""}</li>`).join("")}</ul></section>
+    <section class="sp-box"><h2>Who it suits</h2>${M.why_rewarding?`<p>${esc(M.why_rewarding)}</p>`:""}${M.drawn_to?`<p><b>Drawn to it:</b> ${esc(M.drawn_to)}</p>`:""}${M.not_for?`<p><b>Not for:</b> ${esc(M.not_for)}</p>`:""}</section>
+    <section class="sp-box"><h2>The hard parts</h2>${L(E.stressors)}${E.hours?`<p><b>Hours:</b> ${esc(E.hours)}</p>`:""}${E.work_life?`<p>${esc(E.work_life)}</p>`:""}<p class="sp-mute">Burnout risk: ${esc(E.burnout_risk||"unknown")}</p></section>
+    <section class="sp-box"><h2>Pay (US)</h2>${Y.confidence==="insufficient"||(!pr.length&&Y.median==null)?`<p>We couldn’t find reliable pay data for this specialization yet.</p>`:`${pr.length?`<dl class="sp-pay">${pr.map(([l,r])=>`<div><dt>${l}</dt><dd>${range(r)}</dd></div>`).join("")}</dl>`:""}${Y.median!=null?`<p><b>Median ${money(Y.median)}</b>${Y.median_basis?` · ${esc(Y.median_basis)}`:""}</p>`:""}`}
+      ${Y.structure?`<p>${esc(Y.structure)}</p>`:""}<p class="sp-mute">${Y.confidence==="sourced"?"From the sources below.":Y.confidence==="estimated"?"Estimate: based on a broader job category or several sources, not this exact role.":""} ${Y.notes?esc(Y.notes):""}</p>${srcA(Y.source_ids)?`<p class="sp-src">Source: ${srcA(Y.source_ids)}</p>`:""}</section>
+    <section class="sp-box"><h2>Where it’s heading</h2><p>Demand: <b>${esc(O.demand||"unknown")}</b>${O.projection&&O.projection.pct!=null?` · ${O.projection.pct>0?"+":""}${esc(O.projection.pct)}% projected ${esc(O.projection.period||"")} (${esc(O.projection.basis||"")})`:""}</p>${L(O.trends)}
+      <p><b>AI exposure: ${esc(O.ai_exposure||"unknown")}.</b> ${esc(O.ai_notes||"")}</p>${O.projection&&srcA([O.projection.source_id])?`<p class="sp-src">Source: ${srcA([O.projection.source_id])}</p>`:""}</section>
+    <section class="sp-box"><h2>Getting in</h2>${P.education&&P.education.typical?`<p>${esc(P.education.typical)}</p>`:""}${T.entry&&T.entry.length?`<p><b>Entry titles:</b> ${esc(T.entry.join(", "))}</p>`:""}${T.common&&T.common.length?`<p><b>Also called:</b> ${esc([...T.common,...(T.alternative||[])].join(", "))}</p>`:""}${P.progression?`<p><b>Path:</b> ${esc(P.progression)}</p>`:""}
+      <p class="sp-mute">Straight out of college: ${P.new_grad_access==="high"?"very doable":P.new_grad_access==="medium"?"possible, often after an internship":"rare, most people start elsewhere first"}.</p>
+      ${P.employers&&P.employers.length?`<p><b>Who hires:</b> ${esc(P.employers.slice(0,8).join(", "))}</p>`:""}</section>
+    <details class="more sp-all"><summary>Sources and research notes<span>${(F.sources||[]).length} sources · researched ${esc(P.researched_at||F.researched_at||"")}</span></summary><div class="more-in">
+      <p class="sp-mute">Research confidence ${Math.round((P.confidence||0)*100)}%. ${P.missing&&P.missing.length?"Not yet verified: "+esc(P.missing.join(", ")).replace(/_/g," ")+".":""}</p>
+      <ul class="sp-ul sp-srcs">${(F.sources||[]).map(s=>`<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title||s.url)}</a> <small>${esc(s.publisher||"")}${s.published?" · "+esc(s.published):""}</small></li>`).join("")}</ul></div></details>
+  </main>`,{tabs:"me"})}
+function specCta(){const rc=S.results.career;if(!rc||!rc.top||CDB_ERR)return"";if(!CDB){cdbLoad().then(()=>{if(route()==="r-career")render()},()=>{});return""}if(!rc.top.slice(0,3).some(x=>CDB.fields[x.id]))return"";
+  const sp=S.spec,done=sp&&sp.st&&!sp.only&&CE()&&CDB&&!CE().next(CDB,sp.st)&&sp.st.asked.length;
+  return `<a class="ppl-a pth-sug sp-cta" href="${done?"#spec-r":"#spec"}"><span class="ppl-i">◎</span><b>${done?"See your best-fit specialization":"Narrow it down: which specialization fits you? 2 minutes"}</b><i>→</i></a>`}
+Object.assign(ACT,{
+  spans:el=>{const sp=S.spec;if(!sp||!sp.st)return go("spec");CE().answer(sp.st,el.dataset.q,el.dataset.v||null);save();go(sp.only?"spec-"+sp.only:"spec")},
+  spback:()=>{const sp=S.spec;if(sp&&sp.st&&sp.st.asked.length){CE().undo(sp.st);save();render()}else go("r-career")},
+  spexit:()=>go("r-career"),
+  spredo:()=>{const o=S.spec&&S.spec.only;S.spec=null;save();go(o?"spec-"+o:"spec")},
+  spretry:()=>{CDB_ERR=false;render()},
+});
 /* "Skip to results" button on quiz screens, dev mode only */
 function devSkipBtn(r){if(!DEV_ON||!r.startsWith("q-"))return"";const k=r.slice(2);return `<a class="devskip" href="${location.pathname}?skipQuiz=true&quiz=${k}&result=1#r-${k}">Skip to results ⏭</a>`}
 devSkipQuiz();

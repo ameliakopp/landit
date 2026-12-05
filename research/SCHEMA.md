@@ -24,6 +24,7 @@ data/
   "field_title": "Brand marketing",
   "family": "Marketing & communications", // broad career family used for grouping
   "is_new_family": false,
+  "adjacent_fields": ["data", "swe"],  // NEW families only: 2-4 existing app field ids whose students should also see this family
   "researched_at": "2026-12-06",
   "researcher_notes": "how the breakdown was decided; what was merged and why",
   "specializations": [ /* Profile, see below */ ],
