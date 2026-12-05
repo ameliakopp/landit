@@ -1960,6 +1960,12 @@ main.screen.pf2 .pf-id *{text-align:left!important;margin-left:0!important}
 .tc-n small{font-weight:500!important}
 .ns-ringbox .ring .num b{font-weight:600!important}
 .mk-n,.mk-ring b{font-weight:600!important}
+.ns-sc{display:flex;flex-direction:column;align-items:center;gap:18px}
+.ns-bd{width:auto!important;padding:12px 22px!important;font-size:15px!important}
+main.ns:not(.ns-whyp) .ns-plan{margin-top:72px}
+.ns-none{display:none}
+.ns-plan-h{font-size:22px!important;margin-bottom:18px!important}
+@media (min-width:700px){.ns-ya .ns-sc .ring{margin-right:0!important}.ns-ya .ns-sc{margin-right:clamp(40px,6vw,96px)}}
 </style>
 </head>
 <body>
@@ -3221,8 +3227,8 @@ const STK_BG={cla:"#E3E7FD",art:"#E3E7FD",str:"#E3E7FD",net:"#DDE2FD"};
 function areaActs(k,R){return areaPairs(k,S.answers.arch||{},S.profile||{}).pairs.map(x=>x.fix)}
 function board(name,all,areas,demo,plan,bud){const now=demo?new Date("2026-11-24T12:00:00"):new Date(),day=now.toLocaleDateString("en-US",{weekday:"long"}),date=now.toLocaleDateString("en-US",{day:"numeric",month:"long"});
   if(!demo)return `${S.path&&PATHS[S.path]?`<a class="ppl-a pth-sug pth-dash" href="#path-${S.path}"><span class="ppl-i">${PATHS[S.path].em}</span><b>Your ${PATHS[S.path].t.toLowerCase()} plan</b><i>→</i></a>`:""}
-    <div class="ns-hero"><div class="ns-ringbox ns-ya"><div class="ns-hi"><h1 class="ns-youare">Hi ${esc(((S.profile||{}).first||(S.profile||{}).name||"there").split(" ")[0])}</h1><p>Here’s how hirable you are right now.</p></div>${ring(all,"hirable")}</div>
-    <div class="ns-right ns-areas">${BOARD_MODE==="why"?`<h2 class="sech ns-gl">Your results at a glance</h2><div class="traits ns-traits">${areas.map(x=>{const d=DIMS.find(z=>z.k===x.k);return d?traitCard(d,S.answers.arch||{},x.pr,"#area-"+x.k):""}).join("")}`:`<div class="ns-sum-h"><h2 class="sech ns-gl">Your score</h2><a class="ns-full" href="#why">Full breakdown →</a></div><div class="ns-sum">${areas.map(x=>{const g=areaGaps(x.k,S.answers.arch||{},S.profile||{}).gaps[0];return `<a class="sr" href="#area-${x.k}"><span class="sr-h"><b>${esc(x.n)}</b><em>${x.pr}%</em></span><span class="t1-bar"><i style="width:${x.pr}%"></i></span><span class="sr-c">${esc(g&&x.pr<75?gapShort(g):"Looking strong")}</span></a>`}).join("")}`}</div></div></div>
+    <div class="ns-hero"><div class="ns-ringbox ns-ya"><div class="ns-hi"><h1 class="ns-youare">Hi ${esc(((S.profile||{}).first||(S.profile||{}).name||"there").split(" ")[0])}</h1><p>Here’s how hirable you are right now.</p></div><div class="ns-sc">${ring(all,"hirable")}${BOARD_MODE==="why"?"":`<a class="btn ns-bd" href="#why">See breakdown →</a>`}</div></div>
+    <div class="ns-right ns-areas">${BOARD_MODE==="why"?`<h2 class="sech ns-gl">Your results at a glance</h2><div class="traits ns-traits">${areas.map(x=>{const d=DIMS.find(z=>z.k===x.k);return d?traitCard(d,S.answers.arch||{},x.pr,"#area-"+x.k):""}).join("")}`:`<div class="ns-none">`}</div></div></div>
     <div class="ns-mid ns-plan">${BOARD_MODE==="why"?`${blockCall()}<a class="btn ns-plan-go" href="#me">See your plan →</a>`:(plan?planBlock(plan):"")}</div>`;
   return `<div class="ns-left"><p class="ns-d"><b>${day}</b><span>${date}</span></p>
     <div class="ns-scorerow"><div class="ns-big">${all}<small>%</small></div>${bud||""}</div>
@@ -3273,7 +3279,7 @@ function blockCall(){const R=S.answers.arch&&archR0();if(!R)return"";const a=S.a
     <p class="blk-b">Your biggest block: <b>${esc(g?gapShort(g):dimName(d,a))}</b></p>
     <p>${esc(dimName(d,a))} is your lowest area, at ${Math.round(R.dims[d.k])}%.</p></section>`}
 function planBlock(P){const cur=P.st.findIndex(x=>!x.done);
-  return `${blockCall()}<p class="ns-lab">Next steps <span>· about ${P.total} week${P.total>1?"s":""}${P.late?` · your target is ${P.late}, start today`:""}</span></p>
+  return `<p class="ns-lab ns-plan-h">Your plan <span>· about ${P.total} week${P.total>1?"s":""}${P.late?` · your target is ${P.late}, start today`:""}</span></p>
     <ol class="tline tl2 tl3 tl4">${P.st.map((x,i)=>`<li class="${i===cur?"tl-now":""}${x.done?" tl-done":""}" title="${esc(x.d)}"><i class="tl-dot" aria-hidden="true">${x.done?"✓":i+1}</i><div><b>${esc(x.t)}</b><em>${x.done?"Done":i===cur?`Now → ${x.by}`:i===P.st.length-1?`Apply by ${x.by}`:x.by}</em>
       ${x.done?`<button class="tl-btn tl-undo" data-act="stage" data-i="${i}" data-v="0">Undo</button>`:i===cur?(i===0&&!S.results.career?`<button class="tl-btn tl-go" data-act="begin" data-k="career">Take the career diagnostic →</button>`:`<button class="tl-btn tl-go" data-act="stage" data-i="${i}" data-v="1">Mark as done ✓</button>`):`<span class="tl-lockic" aria-label="Locked"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>`}</div></li>`).join("")}</ol>`}
 function vSteps(){const R=archR0();if(!R)return go("home"),"";const dn=S.stepsDone||{},p=S.profile||{};
