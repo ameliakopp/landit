@@ -2316,7 +2316,23 @@ const QTASKS=[
   ["startup","Size up whether a startup will make it",["vc","strategy","finance"]],
   ["policy","Write a proposal to change a rule or law",["policy","legis","advocacy","sustain"]],
 ];
-const QT=Object.fromEntries(QTASKS.map(t=>[t[0],t]));
+var TTASKS_ALL;
+/* path-specific tasks for med, law, fellowships and grad school. Each maps to the sub-paths it fits. */
+const TTASKS={
+ med:[["m_hist","Take a patient’s history and spot what’s off",["clinical"]],["m_lab","Run the same lab experiment until it works",["research"]],["m_shadow","Shadow a doctor for a 12-hour day",["clinical","rotation"]],["m_trial","Analyze data from a clinical trial",["research"]],["m_er","Stay calm during a packed ER shift",["clinical"]],["m_rot","Rotate through cardiology, pediatrics and surgery",["rotation"]],["m_paper","Read a dense research paper and explain it simply",["research"]],["m_scribe","Chart notes for a doctor in real time",["rotation","clinical"]],
+  ["m_pt","Talk a nervous patient through what happens next",["clinical"]],["m_bad","Deliver hard news with care",["clinical"]],["m_poster","Present your research at a conference",["research"]],["m_crc","Recruit patients for a study and keep it on schedule",["research","rotation"]],["m_ochem","Grind through organic chemistry and biochem",["clinical","research"]],["m_clinic","Volunteer at a free clinic on weekends",["clinical","rotation"]],["m_hours","Work nights, weekends and 24-hour calls",["clinical"]]],
+ law:[["l_read","Read 80 pages of cases and pull out what matters",["corp","public","policy"]],["l_contract","Comb through a contract for every hidden risk",["corp"]],["l_client","Meet a client who can’t afford a lawyer",["public"]],["l_bill","Draft a bill or policy proposal",["policy"]],["l_court","Stand up in court and make your case",["public"]],["l_merger","Work late to close a big merger",["corp"]],["l_arg","Argue one side, even if you disagree with it",["public","corp"]],["l_memo","Write a tight memo on a tricky legal question",["corp","policy"]],
+  ["l_dig","Dig through old rulings to find the one that wins",["corp","public","policy"]],["l_negot","Negotiate terms for a company",["corp"]],["l_cause","Fight for a cause in front of a judge",["public","policy"]],["l_testify","Prep someone to testify before Congress",["policy"]],["l_clerk","Clerk for a judge and help write opinions",["policy"]],["l_mock","Compete in mock trial or moot court",["public"]],["l_hours","Bill 2,000 hours a year",["corp"]]],
+ fellow:[["f_prop","Write a research proposal that wins funding",["research"]],["f_abroad","Move to a new country for a year",["intl"]],["f_gov","Work in a congressional office or agency",["service"]],["f_launch","Launch a project that helps a community",["impact"]],["f_why","Write a personal statement about why you",["research","service","intl","impact"]],["f_panel","Get grilled in a panel interview",["research","service","intl","impact"]],["f_q","Spend a year on one big research question",["research"]],["f_teach","Teach in a classroom abroad",["intl"]],
+  ["f_lang","Learn a new language fast",["intl"]],["f_brief","Write a policy brief for a lawmaker",["service"]],["f_pitch","Pitch your idea to funders",["impact"]],["f_org","Organize people around a local cause",["impact","service"]],["f_data","Collect and analyze your own data",["research"]],["f_rep","Represent your country at events abroad",["intl","service"]]],
+ grad:[["g_thesis","Spend years on one original question",["phd"]],["g_skill","Learn a hard skill that gets you hired faster",["masters"]],["g_case","Crack a business case with a team",["prof"]],["g_stats","Run stats on a real dataset",["masters","phd"]],["g_ta","Teach or grade for undergrads",["phd"]],["g_lead","Lead a team or organization",["prof"]],["g_class","Take advanced classes in one subject",["masters","phd"]],["g_paper","Publish a paper in a journal",["phd"]],
+  ["g_net","Network with classmates who become leaders",["prof"]],["g_policy","Analyze a policy and recommend a fix",["prof","masters"]],["g_present","Present your work to a room of experts",["phd","prof"]],["g_cap","Do a capstone project with a real company",["masters","prof"]],["g_grant","Apply for grants to fund your research",["phd"]],["g_pay","Take on debt for a bigger salary later",["prof","masters"]]]};
+TTASKS_ALL=Object.values(TTASKS).flat();
+function trackTasks(a,stage){const L=TTASKS[a.c_track]||[];if(stage===1)return L.slice(0,8).map(x=>x[0]);
+  const sub=trackSub(a),r=a.rate1||{},w={};L.forEach(([k,,subs])=>{const v=r[k];subs.forEach(x=>w[x]=(w[x]||0)+(v==="love"?2:v==="maybe"?.5:v==="no"?-1.5:0))});
+  return L.slice(8).map(([k,,subs])=>({k,s:subs.reduce((n,x)=>n+(w[x]||0)+(x===sub?3:0),0)})).sort((x,y)=>y.s-x.s).slice(0,6).map(x=>x.k)}
+function trackLoves(a){const L=TTASKS[a.c_track]||[],out=[];["rate1","rate2"].forEach(q=>Object.entries(a[q]||{}).forEach(([k,v])=>{const t=L.find(x=>x[0]===k);if(t&&v==="love")out.push(t[1])}));return out}
+const QT=Object.fromEntries([...QTASKS,...TTASKS_ALL].map(t=>[t[0],t]));
 const DIRS=[
   {id:"brand",t:"Brand marketing",role:"brand marketing intern",ind:["fashion","consumer"],tags:["make","creative","design","words","people","comm","arts","voice","visual"],not:[]},
   {id:"social",t:"Social media & content",role:"social media intern",ind:["media","fashion","consumer"],tags:["make","creative","words","hype","comm","improv","fast","writing","voice"],not:["camera"]},
@@ -2591,6 +2607,7 @@ function trackPlan(a){const t=a.c_track,s=trackSub(a),sl=lcw(subShort(a)),lt=a.m
   return P.map(([t2,d,days,done],i)=>({t:t2,d,days,done,k:["cla","art","net","str"][i]}))}
 /* career-quiz result for a track */
 function vResTrack(a){const T=TRACKS[a.c_track],s=trackSub(a),sl=subShort(a),PA=PATHS[T.path],why=[];
+  {const lv=trackLoves(a);if(lv.length)why.push(`You’d love to ${lv.slice(0,2).map(x=>x.charAt(0).toLowerCase()+x.slice(1)).join(" and ")}`)}
   if(a.c_sub==="unsure"&&a.d_sub)why.push(`You picked “${(T.decide.find(x=>x[0]===a.d_sub)||[])[1]}”`);
   T.parts.forEach(x=>{const v=a[x.id];if(v==null||(x.when&&!x.when(a)))return;const op=x.opts.find(y=>y.v===v);if(op)why.push(`${typeof x.l==="function"?x.l(a):x.l} ${op.l}`)});
   return shell(`<main class="screen anim-in crx cr1">
@@ -2688,9 +2705,9 @@ const QUIZ={
       {id:"q_8h",kind:"one",l:"Which of those could you do for 8 hours straight?",when:a=>(a.sat||[]).length>1,opts:a=>(a.sat||[]).map(v=>({v,l:lab(QSAT,v)}))},
       {id:"area",kind:"many",l:"Which classes or projects made you lose track of time?",opts:QAREA.map(([v,l])=>({v,l}))}]},
     {id:"k_days",kind:"combo",q:"What kind of days do you want?",parts:[{id:"pairs2",kind:"pairs",pairs:[QPAIRS[1],...QPAIRS.slice(4)]}]},
-    {id:"rate1",kind:"rate",q:"Would you actually enjoy doing this at work?",tasks:BROAD_TASKS},
-    {id:"rate2",kind:"rate",q:"Based on that, how about these?",tasks:a=>adaptTasks(a,8,6)},
-    {id:"rate3",kind:"rate",q:"Getting closer. Last few.",tasks:a=>adaptTasks(a,4,6)},
+    {id:"rate1",kind:"rate",q:a=>isTrack(a)?`Would you actually enjoy this part of ${TRACKS[a.c_track].t}?`:"Would you actually enjoy doing this at work?",tasks:a=>isTrack(a)?trackTasks(a,1):BROAD_TASKS},
+    {id:"rate2",kind:"rate",q:"Based on that, how about these?",tasks:a=>isTrack(a)?trackTasks(a,2):adaptTasks(a,8,6)},
+    {id:"rate3",kind:"rate",when:a=>!isTrack(a),q:"Getting closer. Last few.",tasks:a=>adaptTasks(a,4,6)},
     {id:"k_want",kind:"combo",q:"What do you want from your first job?",parts:[
       {id:"qval",kind:"many",l:"Pick everything that matters",opts:QVAL.map(([v,l])=>({v,l}))},
       {id:"q_val1",kind:"one",l:"If you could only have one?",when:a=>(a.qval||[]).length>1,opts:a=>(a.qval||[]).map(v=>({v,l:lab(QVAL,v)}))},
@@ -2726,7 +2743,7 @@ function flatPairs(a){const w=Object.assign({},a);["pairs1","pairs2","pairs3"].f
 let QZ=null;
 /* tracks skip the job-search screens */
 ["q_target","q_real","q_co","q_where","q_visa","q_apps","q_li"].forEach(id=>{const q=QUIZ.arch.qs.find(x=>x.id===id);if(!q)return;const w=q.when;q.when=a=>!isTrack(a)&&(!w||w(a))});
-QUIZ.career.qs.forEach(q=>{if(q.id==="k_track")return;const w=q.when;q.when=a=>!isTrack(a)&&(!w||w(a))});
+QUIZ.career.qs.forEach(q=>{if(["k_track","k_self","k_strong","rate1","rate2"].includes(q.id))return;const w=q.when;q.when=a=>!isTrack(a)&&(!w||w(a))});
 function startQuiz(k){S.draft[k]=S.draft[k]||{i:0,a:{},stack:[]};if(S.draft[k].i>=QUIZ[k].qs.length)S.draft[k]={i:0,a:{},stack:[]};
   {const src=k==="arch"?S.answers.career:S.answers.arch,d=S.draft[k];if(src&&isTrack(src)&&!d.a.c_track&&d.i===0)Object.keys(src).forEach(x=>{if(TRACK_KEYS.test(x))d.a[x]=src[x]})}save();go("q-"+k)}
 function qVisible(k,a){return QUIZ[k].qs.filter(q=>!q.when||q.when(a))}
@@ -3653,7 +3670,7 @@ const ACT={
   setupdone:()=>{const p=S.profile||(S.profile={});if(!p.resume)p.noResume=true;if(p.name)p.first=p.name.split(" ")[0];p.done=true;
     if(p.grad&&!(S.draft.arch&&S.draft.arch.stack.length)){const y=+p.grad-YEAR;S.draft.arch={i:0,a:{c_stage:y<=0?"grad":y===1?"senior":y===2?"junior":"early"},stack:[]}}
     const n=S.pending||"q-arch";S.pending=null;save();startQuiz(n.slice(2))},
-  one:el=>{const k=route().slice(2),d=S.draft[k],q=QUIZ[k].qs[d.i],pid=el.dataset.pid||q.id,part=q.kind==="combo"?q.parts.find(x=>x.id===pid):q;d.a[pid]=el.dataset.v;save();render()},
+  one:el=>{const k=route().slice(2),d=S.draft[k],q=QUIZ[k].qs[d.i],pid=el.dataset.pid||q.id;if(pid==="c_track"||pid==="c_sub"||pid==="d_sub")["rate1_t","rate2_t","rate3_t","rate1","rate2","rate3"].forEach(x=>delete d.a[x]),part=q.kind==="combo"?q.parts.find(x=>x.id===pid):q;d.a[pid]=el.dataset.v;save();render()},
   many:el=>{const k=route().slice(2),d=S.draft[k],q=QUIZ[k].qs[d.i],pid=el.dataset.pid||q.id,part=q.kind==="combo"?q.parts.find(x=>x.id===pid):q;const a=Array.isArray(d.a[pid])?d.a[pid]:(d.a[pid]=[]),v=el.dataset.v,j=a.indexOf(v);if(j>=0)a.splice(j,1);else{a.push(v);if(part.max&&a.length>part.max)a.shift()}if(pid==="c_kenv"){const u=a.indexOf("unsure");if(v==="unsure"&&j<0)a.splice(0,a.length,"unsure");else if(u>=0&&a.length>1)a.splice(u,1)}save();render()},
   pair:el=>{const k=route().slice(2),d=S.draft[k],q=QUIZ[k].qs[d.i],pid=el.dataset.pid||q.id,part=q.kind==="combo"?q.parts.find(x=>x.id===pid):q;const c=d.a[pid]||(d.a[pid]={});c[el.dataset.p]=el.dataset.v;if(pid==="pairs3")applyRole(d.a);save();render()},
   rate:el=>{const k=route().slice(2),d=S.draft[k],q=QUIZ[k].qs[d.i],cur=d.a[q.id]||(d.a[q.id]={});cur[el.dataset.t]=el.dataset.v;save();render()},
