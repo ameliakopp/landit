@@ -2015,6 +2015,30 @@ ol.pl5 li.pl5-now p{margin-bottom:18px}
 @media (max-width:520px){.tiles.tdesc{grid-template-columns:1fr}}
 
 .why .why-r b{color:#4A63E8!important;opacity:.9}
+
+/* about mockup v2: simple, score first */
+.mk2{padding:48px 18px 80px;text-align:center}
+.mk2-hi{margin:0 0 18px;font:600 22px/1.1 "Inter",system-ui,sans-serif;letter-spacing:-.02em;text-align:left}
+.mk2-ring{position:relative;width:150px;height:150px;margin:0 auto}
+.mk2-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.mk2-ring .t{fill:none;stroke:#E6E9F5;stroke-width:9}
+.mk2-ring .v{fill:none;stroke:var(--blue);stroke-width:9;stroke-linecap:round}
+.mk2-ring b{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font:600 46px/1 "Inter",system-ui,sans-serif;letter-spacing:-.04em}
+.mk2-ring b u{text-decoration:none}.mk2-ring b small{font-size:16px;color:var(--ink-soft);margin-left:2px}
+.mk2-ring b span{font-size:12px;font-weight:500;letter-spacing:0;color:var(--ink-soft);margin-top:6px}
+.mk2-tag{margin:14px 0 24px;font-size:13px;font-weight:600}
+.mk2-list{display:flex;flex-direction:column;gap:14px;text-align:left}
+.mk2-r{display:grid;grid-template-columns:1fr 70px 34px;align-items:center;gap:10px;font-size:12px}
+.mk2-r span{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mk2-r i{display:block;height:6px;border-radius:6px;background:#ECEDF1;overflow:hidden}
+.mk2-r em{display:block;height:100%;border-radius:6px;background:var(--ink)}
+.mk2-r em.lo{background:var(--blue)}
+.mk2-r b{font-weight:600;text-align:right}
+.mk2-fix{margin-top:26px;padding:14px 16px;border-radius:14px;background:#F3F5FF;text-align:left;display:flex;flex-direction:column;gap:2px}
+.mk2-fix small{font-size:11px;color:var(--blue);font-weight:600}
+.mk2-fix b{font-size:14px;font-weight:600}
+
+@media (max-width:760px){.ab-main>.ab-txt{height:auto!important}.ab-txt .ab-p{margin-top:24px!important;margin-bottom:28px!important}}
 </style>
 </head>
 <body>
@@ -2997,16 +3021,17 @@ function vAbout(){return `<div class="aboutpg"><div class="ab-glow" aria-hidden=
   <main class="ab-main anim-in">
     <div class="ab-txt">
     <h1 class="ab-h"><span class="nw2">Know if you’re hirable.</span> <i class="nw2">Before you apply.</i></h1>
-    <div class="mtags"><span class="t2c g1">What’s stopping me?</span><span class="t3c g2">What do I fix first?</span><span class="t1c g3">Am I ready?</span></div>
-    <p class="ab-p">Under 5 minutes. Your score, your gaps, <span style="white-space:nowrap">your next 3 moves.</span></p>
-    <div class="btnzone"><span class="bz t1c b1">Am I ready?</span><span class="bz t2c b2">What’s stopping me?</span><a class="ab-btn" href="#home">Take the quiz <i>↗</i></a><span class="bz t3c b3">What do I fix first?</span></div>
+        <p class="ab-p">Under 5 minutes. Your score, your gaps, <span style="white-space:nowrap">your next 3 moves.</span></p>
+    <div class="btnzone"><a class="ab-btn" href="#home">Take the quiz <i>↗</i></a></div>
     </div>
-    <div class="hp-wrap" aria-hidden="true"><span class="fchip c1 t1c">Am I ready?</span><span class="fchip c2 t2c">What’s stopping me?</span><span class="fchip c3 t3c">What do I fix first?</span><div class="pf"><div class="pf-scr"><div class="pf-in">
+    <div class="hp-wrap" aria-hidden="true"><div class="pf"><div class="pf-scr"><div class="pf-in">
         <span class="pf-cam"></span>
-        <div class="mk">
-          <div class="mk-hi"><div><h3>Hi Amelia</h3><p>Here’s how hirable you are.</p></div><div class="mk-ring"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19" class="t"/><circle cx="22" cy="22" r="19" class="v" style="stroke-dasharray:${(2*Math.PI*19*0.49).toFixed(1)} 200"/></svg><b>49<small>%</small></b></div></div>
-          <p class="mk-k">Your results at a glance</p>
-          ${[[12,"Networking Ability","No referral yet","Referred applicants are far more likely to get hired."],[53,"Application Strategy","Mass-applying isn’t working","Fewer, targeted applications work better."],[54,"Resume & LinkedIn","Bullets need numbers","Numbers show results at a glance."]].map(([v,n,h,t])=>`<div class="mk-c"><p class="mk-n">${v}<small>%</small></p><p class="mk-a">${n}</p><span class="mk-bar"><i style="width:${v}%"></i><em style="left:${v}%"></em></span><p class="mk-h">${h}</p><p class="mk-t">${t}</p></div>`).join("")}
+        <div class="mk mk2">
+          <h3 class="mk2-hi">Hi Amelia</h3>
+          <div class="mk2-ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="t"/><circle cx="60" cy="60" r="52" class="v" style="stroke-dasharray:${(2*Math.PI*52*0.49).toFixed(1)} 400"/></svg><b><u>49<small>%</small></u><span>hirable</span></b></div>
+          <p class="mk2-tag">Getting there. A few things to fix.</p>
+          <div class="mk2-list">${[[12,"Networking"],[53,"Application strategy"],[54,"Resume & LinkedIn"],[71,"Self-knowledge"]].map(([v,n],i)=>`<div class="mk2-r"><span>${n}</span><i><em style="width:${v}%"${i?"":` class="lo"`}></em></i><b>${v}%</b></div>`).join("")}</div>
+          <div class="mk2-fix"><small>Fix first</small><b>Get one referral</b></div>
         </div>
         <div class="hs-tabs" style="grid-template-columns:1fr 1fr"><span class="on">Dashboard</span><span>Profile</span><i class="pf-home"></i></div>
       </div></div></div></div>
