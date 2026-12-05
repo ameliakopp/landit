@@ -2005,6 +2005,14 @@ ol.pl5 li.pl5-now p{margin-bottom:18px}
 .sk-sug{display:flex;flex-wrap:wrap;gap:8px}
 .sk-chip{font:inherit;font-size:14px;padding:9px 14px;border-radius:99px;border:1px solid #E3E4E9;background:#fff;color:var(--ink,#0B0B0F);cursor:pointer}
 .sk-chip:hover{border-color:#C9CBD2}.sk-chip[aria-pressed="true"]{background:var(--ink,#0B0B0F);color:#fff;border-color:var(--ink,#0B0B0F)}
+
+/* tiles with descriptions */
+.tiles.tdesc{display:grid!important;grid-template-columns:1fr 1fr;gap:10px}
+.tiles.tdesc .tile{text-align:left;justify-content:flex-start;align-items:flex-start;padding:14px 16px!important;border-radius:16px!important;height:auto!important;white-space:normal}
+.tiles.tdesc .tile span{display:flex;flex-direction:column;gap:3px;font-weight:600}
+.tiles.tdesc .t-d{font-size:13px;font-weight:400;color:#8A8D96;line-height:1.35}
+.tiles.tdesc .tile[aria-pressed="true"] .t-d{color:rgba(255,255,255,.8)}
+@media (max-width:520px){.tiles.tdesc{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -2461,7 +2469,7 @@ function seatFor(fieldId,want){const sc={};Object.entries(SEAT_ARCH).forEach(([k
   return{seat:name(best[0]),why,others:best.slice(1,4).map(name),arch:best[0]}}
 /* how hirable you are right now, from how well you know yourself */
 function hirableNow(a){const w=flatPairs(a),pts=[],m=(map,v)=>v==null?null:map[v],add=v=>{if(v!=null)pts.push(v)};
-  add(kgoodPts(a.c_kgood));add(m({none:0,some:1.5,yes:3},a.c_kenv));add(m({"0":.5,"2":2,"4":3},a.c_kwork));
+  add(kgoodPts(a.c_kgood));add(kenvPts(a.c_kenv));add(kworkPts(a));
   const r=Object.keys(w).filter(k=>/^r_/.test(k)).map(k=>w[k]);if(r.length)add(3*r.filter(v=>v!=="maybe").length/r.length);
   const n=(a.qskill||[]).length;add(n===0?0:n<=4?3:n<=7?2:1);add((a.c_skmore||[]).length?3:1);
   add(a.c_setup&&a.c_setup.length&&a.c_setup.length<=3?3:a.c_setup&&a.c_setup.length?1.5:null);
@@ -2657,9 +2665,18 @@ const QUIZ={
   career:{n:"02",title:"What should you go for?",short:"Career",qs:[
     {id:"k_track",kind:"combo",q:"First, what are you considering?",sub:"We’ll tailor everything to your path.",parts:trackParts(true)},
     {id:"k_self",kind:"combo",q:"First: how well do you know yourself?",parts:[
-      {id:"c_kgood",kind:"text",short:true,sug:true,l:"What do you uniquely bring to the table? Your top skill.",ph:"e.g. I can turn messy data into a clear story"},
-      {id:"c_kenv",kind:"one",l:"Do you know what kind of team and workplace you do best in?",opts:o(["none","No idea"],["some","Some idea"],["yes","Yes"])},
-      {id:"c_kwork",kind:"one",l:"How many different kinds of work have you tried? Jobs, clubs and projects all count.",opts:o(["0","0 or 1"],["2","2 or 3"],["4","4 or more"])}]},
+      {id:"c_kgood",kind:"text",short:true,sug:true,l:"What do you uniquely bring to the table? Your top skill.",ph:"e.g. I can turn messy data into a clear story"}]},
+    {id:"k_env",kind:"combo",q:"Where do you do your best work?",parts:[
+      {id:"c_kenv",kind:"many",desc:true,l:"Pick up to 3 that sound like you.",max:3,opts:[
+        {v:"startup",l:"Fast-paced startup",d:"Small team, lots of hats, things change weekly"},
+        {v:"corp",l:"Big, structured company",d:"Clear roles, real training and a ladder to climb"},
+        {v:"creative",l:"Creative studio",d:"Ideas, visuals and lots of feedback"},
+        {v:"mission",l:"Mission-driven",d:"Nonprofit, government or a cause you care about"},
+        {v:"client",l:"Client-facing",d:"Meetings, pitches and talking to people all day"},
+        {v:"heads",l:"Heads-down and independent",d:"Quiet focus, deep work, few meetings"},
+        {v:"collab",l:"Collaborative team",d:"Brainstorms, group projects, always talking it through"},
+        {v:"remote",l:"Remote or flexible",d:"Work from anywhere, set your own hours"},
+        {v:"unsure",l:"Honestly, not sure yet",d:"I haven’t worked in enough places to know"}]}]},
     {id:"k_strong",kind:"combo",q:"What are you genuinely good at?",sub:"Not what sounds good. What’s true.",parts:[
       {id:"qskill",kind:"many",l:"Pick all that apply",opts:QSKILL.map(([v,l])=>({v,l}))},
       {id:"c_skmore",kind:"many",optional:true,when:a=>(a.qskill||[]).length>0,l:"Based on that, any of these too?",opts:a=>[...new Set((a.qskill||[]).flatMap(k=>SKILL_MORE[k]||[]))].map(l=>({v:l,l}))},
@@ -2703,7 +2720,9 @@ Object.assign(DIR_KW,{accounting:/accounting|audit|tax|cpa/i,supply:/supply chai
 Object.assign(PAY_BAND,{accounting:1,supply:1,health:0,edu:0,legal:1,ai:3,hardware:2});
 function resumeBoost(d){const p=S.profile||{},t=[p.resumeText||"",(p.experience||[]).map(x=>x.title+" "+x.company).join(" "),(p.skills||[]).join(" "),p.major||""].join(" ");const k=DIR_KW[d.id];
   const hasRes=!!(p.resumeText||p.resumeStats),L=profLangs().length,lb=L?(d.id==="intl"?2+Math.min(2,L):["advocacy","policy","polcomms","legis"].includes(d.id)?1:0):(d.id==="intl"&&hasRes?-3:0);return (k&&k.test(t)?2:0)+lb}
-function careerResult(w){const sv=studentRia(w);const all=DIRS.map(d=>{const r=qScore(w,d),fr=fieldRia(d.id),ria=fr?3*cosv(sv,fr):0,hit=d.tags.filter(t=>qWant(w).includes(t)),rb=resumeBoost(d),bonus=(w.c_track==="startup"&&["swe","pm","ux","ai","vc","data"].includes(d.id)?1:0)+(w.c_track==="corp"&&["finance","consult","accounting","strategy","sales"].includes(d.id)?1:0)+(w.k_pay==="high"?(PAY_BAND[d.id]||0)*.8:w.k_pay==="low"?-(PAY_BAND[d.id]||0)*.3:0)+(w.c_skown&&DIR_KW[d.id]&&DIR_KW[d.id].test(w.c_skown)?2:0)+(d.tags.includes(w.q_top)?1.5:0)+(d.tags.includes(w.q_8h)?1.5:0)+(d.tags.includes(w.q_val1)?1:0);
+const ENV_F={startup:["swe","pm","vc","ai","ux","data"],corp:["finance","consult","accounting","strategy","ops","supply"],creative:["brand","visual","creator","ux","social","journal"],mission:["policy","advocacy","legis","edu","health","sustain","intl","program"],client:["sales","consult","partner","recruit","events","comms"],heads:["data","research","swe","accounting","ai"],collab:["pm","brand","events","people","campaign"],remote:["swe","creator","social","data"]};
+const envBonus=(v,id)=>Array.isArray(v)?v.reduce((n,k)=>n+((ENV_F[k]||[]).includes(id)?.7:0),0):0;
+function careerResult(w){const sv=studentRia(w);const all=DIRS.map(d=>{const r=qScore(w,d),fr=fieldRia(d.id),ria=fr?3*cosv(sv,fr):0,hit=d.tags.filter(t=>qWant(w).includes(t)),rb=resumeBoost(d),bonus=envBonus(w.c_kenv,d.id)+(w.c_track==="startup"&&["swe","pm","ux","ai","vc","data"].includes(d.id)?1:0)+(w.c_track==="corp"&&["finance","consult","accounting","strategy","sales"].includes(d.id)?1:0)+(w.k_pay==="high"?(PAY_BAND[d.id]||0)*.8:w.k_pay==="low"?-(PAY_BAND[d.id]||0)*.3:0)+(w.c_skown&&DIR_KW[d.id]&&DIR_KW[d.id].test(w.c_skown)?2:0)+(d.tags.includes(w.q_top)?1.5:0)+(d.tags.includes(w.q_8h)?1.5:0)+(d.tags.includes(w.q_val1)?1:0);
     return{d,score:r.sc+rb+bonus+ria,rb,loves:r.love.slice(0,2).map(l=>l.charAt(0).toLowerCase()+l.slice(1)),likes:hit.slice(0,2).map(t=>QLAB[t]).filter(Boolean)}}).sort((a,b)=>b.score-a.score);
   const top=Math.max(1,all[0].score);all.forEach((x,i)=>x.pct=Math.max(40,Math.min(97,Math.round(96*x.score/top-(i?3:0)))));return all.slice(0,6)}
 function flatPairs(a){const w=Object.assign({},a);["pairs1","pairs2"].forEach(k=>Object.assign(w,a[k]||{}));["rate1","rate2","rate3"].forEach(k=>Object.entries(a[k]||{}).forEach(([t,v])=>w["r_"+t]=v));return w}
@@ -2861,7 +2880,7 @@ function gapLine(self,score){const g=self-score;
 /* ---------- career report: who you are, where you thrive, what to test first ---------- */
 function taskList(q,a){if(Array.isArray(q.tasks))return q.tasks;const k=q.id+"_t";if(!a[k])a[k]=q.tasks(a);return a[k]}
 function selfKnow(a){const pts=[],m=(map,v)=>v==null?null:map[v];const add=v=>{if(v!=null)pts.push(v)};
-  add(kgoodPts(a.c_kgood));add(m({none:0,some:1.5,yes:3},a.c_kenv));add(m({"0":.5,"2":2,"4":3},a.c_kwork));
+  add(kgoodPts(a.c_kgood));add(kenvPts(a.c_kenv));add(kworkPts(a));
   const w=flatPairs(a),r=Object.keys(w).filter(k=>/^r_/.test(k)).map(k=>w[k]);if(r.length)add(3*r.filter(v=>v!=="maybe").length/r.length);
   const n=(a.qskill||[]).length;add(n===0?0:n<=3?3:n<=5?2:1);
   return Math.round(100*pts.reduce((s,x)=>s+x,0)/(3*Math.max(1,pts.length)))}
@@ -2876,11 +2895,11 @@ function careerReport(a){const w=flatPairs(a),M=careerResult(w).map(x=>({...x,ti
   if(P("t6"))env.push(P("t6")==="front"?"Front of the room, presenting and pitching":"Behind the scenes, making it work");
   const love=[],drain=[];Object.keys(w).filter(k=>/^r_/.test(k)).forEach(k=>{const t=QT[k.slice(2)];if(!t)return;if(w[k]==="love")love.push(t[1]);if(w[k]==="no")drain.push(t[1])});
   const self=selfKnow(a),improve=[];
-  if(a.c_kwork==="0")improve.push("You’ve only tried one kind of work. You can’t know what you like until you test it.");
+  if(kworkPts(a)===.5)improve.push("You’ve only tried one kind of work. You can’t know what you like until you test it.");
   if(!String(a.c_kgood||"").trim()||a.c_kgood==="none")improve.push("You couldn’t name what you bring. Ask 3 people what you’re best at. Their answers will surprise you.");
   else if(kgoodPts(a.c_kgood)===1.5)improve.push("Your top skill sounds generic. Make it specific and tie it to a real example. Ask 3 people what you’re best at.");
   {const r=Object.keys(w).filter(k=>/^r_/.test(k)).map(k=>w[k]);if(r.length&&r.filter(v=>v==="maybe").length/r.length>.4)improve.push("Lots of “maybe” answers. That means you need real exposure, not more thinking.")}
-  if(a.c_kenv==="none")improve.push("You don’t know where you work best yet. Notice which classes and groups make you feel sharp.");
+  if(!kenvPts(a.c_kenv))improve.push("You don’t know where you work best yet. Notice which classes and groups make you feel sharp.");
   const tried=new Set(a.q_tried||[]),untested=M.slice(0,3).filter(x=>!tried.has(x.d.id));
   const seat=seatFor(M[0].d.id,qWant(w)),hire=hirableNow(a);
   return{M,qual,env,seat,hire,love:love.slice(0,4),drain:drain.slice(0,3),self,improve:improve.slice(0,3),untested,people:a.q_people}}
@@ -3054,6 +3073,9 @@ function micStart(id){micStop();const el=document.getElementById(id);if(!el)retu
   rec.onend=()=>{if(UI.mic&&UI.mic.rec===rec){UI.mic=null;render()}};
   UI.mic={id,rec};try{rec.start()}catch(e){UI.mic=null}render()}
 const SUG_RX=[[/market|brand|campaign|social media|instagram|tiktok|content/i,"Marketing and brand storytelling"],[/data|analy|excel|sql|python|tableau|statistic/i,"Turning data into clear decisions"],[/president|captain|founder|lead|head of|chair|manager/i,"Leading a team"],[/sales|sponsor|fundrais|business development|cold call/i,"Selling and persuading people"],[/writ|editor|journal|newsletter|blog|copy/i,"Writing that people actually read"],[/event|organiz|coordinat|planning/i,"Running events from start to finish"],[/research|lab|study|survey/i,"Digging into research"],[/design|figma|canva|photoshop|adobe/i,"Visual design"],[/software|develop|engineer|javascript|react|coding|code/i,"Building software"],[/tutor|teach|mentor|coach/i,"Explaining things simply"],[/customer|server|retail|barista|hostess|front desk/i,"Staying calm with customers"],[/financ|accounting|budget|invest/i,"Working with numbers and money"],[/video|film|edit|photo/i,"Making video and photo content"]];
+function kenvPts(v){if(typeof v==="string")return {none:0,some:1.5,yes:3}[v]??0;const n=(v||[]).length;return !n||v.includes("unsure")?0:n<=3?3:1.5}
+function kworkPts(a){if(a.c_kwork)return {"0":.5,"2":2,"4":3}[a.c_kwork];const n=kworkN();return n==null?1.5:n<=1?.5:n<=3?2:3}
+function kworkN(){const p=S.profile||{};return p.resume||(p.experience||[]).length?(p.experience||[]).length:null}
 function kgoodPts(v){const t=String(v||"").trim();if(v==="three")return 3;if(v==="one")return 1.5;if(!t||v==="none")return 0;return /^(hard[- ]?work(ing|er)?|team ?player|communication|leadership|detail[- ]oriented|motivated|fast learner|people person|organized)\.?$/i.test(t)||t.length<4?1.5:3}
 function skillSugs(){const p=S.profile||{},t=[p.resumeText||"",(p.experience||[]).map(x=>x.title+" "+x.company).join(" "),(p.skills||[]).join(" ")].join(" "),out=[];
   SUG_RX.forEach(([rx,l])=>{if(rx.test(t)&&out.length<4)out.push(l)});(p.skills||[]).forEach(x=>{if(out.length<6&&x&&x.length<32&&!out.includes(x))out.push(x)});return out}
@@ -3064,7 +3086,7 @@ function skillBox(q,v,pid){const id="qz-text"+(pid?"-"+pid:""),P=pid?` data-pid=
    :`<p class="sk-h">Add your resume in <a href="#setup">your profile</a> to get suggestions.</p>`)}
 function ctl(q,v,a,pid){const opts=typeof q.opts==="function"?q.opts(a):q.opts,P=pid?` data-pid="${pid}"`:"",mini=!!pid;
   if(q.kind==="one"||q.kind==="many"){const sel=x=>q.kind==="one"?v===x:(v||[]).includes(x),one=!mini&&(q.cols===1||opts.some(x=>x.l.length>30));
-    return `<div class="tiles${one?" one-col":""}${mini?" mini":""}">${opts.map((x,i)=>`<button class="tile" data-act="${q.kind}" data-v="${esc(x.v)}"${P} aria-pressed="${sel(x.v)}">${mini?"":`<span class="k">${String(i+1).padStart(2,"0")}</span>`}<span>${esc(x.l)}</span></button>`).join("")}</div>`}
+    return `<div class="tiles${one?" one-col":""}${mini?" mini":""}${q.desc?" tdesc":""}">${opts.map((x,i)=>`<button class="tile" data-act="${q.kind}" data-v="${esc(x.v)}"${P} aria-pressed="${sel(x.v)}">${mini?"":`<span class="k">${String(i+1).padStart(2,"0")}</span>`}<span>${esc(x.l)}${x.d?`<small class="t-d">${esc(x.d)}</small>`:""}</span></button>`).join("")}</div>`}
   if(q.kind==="slider"){const val=v==null?50:+v;return `<div class="slide"><div class="slide-n"><b id="sl-n">${v==null?"?":val}</b><small>%</small></div><p class="slide-l" id="sl-l">${esc(v==null?"Drag to answer":selfLabel(val))}</p><input type="range" min="0" max="100" step="1" value="${val}" data-slider${P} aria-label="How ready you think you are"><div class="slide-ends"><span>Not at all</span><span>Fully ready</span></div></div>`}
   if(q.kind==="url"){const vv=v==="none"?"":v,co=q.none?"":postingCompany(vv),sr=q.none?"":slugRole(vv);return `<input class="in qlink" type="url" inputmode="url" autocomplete="off" id="qz-text${pid?"-"+pid:""}" data-qtext${P} value="${esc(vv||"")}" placeholder="${esc(q.ph||"Paste a link")}">${co||sr?`<p class="tiny" style="margin:8px 2px 0">Got it: <b style="color:var(--ink);font-weight:500">${esc([sr,co].filter(Boolean).join(" at "))}</b></p>`:""}${q.none?`<div class="tiles mini" style="margin-top:10px"><button class="tile" data-act="one" data-pid="${pid}" data-v="none" aria-pressed="${v==="none"}"><span>${esc(q.none)}</span></button></div>`:""}`}
   if(q.kind==="file"){const pr=S.profile||{},has=q.doc==="cover"?pr.cover:pr.resume,st=(UI.fileSt||{})[pid]||{},xp=(pr.experience||[]).length;
@@ -3111,6 +3133,7 @@ const isrc=k=>`img/q/${IFILE[k]}.jpg`;
 const QIMG={
   k_track:{i:["walk"],tag:"Where could you go?"},
   k_self:{i:["fashtable"],tag:"Creative direction"},
+  k_env:{i:["kitchen"],tag:"Office life"},
   k_strong:{i:["designteam"],tag:"Design and merchandising"},
   k_energy:{i:["who"],tag:"Music and film"},
   k_style:{i:["film"],tag:"Content production"},
@@ -3635,7 +3658,7 @@ const ACT={
     if(p.grad&&!(S.draft.arch&&S.draft.arch.stack.length)){const y=+p.grad-YEAR;S.draft.arch={i:0,a:{c_stage:y<=0?"grad":y===1?"senior":y===2?"junior":"early"},stack:[]}}
     const n=S.pending||"q-arch";S.pending=null;save();startQuiz(n.slice(2))},
   one:el=>{const k=route().slice(2),d=S.draft[k],q=QUIZ[k].qs[d.i],pid=el.dataset.pid||q.id,part=q.kind==="combo"?q.parts.find(x=>x.id===pid):q;d.a[pid]=el.dataset.v;save();render()},
-  many:el=>{const k=route().slice(2),d=S.draft[k],q=QUIZ[k].qs[d.i],pid=el.dataset.pid||q.id,part=q.kind==="combo"?q.parts.find(x=>x.id===pid):q;const a=Array.isArray(d.a[pid])?d.a[pid]:(d.a[pid]=[]),v=el.dataset.v,j=a.indexOf(v);if(j>=0)a.splice(j,1);else{a.push(v);if(part.max&&a.length>part.max)a.shift()}save();render()},
+  many:el=>{const k=route().slice(2),d=S.draft[k],q=QUIZ[k].qs[d.i],pid=el.dataset.pid||q.id,part=q.kind==="combo"?q.parts.find(x=>x.id===pid):q;const a=Array.isArray(d.a[pid])?d.a[pid]:(d.a[pid]=[]),v=el.dataset.v,j=a.indexOf(v);if(j>=0)a.splice(j,1);else{a.push(v);if(part.max&&a.length>part.max)a.shift()}if(pid==="c_kenv"){const u=a.indexOf("unsure");if(v==="unsure"&&j<0)a.splice(0,a.length,"unsure");else if(u>=0&&a.length>1)a.splice(u,1)}save();render()},
   pair:el=>{const k=route().slice(2),d=S.draft[k],q=QUIZ[k].qs[d.i],pid=el.dataset.pid||q.id,part=q.kind==="combo"?q.parts.find(x=>x.id===pid):q;const c=d.a[pid]||(d.a[pid]={});c[el.dataset.p]=el.dataset.v;save();render()},
   rate:el=>{const k=route().slice(2),d=S.draft[k],q=QUIZ[k].qs[d.i],cur=d.a[q.id]||(d.a[q.id]={});cur[el.dataset.t]=el.dataset.v;save();render()},
   qnext:el=>{const k0=route().slice(2),bad=depthFail(k0);if(bad){const box=document.getElementById("qz-text-"+bad);if(box){box.classList.remove("shake");void box.offsetWidth;box.classList.add("shake");let pop=box.parentElement.querySelector(".dpop");if(!pop){pop=document.createElement("div");pop.className="dpop";box.insertAdjacentElement("afterend",pop)}(UI.nudged||(UI.nudged={}))[k0+":"+bad]=1;const qs_=DEPTH_MSG[bad].replace(/^Give more detail:\s*/,"").split("?").map(x=>x.trim()).filter(Boolean);pop.innerHTML=`<b>Add a little more. Answer one:</b><ul>${qs_.map(q=>`<li>${esc(q)}?</li>`).join("")}</ul><span>Or just write “I don’t know”, or tap Next again to skip.</span>`;box.scrollIntoView({behavior:"smooth",block:"center"});try{navigator.vibrate&&navigator.vibrate([20,40,20])}catch(e){}}return}
@@ -3734,17 +3757,17 @@ const DEV_SAMPLES={
         c_lilink:"https://linkedin.com/in/sample",c_lihead:"yes",c_liprof:"both",c_liconn:"500",c_lipost:"monthly",c_month:"people"}}},
   career:{
     /* 1: creative (brand / content) */
-    1:{label:"Creative",answers:{c_kgood:"Writing that people actually read",c_kenv:"some",c_kwork:"2",qskill:["research","writing","social"],c_skmore:["Market research","Copywriting"],c_skown:"Video editing",q_top:"research",qfor:["edit"],sat:["make","fig"],q_8h:"fig",area:["comm"],
+    1:{label:"Creative",answers:{c_kgood:"Writing that people actually read",c_kenv:["creative","collab"],qskill:["research","writing","social"],c_skmore:["Market research","Copywriting"],c_skown:"Video editing",q_top:"research",qfor:["edit"],sat:["make","fig"],q_8h:"fig",area:["comm"],
       pairs1:{t1:"people",t2:"numbers",t3:"plan"},c_setup:["startup","collective"],known:["smart","voice"],pairs2:{t5:"steady",t6:"front",t7:"depth",t8:"clear"},
       rate1:{caption:"love",sheet:"love",pitch:"maybe",screen:"love",event:"maybe",interview:"maybe",code:"no",coach:"maybe"},rate2_t:["film","edit","why","vibe","ceo","market"],rate2:{film:"maybe",edit:"maybe",why:"maybe",vibe:"love",ceo:"maybe",market:"maybe"},
       rate3_t:["collab","poster","launch","survey"],rate3:{collab:"maybe",poster:"love",launch:"maybe",survey:"love"},qval:["creative","learn"],q_val1:"creative",qind:["fashion","media"],qnot:["sales"],q_tried:["brand"],q_people:"0"}},
     /* 2: analyst (data / numbers) */
-    2:{label:"Analyst",answers:{c_kgood:"Turning data into clear decisions",c_kenv:"yes",c_kwork:"4",qskill:["numbers","code","detail"],c_skmore:["Excel","SQL","Data analysis"],c_skown:"",q_top:"numbers",qfor:["fix"],sat:["fig"],q_8h:"fig",area:["stem"],
+    2:{label:"Analyst",answers:{c_kgood:"Turning data into clear decisions",c_kenv:["heads","corp"],qskill:["numbers","code","detail"],c_skmore:["Excel","SQL","Data analysis"],c_skown:"",q_top:"numbers",qfor:["fix"],sat:["fig"],q_8h:"fig",area:["stem"],
       pairs1:{t1:"solo",t2:"numbers",t3:"plan"},c_setup:["big"],known:["smart"],pairs2:{t5:"steady",t6:"back",t7:"depth",t8:"clear"},
       rate1:{caption:"no",sheet:"love",pitch:"no",screen:"maybe",event:"no",interview:"maybe",code:"love",coach:"no"},rate2_t:["model","debug","reconcile","audit","why","market"],rate2:{model:"love",debug:"love",reconcile:"maybe",audit:"maybe",why:"love",market:"maybe"},
       rate3_t:["survey","users","poster","launch"],rate3:{survey:"love",users:"maybe",poster:"no",launch:"maybe"},qval:["money","learn"],q_val1:"money",qind:["tech","finance"],qnot:["sales"],q_tried:["data"],q_people:"1"}},
     /* 3: connector (people / sales / partnerships) */
-    3:{label:"Connector",answers:{c_kgood:"Getting people to say yes",c_kenv:"some",c_kwork:"2",qskill:["talking","persuade","sell","events"],c_skmore:["Networking","Pitching","Sponsorships"],c_skown:"",q_top:"talking",qfor:["advice"],sat:["make"],q_8h:"make",area:["biz"],
+    3:{label:"Connector",answers:{c_kgood:"Getting people to say yes",c_kenv:["client","startup"],qskill:["talking","persuade","sell","events"],c_skmore:["Networking","Pitching","Sponsorships"],c_skown:"",q_top:"talking",qfor:["advice"],sat:["make"],q_8h:"make",area:["biz"],
       pairs1:{t1:"people",t2:"words",t3:"live"},c_setup:["startup","agency"],known:["voice"],pairs2:{t5:"fast",t6:"front",t7:"breadth",t8:"blank"},
       rate1:{caption:"maybe",sheet:"no",pitch:"love",screen:"maybe",event:"love",interview:"love",code:"no",coach:"love"},rate2_t:["ceo","market","vibe","film","edit","why"],rate2:{ceo:"love",market:"love",vibe:"maybe",film:"maybe",edit:"no",why:"maybe"},
       rate3_t:["collab","launch","poster","survey"],rate3:{collab:"love",launch:"love",poster:"maybe",survey:"no"},qval:["people","money"],q_val1:"people",qind:["media","sports"],qnot:["stem"],q_tried:["sales"],q_people:"3"}}}};
