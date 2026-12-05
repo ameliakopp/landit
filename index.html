@@ -2516,36 +2516,38 @@ function qBar(k){const d=S.draft[k],vis=qVisible(k,d.a),idx=vis.indexOf(QUIZ[k].
    career quiz = real industry photos (clean photo cards); readiness quiz = memes (tilted polaroids) */
 const IMG={shoot:"Brand shoot on set",designteam:"Design team reviewing a collection",creator:"A creator hitting 100k subscribers",shipping:"An online shop’s orders printing",
   styling:"Styling a fashion campaign",finance:"A trading desk in Manhattan",lobby:"Intern class on day one",medlecture:"Medical school lecture",florist:"Floral design for an event",studio:"Recording studio session",
-  legally:"Walking in like you belong",fire:"Everything is fine",assistant:"On hold with a recruiter",money:"Your first paycheck",smilecry:"Smiling through it",shocked:"When they actually reply",map:"Applying everywhere",stressed:"Who, me?",headphones:"Locked in"};
+  legally:"Walking in like you belong",fire:"Everything is fine",assistant:"On hold with a recruiter",money:"Your first paycheck",smilecry:"Smiling through it",shocked:"When they actually reply",map:"Applying everywhere",stressed:"Who, me?",headphones:"Locked in",
+  concert:"Side-stage at a festival",march:"A march on Washington",jpm:"Walking into a bank’s headquarters",console:"Recording studio control room",press:"Press scrum after a hearing",worth:"Knowing your worth",coffee:"The coffee run",un:"UN General Assembly",thatsall:"That’s all",headdesk:"Head on the desk",capitol:"The U.S. Capitol at dusk",officeteam:"The whole team reading one screen",laptop:"Deep in a draft",oval:"The Oval Office",camera:"Behind the camera",nyt:"A national newsroom",looks:"A fashion show looks board",fashion:"Planning the looks for a show",hired:"You’re hired"};
 const IFILE={shoot:"shoot",designteam:"design-team",creator:"creator-plaque",shipping:"shipping",styling:"styling-wall",finance:"finance-desk",lobby:"intern-lobby",medlecture:"med-lecture",florist:"florist",studio:"music-studio",
-  legally:"legally-pink",fire:"office-fire",assistant:"assistant-call",money:"money-toss",smilecry:"smile-cry",shocked:"shocked-call",map:"work-map",stressed:"stressed",headphones:"headphones"};
+  legally:"legally-pink",fire:"office-fire",assistant:"assistant-call",money:"money-toss",smilecry:"smile-cry",shocked:"shocked-call",map:"work-map",stressed:"stressed",headphones:"headphones",
+  concert:"concert-desk",march:"march",jpm:"jpmorgan",console:"studio-console",press:"press-mics",worth:"know-worth",coffee:"coffee-run",un:"un-assembly",thatsall:"thats-all",headdesk:"head-desk",capitol:"capitol",officeteam:"office-team",laptop:"laptop-think",oval:"oval-office",camera:"camera-bw",nyt:"nyt",looks:"looks-board",fashion:"fashion-board",hired:"youre-hired"};
 const isrc=k=>`img/q/${IFILE[k]}.jpg`;
 /* which image goes with each screen. career: tags name the industry; readiness: captions are the joke */
 const QIMG={
-  k_track:{i:["lobby","medlecture","studio"],tag:"Where could you go?"},
-  k_self:{i:["styling"],tag:"Creative direction"},
+  k_track:{i:["lobby","medlecture","capitol"],tag:"Where could you go?"},
+  k_self:{i:["fashion"],tag:"Creative direction"},
   k_strong:{i:["designteam"],tag:"Design and merchandising"},
-  k_energy:{i:["studio","shoot"],tag:"Music and media"},
+  k_energy:{i:["console","camera"],tag:"Music and film"},
   k_style:{i:["shoot"],tag:"Content production"},
   k_days:{i:["florist"],tag:"Events and small business"},
-  rate1:{i:["finance","shoot","designteam"],tag:"Finance · Content · Design"},
+  rate1:{i:["jpm","shoot","designteam"],tag:"Finance · Content · Design"},
   rate2:{i:["creator","shipping"],tag:"Creator economy · E-commerce"},
-  rate3:{i:["studio","lobby"],tag:"Entertainment · Corporate"},
+  rate3:{i:["concert","un","nyt"],tag:"Music · Government · Media"},
   k_want:{i:["finance"],tag:"Finance"},
-  k_expo:{i:["lobby"],tag:"Your first internship"},
+  k_expo:{i:["lobby","looks"],tag:"Your first internship"},
   k_dream:{i:["creator"],tag:"Building your own thing"},
   q_track:{m:"legally",c:"Me deciding what I’m applying for"},
   q_self:{m:"smilecry",c:"Me saying I’m “basically ready”"},
   q_target:{m:"map",c:"Me applying to literally everything"},
-  q_docs:{m:"assistant",c:"The recruiter opening resume #412 today"},
-  q_why:{m:"stressed",c:"When they ask “so why this role?”"},
-  q_real:{m:"headphones",c:"Pretending I know what the job actually is"},
-  q_co:{m:"shocked",c:"Finding out my dream company is hiring"},
+  q_docs:{m:"officeteam",c:"The whole team reviewing my one-page resume"},
+  q_why:{m:"laptop",c:"Writing my “why this role” answer for the 4th hour"},
+  q_real:{m:"coffee",c:"What I think the internship is"},
+  q_co:{m:"worth",c:"Of course I’m picky. I know my worth."},
   q_where:{m:"money",c:"Me picturing my intern salary"},
-  q_visa:{m:"map",c:"Figuring out where I can actually work"},
+  q_visa:{m:"assistant",c:"On hold with the international office"},
   q_apps:{m:"fire",c:"Application #87. Everything is fine."},
   q_net:{m:"shocked",c:"When someone actually answers my LinkedIn message"},
-  q_li:{m:"headphones",c:"Recruiters scrolling my LinkedIn"}};
+  q_li:{m:"thatsall",c:"Me after sending one connection request"}};
 function qFig(k,q,idx){const f=QIMG[q.id];if(!f)return"";
   if(f.m)return `<figure class="memefig${idx%2?" r":""}"><img src="${isrc(f.m)}" alt="${esc(IMG[f.m])}" loading="eager"><figcaption>${esc(f.c)}</figcaption></figure>`;
   return `<figure class="indfig n${f.i.length}">${f.i.map(x=>`<img src="${isrc(x)}" alt="${esc(IMG[x])}">`).join("")}<figcaption>${esc(f.tag)}</figcaption></figure>`}
@@ -2555,19 +2557,23 @@ function qSection(k,q,vis,idx){const sec=k==="arch"?q.sec:CSEC[q.id]?CSEC[q.id].
   if(k==="arch"){if(!sec||sec===prev)return"";const n=[...new Set(vis.map(x=>x.sec))].indexOf(sec)+1;return `<p class="qsec"><span>Part ${n}</span>${esc(sec)}</p>`}
   return CSEC[q.id]?`<p class="qsec"><span>${CSEC[q.id].split(" · ")[0]}</span>${CSEC[q.id].split(" · ")[1]}</p>`:""}
 /* results imagery */
-const FIELD_IMG={brand:"shoot",social:"shoot",creator:"creator",visual:"styling",ux:"designteam",pm:"lobby",data:"finance",ai:"lobby",swe:"lobby",consult:"lobby",strategy:"lobby",finance:"finance",vc:"finance",accounting:"finance",
-  ops:"shipping",supply:"shipping",sales:"shipping",partner:"shoot",events:"florist",comms:"studio",journal:"studio",research:"designteam",people:"lobby",recruit:"lobby",program:"florist",sustain:"florist",health:"medlecture",edu:"medlecture",
-  legal:"legally",policy:"lobby",legis:"lobby",campaign:"lobby",advocacy:"florist",polcomms:"studio",intl:"lobby",polling:"finance",hardware:"lobby"};
+const FIELD_IMG={brand:"shoot",social:"camera",creator:"creator",visual:"looks",ux:"designteam",pm:"lobby",data:"finance",ai:"lobby",swe:"lobby",consult:"lobby",strategy:"lobby",finance:"jpm",vc:"finance",accounting:"finance",
+  ops:"shipping",supply:"shipping",sales:"shipping",partner:"shoot",events:"concert",comms:"press",journal:"nyt",research:"designteam",people:"lobby",recruit:"lobby",program:"florist",sustain:"florist",health:"medlecture",edu:"medlecture",
+  legal:"legally",policy:"oval",legis:"capitol",campaign:"march",advocacy:"march",polcomms:"press",intl:"un",polling:"finance",hardware:"lobby"};
 const IMG_WHY={shoot:"Brand and content teams live on sets like this: planning a shoot, then turning it into a campaign people stop for.",designteam:"This is where ideas get pressure-tested: a team around one screen, deciding what works and what ships.",
   creator:"Creators turn a voice and a camera into an audience, and brands pay to work with them.",shipping:"Every label is an order. Operations and sales teams are the reason products actually reach people.",
   styling:"Creative direction is boards, references and taste, turned into something a whole team can build.",finance:"Finance runs on numbers, deals and pressure. The view is the reward.",lobby:"Big-company programs start like this: a whole class of interns, learning fast from the best.",
   medlecture:"Healthcare starts in rooms like this, then moves to patients and research.",florist:"Events and community work are hands-on: making a moment happen for real people.",studio:"Media and communications are about the story and how it sounds, from the first draft to the final mix.",
+  fashion:"Fashion runs on boards like this: every look planned, pinned and checked before the show.",looks:"Fashion runs on boards like this: every look planned, pinned and checked before the show.",
+  jpm:"Banking is a big-name building, long hours and a front-row seat to how deals get done.",camera:"Content lives behind the camera: framing the shot, then making people stop scrolling.",concert:"Live events are run from the side of the stage: timing, logistics and one moment for thousands of people.",
+  press:"Communications is being ready for the room: the message, the mics, and the follow-up.",nyt:"Newsrooms turn reporting into stories millions read, on deadline, every day.",oval:"Policy is quiet, heavy decisions that land on real people.",
+  capitol:"Government work happens in offices like these: drafting, researching and briefing the people who vote.",march:"Organizing turns a cause into people showing up, by the thousands.",un:"International affairs means rooms where every country has a seat, and you speak more than one language.",
   legally:"Law is preparation and confidence: knowing the details better than anyone in the room."};
-const TRACK_IMG={med:"medlecture",law:"legally",fellow:"lobby",grad:"designteam"};
+const TRACK_IMG={med:"medlecture",law:"legally",fellow:"un",grad:"designteam"};
 function resultFig(main,extra,why){return `<section class="resfig"><figure class="rf-main"><img src="${isrc(main)}" alt="${esc(IMG[main])}"></figure>
   <div class="rf-txt"><p class="kick">Why this picture</p><p class="rf-why">${esc(IMG_WHY[main]||"")}</p>${why?`<p class="rf-you">${why}</p>`:""}
   ${extra&&extra.length?`<div class="rf-more">${extra.map(([k,l])=>`<figure><img src="${isrc(k)}" alt="${esc(IMG[k])}"><figcaption>${esc(l)}</figcaption></figure>`).join("")}</div>`:""}</div></section>`}
-function scoreMeme(v){return v<40?["fire","Your job search right now. We’re about to fix that."]:v<65?["stressed","Close, but not there yet. Here’s why."]:["legally","You, walking into your next interview."]}
+function scoreMeme(v){return v<40?["headdesk","Your job search right now. We’re about to fix that."]:v<65?["stressed","Close, but not there yet. Here’s why."]:["hired","Future you. Let’s make it real."]}
 function vQuiz(k){const Q=QUIZ[k],d=S.draft[k];if(!d)return startQuiz(k),"";if(d.i>=Q.qs.length)d.i=0;if(Q.qs[d.i].id==="q_li"&&d.a.c_lilink==null&&(S.profile||{}).linkedinUrl)d.a.c_lilink=S.profile.linkedinUrl;
   const q=Q.qs[d.i],a=d.a,vis=qVisible(k,a),idx=vis.indexOf(q),N=vis.length,ok=qOk(q,a),last=idx===N-1,V=x=>typeof x==="function"?x(a):x;
   const hint=q.kind==="combo"?(partsOf(q,a).length>1?`${partsOf(q,a).length} quick ones`:"Be honest"):q.kind==="many"?(q.max?`Pick up to ${q.max}`:"Pick all that apply"):q.kind==="one"?"Pick one":q.kind==="rate"?"Gut reaction":q.kind==="pairs"?"This or that":q.optional?"Optional":"In your own words";
