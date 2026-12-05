@@ -1822,6 +1822,21 @@ a.tc:hover{border-color:rgba(13,14,20,.35)!important;box-shadow:0 10px 30px -12p
 @media (min-width:900px){.ns-sum{grid-template-columns:repeat(4,1fr)}}
 .ns-plan-go{margin-top:28px;display:inline-flex!important;width:auto!important}
 .ns-full{white-space:nowrap}
+@media (min-width:900px){
+main.ns.ns-whyp{max-width:none!important;width:100%!important;padding-left:64px!important;padding-right:64px!important;box-sizing:border-box}
+main.ns-whyp .glance,main.ns-whyp .ns-traits,main.ns-whyp .ns-hero,main.ns-whyp .ns-right,main.ns-whyp .ns-mid{max-width:none!important;width:100%!important}
+main.ns-whyp .ns-traits{grid-template-columns:1fr!important;gap:20px!important}
+main.ns-whyp .tc{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)!important}
+main.ns-whyp .tc{min-height:0!important;padding:36px 40px!important;gap:40px!important}
+main.ns-whyp .tc-n{font-size:96px!important}
+main.ns-whyp .tc h3{font-size:26px!important;margin:6px 0 20px!important}
+main.ns-whyp .tc-why{padding:4px 0 4px 40px!important}
+main.ns-whyp .tc-why h4{font-size:24px!important;margin-bottom:10px!important}
+main.ns-whyp .tc-why p{font-size:16px!important}
+main.ns-whyp .tc-lab{font-size:14px!important}
+main.ns-whyp .tc-go{font-size:15px;margin-top:16px}
+main.ns-whyp .blk{max-width:900px}
+}
 </style>
 </head>
 <body>
@@ -3137,7 +3152,7 @@ function planBlock(P){const cur=P.st.findIndex(x=>!x.done);
 function vSteps(){const R=archR0();if(!R)return go("home"),"";const dn=S.stepsDone||{},p=S.profile||{};
   const areas=DIMS.map(d=>{const acts=areaActs(d.k,R),done=acts.filter(z=>dn[z.key]).length,v=R.dims[d.k];return{...d,n:dimName(d,S.answers.arch),pr:Math.round(v+(100-v)*(acts.length?done/acts.length:0))}}).sort((x,y)=>x.pr-y.pr);
   const all=Math.round(areas.reduce((n,x)=>n+x.pr*DIM_W[x.k],0));
-  return shell(`<main class="screen anim-in ns">${checkinBlock()}${board(p.first,all,areas,0,realPlan(R),buddy())}</main>`,{tabs:"me"})}
+  return shell(`<main class="screen anim-in ns${BOARD_MODE==="why"?" ns-whyp":""}">${checkinBlock()}${board(p.first,all,areas,0,realPlan(R),buddy())}</main>`,{tabs:"me"})}
 let BOARD_MODE="dash";
 function vWhy(){BOARD_MODE="why";try{return vSteps()}finally{BOARD_MODE="dash"}}
 function vMe(){return vSteps()}
