@@ -1657,6 +1657,13 @@ a{color:inherit}
   .truth2 .gap{gap:6px!important;margin-bottom:30px!important}
   .truth2 .t2btn{margin-top:8px!important}
   .more summary span{display:none}}
+/* desktop quiz: no box on the left, full uncropped image, answers card fills the height */
+@media (min-width:900px){
+  main.screen.qz-body{align-items:stretch!important}
+  main.qz-body .qz-l{background:transparent!important;border:0!important;box-shadow:none!important;padding:8px 0 0!important}
+  main.qz-body .qz-r{display:flex;flex-direction:column;min-height:100%}
+  main.qz-body .qz-l figure,main.qz-body .indfig,main.qz-body .memefig{width:100%!important;max-width:none!important;margin:0!important}
+  main.qz-body .indfig img,main.qz-body .memefig img{width:100%!important;height:auto!important;max-height:none!important;object-fit:contain!important}}
 </style>
 </head>
 <body>
