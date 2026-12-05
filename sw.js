@@ -1,5 +1,5 @@
 // Hirable offline support. Bump VERSION to force every phone to refresh cached images.
-const VERSION = "hirable-v35";
+const VERSION = "hirable-v36";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png"];
 
 self.addEventListener("install", e => {
