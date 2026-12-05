@@ -1973,6 +1973,9 @@ main.ns:not(.ns-whyp) .ns-plan{margin-top:72px}
 .tc-more ul{margin:0;padding:0;list-style:none;display:grid;gap:4px}
 .tc-more li{position:relative;padding-left:16px;font-size:15px;color:var(--ink)}
 .tc-more li::before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--blue)}
+.blk2 h2{font-size:clamp(24px,3.6vw,32px)!important;font-weight:700!important;letter-spacing:-.025em!important}
+.blk-go{display:inline-block;margin-top:14px;font-size:17px;font-weight:600;color:var(--blue);text-decoration:none}
+.blk-go:hover{text-decoration:underline}
 </style>
 </head>
 <body>
@@ -3282,10 +3285,8 @@ function realPlan(R){const a=S.answers.arch||{},p=S.profile||{},dn=S.stepsDone||
   let day=0;st.forEach(x=>{if(!x.done)day+=x.days;x.by=new Date(addDays(TODAY,day)+"T12:00").toLocaleDateString("en-US",{month:"short",day:"numeric"})});
   const total=Math.max(1,Math.round(st.filter(x=>!x.done).reduce((n,x)=>n+x.days,0)/7)),ab=applyBy(a);
   return {st,total,late:ab&&ab<addDays(TODAY,day)?new Date(ab+"T12:00").toLocaleDateString("en-US",{month:"short",day:"numeric"}):null}}
-function blockCall(){const R=S.answers.arch&&archR0();if(!R)return"";const a=S.answers.arch,d=DIMS.slice().sort((x,y)=>R.dims[x.k]-R.dims[y.k])[0],g=areaGaps(d.k,a,S.profile||{}).gaps[0];
-  return `<section class="blk"><h2>You’re ${R.score}% hirable. That won’t change until you fix what’s holding you back.</h2>
-    <p class="blk-b">Your biggest block: <b>${esc(g?gapShort(g):dimName(d,a))}</b></p>
-    <p>${esc(dimName(d,a))} is your lowest area, at ${Math.round(R.dims[d.k])}%.</p></section>`}
+function blockCall(){const R=S.answers.arch&&archR0();if(!R)return"";const a=S.answers.arch,d=DIMS.slice().sort((x,y)=>R.dims[x.k]-R.dims[y.k])[0];
+  return `<section class="blk blk2"><h2>${esc(dimName(d,a))} is your lowest area, at ${Math.round(R.dims[d.k])}%.</h2><a class="blk-go" href="#area-${d.k}">See how to fix →</a></section>`}
 function planBlock(P){const cur=P.st.findIndex(x=>!x.done);
   return `<p class="ns-lab ns-plan-h">Your plan <span>· about ${P.total} week${P.total>1?"s":""}${P.late?` · your target is ${P.late}, start today`:""}</span></p>
     <ol class="tline tl2 tl3 tl4">${P.st.map((x,i)=>`<li class="${i===cur?"tl-now":""}${x.done?" tl-done":""}" title="${esc(x.d)}"><i class="tl-dot" aria-hidden="true">${x.done?"✓":i+1}</i><div><b>${esc(x.t)}</b><em>${x.done?"Done":i===cur?`Now → ${x.by}`:i===P.st.length-1?`Apply by ${x.by}`:x.by}</em>
