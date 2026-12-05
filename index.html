@@ -1966,6 +1966,8 @@ main.ns:not(.ns-whyp) .ns-plan{margin-top:72px}
 .ns-none{display:none}
 .ns-plan-h{font-size:22px!important;margin-bottom:18px!important}
 @media (min-width:700px){.ns-ya .ns-sc .ring{margin-right:0!important}.ns-ya .ns-sc{margin-right:clamp(40px,6vw,96px)}}
+.still .indfig img,.still .memefig,.still .memefig img,.still figure img{animation:none!important}
+.slide .slide-n b{font-weight:600!important}
 </style>
 </head>
 <body>
@@ -3131,8 +3133,6 @@ function vLoading(k){const q=UI.said||[],p=S.profile||{},T=Math.max(4,q.length)*
   return `${amb}<div class="app"><main class="screen center loadv2" style="--T:${T}ms">
     <figure class="${k==="arch"?"memefig":"indfig n1"} ldfig"><img src="${isrc(k==="arch"?"headphones":"shoot")}" alt=""></figure>
     <h1 class="t1" style="font-size:clamp(32px,8vw,44px);margin:28px 0 8px">${p.first?`Hang tight, ${esc(p.first)}.`:"Hang tight."}</h1>
-    <p class="ld-sub">Reading what you told us…</p>
-    <div class="ld-q">${q.map((t,i)=>`<p style="--d:${i*1500}ms">${esc(t)}</p>`).join("")}</div>
     <div class="lbar" style="margin-top:34px"><i></i></div>
   </main></div>`}
 
@@ -3555,8 +3555,10 @@ function render0(){const r=route();let html;
   const vk=UI.loading?"load":r+(r.startsWith("q-")&&S.draft[r.slice(2)]?":"+S.draft[r.slice(2)].i:"");document.body.classList.toggle("still",UI.lastView===vk);UI.lastView=vk;
   const same=UI.lastView===vk&&document.body.classList.contains("still"),y0=window.scrollY;
   const ae=document.activeElement,keep=ae&&ae.id&&/^(pf-|qz-text|au-|help-|paste)/.test(ae.id)?[ae.id,ae.selectionStart]:null;
+  const oldImgs=same?[...document.querySelectorAll("#app main figure img")]:[];
   $("#app").innerHTML=html+devSkipBtn(r)+((r==="home"&&!UI.loading)||UI.help?helpUI():"")+(UI.toast?`<div class="toast" role="status">${esc(UI.toast)}</div>`:"");
   fitHook();
+  if(oldImgs.length)document.querySelectorAll("#app main figure img").forEach(n=>{const o=oldImgs.find(x=>x.getAttribute("src")===n.getAttribute("src"));if(o){oldImgs.splice(oldImgs.indexOf(o),1);n.replaceWith(o)}});
   if(same&&window.scrollY!==y0)window.scrollTo(0,y0);
   if(UI.shine){const t=document.querySelector(UI.shine);UI.shine=null;if(t&&t.getAttribute("aria-pressed")==="true")t.classList.add("shine")}
   if(keep){const el=document.getElementById(keep[0]);if(el){el.focus();try{el.setSelectionRange(keep[1],keep[1])}catch(e){}}}}
