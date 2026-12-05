@@ -3901,7 +3901,10 @@ const ACT={
   stage:el=>{const i=+el.dataset.i,v=el.dataset.v==="1",d=S.stageDone||(S.stageDone={});d[i]=v;
     if(v){(S.dayLog||(S.dayLog={}))[TODAY]=1;UI.hop=1;for(let j=0;j<i;j++)if(d[j]===false)delete d[j];toast(i===3?"You applied. Huge. 🎉":"Step done. On to the next one.")}else{Object.keys(d).forEach(k=>{if(+k>i)delete d[k]})}
     save();render()},
-  ci:el=>{(UI.ci||(UI.ci={}))[el.dataset.k]=el.dataset.v;if(el.dataset.k==="applied"&&el.dataset.v==="0")delete UI.ci.heard;render()},
+  /* update the check-in card in place: a full render replays the pop-in animation and makes the screen flash */
+  ci:el=>{(UI.ci||(UI.ci={}))[el.dataset.k]=el.dataset.v;if(el.dataset.k==="applied"&&el.dataset.v==="0")delete UI.ci.heard;
+    const box=document.querySelector(".ci-pop .checkin"),t=document.createElement("div");t.innerHTML=checkinBlock();const nb=t.querySelector(".checkin");
+    if(box&&nb)box.innerHTML=nb.innerHTML;else render()},
   ciskip:()=>{S.checkinSkip=TODAY;save();render()},
   cisave:()=>{const c=UI.ci||{},rc=S.results.career,ra=S.results.arch;(S.checkins||(S.checkins=[])).push({at:TODAY,...c,target:(S.profile||{}).target||null,match:rc?rc.top.slice(0,3).map(x=>x.id):null,score:ra?ra.score:null,quizAt:(ra||rc||{}).at||null});
     UI.ci={};save();toast("Thanks! That helps Hirable get smarter.");render()},
