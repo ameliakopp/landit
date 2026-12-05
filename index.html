@@ -2070,6 +2070,14 @@ main.trx .trx-img{margin:0;border-radius:6px;overflow:hidden;box-shadow:var(--cl
   .tfit-r{grid-template-columns:1fr 1fr;gap:32px}}
 main.trx .trx-next{display:grid;grid-template-columns:1fr;gap:14px}main.trx .trx-next .nextcard{margin:0}
 @media (min-width:860px){main.trx .trx-next{grid-template-columns:1.4fr 1fr;align-items:center}}
+.devc{max-width:1200px}.devc h2{margin:28px 0 10px;font-size:18px}.dvc-n{font-size:14px;opacity:.5;font-weight:500}
+.dvc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.dvc{border:1px solid rgba(0,0,0,.1);border-radius:14px;padding:10px;background:#fff;display:flex;flex-direction:column;gap:4px}
+.dvc-img{display:flex;gap:6px;height:170px}.dvc-img figure{margin:0;flex:1;position:relative;min-width:0}.dvc-img img{width:100%;height:100%;object-fit:cover;border-radius:9px;display:block}
+.dvc-img figcaption{position:absolute;left:6px;bottom:6px;font-size:11px;background:rgba(0,0,0,.55);color:#fff;padding:2px 6px;border-radius:6px}
+.dvc-none{flex:1;display:grid;place-items:center;background:#f1f1f1;border-radius:9px;font-size:13px;opacity:.6}
+.dvc h3{margin:6px 0 0;font-size:15px}.dvc-sub{margin:0;font-size:12px;opacity:.65}.dvc-sk{margin:2px 0;font-size:12px}
+.dvc-go{margin-top:auto;font-size:13px;font-weight:600;padding-top:6px}
 </style>
 </head>
 <body>
@@ -2107,7 +2115,7 @@ let S=(()=>{try{return normS(JSON.parse(localStorage.getItem(STORE)))}catch(e){}
 const DEV_Q=new URLSearchParams(location.search);
 const DEV_ON=(()=>{const k="hirable.dev";try{if(DEV_Q.get("devmode")==="on")localStorage.setItem(k,"1");if(DEV_Q.get("devmode")==="off")localStorage.removeItem(k)}catch(e){}
   if(location.protocol==="file:"||/^(localhost|127\.0\.0\.1|0\.0\.0\.0|\[::1\])$/.test(location.hostname))return true;try{return localStorage.getItem(k)==="1"}catch(e){return false}})();
-const DEV_PREVIEW=DEV_ON&&DEV_Q.get("skipQuiz")==="true";
+const DEV_PREVIEW=DEV_ON&&DEV_Q.get("skipQuiz")==="true",DEV_FIELD=DEV_PREVIEW&&DEV_Q.get("field");
 if(DEV_PREVIEW)S=fresh();
 function save(){if(DEV_PREVIEW)return;try{localStorage.setItem(STORE,JSON.stringify(S))}catch(e){}cloudSave()}
 const UI={msg:"",busy:false,mode:"signup",help:null,toast:null,parse:null};
@@ -2916,6 +2924,7 @@ const envBonus=(v,id)=>Array.isArray(v)?v.reduce((n,k)=>n+((ENV_F[k]||[]).includ
 function payPref(w){if(w.k_pay)return w.k_pay;const v=w.qval||[];if(!v.length)return null;return w.q_val1==="money"||(v.length===1&&v[0]==="money")?"high":v.includes("money")?"mid":null}
 function careerResult(w){const sv=studentRia(w);const all=DIRS.map(d=>{const r=qScore(w,d),fr=fieldRia(d.id),ria=fr?3*cosv(sv,fr):0,hit=d.tags.filter(t=>qWant(w).includes(t)),rb=resumeBoost(d),bonus=envBonus(w.c_kenv,d.id)+(w.c_track==="startup"&&["swe","pm","ux","ai","vc","data"].includes(d.id)?1:0)+(w.c_track==="corp"&&["finance","consult","accounting","strategy","sales"].includes(d.id)?1:0)+(payPref(w)==="high"?(PAY_BAND[d.id]||0)*.8:payPref(w)==="low"?-(PAY_BAND[d.id]||0)*.3:0)+(w.c_skown&&DIR_KW[d.id]&&DIR_KW[d.id].test(w.c_skown)?2:0)+(d.tags.includes(w.q_top)?1.5:0)+(d.tags.includes(w.q_8h)?1.5:0)+(d.tags.includes(w.q_val1)?1:0);
     return{d,score:r.sc+rb+bonus+ria,rb,loves:r.love.slice(0,2).map(l=>l.charAt(0).toLowerCase()+l.slice(1)),likes:hit.slice(0,2).map(t=>QLAB[t]).filter(Boolean)}}).sort((a,b)=>b.score-a.score);
+  if(DEV_FIELD){const i=all.findIndex(x=>x.d.id===DEV_FIELD);if(i>0){const x=all.splice(i,1)[0];x.score=Math.max(x.score,all[0].score+.01);all.unshift(x)}}
   const top=Math.max(1,all[0].score);all.forEach((x,i)=>x.pct=Math.max(40,Math.min(97,Math.round(96*x.score/top-(i?3:0)))));return all.slice(0,6)}
 function flatPairs(a){const w=Object.assign({},a);["pairs1","pairs2","pairs3"].forEach(k=>Object.assign(w,a[k]||{}));["rate1","rate2","rate3"].forEach(k=>Object.entries(a[k]||{}).forEach(([t,v])=>w["r_"+t]=v));return w}
 
@@ -3844,7 +3853,7 @@ function render0(){const r=route();let html;
   else if(r==="auth")html=shell(`<main class="screen center"><div class="orb busy"></div><span class="loadpill"><i></i>Logging you in</span></main>`,{bare:true});
   else if(r==="join")html=vJoin();else if(r==="setup")html=vSetup();
   else if(r==="q-arch"||r==="q-career")html=vQuiz(r.slice(2));
-  else if(r==="r-arch")html=vResArch();else if(r==="r-career")html=vResCareer();else if(r==="r-career2")html=vResCareer2();else if(r==="r-career3")html=vResCareer3();
+  else if(r==="dev-careers")html=vDevCareers();else if(r==="r-arch")html=vResArch();else if(r==="r-career")html=vResCareer();else if(r==="r-career2")html=vResCareer2();else if(r==="r-career3")html=vResCareer3();
   else if(r==="next")html=vNext();else if(r==="paths")html=vPaths();else if(r==="compare")html=vCompare();else if(r.startsWith("path-"))html=vPath(r.slice(5));else if(r==="me")html=vMe();else if(r==="why")html=vWhy();else if(r==="steps")html=vSteps();else if(r==="about")html=vAbout();else if(r==="breakdown")html=vBreak();else if(r.startsWith("area-"))html=vArea(r.slice(5));else html=vHome();
   const vk=UI.loading?"load":r+(r.startsWith("q-")&&S.draft[r.slice(2)]?":"+S.draft[r.slice(2)].i:"");document.body.classList.toggle("still",UI.lastView===vk);UI.lastView=vk;
   const same=UI.lastView===vk&&document.body.classList.contains("still"),y0=window.scrollY;
@@ -3995,13 +4004,30 @@ const DEV_SAMPLES={
 function devSkipQuiz(){if(!DEV_ON)return;
   const k=DEV_Q.get("quiz")==="career"?"career":"arch",n=DEV_Q.get("result")||"1",sm=(DEV_SAMPLES[k]||{})[n];
   if(DEV_PREVIEW){if(!sm)console.warn(`[dev] no sample "${n}" for quiz "${k}". Options: ${Object.keys(DEV_SAMPLES[k]).join(", ")}`);else{
-    const a=JSON.parse(JSON.stringify(sm.answers));S.answers[k]=a;S.draft[k]={i:0,a:{},stack:[]};
+    const a=JSON.parse(JSON.stringify(sm.answers)),fid=DEV_Q.get("field");
+    if(k==="career"&&fid&&DIRS.some(d=>d.id===fid)){const has=t=>QT[t][2].includes(fid);
+      a.rate1=Object.fromEntries(BROAD_TASKS.map(t=>[t,has(t)?"love":"no"]));a.rate2=Object.fromEntries(QTASKS.filter(t=>t[2].includes(fid)).map(t=>[t[0],"love"]));delete a.rate3;delete a.rate2_t}
+    S.answers[k]=a;S.draft[k]={i:0,a:{},stack:[]};
     if(k==="arch"){S.profile=JSON.parse(JSON.stringify(sm.profile));const R=readiness(a);S.results.arch={score:R.score,stage:R.stage,dims:R.dims,at:new Date().toISOString().slice(0,10)};S.stepsDone={}}
     else{const m=careerResult(flatPairs(a));S.results.career={top:m.map(x=>({id:x.d.id,pct:x.pct,loves:x.loves,likes:x.likes,rb:x.rb})),at:new Date().toISOString().slice(0,10)}}
     if(!location.hash)location.hash="r-"+k}}
   const base=location.pathname,bar=document.createElement("div");bar.className="devbar";
-  bar.innerHTML=`<b>DEV</b> ${["arch","career"].map(q=>Object.entries(DEV_SAMPLES[q]).map(([i,x])=>`<a href="${base}?skipQuiz=true&quiz=${q}&result=${i}#r-${q}" class="${DEV_PREVIEW&&q===k&&i===n?"on":""}">${q==="arch"?"Ready":"Career"} ${i}: ${esc(x.label)}</a>`).join("")).join("")}<a href="${base}?skipQuiz=true&quiz=arch&result=2&checkin=1#me">Check-in</a><a href="${base}#home">Real data</a><a href="${base}?devmode=off#home">Turn off</a>`;
+  bar.innerHTML=`<b>DEV</b> ${["arch","career"].map(q=>Object.entries(DEV_SAMPLES[q]).map(([i,x])=>`<a href="${base}?skipQuiz=true&quiz=${q}&result=${i}#r-${q}" class="${DEV_PREVIEW&&q===k&&i===n?"on":""}">${q==="arch"?"Ready":"Career"} ${i}: ${esc(x.label)}</a>`).join("")).join("")}<a href="${base}#dev-careers">All careers</a><a href="${base}?skipQuiz=true&quiz=arch&result=2&checkin=1#me">Check-in</a><a href="${base}#home">Real data</a><a href="${base}?devmode=off#home">Turn off</a>`;
   document.body.appendChild(bar);document.body.classList.add("has-devbar")}
+
+/* DEV ONLY: every career field on one page, with both photos and a link to its result page */
+function vDevCareers(){if(!DEV_ON)return shell(`<main class="screen"><h1>Dev mode is off</h1><p>Open <code>?devmode=on</code> on this site to turn it on for your browser.</p></main>`);
+  const base=location.pathname,src=(k,g)=>{const o=S.profile&&S.profile.g;S.profile=S.profile||{};S.profile.g=g;const u=isrc(k);S.profile.g=o;return u},groups={};
+  DIRS.forEach(d=>{const g=(d.ind&&d.ind[0])||"other";(groups[g]=groups[g]||[]).push(d)});
+  const card=d=>{const k=FIELD_IMG[d.id],w=k?src(k,"w"):"",m=k?src(k,"m"):"",real=k&&IFILE[k];
+    return `<article class="dvc"><div class="dvc-img">${real?`<figure><img src="${w}" alt="" loading="lazy"><figcaption>Women</figcaption></figure>${m!==w?`<figure><img src="${m}" alt="" loading="lazy"><figcaption>Men</figcaption></figure>`:""}`:`<span class="dvc-none">No photo</span>`}</div>
+      <h3>${esc(d.t)}</h3><p class="dvc-sub">${esc(d.id)} · ${esc(d.role)}</p>
+      <p class="dvc-sub">${PAY_L[PAY_BAND[d.id]??1]} · hours ${HOURS[d.id]||1}/3${FIELD_EXP[d.id]?" · "+FIELD_EXP[d.id]:""}</p>
+      <p class="dvc-sk">${(FIELD_SKILLS[d.id]||[]).map(esc).join(", ")}</p>
+      <a class="dvc-go" href="${base}?skipQuiz=true&quiz=career&field=${d.id}#r-career">Open result page →</a></article>`};
+  return shell(`<main class="screen devc"><h1>All careers <span class="dvc-n">${DIRS.length}</span></h1>
+    <p class="dvc-sub">Each card shows the photo women and men see. "Open result page" previews that field as someone's top match (nothing is saved).</p>
+    ${Object.entries(groups).map(([g,L])=>`<h2>${esc(g.charAt(0).toUpperCase()+g.slice(1))}</h2><div class="dvc-grid">${L.map(card).join("")}</div>`).join("")}</main>`)}
 /* "Skip to results" button on quiz screens, dev mode only */
 function devSkipBtn(r){if(!DEV_ON||!r.startsWith("q-"))return"";const k=r.slice(2);return `<a class="devskip" href="${location.pathname}?skipQuiz=true&quiz=${k}&result=1#r-${k}">Skip to results ⏭</a>`}
 devSkipQuiz();
