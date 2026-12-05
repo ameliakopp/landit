@@ -3169,7 +3169,7 @@ function qBar(k){const d=S.draft[k],vis=qVisible(k,d.a),idx=vis.indexOf(QUIZ[k].
   return `<div class="qprog"><span class="qp-n">Question ${idx+1} of ${vis.length}</span><span class="qp-bar"><i style="width:${Math.max(2,p)}%"></i></span><b class="qp-pct">${p}%</b></div>`}
 /* ---------- quiz imagery: every image lives here, so any one can be swapped in seconds ----------
    career quiz = real industry photos (clean photo cards); readiness quiz = memes (tilted polaroids) */
-const IMG={shoot:"Brand shoot on set",designteam:"Design team reviewing a collection",creator:"A creator hitting 100k subscribers",shipping:"An online shop’s orders printing",
+const IMG={typing:"Hands typing fast on a keyboard",shoot:"Brand shoot on set",designteam:"Design team reviewing a collection",creator:"A creator hitting 100k subscribers",shipping:"An online shop’s orders printing",
   styling:"Styling a fashion campaign",finance:"A trading desk in Manhattan",lobby:"Intern class on day one",medlecture:"Medical school lecture",florist:"Floral design for an event",studio:"Recording studio session",
   legally:"Walking in like you belong",fire:"Everything is fine",assistant:"On hold with a recruiter",money:"Your first paycheck",smilecry:"Smiling through it",shocked:"When they actually reply",map:"Applying everywhere",stressed:"Who, me?",headphones:"Locked in",
   concert:"Side-stage at a festival",march:"A march on Washington",jpm:"Walking into a bank’s headquarters",console:"Recording studio control room",press:"Press scrum after a hearing",worth:"Knowing your worth",coffee:"The coffee run",un:"UN General Assembly",thatsall:"That’s all",headdesk:"Head on the desk",capitol:"The U.S. Capitol at dusk",officeteam:"The whole team reading one screen",laptop:"Deep in a draft",oval:"The Oval Office",camera:"Behind the camera",nyt:"A national newsroom",looks:"A fashion show looks board",fashion:"Planning the looks for a show",hired:"You’re hired",
@@ -3178,7 +3178,7 @@ const IMG={shoot:"Brand shoot on set",designteam:"Design team reviewing a collec
 const IFILE={shoot:"shoot",designteam:"design-team",creator:"creator-plaque",shipping:"shipping",styling:"styling-wall",finance:"finance-desk",lobby:"intern-lobby",medlecture:"med-lecture",florist:"florist",studio:"music-studio",
   legally:"legally-pink",fire:"office-fire",assistant:"assistant-call",money:"money-toss",smilecry:"smile-cry",shocked:"shocked-call",map:"work-map",stressed:"stressed",headphones:"headphones",
   concert:"concert-desk",march:"march",jpm:"jpmorgan",console:"studio-console",press:"press-mics",worth:"know-worth",coffee:"coffee-run",un:"un-assembly",thatsall:"thats-all",headdesk:"head-desk",capitol:"capitol",officeteam:"office-team",laptop:"laptop-think",oval:"oval-office",camera:"camera-bw",nyt:"nyt",looks:"looks-board",fashion:"fashion-board",hired:"youre-hired",
-  dinner:"client-dinner",moneyrain:"money-rain",rack:"fashion-rack",podcast:"podcast-couch",tripod:"phone-tripod",senate:"senate",coders:"hoodie-coders",pitch:"brand-pitch",bed:"podcast-bed",goldcard:"gold-card",kitchen:"office-kitchen",thumbs:"thumbs-up",judging:"judging",walk:"city-walk",copier:"copier",cubefire:"cubicle-fire",dorm:"dorm-startup",warehouse:"warehouse",codesetup:"code-setup",slump:"slump",
+  dinner:"client-dinner",typing:"typing",moneyrain:"money-rain",rack:"fashion-rack",podcast:"podcast-couch",tripod:"phone-tripod",senate:"senate",coders:"hoodie-coders",pitch:"brand-pitch",bed:"podcast-bed",goldcard:"gold-card",kitchen:"office-kitchen",thumbs:"thumbs-up",judging:"judging",walk:"city-walk",copier:"copier",cubefire:"cubicle-fire",dorm:"dorm-startup",warehouse:"warehouse",codesetup:"code-setup",slump:"slump",
   meditate:"meditate",michael:"michael-point",tiktok:"tiktok-meeting",film:"film-camera",mindblown:"mind-blown",band:"band",speech:"dinner-speech",court:"courtroom",badges:"event-badges",scream:"car-scream",office:"corner-office",photog:"photographer",amazing:"doing-amazing",panic:"hands-head",clap:"slow-clap",moneyarms:"money-arms",fashtable:"fashion-table",scrubs:"scrubs",dreamjob:"dream-job",arena:"arena",michaelface:"michael-face",who:"who-soundboard",giftbags:"gift-bags",vogue:"vogue-elevator",spain:"spain-seat",oscars:"oscars-phone",wallst:"wall-street",suits:"suits-court"};
 const isrc=k=>`img/q/${IFILE[k]}.jpg`;
 /* which image goes with each screen. career: tags name the industry; readiness: captions are the joke */
@@ -3256,7 +3256,7 @@ function selfLabel(v){return v>=85?"“I’m basically ready.”":v>=65?"“I’
 
 function vLoading(k){const q=UI.said||[],p=S.profile||{},T=Math.max(4,q.length)*1500+900;
   return `${amb}<div class="app"><main class="screen center loadv2" style="--T:${T}ms">
-    <figure class="${k==="arch"?"memefig":"indfig n1"} ldfig"><img src="${isrc(k==="arch"?"headphones":"shoot")}" alt=""></figure>
+    <figure class="${k==="arch"?"memefig":"indfig n1"} ldfig"><img src="${isrc(k==="arch"?"headphones":"typing")}" alt=""></figure>
     <h1 class="t1" style="font-size:clamp(32px,8vw,44px);margin:28px 0 8px">${p.first?`Hang tight, ${esc(p.first)}.`:"Hang tight."}</h1>
     <div class="lbar" style="margin-top:34px"><i></i></div>
   </main></div>`}
