@@ -1762,6 +1762,24 @@ a.chipc[href="#join"]{border:1px solid rgba(13,14,20,.14)!important;border-radiu
 a.chipc[href="#join"]:hover{border-color:var(--ink)!important}
 .door,.door.main{border-radius:16px!important}
 .tile,.chip{border-radius:12px!important}
+/* every button: black pill like "Make this my target" */
+.btn,.btn.glass,.pf-btn,.go,.go2,.tl-btn,.ab-btn,a.chipc[href="#join"]{background:var(--ink)!important;color:#fff!important;-webkit-text-fill-color:#fff!important;border:0!important;border-radius:999px!important;font-weight:600!important;box-shadow:0 1px 2px rgba(13,14,20,.08),0 6px 16px -6px rgba(13,14,20,.25)!important}
+.btn.glass:hover,.pf-btn:hover,.tl-btn:hover,.ab-btn:hover,a.chipc[href="#join"]:hover{background:#23252F!important;transform:translateY(-1px)}
+.btn i,.go i,.tl-btn i{color:#fff!important}
+.go:disabled,.qfoot .go:disabled{background:#E6E7EB!important;color:rgba(13,14,20,.4)!important;-webkit-text-fill-color:rgba(13,14,20,.4)!important;box-shadow:none!important}
+.go:disabled i{color:rgba(13,14,20,.4)!important}
+.qfoot .go{height:auto!important;min-height:0!important;padding:15px 30px!important;display:inline-flex!important;align-items:center;justify-content:center;gap:8px!important;font-size:16px!important;width:auto!important;min-width:150px}
+.qfoot .go i{margin:0!important;font-style:normal;position:static!important;width:auto!important;height:auto!important;min-width:0!important;background:none!important;border:0!important;padding:0!important;font-size:inherit!important;line-height:1!important;display:inline!important}
+.ns-ya{justify-content:space-between!important;width:100%;max-width:none}
+.ns-ya .ns-hi{text-align:left}
+.ns-ya .ns-youare{text-align:left!important;text-transform:none!important}
+.ns-hi p{margin:10px 0 0;font-size:17px;color:var(--ink-soft)}
+@media (max-width:600px){.ns-ya .ns-youare{font-size:40px!important}.ns-hi p{font-size:15px}.ns-ya .ring{width:150px!important}.ns-ya .ring .num b{font-size:50px!important}}
+.ns-ringbox.ns-ya{align-self:stretch!important;width:auto!important}
+.ns-hi p{font-weight:400!important}
+.ns-ya .ns-hi{flex:1 1 auto}
+.ns-ya .ring{margin-right:24px!important}
+.ns-ringbox.ns-ya{margin-top:28px!important}
 </style>
 </head>
 <body>
@@ -3019,7 +3037,7 @@ const STK_BG={cla:"#E3E7FD",art:"#E3E7FD",str:"#E3E7FD",net:"#DDE2FD"};
 function areaActs(k,R){return areaPairs(k,S.answers.arch||{},S.profile||{}).pairs.map(x=>x.fix)}
 function board(name,all,areas,demo,plan,bud){const now=demo?new Date("2026-11-24T12:00:00"):new Date(),day=now.toLocaleDateString("en-US",{weekday:"long"}),date=now.toLocaleDateString("en-US",{day:"numeric",month:"long"});
   if(!demo)return `${S.path&&PATHS[S.path]?`<a class="ppl-a pth-sug pth-dash" href="#path-${S.path}"><span class="ppl-i">${PATHS[S.path].em}</span><b>Your ${PATHS[S.path].t.toLowerCase()} plan</b><i>→</i></a>`:""}<div class="ns-left ns-top ns-top2">${(st=>`<span class="ns-streak">${st.n>=1?`🔥 ${st.n}-day streak`:"Start your streak today"}</span>`)(streak())}</div>
-    <div class="ns-hero"><div class="ns-ringbox ns-ya"><h1 class="ns-youare">You are</h1>${ring(all,"hirable")}</div>
+    <div class="ns-hero"><div class="ns-ringbox ns-ya"><div class="ns-hi"><h1 class="ns-youare">Hi ${esc(((S.profile||{}).first||(S.profile||{}).name||"there").split(" ")[0])}</h1><p>Here’s how hirable you are right now.</p></div>${ring(all,"hirable")}</div>
     <div class="ns-right ns-areas"><p class="ns-lab">Your score, broken down <span>(based on expert research) · tap one to fix it</span></p>
     <div class="ns-row">${areas.map((x,i)=>{const dn=S.stepsDone||{},left=areaPairs(x.k,S.answers.arch||{},S.profile||{}).pairs.filter(y=>!dn[y.fix.key]).length;
       return `<a class="ns-c ns-btn" href="#area-${x.k}" style="animation-delay:${i*90}ms" aria-label="${esc(x.n)}: ${left?left+" to fix":"all good"}"><span class="nc-top"><b>${esc(x.n)}</b><span class="nc-pct">${x.pr}%</span></span>${(g=>`<ul class="ns-why">${g.length?g.map(t=>`<li>${esc(t)}</li>`).join(""):`<li class="ok">Looking strong</li>`}</ul>`)(areaPairs(x.k,S.answers.arch||{},S.profile||{}).pairs.filter(y=>!dn[y.fix.key]).slice(0,2).map(y=>gapShort(y.gap)))}<span class="nc-bar"><i style="width:${x.pr}%"></i></span><span class="nc-go" aria-hidden="true">${left?"→":"✓"}</span></a>`}).join("")}</div></div></div>
