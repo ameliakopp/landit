@@ -1893,6 +1893,39 @@ main.ns .tc h3{font-size:22px!important;margin:4px 0 14px!important}
 main.ns .tc-why{padding-top:4px!important}
 main.ns .tc-why h4{font-size:19px!important;margin-bottom:6px!important}
 main.ns .tc-why p{font-size:15px!important}}
+/* profile redesign */
+main.pf2{max-width:880px!important;margin:0 auto!important;padding:56px 24px 140px!important;text-align:left!important;align-items:stretch!important}
+main.pf2 .pf-head{display:flex!important;align-items:center!important;gap:28px!important;margin:0 0 56px!important}
+main.pf2 .pf-av{width:104px!important;height:104px!important;flex:none;position:relative;border-radius:50%!important;background:#E8EBFD!important;display:grid!important;place-items:center;cursor:pointer;overflow:visible!important}
+main.pf2 .pf-av span{font:800 40px/1 "Inter",system-ui,sans-serif!important;color:var(--ink)}
+main.pf2 .pf-av img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+main.pf2 .pf-av em{position:absolute;left:50%;top:calc(100% + 10px);transform:translateX(-50%);white-space:nowrap;font-style:normal;font-size:13px!important;font-weight:500;color:var(--ink-soft)!important}
+main.pf2 .pf-name{font-size:clamp(34px,6vw,52px)!important;margin:0!important;line-height:1.02!important;text-align:left!important}
+main.pf2 .pf-sub{margin:10px 0 0!important;font-size:16px!important;color:var(--ink-soft)!important;text-align:left!important}
+.pf-sec{margin:0 0 14px;font:700 20px/1.2 "Inter",system-ui,sans-serif;letter-spacing:-.02em;color:var(--ink);text-align:left}
+.pf-list{border:1px solid rgba(13,14,20,.08);border-radius:16px;background:#fff;overflow:hidden}
+.pf-r{display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding:20px 24px;border-top:1px solid rgba(13,14,20,.07)}
+.pf-r:first-child{border-top:0}
+.pf-r span{font-size:15px;color:var(--ink-soft);flex:none}
+.pf-r b{font-size:17px;font-weight:600;color:var(--ink);text-align:right;overflow-wrap:anywhere}
+main.pf2 .pf-acts{display:flex!important;flex-wrap:wrap;gap:12px!important;margin:20px 0 0!important;justify-content:flex-start!important}
+main.pf2 .pf-acts .btn{width:auto!important;padding:14px 26px!important;font-size:15px!important}
+.pf-save{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:56px;padding:28px 28px;border-radius:16px;background:#F3F5FE}
+.pf-save h3{margin:0 0 6px;font:700 20px/1.2 "Inter",system-ui,sans-serif;letter-spacing:-.02em}
+.pf-save p{margin:0;font-size:15px;color:var(--ink-soft)}
+.pf-save .btn{flex:none;width:auto!important;padding:14px 26px!important}
+.pf-out{margin-top:40px}
+@media (max-width:600px){main.pf2 .pf-head{gap:20px!important;margin-bottom:48px!important}main.pf2 .pf-av{width:80px!important;height:80px!important}main.pf2 .pf-av span{font-size:32px!important}
+.pf-r{flex-direction:column;gap:4px;padding:16px 18px}.pf-r b{text-align:left}
+.pf-save{flex-direction:column;align-items:flex-start}}
+main.pf2 .pf-head{flex-direction:row!important;text-align:left!important}
+main.pf2 .pf-av{background:none!important;display:block!important}
+main.pf2 .pf-av span,main.pf2 .pf-av img{width:100%!important;height:100%!important;background:#E8EBFD!important;display:grid!important;place-items:center}
+main.pf2 .pf-id{text-align:left!important;flex:1;min-width:0}
+main.pf2 .pf-head{margin-bottom:64px!important}
+main.screen.pf2 .pf-head{padding-bottom:40px!important}
+main.screen.pf2 .pf-id{display:block!important;align-items:flex-start!important}
+main.screen.pf2 .pf-id *{text-align:left!important;margin-left:0!important}
 </style>
 </head>
 <body>
@@ -2886,7 +2919,7 @@ function vProfile(){const p=S.profile||(S.profile={}),P=UI.parse||{},xp=p.experi
     <label class="pf-av" aria-label="${p.avatar?"Change":"Add"} profile photo"><input type="file" accept="image/*" data-avatar hidden>${p.avatar?`<img src="${esc(p.avatar)}" alt="">`:`<span>${ini}</span>`}<em>${p.avatar?"Change photo":"+ Add photo"}</em></label>
     <div class="pf-id"><h1 class="pf-name">${esc(p.name||p.first||"You")}</h1>
     ${p.school||p.grad?`<p class="pf-sub">${esc([p.school,p.grad&&"Class of "+p.grad].filter(Boolean).join(" · "))}</p>`:""}${p.email||p.phone?`<p class="pf-sub pf-contact">${esc([p.email,p.phone].filter(Boolean).join(" · "))}</p>`:""}</div></div>
-    <div class="gcard pf-rows">${rows.map(([k,v])=>`<div class="alt"><span>${k}</span><em>${esc(v)}</em></div>`).join("")}</div>
+    <h2 class="pf-sec">Your details</h2><div class="pf-list">${rows.map(([k,v])=>`<div class="pf-r"><span>${k}</span><b>${esc(v)}</b></div>`).join("")}</div>
     <div class="pf-acts"><label class="btn glass pf-btn"><input type="file" accept="application/pdf,.pdf" data-resume hidden>${P.busy?"Reading…":p.resume?"Replace resume":"Add resume"}</label><button class="btn glass pf-btn" data-act="edit2">${UI.edit?"Done":"Edit details"}</button></div>
     ${P.err?`<p class="msg err">${esc(P.err)}</p>`:""}
     ${UI.edit?`<div class="found" style="display:flex;flex-direction:column;gap:8px;margin-top:14px;width:100%">
@@ -2896,7 +2929,7 @@ function vProfile(){const p=S.profile||(S.profile={}),P=UI.parse||{},xp=p.experi
         <input class="in" id="pf-major" data-pf="major" value="${esc(p.major||"")}" placeholder="Major" aria-label="Major">
         ${xp.map((x,i)=>`<div class="xp"><input class="in" data-xp="${i}" data-f="title" value="${esc(x.title)}" placeholder="Title" aria-label="Title"><input class="in" data-xp="${i}" data-f="company" value="${esc(x.company)}" placeholder="Company" aria-label="Company"><button class="rm" data-act="rmxp" data-i="${i}" aria-label="Remove">×</button></div>`).join("")}
         <button class="txt" data-act="addxp" style="align-self:flex-start">+ Add a role</button></div>`:""}
-    <div class="stack" style="margin-top:22px">${AUTH.user?`<button class="txt" data-act="logout">Log out</button>`:`<a class="btn" href="#join">Save my results</a>`}</div>
+    ${AUTH.user?`<div class="pf-out"><button class="txt" data-act="logout">Log out</button></div>`:`<div class="pf-save"><div><h3>Save your results</h3><p>Create a free account so you don’t lose your score and plan.</p></div><a class="btn" href="#join">Save my results</a></div>`}
   </main>`,{tabs:"setup"})}
 /* profile photo: shrink to 240px so it fits in local storage */
 function handleAvatar(file){if(!file||!/^image\//.test(file.type))return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const n=240,c=document.createElement("canvas");c.width=c.height=n;const x=c.getContext("2d"),m=Math.min(im.width,im.height);
