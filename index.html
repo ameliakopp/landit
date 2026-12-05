@@ -2051,6 +2051,25 @@ ol.pl5 li.pl5-now p{margin-bottom:18px}
 .pf-in .mk2-r i{height:7px}
 .pf-in .mk2-fix{margin:0;padding:18px 20px}
 .pf-in .mk2-fix small{font-size:12.5px}.pf-in .mk2-fix b{font-size:17px}
+
+main.trx .trx-hero{display:grid;grid-template-columns:1fr;gap:20px;align-items:center;margin:8px 0 34px}
+main.trx .trx-why{color:var(--mute,#666);font-size:15px;line-height:1.5;margin-top:14px;max-width:42ch}
+main.trx .trx-img{margin:0;border-radius:6px;overflow:hidden;box-shadow:var(--clip)}main.trx .trx-img img{display:block;width:100%;height:100%;object-fit:cover;aspect-ratio:4/3}
+@media (min-width:860px){main.trx .trx-hero{grid-template-columns:1fr 1.05fr;gap:44px}}
+.tfit{margin:0 0 30px}.tfit-hd{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}.tfit-hd .sub{margin:0}
+.tfit-cols{display:none}
+.tfit-r{display:grid;grid-template-columns:1fr;gap:10px;padding:16px 0;border-top:1px solid var(--line,#e7e7ea)}.tfit-r:last-child{border-bottom:1px solid var(--line,#e7e7ea)}
+.tfit-l b{font-size:16px;display:block}.tfit-l p,.tfit-y p{margin:3px 0 0;font-size:14px;line-height:1.45;color:var(--mute,#666)}
+.tfit-y{display:flex;gap:10px;align-items:flex-start}.tfit-y p{color:inherit}
+.tfit-y i{font-style:normal;font-size:12px;font-weight:600;letter-spacing:.02em}
+.tfit-m{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700}
+.tfit-r.s-ok .tfit-m{background:#E3F4E8;color:#1E7A3C}.tfit-r.s-ok .tfit-y i{color:#1E7A3C}
+.tfit-r.s-mid .tfit-m{background:#FFF3D6;color:#9A6400}.tfit-r.s-mid .tfit-y i{color:#9A6400}
+.tfit-r.s-gap .tfit-m{background:#FDE5E3;color:#B3261E}.tfit-r.s-gap .tfit-y i{color:#B3261E}
+@media (min-width:720px){.tfit-cols{display:grid;grid-template-columns:1fr 1fr;gap:32px;padding-bottom:8px;font-size:12px;color:var(--mute,#666);text-transform:none;letter-spacing:.02em}
+  .tfit-r{grid-template-columns:1fr 1fr;gap:32px}}
+main.trx .trx-next{display:grid;grid-template-columns:1fr;gap:14px}main.trx .trx-next .nextcard{margin:0}
+@media (min-width:860px){main.trx .trx-next{grid-template-columns:1.4fr 1fr;align-items:center}}
 </style>
 </head>
 <body>
@@ -2644,24 +2663,69 @@ function trackPlan(a){const t=a.c_track,s=trackSub(a),sl=lcw(subShort(a)),lt=a.m
    grad:[["Get clear",`Commit to ${sl||"a master’s, PhD or professional degree"}.`,14,!!s&&a.c_sub!=="unsure"],["Pick programs","3–6 programs, with deadlines.",21,a.g_list==="yes"],["Tests and letters","GRE/GMAT if needed, 2–3 letters.",90,(tst==="done"||tst==="na")&&a.g_letters==="2"],["Apply","Statements, transcripts, submit.",30,false]]}[t];
   return P.map(([t2,d,days,done],i)=>({t:t2,d,days,done,k:["cla","art","net","str"][i]}))}
 /* career-quiz result for a track */
-function vResTrack(a){const T=TRACKS[a.c_track],s=trackSub(a),sl=subShort(a),PA=PATHS[T.path],why=[];
-  {const lv=trackLoves(a);if(lv.length)why.push(`You’d love to ${lv.slice(0,2).map(x=>x.charAt(0).toLowerCase()+x.slice(1)).join(" and ")}`)}
-  if(a.c_sub==="unsure"&&a.d_sub)why.push(`You picked “${(T.decide.find(x=>x[0]===a.d_sub)||[])[1]}”`);
-  T.parts.forEach(x=>{const v=a[x.id];if(v==null||(x.when&&!x.when(a)))return;const op=x.opts.find(y=>y.v===v);if(op)why.push(`${typeof x.l==="function"?x.l(a):x.l} ${op.l}`)});
-  return shell(`<main class="screen anim-in crx cr1">
+/* what each track asks for, paired with the student's evidence */
+const SUB_WORK={clinical:["Patient care, every day","Calm under pressure and real clinical hours",["m_hist","m_er","m_pt","m_bad","m_shadow","m_hours"]],
+  research:["Research, done carefully","Patience with experiments, data and dense papers",["m_lab","m_trial","m_paper","m_poster","m_crc","f_prop","f_q","f_data"]],
+  rotation:["Trying many areas fast","Learning on the job in scribe, CRC or post-bacc roles",["m_rot","m_scribe","m_crc","m_clinic"]],
+  corp:["Deals and contracts","Long hours, precise reading and negotiating",["l_contract","l_merger","l_negot","l_memo","l_hours"]],
+  public:["Advocacy for real people","Arguing a case for clients who need it",["l_client","l_court","l_arg","l_cause","l_mock"]],
+  policy:["Shaping rules and laws","Drafting, research and briefing decision-makers",["l_bill","l_testify","l_clerk","l_cause"]],
+  service:["Public service and policy","Briefing, organizing and working inside government",["f_gov","f_brief","f_org","f_rep"]],
+  intl:["Living and working abroad","Adapting fast, languages and representing your country",["f_abroad","f_teach","f_lang","f_rep"]],
+  impact:["Building something new","Pitching, organizing and launching a project",["f_launch","f_pitch","f_org"]],
+  masters:["Job-ready skills","Advanced classes and a hard skill you can use right away",["g_skill","g_stats","g_class","g_cap"]],
+  phd:["Original research for years","One big question, papers and teaching",["g_thesis","g_paper","g_ta","g_grant","g_stats"]],
+  prof:["Leading teams and organizations","Cases, leadership and a network",["g_case","g_lead","g_net","g_policy","g_present"]]};
+const ST=(v,ok,mid,txt)=>[ok.includes(v)?"ok":mid.includes(v)?"mid":"gap",txt];
+const TRACK_REQ={
+ med:[["Competitive MCAT","Or the GRE for some PA programs",a=>a.m_test&&ST(a.m_test,["done"],["prep"],{done:"Taken it",prep:"Studying now",none:"Haven’t started"}[a.m_test])],
+  ["Clinical hours and shadowing","Most schools want hundreds of hours",a=>a.m_clin&&ST(a.m_clin,["500","100"],["lt100"],{"500":"500+ hours","100":"100–500 hours",lt100:"Under 100 hours","0":"No hours yet"}[a.m_clin]),["people","support"]],
+  ["Research","A semester or more stands out",a=>a.m_res&&ST(a.m_res,["lots"],["some"],{lots:"A year or more",some:"A semester or summer",none:"None yet"}[a.m_res]),["detail"]],
+  ["Strong letters","Professors and doctors who know your work",a=>a.m_letters&&ST(a.m_letters,["2"],["1"],{"2":"Two or more lined up","1":"One so far","0":"None yet"}[a.m_letters])]],
+ law:[["Competitive LSAT","The biggest single factor in admissions",a=>a.l_test&&ST(a.l_test,["done"],["prep"],{done:"Taken it",prep:"Studying now",none:"Haven’t started"}[a.l_test])],
+  ["Sharp reading, writing and argument","Every day is dense reading and clear writing",null,["detail","bigpic"],["l_read","l_memo","l_arg","l_dig"]],
+  ["Legal experience","Internships, volunteering or mock trial",a=>a.l_exp&&ST(a.l_exp,["intern"],["vol"],{intern:"Legal internship or job",vol:"Volunteering or mock trial",none:"None yet"}[a.l_exp])],
+  ["Two faculty letters","From professors who know your writing",a=>a.l_letters&&ST(a.l_letters,["2"],["1"],{"2":"Two or more lined up","1":"One so far","0":"None yet"}[a.l_letters])]],
+ fellow:[["Leadership and service","Proof you’ve led or served something real",null,["lead","support"],["f_org","f_gov","f_launch"]],
+  ["A clear goal and plan","1–3 specific fellowships and a reason for each",a=>a.f_list&&ST(a.f_list,["yes"],["some"],{yes:"You’ve picked your fellowships",some:"Still looking",no:"Haven’t picked any yet"}[a.f_list]),["plan","bigpic"]],
+  ["A statement that’s yours","Why you, why this, why now",a=>a.f_draft&&ST(a.f_draft,["done"],["draft"],{done:"Reviewed draft",draft:"Rough draft",none:"Not started"}[a.f_draft]),null,["f_why"]],
+  ["Strong letters and endorsement","Letters plus your school’s sign-off and internal deadline",a=>{const l=a.f_letters,e=a.f_endorse;if(!l&&!e)return null;const t=[{"2":"Two+ letters","1":"One letter","0":"No letters yet"}[l],{yes:"you know the endorsement rules",unsure:"not sure about endorsement",no:"didn’t know about endorsement"}[e]].filter(Boolean).join(", ");return[l==="2"&&e==="yes"?"ok":l==="0"&&e!=="yes"?"gap":"mid",t.charAt(0).toUpperCase()+t.slice(1)]}]],
+ grad:[["Test scores","GRE or GMAT, if your programs ask",a=>a.g_test&&ST(a.g_test,["done","na"],["prep"],{done:"Taken it",na:"Not required for you",prep:"Studying now",none:"Haven’t started"}[a.g_test])],
+  ["Programs that fit","3–6 programs with deadlines",a=>a.g_list&&ST(a.g_list,["yes"],["some"],{yes:"3 or more picked",some:"1 or 2 picked",no:"None yet"}[a.g_list]),["plan"]],
+  ["Research or relevant experience","PhDs want research. Others want relevant work.",a=>a.g_res&&ST(a.g_res,["lots"],["some"],{lots:"A year or more",some:"A semester or summer",none:"None yet"}[a.g_res]),["detail","bigpic"]],
+  ["Recommenders who know you","2–3 people who know your recent work",a=>a.g_letters&&ST(a.g_letters,["2"],["1"],{"2":"Two or more lined up","1":"One so far","0":"None yet"}[a.g_letters])]]};
+function trackFit(a){const L=TTASKS[a.c_track]||[],sub=trackSub(a),rates={...(a.rate1||{}),...(a.rate2||{})},pc=a.pairs3||{},tr=[pc.tr1,pc.tr2,pc.tr3,(a.pairs2||{}).t3,(a.pairs1||{}).t1,(a.pairs2||{}).t1].filter(v=>TRAIT[v]);
+  const lc=x=>/^[A-Z][a-z]/.test(x)?x.charAt(0).toLowerCase()+x.slice(1):x,task=k=>(L.find(x=>x[0]===k)||[])[1],top=String(a.c_kgood||"").trim(),rows=[];
+  const loved=ks=>(ks||[]).filter(k=>rates[k]==="love").map(task).filter(Boolean),nod=ks=>(ks||[]).filter(k=>rates[k]==="no").map(task).filter(Boolean);
+  if(sub&&SUB_WORK[sub]){const[h,d,ks]=SUB_WORK[sub],lv=loved(ks),no=nod(ks),y=[];
+    if(top&&!/^(none|one|three)$/.test(top))y.push(`Your #1 skill: ${lc(top)}.`);
+    if(lv.length)y.push(`You’d love to ${listJoin(lv.slice(0,2).map(lc))}.`);
+    if(no.length)y.push(`You said no to “${lc(no[0])}”, which is part of it.`);
+    rows.push({r:h,d,st:lv.length?(no.length?"mid":"ok"):no.length?"gap":"mid",y:y.join(" ")||"You haven’t rated this kind of work yet."})}
+  (TRACK_REQ[a.c_track]||[]).forEach(([r,d,fn,traits,ks])=>{if(r.startsWith("Research or")&&trackSub(a)!=="phd"&&!a.g_res)return;
+    const ans=fn?fn(a):null,tm=tr.filter(v=>(traits||[]).includes(v)).map(v=>TRAIT[v][0]),lv=loved(ks),y=[];
+    if(ans)y.push(ans[1]+".");if(lv.length)y.push(`You’d love to ${lc(lv[0])}.`);if(tm.length)y.push(`On a team you bring ${listJoin([...new Set(tm)].slice(0,2))}.`);
+    const st=ans?ans[0]:(lv.length||tm.length)?"ok":"gap";rows.push({r,d,st,y:y.join(" ")||"Nothing yet. This is one to build."})});
+  return rows}
+function fitBlock(a){const rows=trackFit(a),n=rows.filter(x=>x.st==="ok").length,M={ok:["✓","You have this"],mid:["~","In progress"],gap:["!","To build"]};
+  return `<section class="tfit"><div class="tfit-hd"><h2 class="sech">Why it’s a match</h2><p class="sub">${n} of ${rows.length} already in place.</p></div>
+    <div class="tfit-cols" aria-hidden="true"><b>What this role requires</b><b>What you bring</b></div>
+    ${rows.map(x=>`<div class="tfit-r s-${x.st}"><div class="tfit-l"><b>${esc(x.r)}</b><p>${esc(x.d)}</p></div>
+      <div class="tfit-y"><span class="tfit-m" title="${M[x.st][1]}">${M[x.st][0]}</span><div><i>${M[x.st][1]}</i><p>${esc(x.y)}</p></div></div></div>`).join("")}
+  </section>`}
+/* career-quiz result for a track */
+function vResTrack(a){const T=TRACKS[a.c_track],s=trackSub(a),sl=subShort(a),k=TRACK_IMG[a.c_track];
+  return shell(`<main class="screen anim-in crx cr1 trx">
     <div class="cr-top">${cPager(1)}<button class="txt cr-retake" data-act="begin" data-k="career">Retake quiz</button></div>
-    <div class="cr-hero"><div class="cr-txt"><p class="kick" style="text-align:center;margin-top:8px">Your path</p>
-    <h1 class="gap-top" style="margin-top:6px">${s?`You’re on the<br>${esc(lcw(subLabel(a).replace(/\s*\(.*\)$/,"")))} track.`:`You’re heading<br>into ${esc(T.t)}.`}</h1></div>
-    <span class="pth-em big" style="font-size:96px">${TRACK_ICON[a.c_track]}</span></div>
-    ${resultFig(TRACK_IMG[a.c_track],null,s?`You picked ${esc(lcw(subShort(a)))}. Here’s what that path looks like up close.`:"")}
-    <div class="cr-cols">
-      <section class="cr-sec cr-side"><h2 class="sech">What you told us</h2><div class="whycard">${why.slice(0,5).map(t=>`<div class="swi"><i class="ok">✓</i><div><b>${esc(t)}</b></div></div>`).join("")||`<p class="sub">${esc(PA.d)}</p>`}</div>
-        <p class="cr-also">What they look for: ${PA.look.slice(0,4).map(esc).join(" · ")}</p></section>
-      <section class="cr-sec cr-next"><h2 class="sech">Your next step</h2>
-        <div class="nextcard"><p>See how ready you are for ${esc(s?lcw(sl):T.t)}. Under 5 minutes.</p>
+    <div class="trx-hero"><div><p class="kick">Your path</p>
+    <h1 style="margin-top:6px">${s?`You’re on the<br>${esc(lcw(subLabel(a).replace(/\s*\(.*\)$/,"")))} track.`:`You’re heading<br>into ${esc(T.t)}.`}</h1>
+    <p class="trx-why">${esc(IMG_WHY[k]||"")}</p></div>
+    <figure class="rf-main trx-img"><img src="${isrc(k)}" alt="${esc(IMG[k])}"></figure></div>
+    ${fitBlock(a)}
+    <section class="trx-next"><div class="nextcard"><p>See how ready you are for ${esc(s?lcw(sl):T.t)}. Under 5 minutes.</p>
         <button class="btn" data-act="trackgo">See how ready I am →</button></div>
         <a class="ppl-a pth-sug" href="#path-${T.path}"><span class="ppl-i">${TRACK_ICON[a.c_track]}</span><b>See the full ${esc(T.t)} plan</b><i>→</i></a></section>
-    </div></main>`,{tabs:"me"})}
+    </main>`,{tabs:"me"})}
 const STAGES=[["early","First or second year"],["junior","Third year"],["senior","Final year"],["grad","Graduated recently"]];
 const QUIZ={
   arch:{n:"01",title:"Where do you actually stand?",short:"Readiness",qs:[
