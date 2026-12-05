@@ -3169,7 +3169,7 @@ function qBar(k){const d=S.draft[k],vis=qVisible(k,d.a),idx=vis.indexOf(QUIZ[k].
   return `<div class="qprog"><span class="qp-n">Question ${idx+1} of ${vis.length}</span><span class="qp-bar"><i style="width:${Math.max(2,p)}%"></i></span><b class="qp-pct">${p}%</b></div>`}
 /* ---------- quiz imagery: every image lives here, so any one can be swapped in seconds ----------
    career quiz = real industry photos (clean photo cards); readiness quiz = memes (tilted polaroids) */
-const IMG={typing:"Hands typing fast on a keyboard",shoot:"Brand shoot on set",designteam:"Design team reviewing a collection",creator:"A creator hitting 100k subscribers",shipping:"An online shop’s orders printing",
+const IMG={simsdw:"Building my ideal coworker in The Sims",drum:"Practicing an answer until it’s perfect",watch:"Checking the time on the sales floor",stanley:"Celebrating at the office",zuck:"Coding at a startup desk",fguns:"Finger guns in the conference room",gisele:"An assistant at a fashion magazine front desk",traders:"Traders working late, one asleep",wsuit:"A banker outside the stock exchange",miranda:"A magazine editor reading the book",fbcard:"Holding a Facebook business card",facepalm:"Facepalming on a work call",overhead:"A creative’s desk from above",blurwalk:"People rushing through an office lobby",bloodbath:"Bankers reading a Wall Street headline",andy:"An assistant on the phone at her desk",typing:"Hands typing fast on a keyboard",shoot:"Brand shoot on set",designteam:"Design team reviewing a collection",creator:"A creator hitting 100k subscribers",shipping:"An online shop’s orders printing",
   styling:"Styling a fashion campaign",finance:"A trading desk in Manhattan",lobby:"Intern class on day one",medlecture:"Medical school lecture",florist:"Floral design for an event",studio:"Recording studio session",
   legally:"Walking in like you belong",fire:"Everything is fine",assistant:"On hold with a recruiter",money:"Your first paycheck",smilecry:"Smiling through it",shocked:"When they actually reply",map:"Applying everywhere",stressed:"Who, me?",headphones:"Locked in",
   concert:"Side-stage at a festival",march:"A march on Washington",jpm:"Walking into a bank’s headquarters",console:"Recording studio control room",press:"Press scrum after a hearing",worth:"Knowing your worth",coffee:"The coffee run",un:"UN General Assembly",thatsall:"That’s all",headdesk:"Head on the desk",capitol:"The U.S. Capitol at dusk",officeteam:"The whole team reading one screen",laptop:"Deep in a draft",oval:"The Oval Office",camera:"Behind the camera",nyt:"A national newsroom",looks:"A fashion show looks board",fashion:"Planning the looks for a show",hired:"You’re hired",
@@ -3178,34 +3178,34 @@ const IMG={typing:"Hands typing fast on a keyboard",shoot:"Brand shoot on set",d
 const IFILE={shoot:"shoot",designteam:"design-team",creator:"creator-plaque",shipping:"shipping",styling:"styling-wall",finance:"finance-desk",lobby:"intern-lobby",medlecture:"med-lecture",florist:"florist",studio:"music-studio",
   legally:"legally-pink",fire:"office-fire",assistant:"assistant-call",money:"money-toss",smilecry:"smile-cry",shocked:"shocked-call",map:"work-map",stressed:"stressed",headphones:"headphones",
   concert:"concert-desk",march:"march",jpm:"jpmorgan",console:"studio-console",press:"press-mics",worth:"know-worth",coffee:"coffee-run",un:"un-assembly",thatsall:"thats-all",headdesk:"head-desk",capitol:"capitol",officeteam:"office-team",laptop:"laptop-think",oval:"oval-office",camera:"camera-bw",nyt:"nyt",looks:"looks-board",fashion:"fashion-board",hired:"youre-hired",
-  dinner:"client-dinner",typing:"typing",moneyrain:"money-rain",rack:"fashion-rack",podcast:"podcast-couch",tripod:"phone-tripod",senate:"senate",coders:"hoodie-coders",pitch:"brand-pitch",bed:"podcast-bed",goldcard:"gold-card",kitchen:"office-kitchen",thumbs:"thumbs-up",judging:"judging",walk:"city-walk",copier:"copier",cubefire:"cubicle-fire",dorm:"dorm-startup",warehouse:"warehouse",codesetup:"code-setup",slump:"slump",
+  dinner:"client-dinner",simsdw:"sims-dwight",drum:"drum-scream",watch:"watch-check",stanley:"stanley-dance",zuck:"zuck-desk",fguns:"finger-guns",gisele:"gisele-desk",traders:"traders-nap",wsuit:"wall-st-suit",miranda:"miranda-book",fbcard:"fb-card",facepalm:"facepalm-call",overhead:"overhead-desk",blurwalk:"blur-walk",bloodbath:"bloodbath",andy:"andy-phone",typing:"typing",moneyrain:"money-rain",rack:"fashion-rack",podcast:"podcast-couch",tripod:"phone-tripod",senate:"senate",coders:"hoodie-coders",pitch:"brand-pitch",bed:"podcast-bed",goldcard:"gold-card",kitchen:"office-kitchen",thumbs:"thumbs-up",judging:"judging",walk:"city-walk",copier:"copier",cubefire:"cubicle-fire",dorm:"dorm-startup",warehouse:"warehouse",codesetup:"code-setup",slump:"slump",
   meditate:"meditate",michael:"michael-point",tiktok:"tiktok-meeting",film:"film-camera",mindblown:"mind-blown",band:"band",speech:"dinner-speech",court:"courtroom",badges:"event-badges",scream:"car-scream",office:"corner-office",photog:"photographer",amazing:"doing-amazing",panic:"hands-head",clap:"slow-clap",moneyarms:"money-arms",fashtable:"fashion-table",scrubs:"scrubs",dreamjob:"dream-job",arena:"arena",michaelface:"michael-face",who:"who-soundboard",giftbags:"gift-bags",vogue:"vogue-elevator",spain:"spain-seat",oscars:"oscars-phone",wallst:"wall-street",suits:"suits-court"};
 const isrc=k=>`img/q/${IFILE[k]}.jpg`;
 /* which image goes with each screen. career: tags name the industry; readiness: captions are the joke */
 const QIMG={
   k_track:{i:["walk"],tag:"Where could you go?"},
-  k_self:{i:["fashtable"],tag:"Creative direction"},
+  k_self:{m:"simsdw",c:""},
   k_env:{i:["kitchen"],tag:"Office life"},
   k_strong:{i:["designteam"],tag:"Design and merchandising"},
   k_energy:{i:["who"],tag:"Music and film"},
   k_style:{i:["film"],tag:"Content production"},
-  k_days:{i:["arena"],tag:"Events and small business"},
+  k_days:{i:["traders"],tag:"Finance and trading"},
   rate1:{i:["jpm"],tag:"Finance · Content · Design"},
   rate2:{i:["podcast"],tag:"Media · Brand · E-commerce"},
-  rate3:{i:["band"],tag:"Music · Government · Media"},
+  rate3:{i:["bloodbath"],tag:"Finance · Media · Government"},
   k_want:{m:"moneyarms",c:""},
   k_expo:{i:["office"],tag:"Your first internship"},
-  k_dream:{i:["dorm"],tag:"Building your own thing"},
+  k_dream:{i:["fbcard"],tag:"Building your own thing"},
   q_track:{m:"meditate",c:"Me deciding what I’m applying for"},
-  q_self:{m:"smilecry",c:"Me saying I’m “basically ready”"},
-  q_target:{m:"michaelface",c:"Me deciding which companies make the cut"},
+  q_self:{m:"fguns",c:"Me saying I’m “basically ready”"},
+  q_target:{m:"gisele",c:"Me deciding which companies make the cut"},
   q_docs:{m:"judging",c:"The recruiter reading my resume"},
-  q_why:{m:"laptop",c:"Writing my “why this role” answer for the 4th hour"},
+  q_why:{m:"drum",c:"Writing my “why this role” answer for the 4th hour"},
   q_real:{m:"mindblown",c:"What I think the internship is"},
   q_co:{m:"worth",c:"Of course I’m picky. I know my worth."},
   q_where:{m:"moneyrain",c:"Me picturing my intern salary"},k_life:{m:"map",c:""},
-  q_visa:{m:"assistant",c:"On hold with the international office"},
-  q_apps:{m:"scream",c:"Application #87. Everything is fine."},
+  q_visa:{m:"andy",c:"On hold with the international office"},
+  q_apps:{m:"facepalm",c:"Application #87. Everything is fine."},
   q_net:{m:"oscars",c:"Me and my roommate drafting one LinkedIn message"},
   q_li:{m:"officeteam",c:"The whole team pulling up my LinkedIn"}};
 function qFig(k,q,idx){const f=QIMG[q.id];if(!f)return"";
@@ -3217,8 +3217,8 @@ function qSection(k,q,vis,idx){const sec=k==="arch"?q.sec:CSEC[q.id]?CSEC[q.id].
   if(k==="arch"){if(!sec||sec===prev)return"";const n=[...new Set(vis.map(x=>x.sec))].indexOf(sec)+1;return `<p class="qsec"><span>Part ${n}</span>${esc(sec)}</p>`}
   return CSEC[q.id]?`<p class="qsec"><span>${CSEC[q.id].split(" · ")[0]}</span>${CSEC[q.id].split(" · ")[1]}</p>`:""}
 /* results imagery */
-const FIELD_IMG={brand:"pitch",social:"tripod",creator:"creator",visual:"looks",ux:"designteam",pm:"lobby",data:"finance",ai:"coders",swe:"codesetup",consult:"office",strategy:"tiktok",finance:"wallst",vc:"dorm",accounting:"copier",
-  ops:"warehouse",supply:"shipping",sales:"dinner",partner:"speech",events:"giftbags",comms:"press",journal:"vogue",research:"tiktok",people:"lobby",recruit:"lobby",program:"photog",sustain:"florist",health:"scrubs",edu:"medlecture",
+const FIELD_IMG={brand:"pitch",social:"tripod",creator:"overhead",visual:"looks",ux:"designteam",pm:"lobby",data:"finance",ai:"coders",swe:"zuck",consult:"office",strategy:"tiktok",finance:"wsuit",vc:"fbcard",accounting:"copier",
+  ops:"warehouse",supply:"shipping",sales:"watch",partner:"speech",events:"giftbags",comms:"press",journal:"miranda",research:"tiktok",people:"lobby",recruit:"lobby",program:"photog",sustain:"florist",health:"scrubs",edu:"medlecture",
   legal:"court",policy:"oval",legis:"senate",campaign:"march",advocacy:"march",polcomms:"press",intl:"spain",polling:"finance",hardware:"lobby"};
 const IMG_WHY={shoot:"Brand and content teams live on sets like this: planning a shoot, then turning it into a campaign people stop for.",designteam:"This is where ideas get pressure-tested: a team around one screen, deciding what works and what ships.",
   creator:"Creators turn a voice and a camera into an audience, and brands pay to work with them.",shipping:"Every label is an order. Operations and sales teams are the reason products actually reach people.",
@@ -3239,7 +3239,7 @@ const IMG_WHY={shoot:"Brand and content teams live on sets like this: planning a
 const TRACK_IMG={med:"scrubs",law:"suits",fellow:"un",grad:"designteam"};
 function resultFig(main,extra,why){return `<section class="resfig"><figure class="rf-main"><img src="${isrc(main)}" alt="${esc(IMG[main])}"></figure>
   <div class="rf-txt"><p class="kick">Why this picture</p><p class="rf-why">${esc(IMG_WHY[main]||"")}</p>${why?`<p class="rf-you">${why}</p>`:""}</div></section>`}
-function scoreMeme(v){return v<25?["slump","Your job search right now. We’re about to fix that."]:v<50?["panic","Close, but not there yet. Here’s why."]:v<65?["clap","So close. Just a few things to fix."]:["dreamjob","Future you. Let’s make it real."]}
+function scoreMeme(v){return v<25?["slump","Your job search right now. We’re about to fix that."]:v<50?["panic","Close, but not there yet. Here’s why."]:v<65?["clap","So close. Just a few things to fix."]:["stanley","Future you. Let’s make it real."]}
 function vQuiz(k){const Q=QUIZ[k],d=S.draft[k];if(!d)return startQuiz(k),"";if(d.i>=Q.qs.length)d.i=0;if(Q.qs[d.i].id==="q_li"&&d.a.c_lilink==null&&(S.profile||{}).linkedinUrl)d.a.c_lilink=S.profile.linkedinUrl;
   const q=Q.qs[d.i],a=d.a,vis=qVisible(k,a),idx=vis.indexOf(q),N=vis.length,ok=qOk(q,a),last=idx===N-1,V=x=>typeof x==="function"?x(a):x;
   const hint=q.kind==="combo"?(partsOf(q,a).length>1?`${partsOf(q,a).length} quick ones`:"Be honest"):q.kind==="many"?(q.max?`Pick up to ${q.max}`:"Pick all that apply"):q.kind==="one"?"Pick one":q.kind==="rate"?"Gut reaction":q.kind==="pairs"?"This or that":q.optional?"Optional":"In your own words";
@@ -3256,7 +3256,7 @@ function selfLabel(v){return v>=85?"“I’m basically ready.”":v>=65?"“I’
 
 function vLoading(k){const q=UI.said||[],p=S.profile||{},T=Math.max(4,q.length)*1500+900;
   return `${amb}<div class="app"><main class="screen center loadv2" style="--T:${T}ms">
-    <figure class="${k==="arch"?"memefig":"indfig n1"} ldfig"><img src="${isrc(k==="arch"?"headphones":"typing")}" alt=""></figure>
+    <figure class="${k==="arch"?"memefig":"indfig n1"} ldfig"><img src="${isrc(k==="arch"?"blurwalk":"typing")}" alt=""></figure>
     <h1 class="t1" style="font-size:clamp(32px,8vw,44px);margin:28px 0 8px">${p.first?`Hang tight, ${esc(p.first)}.`:"Hang tight."}</h1>
     <div class="lbar" style="margin-top:34px"><i></i></div>
   </main></div>`}
