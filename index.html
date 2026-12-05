@@ -1442,6 +1442,24 @@ main.ns .ns-ringbox .ring .num span{letter-spacing:0!important;font-size:16px!im
 @media (min-width:900px){.resfig{grid-template-columns:1.15fr 1fr;gap:32px}
   main.qz-body .indfig img{height:230px}main.qz-arch{display:block}}
 @media (prefers-reduced-motion:reduce){.memefig,.indfig img{animation:none}}
+/* quiz layout: phone = section, big image, question, answers. desktop = two cards (question + image | answers) */
+.qz-l{display:flex;flex-direction:column}.qz-l .qsec{order:0}.qz-l figure{order:1}.qz-l .qhead{order:2}
+.qz-pick{display:none}
+main.qz-body .qz-l .qhead{margin:26px 0 30px}
+main.qz-body .indfig img{height:clamp(280px,78vw,380px)}
+main.qz-body .memefig{width:min(100%,380px)}main.qz-body .memefig img{height:clamp(250px,64vw,320px)}
+@media (min-width:900px){
+  body:has(.qz-body) .top{max-width:1180px!important}
+  body:has(.qz-body) .qprog{max-width:1180px}
+  main.screen.qz-body{max-width:1228px;display:grid!important;grid-template-columns:1fr 1fr;gap:32px;align-items:start;padding-top:28px}
+  .qz-l,.qz-r{background:#fff;border:1px solid #E6E9E2;border-radius:24px;padding:36px}
+  .qz-l figure{order:3}.qz-l .qhead{order:2}
+  main.qz-body .qz-l .qhead{margin:6px 0 24px}
+  main.qz-body .indfig{margin:0}main.qz-body .indfig img{height:clamp(240px,34vh,340px)}
+  main.qz-body .memefig{margin:4px auto 6px;width:min(100%,420px)}main.qz-body .memefig img{height:clamp(220px,30vh,300px)}
+  .qz-pick{display:block;margin:0 0 22px;font-size:22px;font-weight:600;letter-spacing:-.01em;color:var(--ink,#15261F)}
+  .qz-r .part:first-of-type .plabel{margin-top:0}
+  body:has(.qz-body) .qfoot .in{max-width:1180px}}
 </style>
 </head>
 <body>
@@ -2585,9 +2603,9 @@ function vQuiz(k){const Q=QUIZ[k],d=S.draft[k];if(!d)return startQuiz(k),"";if(d
   const sp=q.kind==="combo"?shownParts(q,a):[],prevN=(UI.partsShown||(UI.partsShown={}))[q.id]||1;if(q.kind==="combo")UI.partsShown[q.id]=sp.length;
   const body=q.kind==="combo"?sp.map((x,pi)=>`<div class="part${pi>=prevN?" pop":""}">${x.l?`<p class="plabel">${esc(V(x.l))}${x.kind==="many"&&x.max?` <span>${(a[x.id]||[]).length}/${x.max}</span>`:""}</p>`:""}${ctl(x,a[x.id],a,x.id)}</div>`).join(""):ctl(q,a[q.id],a,null);
   const cnt=q.kind==="many"&&q.max?`<span class="cnt">${(a[q.id]||[]).length} of ${q.max}</span>`:"";
-  return shell(`${qBar(k)}<main class="screen qz-body anim-in qz-${k}" data-q="${q.id}">${qSection(k,q,vis,idx)}${qFig(k,q,idx)}
-      <div class="qhead"><h1 class="qq">${esc(V(q.q))}</h1>${q.sub?`<p class="qsub">${esc(V(q.sub))}</p>`:""}</div>
-      ${body}</main>
+  return shell(`${qBar(k)}<main class="screen qz-body anim-in qz-${k}" data-q="${q.id}"><div class="qz-l">${qSection(k,q,vis,idx)}
+      <div class="qhead"><h1 class="qq">${esc(V(q.q))}</h1>${q.sub?`<p class="qsub">${esc(V(q.sub))}</p>`:""}</div>${qFig(k,q,idx)}</div>
+      <div class="qz-r"><p class="qz-pick">Choose your answer</p>${body}</div></main>
     <div class="qfoot qz-foot"><div class="in">${cnt}<button class="go" data-act="qnext" ${!ok&&!q.optional?"disabled":""}>${!ok&&q.optional?"Skip":last?"Show me the truth":"Next"}<i>→</i></button></div></div>`,
     {top:`<button class="circ" data-act="qback" aria-label="Back">←</button><span class="chipc">${left} min left</span><button class="circ" data-act="qexit" aria-label="Close">×</button>`}).replace(WORD,"")}
 function selfLabel(v){return v>=85?"“I’m basically ready.”":v>=65?"“I’m pretty close.”":v>=40?"“I’m getting there.”":v>=20?"“I’m behind.”":"“I haven’t started.”"}
