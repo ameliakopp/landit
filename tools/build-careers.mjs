@@ -19,6 +19,8 @@ const DIMS = readJ(P("data/taxonomy/dimensions.json")).dimensions.map(d => d.id)
 const motT = readJ(P("data/taxonomy/motivations.json")).motivations;
 const skillsDoc = readJ(P("data/taxonomy/skills.json"));
 const factcheck = fs.existsSync(P("research/factcheck.json")) ? readJ(P("research/factcheck.json")) : {};
+// Short "what you do" labels (2-5 words) for this-or-that cards, keyed by profile id.
+const SHORT = fs.existsSync(P("data/careers-short.json")) ? readJ(P("data/careers-short.json")) : {};
 
 // The app's 63 fields, read from index.html so the tracker always matches the live app.
 const html = fs.readFileSync(P("index.html"), "utf8");
@@ -98,7 +100,7 @@ for (const d of docs) {
   for (const p of j.specializations || []) {
     const pay = p.pay || {}, txt = JSON.stringify([p.work && p.work.environment, p.experience]).toLowerCase();
     profiles.push({
-      id: p.id, f: j.field_id, name: p.name, sum: p.summary, status: p.status, nga: p.new_grad_access,
+      id: p.id, f: j.field_id, name: p.name, sum: p.summary, ...(SHORT[p.id] ? { do: SHORT[p.id] } : {}), status: p.status, nga: p.new_grad_access,
       dims: DIMS.map(k => p.dims[k]),
       mp: (p.motivations || {}).primary || [], ms: (p.motivations || {}).secondary || [],
       sk: (p.skills || []).slice().sort((a, b) => b.importance - a.importance).map(s => s.id),
