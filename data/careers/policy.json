@@ -1810,21 +1810,26 @@
     "region": "US",
     "currency": "USD",
     "entry": {
-     "low": null,
-     "high": null
+     "low": 55000,
+     "high": 58000
     },
     "mid": {
-     "low": null,
-     "high": null
+     "low": 80000,
+     "high": 135000
     },
     "senior": {
-     "low": null,
-     "high": null
+     "low": 140000,
+     "high": 190000
     },
     "median": null,
-    "median_basis": "No source found for tech or AI policy pay specifically; individual postings vary widely by employer and seniority.",
-    "confidence": "insufficient",
-    "source_ids": [],
+    "median_basis": "No median: no BLS occupation or salary survey isolates tech or AI policy. Ranges are stated base pay from individual job postings.",
+    "confidence": "sourced",
+    "source_ids": [
+     "s37",
+     "s38",
+     "s39",
+     "s40"
+    ],
     "structure": "Salary; tech-company policy teams may add bonus and equity.",
     "variability": "high",
     "factors": [
@@ -1833,7 +1838,7 @@
      "DC experience"
     ],
     "geography": "Concentrated in Washington, DC, with some roles in California and remote.",
-    "notes": "Pay for tech policy roles was not sourced; see policy.think_tank and policy.government_affairs for adjacent ranges."
+    "notes": "All figures are posted annual base salary, mostly Washington DC. Entry = Council on Foreign Relations, Research Associate, Digital and Cyberspace Policy ($55,000-$58,000, 2025; same range on the DC and New York listings). Mid = The AI Policy Network, Policy Analyst ($80,000-$135,000); senior = the same organization's Senior Policy Analyst ($140,000-$190,000). Other postings fall inside the mid band: R Street Institute Fellow, Technology and Innovation ($80,000-$90,000, remote US) and Omidyar Network Associate, Programs and Policy in DC ($84,500-$105,600, asks for 2-3 years in tech policy). These are a handful of nonprofit and think-tank postings; tech-company policy teams pay more and add bonus and equity, but no posting with stated pay was found for them. Posting figures were read from search-result text of the cited pages on 2026-12-06; the pages could not be opened from the build environment."
    },
    "outlook": {
     "demand": "growing",
@@ -1859,9 +1864,6 @@
    },
    "confidence": 0.4,
    "missing": [
-    "pay.entry",
-    "pay.mid",
-    "pay.senior",
     "pay.median",
     "outlook.projection"
    ],
@@ -1889,6 +1891,21 @@
     {
      "text": "Tech policy is treated as emerging because dedicated AI policy roles are appearing across new and established organizations",
      "kind": "inference"
+    },
+    {
+     "text": "The Council on Foreign Relations posted a Research Associate, Digital and Cyberspace Policy job at $55,000-$58,000 a year (2025).",
+     "source_id": "s37",
+     "kind": "verified"
+    },
+    {
+     "text": "The AI Policy Network posted Policy Analyst pay of $80,000-$135,000 and Senior Policy Analyst pay of $140,000-$190,000 (DC preferred).",
+     "source_id": "s38",
+     "kind": "verified"
+    },
+    {
+     "text": "Omidyar Network's Associate, Programs and Policy posting in Washington DC listed $84,500-$105,600 and asked for 2-3 years of tech policy or related experience.",
+     "source_id": "s39",
+     "kind": "verified"
     }
    ],
    "researched_at": "2026-12-06"
@@ -3857,6 +3874,46 @@
    "published": "",
    "scope": "US",
    "type": "association"
+  },
+  {
+   "id": "s37",
+   "accessed": "2026-12-06",
+   "scope": "US",
+   "title": "Research Associate, Digital and Cyberspace Policy (job posting)",
+   "publisher": "Council on Foreign Relations",
+   "url": "https://careers-cfr.icims.com/jobs/2506/research-associate%2c-digital-and-cyberspace-policy/job",
+   "published": "2025",
+   "type": "employer_posting"
+  },
+  {
+   "id": "s38",
+   "accessed": "2026-12-06",
+   "scope": "US",
+   "title": "Policy Analyst / Senior Policy Analyst (job posting)",
+   "publisher": "The AI Policy Network (via Greenhouse)",
+   "url": "https://job-boards.greenhouse.io/aipn/jobs/4485386009",
+   "published": "2026",
+   "type": "employer_posting"
+  },
+  {
+   "id": "s39",
+   "accessed": "2026-12-06",
+   "scope": "US",
+   "title": "Associate, Programs and Policy (job posting, Washington DC)",
+   "publisher": "Omidyar Network (via The Ladders)",
+   "url": "https://www.theladders.com/job/associate-programs-and-policy-omidya-dot-net-work-washington-dc_87278628",
+   "published": "2026",
+   "type": "employer_posting"
+  },
+  {
+   "id": "s40",
+   "accessed": "2026-12-06",
+   "scope": "US",
+   "title": "Fellow, Technology and Innovation (job posting)",
+   "publisher": "R Street Institute (via Idealist)",
+   "url": "https://www.idealist.org/en/nonprofit-job/db4ee79a994a4045b2b9eae8c2857dc9-fellow-technology-and-innovation-r-street-institute-washington",
+   "published": "2026",
+   "type": "employer_posting"
   }
  ]
 }
