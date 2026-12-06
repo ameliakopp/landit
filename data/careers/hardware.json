@@ -1,0 +1,3657 @@
+{
+ "schema": 1,
+ "field_id": "hardware",
+ "field_title": "Hardware & mechanical engineering",
+ "family": "Technology & engineering",
+ "is_new_family": false,
+ "researched_at": "2026-12-06",
+ "researcher_notes": "Split by what you are responsible for in a physical product's life, which drives day-to-day work, tools and environment: mechanical/product design (create the part in CAD), simulation/CAE (predict it on the computer), test/validation/reliability (break it in the lab), manufacturing/process (build it at volume), electrical hardware (design the circuit boards; the app maps SOC 17-2071 here), robotics/mechatronics (integrate mechanics, electronics and code into moving machines; O*NET 17-2199.08), and battery/energy hardware (the main climate-hardware specialty: cell, pack and BMS work). Merged: 'Hardware Engineer', 'Product Design Engineer' and 'Mechanical Engineer' in product teams into mechanical design; process, production, NPI, industrial and quality/supplier-quality engineers into manufacturing because entry-level work (line support, yield, root cause, suppliers) overlaps heavily; test, validation, durability and reliability engineers into one profile; stress, thermal, FEA and CFD analysts into simulation; cell, pack and BMS engineers into battery (noted as sub-paths). Not split out: HVAC/building systems (closer to construction), aerospace-specific design (covered by industries), and firmware (swe.embedded). Pay: BLS OOH now shows May 2025 wages and 2025-2035 projections (mechanical 11%, electrical/electronics 8%, industrial 12%); specialty ranges come from Payscale, Indeed, Salary.com, ZipRecruiter and EV.Careers pages returned by search, which disagree a lot (self-reported base vs job-posting averages vs total pay). Battery pay relies partly on Glassdoor figures reported second-hand by Refonte Learning. Employer examples are well-known companies that hire these roles; only Apple was confirmed by a search-returned posting. No BLS projection was found for robotics engineers or battery engineers.",
+ "specializations": [
+  {
+   "researched_at": "2026-12-06",
+   "id": "hardware.mechanical_design",
+   "name": "Mechanical & product design engineering",
+   "parent_field": "hardware",
+   "subcategory": "Product development",
+   "status": "established",
+   "summary": "You design the physical parts of a product, like a phone's housing, a car's bracket or a medical device's hinge, in CAD software, then get prototypes made and fix whatever breaks until it can be built by the thousands.",
+   "titles": {
+    "entry": [
+     "Mechanical Engineer I",
+     "Associate Mechanical Design Engineer",
+     "Mechanical Engineering Intern"
+    ],
+    "common": [
+     "Mechanical Design Engineer",
+     "Product Design Engineer",
+     "Mechanical Engineer"
+    ],
+    "alternative": [
+     "Hardware Engineer (Mechanical)",
+     "Design Engineer",
+     "Mechanical Product Engineer",
+     "Hardware Engineering Intern"
+    ]
+   },
+   "industries": [
+    "Consumer electronics",
+    "Automotive and EVs",
+    "Medical devices",
+    "Aerospace",
+    "Industrial equipment",
+    "Climate tech (heat pumps, solar hardware)"
+   ],
+   "employers": [
+    "Apple",
+    "Tesla",
+    "Boeing",
+    "Medtronic"
+   ],
+   "seniority": [
+    {
+     "level": "entry",
+     "title": "Mechanical Engineer I / Associate Design Engineer",
+     "years": "0-2"
+    },
+    {
+     "level": "mid",
+     "title": "Mechanical Design Engineer",
+     "years": "2-6"
+    },
+    {
+     "level": "senior",
+     "title": "Senior / Staff Mechanical Engineer",
+     "years": "6-12"
+    },
+    {
+     "level": "lead",
+     "title": "Mechanical Engineering Manager or Technical Lead",
+     "years": "10+"
+    }
+   ],
+   "progression": "Intern -> Mechanical Engineer I -> Mechanical Design Engineer -> Senior -> Staff/Principal (technical) or Engineering Manager -> Director of Hardware",
+   "related": [
+    "hardware.simulation_cae",
+    "hardware.test_reliability",
+    "hardware.manufacturing",
+    "ux.product_design"
+   ],
+   "education": {
+    "typical": "Bachelor's in mechanical engineering (sometimes mechanical engineering technology or aerospace)",
+    "certifications": [
+     "CSWA/CSWP (SolidWorks)",
+     "PE license (needed only for public-facing work; rare in product companies)"
+    ],
+    "pathways": [
+     "Co-op or summer internship in a hardware team",
+     "Formula SAE, robotics or rocketry club where you designed and built parts",
+     "Personal projects with 3D printing and a shop"
+    ]
+   },
+   "new_grad_access": "high",
+   "work": {
+    "description": "You turn a product idea into parts that can actually be made. You model each part and assembly in CAD (SolidWorks, Creo or NX), make 2D drawings with tolerances, and run tolerance stack-ups so pieces from different suppliers still fit. You order 3D prints or machined prototypes, assemble them, and change the design when they crack, rattle or overheat. In consumer hardware the work moves in build phases (EVT, DVT, PVT) where each round of prototypes has to pass more tests before mass production. The outcome is a released drawing package and bill of materials (BOM) that a factory builds from.",
+    "responsibilities": [
+     "Model parts and assemblies in CAD and release drawings with GD&T",
+     "Run tolerance stack-ups and basic hand calculations (stress, deflection, heat)",
+     "Choose materials and processes (injection-molded plastic, CNC aluminum, sheet metal, die casting) with cost in mind",
+     "Build and debug prototypes, then change the design based on test failures",
+     "Own parts through EVT/DVT/PVT builds and hand them to the factory",
+     "Keep the BOM and engineering change orders (ECOs) up to date"
+    ],
+    "day_to_day": [
+     "Fix a snap-fit in SolidWorks that broke on 4 of 20 prototype housings and send the new STL to the 3D printer",
+     "Do a tolerance stack-up to check a battery door still closes when every part is at its worst-case size",
+     "Mark up a supplier's DFM report that says a wall is too thin to mold and decide whether to thicken it or add ribs",
+     "Walk to the lab to watch a drop test and photograph where the housing cracked",
+     "Update the drawing and file an ECO so the factory builds the new revision"
+    ],
+    "weekly": [
+     "Design review with electrical, test and manufacturing engineers",
+     "Call with an overseas contract manufacturer or tooling supplier",
+     "Prototype build or teardown session"
+    ],
+    "projects": [
+     "Redesign a product housing to pass a 1.5 m drop test",
+     "Design a hinge or latch mechanism and prove it survives 20,000 cycles",
+     "Take a bracket from 3D-printed prototype to a die-cast production part",
+     "Cut part count or cost on an existing product"
+    ],
+    "problems_solved": [
+     "Parts that do not fit when made in volume",
+     "Prototypes that crack, rattle, leak or overheat",
+     "Designs that are too expensive or slow to manufacture"
+    ],
+    "stakeholders": [
+     "Electrical and firmware engineers",
+     "Industrial designers",
+     "Test/reliability engineers",
+     "Manufacturing engineers and contract manufacturers",
+     "Suppliers and tooling shops",
+     "Program managers"
+    ],
+    "collaboration": "Constant back-and-forth with industrial design (how it looks), electrical engineering (where the boards and wires go), test (what broke) and the factory (can it be made). You own your parts but almost every change touches someone else's.",
+    "environment": "Mostly at a desk in CAD, with regular trips to the lab, shop or prototype area; hardware teams are usually on site because you have to touch the parts. Build phases can mean travel to factories, often in Asia for consumer electronics.",
+    "tools": [
+     "SolidWorks",
+     "PTC Creo",
+     "Siemens NX",
+     "CATIA",
+     "PLM systems (Agile, Windchill, Arena)",
+     "3D printers and calipers",
+     "Excel for tolerance stack-ups and BOMs"
+    ],
+    "kpis": [
+     "Passing build-phase tests on schedule",
+     "Part cost and BOM cost",
+     "Number of design changes needed after tooling",
+     "First-pass yield of your parts at the factory"
+    ],
+    "strategic_vs_exec": "Mostly execution early on (model, drawing, prototype, fix); seniors decide architecture, materials and which risks to take before tooling is cut.",
+    "entry_vs_senior": "Juniors own a few parts, make drawings and run prototype builds; seniors own a whole subsystem or product architecture, sign off on tooling worth hundreds of thousands of dollars and mentor juniors."
+   },
+   "skills": [
+    {
+     "id": "cad",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Every part, assembly and drawing you own lives in CAD; you are judged on clean, editable models"
+    },
+    {
+     "id": "gdt_tolerance_analysis",
+     "importance": 3,
+     "essential": true,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Drawings need correct tolerances and stack-ups so parts fit at volume"
+    },
+    {
+     "id": "design_for_manufacturing",
+     "importance": 3,
+     "essential": true,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Choosing between molding, machining and sheet metal and shaping parts so suppliers can make them"
+    },
+    {
+     "id": "mechanical_systems",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Understanding mechanisms, fasteners, bearings and how they wear"
+    },
+    {
+     "id": "science_domain",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Statics, strength of materials and heat transfer for quick hand calculations"
+    },
+    {
+     "id": "diagnostics",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Figuring out why a prototype failed before redesigning it"
+    },
+    {
+     "id": "blueprint_reading",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Reading supplier drawings and DFM reports"
+    },
+    {
+     "id": "hand_tools",
+     "importance": 1,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Assembling and modifying prototypes in the lab or shop"
+    },
+    {
+     "id": "teamwork",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Every change touches electrical, test and factory teams"
+    },
+    {
+     "id": "attention_to_detail",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "One wrong tolerance on a released drawing can scrap thousands of parts"
+    }
+   ],
+   "differentiating_skills": [
+    "cad",
+    "gdt_tolerance_analysis",
+    "design_for_manufacturing"
+   ],
+   "motivations": {
+    "primary": [
+     "building",
+     "tangible",
+     "creativity"
+    ],
+    "secondary": [
+     "problem_solving",
+     "mastery"
+    ],
+    "why_rewarding": "You can hold the thing you designed, and later see it in stores or on the road.",
+    "drawn_to": "People who took things apart as kids, loved shop class or a build club, and like both drawing ideas and making them work.",
+    "not_for": "People who want fast feedback every day (a part can take months to come back from tooling) or who dislike tedious detail like tolerances and paperwork."
+   },
+   "dims": {
+    "collab": 1,
+    "structure": 0,
+    "mode": 0,
+    "level": 0,
+    "pace": 1,
+    "variability": 0,
+    "audience": -1,
+    "autonomy": 0,
+    "breadth": 0,
+    "horizon": -1,
+    "stability": 0,
+    "competition": -1,
+    "schedule": 0,
+    "location": -1,
+    "physical": 0
+   },
+   "experience": {
+    "stressors": [
+     "Build-phase deadlines that do not move",
+     "A failed test right before tooling is cut",
+     "Late changes from industrial design or electrical"
+    ],
+    "frustrations": [
+     "Waiting weeks for parts from suppliers",
+     "Paperwork for every engineering change"
+    ],
+    "burnout_risk": "medium",
+    "hours": "40-50; 55+ around build phases and factory trips",
+    "work_life": "Steady most of the year, crunch around prototype builds and launches; consumer electronics factory trips can mean weeks overseas.",
+    "loves": [
+     "Holding the first prototype",
+     "Seeing your product in the world",
+     "Mix of desk design and hands-on lab time"
+    ],
+    "dislikes": [
+     "Slow feedback loops",
+     "Tolerance and documentation grind",
+     "Cost-down pressure that forces compromises"
+    ]
+   },
+   "pay": {
+    "region": "US",
+    "currency": "USD",
+    "entry": {
+     "low": 56000,
+     "high": 82000
+    },
+    "mid": {
+     "low": 64000,
+     "high": 100000
+    },
+    "senior": {
+     "low": null,
+     "high": null
+    },
+    "median": 104110,
+    "median_basis": "BLS OOH May 2025 median for SOC 17-2141 Mechanical engineers ($104,110; May 2024 was $102,320). Covers all mechanical engineers, not only design roles.",
+    "confidence": "sourced",
+    "source_ids": [
+     "s1",
+     "s4",
+     "s13",
+     "s14",
+     "s26"
+    ],
+    "structure": "Base salary plus annual bonus; stock is common at large tech and EV companies.",
+    "variability": "medium",
+    "factors": [
+     "Industry (consumer electronics and EV pay more than industrial equipment)",
+     "Metro area",
+     "Big tech vs. small manufacturer",
+     "Years of experience"
+    ],
+    "geography": "Highest in the Bay Area, Seattle and Southern California hardware hubs; lower in the Midwest and South, where much of US manufacturing sits.",
+    "notes": "Entry = Payscale 2026 entry-level mechanical design engineer 10th-90th percentile base ($56K-$82K, average $68,532). Mid = Payscale early-career (1-4 years) mechanical design engineer 10th-90th percentile ($64K-$100K, average $79,399). Interns: Payscale puts mechanical engineering intern pay at roughly $17-$22 an hour on average. Senior range not found within budget."
+   },
+   "outlook": {
+    "demand": "growing",
+    "projection": {
+     "pct": 11,
+     "period": "2025-2035",
+     "basis": "BLS SOC 17-2141 Mechanical engineers (all mechanical engineers, not only design)",
+     "source_id": "s1"
+    },
+    "trends": [
+     "Electrification of cars, trucks and home heating creates new product programs",
+     "Robotics and drones expand demand for compact mechanisms",
+     "Faster prototyping with 3D printing shortens design loops"
+    ],
+    "emerging": [
+     "Generative design tools that suggest part shapes",
+     "Design for repair and recyclability"
+    ],
+    "ai_exposure": "medium",
+    "ai_notes": "AI and generative-design features in CAD can propose shapes and automate drawing cleanup, but deciding what to build, judging prototypes and owning trade-offs with the factory stay human.",
+    "stability": "Solid: mechanical engineers are needed across many industries, so layoffs in one sector can be offset by moving to another.",
+    "advancement": "Clear technical ladder (senior, staff, principal) or a move into engineering management, program management or product management.",
+    "future_specializations": [
+     "Generative design and topology optimization",
+     "Sustainable materials engineering"
+    ]
+   },
+   "confidence": 0.75,
+   "missing": [
+    "pay.senior"
+   ],
+   "claims": [
+    {
+     "text": "BLS: median annual wage for mechanical engineers was $104,110 in May 2025; employment projected to grow 11% from 2025 to 2035.",
+     "source_id": "s1",
+     "kind": "verified"
+    },
+    {
+     "text": "BLS (2026 TED article) lists May 2024 mechanical engineer median pay of $102,320 and 9.1% projected growth for 2024-34.",
+     "source_id": "s4",
+     "kind": "verified"
+    },
+    {
+     "text": "Payscale 2026: entry-level mechanical design engineer average base about $68,500 (10th-90th percentile $56K-$82K).",
+     "source_id": "s13",
+     "kind": "verified"
+    },
+    {
+     "text": "Payscale 2026: early-career mechanical design engineer average base $79,399 (range $64K-$100K).",
+     "source_id": "s14",
+     "kind": "verified"
+    },
+    {
+     "text": "Apple product design engineer postings ask for statistical tolerance analysis plus DFM and DFA.",
+     "source_id": "s27",
+     "kind": "common_pattern"
+    },
+    {
+     "text": "Consumer hardware design postings commonly require taking hardware through EVT/DVT/PVT to production ramp, GD&T and tolerance stack-ups, and DFM across injection molding, CNC, sheet metal and die casting, in Creo, SolidWorks or NX.",
+     "source_id": "s29",
+     "kind": "common_pattern"
+    },
+    {
+     "text": "Dims and experience (mostly desk with regular lab time, crunch around builds) are judged from these postings and typical team structures.",
+     "kind": "inference"
+    }
+   ]
+  },
+  {
+   "researched_at": "2026-12-06",
+   "id": "hardware.electrical_hardware",
+   "name": "Electrical hardware & circuit board design",
+   "parent_field": "hardware",
+   "subcategory": "Electronics",
+   "status": "established",
+   "summary": "You design the circuit boards inside devices, choosing chips, drawing the circuit and laying out the board, then probe the first boards with lab tools to find out why something does not power on.",
+   "titles": {
+    "entry": [
+     "Hardware Engineer I",
+     "Electrical Engineer I",
+     "Hardware Engineering Intern"
+    ],
+    "common": [
+     "Hardware Engineer",
+     "Electrical Engineer",
+     "Electronics Design Engineer"
+    ],
+    "alternative": [
+     "PCB Design Engineer",
+     "Board Design Engineer",
+     "Electrical Hardware Engineer",
+     "Power Electronics Engineer"
+    ]
+   },
+   "industries": [
+    "Consumer electronics",
+    "Automotive and EVs",
+    "Aerospace and defense",
+    "Medical devices",
+    "Energy and grid equipment",
+    "Semiconductors"
+   ],
+   "employers": [
+    "Apple",
+    "Tesla",
+    "Lockheed Martin",
+    "Texas Instruments"
+   ],
+   "seniority": [
+    {
+     "level": "entry",
+     "title": "Hardware Engineer I",
+     "years": "0-2"
+    },
+    {
+     "level": "mid",
+     "title": "Hardware Engineer / Electrical Engineer",
+     "years": "2-6"
+    },
+    {
+     "level": "senior",
+     "title": "Senior / Staff Hardware Engineer",
+     "years": "6-12"
+    },
+    {
+     "level": "lead",
+     "title": "Hardware Engineering Manager / Principal Engineer",
+     "years": "10+"
+    }
+   ],
+   "progression": "Intern -> Hardware Engineer I -> Hardware Engineer -> Senior -> Staff/Principal or Engineering Manager",
+   "related": [
+    "swe.embedded",
+    "hardware.robotics_mechatronics",
+    "hardware.battery_energy",
+    "hardware.mechanical_design"
+   ],
+   "education": {
+    "typical": "Bachelor's in electrical or computer engineering; master's common for RF, analog and power specialties",
+    "certifications": [
+     "IPC CID (PCB designer certification, optional)"
+    ],
+    "pathways": [
+     "Electronics internship",
+     "Building boards for a robotics, Formula SAE or satellite team",
+     "Personal Arduino/ESP32 projects that grew into custom PCBs"
+    ]
+   },
+   "new_grad_access": "medium",
+   "work": {
+    "description": "You decide what electronics go in a product and make them work. You pick components (microcontrollers, sensors, power regulators), draw the schematic, and either lay out the printed circuit board yourself or guide a layout designer in Altium or Cadence. When the first boards arrive you 'bring them up': power them carefully, measure voltages and signals with an oscilloscope, and track down why a part runs hot or a sensor reads garbage. You then revise the board and help test it for things like electromagnetic interference (EMC) before it goes to production. The outcome is a board design and test results the factory can build and the firmware team can program.",
+    "responsibilities": [
+     "Choose components and draw schematics",
+     "Lay out or review PCB layouts with signal, power and heat in mind",
+     "Bring up and debug new boards in the lab",
+     "Run validation tests (power, thermal, EMC pre-scans) and fix failures",
+     "Work with firmware engineers on drivers and with mechanical engineers on fit",
+     "Manage component supply risk (end-of-life parts, shortages)"
+    ],
+    "day_to_day": [
+     "Probe a new board with an oscilloscope to find why the 3.3 V rail dips when the radio turns on",
+     "Swap a resistor under a microscope with a soldering iron to test a fix before the next board spin",
+     "Check a layout in Altium for traces that are too close to a noisy switching regulator",
+     "Look up replacements for a chip that just went out of stock",
+     "Sit with the firmware engineer while they flash code onto your board"
+    ],
+    "weekly": [
+     "Design review of a schematic or layout",
+     "Lab debug sessions",
+     "Sync with mechanical on board outline and connectors"
+    ],
+    "projects": [
+     "Design a sensor board from schematic to first working prototype",
+     "Cut a board's power draw so the battery lasts twice as long",
+     "Fix an EMC failure before certification testing"
+    ],
+    "problems_solved": [
+     "Boards that do not power on or reset randomly",
+     "Noise and interference that corrupt signals",
+     "Parts that overheat or are impossible to buy"
+    ],
+    "stakeholders": [
+     "Firmware/embedded engineers",
+     "Mechanical engineers",
+     "PCB layout designers",
+     "Test and certification labs",
+     "Contract manufacturers",
+     "Component suppliers"
+    ],
+    "collaboration": "Tight loop with firmware (they make your board do things) and mechanical (your board has to fit their housing). Mostly technical conversations with other engineers.",
+    "environment": "Split between desk (schematics, layout, datasheets) and an electronics lab bench; usually on site because of the lab equipment.",
+    "tools": [
+     "Altium Designer",
+     "Cadence OrCAD/Allegro",
+     "KiCad",
+     "SPICE simulators (LTspice)",
+     "Oscilloscope",
+     "Logic analyzer",
+     "Multimeter and bench power supply",
+     "Soldering station"
+    ],
+    "kpis": [
+     "Board works on first or second spin",
+     "Power consumption and thermal margins",
+     "Passing EMC and safety certification",
+     "BOM cost"
+    ],
+    "strategic_vs_exec": "Juniors mostly execute (schematic sections, bring-up, debug); seniors set the electrical architecture, choose key chips and own certification risk.",
+    "entry_vs_senior": "Juniors design smaller boards or sub-circuits and spend a lot of time in the lab debugging; seniors own whole-system architecture, review everyone's designs and handle supplier and certification decisions."
+   },
+   "skills": [
+    {
+     "id": "pcb_design",
+     "importance": 3,
+     "essential": true,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Schematics and board layout are the core deliverable"
+    },
+    {
+     "id": "electronics",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Analog and digital circuit fundamentals behind every design choice"
+    },
+    {
+     "id": "diagnostics",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Board bring-up is systematic debugging with scope and meter"
+    },
+    {
+     "id": "electrical_systems",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Power distribution, grounding and safety"
+    },
+    {
+     "id": "embedded_programming",
+     "importance": 1,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Enough C or Python to write quick test code or read firmware"
+    },
+    {
+     "id": "manual_dexterity",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Reworking tiny surface-mount parts under a microscope"
+    },
+    {
+     "id": "science_domain",
+     "importance": 2,
+     "essential": false,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Electromagnetics and signal integrity for high-speed or RF boards"
+    },
+    {
+     "id": "attention_to_detail",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "A single wrong pin on a schematic means a dead board and a lost week"
+    },
+    {
+     "id": "teamwork",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Constant coordination with firmware and mechanical"
+    }
+   ],
+   "differentiating_skills": [
+    "pcb_design",
+    "electronics"
+   ],
+   "motivations": {
+    "primary": [
+     "problem_solving",
+     "building",
+     "mastery"
+    ],
+    "secondary": [
+     "curiosity",
+     "tangible"
+    ],
+    "why_rewarding": "The moment a board you designed powers on and talks to the computer is a real thrill, and the debugging is a satisfying puzzle.",
+    "drawn_to": "People who like physics and circuits, enjoy patient detective work and like a mix of computer and bench work.",
+    "not_for": "People who want to see broad business impact daily or who get frustrated by invisible problems that take days to isolate."
+   },
+   "dims": {
+    "collab": 0,
+    "structure": 0,
+    "mode": 1,
+    "level": 0,
+    "pace": 1,
+    "variability": 0,
+    "audience": -2,
+    "autonomy": 0,
+    "breadth": -1,
+    "horizon": -1,
+    "stability": 0,
+    "competition": -1,
+    "schedule": 0,
+    "location": -1,
+    "physical": 0
+   },
+   "experience": {
+    "stressors": [
+     "A board spin costs weeks and money, so mistakes hurt",
+     "Certification failures late in the schedule",
+     "Chip shortages"
+    ],
+    "frustrations": [
+     "Intermittent bugs that are hard to reproduce",
+     "Waiting for boards to be fabricated"
+    ],
+    "burnout_risk": "medium",
+    "hours": "40-50; longer around board bring-up and certification",
+    "work_life": "Generally predictable, with crunches when new boards arrive or certification is due.",
+    "loves": [
+     "Bring-up day",
+     "Deep technical problems",
+     "Seeing your board inside a shipped product"
+    ],
+    "dislikes": [
+     "Datasheet and paperwork grind",
+     "Supply chain surprises"
+    ]
+   },
+   "pay": {
+    "region": "US",
+    "currency": "USD",
+    "entry": {
+     "low": 64000,
+     "high": 104000
+    },
+    "mid": {
+     "low": null,
+     "high": null
+    },
+    "senior": {
+     "low": null,
+     "high": null
+    },
+    "median": 120630,
+    "median_basis": "BLS OOH May 2025 median for electrical engineers (SOC 17-2071) $120,630; the combined electrical and electronics engineers group was $125,040 and electronics engineers except computer $130,220 (May 2025, same page). Computer hardware engineers (SOC 17-2061) were $155,020 in May 2024 (BLS TED). Covers all electrical engineers, not only board designers.",
+    "confidence": "sourced",
+    "source_ids": [
+     "s2",
+     "s4",
+     "s24",
+     "s25"
+    ],
+    "structure": "Base salary plus bonus; stock common at large tech, semiconductor and EV companies.",
+    "variability": "medium",
+    "factors": [
+     "Semiconductor and big tech vs. industrial employers",
+     "Specialty (RF, high-speed and power electronics pay more)",
+     "Metro area",
+     "Security clearance for defense work"
+    ],
+    "geography": "Highest in the Bay Area, Seattle, Austin and Southern California; defense hubs pay well for cleared engineers.",
+    "notes": "Entry = Payscale 2026 entry-level hardware engineer 10th-90th percentile base ($64K-$104K, average $79,651); Salary.com puts entry-level electronic hardware engineers at about $82,265. No level-matched mid or senior ranges found within the search budget."
+   },
+   "outlook": {
+    "demand": "growing",
+    "projection": {
+     "pct": 8,
+     "period": "2025-2035",
+     "basis": "BLS SOC 17-2070 Electrical and electronics engineers (all, not only hardware design)",
+     "source_id": "s2"
+    },
+    "trends": [
+     "Electrification and grid equipment need power electronics engineers",
+     "More devices get sensors and wireless radios",
+     "US semiconductor and electronics manufacturing investment"
+    ],
+    "emerging": [
+     "Power electronics for EV chargers and inverters",
+     "Hardware for AI data centers"
+    ],
+    "ai_exposure": "medium",
+    "ai_notes": "AI tools help with component search, auto-routing and datasheet reading, but lab bring-up and debugging physical boards remain hands-on judgment work.",
+    "stability": "Steady; demand spans defense, auto, consumer and energy, which cushions downturns in any one sector.",
+    "advancement": "Technical ladder to staff/principal or move into management, systems engineering or technical product roles.",
+    "future_specializations": [
+     "Power electronics for electrification",
+     "RF for satellite and 5G/6G hardware"
+    ]
+   },
+   "confidence": 0.7,
+   "missing": [
+    "pay.mid",
+    "pay.senior"
+   ],
+   "claims": [
+    {
+     "text": "BLS: median annual wage was $120,630 for electrical engineers in May 2025 ($125,040 for electrical and electronics engineers combined); employment of electrical and electronics engineers combined is projected to grow 8% from 2025 to 2035 (no electrical-only rate is published).",
+     "source_id": "s2",
+     "kind": "verified"
+    },
+    {
+     "text": "BLS 2026 TED article: computer hardware engineers had 2024 median pay of $155,020, the highest of the engineering occupations listed.",
+     "source_id": "s4",
+     "kind": "verified"
+    },
+    {
+     "text": "Payscale 2026: entry-level hardware engineer average base $79,651, middle 80% $64K-$104K.",
+     "source_id": "s24",
+     "kind": "verified"
+    },
+    {
+     "text": "Salary.com: entry-level (under 1 year) electronic hardware engineer about $82,265.",
+     "source_id": "s25",
+     "kind": "verified"
+    },
+    {
+     "text": "Day-to-day mix of schematic/layout work and lab bring-up with oscilloscopes is the standard pattern for board-level hardware roles.",
+     "kind": "inference"
+    }
+   ]
+  },
+  {
+   "researched_at": "2026-12-06",
+   "id": "hardware.robotics_mechatronics",
+   "name": "Robotics & mechatronics engineering",
+   "parent_field": "hardware",
+   "subcategory": "Robotics and automation",
+   "status": "established",
+   "summary": "You build machines that move on their own, like warehouse robots, robot arms or drones, which means mixing mechanical parts, motors, sensors and code and then getting the whole thing to work reliably in the real world.",
+   "titles": {
+    "entry": [
+     "Robotics Engineer I",
+     "Mechatronics Engineer",
+     "Robotics Engineering Intern"
+    ],
+    "common": [
+     "Robotics Engineer",
+     "Mechatronics Engineer",
+     "Automation Engineer"
+    ],
+    "alternative": [
+     "Controls Engineer",
+     "Robotics Systems Engineer",
+     "Field Robotics Engineer",
+     "Robotics Integration Engineer"
+    ]
+   },
+   "industries": [
+    "Warehouse and logistics automation",
+    "Manufacturing automation",
+    "Autonomous vehicles and drones",
+    "Surgical and medical robotics",
+    "Agriculture tech",
+    "Defense"
+   ],
+   "employers": [
+    "Amazon Robotics",
+    "Boston Dynamics",
+    "Intuitive Surgical",
+    "Tesla"
+   ],
+   "seniority": [
+    {
+     "level": "entry",
+     "title": "Robotics Engineer I / Automation Engineer",
+     "years": "0-2"
+    },
+    {
+     "level": "mid",
+     "title": "Robotics Engineer",
+     "years": "2-6"
+    },
+    {
+     "level": "senior",
+     "title": "Senior Robotics Engineer",
+     "years": "6-10"
+    },
+    {
+     "level": "lead",
+     "title": "Robotics Lead / Engineering Manager",
+     "years": "10+"
+    }
+   ],
+   "progression": "Intern -> Robotics/Automation Engineer -> Senior -> Staff or Robotics Lead -> Engineering Manager / Head of Robotics",
+   "related": [
+    "hardware.electrical_hardware",
+    "hardware.mechanical_design",
+    "hardware.manufacturing",
+    "swe.embedded"
+   ],
+   "education": {
+    "typical": "Bachelor's in mechanical, electrical or robotics/mechatronics engineering; master's common for motion planning and perception roles",
+    "certifications": [
+     "Robot vendor training (FANUC, ABB) for industrial automation roles"
+    ],
+    "pathways": [
+     "FIRST Robotics, VEX or university robotics teams",
+     "Internship at an automation integrator or robotics startup",
+     "ROS-based personal projects"
+    ]
+   },
+   "new_grad_access": "medium",
+   "work": {
+    "description": "You make physical systems that sense, decide and move. Depending on the team you might design a gripper, choose motors and gearboxes, wire sensors, tune the control loop so an arm stops exactly on target, or write the code (often in ROS, Python or C++) that ties it together. Much of the job is integration: the mechanical part works and the code works, but together the robot misses the box 1 time in 50, and you have to find out why. In factory automation you also program industrial robots and PLCs and commission cells on the floor. The outcome is a machine that does a job reliably for thousands of hours.",
+    "responsibilities": [
+     "Design or select mechanisms, actuators and sensors",
+     "Integrate motors, electronics and software into a working robot",
+     "Tune motion control and test performance",
+     "Debug failures in the lab or on a customer site",
+     "Program industrial robots or PLCs for automated cells",
+     "Document and hand off systems to operations or customers"
+    ],
+    "day_to_day": [
+     "Run a robot arm through 500 pick attempts and log every miss with the camera image",
+     "Tune the gains on a motor controller so a joint stops overshooting",
+     "Swap a sensor mount you 3D-printed yesterday and re-test",
+     "Write a Python script in ROS to replay sensor data from a failed run",
+     "Teach a FANUC robot new waypoints on the factory floor"
+    ],
+    "weekly": [
+     "Integration test day with mechanical, electrical and software",
+     "Review of reliability data from deployed robots",
+     "Planning the next prototype iteration"
+    ],
+    "projects": [
+     "Build a bin-picking cell with a camera and suction gripper",
+     "Get a mobile robot to dock with its charger reliably",
+     "Commission a robotic welding or palletizing cell",
+     "Cut a robot's cycle time by 15%"
+    ],
+    "problems_solved": [
+     "Robots that work in the lab but fail in a real warehouse or factory",
+     "Jerky, slow or inaccurate motion",
+     "Repetitive or dangerous work humans should not do"
+    ],
+    "stakeholders": [
+     "Mechanical, electrical and software engineers",
+     "Operations and floor staff who use the robots",
+     "Customers (for integrators and robotics startups)",
+     "Safety engineers"
+    ],
+    "collaboration": "Highly cross-functional: the job is making other people's pieces work together. Field and integration roles also mean working directly with customers and operators.",
+    "environment": "Lab, test floor or factory; robotics is very hands-on and almost always on site. Field and commissioning roles involve travel to customer sites.",
+    "tools": [
+     "ROS / ROS 2",
+     "Python and C++",
+     "SolidWorks or Onshape",
+     "MATLAB/Simulink",
+     "Industrial robot pendants (FANUC, ABB, KUKA)",
+     "PLCs (Allen-Bradley, Siemens)",
+     "Motor controllers and sensors (encoders, lidar, cameras)"
+    ],
+    "kpis": [
+     "Success rate per task (e.g. picks per 1,000 attempts)",
+     "Cycle time",
+     "Mean time between failures",
+     "Uptime at customer sites"
+    ],
+    "strategic_vs_exec": "Strongly executional at entry level: build, test, debug, repeat. Seniors pick the system architecture and decide what is good enough to deploy.",
+    "entry_vs_senior": "Juniors own one subsystem (a gripper, a sensor integration, a test suite) and do lots of testing; seniors own the whole robot's architecture and reliability targets."
+   },
+   "skills": [
+    {
+     "id": "control_systems",
+     "importance": 3,
+     "essential": true,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Motion control and tuning so the robot moves accurately"
+    },
+    {
+     "id": "mechanical_systems",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Actuators, gearboxes and mechanisms"
+    },
+    {
+     "id": "electronics",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Wiring sensors and motor drivers"
+    },
+    {
+     "id": "python",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Test scripts, data analysis and ROS nodes"
+    },
+    {
+     "id": "embedded_programming",
+     "importance": 2,
+     "essential": false,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Low-level motor and sensor code on microcontrollers"
+    },
+    {
+     "id": "systems_thinking",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Seeing how a mechanical, electrical or software change affects the whole robot"
+    },
+    {
+     "id": "diagnostics",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Integration bugs span every discipline"
+    },
+    {
+     "id": "cad",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Designing brackets, mounts and grippers"
+    },
+    {
+     "id": "hand_tools",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Assembling and fixing robots in the lab"
+    },
+    {
+     "id": "safety_procedures",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Robots can injure people; lockout and safety zones matter"
+    }
+   ],
+   "differentiating_skills": [
+    "control_systems",
+    "systems_thinking",
+    "python"
+   ],
+   "motivations": {
+    "primary": [
+     "building",
+     "innovation",
+     "problem_solving"
+    ],
+    "secondary": [
+     "tangible",
+     "variety"
+    ],
+    "why_rewarding": "Watching something you built move on its own and do real work is hard to beat.",
+    "drawn_to": "People who were on a robotics team, like both coding and building, and do not want to pick just one.",
+    "not_for": "People who want to go deep in one narrow discipline or who dislike long, repetitive test runs and messy integration problems."
+   },
+   "dims": {
+    "collab": 1,
+    "structure": 1,
+    "mode": 1,
+    "level": 1,
+    "pace": 1,
+    "variability": 1,
+    "audience": -1,
+    "autonomy": 1,
+    "breadth": 1,
+    "horizon": 0,
+    "stability": 1,
+    "competition": -1,
+    "schedule": 0,
+    "location": -2,
+    "physical": 1
+   },
+   "experience": {
+    "stressors": [
+     "Demo and deployment deadlines",
+     "Startup funding risk",
+     "Failures in front of customers"
+    ],
+    "frustrations": [
+     "Bugs that only appear on the real floor",
+     "Hours of repetitive testing"
+    ],
+    "burnout_risk": "medium",
+    "hours": "40-55; longer during deployments and demos",
+    "work_life": "Startup robotics teams can run long hours; integrator and field roles add travel.",
+    "loves": [
+     "Seeing the robot move for the first time",
+     "Variety across mechanical, electrical and code",
+     "Visible progress each week"
+    ],
+    "dislikes": [
+     "Integration chaos",
+     "Travel for commissioning",
+     "Funding ups and downs at startups"
+    ]
+   },
+   "pay": {
+    "region": "US",
+    "currency": "USD",
+    "entry": {
+     "low": 74000,
+     "high": 85800
+    },
+    "mid": {
+     "low": 99844,
+     "high": 132193
+    },
+    "senior": {
+     "low": 109400,
+     "high": null
+    },
+    "median": null,
+    "median_basis": "No BLS median found for robotics engineers specifically (O*NET 17-2199.08 sits in BLS 'Engineers, all other'); ranges below are from Payscale and Indeed.",
+    "confidence": "sourced",
+    "source_ids": [
+     "s6",
+     "s7",
+     "s8",
+     "s9"
+    ],
+    "structure": "Base salary; startups add equity, large tech and auto companies add bonus and stock.",
+    "variability": "high",
+    "factors": [
+     "Startup vs. big tech vs. industrial integrator",
+     "Software-heavy vs. mechanical-heavy role",
+     "Metro area (Bay Area, Boston and Southern California are top)"
+    ],
+    "geography": "Highest in the Bay Area, Boston and Southern California robotics hubs; Indeed lists Costa Mesa, CA among top-paying cities.",
+    "notes": "Entry = Payscale 10th percentile for all robotics engineers ($74K) to Payscale entry-level average (~$85.8K); this is built from two data points. Mid = Payscale all-levels average base ($99,844) to Indeed average from job postings ($132,193; Indeed range ~$79K-$220K). Senior low = Payscale experienced-level average (~$109.4K); senior high not found. Payscale (self-reported) and Indeed (postings) differ a lot."
+   },
+   "outlook": {
+    "demand": "growing",
+    "projection": null,
+    "trends": [
+     "Warehouse automation and labor shortages drive robot deployment",
+     "Humanoid and general-purpose robot startups are hiring",
+     "Reshoring of US manufacturing increases automation projects"
+    ],
+    "emerging": [
+     "Humanoid robots",
+     "AI foundation models for robot control",
+     "Agricultural robotics"
+    ],
+    "ai_exposure": "medium",
+    "ai_notes": "AI is becoming part of the product (learned grasping and navigation), shifting some work toward data collection and model testing; physical integration and debugging remain hands-on.",
+    "stability": "Mixed: industrial automation is steady, while venture-funded robotics startups can grow or fold quickly.",
+    "advancement": "Technical lead, systems architect, or management; many move into robotics startups as early employees.",
+    "future_specializations": [
+     "Robot learning and data operations",
+     "Humanoid robot hardware"
+    ]
+   },
+   "confidence": 0.55,
+   "missing": [
+    "pay.median",
+    "pay.senior.high",
+    "outlook.projection"
+   ],
+   "claims": [
+    {
+     "text": "Payscale 2026: robotics engineer average base $99,844, 10th-90th percentile $74K-$139K; entry-level average about $85.8K; experienced average about $109.4K.",
+     "source_id": "s6",
+     "kind": "verified"
+    },
+    {
+     "text": "Payscale entry-level robotics engineer page (2026).",
+     "source_id": "s7",
+     "kind": "verified"
+    },
+    {
+     "text": "Payscale experienced robotics engineer page (2026).",
+     "source_id": "s8",
+     "kind": "verified"
+    },
+    {
+     "text": "Indeed: robotics engineer average base salary $132,193 from about 1,400 job-posting salaries over the past 36 months (updated October 2026), range about $79K-$220K.",
+     "source_id": "s9",
+     "kind": "verified"
+    },
+    {
+     "text": "Robotics work is integration-heavy and hands-on, typically on site in labs, test floors or customer facilities.",
+     "kind": "inference"
+    }
+   ]
+  },
+  {
+   "researched_at": "2026-12-06",
+   "id": "hardware.manufacturing",
+   "name": "Manufacturing & process engineering",
+   "parent_field": "hardware",
+   "subcategory": "Production",
+   "status": "established",
+   "summary": "You work in or with a factory to make products faster, cheaper and with fewer defects, by designing assembly steps, fixtures and tests and fixing whatever is causing bad parts.",
+   "titles": {
+    "entry": [
+     "Manufacturing Engineer I",
+     "Process Engineer I",
+     "Manufacturing Engineering Intern"
+    ],
+    "common": [
+     "Manufacturing Engineer",
+     "Process Engineer",
+     "Industrial Engineer"
+    ],
+    "alternative": [
+     "NPI Engineer (New Product Introduction)",
+     "Production Engineer",
+     "Quality Engineer",
+     "Supplier Quality Engineer",
+     "Continuous Improvement Engineer"
+    ]
+   },
+   "industries": [
+    "Automotive and EVs",
+    "Aerospace",
+    "Consumer electronics",
+    "Medical devices",
+    "Industrial equipment",
+    "Batteries and solar"
+   ],
+   "employers": [
+    "Tesla",
+    "Boeing",
+    "GE Aerospace",
+    "Ford"
+   ],
+   "seniority": [
+    {
+     "level": "entry",
+     "title": "Manufacturing Engineer I / Process Engineer",
+     "years": "0-2"
+    },
+    {
+     "level": "mid",
+     "title": "Manufacturing Engineer II / NPI Engineer",
+     "years": "2-6"
+    },
+    {
+     "level": "senior",
+     "title": "Senior Manufacturing Engineer",
+     "years": "6-10"
+    },
+    {
+     "level": "lead",
+     "title": "Manufacturing Engineering Manager / Plant Manager",
+     "years": "10+"
+    }
+   ],
+   "progression": "Intern -> Manufacturing Engineer -> Senior -> Manufacturing Engineering Manager -> Plant Manager or Director of Operations",
+   "related": [
+    "hardware.mechanical_design",
+    "hardware.test_reliability",
+    "supply.procurement",
+    "ops.process_improvement"
+   ],
+   "education": {
+    "typical": "Bachelor's in mechanical, industrial or manufacturing engineering",
+    "certifications": [
+     "Lean Six Sigma Green Belt",
+     "ASQ Certified Quality Engineer (for quality track)"
+    ],
+    "pathways": [
+     "Co-op on a production line",
+     "Machine shop or makerspace experience",
+     "Plant engineering internship"
+    ]
+   },
+   "new_grad_access": "high",
+   "work": {
+    "description": "You own how a product gets built. You lay out assembly lines and stations, design jigs and fixtures that hold parts in place, write work instructions operators follow, and set up in-line tests and inspections. When yield drops or a part keeps failing, you dig into scrap data, walk the line and run experiments to find the root cause. In new product introduction (NPI) you sit between design and the factory, giving design-for-manufacturing feedback and running pilot builds. The outcome is a line that hits its targets for output, cost and quality.",
+    "responsibilities": [
+     "Design and improve assembly processes, stations and fixtures",
+     "Write and maintain work instructions and process documentation",
+     "Track yield, scrap and cycle time and fix the biggest losses",
+     "Run root-cause investigations and corrective actions on defects",
+     "Support new product introduction with DFM/DFA feedback and pilot builds",
+     "Work with suppliers on part quality"
+    ],
+    "day_to_day": [
+     "Stand at station 7 with a stopwatch to see why it is the line's bottleneck",
+     "Pull last week's scrap data and find that one supplier lot causes 60% of failures",
+     "Design a fixture in CAD that holds a part for gluing and get it machined",
+     "Update a work instruction after operators found a faster way to route a cable",
+     "Join the morning production meeting to explain yesterday's downtime"
+    ],
+    "weekly": [
+     "Yield and scrap review",
+     "Supplier quality call",
+     "Kaizen or continuous-improvement event",
+     "NPI build planning with design engineers"
+    ],
+    "projects": [
+     "Cut cycle time at a bottleneck station by 20%",
+     "Launch the line for a new product",
+     "Implement error-proofing (poka-yoke) on an assembly step",
+     "Move a process from manual to automated"
+    ],
+    "problems_solved": [
+     "Low yield and high scrap",
+     "Bottlenecks that limit output",
+     "Defects that reach customers",
+     "Designs that are hard to build"
+    ],
+    "stakeholders": [
+     "Production operators and supervisors",
+     "Design engineers",
+     "Quality engineers",
+     "Suppliers",
+     "Maintenance technicians",
+     "Plant management"
+    ],
+    "collaboration": "Very people-heavy: you work through operators, technicians and supervisors on the floor, and push back on design engineers when parts are hard to build.",
+    "environment": "On site at a plant or factory, often on the floor in safety glasses and steel toes; some roles are shift-adjacent and may get called in when a line goes down.",
+    "tools": [
+     "SolidWorks or other CAD for fixtures",
+     "Minitab or JMP for statistics",
+     "Excel",
+     "MES and ERP systems (e.g. SAP)",
+     "Lean tools (value stream maps, 5S, kanban)",
+     "Measurement tools (calipers, CMM)"
+    ],
+    "kpis": [
+     "First-pass yield",
+     "Scrap rate and cost",
+     "Cycle time and units per hour",
+     "Downtime",
+     "Cost per unit"
+    ],
+    "strategic_vs_exec": "Executional and fast at entry level (fix today's problem); seniors plan new lines, capital equipment and long-term cost-down.",
+    "entry_vs_senior": "Juniors own a few stations, fixtures and daily firefighting; seniors own whole lines, capital budgets and launches, and managers own the people."
+   },
+   "skills": [
+    {
+     "id": "process_improvement",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Lean and Six Sigma methods to cut waste and cycle time"
+    },
+    {
+     "id": "root_cause",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Finding why defects happen (5 Whys, fishbone, 8D)"
+    },
+    {
+     "id": "quality_control",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Inspection plans, control charts and error-proofing"
+    },
+    {
+     "id": "design_for_manufacturing",
+     "importance": 2,
+     "essential": true,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Feedback to design engineers on what is hard to build"
+    },
+    {
+     "id": "statistics",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Control charts, capability (Cpk) and experiments in Minitab or JMP"
+    },
+    {
+     "id": "cad",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Designing fixtures and line layouts"
+    },
+    {
+     "id": "stakeholder_mgmt",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Getting operators, supervisors and designers to adopt changes"
+    },
+    {
+     "id": "safety_procedures",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Every process change must keep operators safe"
+    },
+    {
+     "id": "composure_under_pressure",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "When the line is down, everyone is waiting on you"
+    },
+    {
+     "id": "data_analysis",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Turning yield and scrap data into a prioritized fix list"
+    }
+   ],
+   "differentiating_skills": [
+    "process_improvement",
+    "root_cause",
+    "quality_control"
+   ],
+   "motivations": {
+    "primary": [
+     "tangible",
+     "problem_solving",
+     "achievement"
+    ],
+    "secondary": [
+     "people",
+     "variety"
+    ],
+    "why_rewarding": "You see the effect of your fix the same day: the line runs faster, the scrap bin empties.",
+    "drawn_to": "People who like being on their feet, talking with operators and fixing real problems right now rather than in theory.",
+    "not_for": "People who want quiet desk time, creative design freedom, or flexible remote work."
+   },
+   "dims": {
+    "collab": 2,
+    "structure": 0,
+    "mode": 1,
+    "level": 1,
+    "pace": 2,
+    "variability": 1,
+    "audience": 0,
+    "autonomy": 0,
+    "breadth": 1,
+    "horizon": 1,
+    "stability": -1,
+    "competition": -1,
+    "schedule": -1,
+    "location": -2,
+    "physical": 1
+   },
+   "experience": {
+    "stressors": [
+     "Line-down emergencies",
+     "Launch deadlines",
+     "Quality escapes that reach customers"
+    ],
+    "frustrations": [
+     "Firefighting crowds out improvement projects",
+     "Designs handed over that are hard to build"
+    ],
+    "burnout_risk": "medium",
+    "hours": "45-55; early starts; occasional off-shift or weekend calls when lines go down",
+    "work_life": "Predictable plant schedule but on-call pressure; NPI launches can be intense.",
+    "loves": [
+     "Immediate, visible results",
+     "Working with people on the floor",
+     "Variety of daily problems"
+    ],
+    "dislikes": [
+     "Being on call for breakdowns",
+     "Little remote flexibility",
+     "Repetitive firefighting"
+    ]
+   },
+   "pay": {
+    "region": "US",
+    "currency": "USD",
+    "entry": {
+     "low": 58000,
+     "high": 84000
+    },
+    "mid": {
+     "low": 63140,
+     "high": 144194
+    },
+    "senior": {
+     "low": null,
+     "high": null
+    },
+    "median": 102440,
+    "median_basis": "BLS OOH May 2025 median for SOC 17-2112 Industrial engineers ($102,440), the closest SOC the app maps here; manufacturing engineers in mechanical roles also fall under SOC 17-2141 ($104,110).",
+    "confidence": "sourced",
+    "source_ids": [
+     "s3",
+     "s10",
+     "s11",
+     "s12"
+    ],
+    "structure": "Base salary plus annual bonus or profit sharing; overtime is uncommon for salaried engineers.",
+    "variability": "medium",
+    "factors": [
+     "Industry (semiconductor, EV and aerospace pay more)",
+     "Plant location (many plants are in lower-cost areas)",
+     "Shift or on-call duties"
+    ],
+    "geography": "Plants are spread across the Midwest, South and West; pay is highest near tech and aerospace hubs.",
+    "notes": "Entry = Payscale 2026 entry-level manufacturing engineer 10th-90th percentile ($58K-$84K, average $69,775); Payscale early-career average $77,606. Mid = Indeed all-levels range from job postings ($63,140-$144,194, average $95,417), not a level-matched band. Senior range not found."
+   },
+   "outlook": {
+    "demand": "growing",
+    "projection": {
+     "pct": 12,
+     "period": "2025-2035",
+     "basis": "BLS SOC 17-2112 Industrial engineers (closest SOC; 11% in the 2024-2034 cycle)",
+     "source_id": "s3"
+    },
+    "trends": [
+     "Reshoring and new US factories for batteries, chips and EVs",
+     "Automation and data-driven manufacturing (MES, sensors)",
+     "Pressure to cut cost and scrap"
+    ],
+    "emerging": [
+     "Smart factory / Industry 4.0 analytics",
+     "Battery and solar gigafactory process engineering"
+    ],
+    "ai_exposure": "medium",
+    "ai_notes": "AI vision inspection and analytics speed up defect detection and data review; walking the line, persuading operators and fixing physical processes stay human.",
+    "stability": "Steady demand across many industries; plant closures or production cuts can affect specific sites.",
+    "advancement": "Clear path into operations leadership (plant manager, VP operations) or supply chain.",
+    "future_specializations": [
+     "Manufacturing data analytics",
+     "Automation integration"
+    ]
+   },
+   "confidence": 0.75,
+   "missing": [
+    "pay.senior"
+   ],
+   "claims": [
+    {
+     "text": "BLS: industrial engineers' median annual wage was $102,440 in May 2025; employment projected to grow 12% from 2025 to 2035 (earlier edition: 11% for 2024-34).",
+     "source_id": "s3",
+     "kind": "verified"
+    },
+    {
+     "text": "BLS 2026 TED article: 2024 median pay for industrial engineers $101,140 with 11% projected growth for 2024-34.",
+     "source_id": "s4",
+     "kind": "verified"
+    },
+    {
+     "text": "Payscale 2026: entry-level manufacturing engineer average $69,775 (10th-90th percentile about $58K-$84K).",
+     "source_id": "s10",
+     "kind": "verified"
+    },
+    {
+     "text": "Payscale 2026: early-career manufacturing engineer average $77,606.",
+     "source_id": "s11",
+     "kind": "verified"
+    },
+    {
+     "text": "Indeed: manufacturing engineer average base $95,417, range $63,140-$144,194, from job postings.",
+     "source_id": "s12",
+     "kind": "verified"
+    },
+    {
+     "text": "Manufacturing process and NPI engineer postings include supporting tolerance stack-up analysis and DFA reviews to improve assembly feasibility.",
+     "source_id": "s28",
+     "kind": "common_pattern"
+    },
+    {
+     "text": "Floor-based, on-site work with on-call pressure is the typical pattern for plant manufacturing engineers.",
+     "kind": "inference"
+    }
+   ]
+  },
+  {
+   "researched_at": "2026-12-06",
+   "id": "hardware.test_reliability",
+   "name": "Test, validation & reliability engineering",
+   "parent_field": "hardware",
+   "subcategory": "Validation",
+   "status": "established",
+   "summary": "Your job is to try to break the product before customers do: you plan and run drop, heat, vibration and wear tests, build the test rigs, and figure out exactly why things failed.",
+   "titles": {
+    "entry": [
+     "Test Engineer I",
+     "Validation Engineer I",
+     "Test Engineering Intern"
+    ],
+    "common": [
+     "Test Engineer",
+     "Reliability Engineer",
+     "Validation Engineer"
+    ],
+    "alternative": [
+     "Hardware Test Engineer",
+     "Product Validation Engineer",
+     "Durability Engineer",
+     "Failure Analysis Engineer",
+     "DV&PV Engineer"
+    ]
+   },
+   "industries": [
+    "Consumer electronics",
+    "Automotive and EVs",
+    "Aerospace and space",
+    "Medical devices",
+    "Energy equipment"
+   ],
+   "employers": [
+    "Apple",
+    "SpaceX",
+    "General Motors",
+    "Medtronic"
+   ],
+   "seniority": [
+    {
+     "level": "entry",
+     "title": "Test Engineer I / Validation Engineer",
+     "years": "0-2"
+    },
+    {
+     "level": "mid",
+     "title": "Reliability Engineer / Test Engineer II",
+     "years": "2-6"
+    },
+    {
+     "level": "senior",
+     "title": "Senior Reliability Engineer",
+     "years": "6-10"
+    },
+    {
+     "level": "lead",
+     "title": "Reliability/Test Engineering Manager",
+     "years": "10+"
+    }
+   ],
+   "progression": "Intern -> Test/Validation Engineer -> Reliability Engineer -> Senior -> Test Engineering Manager or Reliability Lead",
+   "related": [
+    "hardware.mechanical_design",
+    "hardware.simulation_cae",
+    "hardware.manufacturing",
+    "swe.qa_automation"
+   ],
+   "education": {
+    "typical": "Bachelor's in mechanical, electrical or aerospace engineering",
+    "certifications": [
+     "ASQ Certified Reliability Engineer (CRE), optional and later-career"
+    ],
+    "pathways": [
+     "Lab or test internship",
+     "Club roles running tests (rocketry static fires, Formula SAE dyno)",
+     "Data acquisition projects with LabVIEW or Python"
+    ]
+   },
+   "new_grad_access": "high",
+   "work": {
+    "description": "You prove a design is good enough, or show exactly how it is not. You write test plans from the product's requirements (survive a 1 m drop, 500 hours at 85°C and 85% humidity, 10 years of vibration), build fixtures and data-acquisition setups, and run tests in chambers, shakers and drop towers. When something fails, you tear it down, photograph and cross-section it, and write a failure analysis that tells the design team what to change. Reliability engineers also use statistics to predict how many units will fail in the field. The outcome is a clear pass/fail verdict and evidence the team trusts.",
+    "responsibilities": [
+     "Write test plans and procedures from product requirements",
+     "Build test fixtures and data acquisition (sensors, DAQ, scripts)",
+     "Run environmental, mechanical and life tests",
+     "Analyze test data and do failure analysis on broken units",
+     "Estimate field reliability and warranty risk with statistics (e.g. Weibull)",
+     "Report results in design reviews and track fixes"
+    ],
+    "day_to_day": [
+     "Load 30 prototypes into a thermal chamber and start a 500-hour humidity soak",
+     "Write a Python script that logs strain-gauge data from a drop tower",
+     "Cut open a cracked solder joint and look at it under a microscope",
+     "Plot cycles-to-failure for a hinge and fit a Weibull curve",
+     "Tell the design team their latch fails at 3,000 cycles when the spec says 10,000"
+    ],
+    "weekly": [
+     "Test status review with design and program management",
+     "Failure analysis meeting",
+     "Plan next week's chamber and shaker schedule"
+    ],
+    "projects": [
+     "Run the full DVT test matrix for a new product",
+     "Design an automated cycle-test rig for a button or hinge",
+     "Investigate a field failure from returned units",
+     "Build a reliability model to predict warranty returns"
+    ],
+    "problems_solved": [
+     "Hidden weaknesses that would cause recalls or returns",
+     "Unclear whether a design is ready to ship",
+     "Field failures nobody can explain"
+    ],
+    "stakeholders": [
+     "Design engineers (mechanical and electrical)",
+     "Program managers",
+     "Manufacturing and quality",
+     "Test technicians",
+     "Certification labs"
+    ],
+    "collaboration": "You serve the design team but must stay independent enough to deliver bad news. Lots of hands-on work alongside lab technicians.",
+    "environment": "Lab-heavy and on site: chambers, shakers, drop towers and microscopes. Desk time for data analysis and reports.",
+    "tools": [
+     "Thermal and humidity chambers",
+     "Vibration shakers and drop towers",
+     "NI LabVIEW / DAQ hardware",
+     "Python or MATLAB for data",
+     "Minitab or JMP (Weibull analysis)",
+     "Microscopes and cross-sectioning",
+     "Strain gauges, thermocouples, load cells"
+    ],
+    "kpis": [
+     "Test plan coverage and on-time completion",
+     "Failures caught before launch vs. in the field",
+     "Field failure / warranty return rate",
+     "Quality of failure analysis (fixes that stick)"
+    ],
+    "strategic_vs_exec": "Executional at entry level (run tests, collect data); seniors decide what to test, set reliability targets and judge launch risk.",
+    "entry_vs_senior": "Juniors run tests, build fixtures and write reports; seniors set test strategy for whole products and sign off on whether it is reliable enough to ship."
+   },
+   "skills": [
+    {
+     "id": "hardware_test_engineering",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Test plans, fixtures and running physical tests are the core work"
+    },
+    {
+     "id": "root_cause",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Failure analysis on broken units"
+    },
+    {
+     "id": "data_analysis",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Turning sensor logs and cycle counts into clear results"
+    },
+    {
+     "id": "statistics",
+     "importance": 2,
+     "essential": false,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Weibull and life-data analysis for reliability predictions"
+    },
+    {
+     "id": "python",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Automating data acquisition and analysis"
+    },
+    {
+     "id": "diagnostics",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Isolating whether a failure is the design, the part or the test"
+    },
+    {
+     "id": "attention_to_detail",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Test conditions must be exact and documented"
+    },
+    {
+     "id": "hand_tools",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Building fixtures and setting up tests"
+    },
+    {
+     "id": "writing",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Clear test reports and failure analyses"
+    },
+    {
+     "id": "integrity",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Reporting failures honestly when the schedule pressure says ship"
+    }
+   ],
+   "differentiating_skills": [
+    "hardware_test_engineering",
+    "root_cause",
+    "statistics"
+   ],
+   "motivations": {
+    "primary": [
+     "problem_solving",
+     "curiosity",
+     "tangible"
+    ],
+    "secondary": [
+     "data",
+     "mastery"
+    ],
+    "why_rewarding": "You are the detective who finds out why something broke, and you prevent recalls that would hurt real people.",
+    "drawn_to": "People who like experiments, data and breaking things on purpose, and who are comfortable delivering bad news.",
+    "not_for": "People who want to be the one creating the design, or who find repeated, procedure-driven testing boring."
+   },
+   "dims": {
+    "collab": 1,
+    "structure": -1,
+    "mode": 2,
+    "level": 1,
+    "pace": 0,
+    "variability": 0,
+    "audience": -1,
+    "autonomy": -1,
+    "breadth": -1,
+    "horizon": 0,
+    "stability": -1,
+    "competition": -1,
+    "schedule": -1,
+    "location": -2,
+    "physical": 2
+   },
+   "experience": {
+    "stressors": [
+     "Pressure to finish tests before launch dates",
+     "Delivering failure results that delay a schedule"
+    ],
+    "frustrations": [
+     "Waiting for long tests to finish",
+     "Prototype shortages that limit sample sizes"
+    ],
+    "burnout_risk": "low",
+    "hours": "40-50; some off-hours checks on long-running tests",
+    "work_life": "Generally predictable; crunches around build phases and launch decisions.",
+    "loves": [
+     "Solving the mystery of a failure",
+     "Hands-on lab work",
+     "Being the voice of truth on quality"
+    ],
+    "dislikes": [
+     "Repetitive procedures",
+     "Being seen as the team that slows things down"
+    ]
+   },
+   "pay": {
+    "region": "US",
+    "currency": "USD",
+    "entry": {
+     "low": 62000,
+     "high": 94000
+    },
+    "mid": {
+     "low": null,
+     "high": null
+    },
+    "senior": {
+     "low": null,
+     "high": null
+    },
+    "median": 104110,
+    "median_basis": "BLS OOH May 2025 median for SOC 17-2141 Mechanical engineers ($104,110), the closest SOC; BLS does not publish a test or reliability engineer figure.",
+    "confidence": "sourced",
+    "source_ids": [
+     "s1",
+     "s15",
+     "s16",
+     "s17"
+    ],
+    "structure": "Base salary plus annual bonus.",
+    "variability": "low",
+    "factors": [
+     "Industry (aerospace, EV and big tech pay more)",
+     "Metro area",
+     "Reliability statistics expertise"
+    ],
+    "geography": "Higher in tech, aerospace and EV hubs (California, Washington, Texas); lower near traditional manufacturing plants.",
+    "notes": "Entry = Payscale 2026 entry-level reliability engineer 10th-90th percentile ($62K-$94K, average $74,036); Salary.com puts entry reliability engineers at $78,100 (May 2026). Indeed's all-levels reliability engineer average from postings is $119,286, which suggests higher mid/senior pay but is not a level-matched band. No Payscale test-engineer-specific figure was found."
+   },
+   "outlook": {
+    "demand": "stable",
+    "projection": {
+     "pct": 11,
+     "period": "2025-2035",
+     "basis": "BLS SOC 17-2141 Mechanical engineers (closest SOC; not specific to test/reliability)",
+     "source_id": "s1"
+    },
+    "trends": [
+     "Shorter development cycles push more test automation",
+     "EVs and batteries bring new safety and durability testing",
+     "Field data from connected products feeds reliability models"
+    ],
+    "emerging": [
+     "Battery abuse and safety testing",
+     "Using field telemetry for reliability prediction"
+    ],
+    "ai_exposure": "medium",
+    "ai_notes": "AI can help analyze large test datasets and spot failure patterns in images, but running physical tests and judging failure causes stay hands-on.",
+    "stability": "Stable: every regulated or high-volume hardware product needs validation.",
+    "advancement": "Reliability lead, quality management, or a move into design engineering with strong failure knowledge.",
+    "future_specializations": [
+     "Prognostics and health monitoring",
+     "Battery safety testing"
+    ]
+   },
+   "confidence": 0.6,
+   "missing": [
+    "pay.mid",
+    "pay.senior"
+   ],
+   "claims": [
+    {
+     "text": "Payscale 2026: entry-level reliability engineer average base $74,036, 10th-90th percentile $62K-$94K.",
+     "source_id": "s15",
+     "kind": "verified"
+    },
+    {
+     "text": "Salary.com: average salary for an entry reliability engineer in the US was $78,100 as of May 1, 2026.",
+     "source_id": "s16",
+     "kind": "verified"
+    },
+    {
+     "text": "Indeed: reliability engineer average $119,286 per year across all levels, from job postings.",
+     "source_id": "s17",
+     "kind": "verified"
+    },
+    {
+     "text": "BLS mechanical engineers median $104,110 (May 2025) and 11% growth 2025-35, used as the closest SOC.",
+     "source_id": "s1",
+     "kind": "verified"
+    },
+    {
+     "text": "Test and validation work is lab-heavy (chambers, shakers, drop towers) and on site.",
+     "kind": "inference"
+    }
+   ]
+  },
+  {
+   "researched_at": "2026-12-06",
+   "id": "hardware.simulation_cae",
+   "name": "Simulation & analysis engineering (CAE)",
+   "parent_field": "hardware",
+   "subcategory": "Engineering analysis",
+   "status": "established",
+   "summary": "You use computer models to predict whether a design will bend, crack, overheat or vibrate before anyone builds it, so you spend most of your day in simulation software and the math behind it.",
+   "titles": {
+    "entry": [
+     "CAE Engineer I",
+     "Analysis Engineer",
+     "Simulation Engineering Intern"
+    ],
+    "common": [
+     "CAE Engineer",
+     "Simulation Engineer",
+     "Structural Analysis Engineer"
+    ],
+    "alternative": [
+     "FEA Analyst",
+     "Stress Engineer",
+     "Thermal Engineer",
+     "CFD Engineer",
+     "Thermal/Fluids Analyst"
+    ]
+   },
+   "industries": [
+    "Aerospace and space",
+    "Automotive and EVs",
+    "Consumer electronics",
+    "Energy (wind, turbines, batteries)",
+    "Medical devices",
+    "Simulation software vendors"
+   ],
+   "employers": [
+    "Boeing",
+    "SpaceX",
+    "Ansys (now part of Synopsys)",
+    "General Motors"
+   ],
+   "seniority": [
+    {
+     "level": "entry",
+     "title": "Analysis / CAE Engineer I",
+     "years": "0-2"
+    },
+    {
+     "level": "mid",
+     "title": "CAE / Stress Engineer",
+     "years": "2-6"
+    },
+    {
+     "level": "senior",
+     "title": "Senior Analyst / Technical Specialist",
+     "years": "6-12"
+    },
+    {
+     "level": "lead",
+     "title": "Analysis Lead / Technical Fellow",
+     "years": "12+"
+    }
+   ],
+   "progression": "Intern -> Analysis Engineer -> CAE/Stress Engineer -> Senior Specialist -> Analysis Lead or Technical Fellow",
+   "related": [
+    "hardware.mechanical_design",
+    "hardware.test_reliability",
+    "data.data_science"
+   ],
+   "education": {
+    "typical": "Bachelor's in mechanical or aerospace engineering; master's is common and often preferred for analysis roles",
+    "certifications": [
+     "Vendor training (Ansys, Abaqus)",
+     "PE license in some aerospace/civil-adjacent roles"
+    ],
+    "pathways": [
+     "Research with a professor using FEA or CFD",
+     "Analysis role on a Formula SAE, rocketry or aero club",
+     "Master's thesis in computational mechanics"
+    ]
+   },
+   "new_grad_access": "low",
+   "work": {
+    "description": "You predict how a design will behave before it is built. You take the CAD model, simplify it, mesh it into thousands of small elements, apply loads, temperatures or airflow, and run finite element (FEA) or fluid (CFD) simulations in tools like Ansys or Abaqus. Then you check whether the answer is believable, compare it with hand calculations and test data, and tell design engineers where to add material, move a vent or change a part. In aerospace, stress engineers also write formal analysis reports that prove each part meets safety margins. The outcome is fewer prototype rounds and designs that do not fail.",
+    "responsibilities": [
+     "Set up and run FEA, thermal and CFD simulations",
+     "Check results with hand calculations and test correlation",
+     "Recommend design changes with clear evidence",
+     "Write analysis reports showing safety margins",
+     "Build reusable simulation methods and scripts",
+     "Work with test engineers to correlate models with measurements"
+    ],
+    "day_to_day": [
+     "Mesh a bracket in Ansys and refine the mesh until the peak stress stops changing",
+     "Run a drop simulation overnight and review the results in the morning",
+     "Compare predicted temperatures with thermocouple data from the lab",
+     "Write a Python script to run 20 design variants automatically",
+     "Show a design engineer a stress plot and explain why the corner fillet needs to be bigger"
+    ],
+    "weekly": [
+     "Design review where you present simulation results",
+     "Correlation review with test engineering",
+     "Queue large jobs on the computing cluster"
+    ],
+    "projects": [
+     "Prove a satellite bracket survives launch vibration",
+     "Find where heat builds up in a laptop and recommend vent changes",
+     "Optimize a part's shape to cut weight 20% with the same strength",
+     "Build a validated model that replaces a costly physical test"
+    ],
+    "problems_solved": [
+     "Expensive prototype rounds",
+     "Designs that fail tests late",
+     "Safety margins that must be proven on paper (aerospace)"
+    ],
+    "stakeholders": [
+     "Design engineers",
+     "Test engineers",
+     "Certification authorities (aerospace)",
+     "Program managers"
+    ],
+    "collaboration": "Mostly independent deep work, then short, high-stakes conversations where you defend results to design engineers and reviewers.",
+    "environment": "Desk-based on powerful workstations or computing clusters; more remote/hybrid-friendly than other hardware roles because the work is digital.",
+    "tools": [
+     "Ansys Mechanical / Fluent",
+     "Abaqus",
+     "Nastran / Patran",
+     "HyperMesh",
+     "COMSOL",
+     "STAR-CCM+",
+     "Python and MATLAB",
+     "High-performance computing clusters"
+    ],
+    "kpis": [
+     "Correlation between simulation and test",
+     "Prototype rounds avoided",
+     "Turnaround time on analysis requests",
+     "Accuracy of safety-margin calls"
+    ],
+    "strategic_vs_exec": "Analytical execution at entry level; seniors decide which methods to trust and become the go-to experts whose judgment shapes design decisions.",
+    "entry_vs_senior": "Juniors run assigned simulations and learn to judge results; seniors define methods, review others' models and own the hardest analysis calls."
+   },
+   "skills": [
+    {
+     "id": "finite_element_analysis",
+     "importance": 3,
+     "essential": true,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "FEA/CFD setup, meshing and interpretation are the job"
+    },
+    {
+     "id": "science_domain",
+     "importance": 3,
+     "essential": true,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Solid mechanics, heat transfer and fluids to know when a result is wrong"
+    },
+    {
+     "id": "quantitative_reasoning",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Hand calculations and sanity checks on every model"
+    },
+    {
+     "id": "cad",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Cleaning up and simplifying CAD geometry for meshing"
+    },
+    {
+     "id": "python",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Scripting batch runs and post-processing"
+    },
+    {
+     "id": "data_analysis",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Comparing simulation with test data"
+    },
+    {
+     "id": "writing",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Formal analysis reports, especially in aerospace"
+    },
+    {
+     "id": "presentation_building",
+     "importance": 1,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Turning results into a clear recommendation"
+    },
+    {
+     "id": "attention_to_detail",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Wrong units or boundary conditions give confident wrong answers"
+    }
+   ],
+   "differentiating_skills": [
+    "finite_element_analysis",
+    "science_domain",
+    "quantitative_reasoning"
+   ],
+   "motivations": {
+    "primary": [
+     "mastery",
+     "curiosity",
+     "problem_solving"
+    ],
+    "secondary": [
+     "data",
+     "ideas"
+    ],
+    "why_rewarding": "You become the expert who can see inside a design before it exists, and your call can save months of prototypes.",
+    "drawn_to": "People who loved the math and physics classes more than the shop, and like long stretches of focused work.",
+    "not_for": "People who want to build things with their hands, move fast or work with lots of people all day."
+   },
+   "dims": {
+    "collab": -1,
+    "structure": 0,
+    "mode": 2,
+    "level": 0,
+    "pace": -1,
+    "variability": -1,
+    "audience": -2,
+    "autonomy": 1,
+    "breadth": -2,
+    "horizon": -1,
+    "stability": -1,
+    "competition": -1,
+    "schedule": 1,
+    "location": 1,
+    "physical": -2
+   },
+   "experience": {
+    "stressors": [
+     "Defending results when they delay a design",
+     "Tight turnarounds before design freezes"
+    ],
+    "frustrations": [
+     "Bad input data or changing CAD",
+     "Waiting on long simulation runs",
+     "Results nobody checks against tests"
+    ],
+    "burnout_risk": "low",
+    "hours": "40-45; occasional pushes before design reviews",
+    "work_life": "Among the most predictable and flexible hardware roles; long runs can go overnight unattended.",
+    "loves": [
+     "Deep technical focus",
+     "Being the expert",
+     "Flexible, desk-based work"
+    ],
+    "dislikes": [
+     "Little hands-on building",
+     "Being seen as a service desk"
+    ]
+   },
+   "pay": {
+    "region": "US",
+    "currency": "USD",
+    "entry": {
+     "low": 75395,
+     "high": 105000
+    },
+    "mid": {
+     "low": null,
+     "high": null
+    },
+    "senior": {
+     "low": 153688,
+     "high": null
+    },
+    "median": 104110,
+    "median_basis": "BLS OOH May 2025 median for SOC 17-2141 Mechanical engineers ($104,110), the closest SOC; BLS does not publish a CAE/simulation figure.",
+    "confidence": "sourced",
+    "source_ids": [
+     "s1",
+     "s18",
+     "s19",
+     "s20"
+    ],
+    "structure": "Base salary plus annual bonus.",
+    "variability": "medium",
+    "factors": [
+     "Industry (aerospace and auto pay more)",
+     "Master's or PhD",
+     "CFD vs. structural specialty",
+     "Metro area"
+    ],
+    "geography": "Concentrated near aerospace and auto hubs (Seattle, Southern California, Detroit, Texas); remote/hybrid is more common than in other hardware roles.",
+    "notes": "Entry = Salary.com entry-level FEA analyst ($75,395, May 2026) to Payscale early-career Modeling and Simulation Analyst with FEA skills median ($105K); a band built from two different sources and two experience levels. Mid: no level-matched range confirmed. ZipRecruiter's CAE simulation engineer page shows an average of $123,399 (June 2026) across all levels; an earlier-reported $92,000-$146,500 'most earn' range could not be re-confirmed in fact-checking and was removed. Senior low = Salary.com FEA analyst with 8+ years ($153,688). Salary.com's overall FEA analyst average is $75,926 (May 2026); sources disagree a lot."
+   },
+   "outlook": {
+    "demand": "growing",
+    "projection": {
+     "pct": 11,
+     "period": "2025-2035",
+     "basis": "BLS SOC 17-2141 Mechanical engineers (closest SOC; not specific to simulation)",
+     "source_id": "s1"
+    },
+    "trends": [
+     "'Simulation-first' development to cut prototype rounds",
+     "More computing power makes bigger models routine",
+     "Digital twins of products and factories"
+    ],
+    "emerging": [
+     "AI surrogate models that approximate simulations in seconds",
+     "Simulation-driven generative design"
+    ],
+    "ai_exposure": "high",
+    "ai_notes": "AI surrogate models and automated meshing can speed up or replace many routine runs; the value shifts toward judging whether results are right, setting up hard problems and validating against tests.",
+    "stability": "Stable in aerospace and auto; the role is evolving as AI-accelerated simulation spreads.",
+    "advancement": "Technical specialist or fellow track; some move to simulation software companies as application engineers.",
+    "future_specializations": [
+     "AI-accelerated simulation",
+     "Digital twin engineering"
+    ]
+   },
+   "confidence": 0.5,
+   "missing": [
+    "pay.mid",
+    "pay.senior.high"
+   ],
+   "claims": [
+    {
+     "text": "Salary.com: FEA analyst average $75,926 (May 2026), ranging from about $75,395 at entry level to $153,688 with more than 8 years.",
+     "source_id": "s18",
+     "kind": "verified"
+    },
+    {
+     "text": "ZipRecruiter: CAE simulation engineer average pay $123,399 per year in the US as of June 19, 2026 (all levels).",
+     "source_id": "s19",
+     "kind": "verified"
+    },
+    {
+     "text": "Payscale: early-career Modeling and Simulation Analysts with FEA skills have a median around $105K.",
+     "source_id": "s20",
+     "kind": "verified"
+    },
+    {
+     "text": "Analysis roles often prefer a master's degree and are the least hands-on, most desk-based hardware specialty.",
+     "kind": "inference"
+    }
+   ]
+  },
+  {
+   "researched_at": "2026-12-06",
+   "id": "hardware.battery_energy",
+   "name": "Battery & energy hardware engineering",
+   "parent_field": "hardware",
+   "subcategory": "Climate and energy hardware",
+   "status": "established",
+   "summary": "You design and test the batteries and energy hardware behind electric cars, home batteries and grid storage, working out how cells heat up, wear out and stay safe when packed together.",
+   "titles": {
+    "entry": [
+     "Battery Engineer I",
+     "Battery Test Engineer",
+     "Battery Engineering Intern"
+    ],
+    "common": [
+     "Battery Engineer",
+     "Battery Systems Engineer",
+     "Cell Engineer"
+    ],
+    "alternative": [
+     "Pack Engineer",
+     "BMS Engineer",
+     "Energy Storage Engineer",
+     "Battery Validation Engineer",
+     "Thermal Systems Engineer (battery)"
+    ]
+   },
+   "industries": [
+    "Electric vehicles",
+    "Grid and home energy storage",
+    "Battery cell manufacturing",
+    "eVTOL and aerospace",
+    "Consumer electronics",
+    "E-bikes and micromobility"
+   ],
+   "employers": [
+    "Tesla",
+    "Rivian",
+    "General Motors",
+    "Panasonic Energy"
+   ],
+   "seniority": [
+    {
+     "level": "entry",
+     "title": "Battery Engineer I / Battery Test Engineer",
+     "years": "0-2"
+    },
+    {
+     "level": "mid",
+     "title": "Battery Engineer / Cell or Pack Engineer",
+     "years": "2-6"
+    },
+    {
+     "level": "senior",
+     "title": "Senior Battery Systems Engineer",
+     "years": "6-10"
+    },
+    {
+     "level": "lead",
+     "title": "Battery Engineering Lead / Manager",
+     "years": "10+"
+    }
+   ],
+   "progression": "Intern -> Battery Test/Engineer I -> Cell, Pack or BMS Engineer -> Senior -> Lead/Manager -> Director of Battery Engineering",
+   "related": [
+    "hardware.electrical_hardware",
+    "hardware.test_reliability",
+    "hardware.manufacturing",
+    "sustain.programs"
+   ],
+   "education": {
+    "typical": "Bachelor's in mechanical, electrical, chemical or materials engineering; master's or PhD common for cell chemistry roles",
+    "certifications": [],
+    "pathways": [
+     "Formula SAE Electric or solar car team battery work",
+     "Lab research in electrochemistry or materials",
+     "Internship at an EV or storage company"
+    ]
+   },
+   "new_grad_access": "medium",
+   "work": {
+    "description": "You make batteries that last, charge fast and do not catch fire. Cell engineers test and choose lithium-ion cells, cycling them thousands of times to see how capacity fades. Pack engineers design how hundreds of cells are connected, cooled and protected inside an enclosure. BMS engineers set the battery management system's limits and algorithms for charging and state of charge. Everyone spends time with test data from cyclers and thermal chambers and works through safety tests like overcharge and crush. The outcome is a battery pack that meets range, life, cost and safety targets.",
+    "responsibilities": [
+     "Characterize and select battery cells with cycling and thermal tests",
+     "Design pack layout, busbars, cooling and protection",
+     "Define BMS limits and validate state-of-charge and health estimates",
+     "Run safety and abuse testing and analyze results",
+     "Analyze large cycling datasets to predict battery life",
+     "Support the factory on cell and pack production quality"
+    ],
+    "day_to_day": [
+     "Set up 48 cells on a cycler for a 1,000-cycle fast-charge test",
+     "Plot capacity fade in Python and compare two cell suppliers",
+     "Review a thermal simulation to see if the hottest cell stays under 45°C during fast charging",
+     "Inspect a swollen cell from a failed test with the safety team",
+     "Update the BMS current limits after cold-weather test results"
+    ],
+    "weekly": [
+     "Test data review with cell, pack and BMS engineers",
+     "Supplier call with a cell maker",
+     "Safety review for upcoming abuse tests"
+    ],
+    "projects": [
+     "Qualify a new cell supplier",
+     "Design a cooling plate that lets the pack fast-charge without overheating",
+     "Build a model that predicts remaining battery life",
+     "Pass a pack through certification safety tests"
+    ],
+    "problems_solved": [
+     "Batteries that wear out too fast",
+     "Overheating and fire risk",
+     "Charging that is too slow",
+     "Pack cost per kWh"
+    ],
+    "stakeholders": [
+     "Vehicle or product engineering teams",
+     "Cell suppliers",
+     "Safety and certification teams",
+     "Manufacturing",
+     "Firmware/BMS software engineers"
+    ],
+    "collaboration": "Cross-disciplinary: chemistry, mechanical, electrical and software people all touch the battery, so you spend a lot of time aligning on test results and limits.",
+    "environment": "On site, split between desk analysis and labs with cyclers, chambers and safety bunkers; strict safety rules around high voltage and thermal runaway.",
+    "tools": [
+     "Battery cyclers (Arbin, Maccor)",
+     "Thermal chambers",
+     "Python and MATLAB for cycling data",
+     "Simulink for BMS models",
+     "CAD (CATIA, NX, SolidWorks) for pack design",
+     "Thermal and CFD simulation",
+     "CAN tools for BMS data"
+    ],
+    "kpis": [
+     "Energy density (Wh/kg)",
+     "Cycle life and capacity retention",
+     "Fast-charge time",
+     "Cost per kWh",
+     "Passing safety certification"
+    ],
+    "strategic_vs_exec": "Juniors mostly test and analyze; seniors choose chemistries and suppliers and set safety margins that shape the whole product.",
+    "entry_vs_senior": "Juniors run cycling and safety tests, analyze data and own small design pieces; seniors own pack architecture, supplier choices and safety sign-off."
+   },
+   "skills": [
+    {
+     "id": "battery_engineering",
+     "importance": 3,
+     "essential": true,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Knowing how cells age, heat and fail is the base of every decision"
+    },
+    {
+     "id": "science_domain",
+     "importance": 3,
+     "essential": true,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Electrochemistry and heat transfer"
+    },
+    {
+     "id": "electrical_systems",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "High-voltage pack wiring, busbars and safety"
+    },
+    {
+     "id": "hardware_test_engineering",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Cycling, thermal and abuse test plans"
+    },
+    {
+     "id": "data_analysis",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Making sense of thousands of cycling curves"
+    },
+    {
+     "id": "python",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Processing large cycler datasets"
+    },
+    {
+     "id": "safety_procedures",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "High-voltage and thermal-runaway safety"
+    },
+    {
+     "id": "cad",
+     "importance": 1,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Pack and module layout"
+    },
+    {
+     "id": "systems_thinking",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Trade-offs between range, cost, life and safety"
+    }
+   ],
+   "differentiating_skills": [
+    "battery_engineering",
+    "science_domain"
+   ],
+   "motivations": {
+    "primary": [
+     "social_impact",
+     "innovation",
+     "problem_solving"
+    ],
+    "secondary": [
+     "curiosity",
+     "tangible"
+    ],
+    "why_rewarding": "Your work directly helps cars, homes and the grid move off fossil fuels.",
+    "drawn_to": "People who like chemistry and physics, care about climate, and enjoy data-heavy experiments on real hardware.",
+    "not_for": "People uncomfortable with strict safety culture, long test cycles, or the ups and downs of a young, funding-driven industry."
+   },
+   "dims": {
+    "collab": 1,
+    "structure": 1,
+    "mode": 1,
+    "level": 0,
+    "pace": 1,
+    "variability": 1,
+    "audience": -1,
+    "autonomy": 0,
+    "breadth": 0,
+    "horizon": -1,
+    "stability": 1,
+    "competition": -1,
+    "schedule": 0,
+    "location": -2,
+    "physical": 1
+   },
+   "experience": {
+    "stressors": [
+     "Safety stakes (fires, recalls)",
+     "Program deadlines at EV and storage companies",
+     "Industry layoffs when EV demand or policy shifts"
+    ],
+    "frustrations": [
+     "Cycling tests that take months",
+     "Supplier variability"
+    ],
+    "burnout_risk": "medium",
+    "hours": "45-55; startups and launches run longer",
+    "work_life": "Varies widely: large automakers are steadier, battery and EV startups can be intense.",
+    "loves": [
+     "Climate impact",
+     "Cutting-edge technology",
+     "Mix of lab and analysis"
+    ],
+    "dislikes": [
+     "Industry volatility",
+     "Slow test cycles",
+     "Heavy safety paperwork"
+    ]
+   },
+   "pay": {
+    "region": "US",
+    "currency": "USD",
+    "entry": {
+     "low": null,
+     "high": null
+    },
+    "mid": {
+     "low": 111930,
+     "high": 185018
+    },
+    "senior": {
+     "low": null,
+     "high": null
+    },
+    "median": 135000,
+    "median_basis": "EV.Careers 2026 guide (updated June 2026): approximate median base for battery systems engineers ($135,000, typical range $95,000-$215,000, 'triangulated'); EV.Careers says its profiles for this title skew senior, so this median likely overstates pay for new grads. No BLS figure for battery engineers; the closest SOCs are 17-2141 and 17-2071.",
+    "confidence": "sourced",
+    "source_ids": [
+     "s21",
+     "s22",
+     "s23"
+    ],
+    "structure": "Base salary plus bonus; equity common at EV and storage startups and at Tesla/Rivian.",
+    "variability": "high",
+    "factors": [
+     "Cell chemistry vs. pack vs. BMS specialty",
+     "Startup vs. automaker",
+     "Advanced degree",
+     "Location near EV and battery hubs"
+    ],
+    "geography": "Clusters in California, Michigan, and new battery-factory states in the Southeast and Midwest (Georgia, Tennessee, Kentucky, Ohio).",
+    "notes": "Mid = Glassdoor 25th-75th percentile total pay for battery engineers ($111,930-$185,018, average $142,904) as reported by Refonte Learning; we could not reach Glassdoor directly. ZipRecruiter average $115,418 (June 2026). Salary.com shows a much lower $69,465-$87,174 band, so sources disagree a lot. No entry-level-specific figure found. EV.Careers itself is a recruiting site whose figures blend its candidate database with public data; its broader battery engineer guide puts the average near $115K, close to ZipRecruiter."
+   },
+   "outlook": {
+    "demand": "mixed",
+    "projection": null,
+    "trends": [
+     "EV adoption and grid storage build-out drive hiring",
+     "New US battery factories",
+     "Policy and EV demand swings cause hiring freezes and layoffs at some companies"
+    ],
+    "emerging": [
+     "Sodium-ion and solid-state batteries",
+     "Battery recycling and second-life",
+     "Grid-scale long-duration storage"
+    ],
+    "ai_exposure": "medium",
+    "ai_notes": "Machine learning is used to predict battery life from early cycling data and to speed up materials discovery; lab testing and safety judgment remain human-led.",
+    "stability": "Volatile: long-term growth with climate and electrification, but sensitive to EV demand and policy changes.",
+    "advancement": "Specialize (cell, pack, BMS) toward lead/architect roles, or move into program management at EV and storage companies.",
+    "future_specializations": [
+     "Solid-state battery engineering",
+     "Battery recycling engineering",
+     "Battery data science"
+    ]
+   },
+   "confidence": 0.45,
+   "missing": [
+    "pay.entry",
+    "pay.senior",
+    "outlook.projection"
+   ],
+   "claims": [
+    {
+     "text": "Glassdoor (via Refonte Learning, 2026): battery engineer average total pay $142,904, 25th-75th percentile $111,930-$185,018.",
+     "source_id": "s22",
+     "kind": "verified"
+    },
+    {
+     "text": "ZipRecruiter: average yearly pay for battery engineers in the US was $115,418 as of June 2026.",
+     "source_id": "s21",
+     "kind": "verified"
+    },
+    {
+     "text": "EV.Careers 2026: battery systems engineer median base about $135,000, typical range $95,000-$215,000; the site notes its profiles for this title skew toward senior engineers.",
+     "source_id": "s23",
+     "kind": "verified"
+    },
+    {
+     "text": "Battery engineering divides into cell, pack and BMS work.",
+     "source_id": "s22",
+     "kind": "common_pattern"
+    },
+    {
+     "text": "Demand is judged 'mixed' because the industry grows long-term but hiring swings with EV demand and policy.",
+     "kind": "inference"
+    }
+   ]
+  }
+ ],
+ "clusters": [
+  {
+   "id": "hardware.c1",
+   "name": "Design, predict or test the same part?",
+   "members": [
+    "hardware.mechanical_design",
+    "hardware.simulation_cae",
+    "hardware.test_reliability"
+   ],
+   "common": "All three are mechanical engineering jobs on the same product team, use CAD-based models of the same parts and are judged on whether the product survives real use; students usually call all of them 'mechanical engineer'.",
+   "differences": [
+    {
+     "id": "hardware.mechanical_design",
+     "distinct": "Creates the part and owns the drawing; judged on whether it works, fits and can be made",
+     "responsibilities": "CAD, drawings, tolerances, prototypes, supplier handoff",
+     "skills": [
+      "cad",
+      "gdt_tolerance_analysis",
+      "design_for_manufacturing"
+     ],
+     "motivations": [
+      "building",
+      "creativity"
+     ],
+     "preferences": "Balanced desk/lab, more creative (mode 0), more cross-team coordination"
+    },
+    {
+     "id": "hardware.simulation_cae",
+     "distinct": "Predicts behavior on the computer before parts exist; judged on whether the model matches reality",
+     "responsibilities": "FEA/CFD setup, correlation, analysis reports",
+     "skills": [
+      "finite_element_analysis",
+      "science_domain",
+      "quantitative_reasoning"
+     ],
+     "motivations": [
+      "mastery",
+      "curiosity"
+     ],
+     "preferences": "Most desk-bound and independent, most remote-friendly, deliberate pace"
+    },
+    {
+     "id": "hardware.test_reliability",
+     "distinct": "Breaks real parts on purpose and explains why they failed; judged on catching problems before customers do",
+     "responsibilities": "Test plans, fixtures, environmental and life testing, failure analysis",
+     "skills": [
+      "hardware_test_engineering",
+      "root_cause",
+      "statistics"
+     ],
+     "motivations": [
+      "problem_solving",
+      "curiosity"
+     ],
+     "preferences": "Most hands-on lab time, structured procedures, on site"
+    }
+   ],
+   "question_ids": [
+    "hardware.q1",
+    "hardware.q5",
+    "hardware.q6"
+   ],
+   "fit_patterns": [
+    {
+     "id": "hardware.mechanical_design",
+     "pattern": "Picks redesigning in CAD (q1a), the waterproof housing (q5d) and making new parts by Friday (q6b)"
+    },
+    {
+     "id": "hardware.simulation_cae",
+     "pattern": "Picks the drop simulation (q1b), the desk-heavy day (q4a) and re-running the analysis (q6c)"
+    },
+    {
+     "id": "hardware.test_reliability",
+     "pattern": "Picks the drop rig (q1c), tearing down failed units (q3b) and explaining the failure (q6a)"
+    }
+   ]
+  },
+  {
+   "id": "hardware.c2",
+   "name": "Electronics, robots or batteries?",
+   "members": [
+    "hardware.electrical_hardware",
+    "hardware.robotics_mechatronics",
+    "hardware.battery_energy"
+   ],
+   "common": "All three mix electrical and mechanical work on systems with power, sensors and software, and students from EE, ME and robotics clubs apply to all of them.",
+   "differences": [
+    {
+     "id": "hardware.electrical_hardware",
+     "distinct": "Goes deep on circuit boards: schematics, layout and bench debugging",
+     "responsibilities": "Component choice, PCB design, bring-up, EMC",
+     "skills": [
+      "pcb_design",
+      "electronics"
+     ],
+     "motivations": [
+      "mastery",
+      "problem_solving"
+     ],
+     "preferences": "Specialist, behind the scenes, desk plus bench"
+    },
+    {
+     "id": "hardware.robotics_mechatronics",
+     "distinct": "Integrates mechanics, motors, sensors and code into a machine that moves; the generalist of the three",
+     "responsibilities": "Mechanisms, control tuning, integration testing, deployment",
+     "skills": [
+      "control_systems",
+      "systems_thinking",
+      "python"
+     ],
+     "motivations": [
+      "building",
+      "innovation"
+     ],
+     "preferences": "Generalist, most variable days, hands-on, field travel possible"
+    },
+    {
+     "id": "hardware.battery_energy",
+     "distinct": "Focuses on energy storage: how cells age, heat and stay safe in packs",
+     "responsibilities": "Cell testing, pack design, BMS limits, safety testing",
+     "skills": [
+      "battery_engineering",
+      "science_domain"
+     ],
+     "motivations": [
+      "social_impact",
+      "innovation"
+     ],
+     "preferences": "Data-heavy lab work, strict safety culture, climate-driven industry"
+    }
+   ],
+   "question_ids": [
+    "hardware.q2",
+    "hardware.q4",
+    "hardware.q5",
+    "hardware.q6"
+   ],
+   "fit_patterns": [
+    {
+     "id": "hardware.electrical_hardware",
+     "pattern": "Picks the board that powered on (q2b), the oscilloscope day (q4b) and rewiring the electronics (q6d)"
+    },
+    {
+     "id": "hardware.robotics_mechatronics",
+     "pattern": "Picks the robot arm (q2a), automated inspection (q3d) and the warehouse robot (q5b)"
+    },
+    {
+     "id": "hardware.battery_energy",
+     "pattern": "Picks the battery pack (q2c), the cell-testing day (q4d) and the fast-charge problem (q5a)"
+    }
+   ]
+  },
+  {
+   "id": "hardware.c3",
+   "name": "Design office or factory floor?",
+   "members": [
+    "hardware.mechanical_design",
+    "hardware.manufacturing"
+   ],
+   "common": "Both are often hired from the same mechanical engineering class, both use CAD and DFM, and many internship postings list them side by side.",
+   "differences": [
+    {
+     "id": "hardware.mechanical_design",
+     "distinct": "Decides what the part is; works months ahead of production",
+     "responsibilities": "CAD, drawings, prototypes",
+     "skills": [
+      "cad",
+      "gdt_tolerance_analysis"
+     ],
+     "motivations": [
+      "building",
+      "creativity"
+     ],
+     "preferences": "Longer horizon, more desk time"
+    },
+    {
+     "id": "hardware.manufacturing",
+     "distinct": "Decides how it gets built every day; fixes today's line problems",
+     "responsibilities": "Line processes, fixtures, yield, root cause",
+     "skills": [
+      "process_improvement",
+      "root_cause",
+      "quality_control"
+     ],
+     "motivations": [
+      "tangible",
+      "achievement"
+     ],
+     "preferences": "Fast pace, short horizon, most people-facing, on the floor"
+    }
+   ],
+   "question_ids": [
+    "hardware.q1",
+    "hardware.q3",
+    "hardware.q4"
+   ],
+   "fit_patterns": [
+    {
+     "id": "hardware.mechanical_design",
+     "pattern": "Prefers fixing the drawing (q3c) and redesigning in CAD (q1a)"
+    },
+    {
+     "id": "hardware.manufacturing",
+     "pattern": "Prefers walking the line (q3a, q1d) and the factory-floor day (q4c)"
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "hardware.q1",
+   "stage": "refine",
+   "prompt": "Your team's new handheld device keeps cracking when dropped, and the next prototype build is in two days. Which part of the fix do you grab?",
+   "choices": [
+    {
+     "id": "a",
+     "label": "Redesign the housing in CAD: add ribs, thicken the walls, update the drawing",
+     "effects": {
+      "hardware.mechanical_design": 3,
+      "hardware.simulation_cae": 1,
+      "hardware.electrical_hardware": -1
+     },
+     "dims": {
+      "physical": 0
+     },
+     "motivations": [
+      "building"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "Run a drop simulation on the computer to see exactly where stress peaks before anyone makes a new part",
+     "effects": {
+      "hardware.simulation_cae": 3,
+      "hardware.mechanical_design": 1,
+      "hardware.manufacturing": -1
+     },
+     "dims": {
+      "physical": -2,
+      "mode": 2
+     },
+     "motivations": [
+      "mastery"
+     ]
+    },
+    {
+     "id": "c",
+     "label": "Build a drop rig, drop 30 units, film them in slow motion and log where each one breaks",
+     "effects": {
+      "hardware.test_reliability": 3,
+      "hardware.simulation_cae": -1
+     },
+     "dims": {
+      "physical": 2
+     },
+     "motivations": [
+      "curiosity"
+     ]
+    },
+    {
+     "id": "d",
+     "label": "Go to the assembly line and check whether the cracks come from how parts are molded and screwed together",
+     "effects": {
+      "hardware.manufacturing": 3,
+      "hardware.test_reliability": 1,
+      "hardware.simulation_cae": -1
+     },
+     "dims": {
+      "collab": 2
+     },
+     "motivations": [
+      "tangible"
+     ]
+    }
+   ],
+   "differentiates": [
+    "hardware.mechanical_design",
+    "hardware.simulation_cae",
+    "hardware.test_reliability",
+    "hardware.manufacturing"
+   ],
+   "dimensions": [
+    "physical",
+    "mode",
+    "collab"
+   ],
+   "follow_up": {
+    "b": [
+     "hardware.q6"
+    ]
+   },
+   "why": "Separates the four roles that all touch the same mechanical problem: design it, predict it, test it, or build it."
+  },
+  {
+   "id": "hardware.q2",
+   "stage": "refine",
+   "prompt": "Which internship project would you be proudest to show at the end of the summer?",
+   "choices": [
+    {
+     "id": "a",
+     "label": "A robot arm that picks parts out of a bin using a camera and code you wrote",
+     "effects": {
+      "hardware.robotics_mechatronics": 3,
+      "hardware.electrical_hardware": 1
+     },
+     "dims": {
+      "breadth": 1
+     },
+     "motivations": [
+      "innovation"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "A circuit board you laid out yourself that powered on the first time",
+     "effects": {
+      "hardware.electrical_hardware": 3,
+      "hardware.robotics_mechatronics": 1,
+      "hardware.simulation_cae": -1
+     },
+     "dims": {
+      "breadth": -1
+     },
+     "motivations": [
+      "mastery"
+     ]
+    },
+    {
+     "id": "c",
+     "label": "A battery pack prototype that stayed under 45°C during a fast-charge test",
+     "effects": {
+      "hardware.battery_energy": 3
+     },
+     "motivations": [
+      "social_impact"
+     ]
+    },
+    {
+     "id": "d",
+     "label": "A cheaper bracket design that saved $0.40 a unit across 2 million units",
+     "effects": {
+      "hardware.mechanical_design": 2,
+      "hardware.manufacturing": 2,
+      "hardware.robotics_mechatronics": -1
+     },
+     "dims": {
+      "mode": 1
+     },
+     "motivations": [
+      "achievement"
+     ]
+    }
+   ],
+   "differentiates": [
+    "hardware.robotics_mechatronics",
+    "hardware.electrical_hardware",
+    "hardware.battery_energy",
+    "hardware.mechanical_design",
+    "hardware.manufacturing"
+   ],
+   "dimensions": [
+    "breadth"
+   ],
+   "follow_up": {
+    "a": [
+     "hardware.q5"
+    ]
+   },
+   "why": "Points to the kind of hardware you want to own: moving systems, electronics, energy storage, or cost-efficient parts."
+  },
+  {
+   "id": "hardware.q3",
+   "stage": "refine",
+   "prompt": "A line builds 1,000 units a day and 6% fail the final test. You are asked to help. Where do you start?",
+   "choices": [
+    {
+     "id": "a",
+     "label": "Spend a shift at the line, timing each station and watching how operators build it",
+     "effects": {
+      "hardware.manufacturing": 3,
+      "hardware.simulation_cae": -2
+     },
+     "dims": {
+      "audience": 1,
+      "physical": 1
+     },
+     "motivations": [
+      "people"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "Pull the failed units and take them apart to find exactly what broke",
+     "effects": {
+      "hardware.test_reliability": 3,
+      "hardware.electrical_hardware": 1
+     },
+     "dims": {
+      "physical": 1
+     },
+     "motivations": [
+      "curiosity"
+     ]
+    },
+    {
+     "id": "c",
+     "label": "Check whether the parts, at their worst-case sizes, can even fit together, and fix the drawing if not",
+     "effects": {
+      "hardware.mechanical_design": 3,
+      "hardware.simulation_cae": 1
+     },
+     "dims": {
+      "mode": 1
+     },
+     "motivations": [
+      "problem_solving"
+     ]
+    },
+    {
+     "id": "d",
+     "label": "Set up a camera and robot to inspect every unit automatically so nobody has to",
+     "effects": {
+      "hardware.robotics_mechatronics": 3,
+      "hardware.manufacturing": 1
+     },
+     "motivations": [
+      "innovation"
+     ]
+    }
+   ],
+   "differentiates": [
+    "hardware.manufacturing",
+    "hardware.test_reliability",
+    "hardware.mechanical_design",
+    "hardware.robotics_mechatronics"
+   ],
+   "dimensions": [
+    "audience",
+    "physical"
+   ],
+   "why": "Same factory problem, four different instincts: process, failure analysis, design, or automation."
+  },
+  {
+   "id": "hardware.q4",
+   "stage": "refine",
+   "prompt": "It's a normal Tuesday at your first job. Which day sounds best?",
+   "choices": [
+    {
+     "id": "a",
+     "label": "Eight hours at your desk with headphones on, running a heat-flow model and checking the answer makes sense",
+     "effects": {
+      "hardware.simulation_cae": 3,
+      "hardware.electrical_hardware": 1,
+      "hardware.manufacturing": -2
+     },
+     "dims": {
+      "physical": -2,
+      "collab": -1
+     },
+     "motivations": [
+      "mastery"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "Half the day at a lab bench probing a circuit board with an oscilloscope, half updating the schematic",
+     "effects": {
+      "hardware.electrical_hardware": 3,
+      "hardware.battery_energy": 1
+     },
+     "dims": {
+      "physical": 0
+     },
+     "motivations": [
+      "problem_solving"
+     ]
+    },
+    {
+     "id": "c",
+     "label": "Most of the day on the factory floor in safety glasses, talking with operators, techs and suppliers",
+     "effects": {
+      "hardware.manufacturing": 3,
+      "hardware.robotics_mechatronics": 1,
+      "hardware.simulation_cae": -2
+     },
+     "dims": {
+      "collab": 2,
+      "physical": 1
+     },
+     "motivations": [
+      "people"
+     ]
+    },
+    {
+     "id": "d",
+     "label": "In a lab running charge tests on battery cells in a heat chamber, then plotting how fast they wear out",
+     "effects": {
+      "hardware.battery_energy": 3,
+      "hardware.test_reliability": 1,
+      "hardware.mechanical_design": -1
+     },
+     "dims": {
+      "mode": 1
+     },
+     "motivations": [
+      "data"
+     ]
+    }
+   ],
+   "differentiates": [
+    "hardware.simulation_cae",
+    "hardware.electrical_hardware",
+    "hardware.manufacturing",
+    "hardware.battery_energy"
+   ],
+   "dimensions": [
+    "physical",
+    "collab"
+   ],
+   "why": "Tests how much desk vs. bench vs. floor time a student actually wants."
+  },
+  {
+   "id": "hardware.q5",
+   "stage": "refine",
+   "prompt": "You get to spend a whole year on one problem. Which one do you pick?",
+   "choices": [
+    {
+     "id": "a",
+     "label": "Making a battery pack charge in 15 minutes without overheating or wearing out",
+     "effects": {
+      "hardware.battery_energy": 3,
+      "hardware.electrical_hardware": 1
+     },
+     "motivations": [
+      "social_impact"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "Getting a warehouse robot to drive and grab boxes reliably for 20 hours a day",
+     "effects": {
+      "hardware.robotics_mechatronics": 3,
+      "hardware.test_reliability": 1
+     },
+     "motivations": [
+      "innovation"
+     ]
+    },
+    {
+     "id": "c",
+     "label": "Proving a new e-bike frame will survive 10 years of potholes before it is ever built",
+     "effects": {
+      "hardware.simulation_cae": 2,
+      "hardware.test_reliability": 2,
+      "hardware.robotics_mechatronics": -1
+     },
+     "dims": {
+      "mode": 2
+     },
+     "motivations": [
+      "curiosity"
+     ]
+    },
+    {
+     "id": "d",
+     "label": "Designing a sleek, waterproof housing for a home device people will touch every day",
+     "effects": {
+      "hardware.mechanical_design": 3,
+      "hardware.battery_energy": -1
+     },
+     "dims": {
+      "mode": -1
+     },
+     "motivations": [
+      "creativity"
+     ]
+    },
+    {
+     "id": "e",
+     "label": "Cutting the cost to build a heat pump by 20% by changing how the factory puts it together",
+     "effects": {
+      "hardware.manufacturing": 3,
+      "hardware.mechanical_design": 1
+     },
+     "motivations": [
+      "achievement"
+     ]
+    }
+   ],
+   "differentiates": [
+    "hardware.battery_energy",
+    "hardware.robotics_mechatronics",
+    "hardware.simulation_cae",
+    "hardware.test_reliability",
+    "hardware.mechanical_design",
+    "hardware.manufacturing"
+   ],
+   "dimensions": [
+    "mode"
+   ],
+   "why": "Long-horizon problem choice shows which outcome a student cares about: energy, autonomy, durability, product feel or cost."
+  },
+  {
+   "id": "hardware.q6",
+   "stage": "refine",
+   "prompt": "A prototype fails a test the day before a big review. What do you want to be responsible for?",
+   "choices": [
+    {
+     "id": "a",
+     "label": "Explaining exactly why it failed and writing it up so it never happens again",
+     "effects": {
+      "hardware.test_reliability": 3,
+      "hardware.robotics_mechatronics": -1
+     },
+     "dims": {
+      "mode": 2
+     },
+     "motivations": [
+      "curiosity"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "Coming up with a design change and getting new parts made by Friday",
+     "effects": {
+      "hardware.mechanical_design": 2,
+      "hardware.robotics_mechatronics": 1,
+      "hardware.electrical_hardware": 1,
+      "hardware.simulation_cae": -1
+     },
+     "dims": {
+      "pace": 2,
+      "level": 1
+     },
+     "motivations": [
+      "building"
+     ]
+    },
+    {
+     "id": "c",
+     "label": "Re-running the analysis to show whether it would really fail in use or the test was just too harsh",
+     "effects": {
+      "hardware.simulation_cae": 3,
+      "hardware.test_reliability": 1,
+      "hardware.manufacturing": -1
+     },
+     "dims": {
+      "physical": -1
+     },
+     "motivations": [
+      "mastery"
+     ]
+    },
+    {
+     "id": "d",
+     "label": "Rewiring and reflashing the electronics to rule them out as the cause",
+     "effects": {
+      "hardware.electrical_hardware": 2,
+      "hardware.robotics_mechatronics": 2
+     },
+     "dims": {
+      "breadth": 1
+     },
+     "motivations": [
+      "problem_solving"
+     ]
+    },
+    {
+     "id": "e",
+     "label": "Checking the voltage and temperature logs to see if the battery sagged or overheated during the test",
+     "effects": {
+      "hardware.battery_energy": 2,
+      "hardware.electrical_hardware": 1
+     },
+     "motivations": [
+      "data"
+     ]
+    }
+   ],
+   "differentiates": [
+    "hardware.test_reliability",
+    "hardware.mechanical_design",
+    "hardware.simulation_cae",
+    "hardware.electrical_hardware",
+    "hardware.robotics_mechatronics",
+    "hardware.battery_energy"
+   ],
+   "dimensions": [
+    "mode",
+    "pace"
+   ],
+   "why": "Under pressure, which job do you reach for: explain, redesign, re-analyze, or debug the electronics or power."
+  }
+ ],
+ "new_skills": [
+  {
+   "id": "gdt_tolerance_analysis",
+   "name": "GD&T and tolerance analysis",
+   "category": "technical",
+   "definition": "Specifying how much each dimension of a part may vary (geometric dimensioning and tolerancing) and adding up worst-case or statistical variation across an assembly (tolerance stack-ups) so parts always fit and work"
+  },
+  {
+   "id": "design_for_manufacturing",
+   "name": "Design for manufacturing and assembly (DFM/DFA)",
+   "category": "technical",
+   "definition": "Shaping a part and choosing its process (injection molding, CNC machining, sheet metal, casting) so it can be made and assembled cheaply, consistently and at volume"
+  },
+  {
+   "id": "finite_element_analysis",
+   "name": "Engineering simulation (FEA/CFD)",
+   "category": "technical",
+   "definition": "Building computer models that predict stress, vibration, heat flow or fluid flow in a design (finite element analysis, computational fluid dynamics) with tools like Ansys or Abaqus, and checking the results against tests"
+  },
+  {
+   "id": "pcb_design",
+   "name": "Circuit and PCB design",
+   "category": "technical",
+   "definition": "Drawing circuit schematics, picking components and laying out printed circuit boards in tools like Altium or KiCad, then bringing up and debugging the first boards"
+  },
+  {
+   "id": "control_systems",
+   "name": "Control systems",
+   "category": "technical",
+   "definition": "Designing feedback loops, motion control and kinematics so motors, actuators and robots move where and how they should"
+  },
+  {
+   "id": "hardware_test_engineering",
+   "name": "Hardware test engineering",
+   "category": "technical",
+   "definition": "Writing test plans, building fixtures and data-acquisition setups, and running physical tests (drop, vibration, thermal, life cycling) to prove or break a design"
+  },
+  {
+   "id": "battery_engineering",
+   "name": "Battery engineering",
+   "category": "technical",
+   "definition": "How lithium-ion and other cells age, heat and fail, and how they are combined into modules and packs with a battery management system and thermal management"
+  }
+ ],
+ "sources": [
+  {
+   "id": "s1",
+   "title": "Mechanical Engineers (Occupational Outlook Handbook)",
+   "publisher": "U.S. Bureau of Labor Statistics",
+   "url": "https://www.bls.gov/ooh/architecture-and-engineering/mechanical-engineers.htm",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "government"
+  },
+  {
+   "id": "s2",
+   "title": "Electrical and Electronics Engineers (Occupational Outlook Handbook)",
+   "publisher": "U.S. Bureau of Labor Statistics",
+   "url": "https://www.bls.gov/ooh/architecture-and-engineering/electrical-and-electronics-engineers.htm",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "government"
+  },
+  {
+   "id": "s3",
+   "title": "Industrial Engineers (Occupational Outlook Handbook)",
+   "publisher": "U.S. Bureau of Labor Statistics",
+   "url": "https://www.bls.gov/ooh/architecture-and-engineering/industrial-engineers.htm",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "government"
+  },
+  {
+   "id": "s4",
+   "title": "Force, mass, mechanisms, and vectors: employment projections and wages in engineering (The Economics Daily)",
+   "publisher": "U.S. Bureau of Labor Statistics",
+   "url": "https://www.bls.gov/opub/ted/2026/force-mass-mechanisms-and-vectors-employment-projections-and-wages-in-engineering.htm",
+   "accessed": "2026-12-06",
+   "published": "2026-03",
+   "scope": "US",
+   "type": "government"
+  },
+  {
+   "id": "s5",
+   "title": "Computer Hardware Engineers (Occupational Outlook Handbook)",
+   "publisher": "U.S. Bureau of Labor Statistics",
+   "url": "https://www.bls.gov/ooh/architecture-and-engineering/computer-hardware-engineers.htm",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "government"
+  },
+  {
+   "id": "s6",
+   "title": "Average Robotics Engineer Salary",
+   "publisher": "Payscale",
+   "url": "https://www.payscale.com/research/US/Job=Robotics_Engineer/Salary",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s7",
+   "title": "Average Entry-Level Robotics Engineer Salary",
+   "publisher": "Payscale",
+   "url": "https://www.payscale.com/research/US/Job=Robotics_Engineer/Salary/1ad62c29/Entry-Level",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s8",
+   "title": "Average Experienced Robotics Engineer Salary",
+   "publisher": "Payscale",
+   "url": "https://www.payscale.com/research/US/Job=Robotics_Engineer/Salary/0b9cf15b/Experienced",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s9",
+   "title": "Robotics Engineer salaries in the United States",
+   "publisher": "Indeed",
+   "url": "https://www.indeed.com/salaries/robotics-engineer-Salaries",
+   "accessed": "2026-12-06",
+   "published": "2026-10",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s10",
+   "title": "Average Entry-Level Manufacturing Engineer Salary",
+   "publisher": "Payscale",
+   "url": "https://www.payscale.com/research/US/Job=Manufacturing_Engineer/Salary/1413cbbb/Entry-Level",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s11",
+   "title": "Average Early-Career Manufacturing Engineer Salary",
+   "publisher": "Payscale",
+   "url": "https://www.payscale.com/research/US/Job=Manufacturing_Engineer/Salary/1413cbbb/Early-Career",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s12",
+   "title": "Manufacturing Engineer salaries in the United States",
+   "publisher": "Indeed",
+   "url": "https://www.indeed.com/salaries/Manufacturing-Engineer-Salaries",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s13",
+   "title": "Average Entry-Level Mechanical Design Engineer with Design Skills Salary",
+   "publisher": "Payscale",
+   "url": "https://www.payscale.com/research/US/Job=Mechanical_Design_Engineer/Salary/2b73069c/Entry-Level-Design",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s14",
+   "title": "Average Early-Career Mechanical Design Engineer Salary",
+   "publisher": "Payscale",
+   "url": "https://www.payscale.com/research/US/Job=Mechanical_Design_Engineer/Salary/2b114bb2/Early-Career",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s15",
+   "title": "Average Entry-Level Reliability Engineer Salary",
+   "publisher": "Payscale",
+   "url": "https://www.payscale.com/research/US/Job=Reliability_Engineer/Salary/34ce7499/Entry-Level",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s16",
+   "title": "Entry Reliability Engineer Salary in the United States",
+   "publisher": "Salary.com",
+   "url": "https://www.salary.com/research/salary/alternate/entry-reliability-engineer-salary",
+   "accessed": "2026-12-06",
+   "published": "2026-05",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s17",
+   "title": "Reliability Engineer salaries in the United States",
+   "publisher": "Indeed",
+   "url": "https://www.indeed.com/salaries/reliability-engineer-Salaries",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s18",
+   "title": "FEA Analyst Salary in the United States",
+   "publisher": "Salary.com",
+   "url": "https://www.salary.com/research/salary/recruiting/fea-analyst-salary",
+   "accessed": "2026-12-06",
+   "published": "2026-05",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s19",
+   "title": "CAE Simulation Engineer jobs and pay",
+   "publisher": "ZipRecruiter",
+   "url": "https://www.ziprecruiter.com/Jobs/Cae-Simulation-Engineer",
+   "accessed": "2026-12-06",
+   "published": "2026-06",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s20",
+   "title": "Average Early-Career Modeling and Simulation Analyst with Finite Element Analysis (FEA) Skills Salary",
+   "publisher": "Payscale",
+   "url": "https://www.payscale.com/research/US/Job=Modeling_and_Simulation_Analyst/Salary/73ee0857/Early-Career-Finite-Element-Analysis-FEA",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s21",
+   "title": "Battery Engineer jobs and pay",
+   "publisher": "ZipRecruiter",
+   "url": "https://www.ziprecruiter.com/Jobs/Battery-Engineer",
+   "accessed": "2026-12-06",
+   "published": "2026-06",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s22",
+   "title": "Battery engineer salary: cell, pack and BMS",
+   "publisher": "Refonte Learning",
+   "url": "https://www.refontelearning.com/blog/battery-engineer-salary-cell-pack-bms",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "publication"
+  },
+  {
+   "id": "s23",
+   "title": "Battery Systems Engineer Salary Guide 2026",
+   "publisher": "EV.Careers",
+   "url": "https://ev.careers/salaries/battery-systems-engineer-salary-guide",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s24",
+   "title": "Average Entry-Level Hardware Engineer Salary",
+   "publisher": "Payscale",
+   "url": "https://www.payscale.com/research/US/Job=Hardware_Engineer/Salary/b9d38379/Entry-Level",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s25",
+   "title": "Electronic Hardware Engineer Salary in the United States",
+   "publisher": "Salary.com",
+   "url": "https://www.salary.com/research/salary/recruiting/electronic-hardware-engineer-salary",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s26",
+   "title": "Average Mechanical Engineering Intern Hourly Pay",
+   "publisher": "Payscale",
+   "url": "https://www.payscale.com/research/US/Job=Mechanical_Engineering_Intern/Hourly_Rate",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s27",
+   "title": "Product Design Engineer (job posting)",
+   "publisher": "Apple",
+   "url": "https://jobs.apple.com/en-eg/details/200528933/product-design-engineer?team=HRDWR",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "employer_posting"
+  },
+  {
+   "id": "s28",
+   "title": "Manufacturing Process Engineer - Electromechanical Assembly (job posting)",
+   "publisher": "Supply Chain Resources Group",
+   "url": "https://careers-page.com/supply-chain-resources-group/job/Y6579649",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "employer_posting"
+  },
+  {
+   "id": "s29",
+   "title": "Product Design Engineer (job posting)",
+   "publisher": "Dice",
+   "url": "https://www.dice.com/job-detail/6712d100-7732-401c-991e-398f3abe3255",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "employer_posting"
+  }
+ ]
+}

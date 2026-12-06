@@ -1,0 +1,3401 @@
+{
+  "schema": 1,
+  "field_id": "health",
+  "field_title": "Healthcare & public health",
+  "family": "Healthcare & public health",
+  "is_new_family": false,
+  "researched_at": "2026-12-06",
+  "researcher_notes": "Split by what the person does all week, not by job title: finding causes in data and case interviews (epidemiology, SOC 19-1041), teaching and running prevention programs (health education, SOC 21-1091), running clinics and departments (healthcare administration, SOC 11-9111), running clinical studies with patients (clinical research coordination, O*NET 11-9121.01), turning claims and EHR data into quality measures (healthcare data and quality analytics), and planning for emergencies (public health emergency preparedness). Community health workers (SOC 21-1094) are already a full profile at program.community_health_outreach, so they are linked, not duplicated; program evaluation is linked to program.monitoring_evaluation. Clinical research coordinator and clinical research associate are one track (coordinator at the site, associate monitoring for the sponsor), with CRA pay used for the mid and senior ranges. HEDIS analyst, population health analyst and Epic report writer were merged into one analytics profile because the day-to-day (SQL against claims or EHR data, measure specs, dashboards) is the same. Administrative fellows are folded into healthcare administration as the entry route. Emergency preparedness was kept separate from epidemiology because postings describe plan-writing, exercises and partner coordination, not analysis; its pay is from three county postings and is marked estimated. No emerging specialization was added: searches did not show a distinct new job family. BLS published May 2025 wages and 2025-2035 projections; the health education median is the 2025 BLS figure ($64,070), corrected in fact-check from the May 2024 figure ($63,000).",
+  "specializations": [
+    {
+      "id": "health.epidemiology",
+      "name": "Epidemiology and disease surveillance",
+      "parent_field": "health",
+      "subcategory": "Public health data, outbreaks and disease tracking",
+      "status": "established",
+      "summary": "You track who is getting sick, where and why, using case reports and data, then tell health officials what is spreading and what to do about it.",
+      "titles": {
+        "entry": [
+          "Epidemiology Intern",
+          "Surveillance Assistant",
+          "Associate Epidemiologist",
+          "Epidemiologist I"
+        ],
+        "common": [
+          "Epidemiologist",
+          "Surveillance Epidemiologist",
+          "Infectious Disease Epidemiologist"
+        ],
+        "alternative": [
+          "Disease Investigator",
+          "Epidemiology Specialist",
+          "Research Epidemiologist",
+          "Infection Preventionist (hospital, often a nurse)",
+          "Public Health Analyst (surveillance)"
+        ]
+      },
+      "industries": [
+        "State and local health departments",
+        "Federal public health agencies",
+        "Hospitals and health systems",
+        "Universities",
+        "Pharmaceutical and health research"
+      ],
+      "employers": [
+        "Centers for Disease Control and Prevention",
+        "State departments of health (e.g., Tennessee Department of Health)",
+        "County health departments",
+        "Academic medical centers"
+      ],
+      "seniority": [
+        {
+          "level": "entry",
+          "title": "Epidemiologist I / Associate Epidemiologist",
+          "years": "0-2"
+        },
+        {
+          "level": "mid",
+          "title": "Epidemiologist II",
+          "years": "2-6"
+        },
+        {
+          "level": "senior",
+          "title": "Senior or Lead Epidemiologist",
+          "years": "6-12"
+        },
+        {
+          "level": "executive",
+          "title": "State Epidemiologist / Epidemiology Program Director",
+          "years": "12+"
+        }
+      ],
+      "progression": "Public health intern -> MPH -> Epidemiologist I (close supervision) -> Epidemiologist II (owns a disease program) -> Senior/Lead Epidemiologist -> Epidemiology program manager -> State Epidemiologist",
+      "related": [
+        "health.health_data_analytics",
+        "health.emergency_preparedness",
+        "program.monitoring_evaluation",
+        "data.statistics",
+        "research.survey_research"
+      ],
+      "education": {
+        "typical": "A master's degree (usually an MPH in epidemiology or biostatistics) is the typical entry requirement per BLS; some state Epidemiologist I classes accept a bachelor's with biostatistics or programming coursework.",
+        "certifications": [
+          "CPH (Certified in Public Health), optional"
+        ],
+        "pathways": [
+          "Health department internship working on case investigations",
+          "Undergrad research assistant on a public health study",
+          "MPH practicum in a surveillance unit",
+          "CDC/CSTE-style applied epidemiology fellowship after the master's"
+        ]
+      },
+      "new_grad_access": "low",
+      "work": {
+        "description": "Epidemiologists at health departments watch the stream of disease reports that doctors and labs are required to send in (measles, salmonella, tuberculosis, STIs, overdoses) and look for anything unusual. When a cluster appears, they investigate: call patients to ask where they ate or who they saw, line up cases in a spreadsheet, and work out the source. The rest of the time they clean surveillance data in SAS or R, make the charts and tables in annual disease reports, and write short reports that tell leaders whether a problem is getting better or worse. The outcome is a decision: close a restaurant, launch a vaccine clinic, or change where outreach money goes.",
+        "responsibilities": [
+          "Monitor reportable-disease data and flag unusual increases",
+          "Interview cases and contacts during outbreak investigations",
+          "Clean, code and analyze surveillance data in SAS, R or SPSS",
+          "Write disease summaries, data briefs and annual reports",
+          "Present findings to health officers, clinicians and the public"
+        ],
+        "day_to_day": [
+          "Review the morning queue of new lab reports in the state surveillance system and assign cases for follow-up",
+          "Call a salmonella patient and walk through a 5-day food history questionnaire",
+          "Build a line list of 14 outbreak cases in Excel and draw an epidemic curve by symptom-onset date",
+          "Write R or SAS code to deduplicate records and calculate rates per 100,000 by county",
+          "Draft a two-page health alert for local doctors about a rise in a disease"
+        ],
+        "weekly": [
+          "Surveillance data review meeting",
+          "Updates to a public data dashboard or weekly disease report",
+          "Calls with hospital infection preventionists or partner agencies",
+          "Analysis time on a longer project such as an annual report"
+        ],
+        "projects": [
+          "An outbreak investigation report with the likely source and control measures",
+          "The annual communicable-disease surveillance report for the county or state",
+          "A study of overdose deaths by neighborhood to target naloxone distribution",
+          "Evaluating whether a surveillance system catches cases fast enough"
+        ],
+        "problems_solved": [
+          "Is this a real outbreak or normal background noise?",
+          "Where did these people get sick, and how do we stop more cases?",
+          "Which groups or neighborhoods have the highest rates, and is it changing?"
+        ],
+        "stakeholders": [
+          "Health officers and program managers",
+          "Hospital infection preventionists and clinicians",
+          "Public health nurses and disease investigators",
+          "Laboratories",
+          "State and federal partners such as the CDC"
+        ],
+        "collaboration": "Small epidemiology teams of 2-10 inside a health department; analysis is mostly solo, but outbreaks pull in nurses, environmental health inspectors, lab staff and communications.",
+        "environment": "Government office, often hybrid for analysis work; on-call rotations and urgent in-person work during outbreaks.",
+        "tools": [
+          "SAS",
+          "R",
+          "SPSS",
+          "Epi Info",
+          "Excel",
+          "State surveillance systems (e.g., NEDSS-based systems)",
+          "Tableau",
+          "ArcGIS or QGIS",
+          "REDCap"
+        ],
+        "kpis": [
+          "Time from case report to investigation",
+          "Completeness and accuracy of surveillance data",
+          "Reports and alerts released on schedule",
+          "Outbreaks detected and closed",
+          "Use of findings in program decisions"
+        ],
+        "strategic_vs_exec": "Entry epidemiologists execute: data cleaning, case interviews and standard reports under close supervision. Senior epidemiologists decide what to measure, design studies and advise the health officer on control measures.",
+        "entry_vs_senior": "Juniors run routine surveillance and help with investigations directed by someone else. Seniors lead outbreak responses, design new surveillance systems, publish and brief leadership and the press."
+      },
+      "skills": [
+        {
+          "id": "disease_surveillance",
+          "importance": 3,
+          "essential": true,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Monitor reportable-disease data and run case and outbreak investigations"
+        },
+        {
+          "id": "statistics",
+          "importance": 3,
+          "essential": true,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Calculate rates, confidence intervals and trends; compare groups"
+        },
+        {
+          "id": "research_methods",
+          "importance": 3,
+          "essential": true,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Design case-control studies and questionnaires for investigations"
+        },
+        {
+          "id": "data_analysis",
+          "importance": 3,
+          "essential": true,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Clean and analyze line lists and surveillance extracts"
+        },
+        {
+          "id": "python",
+          "importance": 1,
+          "essential": false,
+          "level": "advanced",
+          "trainable": true,
+          "usage": "Some teams use Python alongside R and SAS for data pipelines"
+        },
+        {
+          "id": "data_viz",
+          "importance": 2,
+          "essential": false,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Epidemic curves, maps and dashboards for reports"
+        },
+        {
+          "id": "interviewing",
+          "importance": 2,
+          "essential": true,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Phone interviews with patients about exposures and contacts"
+        },
+        {
+          "id": "writing",
+          "importance": 2,
+          "essential": true,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Health alerts, data briefs and annual reports"
+        },
+        {
+          "id": "hipaa_privacy",
+          "importance": 2,
+          "essential": true,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Handle identifiable case data under confidentiality rules"
+        },
+        {
+          "id": "gis",
+          "importance": 1,
+          "essential": false,
+          "level": "advanced",
+          "trainable": true,
+          "usage": "Map cases and rates by neighborhood"
+        },
+        {
+          "id": "science_domain",
+          "importance": 2,
+          "essential": false,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Biology of infectious and chronic disease"
+        },
+        {
+          "id": "attention_to_detail",
+          "importance": 2,
+          "essential": true,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Deduplicate records and check case definitions"
+        }
+      ],
+      "differentiating_skills": [
+        "disease_surveillance",
+        "statistics",
+        "research_methods"
+      ],
+      "motivations": {
+        "primary": [
+          "social_impact",
+          "data",
+          "curiosity"
+        ],
+        "secondary": [
+          "problem_solving",
+          "security"
+        ],
+        "why_rewarding": "You get to be the detective who figures out why people are getting sick, and your numbers turn into real decisions that protect a whole population.",
+        "drawn_to": "People who like statistics and biology, enjoy a puzzle, and want their analysis to matter for public health.",
+        "not_for": "People who want fast pay growth, hate coding and data cleaning, or want hands-on patient care."
+      },
+      "dims": {
+        "collab": 0,
+        "structure": 0,
+        "mode": 2,
+        "level": 0,
+        "pace": 0,
+        "variability": 1,
+        "audience": -1,
+        "autonomy": 0,
+        "breadth": -1,
+        "horizon": 0,
+        "stability": -2,
+        "competition": -2,
+        "schedule": -1,
+        "location": 1,
+        "physical": -2
+      },
+      "experience": {
+        "stressors": [
+          "Outbreak surges with long days and weekend calls",
+          "Messy, incomplete data from many reporters",
+          "Political pressure around public health decisions"
+        ],
+        "frustrations": [
+          "Old government data systems",
+          "Slow hiring and grant-funded positions"
+        ],
+        "burnout_risk": "medium",
+        "hours": "40 most weeks; 50-60+ during outbreaks or emergencies, with on-call rotations",
+        "work_life": "Usually steady government hours with good benefits, broken up by intense outbreak periods.",
+        "loves": [
+          "Solving an outbreak",
+          "Seeing data change a policy or program",
+          "Mission-driven colleagues"
+        ],
+        "dislikes": [
+          "Repetitive data cleaning",
+          "Bureaucracy",
+          "Public criticism during crises"
+        ]
+      },
+      "pay": {
+        "region": "US",
+        "currency": "USD",
+        "entry": {
+          "low": 61270,
+          "high": 71090
+        },
+        "mid": {
+          "low": 71090,
+          "high": 112640
+        },
+        "senior": {
+          "low": 112640,
+          "high": 138800
+        },
+        "median": 87220,
+        "median_basis": "BLS OEWS May 2025, SOC 19-1041 Epidemiologists (exact SOC match), via BLS OOH; ranges are BLS May 2025 percentiles shown on O*NET (10th $61,270, 25th $71,090, 75th $112,640, 90th $138,800) mapped to career stage",
+        "confidence": "sourced",
+        "source_ids": [
+          "s1",
+          "s2"
+        ],
+        "structure": "Base salary; government benefits and pension; little or no bonus",
+        "variability": "low",
+        "factors": [
+          "Federal vs state vs local employer",
+          "Master's or doctorate",
+          "Metro area",
+          "Private-sector research vs government"
+        ],
+        "geography": "Higher in large metros and at federal agencies; local health departments in rural areas pay toward the 10th percentile.",
+        "notes": "Percentile-to-stage mapping is a judgment; the numbers themselves are BLS. The May 2024 median was $83,980."
+      },
+      "outlook": {
+        "demand": "growing",
+        "projection": {
+          "pct": 19,
+          "period": "2025-2035",
+          "basis": "BLS SOC 19-1041 Epidemiologists",
+          "source_id": "s1"
+        },
+        "trends": [
+          "Health departments using R and dashboards instead of static reports",
+          "Wastewater and syndromic surveillance alongside case reports",
+          "Many positions funded by time-limited federal grants"
+        ],
+        "emerging": [
+          "Wastewater surveillance",
+          "Data modernization of surveillance systems"
+        ],
+        "ai_exposure": "medium",
+        "ai_notes": "AI speeds up coding, record matching and drafting reports; judgment about causes, case interviews and decisions stay human.",
+        "stability": "Government jobs are stable but grant-funded positions can end when funding ends.",
+        "advancement": "A master's is usually needed to move past entry level; a doctorate helps for research and leadership.",
+        "future_specializations": [
+          "Data modernization epidemiologist",
+          "Wastewater surveillance"
+        ]
+      },
+      "confidence": 0.75,
+      "missing": [],
+      "claims": [
+        {
+          "text": "BLS reports a May 2025 median of $87,220 and projects 19% growth for 2025-2035; a master's is the typical entry education",
+          "kind": "verified",
+          "source_id": "s1"
+        },
+        {
+          "text": "BLS May 2025 wage percentiles: 10th $61,270, 25th $71,090, 75th $112,640, 90th $138,800",
+          "kind": "verified",
+          "source_id": "s2"
+        },
+        {
+          "text": "Entry-level state epidemiologist classes describe close supervision, surveillance studies and outbreak response with basic SAS or R",
+          "kind": "verified",
+          "source_id": "s37"
+        },
+        {
+          "text": "State job classes list SAS, R, SPSS or Epi Info proficiency as essential",
+          "kind": "verified",
+          "source_id": "s38"
+        },
+        {
+          "text": "A county epidemiologist posting asks for R and Tableau and 24/7 response during outbreaks",
+          "kind": "verified",
+          "source_id": "s39"
+        },
+        {
+          "text": "Tennessee notes a master's in public health with an epidemiology focus is usually required",
+          "kind": "verified",
+          "source_id": "s40"
+        },
+        {
+          "text": "Washington's Epidemiologist 1 works on outbreak investigations under a higher-level epidemiologist",
+          "kind": "verified",
+          "source_id": "s41"
+        },
+        {
+          "text": "Day-to-day mix of quiet analysis and intense outbreak periods",
+          "kind": "common_pattern"
+        }
+      ],
+      "researched_at": "2026-12-06"
+    },
+    {
+      "id": "health.health_education",
+      "name": "Health education and promotion",
+      "parent_field": "health",
+      "subcategory": "Prevention programs, workshops and health campaigns",
+      "status": "established",
+      "summary": "You design and teach programs that help people make healthier choices, like a vaping-prevention class, a diabetes workshop or a campus sexual-health campaign.",
+      "titles": {
+        "entry": [
+          "Health Education Intern",
+          "Health Educator",
+          "Health Promotion Assistant",
+          "Prevention Specialist"
+        ],
+        "common": [
+          "Health Education Specialist",
+          "Public Health Educator",
+          "Health Promotion Coordinator"
+        ],
+        "alternative": [
+          "Wellness Coordinator",
+          "Health Promotion Specialist",
+          "Community Health Educator",
+          "Certified Health Education Specialist (CHES)",
+          "Peer Health Education Coordinator"
+        ]
+      },
+      "industries": [
+        "Local health departments",
+        "Hospitals and health systems",
+        "Nonprofits",
+        "Colleges and universities",
+        "Employer wellness programs"
+      ],
+      "employers": [
+        "County and city health departments",
+        "Hospital community-benefit departments",
+        "University student health centers",
+        "Planned Parenthood affiliates and other health nonprofits"
+      ],
+      "seniority": [
+        {
+          "level": "entry",
+          "title": "Health Educator",
+          "years": "0-3"
+        },
+        {
+          "level": "mid",
+          "title": "Health Education Specialist / Health Promotion Coordinator",
+          "years": "3-7"
+        },
+        {
+          "level": "senior",
+          "title": "Health Promotion Manager",
+          "years": "7-12"
+        },
+        {
+          "level": "executive",
+          "title": "Director of Community Health / Health Promotion",
+          "years": "12+"
+        }
+      ],
+      "progression": "Peer educator or intern -> Health Educator -> Health Education Specialist (often with CHES) -> Program Manager -> Director of Health Promotion or Community Health",
+      "related": [
+        "program.community_health_outreach",
+        "health.emergency_preparedness",
+        "program.program_coordination",
+        "program.monitoring_evaluation"
+      ],
+      "education": {
+        "typical": "Bachelor's in public health, health education, health promotion or kinesiology; some positions want a master's.",
+        "certifications": [
+          "CHES (Certified Health Education Specialist)",
+          "MCHES for experienced staff"
+        ],
+        "pathways": [
+          "Peer health educator on campus",
+          "Health department or hospital community-health internship",
+          "AmeriCorps or service-year program in a clinic",
+          "CHES exam after a qualifying degree"
+        ]
+      },
+      "new_grad_access": "high",
+      "work": {
+        "description": "Health educators turn health information into programs people actually use. They pick a problem in a community (high teen vaping, uncontrolled diabetes, low HPV vaccination), find out what people know and believe through surveys or focus groups, then build a lesson plan, workshop series or campaign with flyers, social posts and events. They deliver much of it themselves in schools, clinics, churches and community centers, often in the evening. Then they measure whether it worked with pre/post surveys and attendance numbers, and write it up for the grant that pays for the program.",
+        "responsibilities": [
+          "Assess community health needs with surveys, focus groups and local data",
+          "Design curricula, workshops and health campaigns",
+          "Teach classes and present to groups",
+          "Build partnerships with schools, clinics and community groups",
+          "Evaluate programs and report results to funders"
+        ],
+        "day_to_day": [
+          "Teach a 45-minute vaping-prevention lesson to two ninth-grade classes",
+          "Adapt a diabetes self-management handout to a 6th-grade reading level and get it translated into Spanish",
+          "Enter pre/post quiz scores from last week's workshop into Excel",
+          "Table at a community health fair and sign people up for a blood pressure program",
+          "Email a school counselor to schedule next month's sessions"
+        ],
+        "weekly": [
+          "Two to six workshops or presentations",
+          "Partner meetings with schools or clinics",
+          "Data entry and grant reporting",
+          "Content for social media or newsletters"
+        ],
+        "projects": [
+          "A six-week chronic disease self-management workshop series",
+          "A campus campaign to increase flu vaccination",
+          "A community health needs assessment report",
+          "An annual grant report showing reach and outcomes"
+        ],
+        "problems_solved": [
+          "Why don't people use a service that is free and available?",
+          "How do we explain this so a teenager actually listens?",
+          "Did our program change knowledge or behavior?"
+        ],
+        "stakeholders": [
+          "Community members and students",
+          "School staff",
+          "Clinic staff and nurses",
+          "Community-based organizations",
+          "Grant funders"
+        ],
+        "collaboration": "Small teams; you work alone in front of a group but plan with program managers, community partners and sometimes CHWs.",
+        "environment": "Mix of office and community sites (schools, clinics, community centers); local travel and evening or weekend events.",
+        "tools": [
+          "PowerPoint and Canva",
+          "Microsoft Excel",
+          "Qualtrics or Google Forms",
+          "Zoom",
+          "Social media scheduling tools",
+          "Evidence-based curricula from health agencies"
+        ],
+        "kpis": [
+          "People reached and sessions delivered",
+          "Pre/post knowledge or behavior change",
+          "Screenings or vaccinations completed after outreach",
+          "Partner sites recruited",
+          "Grant deliverables met"
+        ],
+        "strategic_vs_exec": "Mostly executional early on: teaching and running events. Specialists and managers decide which programs to run, write grants and design evaluations.",
+        "entry_vs_senior": "Entry educators deliver existing curricula and collect data. Seniors run needs assessments, design new programs, manage educators and own the funder relationship."
+      },
+      "skills": [
+        {
+          "id": "curriculum_design",
+          "importance": 3,
+          "essential": true,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Turn health guidance into lessons, workshops and campaigns"
+        },
+        {
+          "id": "public_speaking",
+          "importance": 3,
+          "essential": true,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Teach groups of students or community members"
+        },
+        {
+          "id": "teaching_explaining",
+          "importance": 3,
+          "essential": true,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Explain health topics at the right reading level"
+        },
+        {
+          "id": "patient_education",
+          "importance": 2,
+          "essential": false,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Coach individuals on managing a condition"
+        },
+        {
+          "id": "survey_design",
+          "importance": 2,
+          "essential": false,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Pre/post surveys and needs-assessment questionnaires"
+        },
+        {
+          "id": "cross_cultural",
+          "importance": 2,
+          "essential": true,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Adapt messages for different languages and cultures"
+        },
+        {
+          "id": "relationship_building",
+          "importance": 2,
+          "essential": true,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Keep schools and community partners coming back"
+        },
+        {
+          "id": "grant_writing",
+          "importance": 1,
+          "essential": false,
+          "level": "advanced",
+          "trainable": true,
+          "usage": "Write and report on the grants that fund programs"
+        },
+        {
+          "id": "event_planning",
+          "importance": 1,
+          "essential": false,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Run health fairs and workshop logistics"
+        },
+        {
+          "id": "health_systems",
+          "importance": 2,
+          "essential": false,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Know local services to refer people to"
+        },
+        {
+          "id": "empathy",
+          "importance": 2,
+          "essential": true,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Meet people where they are without judgment"
+        }
+      ],
+      "differentiating_skills": [
+        "curriculum_design",
+        "public_speaking",
+        "teaching_explaining"
+      ],
+      "motivations": {
+        "primary": [
+          "social_impact",
+          "helping",
+          "people"
+        ],
+        "secondary": [
+          "creativity",
+          "variety"
+        ],
+        "why_rewarding": "You see people's faces when something clicks, and you can point to the kids or neighbors who changed a habit because of a program you built.",
+        "drawn_to": "People who like teaching, being in front of groups and working in their community.",
+        "not_for": "People who want high pay, quiet desk work, or results they can measure quickly and precisely."
+      },
+      "dims": {
+        "collab": 1,
+        "structure": 0,
+        "mode": -1,
+        "level": 1,
+        "pace": 0,
+        "variability": 1,
+        "audience": 2,
+        "autonomy": 0,
+        "breadth": 1,
+        "horizon": -1,
+        "stability": -1,
+        "competition": -2,
+        "schedule": -1,
+        "location": -1,
+        "physical": -1
+      },
+      "experience": {
+        "stressors": [
+          "Grant deadlines and funding uncertainty",
+          "Low attendance at events",
+          "Hard-to-reach audiences"
+        ],
+        "frustrations": [
+          "Modest pay",
+          "Programs ending when grants end",
+          "Proving behavior change is hard"
+        ],
+        "burnout_risk": "medium",
+        "hours": "40; some evenings and weekends for community events",
+        "work_life": "Generally reasonable, with evening events and local travel.",
+        "loves": [
+          "Teaching and interacting with people",
+          "Variety between sites",
+          "Mission-driven work"
+        ],
+        "dislikes": [
+          "Data entry for grant reports",
+          "Repeating the same presentation",
+          "Low budgets"
+        ]
+      },
+      "pay": {
+        "region": "US",
+        "currency": "USD",
+        "entry": {
+          "low": 39000,
+          "high": 65000
+        },
+        "mid": {
+          "low": 49000,
+          "high": 65000
+        },
+        "senior": {
+          "low": null,
+          "high": 101000
+        },
+        "median": 64070,
+        "median_basis": "BLS OEWS May 2025 (OOH 2025 median pay $64,070; May 2024 was $63,000), SOC 21-1091 Health education specialists (exact SOC match), via BLS OOH; ranges from Payscale 2026 Public Health Educator entry-level (10th-90th $39k-$65k) and experienced (25th-75th $49k-$65k), senior high = 90th percentile of Payscale mid-career Health Educator with public health skills",
+        "confidence": "sourced",
+        "source_ids": [
+          "s3",
+          "s14",
+          "s15",
+          "s16",
+          "s17"
+        ],
+        "structure": "Base salary; government or nonprofit benefits; no bonus",
+        "variability": "low",
+        "factors": [
+          "Hospital vs health department vs nonprofit",
+          "CHES certification",
+          "Master's degree",
+          "Metro area"
+        ],
+        "geography": "Hospitals and large metros pay more; small nonprofits and rural departments pay less.",
+        "notes": "BLS OOH lists a 2025 median of $64,070 ($30.80/hour); the May 2024 median was $63,000. BLS showed a 2025 figure of about $83,040 for hospital-employed specialists (top industry, not the overall median). Salary.com reports about $58,340 for under one year of experience and about $63,943 for 8+ years. Fact-check 2026-12-06: the BLS median and 6% projection were re-confirmed; the Payscale ranges (s14-s16) and Salary.com figures were not re-checked."
+      },
+      "outlook": {
+        "demand": "growing",
+        "projection": {
+          "pct": 6,
+          "period": "2025-2035",
+          "basis": "BLS SOC 21-1091 Health education specialists",
+          "source_id": "s3"
+        },
+        "trends": [
+          "Health systems hiring for community-benefit and chronic disease programs",
+          "More digital and social-media delivery",
+          "Programs tied to time-limited grants"
+        ],
+        "emerging": [],
+        "ai_exposure": "medium",
+        "ai_notes": "AI can draft handouts, translate and adapt reading level; in-person teaching and community trust are not automated.",
+        "stability": "Moderate; many positions depend on grant funding.",
+        "advancement": "CHES and a master's help move into program management.",
+        "future_specializations": [
+          "Digital health promotion"
+        ]
+      },
+      "confidence": 0.65,
+      "missing": [
+        "pay.senior.low"
+      ],
+      "claims": [
+        {
+          "text": "BLS reports a 2025 median of $64,070 for health education specialists (May 2024: $63,000) and projects 6% growth for 2025-2035",
+          "kind": "verified",
+          "source_id": "s3"
+        },
+        {
+          "text": "Payscale 2026 entry-level Public Health Educator: average $58,922, 10th-90th $39k-$65k",
+          "kind": "verified",
+          "source_id": "s14"
+        },
+        {
+          "text": "Payscale 2026 experienced Public Health Educator: average $59,781, 25th-75th $49k-$65k",
+          "kind": "verified",
+          "source_id": "s15"
+        },
+        {
+          "text": "Payscale mid-career Health Educator with public health skills: average $62,400, 90th percentile $101k",
+          "kind": "verified",
+          "source_id": "s16"
+        },
+        {
+          "text": "Salary.com: about $58,340 under one year of experience, about $63,943 at 8+ years",
+          "kind": "verified",
+          "source_id": "s17"
+        },
+        {
+          "text": "CHES is a recognized credential title in salary data",
+          "kind": "verified",
+          "source_id": "s18"
+        },
+        {
+          "text": "Evening and weekend community events are a common part of the job",
+          "kind": "common_pattern"
+        }
+      ],
+      "researched_at": "2026-12-06"
+    },
+    {
+      "id": "health.healthcare_admin",
+      "name": "Healthcare administration and operations",
+      "parent_field": "health",
+      "subcategory": "Running hospital departments, clinics and practices",
+      "status": "established",
+      "summary": "You run the business side of a hospital or clinic: staffing, budgets, schedules and patient flow, so doctors and nurses can focus on patients.",
+      "titles": {
+        "entry": [
+          "Healthcare Administration Intern",
+          "Administrative Fellow",
+          "Operations Coordinator",
+          "Practice Coordinator",
+          "Department Administrator (assistant)"
+        ],
+        "common": [
+          "Practice Manager",
+          "Operations Manager",
+          "Clinic Manager",
+          "Healthcare Administrator"
+        ],
+        "alternative": [
+          "Administrative Resident",
+          "Health Services Manager",
+          "Service Line Administrator",
+          "Medical Practice Administrator",
+          "Patient Access Manager"
+        ]
+      },
+      "industries": [
+        "Hospitals and health systems",
+        "Physician practices and outpatient clinics",
+        "Nursing and residential care",
+        "Health insurers",
+        "Government health agencies"
+      ],
+      "employers": [
+        "Columbia University Irving Medical Center",
+        "UChicago Medicine",
+        "Children's Hospital Los Angeles",
+        "University Hospitals (Cleveland)",
+        "Nationwide Children's Hospital",
+        "Regional physician groups"
+      ],
+      "seniority": [
+        {
+          "level": "entry",
+          "title": "Administrative Fellow / Operations Coordinator",
+          "years": "0-2"
+        },
+        {
+          "level": "mid",
+          "title": "Practice or Operations Manager",
+          "years": "2-6"
+        },
+        {
+          "level": "senior",
+          "title": "Director of Operations / Service Line Administrator",
+          "years": "6-12"
+        },
+        {
+          "level": "executive",
+          "title": "VP of Operations / COO / Hospital President",
+          "years": "12+"
+        }
+      ],
+      "progression": "Healthcare admin intern -> Coordinator or Administrative Fellow (often after an MHA/MPH/MBA) -> Manager of a clinic or department -> Director -> VP / COO / CEO",
+      "related": [
+        "health.health_data_analytics",
+        "consult.health_provider",
+        "ops.process_improvement",
+        "ops.bizops",
+        "health.emergency_preparedness"
+      ],
+      "education": {
+        "typical": "Bachelor's (health administration, business, public health) is typical per BLS; an MHA, MPH or MBA is common for fellowships and leadership tracks.",
+        "certifications": [
+          "FACHE later in career",
+          "CMPE for practice managers"
+        ],
+        "pathways": [
+          "Hospital operations internship",
+          "Patient access or front-desk job during college",
+          "Post-graduate administrative fellowship (12-24 months)",
+          "MHA program with an administrative residency"
+        ]
+      },
+      "new_grad_access": "medium",
+      "work": {
+        "description": "Healthcare administrators keep a clinic, department or hospital running. In a typical week they look at staffing against patient volume, figure out why a clinic's no-show rate or wait time is climbing, approve supply orders, and work through complaints. Entry roles and fellows rotate through projects such as opening a new clinic, cutting time from referral to appointment, or preparing a budget for a new service. Success is measured in money and access: patient volume, wait times, labor cost per visit, and patient satisfaction scores.",
+        "responsibilities": [
+          "Manage staffing schedules, budgets and supplies for a clinic or department",
+          "Fix patient-flow problems like long waits and no-shows",
+          "Track operational and financial metrics and report to leadership",
+          "Make sure the unit meets regulatory and accreditation requirements",
+          "Lead projects such as opening a clinic or rolling out a new system"
+        ],
+        "day_to_day": [
+          "Pull last month's visit volumes and labor hours and explain to the director why overtime spiked",
+          "Sit in the clinic for a morning timing each step from check-in to checkout",
+          "Run a huddle with front-desk and nursing leads about a new scheduling template",
+          "Review a vendor quote for exam-room equipment against the capital budget",
+          "Answer a patient complaint escalated from the front desk"
+        ],
+        "weekly": [
+          "Leadership and department meetings",
+          "Budget variance review",
+          "Project check-ins on improvement work",
+          "Rounding on units or clinics"
+        ],
+        "projects": [
+          "Opening a new outpatient clinic: space, staffing, schedules and launch",
+          "Reducing referral-to-appointment time for a specialty",
+          "Business plan for adding a new service line",
+          "Preparing for a Joint Commission survey"
+        ],
+        "problems_solved": [
+          "Why are patients waiting 45 minutes and how do we fix it?",
+          "Do we have enough staff for next quarter's volume?",
+          "Is this new service worth the investment?"
+        ],
+        "stakeholders": [
+          "Physicians and nurse leaders",
+          "Front-desk and patient access staff",
+          "Finance and HR",
+          "Executives",
+          "Patients and families"
+        ],
+        "collaboration": "Constant: most work happens in meetings and conversations with clinicians, staff and executives.",
+        "environment": "On site at a hospital or clinic most days; some system-level roles are hybrid.",
+        "tools": [
+          "Epic or Cerner EHR reports",
+          "Microsoft Excel",
+          "PowerPoint",
+          "Kronos/UKG or other staff scheduling systems",
+          "Tableau or Power BI dashboards",
+          "Smartsheet"
+        ],
+        "kpis": [
+          "Patient volume and access (days to next appointment)",
+          "Wait times and no-show rate",
+          "Labor cost per visit and budget variance",
+          "Patient satisfaction (HCAHPS/CG-CAHPS)",
+          "Staff turnover"
+        ],
+        "strategic_vs_exec": "Fellows and coordinators execute projects and analysis for leaders; managers balance daily firefighting with planning; directors and VPs set strategy and budgets.",
+        "entry_vs_senior": "Juniors build spreadsheets, run meetings and project-manage for an executive. Seniors own budgets, staff and outcomes for a department or whole facility."
+      },
+      "skills": [
+        {
+          "id": "health_systems",
+          "importance": 3,
+          "essential": true,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Know how hospitals, payers and regulations shape operations"
+        },
+        {
+          "id": "process_improvement",
+          "importance": 3,
+          "essential": true,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Map patient flow and remove bottlenecks"
+        },
+        {
+          "id": "budgeting",
+          "importance": 2,
+          "essential": true,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Build and track department budgets"
+        },
+        {
+          "id": "spreadsheets",
+          "importance": 3,
+          "essential": true,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Volume, staffing and budget analysis in Excel"
+        },
+        {
+          "id": "stakeholder_mgmt",
+          "importance": 3,
+          "essential": true,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Get physicians, nurses and executives to agree on changes"
+        },
+        {
+          "id": "project_mgmt",
+          "importance": 2,
+          "essential": true,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Run clinic openings and system rollouts"
+        },
+        {
+          "id": "compliance",
+          "importance": 2,
+          "essential": false,
+          "level": "advanced",
+          "trainable": true,
+          "usage": "Accreditation and regulatory readiness"
+        },
+        {
+          "id": "hipaa_privacy",
+          "importance": 2,
+          "essential": true,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Handle patient information and access rules"
+        },
+        {
+          "id": "presentation_building",
+          "importance": 2,
+          "essential": false,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Decks for leadership decisions"
+        },
+        {
+          "id": "conflict_resolution",
+          "importance": 2,
+          "essential": false,
+          "level": "advanced",
+          "trainable": true,
+          "usage": "Handle complaints and staff disputes"
+        },
+        {
+          "id": "organization",
+          "importance": 2,
+          "essential": true,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Juggle many requests at once"
+        }
+      ],
+      "differentiating_skills": [
+        "budgeting",
+        "process_improvement",
+        "stakeholder_mgmt"
+      ],
+      "motivations": {
+        "primary": [
+          "leadership",
+          "achievement",
+          "social_impact"
+        ],
+        "secondary": [
+          "money",
+          "variety"
+        ],
+        "why_rewarding": "You make a place that helps thousands of patients work better, and the path to executive leadership pays well.",
+        "drawn_to": "People who like running things, solving practical problems, and being in the middle of a busy organization.",
+        "not_for": "People who want deep solo analysis, direct patient care, or quiet days."
+      },
+      "dims": {
+        "collab": 2,
+        "structure": 1,
+        "mode": 1,
+        "level": 0,
+        "pace": 1,
+        "variability": 1,
+        "audience": 1,
+        "autonomy": 0,
+        "breadth": 2,
+        "horizon": 0,
+        "stability": -2,
+        "competition": 0,
+        "schedule": -1,
+        "location": -2,
+        "physical": -1
+      },
+      "experience": {
+        "stressors": [
+          "Staffing shortages",
+          "Budget pressure",
+          "Being caught between clinicians and executives"
+        ],
+        "frustrations": [
+          "Constant interruptions",
+          "Slow change in large systems"
+        ],
+        "burnout_risk": "high",
+        "hours": "45-55; early meetings and occasional evening or weekend issues",
+        "work_life": "Busy and on-site; improves with seniority but responsibility grows.",
+        "loves": [
+          "Seeing operations improve",
+          "Variety",
+          "Clear path to leadership"
+        ],
+        "dislikes": [
+          "Firefighting",
+          "Politics",
+          "Meetings"
+        ]
+      },
+      "pay": {
+        "region": "US",
+        "currency": "USD",
+        "entry": {
+          "low": 41562,
+          "high": 75000
+        },
+        "mid": {
+          "low": null,
+          "high": null
+        },
+        "senior": {
+          "low": 123860,
+          "high": 219080
+        },
+        "median": 123860,
+        "median_basis": "BLS OEWS May 2025, SOC 11-9111 Medical and health services managers (exact SOC for manager-level roles; entry coordinators and fellows earn far less), via BLS OOH",
+        "confidence": "sourced",
+        "source_ids": [
+          "s5",
+          "s6",
+          "s19",
+          "s20",
+          "s21"
+        ],
+        "structure": "Base salary; bonuses at director level and above",
+        "variability": "medium",
+        "factors": [
+          "Hospital vs physician practice vs nursing care",
+          "Facility size",
+          "Graduate degree",
+          "Metro area"
+        ],
+        "geography": "Large urban systems and the coasts pay more; rural hospitals and small practices pay less.",
+        "notes": "Entry range: Salary.com puts administrative fellows at $41,562-$51,943 (avg $46,582); posted fellowships show $63,024 (Hackensack Meridian Health), $70,000 (Columbia) and $75,000 (UC Health). Senior range runs from the BLS median to the 90th percentile ($219,080) shown on O*NET; O*NET's 10th percentile is $69,680. Mid-level range not found."
+      },
+      "outlook": {
+        "demand": "growing",
+        "projection": {
+          "pct": 24,
+          "period": "2025-2035",
+          "basis": "BLS SOC 11-9111 Medical and health services managers",
+          "source_id": "s5"
+        },
+        "trends": [
+          "Aging population increases demand for care",
+          "Shift of care to outpatient clinics",
+          "More data-driven operations"
+        ],
+        "emerging": [],
+        "ai_exposure": "medium",
+        "ai_notes": "AI helps with scheduling forecasts, documentation and reporting; leading people and negotiating with clinicians stays human.",
+        "stability": "Strong demand; about 62,300 openings per year projected by BLS.",
+        "advancement": "Clear ladder; graduate degree and fellowships speed it up.",
+        "future_specializations": [
+          "Virtual care operations"
+        ]
+      },
+      "confidence": 0.7,
+      "missing": [
+        "pay.mid"
+      ],
+      "claims": [
+        {
+          "text": "BLS May 2025 median $123,860; projected 24% growth 2025-2035; about 62,300 openings a year; bachelor's typical plus administrative or clinical experience",
+          "kind": "verified",
+          "source_id": "s5"
+        },
+        {
+          "text": "O*NET national wages show 10th percentile $69,680 and 90th percentile $219,080",
+          "kind": "verified",
+          "source_id": "s6"
+        },
+        {
+          "text": "Columbia's administrative fellowship lists a $70,000 salary",
+          "kind": "verified",
+          "source_id": "s19"
+        },
+        {
+          "text": "Salary.com typical administrative fellow range $41,562-$51,943, average $46,582",
+          "kind": "verified",
+          "source_id": "s20"
+        },
+        {
+          "text": "Posted fellowships show $63,024 and $75,000",
+          "kind": "verified",
+          "source_id": "s21"
+        },
+        {
+          "text": "Fellowship programs run 12 months at some hospitals and two years at others",
+          "kind": "verified",
+          "source_id": "s23"
+        },
+        {
+          "text": "Fellows rotate through operational projects with executives",
+          "kind": "common_pattern",
+          "source_id": "s22"
+        },
+        {
+          "text": "Fellowship benefits match full-time employees at some systems",
+          "kind": "verified",
+          "source_id": "s42"
+        }
+      ],
+      "researched_at": "2026-12-06"
+    },
+    {
+      "id": "health.clinical_research",
+      "name": "Clinical research coordination",
+      "parent_field": "health",
+      "subcategory": "Running clinical trials and studies at hospitals and research sites",
+      "status": "established",
+      "summary": "You run the day-to-day of a medical study: you sign up patients, explain the study to them, run their study visits and keep every record perfect for the rules.",
+      "titles": {
+        "entry": [
+          "Clinical Research Intern",
+          "Clinical Research Assistant",
+          "Clinical Research Coordinator I",
+          "Research Coordinator"
+        ],
+        "common": [
+          "Clinical Research Coordinator (CRC)",
+          "Clinical Research Associate (CRA)",
+          "Study Coordinator"
+        ],
+        "alternative": [
+          "Clinical Trials Coordinator",
+          "Research Program Coordinator",
+          "Regulatory Coordinator",
+          "Clinical Research Specialist"
+        ]
+      },
+      "industries": [
+        "Academic medical centers",
+        "Hospitals",
+        "Pharmaceutical and biotech companies",
+        "Contract research organizations (CROs)",
+        "Independent research sites"
+      ],
+      "employers": [
+        "Duke University",
+        "Northwestern University",
+        "Academic medical centers",
+        "Contract research organizations"
+      ],
+      "seniority": [
+        {
+          "level": "entry",
+          "title": "Clinical Research Assistant / CRC I",
+          "years": "0-2"
+        },
+        {
+          "level": "mid",
+          "title": "CRC II / Senior CRC or CRA",
+          "years": "2-5"
+        },
+        {
+          "level": "senior",
+          "title": "Senior CRA / Research Manager",
+          "years": "5-10"
+        },
+        {
+          "level": "executive",
+          "title": "Director of Clinical Research Operations",
+          "years": "10+"
+        }
+      ],
+      "progression": "Research intern -> CRC I -> CRC II / Senior CRC -> CRA (monitoring for a sponsor or CRO) or Research Manager -> Clinical Trial Manager -> Director. Many pre-med and pre-PA students do 1-3 years as a CRC.",
+      "related": [
+        "health.epidemiology",
+        "consult.life_sciences",
+        "research.healthcare_market_research",
+        "health.healthcare_admin"
+      ],
+      "education": {
+        "typical": "Bachelor's in biology, public health, psychology, neuroscience or nursing; no license required for coordinator roles.",
+        "certifications": [
+          "CCRP (SOCRA) or CCRC (ACRP) after work experience",
+          "CITI human subjects and Good Clinical Practice training"
+        ],
+        "pathways": [
+          "Undergrad research assistant in a hospital lab or clinic",
+          "Clinical research internship at an academic medical center",
+          "Gap-year CRC job before medical or PA school"
+        ]
+      },
+      "new_grad_access": "high",
+      "work": {
+        "description": "Coordinators are the people who make a study run at a hospital or research site. They screen medical records to find patients who qualify, explain the study and get informed consent, schedule visits, and at each visit follow the protocol step by step: vitals, questionnaires, blood draws to process and ship, and data entry into the sponsor's system or REDCap. They also handle the paperwork the rules require: IRB submissions, amendments, adverse event reports and the regulatory binder. Success is enrolling enough patients on time with clean data and no protocol deviations when the sponsor's monitor or an auditor checks.",
+        "responsibilities": [
+          "Screen and recruit eligible participants",
+          "Conduct and document informed consent within the IRB-approved process",
+          "Schedule and run study visits according to the protocol",
+          "Collect, enter and query-resolve study data",
+          "Prepare IRB submissions, amendments, deviation and adverse-event reports",
+          "Prepare for monitoring and audit visits"
+        ],
+        "day_to_day": [
+          "Review tomorrow's clinic schedule in Epic for patients who meet the trial's inclusion criteria",
+          "Walk a patient through a 20-page consent form and answer their questions",
+          "Run a study visit: vitals, questionnaires, blood draw, centrifuge and ship samples on dry ice",
+          "Enter visit data into REDCap or the sponsor's EDC and answer data queries",
+          "Update the regulatory binder and file a protocol amendment with the IRB"
+        ],
+        "weekly": [
+          "Study team meeting with the principal investigator",
+          "Recruitment tracking against enrollment targets",
+          "Monitor visit or remote data review",
+          "Regulatory and IRB paperwork"
+        ],
+        "projects": [
+          "Enrolling 30 patients in a Phase II trial on schedule",
+          "Preparing a site for a sponsor audit",
+          "Starting up a new study: budgets, IRB approval, training",
+          "Building a REDCap database for an investigator-initiated study"
+        ],
+        "problems_solved": [
+          "How do we find and keep enough eligible patients?",
+          "Is every procedure done exactly as the protocol says?",
+          "Will our records survive an audit?"
+        ],
+        "stakeholders": [
+          "Principal investigators (physicians)",
+          "Study participants and families",
+          "IRB staff",
+          "Sponsor monitors (CRAs)",
+          "Nurses, lab and pharmacy staff"
+        ],
+        "collaboration": "Work closely with a principal investigator and a small study team; constant contact with patients and the sponsor's monitor.",
+        "environment": "On site at a hospital, clinic or research site; fixed hours around clinic schedules. CRAs on the sponsor side travel to sites or work remotely.",
+        "tools": [
+          "REDCap",
+          "Sponsor EDC systems (e.g., Medidata Rave)",
+          "OnCore or another clinical trial management system",
+          "Epic",
+          "eRegulatory binders",
+          "Qualtrics",
+          "Excel"
+        ],
+        "kpis": [
+          "Patients enrolled vs target",
+          "Screen-fail and dropout rates",
+          "Protocol deviations",
+          "Open data queries and time to resolve",
+          "Audit findings"
+        ],
+        "strategic_vs_exec": "Highly executional at entry: follow the protocol exactly. Senior coordinators and managers plan recruitment, budgets and study start-up; CRAs judge site quality.",
+        "entry_vs_senior": "Entry coordinators run visits and data entry for a few studies. Seniors manage a portfolio of trials, train new staff and handle sponsors and audits."
+      },
+      "skills": [
+        {
+          "id": "good_clinical_practice",
+          "importance": 3,
+          "essential": true,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Follow GCP and IRB rules for consent, documentation and reporting"
+        },
+        {
+          "id": "attention_to_detail",
+          "importance": 3,
+          "essential": true,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Every visit and record must match the protocol exactly"
+        },
+        {
+          "id": "patient_education",
+          "importance": 2,
+          "essential": true,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Explain the study and consent in plain language"
+        },
+        {
+          "id": "hipaa_privacy",
+          "importance": 2,
+          "essential": true,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Handle patient records and identifiers correctly"
+        },
+        {
+          "id": "organization",
+          "importance": 3,
+          "essential": true,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Track visit windows across many participants and studies"
+        },
+        {
+          "id": "compliance",
+          "importance": 2,
+          "essential": true,
+          "level": "entry",
+          "trainable": true,
+          "usage": "IRB submissions, deviations and adverse-event reporting"
+        },
+        {
+          "id": "lab_techniques",
+          "importance": 1,
+          "essential": false,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Process and ship blood or tissue samples"
+        },
+        {
+          "id": "empathy",
+          "importance": 2,
+          "essential": false,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Support patients through long, sometimes scary studies"
+        },
+        {
+          "id": "science_domain",
+          "importance": 2,
+          "essential": false,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Understand the disease and treatment being tested"
+        },
+        {
+          "id": "research_methods",
+          "importance": 1,
+          "essential": false,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Understand randomization, blinding and endpoints"
+        },
+        {
+          "id": "integrity",
+          "importance": 2,
+          "essential": true,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Report errors honestly; never backfill data"
+        }
+      ],
+      "differentiating_skills": [
+        "good_clinical_practice",
+        "attention_to_detail",
+        "patient_education"
+      ],
+      "motivations": {
+        "primary": [
+          "helping",
+          "curiosity",
+          "tangible"
+        ],
+        "secondary": [
+          "security",
+          "mastery"
+        ],
+        "why_rewarding": "You are on the front line of new treatments, you know every patient in your study by name, and you finish each visit with something concrete done right.",
+        "drawn_to": "Science-minded people who like patient contact, checklists and getting details exactly right; many are headed to medical, PA or nursing school.",
+        "not_for": "People who hate paperwork and rules, want creative freedom, or want to work remotely."
+      },
+      "dims": {
+        "collab": 1,
+        "structure": -2,
+        "mode": 1,
+        "level": 2,
+        "pace": 1,
+        "variability": 0,
+        "audience": 2,
+        "autonomy": -1,
+        "breadth": 0,
+        "horizon": 0,
+        "stability": -1,
+        "competition": -1,
+        "schedule": -2,
+        "location": -2,
+        "physical": 0
+      },
+      "experience": {
+        "stressors": [
+          "Enrollment targets",
+          "Audit and monitoring visits",
+          "Protocol errors that must be reported"
+        ],
+        "frustrations": [
+          "Heavy paperwork",
+          "Modest entry pay for the responsibility",
+          "Constantly changing protocols"
+        ],
+        "burnout_risk": "medium",
+        "hours": "40-45; early visits and occasional evening or weekend visits for some studies",
+        "work_life": "Mostly predictable on-site hours tied to clinic schedules.",
+        "loves": [
+          "Patient contact",
+          "Being part of new treatments",
+          "Great prep for medical, PA or nursing school"
+        ],
+        "dislikes": [
+          "Data queries",
+          "Repetitive documentation",
+          "Low starting pay"
+        ]
+      },
+      "pay": {
+        "region": "US",
+        "currency": "USD",
+        "entry": {
+          "low": 39000,
+          "high": 62000
+        },
+        "mid": {
+          "low": 52000,
+          "high": 110000
+        },
+        "senior": {
+          "low": 87861,
+          "high": 116195
+        },
+        "median": null,
+        "median_basis": "No BLS figure used: O*NET 11-9121.01 Clinical Research Coordinators is reported by BLS only within broader SOC 11-9121, so ranges come from Payscale 2026 title data",
+        "confidence": "estimated",
+        "source_ids": [
+          "s7",
+          "s8",
+          "s9",
+          "s10"
+        ],
+        "structure": "Base salary; CROs may add small bonuses",
+        "variability": "low",
+        "factors": [
+          "Academic site vs CRO or sponsor",
+          "Therapeutic area (oncology often pays more)",
+          "Certification",
+          "Metro area"
+        ],
+        "geography": "Higher in biotech hubs such as Boston, the Bay Area and New Jersey.",
+        "notes": "Entry = Payscale entry-level CRC 10th-90th ($39k-$62k) as reported by the researcher; a fact-check search could not re-confirm the $49,088 average and instead found Payscale showing about $51,085 average total pay for entry-level CRCs, based on only 6 salaries, so the entry range is rough. Mid = Payscale CRA overall 10th-90th ($52k-$110k, median $78k; re-confirmed). Senior = Payscale experienced CRA average ($87,861) to late-career average ($116,195) (not re-checked). CRA (sponsor-side monitor) is a step up from the coordinator job, so mid and senior describe the CRA track rather than coordinators; that mapping is a judgment, which is why confidence is estimated."
+      },
+      "outlook": {
+        "demand": "stable",
+        "projection": null,
+        "trends": [
+          "Decentralized and remote trial visits",
+          "More complex oncology and cell-therapy trials",
+          "Electronic consent and eSource"
+        ],
+        "emerging": [
+          "Decentralized trial coordination"
+        ],
+        "ai_exposure": "medium",
+        "ai_notes": "AI is used for patient matching from records and data checks; consent conversations and study visits stay human.",
+        "stability": "Steady; tied to research funding and pharma pipelines.",
+        "advancement": "Fast early promotion to Senior CRC or CRA; many leave for medical, PA or nursing school.",
+        "future_specializations": [
+          "Decentralized trial coordinator"
+        ]
+      },
+      "confidence": 0.55,
+      "missing": [
+        "pay.entry",
+        "pay.median",
+        "outlook.projection"
+      ],
+      "claims": [
+        {
+          "text": "Payscale lists about $51,085 average total pay for entry-level CRCs, based on only 6 salaries",
+          "kind": "verified",
+          "source_id": "s7"
+        },
+        {
+          "text": "Payscale 2026 CRA average $78,388, 10th-90th $52k-$110k",
+          "kind": "verified",
+          "source_id": "s8"
+        },
+        {
+          "text": "Payscale experienced CRA average $87,861",
+          "kind": "verified",
+          "source_id": "s9"
+        },
+        {
+          "text": "Payscale late-career CRA average $116,195",
+          "kind": "verified",
+          "source_id": "s10"
+        },
+        {
+          "text": "CRCs handle IRB reporting including new submissions, deviations, amendments, adverse events and renewals, and conduct consent within the IRB-approved process",
+          "kind": "verified",
+          "source_id": "s25"
+        },
+        {
+          "text": "A 2024 CRC description lists REDCap and Qualtrics among required database tools",
+          "kind": "verified",
+          "source_id": "s24"
+        },
+        {
+          "text": "Consent should happen before any research procedures are scheduled",
+          "kind": "verified",
+          "source_id": "s26"
+        },
+        {
+          "text": "Many pre-health students take CRC jobs before medical or PA school",
+          "kind": "common_pattern"
+        }
+      ],
+      "researched_at": "2026-12-06"
+    },
+    {
+      "id": "health.health_data_analytics",
+      "name": "Healthcare data and quality analytics",
+      "parent_field": "health",
+      "subcategory": "Analyzing claims, EHR and quality-measure data for hospitals and health plans",
+      "status": "established",
+      "summary": "You pull data from hospital records or insurance claims to answer questions like which patients missed their checkups and whether quality scores are improving.",
+      "titles": {
+        "entry": [
+          "Healthcare Data Analyst I",
+          "Quality Data Analyst",
+          "Reporting Analyst",
+          "Health Data Intern"
+        ],
+        "common": [
+          "Healthcare Data Analyst",
+          "Health Data Analyst",
+          "Quality Measures Analyst",
+          "Population Health Analyst"
+        ],
+        "alternative": [
+          "HEDIS Analyst",
+          "Clinical Data Analyst",
+          "Value-Based Care Analyst",
+          "Health Care Analyst",
+          "Epic Clarity Report Writer"
+        ]
+      },
+      "industries": [
+        "Health insurers and Medicaid/Medicare plans",
+        "Hospitals and health systems",
+        "Accountable care organizations and value-based care companies",
+        "Health tech",
+        "Public health agencies"
+      ],
+      "employers": [
+        "Regional health plans (e.g., Denver Health Medical Plan)",
+        "Hospital systems",
+        "Value-based care companies",
+        "Health departments"
+      ],
+      "seniority": [
+        {
+          "level": "entry",
+          "title": "Data / Reporting Analyst",
+          "years": "0-2"
+        },
+        {
+          "level": "mid",
+          "title": "Healthcare Data Analyst / Quality Analyst",
+          "years": "2-5"
+        },
+        {
+          "level": "senior",
+          "title": "Senior Analyst / HEDIS Technical Lead",
+          "years": "5-9"
+        },
+        {
+          "level": "executive",
+          "title": "Director of Analytics / Quality Analytics",
+          "years": "9+"
+        }
+      ],
+      "progression": "Health data intern -> Reporting Analyst -> Healthcare Data Analyst -> Senior Analyst or Technical Lead -> Analytics Manager -> Director of Analytics; some move to data science or epidemiology",
+      "related": [
+        "health.epidemiology",
+        "data.business_intelligence",
+        "health.healthcare_admin",
+        "consult.health_provider"
+      ],
+      "education": {
+        "typical": "Bachelor's in public health, statistics, economics, data science, health informatics or a related field; SQL matters more than the degree name.",
+        "certifications": [
+          "Epic Clarity/Caboodle certification (employer-sponsored)",
+          "CPHQ (optional)"
+        ],
+        "pathways": [
+          "Data or quality internship at a hospital or health plan",
+          "Class projects with public health datasets in R or Python",
+          "Starting in reporting or patient access, then moving to analytics"
+        ]
+      },
+      "new_grad_access": "medium",
+      "work": {
+        "description": "Healthcare data analysts turn messy records into numbers leaders trust. At a health plan they build quality measures such as HEDIS: for example, what share of members with diabetes had an eye exam this year, and which members still have a care gap that a nurse should call about. At a hospital they pull EHR data from Epic Clarity or Caboodle to track readmissions, length of stay or the cost of a service. They write SQL, check results against measure specifications, build Tableau or Power BI dashboards and explain what changed. The work drives decisions about outreach, staffing and payments tied to quality.",
+        "responsibilities": [
+          "Write SQL to extract and validate claims and EHR data",
+          "Build and maintain quality-measure logic (HEDIS, Star Ratings)",
+          "Create dashboards for quality, cost and utilization",
+          "Investigate unexpected changes in metrics",
+          "Prepare regulatory and state/CMS quality submissions"
+        ],
+        "day_to_day": [
+          "Write a SQL query that finds members with diabetes who have no eye-exam claim this year",
+          "Compare your measure rate against NCQA specifications and fix a logic bug",
+          "Refresh a Power BI readmissions dashboard and explain a jump to the quality director",
+          "Pull Epic Clarity data on length of stay by unit for an operations request",
+          "Document a data definition so another analyst gets the same number"
+        ],
+        "weekly": [
+          "Ad hoc data requests from clinical and operations teams",
+          "Dashboard refreshes",
+          "Data quality checks",
+          "Meetings with quality improvement staff"
+        ],
+        "projects": [
+          "Annual HEDIS submission",
+          "A care-gap list that feeds a nurse outreach campaign",
+          "A readmissions risk report",
+          "A dashboard for a value-based contract"
+        ],
+        "problems_solved": [
+          "Which patients need outreach right now?",
+          "Are our quality scores improving and why?",
+          "Is this number correct and comparable to last year?"
+        ],
+        "stakeholders": [
+          "Quality improvement teams",
+          "Clinical leaders",
+          "Operations managers",
+          "Finance and contracting",
+          "Regulators and auditors"
+        ],
+        "collaboration": "Mostly independent analysis with frequent requests from quality and operations teams; works with IT and data engineering on data sources.",
+        "environment": "Office or remote; many health plan analyst jobs are remote or hybrid.",
+        "tools": [
+          "SQL (T-SQL, Oracle)",
+          "Epic Clarity, Caboodle, SlicerDicer, Reporting Workbench",
+          "Tableau or Power BI",
+          "Excel",
+          "Python or R",
+          "SAS (at some health plans)"
+        ],
+        "kpis": [
+          "Accuracy of reported measures and audit results",
+          "On-time submissions",
+          "Dashboard adoption",
+          "Quality scores tied to the analyst's care-gap lists"
+        ],
+        "strategic_vs_exec": "Entry analysts execute requests and maintain reports; seniors define measures, design data models and advise leaders on where to focus.",
+        "entry_vs_senior": "Juniors pull and validate data and refresh dashboards. Seniors own measure logic, lead submissions and translate results into recommendations."
+      },
+      "skills": [
+        {
+          "id": "sql",
+          "importance": 3,
+          "essential": true,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Extract and validate claims and EHR data"
+        },
+        {
+          "id": "quality_measures",
+          "importance": 3,
+          "essential": true,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Build HEDIS, Star Ratings and other quality measures to spec"
+        },
+        {
+          "id": "data_analysis",
+          "importance": 3,
+          "essential": true,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Find why a metric moved"
+        },
+        {
+          "id": "data_viz",
+          "importance": 2,
+          "essential": true,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Tableau or Power BI dashboards"
+        },
+        {
+          "id": "health_systems",
+          "importance": 2,
+          "essential": true,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Understand claims, coding and how payers and providers work"
+        },
+        {
+          "id": "hipaa_privacy",
+          "importance": 2,
+          "essential": true,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Handle protected health information correctly"
+        },
+        {
+          "id": "python",
+          "importance": 1,
+          "essential": false,
+          "level": "advanced",
+          "trainable": true,
+          "usage": "Automate data checks and analysis"
+        },
+        {
+          "id": "statistics",
+          "importance": 1,
+          "essential": false,
+          "level": "advanced",
+          "trainable": true,
+          "usage": "Risk adjustment and trend analysis"
+        },
+        {
+          "id": "attention_to_detail",
+          "importance": 3,
+          "essential": true,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Measure specs and audits leave no room for error"
+        },
+        {
+          "id": "teaching_explaining",
+          "importance": 1,
+          "essential": false,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Explain data to clinical leaders"
+        }
+      ],
+      "differentiating_skills": [
+        "sql",
+        "quality_measures",
+        "data_viz"
+      ],
+      "motivations": {
+        "primary": [
+          "data",
+          "problem_solving"
+        ],
+        "secondary": [
+          "social_impact",
+          "autonomy",
+          "security"
+        ],
+        "why_rewarding": "You find the exact patients who are falling through the cracks and give care teams a list they can act on.",
+        "drawn_to": "People who like coding and puzzles, and want their data skills to improve health care.",
+        "not_for": "People who want patient contact, teaching or lots of in-person teamwork."
+      },
+      "dims": {
+        "collab": 0,
+        "structure": -1,
+        "mode": 2,
+        "level": 1,
+        "pace": 0,
+        "variability": -1,
+        "audience": -2,
+        "autonomy": 0,
+        "breadth": -1,
+        "horizon": 0,
+        "stability": -1,
+        "competition": -1,
+        "schedule": 1,
+        "location": 2,
+        "physical": -2
+      },
+      "experience": {
+        "stressors": [
+          "Submission deadlines",
+          "Numbers that do not match",
+          "Many competing requests"
+        ],
+        "frustrations": [
+          "Messy source data",
+          "Unclear requests"
+        ],
+        "burnout_risk": "low",
+        "hours": "40-45; heavier during annual submission season",
+        "work_life": "Generally good, often remote or hybrid.",
+        "loves": [
+          "Solving data puzzles",
+          "Remote flexibility",
+          "Clear impact on outreach"
+        ],
+        "dislikes": [
+          "Repetitive report refreshes",
+          "Little patient contact"
+        ]
+      },
+      "pay": {
+        "region": "US",
+        "currency": "USD",
+        "entry": {
+          "low": 44000,
+          "high": 70000
+        },
+        "mid": {
+          "low": 56000,
+          "high": 92000
+        },
+        "senior": {
+          "low": null,
+          "high": null
+        },
+        "median": 73000,
+        "median_basis": "Payscale 2026 Health Data Analyst median (not BLS; no single SOC matches this role)",
+        "confidence": "sourced",
+        "source_ids": [
+          "s11",
+          "s12",
+          "s13"
+        ],
+        "structure": "Base salary; small bonuses at health plans",
+        "variability": "low",
+        "factors": [
+          "Health plan vs hospital vs tech",
+          "SQL and Epic skills",
+          "Metro area"
+        ],
+        "geography": "Remote roles common; higher pay in large metros.",
+        "notes": "Entry = Payscale entry-level Health Data Analyst base range ($44k-$70k, average $59,998). Mid = Payscale overall 10th-90th ($56k-$92k). Payscale experienced average is $87,177; a senior range was not found."
+      },
+      "outlook": {
+        "demand": "growing",
+        "projection": null,
+        "trends": [
+          "Value-based contracts depend on quality measures",
+          "Health systems moving to cloud data platforms",
+          "Digital quality measures"
+        ],
+        "emerging": [
+          "Digital quality measurement"
+        ],
+        "ai_exposure": "high",
+        "ai_notes": "AI assistants write SQL and summaries quickly; analysts who understand measure specs and clinical context stay valuable.",
+        "stability": "Steady demand tied to quality reporting rules.",
+        "advancement": "Can move into data science, informatics or analytics management.",
+        "future_specializations": [
+          "Digital quality measures analyst"
+        ]
+      },
+      "confidence": 0.6,
+      "missing": [
+        "pay.senior",
+        "outlook.projection"
+      ],
+      "claims": [
+        {
+          "text": "Payscale 2026 Health Data Analyst average $72,853, median $73k, 10th-90th $56k-$92k",
+          "kind": "verified",
+          "source_id": "s11"
+        },
+        {
+          "text": "Payscale entry-level Health Data Analyst average $59,998, range $44k-$70k",
+          "kind": "verified",
+          "source_id": "s12"
+        },
+        {
+          "text": "Payscale experienced Health Data Analyst average $87,177",
+          "kind": "verified",
+          "source_id": "s13"
+        },
+        {
+          "text": "A HEDIS analyst posting expects knowledge of NCQA specifications, hybrid and administrative measures and audits",
+          "kind": "verified",
+          "source_id": "s27"
+        },
+        {
+          "text": "A posting describes owning monthly HEDIS builds and annual submissions to the state and CMS",
+          "kind": "verified",
+          "source_id": "s28"
+        },
+        {
+          "text": "A value-based care analyst extracts and validates data from Epic Clarity, Caboodle and SlicerDicer",
+          "kind": "verified",
+          "source_id": "s29"
+        },
+        {
+          "text": "Mid-level healthcare quality analyst postings ask for about 3 years of healthcare analytics experience",
+          "kind": "verified",
+          "source_id": "s30"
+        }
+      ],
+      "researched_at": "2026-12-06"
+    },
+    {
+      "id": "health.emergency_preparedness",
+      "name": "Public health emergency preparedness",
+      "parent_field": "health",
+      "subcategory": "Planning for outbreaks, disasters and mass-vaccination events",
+      "status": "established",
+      "summary": "You write the plan for what a health department or hospital does when a disaster or outbreak hits, then run drills so people know their jobs before it happens.",
+      "titles": {
+        "entry": [
+          "Preparedness Intern",
+          "Preparedness Specialist",
+          "Emergency Preparedness Assistant"
+        ],
+        "common": [
+          "Public Health Emergency Preparedness Coordinator",
+          "Emergency Preparedness Coordinator",
+          "Preparedness Planner"
+        ],
+        "alternative": [
+          "Hospital Emergency Management Coordinator",
+          "PHEP Coordinator",
+          "Medical Reserve Corps Coordinator",
+          "Healthcare Preparedness Specialist"
+        ]
+      },
+      "industries": [
+        "Local and state health departments",
+        "Hospitals and health systems",
+        "Healthcare coalitions",
+        "Federal agencies"
+      ],
+      "employers": [
+        "Public Health - Seattle & King County",
+        "Lewis County Public Health (WA)",
+        "Erie County (NY) Department of Health",
+        "Columbia County (OR) Public Health",
+        "Hospital systems"
+      ],
+      "seniority": [
+        {
+          "level": "entry",
+          "title": "Preparedness Specialist / Assistant",
+          "years": "0-2"
+        },
+        {
+          "level": "mid",
+          "title": "Emergency Preparedness Coordinator",
+          "years": "2-6"
+        },
+        {
+          "level": "senior",
+          "title": "Preparedness Manager / Supervisor",
+          "years": "6-10"
+        },
+        {
+          "level": "executive",
+          "title": "Director of Emergency Preparedness / Emergency Management",
+          "years": "10+"
+        }
+      ],
+      "progression": "Preparedness intern or MRC volunteer -> Preparedness Specialist -> Coordinator -> Preparedness Manager -> Director of Emergency Management for a health department or health system",
+      "related": [
+        "health.epidemiology",
+        "health.healthcare_admin",
+        "health.health_education",
+        "events.event_production"
+      ],
+      "education": {
+        "typical": "Bachelor's in public health, emergency management or a related field; an MPH helps.",
+        "certifications": [
+          "FEMA ICS/NIMS courses (ICS 100, 200, 700, 800)",
+          "CEM (Certified Emergency Manager) later"
+        ],
+        "pathways": [
+          "Health department preparedness internship",
+          "Volunteering with the Medical Reserve Corps or Red Cross",
+          "FEMA independent-study ICS courses during college"
+        ]
+      },
+      "new_grad_access": "medium",
+      "work": {
+        "description": "Preparedness coordinators get a health department or hospital ready for the day something goes wrong: a pandemic, a flood, a chemical spill, a mass-casualty shooting. Most of the year is planning: writing and updating response plans (how to open a mass vaccination site, how to get medicines to the whole county in 48 hours), training staff on their emergency roles, and running tabletop and full-scale exercises followed by an after-action report. They maintain relationships with emergency management, hospitals, schools and volunteers such as the Medical Reserve Corps. When a real emergency hits, they help run the response from the emergency operations center.",
+        "responsibilities": [
+          "Write and maintain public health emergency response plans",
+          "Design and run trainings, tabletop drills and full-scale exercises",
+          "Write after-action reports and improvement plans",
+          "Coordinate with emergency management, hospitals and community partners",
+          "Recruit and train volunteers such as the Medical Reserve Corps",
+          "Track grant deliverables for federal preparedness funding"
+        ],
+        "day_to_day": [
+          "Update the mass vaccination clinic plan with new site addresses and staffing numbers",
+          "Draft scenario injects for next month's tabletop exercise on a measles outbreak",
+          "Track which staff have finished required ICS courses in a spreadsheet",
+          "Meet the county emergency manager about shelter health services",
+          "Write the after-action report from last week's drill: what worked, what failed, who fixes it"
+        ],
+        "weekly": [
+          "Partner and healthcare coalition meetings",
+          "Planning and grant reporting",
+          "Volunteer coordination",
+          "Training sessions"
+        ],
+        "projects": [
+          "A point-of-dispensing (POD) exercise that vaccinates volunteers through a mock clinic",
+          "Updating the department's continuity of operations plan",
+          "A heat-emergency response plan",
+          "Annual federal preparedness grant report"
+        ],
+        "problems_solved": [
+          "If 10,000 people need medicine by Friday, how do we do it?",
+          "Who does what when the emergency operations center opens?",
+          "What broke in the last response and how do we fix it?"
+        ],
+        "stakeholders": [
+          "Health department leadership",
+          "County emergency management",
+          "Hospitals and healthcare coalitions",
+          "Schools and community organizations",
+          "Volunteers"
+        ],
+        "collaboration": "Highly collaborative: the job is coordinating many agencies and volunteers who do not report to you.",
+        "environment": "Office most of the time, with field exercises, site visits and on-call duty; long hours during real emergencies.",
+        "tools": [
+          "Microsoft Word and Excel",
+          "FEMA HSEEP exercise templates",
+          "WebEOC or similar incident software",
+          "Emergency alerting systems",
+          "GIS maps",
+          "Zoom/Teams"
+        ],
+        "kpis": [
+          "Plans updated on schedule",
+          "Exercises completed and improvement items closed",
+          "Staff trained in ICS",
+          "Grant deliverables met",
+          "Response time in real events"
+        ],
+        "strategic_vs_exec": "Balanced: planning and design work is strategic, while exercises and real responses are hands-on execution.",
+        "entry_vs_senior": "Juniors update plans, track training and help run exercises. Seniors design the program, lead partner relationships and take command roles during responses."
+      },
+      "skills": [
+        {
+          "id": "emergency_planning",
+          "importance": 3,
+          "essential": true,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Write response plans and design exercises"
+        },
+        {
+          "id": "project_mgmt",
+          "importance": 3,
+          "essential": true,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Run multi-agency exercises with many moving parts"
+        },
+        {
+          "id": "logistics",
+          "importance": 2,
+          "essential": true,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Plan sites, supplies and staffing for mass clinics or shelters"
+        },
+        {
+          "id": "stakeholder_mgmt",
+          "importance": 3,
+          "essential": true,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Coordinate agencies and partners you do not control"
+        },
+        {
+          "id": "writing",
+          "importance": 2,
+          "essential": true,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Plans, after-action reports and grant reports"
+        },
+        {
+          "id": "workshop_facilitation",
+          "importance": 2,
+          "essential": false,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Run tabletop exercises and trainings"
+        },
+        {
+          "id": "composure_under_pressure",
+          "importance": 2,
+          "essential": true,
+          "level": "advanced",
+          "trainable": true,
+          "usage": "Stay organized when a real emergency hits"
+        },
+        {
+          "id": "volunteer_management",
+          "importance": 1,
+          "essential": false,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Recruit and train Medical Reserve Corps volunteers"
+        },
+        {
+          "id": "health_systems",
+          "importance": 2,
+          "essential": false,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Know how hospitals and public health respond together"
+        },
+        {
+          "id": "emergency_response",
+          "importance": 1,
+          "essential": false,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Basic incident command concepts used in responses"
+        }
+      ],
+      "differentiating_skills": [
+        "emergency_planning",
+        "logistics",
+        "workshop_facilitation"
+      ],
+      "motivations": {
+        "primary": [
+          "social_impact",
+          "variety",
+          "achievement"
+        ],
+        "secondary": [
+          "adventure",
+          "people"
+        ],
+        "why_rewarding": "When something terrible happens, your plan is what lets the community get help fast.",
+        "drawn_to": "Organized people who like planning, logistics and being calm in a crisis.",
+        "not_for": "People who need to see results every week, dislike paperwork, or cannot be on call."
+      },
+      "dims": {
+        "collab": 2,
+        "structure": 0,
+        "mode": 0,
+        "level": 0,
+        "pace": -1,
+        "variability": 1,
+        "audience": 1,
+        "autonomy": 1,
+        "breadth": 2,
+        "horizon": -2,
+        "stability": -2,
+        "competition": -2,
+        "schedule": -1,
+        "location": -1,
+        "physical": -1
+      },
+      "experience": {
+        "stressors": [
+          "Real emergencies with long hours",
+          "On-call duty",
+          "Partners who do not show up to plan"
+        ],
+        "frustrations": [
+          "Plans that sit on a shelf",
+          "Funding tied to federal grants"
+        ],
+        "burnout_risk": "medium",
+        "hours": "40 most weeks; very long days during real emergencies and exercises",
+        "work_life": "Predictable most of the year with sudden intense periods.",
+        "loves": [
+          "Variety",
+          "Feeling useful in a crisis",
+          "Working across many agencies"
+        ],
+        "dislikes": [
+          "Paperwork",
+          "Waiting for something that may never happen"
+        ]
+      },
+      "pay": {
+        "region": "US",
+        "currency": "USD",
+        "entry": {
+          "low": 55590,
+          "high": 70041
+        },
+        "mid": {
+          "low": 70041,
+          "high": 94152
+        },
+        "senior": {
+          "low": null,
+          "high": null
+        },
+        "median": null,
+        "median_basis": "No BLS figure for this specialty was found; ranges come from 2025-2026 county health department postings (Erie County NY, Lewis County WA)",
+        "confidence": "estimated",
+        "source_ids": [
+          "s31",
+          "s32",
+          "s33",
+          "s35"
+        ],
+        "structure": "Base salary; government benefits; some overtime or on-call pay",
+        "variability": "low",
+        "factors": [
+          "Local vs state vs hospital employer",
+          "Metro cost of living",
+          "Union pay scales"
+        ],
+        "geography": "Seattle & King County posted $47.01-$59.59 per hour (January 2026), far above Erie County NY's $55,590 starting salary.",
+        "notes": "Entry low = Erie County starting salary; mid = Lewis County WA posted range (October 2025). A few postings are not a national distribution, so this is estimated. Tulane cites an older Payscale median of about $51,800 (May 2022)."
+      },
+      "outlook": {
+        "demand": "mixed",
+        "projection": null,
+        "trends": [
+          "Climate-driven heat, wildfire and flood planning",
+          "Federal preparedness funding cycles drive hiring",
+          "Hospitals required to have emergency programs"
+        ],
+        "emerging": [
+          "Climate and heat preparedness"
+        ],
+        "ai_exposure": "low",
+        "ai_notes": "AI can draft plan sections and reports; coordinating partners and running drills and responses stays human.",
+        "stability": "Tied to federal preparedness grants; positions can grow or shrink with funding.",
+        "advancement": "Move to manager or director of emergency management at a health department or health system.",
+        "future_specializations": [
+          "Climate health preparedness"
+        ]
+      },
+      "confidence": 0.45,
+      "missing": [
+        "pay.median",
+        "pay.senior",
+        "outlook.projection"
+      ],
+      "claims": [
+        {
+          "text": "Lewis County WA coordinator develops and maintains response plans, runs trainings and exercises and liaises with community partners; posted at $70,041-$94,152",
+          "kind": "verified",
+          "source_id": "s31"
+        },
+        {
+          "text": "Seattle & King County posted the role at $47.01-$59.59 per hour",
+          "kind": "verified",
+          "source_id": "s32"
+        },
+        {
+          "text": "Erie County NY lists a starting salary of $55,590",
+          "kind": "verified",
+          "source_id": "s33"
+        },
+        {
+          "text": "Columbia County OR duties include the PHEP program, Cities Readiness Initiative and Medical Reserve Corps",
+          "kind": "verified",
+          "source_id": "s34"
+        },
+        {
+          "text": "Hospitals also employ emergency preparedness coordinators",
+          "kind": "verified",
+          "source_id": "s36"
+        },
+        {
+          "text": "Demand depends on federal preparedness grant funding",
+          "kind": "inference"
+        }
+      ],
+      "researched_at": "2026-12-06"
+    }
+  ],
+  "clusters": [
+    {
+      "id": "health.c1",
+      "name": "Health department roles",
+      "members": [
+        "health.epidemiology",
+        "health.health_education",
+        "health.emergency_preparedness"
+      ],
+      "common": "All work for or with local and state health departments to protect a whole community rather than treat individual patients, and are often funded by grants.",
+      "differences": [
+        {
+          "id": "health.epidemiology",
+          "distinct": "Finds out what is making people sick, using data and case interviews",
+          "responsibilities": "Surveillance, outbreak investigation, disease reports",
+          "skills": [
+            "disease_surveillance",
+            "statistics",
+            "research_methods"
+          ],
+          "motivations": [
+            "data",
+            "curiosity"
+          ],
+          "preferences": "Analytical (mode +2), behind the scenes"
+        },
+        {
+          "id": "health.health_education",
+          "distinct": "Changes what people do through teaching and campaigns",
+          "responsibilities": "Curricula, workshops, campaigns, pre/post evaluation",
+          "skills": [
+            "curriculum_design",
+            "public_speaking",
+            "teaching_explaining"
+          ],
+          "motivations": [
+            "helping",
+            "people"
+          ],
+          "preferences": "People-facing (audience +2), more creative"
+        },
+        {
+          "id": "health.emergency_preparedness",
+          "distinct": "Gets the system ready for emergencies before they happen",
+          "responsibilities": "Response plans, drills, partner coordination",
+          "skills": [
+            "emergency_planning",
+            "logistics",
+            "stakeholder_mgmt"
+          ],
+          "motivations": [
+            "variety",
+            "achievement"
+          ],
+          "preferences": "Collaborative and generalist; long horizon"
+        }
+      ],
+      "question_ids": [
+        "health.q1",
+        "health.q4",
+        "health.q5"
+      ],
+      "fit_patterns": [
+        {
+          "id": "health.epidemiology",
+          "pattern": "Picks contact tracing and case charts in q1 and the cited analysis in q4"
+        },
+        {
+          "id": "health.health_education",
+          "pattern": "Picks the parent Q&A in q1, teaching in q3 and evening community events in q5"
+        },
+        {
+          "id": "health.emergency_preparedness",
+          "pattern": "Picks the pop-up clinic in q1, the flood shelter in q4 and on-call duty in q5"
+        }
+      ]
+    },
+    {
+      "id": "health.c2",
+      "name": "Hospital-side roles that are not clinical",
+      "members": [
+        "health.healthcare_admin",
+        "health.clinical_research",
+        "health.health_data_analytics"
+      ],
+      "common": "All work inside hospitals, clinics or health plans supporting care without being doctors or nurses, and all touch patient data under HIPAA.",
+      "differences": [
+        {
+          "id": "health.healthcare_admin",
+          "distinct": "Runs the operation: staff, budgets, patient flow",
+          "responsibilities": "Managing clinics or departments and leading improvement projects",
+          "skills": [
+            "budgeting",
+            "process_improvement",
+            "stakeholder_mgmt"
+          ],
+          "motivations": [
+            "leadership",
+            "achievement"
+          ],
+          "preferences": "Highly collaborative, generalist, on site"
+        },
+        {
+          "id": "health.clinical_research",
+          "distinct": "Runs medical studies with patients, exactly by the protocol",
+          "responsibilities": "Recruitment, consent, study visits, IRB paperwork",
+          "skills": [
+            "good_clinical_practice",
+            "attention_to_detail",
+            "patient_education"
+          ],
+          "motivations": [
+            "helping",
+            "curiosity"
+          ],
+          "preferences": "Very structured, executional, fixed on-site hours"
+        },
+        {
+          "id": "health.health_data_analytics",
+          "distinct": "Turns records and claims into measures and dashboards",
+          "responsibilities": "SQL, quality measures, dashboards",
+          "skills": [
+            "sql",
+            "quality_measures",
+            "data_viz"
+          ],
+          "motivations": [
+            "data",
+            "problem_solving"
+          ],
+          "preferences": "Independent, analytical, remote-friendly"
+        }
+      ],
+      "question_ids": [
+        "health.q2",
+        "health.q3",
+        "health.q5"
+      ],
+      "fit_patterns": [
+        {
+          "id": "health.healthcare_admin",
+          "pattern": "Picks redesigning patient flow in q2 and back-to-back meetings in q3"
+        },
+        {
+          "id": "health.clinical_research",
+          "pattern": "Picks bedside study enrollment in q2, protocol visits in q3 and 7 a.m. clinic hours in q5"
+        },
+        {
+          "id": "health.health_data_analytics",
+          "pattern": "Picks timestamp analysis in q2, coding in q3 and remote SQL work in q5"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "health.q1",
+      "stage": "refine",
+      "prompt": "A student at a local high school has measles. Your health department team splits up four jobs. Which one do you take?",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Call the family, list everyone the student was near, and chart new cases by day",
+          "effects": {
+            "health.epidemiology": 3,
+            "health.health_data_analytics": 1,
+            "health.healthcare_admin": -1
+          },
+          "dims": {
+            "mode": 1
+          },
+          "motivations": [
+            "problem_solving"
+          ]
+        },
+        {
+          "id": "b",
+          "label": "Write the letter to parents and run a Q&A session at the school that night",
+          "effects": {
+            "health.health_education": 3,
+            "health.emergency_preparedness": 1,
+            "health.health_data_analytics": -2
+          },
+          "dims": {
+            "audience": 2
+          },
+          "motivations": [
+            "helping"
+          ]
+        },
+        {
+          "id": "c",
+          "label": "Set up a pop-up vaccine clinic by Saturday: location, staff, supplies and sign-in flow",
+          "effects": {
+            "health.emergency_preparedness": 3,
+            "health.healthcare_admin": 1,
+            "health.health_data_analytics": -1
+          },
+          "dims": {
+            "level": 1,
+            "pace": 1
+          },
+          "motivations": [
+            "achievement"
+          ]
+        },
+        {
+          "id": "d",
+          "label": "Build the dashboard that updates vaccination rates by school every morning",
+          "effects": {
+            "health.health_data_analytics": 3,
+            "health.epidemiology": 1,
+            "health.health_education": -1
+          },
+          "dims": {
+            "audience": -2,
+            "mode": 2
+          },
+          "motivations": [
+            "data"
+          ]
+        }
+      ],
+      "differentiates": [
+        "health.epidemiology",
+        "health.health_education",
+        "health.emergency_preparedness",
+        "health.health_data_analytics"
+      ],
+      "dimensions": [
+        "mode",
+        "audience",
+        "level"
+      ],
+      "follow_up": {
+        "c": [
+          "health.q4"
+        ]
+      },
+      "why": "Each task is the signature outbreak job of a different public health role: investigation, education, logistics, or data."
+    },
+    {
+      "id": "health.q2",
+      "stage": "refine",
+      "prompt": "Your hospital's emergency room wait times jumped 30% this quarter. Which piece of the fix do you want to own?",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Pull timestamps from the patient records and find exactly which step got slower",
+          "effects": {
+            "health.health_data_analytics": 3,
+            "health.healthcare_admin": 1,
+            "health.health_education": -1
+          },
+          "dims": {
+            "mode": 2,
+            "audience": -1
+          },
+          "motivations": [
+            "data"
+          ]
+        },
+        {
+          "id": "b",
+          "label": "Spend a week watching triage, redesign the patient flow, and get doctors and nurses to agree to it",
+          "effects": {
+            "health.healthcare_admin": 3,
+            "health.clinical_research": -1,
+            "health.health_data_analytics": -1
+          },
+          "dims": {
+            "collab": 2
+          },
+          "motivations": [
+            "leadership"
+          ]
+        },
+        {
+          "id": "c",
+          "label": "Write the plan for when a bus crash sends 40 patients at once, then run the drill",
+          "effects": {
+            "health.emergency_preparedness": 3,
+            "health.healthcare_admin": 1,
+            "health.epidemiology": -1
+          },
+          "dims": {
+            "variability": 1
+          },
+          "motivations": [
+            "adventure"
+          ]
+        },
+        {
+          "id": "d",
+          "label": "Enroll patients at the bedside in a study testing whether a new triage tool speeds care",
+          "effects": {
+            "health.clinical_research": 3,
+            "health.epidemiology": 1,
+            "health.healthcare_admin": -1
+          },
+          "dims": {
+            "structure": -2,
+            "audience": 2
+          },
+          "motivations": [
+            "curiosity"
+          ]
+        }
+      ],
+      "differentiates": [
+        "health.health_data_analytics",
+        "health.healthcare_admin",
+        "health.emergency_preparedness",
+        "health.clinical_research"
+      ],
+      "dimensions": [
+        "mode",
+        "collab",
+        "structure"
+      ],
+      "why": "Separates the hospital-side roles: analyst, operator, preparedness planner, and research coordinator."
+    },
+    {
+      "id": "health.q3",
+      "stage": "refine",
+      "prompt": "Picture a good Tuesday at work. Which one sounds most like you?",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Seeing four study participants, following each step of the protocol exactly and logging everything",
+          "effects": {
+            "health.clinical_research": 3,
+            "health.health_education": 1,
+            "health.health_data_analytics": -2
+          },
+          "dims": {
+            "structure": -2,
+            "audience": 2
+          },
+          "motivations": [
+            "tangible"
+          ]
+        },
+        {
+          "id": "b",
+          "label": "Headphones on, writing code until the numbers finally match the spec",
+          "effects": {
+            "health.health_data_analytics": 2,
+            "health.epidemiology": 2,
+            "health.health_education": -2,
+            "health.healthcare_admin": -1
+          },
+          "dims": {
+            "collab": -2,
+            "audience": -2
+          },
+          "motivations": [
+            "problem_solving"
+          ]
+        },
+        {
+          "id": "c",
+          "label": "Teaching a workshop you designed to a room of teenagers or parents",
+          "effects": {
+            "health.health_education": 3,
+            "health.emergency_preparedness": 1,
+            "health.clinical_research": -1
+          },
+          "dims": {
+            "audience": 2,
+            "mode": -1
+          },
+          "motivations": [
+            "people"
+          ]
+        },
+        {
+          "id": "d",
+          "label": "Back-to-back meetings where you fix a staffing gap and decide on a budget request",
+          "effects": {
+            "health.healthcare_admin": 3,
+            "health.emergency_preparedness": 1,
+            "health.epidemiology": -1
+          },
+          "dims": {
+            "collab": 2,
+            "breadth": 2
+          },
+          "motivations": [
+            "leadership"
+          ]
+        }
+      ],
+      "differentiates": [
+        "health.clinical_research",
+        "health.health_data_analytics",
+        "health.epidemiology",
+        "health.health_education",
+        "health.healthcare_admin"
+      ],
+      "dimensions": [
+        "audience",
+        "collab",
+        "structure"
+      ],
+      "why": "Day-to-day texture differs sharply: protocol-driven patient contact, solo coding, teaching, or managing."
+    },
+    {
+      "id": "health.q4",
+      "stage": "refine",
+      "prompt": "A year from now, which result would make you proudest?",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Your analysis was cited when the state changed its school vaccine rules",
+          "effects": {
+            "health.epidemiology": 3,
+            "health.health_data_analytics": 1,
+            "health.healthcare_admin": -1
+          },
+          "dims": {
+            "horizon": -1
+          },
+          "motivations": [
+            "influence"
+          ]
+        },
+        {
+          "id": "b",
+          "label": "A clinic you run cut its no-show rate from 20% to 12%",
+          "effects": {
+            "health.healthcare_admin": 3,
+            "health.health_data_analytics": -1
+          },
+          "dims": {
+            "horizon": 1
+          },
+          "motivations": [
+            "achievement"
+          ]
+        },
+        {
+          "id": "c",
+          "label": "Forty patients finished a drug trial at your site with zero protocol deviations",
+          "effects": {
+            "health.clinical_research": 3,
+            "health.health_education": -1
+          },
+          "dims": {
+            "structure": -2
+          },
+          "motivations": [
+            "mastery"
+          ]
+        },
+        {
+          "id": "d",
+          "label": "When a flood hit, the shelter clinic opened in two hours because of the plan you wrote and drilled",
+          "effects": {
+            "health.emergency_preparedness": 3,
+            "health.epidemiology": -1
+          },
+          "dims": {
+            "variability": 1
+          },
+          "motivations": [
+            "social_impact"
+          ]
+        },
+        {
+          "id": "e",
+          "label": "Teens at five schools vaped less after a program you designed and taught",
+          "effects": {
+            "health.health_education": 3,
+            "health.health_data_analytics": -1
+          },
+          "dims": {
+            "audience": 2
+          },
+          "motivations": [
+            "helping"
+          ]
+        }
+      ],
+      "differentiates": [
+        "health.epidemiology",
+        "health.healthcare_admin",
+        "health.clinical_research",
+        "health.emergency_preparedness",
+        "health.health_education"
+      ],
+      "dimensions": [
+        "horizon",
+        "structure"
+      ],
+      "why": "Asks which outcome feels like success; each points to the main KPI of one specialization."
+    },
+    {
+      "id": "health.q5",
+      "stage": "refine",
+      "prompt": "Every job has a catch. Which one would you accept most easily?",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Being on call some weekends for outbreaks or disasters",
+          "effects": {
+            "health.emergency_preparedness": 2,
+            "health.epidemiology": 1,
+            "health.health_data_analytics": -1
+          },
+          "dims": {
+            "schedule": -1
+          },
+          "motivations": [
+            "adventure"
+          ]
+        },
+        {
+          "id": "b",
+          "label": "Fixed on-site hours with patient visits starting at 7 a.m.",
+          "effects": {
+            "health.clinical_research": 2,
+            "health.healthcare_admin": 1,
+            "health.health_data_analytics": -2
+          },
+          "dims": {
+            "schedule": -2,
+            "location": -2
+          },
+          "motivations": [
+            "security"
+          ]
+        },
+        {
+          "id": "c",
+          "label": "Working remotely but staring at SQL and spreadsheets most of the day",
+          "effects": {
+            "health.health_data_analytics": 3,
+            "health.epidemiology": 1,
+            "health.health_education": -2,
+            "health.clinical_research": -2
+          },
+          "dims": {
+            "location": 2,
+            "audience": -2
+          },
+          "motivations": [
+            "data"
+          ]
+        },
+        {
+          "id": "d",
+          "label": "Lower starting pay and evening community events, but you are out with people",
+          "effects": {
+            "health.health_education": 3,
+            "health.healthcare_admin": -1
+          },
+          "dims": {
+            "audience": 2,
+            "schedule": -1
+          },
+          "motivations": [
+            "people"
+          ]
+        }
+      ],
+      "differentiates": [
+        "health.emergency_preparedness",
+        "health.clinical_research",
+        "health.health_data_analytics",
+        "health.health_education"
+      ],
+      "dimensions": [
+        "schedule",
+        "location",
+        "audience"
+      ],
+      "why": "Tests tolerance for the real downside of each role: on-call duty, fixed clinic hours, screen-heavy remote work, or modest pay with evening events."
+    }
+  ],
+  "new_skills": [
+    {
+      "id": "disease_surveillance",
+      "name": "Disease surveillance and outbreak investigation",
+      "category": "technical",
+      "definition": "Monitoring reportable-disease data, applying case definitions and investigating clusters to find sources and stop spread"
+    },
+    {
+      "id": "good_clinical_practice",
+      "name": "Good Clinical Practice (GCP) and IRB compliance",
+      "category": "knowledge",
+      "definition": "Rules for running human-subjects research: informed consent, protocol adherence, documentation and IRB/adverse-event reporting"
+    },
+    {
+      "id": "quality_measures",
+      "name": "Healthcare quality measures",
+      "category": "knowledge",
+      "definition": "Building and interpreting standardized quality metrics such as HEDIS, CMS Star Ratings and readmission rates to their specifications"
+    },
+    {
+      "id": "emergency_planning",
+      "name": "Emergency preparedness planning",
+      "category": "functional",
+      "definition": "Writing response plans and designing, running and evaluating drills and exercises (e.g., HSEEP, ICS) before a disaster happens"
+    },
+    {
+      "id": "hipaa_privacy",
+      "name": "Health privacy (HIPAA)",
+      "category": "knowledge",
+      "definition": "Handling protected health information under HIPAA and confidentiality rules: minimum necessary access, de-identification and secure sharing"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Epidemiologists (Occupational Outlook Handbook)",
+      "publisher": "U.S. Bureau of Labor Statistics",
+      "url": "https://www.bls.gov/ooh/life-physical-and-social-science/epidemiologists.htm",
+      "accessed": "2026-12-06",
+      "published": "2026",
+      "scope": "US",
+      "type": "government"
+    },
+    {
+      "id": "s2",
+      "title": "National Wages 19-1041.00 Epidemiologists",
+      "publisher": "O*NET OnLine (BLS OEWS data)",
+      "url": "https://www.onetonline.org/link/localwages/19-1041.00",
+      "accessed": "2026-12-06",
+      "published": "2026",
+      "scope": "US",
+      "type": "government"
+    },
+    {
+      "id": "s3",
+      "title": "Health Education Specialists (Occupational Outlook Handbook)",
+      "publisher": "U.S. Bureau of Labor Statistics",
+      "url": "https://www.bls.gov/ooh/community-and-social-service/health-educators.htm",
+      "accessed": "2026-12-06",
+      "published": "2026",
+      "scope": "US",
+      "type": "government"
+    },
+    {
+      "id": "s4",
+      "title": "Community Health Workers (Occupational Outlook Handbook)",
+      "publisher": "U.S. Bureau of Labor Statistics",
+      "url": "https://www.bls.gov/ooh/community-and-social-service/community-health-workers.htm",
+      "accessed": "2026-12-06",
+      "published": "2026",
+      "scope": "US",
+      "type": "government"
+    },
+    {
+      "id": "s5",
+      "title": "Medical and Health Services Managers (Occupational Outlook Handbook)",
+      "publisher": "U.S. Bureau of Labor Statistics",
+      "url": "https://www.bls.gov/ooh/management/medical-and-health-services-managers.htm",
+      "accessed": "2026-12-06",
+      "published": "2026",
+      "scope": "US",
+      "type": "government"
+    },
+    {
+      "id": "s6",
+      "title": "National Wages 11-9111.00 Medical and Health Services Managers",
+      "publisher": "O*NET OnLine (BLS OEWS data)",
+      "url": "https://www.onetonline.org/link/localwages/11-9111.00",
+      "accessed": "2026-12-06",
+      "published": "2026",
+      "scope": "US",
+      "type": "government"
+    },
+    {
+      "id": "s7",
+      "title": "Average Entry-Level Clinical Research Coordinator (CRC) Salary",
+      "publisher": "Payscale",
+      "url": "https://www.payscale.com/research/US/Job=Clinical_Research_Coordinator_(CRC)/Salary/733e460f/Entry-Level",
+      "accessed": "2026-12-06",
+      "published": "2026",
+      "scope": "US",
+      "type": "salary_database"
+    },
+    {
+      "id": "s8",
+      "title": "Average Clinical Research Associate (CRA) Salary",
+      "publisher": "Payscale",
+      "url": "https://www.payscale.com/research/US/Job=Clinical_Research_Associate_(CRA)/Salary",
+      "accessed": "2026-12-06",
+      "published": "2026",
+      "scope": "US",
+      "type": "salary_database"
+    },
+    {
+      "id": "s9",
+      "title": "Average Experienced Clinical Research Associate (CRA) Salary",
+      "publisher": "Payscale",
+      "url": "https://www.payscale.com/research/US/Job=Clinical_Research_Associate_(CRA)/Salary/764c5fd6/Experienced",
+      "accessed": "2026-12-06",
+      "published": "2026",
+      "scope": "US",
+      "type": "salary_database"
+    },
+    {
+      "id": "s10",
+      "title": "Average Late-Career Clinical Research Associate (CRA) Salary",
+      "publisher": "Payscale",
+      "url": "https://www.payscale.com/research/US/Job=Clinical_Research_Associate_(CRA)/Salary/48411679/Late-Career",
+      "accessed": "2026-12-06",
+      "published": "2026",
+      "scope": "US",
+      "type": "salary_database"
+    },
+    {
+      "id": "s11",
+      "title": "Average Health Data Analyst Salary",
+      "publisher": "Payscale",
+      "url": "https://www.payscale.com/research/US/Job=Health_Data_Analyst/Salary",
+      "accessed": "2026-12-06",
+      "published": "2026",
+      "scope": "US",
+      "type": "salary_database"
+    },
+    {
+      "id": "s12",
+      "title": "Average Entry-Level Health Data Analyst Salary",
+      "publisher": "Payscale",
+      "url": "https://www.payscale.com/research/US/Job=Health_Data_Analyst/Salary/042e8396/Entry-Level",
+      "accessed": "2026-12-06",
+      "published": "2026",
+      "scope": "US",
+      "type": "salary_database"
+    },
+    {
+      "id": "s13",
+      "title": "Average Experienced Health Data Analyst Salary",
+      "publisher": "Payscale",
+      "url": "https://www.payscale.com/research/US/Job=Health_Data_Analyst/Salary/097e7f56/Experienced",
+      "accessed": "2026-12-06",
+      "published": "2026",
+      "scope": "US",
+      "type": "salary_database"
+    },
+    {
+      "id": "s14",
+      "title": "Average Entry-Level Public Health Educator Salary",
+      "publisher": "Payscale",
+      "url": "https://www.payscale.com/research/US/Job=Public_Health_Educator/Salary/770d6b8c/Entry-Level",
+      "accessed": "2026-12-06",
+      "published": "2026",
+      "scope": "US",
+      "type": "salary_database"
+    },
+    {
+      "id": "s15",
+      "title": "Average Experienced Public Health Educator Salary",
+      "publisher": "Payscale",
+      "url": "https://www.payscale.com/research/US/Job=Public_Health_Educator/Salary/1f933099/Experienced",
+      "accessed": "2026-12-06",
+      "published": "2026",
+      "scope": "US",
+      "type": "salary_database"
+    },
+    {
+      "id": "s16",
+      "title": "Average Mid-Career Health Educator with Public Health Skills Salary",
+      "publisher": "Payscale",
+      "url": "https://www.payscale.com/research/US/Job=Health_Educator/Salary/e194ece5/Mid-Career-Public-Health",
+      "accessed": "2026-12-06",
+      "published": "2026",
+      "scope": "US",
+      "type": "salary_database"
+    },
+    {
+      "id": "s17",
+      "title": "Health Educator Salary (benchmark)",
+      "publisher": "Salary.com",
+      "url": "https://salary.com/research/salary/benchmark/health-educator-salary",
+      "accessed": "2026-12-06",
+      "published": "2026",
+      "scope": "US",
+      "type": "salary_database"
+    },
+    {
+      "id": "s18",
+      "title": "Average Entry-Level Certified Health Education Specialist (CHES) Salary",
+      "publisher": "Payscale",
+      "url": "https://www.payscale.com/research/US/Job=Certified_Health_Education_Specialist_(CHES)/Salary/6c8237a0/Entry-Level",
+      "accessed": "2026-12-06",
+      "published": "2026",
+      "scope": "US",
+      "type": "salary_database"
+    },
+    {
+      "id": "s19",
+      "title": "Administrative Fellowship (Columbia University Irving Medical Center)",
+      "publisher": "Columbia University Vagelos College of Physicians and Surgeons",
+      "url": "https://vagelos.columbia.edu/node/24419",
+      "accessed": "2026-12-06",
+      "published": "2025",
+      "scope": "US",
+      "type": "employer_posting"
+    },
+    {
+      "id": "s20",
+      "title": "How Much Does an Administrative Fellow Make?",
+      "publisher": "Salary.com",
+      "url": "https://www.salary.com/research/salary/position/administrative-fellow-salary",
+      "accessed": "2026-12-06",
+      "published": "2026",
+      "scope": "US",
+      "type": "salary_database"
+    },
+    {
+      "id": "s21",
+      "title": "Administrative Fellowship Program jobs",
+      "publisher": "ZipRecruiter",
+      "url": "https://www.ziprecruiter.com/Jobs/Administrative-Fellowship-Program",
+      "accessed": "2026-12-06",
+      "published": "2026",
+      "scope": "US",
+      "type": "employer_posting"
+    },
+    {
+      "id": "s22",
+      "title": "Administrative Fellowship Structure",
+      "publisher": "UChicago Medicine",
+      "url": "https://www.uchicagomedicine.org/about-us/careers/career-development/administrative-fellowship/administrative-fellowship-structure",
+      "accessed": "2026-12-06",
+      "published": "2025",
+      "scope": "US",
+      "type": "employer_posting"
+    },
+    {
+      "id": "s23",
+      "title": "About the Administrative Fellowship",
+      "publisher": "Children's Hospital Los Angeles",
+      "url": "https://chla.org/administrative-fellowship",
+      "accessed": "2026-12-06",
+      "published": "2025",
+      "scope": "US",
+      "type": "employer_posting"
+    },
+    {
+      "id": "s24",
+      "title": "Clinical Research Coordinator job description (1201, 2024)",
+      "publisher": "Duke University School of Nursing",
+      "url": "https://nursing.duke.edu/system/files/job_descriptions/1201_CRC_7-23-2024.pdf",
+      "accessed": "2026-12-06",
+      "published": "2024-07",
+      "scope": "US",
+      "type": "employer_posting"
+    },
+    {
+      "id": "s25",
+      "title": "Clinical Research Coordinator job description (1201, 2023)",
+      "publisher": "Duke University School of Nursing",
+      "url": "https://nursing.duke.edu/system/files/job_descriptions/1201_Clinical%20Research%20Coordinator_6-8-23_0.pdf",
+      "accessed": "2026-12-06",
+      "published": "2023-06",
+      "scope": "US",
+      "type": "employer_posting"
+    },
+    {
+      "id": "s26",
+      "title": "Clinical Research Coordination 101: A Practical Crash Course for Getting Started",
+      "publisher": "Northwestern University IRB Office",
+      "url": "https://www.northwestern.edu/irb/education/docs/clinical-research-coordination-101_a-practical-crash-course-for-getting-started.pdf",
+      "accessed": "2026-12-06",
+      "published": "",
+      "scope": "US",
+      "type": "academic"
+    },
+    {
+      "id": "s27",
+      "title": "HEDIS Data Analyst (job posting)",
+      "publisher": "Dice",
+      "url": "https://www.dice.com/job-detail/c830c28a-d38c-4194-ab8f-3fd1c6e0aeb1",
+      "accessed": "2026-12-06",
+      "published": "2026",
+      "scope": "US",
+      "type": "employer_posting"
+    },
+    {
+      "id": "s28",
+      "title": "Medical Management Data Analyst (job posting)",
+      "publisher": "Dice",
+      "url": "https://www.dice.com/job-detail/4572887b-8b0b-4253-9025-7c9a8e42b13d",
+      "accessed": "2026-12-06",
+      "published": "2026",
+      "scope": "US",
+      "type": "employer_posting"
+    },
+    {
+      "id": "s29",
+      "title": "Business Analyst - Value Based Care (job posting)",
+      "publisher": "CareerBuilder",
+      "url": "https://www.careerbuilder.com/job-details/business-analyst-value-based-care-austin-tx--7565a895-94cc-45c2-ad3a-007aeb69c0d5",
+      "accessed": "2026-12-06",
+      "published": "2026",
+      "scope": "US",
+      "type": "employer_posting"
+    },
+    {
+      "id": "s30",
+      "title": "Healthcare Quality & Population Data Analyst (job posting)",
+      "publisher": "Dice",
+      "url": "https://www.dice.com/job-detail/522aceae-7455-47f1-8f4d-44a822641d3e?q=SQL+DBA",
+      "accessed": "2026-12-06",
+      "published": "2026",
+      "scope": "US",
+      "type": "employer_posting"
+    },
+    {
+      "id": "s31",
+      "title": "Emergency Preparedness Coordinator - Lewis County Public Health (job)",
+      "publisher": "University of Washington School of Public Health careers board",
+      "url": "https://sph.washington.edu/careers/job/21715",
+      "accessed": "2026-12-06",
+      "published": "2025-10",
+      "scope": "US",
+      "type": "employer_posting"
+    },
+    {
+      "id": "s32",
+      "title": "Emergency Preparedness Coordinator - Public Health - Seattle & King County (job)",
+      "publisher": "University of Washington School of Public Health careers board",
+      "url": "https://sph.washington.edu/careers/job/21901",
+      "accessed": "2026-12-06",
+      "published": "2026-01",
+      "scope": "US",
+      "type": "employer_posting"
+    },
+    {
+      "id": "s33",
+      "title": "Public Health Emergency Preparedness Coordinator (posting)",
+      "publisher": "Erie County, NY",
+      "url": "https://www3.erie.gov/employment/posting/public-health-emergency-preparedness-coordinator-0",
+      "accessed": "2026-12-06",
+      "published": "",
+      "scope": "US",
+      "type": "employer_posting"
+    },
+    {
+      "id": "s34",
+      "title": "Public Health Emergency Preparedness Coordinator job description (2023)",
+      "publisher": "Columbia County, OR",
+      "url": "https://www.columbiacountyor.gov/media/Human%20Resources/Job%20Descriptions/Public%20Health/Public%20Health%20Emergency%20Preparedness%20Coordinator%202023.pdf",
+      "accessed": "2026-12-06",
+      "published": "2023",
+      "scope": "US",
+      "type": "employer_posting"
+    },
+    {
+      "id": "s35",
+      "title": "Emergency Preparedness Coordinator (career overview)",
+      "publisher": "Tulane University School of Public Health",
+      "url": "https://publichealth.tulane.edu/blog/emergency-preparedness-coordinator",
+      "accessed": "2026-12-06",
+      "published": "",
+      "scope": "US",
+      "type": "publication"
+    },
+    {
+      "id": "s36",
+      "title": "Hospital Emergency Preparedness Coordinator Job Descriptions (technical assistance)",
+      "publisher": "ASPR TRACIE, U.S. Department of Health and Human Services",
+      "url": "https://files.asprtracie.hhs.gov/documents/aspr-tracie-ta---hospital-ep-coordinator-job-descriptions---8-14-19.doc.pdf",
+      "accessed": "2026-12-06",
+      "published": "2019-08",
+      "scope": "US",
+      "type": "government"
+    },
+    {
+      "id": "s37",
+      "title": "Epidemiology Series class specification",
+      "publisher": "Nebraska Department of Administrative Services",
+      "url": "https://das.nebraska.gov/personnel/classcomp/jobspecs/consolidation/EpidemiologySeries.pdf",
+      "accessed": "2026-12-06",
+      "published": "",
+      "scope": "US",
+      "type": "government"
+    },
+    {
+      "id": "s38",
+      "title": "Epidemiologist job class",
+      "publisher": "State of Arkansas",
+      "url": "https://sas.arkansas.gov/job_class_codes/epidemiologist/",
+      "accessed": "2026-12-06",
+      "published": "",
+      "scope": "US",
+      "type": "government"
+    },
+    {
+      "id": "s39",
+      "title": "Epidemiologist (county job listing)",
+      "publisher": "Wisconsin Counties Association",
+      "url": "https://www.wicounties.org/job/epidemiologist/",
+      "accessed": "2026-12-06",
+      "published": "",
+      "scope": "US",
+      "type": "employer_posting"
+    },
+    {
+      "id": "s40",
+      "title": "Epidemiology and Disease Intervention careers",
+      "publisher": "Tennessee Department of Health",
+      "url": "https://www.tn.gov/health/health-program-areas/careers/career-hub/epidemiology-and-disease-intervention.html",
+      "accessed": "2026-12-06",
+      "published": "",
+      "scope": "US",
+      "type": "government"
+    },
+    {
+      "id": "s41",
+      "title": "Epidemiologist 1 class specification",
+      "publisher": "Washington State Office of Financial Management",
+      "url": "https://ofm.wa.gov/hr-policies/compensation-job-classes/job-classes-salaries/listing/specifications/800",
+      "accessed": "2026-12-06",
+      "published": "",
+      "scope": "US",
+      "type": "government"
+    },
+    {
+      "id": "s42",
+      "title": "Administrative Fellowship: Compensation",
+      "publisher": "University Hospitals (Cleveland)",
+      "url": "https://www.uhhospitals.org/medical-education/administrative-fellowship/compensation",
+      "accessed": "2026-12-06",
+      "published": "",
+      "scope": "US",
+      "type": "employer_posting"
+    }
+  ]
+}

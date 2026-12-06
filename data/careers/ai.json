@@ -1,0 +1,3485 @@
+{
+ "schema": 1,
+ "field_id": "ai",
+ "field_title": "AI & machine learning",
+ "family": "Technology & engineering",
+ "is_new_family": false,
+ "researched_at": "2026-12-06",
+ "researcher_notes": "Split by what you are judged on and what you touch daily. ML engineering (train and ship your own predictive models; Applied Scientist folded in as an alternative title because the day-to-day overlaps), AI engineering (build products on existing LLMs; marked emerging because the title became common only after 2023, though LinkedIn ranked it No. 1 on its 2025 Jobs on the Rise list), AI research science (new methods, papers, PhD-heavy; research engineer kept inside it as the entry title), ML infrastructure/MLOps (training and serving platforms, on-call; separated from swe.devops_sre because it centers on GPUs, model serving and ML pipelines), computer vision and robotics perception (sensor data, real-time on hardware, on-site testing; NLP is not split out because LLM work now lives in AI engineering and research), and AI evaluation/red teaming/safety (emerging; merges red teamer, model evaluator and AI trainer titles because the core task, judging and breaking model outputs, is the same). Data science stays in the data field (data.data_science) and AI product management in pm.ai_product; both appear in clusters. Pay: BLS has a matching SOC only for research scientists (15-1221); other profiles rely on dated salary-site figures, with SOC 15-1252 software developers given as the closest BLS reference. No BLS projection matches the engineering profiles, so those projections are null.",
+ "specializations": [
+  {
+   "id": "ai.ml_engineering",
+   "name": "Machine learning engineering",
+   "parent_field": "ai",
+   "subcategory": "Building, training and shipping predictive models inside products",
+   "status": "established",
+   "summary": "You build the models that decide what an app shows or flags (the next video in a feed, whether a payment looks like fraud, which search result goes first) and you keep them working after launch.",
+   "titles": {
+    "entry": [
+     "Machine Learning Engineer Intern",
+     "Machine Learning Engineer I",
+     "Software Engineer, Machine Learning (new grad)"
+    ],
+    "common": [
+     "Machine Learning Engineer",
+     "Software Engineer, Machine Learning"
+    ],
+    "alternative": [
+     "Applied Scientist",
+     "Applied ML Engineer",
+     "Recommendation Systems Engineer",
+     "Ranking Engineer",
+     "ML Software Engineer"
+    ]
+   },
+   "industries": [
+    "Consumer internet and social media",
+    "E-commerce",
+    "Fintech and banking (fraud, credit)",
+    "Ads technology",
+    "Streaming and media",
+    "Enterprise software"
+   ],
+   "employers": [
+    "Meta",
+    "LinkedIn",
+    "Scale AI"
+   ],
+   "seniority": [
+    {
+     "level": "entry",
+     "title": "Machine Learning Engineer I",
+     "years": "0-2"
+    },
+    {
+     "level": "mid",
+     "title": "Machine Learning Engineer II / Senior MLE",
+     "years": "2-6"
+    },
+    {
+     "level": "senior",
+     "title": "Staff Machine Learning Engineer",
+     "years": "6-10"
+    },
+    {
+     "level": "executive",
+     "title": "Head of ML / Director of Machine Learning",
+     "years": "10+"
+    }
+   ],
+   "progression": "ML intern -> MLE I -> MLE II -> Senior MLE -> Staff/Principal MLE (technical track) or ML Engineering Manager -> Director/Head of ML; common side moves into ML infrastructure, AI engineering or applied research",
+   "related": [
+    "ai.ml_infrastructure",
+    "ai.ai_engineering",
+    "ai.research_science",
+    "data.data_science",
+    "swe.backend"
+   ],
+   "education": {
+    "typical": "Bachelor's in computer science, math, statistics or engineering with strong coding; a master's is common and helps, a PhD is not required for most MLE roles",
+    "certifications": [
+     "AWS Certified Machine Learning Engineer - Associate",
+     "Google Cloud Professional Machine Learning Engineer"
+    ],
+    "pathways": [
+     "Software engineering or ML internship",
+     "Research assistant role in a university ML lab",
+     "Start as a backend software engineer and move onto the ranking/ML team",
+     "Kaggle or open-source model projects with real deployment"
+    ]
+   },
+   "new_grad_access": "medium",
+   "work": {
+    "description": "An ML engineer turns a business question (which items should this shopper see? is this login suspicious?) into a trained model running inside a real product. They pull and clean training data with SQL and Python, engineer features, train models in PyTorch, XGBoost or TensorFlow, and compare them on offline metrics like AUC or NDCG. The winning model then has to ship: they write the serving code, launch it behind an A/B test, and watch whether clicks, revenue or fraud losses actually move. After launch they monitor for drift (user behavior changes, the model gets worse) and set up retraining so the model stays accurate.",
+    "responsibilities": [
+     "Frame product problems as prediction or ranking tasks and pick the metric that matters",
+     "Build training datasets and features from logs and warehouse tables",
+     "Train, tune and compare models offline (PyTorch, XGBoost, scikit-learn)",
+     "Ship models to production and run online A/B tests",
+     "Monitor live models for drift and data bugs, and automate retraining"
+    ],
+    "day_to_day": [
+     "Write a SQL + Python job that builds last 90 days of click logs into a training set, and find out why 3% of rows have missing user IDs",
+     "Train three versions of a ranking model in PyTorch and compare NDCG on a held-out week",
+     "Read an A/B test readout showing the new fraud model caught more fraud but blocked 0.4% more good customers, and decide whether to tune the threshold",
+     "Debug why a feature that looked great offline is always zero in production (the serving pipeline computes it differently)",
+     "Review a teammate's pull request that changes the feature pipeline"
+    ],
+    "weekly": [
+     "Team standup and sprint planning with the product engineers who own the surface",
+     "Check model-health dashboards (prediction distributions, latency, drift alerts)",
+     "Experiment review where each MLE presents offline results and proposes what to launch"
+    ],
+    "projects": [
+     "Replace a hand-tuned rules system with a learned fraud-scoring model",
+     "Add a new 'recently watched' feature to the home-feed ranking model and A/B test it",
+     "Cut model inference latency in half so ranking can score more candidates",
+     "Set up weekly automated retraining with alerts if accuracy drops"
+    ],
+    "problems_solved": [
+     "Which items should each user see first?",
+     "Is this transaction, account or post likely to be fraud or spam?",
+     "Why did the model get worse after the holidays, and how do we stop it happening again?"
+    ],
+    "stakeholders": [
+     "Product managers",
+     "Backend and product engineers",
+     "Data scientists and analysts",
+     "ML infrastructure team",
+     "Trust and safety or risk teams (for fraud/abuse models)"
+    ],
+    "collaboration": "Sits on a product or ranking team with PMs and software engineers; leans on data scientists for experiment analysis and on the ML platform team for training and serving infrastructure. Most of the coding and model work is solo, decisions are made in experiment reviews.",
+    "environment": "Office or hybrid at tech companies; many teams are remote-friendly. Teams range from one MLE at a startup to dozens of MLEs per ranking surface at big consumer apps.",
+    "tools": [
+     "Python",
+     "PyTorch",
+     "XGBoost / LightGBM",
+     "scikit-learn",
+     "SQL (BigQuery, Snowflake, Spark SQL)",
+     "Spark",
+     "Jupyter",
+     "Airflow",
+     "MLflow or Weights & Biases",
+     "Docker",
+     "Git"
+    ],
+    "kpis": [
+     "Offline model metrics (AUC, precision/recall, NDCG)",
+     "A/B test lift on the business metric (engagement, revenue, fraud losses)",
+     "Inference latency and serving cost",
+     "Model freshness and number of drift incidents"
+    ],
+    "strategic_vs_exec": "Mostly execution early on: build data, train, ship, monitor. Seniors choose which modeling bets the team makes, define the metrics, and design how models fit into the product.",
+    "entry_vs_senior": "Juniors take a well-scoped piece (add a feature, fix a pipeline, run an experiment someone designed). Seniors own a whole model or surface end to end, set the roadmap, and mentor; staff MLEs decide architecture across teams."
+   },
+   "skills": [
+    {
+     "id": "machine_learning",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Trains and evaluates the ranking, classification and forecasting models the product uses"
+    },
+    {
+     "id": "python",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Writes training pipelines, feature code and model code"
+    },
+    {
+     "id": "software_dev",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Ships production-quality serving code with tests, not just notebooks"
+    },
+    {
+     "id": "sql",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Builds training datasets from logs and warehouse tables"
+    },
+    {
+     "id": "statistics",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Reads A/B tests and knows when an offline gain is noise"
+    },
+    {
+     "id": "data_structures_algorithms",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Passes coding interviews and writes efficient feature and serving code"
+    },
+    {
+     "id": "experimentation",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Launches models behind online A/B tests"
+    },
+    {
+     "id": "mlops",
+     "importance": 2,
+     "essential": false,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Sets up retraining, monitoring and drift alerts for its own models"
+    },
+    {
+     "id": "ml_mathematics",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Understands loss functions, gradients and regularization well enough to debug training"
+    },
+    {
+     "id": "product_sense",
+     "importance": 1,
+     "essential": false,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Picks the metric that matches what users actually value"
+    },
+    {
+     "id": "root_cause",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Tracks down why offline and online results disagree"
+    }
+   ],
+   "differentiating_skills": [
+    "software_dev",
+    "experimentation",
+    "mlops"
+   ],
+   "motivations": {
+    "primary": [
+     "building",
+     "problem_solving",
+     "data"
+    ],
+    "secondary": [
+     "mastery",
+     "tangible"
+    ],
+    "why_rewarding": "You see a model you trained change what millions of people see, and the A/B test tells you exactly how much it helped.",
+    "drawn_to": "People who like both coding and statistics and want their models used, not just written up.",
+    "not_for": "People who want to invent brand-new methods (research suits them better) or who dislike debugging data pipelines, which is a big share of the job."
+   },
+   "dims": {
+    "collab": 1,
+    "structure": 1,
+    "mode": 2,
+    "level": 1,
+    "pace": 0,
+    "variability": 0,
+    "audience": -2,
+    "autonomy": 0,
+    "breadth": -1,
+    "horizon": 0,
+    "stability": 0,
+    "competition": 0,
+    "schedule": 1,
+    "location": 1,
+    "physical": -2
+   },
+   "experience": {
+    "stressors": [
+     "A launched model quietly gets worse and nobody notices for weeks",
+     "Offline gains that vanish in the A/B test",
+     "Pressure to ship lift every quarter"
+    ],
+    "frustrations": [
+     "Most time goes to data cleaning and pipelines, not modeling",
+     "Waiting days for training runs or experiment results"
+    ],
+    "burnout_risk": "medium",
+    "hours": "40-50; spikes around launches and when a production model breaks",
+    "work_life": "Generally good at large tech companies; heavier at startups and around launch deadlines.",
+    "loves": [
+     "Seeing a metric move after your model ships",
+     "Mix of math and engineering",
+     "High pay and strong job market"
+    ],
+    "dislikes": [
+     "Data plumbing",
+     "Ambiguous results that need weeks of tests to resolve"
+    ]
+   },
+   "pay": {
+    "region": "US",
+    "currency": "USD",
+    "entry": {
+     "low": null,
+     "high": null
+    },
+    "mid": {
+     "low": 180000,
+     "high": 360000
+    },
+    "senior": {
+     "low": null,
+     "high": null
+    },
+    "median": 250000,
+    "median_basis": "Levels.fyi US median total compensation for the Machine Learning Engineer title with the ML/AI specialization filter (includes stock and bonus, self-reported; snapshot date not re-confirmed). BLS has no MLE SOC; the closest, SOC 15-1252 Software developers, had a May 2024 median base wage of $133,080.",
+    "confidence": "sourced",
+    "source_ids": [
+     "s4",
+     "s6",
+     "s3",
+     "s9",
+     "s10",
+     "s32",
+     "s33",
+     "s34"
+    ],
+    "structure": "Base salary + annual bonus + stock (RSUs); stock is a large share at public tech companies",
+    "variability": "high",
+    "factors": [
+     "Big tech vs. startup vs. non-tech employer",
+     "Level",
+     "Metro area",
+     "Graduate degree"
+    ],
+    "geography": "Highest in the San Francisco Bay Area, Seattle and New York; Levels.fyi company pages show US medians far above the national figure at large tech firms (for example about $480K at Meta, $410K at LinkedIn and $220K at Scale AI).",
+    "notes": "Mid range here is the Levels.fyi 25th-75th percentile across all MLE levels ($180K-$360K, ML/AI filter), not a mid-level-only band. Levels.fyi figures shift by filter and snapshot: a fact-check found an August 2026 Levels.fyi export for the same title in the US showing a much lower median of $145,000 (25th-75th $125K-$265K), so treat $250K as the big-tech-weighted upper view. Built In reports an average US total compensation of $212,022. Entry and senior bands were not found separately. Internship pay (hourly, not annual): ZipRecruiter lists ML engineer intern postings at $28-$45/hr (s9); Payscale's engineering-intern-with-ML-skills average is $27.56/hr, 10th-90th percentile about $17-$54 (s10)."
+   },
+   "outlook": {
+    "demand": "growing",
+    "projection": null,
+    "trends": [
+     "AI engineer topped LinkedIn's 2025 US Jobs on the Rise list, and AI job postings grew quickly in 2024",
+     "Recommendation, ads and fraud models remain core to how large apps make money"
+    ],
+    "emerging": [
+     "Fine-tuning and distilling large foundation models instead of training from scratch",
+     "LLM-based ranking and retrieval"
+    ],
+    "ai_exposure": "medium",
+    "ai_notes": "AI coding assistants write much of the boilerplate training and pipeline code, and AutoML handles routine tuning. Choosing the problem framing, catching data leakage and deciding what to launch stay human.",
+    "stability": "Strong demand, but entry roles are competitive and many teams prefer people with prior SWE or ML experience.",
+    "advancement": "Dual ladder: staff/principal engineer or engineering management.",
+    "future_specializations": [
+     "LLM fine-tuning engineer",
+     "Recommendation systems with generative models"
+    ]
+   },
+   "confidence": 0.6,
+   "missing": [
+    "pay.entry",
+    "pay.senior",
+    "outlook.projection"
+   ],
+   "claims": [
+    {
+     "text": "Levels.fyi reports a US median MLE total compensation of $250,000 (25th percentile $180K, 75th $360K) with the ML/AI specialization filter; another 2026 snapshot shows $145,000",
+     "kind": "verified",
+     "source_id": "s4"
+    },
+    {
+     "text": "Built In reports an average US MLE total compensation of $212,022",
+     "kind": "verified",
+     "source_id": "s6"
+    },
+    {
+     "text": "BLS May 2024 median wage for software developers (closest SOC) was $133,080",
+     "kind": "verified",
+     "source_id": "s3"
+    },
+    {
+     "text": "ML engineers design, train, deploy and monitor models and own the pipelines that keep them accurate, including retraining and drift detection",
+     "kind": "common_pattern",
+     "source_id": "s25"
+    },
+    {
+     "text": "Research scientist, research engineer, applied scientist and ML engineer sit on a spectrum from creating new methods to production integration",
+     "kind": "common_pattern",
+     "source_id": "s27"
+    },
+    {
+     "text": "ML engineer intern postings list $28-$45 per hour",
+     "kind": "verified",
+     "source_id": "s9"
+    },
+    {
+     "text": "Levels.fyi lists US MLE median total compensation of about $480K at Meta, $410K at LinkedIn and $220K at Scale AI",
+     "kind": "verified",
+     "source_id": "s32"
+    }
+   ],
+   "researched_at": "2026-12-06"
+  },
+  {
+   "id": "ai.ai_engineering",
+   "name": "AI engineering (building apps on large language models)",
+   "parent_field": "ai",
+   "subcategory": "Generative AI products: chatbots, copilots, agents and retrieval",
+   "status": "emerging",
+   "summary": "You build products on top of existing AI models like GPT, Claude or Llama (a support chatbot that answers from the company's help docs, an assistant that fills out forms) and make them reliable, fast and cheap enough for real users.",
+   "titles": {
+    "entry": [
+     "AI Engineer Intern",
+     "AI Engineer I",
+     "Software Engineer, AI (new grad)"
+    ],
+    "common": [
+     "AI Engineer",
+     "Software Engineer, Generative AI",
+     "LLM Engineer"
+    ],
+    "alternative": [
+     "Applied AI Engineer",
+     "GenAI Engineer",
+     "AI Application Developer",
+     "Forward Deployed Engineer (AI)",
+     "Agent Engineer"
+    ]
+   },
+   "industries": [
+    "AI startups",
+    "Enterprise software (SaaS)",
+    "Consulting and IT services",
+    "Banking and insurance",
+    "Healthcare technology",
+    "Legal technology"
+   ],
+   "employers": [],
+   "seniority": [
+    {
+     "level": "entry",
+     "title": "AI Engineer I / Software Engineer (AI)",
+     "years": "0-2"
+    },
+    {
+     "level": "mid",
+     "title": "AI Engineer II / Senior AI Engineer",
+     "years": "2-6"
+    },
+    {
+     "level": "senior",
+     "title": "Staff AI Engineer / AI Tech Lead",
+     "years": "6+"
+    },
+    {
+     "level": "executive",
+     "title": "Head of AI / VP of AI Engineering",
+     "years": "10+"
+    }
+   ],
+   "progression": "Software or AI engineering intern -> AI Engineer -> Senior AI Engineer -> Staff AI Engineer or AI engineering manager -> Head of AI; many enter sideways from full-stack or backend engineering",
+   "related": [
+    "ai.ml_engineering",
+    "ai.evals_safety",
+    "swe.full_stack",
+    "swe.backend",
+    "pm.ai_product",
+    "ux.conversation_ai_design"
+   ],
+   "education": {
+    "typical": "Bachelor's in computer science or a related field; strong software engineering matters more than ML theory. Self-taught builders with shipped projects get hired at startups.",
+    "certifications": [],
+    "pathways": [
+     "Software engineering internship, then join an AI feature team",
+     "Hackathon or side projects built on LLM APIs with real users",
+     "Join an early-stage AI startup as a generalist engineer",
+     "Move over from full-stack engineering"
+    ]
+   },
+   "new_grad_access": "medium",
+   "work": {
+    "description": "An AI engineer rarely trains models from scratch. They take a model from a provider (OpenAI, Anthropic, Google) or an open-weight model and build a product around it: writing and versioning prompts, connecting it to company data through retrieval (RAG), giving it tools to call (search, a database, a calendar), and adding guardrails so it does not make things up or leak data. A big part of the job is evaluation: building test sets of real questions and checking every change against them, because a prompt tweak that fixes one answer can break ten others. They also watch latency and cost per request, since a feature that takes 20 seconds or costs a dollar per answer will not survive.",
+    "responsibilities": [
+     "Build LLM-powered features: chat assistants, document Q&A, summarization, agents that take actions",
+     "Design retrieval pipelines (chunking, embeddings, vector search) so the model answers from the right documents",
+     "Write and test prompts, tool definitions and guardrails",
+     "Build eval sets and automated checks that run on every change",
+     "Track and cut latency and cost per request; choose which model to use where"
+    ],
+    "day_to_day": [
+     "Find out why the support bot told a customer the wrong refund window, and trace it to the retriever pulling an outdated help article",
+     "Add 40 real customer questions to the eval set and rerun it against a new prompt",
+     "Wire a new tool into the agent so it can look up order status through the internal API",
+     "Compare two models on the eval set and on cost per 1,000 requests, then write up which to use",
+     "Ship a TypeScript/Python change that streams answers so users see text in under a second"
+    ],
+    "weekly": [
+     "Review eval dashboards and a sample of real user conversations",
+     "Sprint planning with PM and design on the next AI feature",
+     "Read model-provider release notes and test whether a new model is better or cheaper"
+    ],
+    "projects": [
+     "Launch a customer-support assistant that answers from 2,000 help-center articles",
+     "Build an internal agent that drafts sales follow-up emails from CRM notes",
+     "Migrate a feature to a cheaper model without hurting eval scores",
+     "Add a 'cite your source' feature so every answer links to the document it used"
+    ],
+    "problems_solved": [
+     "How do we make the AI answer from our data instead of guessing?",
+     "Is the new prompt or model actually better, or does it just feel better?",
+     "How do we keep the feature fast and affordable at scale?"
+    ],
+    "stakeholders": [
+     "Product managers",
+     "Designers (especially conversation designers)",
+     "Backend and frontend engineers",
+     "Customer support or operations teams who use the tool",
+     "Security, legal and compliance reviewers"
+    ],
+    "collaboration": "Usually embedded in a product team and works closely with PMs and designers on what the AI should and should not do; at startups often talks directly with customers. Pairs with ML engineers or an evals/safety team when fine-tuning or red-teaming is needed.",
+    "environment": "Startups and product teams at software companies; often remote-friendly or hybrid. Small teams moving fast, with frequent model and tool changes.",
+    "tools": [
+     "Python",
+     "TypeScript",
+     "OpenAI / Anthropic / Google model APIs",
+     "Open-weight models (Llama, Mistral) via Hugging Face or vLLM",
+     "LangChain / LlamaIndex or in-house frameworks",
+     "Vector databases (pgvector, Pinecone)",
+     "Eval and tracing tools (Langfuse, LangSmith, Braintrust)",
+     "Docker",
+     "Git"
+    ],
+    "kpis": [
+     "Eval pass rate on the team's test set",
+     "Answer accuracy / hallucination rate on sampled conversations",
+     "Task completion or deflection rate (for support bots)",
+     "Latency per answer",
+     "Cost per request"
+    ],
+    "strategic_vs_exec": "Heavily execution and fast iteration; seniors decide architecture (RAG vs. fine-tuning vs. agents), pick vendors and models, and set the evaluation standard.",
+    "entry_vs_senior": "Juniors build features, wire up tools, write prompts and expand eval sets. Seniors design the system, own reliability and cost, and decide when the product is safe enough to launch."
+   },
+   "skills": [
+    {
+     "id": "llm_application_engineering",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Builds the retrieval, tool-calling and prompt layers that turn a model into a product"
+    },
+    {
+     "id": "software_dev",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Ships the APIs, front ends and integrations around the model"
+    },
+    {
+     "id": "python",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Writes the backend and eval code"
+    },
+    {
+     "id": "ai_evals",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Builds test sets and automated checks that every change must pass"
+    },
+    {
+     "id": "system_design",
+     "importance": 2,
+     "essential": false,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Designs for latency, cost and failure (timeouts, fallbacks, caching)"
+    },
+    {
+     "id": "product_sense",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Decides what the AI should do for users and where a human should step in"
+    },
+    {
+     "id": "prompting_ai_tools",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Writes and iterates prompts and uses AI coding tools daily"
+    },
+    {
+     "id": "machine_learning",
+     "importance": 1,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Understands embeddings, fine-tuning and model limits well enough to choose between them"
+    },
+    {
+     "id": "root_cause",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Traces a bad answer back to retrieval, prompt or model"
+    },
+    {
+     "id": "curiosity_learning",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Keeps up with new models and tools released every few weeks"
+    }
+   ],
+   "differentiating_skills": [
+    "llm_application_engineering",
+    "ai_evals",
+    "product_sense"
+   ],
+   "motivations": {
+    "primary": [
+     "building",
+     "innovation",
+     "tangible"
+    ],
+    "secondary": [
+     "problem_solving",
+     "variety"
+    ],
+    "why_rewarding": "You can build something useful in days, put it in front of real users, and watch them use it.",
+    "drawn_to": "Builders who like shipping product features and are excited by new AI models.",
+    "not_for": "People who want deep math or to train models themselves, or who dislike tools changing every month."
+   },
+   "dims": {
+    "collab": 1,
+    "structure": 1,
+    "mode": 1,
+    "level": 2,
+    "pace": 2,
+    "variability": 1,
+    "audience": -1,
+    "autonomy": 1,
+    "breadth": 1,
+    "horizon": 1,
+    "stability": 1,
+    "competition": 0,
+    "schedule": 1,
+    "location": 1,
+    "physical": -2
+   },
+   "experience": {
+    "stressors": [
+     "The ground shifts constantly as new models and tools ship",
+     "Model behavior is unpredictable; a fix can break other cases",
+     "Pressure from leadership to 'add AI' quickly"
+    ],
+    "frustrations": [
+     "Hard to prove a change is better without good evals",
+     "Provider outages and rate limits"
+    ],
+    "burnout_risk": "medium",
+    "hours": "40-55; startups often longer around launches",
+    "work_life": "Varies by employer; fast-moving startups are intense.",
+    "loves": [
+     "Fast path from idea to working demo",
+     "Working on what's new",
+     "Direct user feedback"
+    ],
+    "dislikes": [
+     "Endless prompt tweaking",
+     "Hype and unclear expectations from leadership"
+    ]
+   },
+   "pay": {
+    "region": "US",
+    "currency": "USD",
+    "entry": {
+     "low": null,
+     "high": null
+    },
+    "mid": {
+     "low": null,
+     "high": null
+    },
+    "senior": {
+     "low": null,
+     "high": null
+    },
+    "median": 268000,
+    "median_basis": "Levels.fyi AI Engineer benchmark, US mid-level (L2) median total compensation for offers Nov 2025-May 2026 (not an all-levels median). BLS has no AI engineer SOC; closest SOC 15-1252 Software developers median base $133,080 (May 2024).",
+    "confidence": "sourced",
+    "source_ids": [
+     "s5",
+     "s3"
+    ],
+    "structure": "Base + stock + bonus; equity is a bigger share at startups",
+    "variability": "high",
+    "factors": [
+     "Startup vs. big tech",
+     "Level",
+     "Metro area",
+     "Prior software engineering experience"
+    ],
+    "geography": "Concentrated in the San Francisco Bay Area, Seattle and New York; remote roles exist at startups.",
+    "notes": "Levels.fyi benchmark medians: L2 (mid) $268K, L3 (senior) $382K total compensation. These come from companies that report to Levels.fyi (skewed to well-funded tech) and are not a national distribution. Levels.fyi's general US AI Engineer title page gives a much lower all-levels median of about $155,000. Entry-level ranges were not found. Internship pay (hourly, not annual): ZipRecruiter lists ML engineer intern postings at $28-$45/hr (s9); Payscale's engineering-intern-with-ML-skills average is $27.56/hr, 10th-90th percentile about $17-$54 (s10)."
+   },
+   "outlook": {
+    "demand": "growing",
+    "projection": null,
+    "trends": [
+     "LinkedIn's 2025 Jobs on the Rise ranked AI engineer No. 1 in the US",
+     "Axios reported 16,591 new AI job postings as of November 2024, up 59% since January 2024"
+    ],
+    "emerging": [
+     "Agent engineering (AI that takes multi-step actions)",
+     "Forward-deployed AI engineers who build for specific customers"
+    ],
+    "ai_exposure": "high",
+    "ai_notes": "The job exists because of AI and is also heavily changed by it: coding assistants write much of the glue code, and better models remove some prompt work. Evaluation, system design and judgment about what to automate stay valuable.",
+    "stability": "Very high demand now, but the title is new and its definition is still moving; skills overlap heavily with general software engineering, which is a safety net.",
+    "advancement": "Staff/principal engineer or AI engineering management; some move into AI product management.",
+    "future_specializations": [
+     "Agent reliability engineer",
+     "AI solutions / forward-deployed engineer"
+    ]
+   },
+   "confidence": 0.5,
+   "missing": [
+    "pay.entry",
+    "pay.mid",
+    "pay.senior",
+    "outlook.projection",
+    "employers"
+   ],
+   "claims": [
+    {
+     "text": "Levels.fyi AI engineer benchmark (offers Nov 2025-May 2026) gives US medians of $268K at mid level (L2) and $382K at senior (L3)",
+     "kind": "verified",
+     "source_id": "s5"
+    },
+    {
+     "text": "AI engineer was No. 1 on LinkedIn's 2025 US Jobs on the Rise list",
+     "kind": "verified",
+     "source_id": "s24"
+    },
+    {
+     "text": "AI engineers build products on existing LLMs and rarely train models; daily work centers on prompts, retrieval, evals, tool calls, agents, latency and cost",
+     "kind": "common_pattern",
+     "source_id": "s25"
+    },
+    {
+     "text": "AI engineering usually starts with software engineers building AI applications on LLM APIs",
+     "kind": "common_pattern",
+     "source_id": "s26"
+    },
+    {
+     "text": "AI engineer is described as a new role distinct from ML engineer",
+     "kind": "common_pattern",
+     "source_id": "s31"
+    },
+    {
+     "text": "Marked emerging because the title only became common after 2023; it is now widely posted",
+     "kind": "inference",
+     "source_id": "s24"
+    }
+   ],
+   "researched_at": "2026-12-06"
+  },
+  {
+   "id": "ai.research_science",
+   "name": "AI research science",
+   "parent_field": "ai",
+   "subcategory": "Inventing and testing new machine learning methods",
+   "status": "established",
+   "summary": "You try to make AI models fundamentally better (smarter, more efficient, more reliable) by coming up with new ideas, running careful experiments, and writing up what you found, often as research papers.",
+   "titles": {
+    "entry": [
+     "AI Research Intern",
+     "Research Engineer",
+     "AI Resident"
+    ],
+    "common": [
+     "Research Scientist",
+     "Machine Learning Research Scientist",
+     "AI Researcher"
+    ],
+    "alternative": [
+     "Research Engineer",
+     "Member of Technical Staff (research)",
+     "Applied Research Scientist",
+     "Computer and Information Research Scientist"
+    ]
+   },
+   "industries": [
+    "AI labs",
+    "Big tech research divisions",
+    "Universities and national labs",
+    "Biotech and drug discovery",
+    "Quantitative finance",
+    "Autonomous vehicles and robotics"
+   ],
+   "employers": [],
+   "seniority": [
+    {
+     "level": "entry",
+     "title": "Research Engineer / AI Resident / Research Scientist (post-PhD)",
+     "years": "0-3"
+    },
+    {
+     "level": "mid",
+     "title": "Research Scientist",
+     "years": "3-7"
+    },
+    {
+     "level": "senior",
+     "title": "Senior / Staff Research Scientist",
+     "years": "7-12"
+    },
+    {
+     "level": "executive",
+     "title": "Research Director / Chief Scientist",
+     "years": "12+"
+    }
+   ],
+   "progression": "Undergrad research assistant -> PhD (or research engineer straight from a bachelor's/master's) -> Research Scientist -> Senior/Staff Research Scientist -> Research Lead or Director; some go to faculty jobs or found startups",
+   "related": [
+    "ai.ml_engineering",
+    "ai.computer_vision",
+    "ai.evals_safety",
+    "data.statistics",
+    "finance.quant_research"
+   ],
+   "education": {
+    "typical": "PhD in computer science, math, statistics or a related field is the norm for Research Scientist titles; research engineer roles hire strong bachelor's and master's grads who can implement and scale experiments. BLS lists a master's or higher as typical for computer and information research scientists.",
+    "certifications": [],
+    "pathways": [
+     "Undergraduate research in a university lab, ideally with a paper or workshop submission",
+     "Industry research internship (usually during a PhD)",
+     "AI residency programs",
+     "Research engineer role, then move toward research scientist"
+    ]
+   },
+   "new_grad_access": "low",
+   "work": {
+    "description": "A research scientist works on open questions: Can a model learn the same thing with half the data? Why does training become unstable at a certain size? Does a new architecture reason better? They read papers, form a hypothesis, write experiment code in PyTorch or JAX, run it on GPU clusters, and carefully compare against baselines with ablations (turning off one piece at a time to see what mattered). Most ideas fail, so the job is running many small experiments and knowing which result is real. Wins get written up as papers for conferences like NeurIPS, ICML or ICLR, or handed to engineering teams to put into the next model.",
+    "responsibilities": [
+     "Choose research questions that matter for the lab or product",
+     "Design and run experiments with proper baselines and ablations",
+     "Implement new model architectures, training methods or evaluation techniques",
+     "Write papers, internal reports and talks",
+     "Transfer results to product or model-training teams"
+    ],
+    "day_to_day": [
+     "Read three new arXiv papers on efficient attention and decide whether one is worth reproducing",
+     "Launch a sweep of 24 small training runs to test whether a new learning-rate schedule helps",
+     "Debug why a run's loss spiked at step 40,000 by inspecting gradients and data batches",
+     "Make the ablation table for a paper draft and rewrite the method section",
+     "Meet with a research engineer to scale a promising small result up to a bigger model"
+    ],
+    "weekly": [
+     "Reading group where the team discusses recent papers",
+     "1:1 with research lead on which experiments to drop or double down on",
+     "Write a short progress update with plots of the week's runs"
+    ],
+    "projects": [
+     "Test a new training method that cuts compute by 30% at the same accuracy",
+     "Build a new benchmark that measures a reasoning skill current models fail at",
+     "Publish a paper at a major ML conference",
+     "Study why a model behaves a certain way (interpretability)"
+    ],
+    "problems_solved": [
+     "How can models learn more from less data or compute?",
+     "Why does this model fail on this kind of task, and what change fixes it?",
+     "Is this improvement real, or an artifact of the benchmark?"
+    ],
+    "stakeholders": [
+     "Other researchers and research engineers",
+     "Model-training and product teams who adopt results",
+     "Academic collaborators",
+     "Research leadership"
+    ],
+    "collaboration": "Small research teams of 2-8 who share experiments; most thinking and coding is individual, with frequent discussion. Papers are co-authored.",
+    "environment": "Industry labs and universities; hybrid or on-site common at frontier labs; heavy GPU-cluster use. Flexible hours but deadline crunches before conference submissions.",
+    "tools": [
+     "Python",
+     "PyTorch",
+     "JAX",
+     "GPU clusters (Slurm or Kubernetes)",
+     "Weights & Biases",
+     "Jupyter",
+     "LaTeX / Overleaf",
+     "arXiv",
+     "Hugging Face"
+    ],
+    "kpis": [
+     "Papers accepted at top venues and citations",
+     "Research results adopted into production models",
+     "Benchmark improvements over strong baselines",
+     "Quality and reproducibility of experiments"
+    ],
+    "strategic_vs_exec": "More strategic than other AI roles: picking the right question is the main skill. Juniors execute experiments within a direction; seniors set research agendas.",
+    "entry_vs_senior": "Research engineers and new PhDs run and scale experiments someone helped frame. Senior scientists choose directions, mentor, and decide which results justify big compute budgets."
+   },
+   "skills": [
+    {
+     "id": "ml_mathematics",
+     "importance": 3,
+     "essential": true,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Reasons about optimization, probability and linear algebra to design new methods"
+    },
+    {
+     "id": "machine_learning",
+     "importance": 3,
+     "essential": true,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Deep knowledge of model architectures and training dynamics"
+    },
+    {
+     "id": "research_methods",
+     "importance": 3,
+     "essential": true,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Designs controlled experiments with baselines and ablations"
+    },
+    {
+     "id": "python",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Writes experiment code in PyTorch or JAX"
+    },
+    {
+     "id": "statistics",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Judges whether a gain is real or noise across seeds"
+    },
+    {
+     "id": "writing",
+     "importance": 2,
+     "essential": true,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Writes papers and technical reports"
+    },
+    {
+     "id": "critical_thinking",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Spots flawed comparisons and overclaimed results"
+    },
+    {
+     "id": "curiosity_learning",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Reads new papers constantly"
+    },
+    {
+     "id": "public_speaking",
+     "importance": 1,
+     "essential": false,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Presents at conferences and reading groups"
+    }
+   ],
+   "differentiating_skills": [
+    "ml_mathematics",
+    "research_methods",
+    "writing"
+   ],
+   "motivations": {
+    "primary": [
+     "curiosity",
+     "innovation",
+     "mastery"
+    ],
+    "secondary": [
+     "recognition",
+     "ideas",
+     "autonomy"
+    ],
+    "why_rewarding": "You get paid to work on unsolved problems, and a good result can change how everyone in the field builds models.",
+    "drawn_to": "People who love math and asking 'why', and who are happy to spend months on one question.",
+    "not_for": "People who want quick, visible wins or who need most experiments to succeed; also hard to enter without graduate school."
+   },
+   "dims": {
+    "collab": 0,
+    "structure": 2,
+    "mode": 2,
+    "level": -1,
+    "pace": -1,
+    "variability": 0,
+    "audience": -2,
+    "autonomy": 2,
+    "breadth": -2,
+    "horizon": -2,
+    "stability": 0,
+    "competition": 1,
+    "schedule": 2,
+    "location": 0,
+    "physical": -2
+   },
+   "experience": {
+    "stressors": [
+     "Most ideas fail",
+     "Conference deadlines and the race to publish before another lab",
+     "Competition for compute"
+    ],
+    "frustrations": [
+     "Months of work can end in a negative result",
+     "Results that do not reproduce at larger scale"
+    ],
+    "burnout_risk": "medium",
+    "hours": "40-60; crunches before paper deadlines",
+    "work_life": "Flexible day to day, but self-driven research can spill into evenings.",
+    "loves": [
+     "Intellectual freedom",
+     "Being at the frontier",
+     "Recognition from peers"
+    ],
+    "dislikes": [
+     "Publish-or-perish pressure",
+     "Long feedback loops"
+    ]
+   },
+   "pay": {
+    "region": "US",
+    "currency": "USD",
+    "entry": {
+     "low": null,
+     "high": null
+    },
+    "mid": {
+     "low": 164956,
+     "high": 249737
+    },
+    "senior": {
+     "low": null,
+     "high": null
+    },
+    "median": 140300,
+    "median_basis": "BLS OOH May 2025 median for SOC 15-1221 Computer and information research scientists ($140,300), the matching SOC for this work (not AI-specific). The May 2024 figure was $140,910.",
+    "confidence": "sourced",
+    "source_ids": [
+     "s1",
+     "s7",
+     "s8"
+    ],
+    "structure": "Base + bonus + stock at industry labs; university and government pay is far lower",
+    "variability": "high",
+    "factors": [
+     "Industry lab vs. university",
+     "PhD and publication record",
+     "Metro area",
+     "Seniority"
+    ],
+    "geography": "Highest in the Bay Area, Seattle and New York; Glassdoor shows recent postings at about $174K in New York and $199K in Menlo Park.",
+    "notes": "Mid range = Glassdoor AI Research Scientist typical range from 70 self-reported salaries ($164,956-$249,737), not separated by level. A fact-check confirmed the $164,956 figure but not $249,737; another Glassdoor snapshot shows $164,629-$264,094, so the top of this band is approximate. Payscale's 2025 average for an AI Researcher is $131,909 ($159,355 with machine learning skills). Top industry-lab packages are much higher than any of these figures but were not sourced here."
+   },
+   "outlook": {
+    "demand": "growing",
+    "projection": {
+     "pct": 22,
+     "period": "2025-2035",
+     "basis": "BLS OOH SOC 15-1221 Computer and information research scientists (2025-35 edition; about 3,200 openings a year)",
+     "source_id": "s1"
+    },
+    "trends": [
+     "Industry labs, not universities, now do much of the largest-scale AI research",
+     "Small occupation (about 8,400 new jobs projected over the decade) with very competitive hiring"
+    ],
+    "emerging": [
+     "Interpretability research",
+     "AI for science (biology, materials, weather)"
+    ],
+    "ai_exposure": "medium",
+    "ai_notes": "AI tools speed up coding experiments, literature search and writing. Picking questions and interpreting results stay human.",
+    "stability": "Strong long-run growth but a small number of seats; hiring follows AI investment cycles.",
+    "advancement": "Senior/staff scientist, research lead, director; faculty or founder paths.",
+    "future_specializations": [
+     "Interpretability researcher",
+     "AI-for-science researcher"
+    ]
+   },
+   "confidence": 0.65,
+   "missing": [
+    "pay.entry",
+    "pay.senior",
+    "employers"
+   ],
+   "claims": [
+    {
+     "text": "BLS reports a May 2025 median of $140,300 for computer and information research scientists ($140,910 in May 2024)",
+     "kind": "verified",
+     "source_id": "s1"
+    },
+    {
+     "text": "BLS projects 22% growth for computer and information research scientists from 2025 to 2035, about 3,200 openings a year",
+     "kind": "verified",
+     "source_id": "s1"
+    },
+    {
+     "text": "BLS says these scientists typically need a master's or higher degree in computer science or a related field",
+     "kind": "verified",
+     "source_id": "s1"
+    },
+    {
+     "text": "Glassdoor's AI research scientist typical range starts at about $165K (70 self-reported salaries); the upper bound differs between snapshots ($249,737 vs. $264,094)",
+     "kind": "verified",
+     "source_id": "s7"
+    },
+    {
+     "text": "Research roles focus on theory and new algorithms while engineering roles apply and maintain models in production",
+     "kind": "common_pattern",
+     "source_id": "s28"
+    },
+    {
+     "text": "A PhD is the typical path for research scientists",
+     "kind": "common_pattern",
+     "source_id": "s28"
+    }
+   ],
+   "researched_at": "2026-12-06"
+  },
+  {
+   "id": "ai.ml_infrastructure",
+   "name": "ML infrastructure and MLOps",
+   "parent_field": "ai",
+   "subcategory": "Platforms for training, deploying and monitoring models",
+   "status": "established",
+   "summary": "You build the plumbing that lets other engineers train and run AI models: GPU clusters, training pipelines, model serving systems and monitoring, so models train faster, cost less and do not crash.",
+   "titles": {
+    "entry": [
+     "ML Platform Engineer I",
+     "Software Engineer, ML Infrastructure (new grad)",
+     "MLOps Engineer Intern"
+    ],
+    "common": [
+     "MLOps Engineer",
+     "ML Infrastructure Engineer",
+     "ML Platform Engineer"
+    ],
+    "alternative": [
+     "Machine Learning Ops Engineer",
+     "AI Infrastructure Engineer",
+     "Inference Engineer",
+     "LLMOps Engineer",
+     "ML Systems Engineer"
+    ]
+   },
+   "industries": [
+    "Big tech",
+    "AI labs",
+    "Cloud providers",
+    "Fintech",
+    "Autonomous vehicles",
+    "Enterprise software"
+   ],
+   "employers": [],
+   "seniority": [
+    {
+     "level": "entry",
+     "title": "ML Platform / MLOps Engineer I",
+     "years": "0-2"
+    },
+    {
+     "level": "mid",
+     "title": "MLOps / ML Infrastructure Engineer II-Senior",
+     "years": "2-6"
+    },
+    {
+     "level": "senior",
+     "title": "Staff ML Infrastructure Engineer",
+     "years": "6+"
+    },
+    {
+     "level": "executive",
+     "title": "Head of ML Platform",
+     "years": "10+"
+    }
+   ],
+   "progression": "Backend/DevOps or ML intern -> ML Platform Engineer -> Senior -> Staff/Principal infrastructure engineer or ML Platform manager; frequent entry from DevOps/SRE or backend engineering",
+   "related": [
+    "swe.devops_sre",
+    "swe.backend",
+    "ai.ml_engineering",
+    "ai.ai_engineering"
+   ],
+   "education": {
+    "typical": "Bachelor's in computer science or computer engineering; systems courses (operating systems, distributed systems, networking) matter more than ML theory.",
+    "certifications": [
+     "Certified Kubernetes Administrator (CKA)",
+     "AWS Certified Machine Learning Engineer - Associate",
+     "Google Cloud Professional Machine Learning Engineer"
+    ],
+    "pathways": [
+     "Backend, DevOps or SRE internship",
+     "Move from DevOps/SRE onto an ML platform team",
+     "Open-source contributions to tools like Ray, vLLM or Kubeflow"
+    ]
+   },
+   "new_grad_access": "medium",
+   "work": {
+    "description": "ML infrastructure engineers do not usually design models; they make it possible for others to train and serve them at scale. They build pipelines that move data into training, schedule jobs on GPU clusters, store and version models, and deploy them behind fast, reliable APIs. When a model starts taking 3 seconds instead of 200 milliseconds, or a 500-GPU training run dies on day four, they find out why. Cost is a constant theme: GPUs are expensive, so squeezing more work out of each one (batching, quantization, better scheduling) saves real money.",
+    "responsibilities": [
+     "Build and run training pipelines and GPU job scheduling",
+     "Deploy models as low-latency, reliable services and autoscale them",
+     "Maintain the model registry, feature store and experiment tracking",
+     "Monitor model and infrastructure health; respond to incidents (on-call)",
+     "Cut training and inference cost per model"
+    ],
+    "day_to_day": [
+     "Investigate why a training job on 64 GPUs keeps failing at the same step (a bad node, it turns out) and add an automatic health check",
+     "Write Terraform and Kubernetes configs to stand up a new inference cluster",
+     "Benchmark a quantized version of a model to see if it serves twice as many requests with acceptable accuracy",
+     "Answer an ML engineer's question about why their model deploy is stuck in the pipeline",
+     "Respond to a 2 a.m. page: inference latency spiked after a traffic surge"
+    ],
+    "weekly": [
+     "On-call rotation for the model serving platform",
+     "Review GPU utilization and cloud cost dashboards",
+     "Office hours for ML engineers using the platform"
+    ],
+    "projects": [
+     "Move model serving to a new inference engine to cut cost per request by 40%",
+     "Build one-click model deployment with automatic rollback",
+     "Add drift monitoring for every production model",
+     "Set up a shared GPU scheduler so teams stop fighting over machines"
+    ],
+    "problems_solved": [
+     "Why is training slow or failing?",
+     "How do we serve this model to millions of users fast and cheaply?",
+     "How do 30 ML teams ship models without each rebuilding the same tools?"
+    ],
+    "stakeholders": [
+     "ML engineers and researchers (internal customers)",
+     "Platform/SRE and cloud teams",
+     "Finance (compute budgets)",
+     "Security"
+    ],
+    "collaboration": "Internal-platform team serving many ML teams; work is mostly heads-down engineering with regular requests from users and coordination during incidents.",
+    "environment": "Office, hybrid or remote; on-call rotations; teams of 3-20 at larger companies, often one person at a startup.",
+    "tools": [
+     "Kubernetes",
+     "Docker",
+     "Terraform",
+     "AWS / GCP / Azure",
+     "Ray",
+     "Kubeflow or Airflow",
+     "MLflow",
+     "vLLM / Triton / TensorRT",
+     "NVIDIA GPUs and CUDA basics",
+     "Prometheus and Grafana",
+     "Python, Go or C++"
+    ],
+    "kpis": [
+     "GPU utilization",
+     "Training job success rate and time to train",
+     "Inference latency (p50/p99) and uptime",
+     "Cost per training run and per 1,000 requests",
+     "Time for a team to go from trained model to production"
+    ],
+    "strategic_vs_exec": "Mostly execution and reliability work early; seniors design the platform architecture and make build-vs-buy decisions on tools and hardware.",
+    "entry_vs_senior": "Juniors fix pipelines, write configs, handle tickets and join on-call. Seniors design scheduling and serving systems, lead incident reviews and set platform direction."
+   },
+   "skills": [
+    {
+     "id": "mlops",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Builds the deployment, registry and monitoring layer for models"
+    },
+    {
+     "id": "infrastructure_automation",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Uses Kubernetes, Docker, Terraform and CI/CD to run ML systems"
+    },
+    {
+     "id": "cloud",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Runs GPU workloads on AWS, GCP or Azure"
+    },
+    {
+     "id": "system_design",
+     "importance": 3,
+     "essential": true,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Designs reliable, scalable training and serving systems"
+    },
+    {
+     "id": "software_dev",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Writes production code in Python, Go or C++"
+    },
+    {
+     "id": "python",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Works inside ML training and serving code"
+    },
+    {
+     "id": "machine_learning",
+     "importance": 1,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Understands training and inference well enough to optimize them"
+    },
+    {
+     "id": "root_cause",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Debugs failing jobs and latency spikes"
+    },
+    {
+     "id": "composure_under_pressure",
+     "importance": 1,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Handles on-call incidents calmly"
+    }
+   ],
+   "differentiating_skills": [
+    "infrastructure_automation",
+    "cloud",
+    "system_design"
+   ],
+   "motivations": {
+    "primary": [
+     "building",
+     "problem_solving",
+     "mastery"
+    ],
+    "secondary": [
+     "tangible",
+     "security"
+    ],
+    "why_rewarding": "You make every ML team faster; one fix can save hundreds of thousands of dollars of compute.",
+    "drawn_to": "People who like systems, performance and making things reliable more than tuning models.",
+    "not_for": "People who want to work directly on models or products, or who dislike on-call."
+   },
+   "dims": {
+    "collab": 1,
+    "structure": -1,
+    "mode": 2,
+    "level": 2,
+    "pace": 1,
+    "variability": 0,
+    "audience": -2,
+    "autonomy": 0,
+    "breadth": -1,
+    "horizon": 0,
+    "stability": 0,
+    "competition": -1,
+    "schedule": -1,
+    "location": 1,
+    "physical": -2
+   },
+   "experience": {
+    "stressors": [
+     "On-call pages",
+     "Expensive failures (a crashed multi-day training run)",
+     "Being blamed when the platform slows other teams down"
+    ],
+    "frustrations": [
+     "Fast-changing tools and hardware",
+     "Supporting many internal teams with different needs"
+    ],
+    "burnout_risk": "medium",
+    "hours": "40-50 plus on-call weeks",
+    "work_life": "Predictable outside on-call; incident weeks are hard.",
+    "loves": [
+     "Measurable wins (faster, cheaper, more reliable)",
+     "Deep technical systems work"
+    ],
+    "dislikes": [
+     "Pager duty",
+     "Invisible work when everything runs smoothly"
+    ]
+   },
+   "pay": {
+    "region": "US",
+    "currency": "USD",
+    "entry": {
+     "low": null,
+     "high": null
+    },
+    "mid": {
+     "low": 152000,
+     "high": 223200
+    },
+    "senior": {
+     "low": null,
+     "high": null
+    },
+    "median": 145200,
+    "median_basis": "Levels.fyi US median total compensation for the Machine Learning Ops Engineer title (2026, self-reported). BLS has no MLOps SOC; closest SOC 15-1252 Software developers median base $133,080 (May 2024).",
+    "confidence": "sourced",
+    "source_ids": [
+     "s12",
+     "s11",
+     "s13",
+     "s3"
+    ],
+    "structure": "Base + bonus + stock at tech companies",
+    "variability": "medium",
+    "factors": [
+     "Big tech vs. other employers",
+     "LLM/GPU serving expertise",
+     "Level",
+     "Metro area"
+    ],
+    "geography": "MentorCruise estimates San Francisco pays about 30% above the national median.",
+    "notes": "Mid range = aijobs.net 2025 US middle 50% ($152,000-$223,200; median $183,550; only 36 salaries), so sources disagree with the Levels.fyi median. MentorCruise's 2026 guide estimates about $97,500 at entry level and $180,000 at senior level and says LLMOps or ML-platform specialization can add 30-50%; these are single-point estimates, so entry and senior bands are left empty."
+   },
+   "outlook": {
+    "demand": "growing",
+    "projection": null,
+    "trends": [
+     "Generative AI made GPU serving cost a top engineering problem",
+     "Companies are consolidating ad hoc ML tooling into shared internal platforms"
+    ],
+    "emerging": [
+     "LLM inference optimization",
+     "GPU cluster scheduling for very large training runs"
+    ],
+    "ai_exposure": "medium",
+    "ai_notes": "AI tools help write configs and debug logs; managed cloud ML services remove some routine platform work. Designing systems and handling incidents stay human.",
+    "stability": "Solid; the skills transfer to general DevOps/SRE and backend work if ML hiring slows.",
+    "advancement": "Staff/principal infrastructure engineer or platform engineering manager.",
+    "future_specializations": [
+     "Inference optimization engineer",
+     "AI compute/cluster engineer"
+    ]
+   },
+   "confidence": 0.55,
+   "missing": [
+    "pay.entry",
+    "pay.senior",
+    "outlook.projection",
+    "employers"
+   ],
+   "claims": [
+    {
+     "text": "Levels.fyi reports a US median total compensation of about $145,200 for ML Ops engineers",
+     "kind": "verified",
+     "source_id": "s12"
+    },
+    {
+     "text": "aijobs.net reports a 2025 US median of $183,550 for MLOps engineers (middle 50% about $152,000-$223,200; 36 salaries)",
+     "kind": "verified",
+     "source_id": "s11"
+    },
+    {
+     "text": "MentorCruise estimates about $97,500 at entry and $180,000 at senior level, with SF about 30% above the national median",
+     "kind": "verified",
+     "source_id": "s13"
+    },
+    {
+     "text": "ML engineers own pipelines, retraining and drift detection; at larger companies the shared platform side is a separate team",
+     "kind": "inference",
+     "source_id": "s25"
+    },
+    {
+     "text": "Infrastructure work overlaps heavily with DevOps/SRE skills (Kubernetes, Terraform, CI/CD)",
+     "kind": "inference"
+    }
+   ],
+   "researched_at": "2026-12-06"
+  },
+  {
+   "id": "ai.computer_vision",
+   "name": "Computer vision and robotics perception",
+   "parent_field": "ai",
+   "subcategory": "AI that sees: cameras, lidar and sensors on robots, cars and devices",
+   "status": "established",
+   "summary": "You teach machines to understand images and sensor data, like helping a self-driving car spot pedestrians, a warehouse robot find boxes, or a phone camera recognize faces, often running on real hardware in the real world.",
+   "titles": {
+    "entry": [
+     "Computer Vision Intern",
+     "Perception Engineer I",
+     "Computer Vision Engineer (new grad)"
+    ],
+    "common": [
+     "Computer Vision Engineer",
+     "Perception Engineer",
+     "Robotics Perception Engineer"
+    ],
+    "alternative": [
+     "Computer Vision Scientist",
+     "Sensor Fusion Engineer",
+     "Perception Software Engineer",
+     "3D Vision Engineer",
+     "Imaging ML Engineer"
+    ]
+   },
+   "industries": [
+    "Autonomous vehicles",
+    "Warehouse and industrial robotics",
+    "Drones and defense",
+    "Medical imaging",
+    "Consumer devices (phones, AR/VR)",
+    "Agriculture technology",
+    "Retail and security cameras"
+   ],
+   "employers": [
+    "Slip Robotics"
+   ],
+   "seniority": [
+    {
+     "level": "entry",
+     "title": "Perception / Computer Vision Engineer I",
+     "years": "0-2"
+    },
+    {
+     "level": "mid",
+     "title": "Perception Engineer II / Senior",
+     "years": "2-6"
+    },
+    {
+     "level": "senior",
+     "title": "Staff / Lead Perception Engineer",
+     "years": "6+"
+    },
+    {
+     "level": "executive",
+     "title": "Head of Perception / Autonomy",
+     "years": "10+"
+    }
+   ],
+   "progression": "Robotics or CV intern -> Perception Engineer -> Senior -> Lead/Staff Perception Engineer -> Head of Perception or Autonomy",
+   "related": [
+    "ai.ml_engineering",
+    "ai.research_science",
+    "swe.embedded"
+   ],
+   "education": {
+    "typical": "Bachelor's or master's in computer science, electrical engineering, robotics or mechanical engineering; many perception roles ask for a master's or PhD, and most postings want prior experience.",
+    "certifications": [],
+    "pathways": [
+     "Robotics club or competition (FIRST, autonomous racing, drone teams)",
+     "Research in a university robotics or vision lab",
+     "Internship at a robotics or AV company",
+     "Projects with ROS, OpenCV and real cameras"
+    ]
+   },
+   "new_grad_access": "low",
+   "work": {
+    "description": "Perception engineers build the part of a robot, car or device that turns raw sensor data into an understanding of the world: there is a person 12 meters ahead, this box is damaged, this shelf is empty. They train detection, segmentation and tracking models on images and lidar point clouds, fuse camera, radar, lidar and IMU data, and calibrate sensors so they agree on where things are. Unlike most AI jobs, the model has to run in real time on limited hardware, so they optimize with C++, CUDA and TensorRT. They also spend time on real-world testing: driving logs, robot test runs, and hunting down the rare cases (rain, glare, a reflective floor) where the system fails.",
+    "responsibilities": [
+     "Train and improve detection, segmentation and tracking models for camera and lidar data",
+     "Build sensor fusion and calibration pipelines",
+     "Optimize models to run in real time on robot or vehicle hardware",
+     "Curate and label datasets, especially failure cases",
+     "Test on real hardware and analyze logs from field runs"
+    ],
+    "day_to_day": [
+     "Review logs from yesterday's robot test where it missed a pallet under bright skylights, and pull those frames into the training set",
+     "Write C++ code to project lidar points into the camera image and check calibration",
+     "Convert a detection model to TensorRT and measure whether it hits 30 frames per second on the onboard GPU",
+     "Write labeling instructions for a vendor so 'partially hidden pedestrian' is labeled consistently",
+     "Visualize tracking output in RViz to see why an object ID flips between frames"
+    ],
+    "weekly": [
+     "Field or test-track session with the robotics team",
+     "Metrics review of detection accuracy by scenario (night, rain, crowds)",
+     "Coordinate with hardware engineers on sensor changes"
+    ],
+    "projects": [
+     "Add radar to the fusion stack to improve detection in fog",
+     "Build an automatic pipeline that mines failure cases from fleet logs",
+     "Cut model latency by 40% to fit on a cheaper chip",
+     "Train a model to detect damaged packages on a conveyor belt"
+    ],
+    "problems_solved": [
+     "What objects are around the robot or car, and where exactly?",
+     "Why does the system fail in rare conditions, and how do we find more of those cases?",
+     "How do we run accurate models fast enough on small, low-power hardware?"
+    ],
+    "stakeholders": [
+     "Robotics, planning and controls engineers",
+     "Hardware and sensor engineers",
+     "Test operators and field teams",
+     "Safety and validation teams",
+     "Data labeling vendors"
+    ],
+    "collaboration": "Part of a robotics or autonomy team where perception feeds planning and control; tight coordination with hardware and test teams; much model and code work is individual.",
+    "environment": "More on-site than other AI roles because of hardware labs, test tracks and robots; hybrid is common. Startups dominate robotics; AV companies run larger teams.",
+    "tools": [
+     "Python",
+     "C++",
+     "PyTorch",
+     "OpenCV",
+     "PCL (Point Cloud Library)",
+     "ROS / ROS 2",
+     "CUDA",
+     "TensorRT / ONNX Runtime",
+     "RViz and log-replay tools",
+     "Labeling platforms"
+    ],
+    "kpis": [
+     "Detection precision/recall by scenario",
+     "Tracking accuracy and ID switches",
+     "Latency and frame rate on target hardware",
+     "Safety-critical misses found in testing",
+     "Interventions or failures per mile or per hour of operation"
+    ],
+    "strategic_vs_exec": "Mostly hands-on technical execution; seniors choose sensor setups and architecture with hardware and safety teams.",
+    "entry_vs_senior": "Juniors improve one model, build data tools and analyze test logs. Seniors own the perception stack design, sensor choices and safety sign-off."
+   },
+   "skills": [
+    {
+     "id": "computer_vision",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Builds detection, segmentation, tracking and 3D vision models"
+    },
+    {
+     "id": "machine_learning",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Trains deep learning models on images and point clouds"
+    },
+    {
+     "id": "python",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Training and data tooling"
+    },
+    {
+     "id": "software_dev",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Writes real-time C++ code that runs on the robot or vehicle"
+    },
+    {
+     "id": "ml_mathematics",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Uses linear algebra, 3D geometry, camera models and probabilistic state estimation"
+    },
+    {
+     "id": "embedded_programming",
+     "importance": 1,
+     "essential": false,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Deploys models onto constrained onboard hardware"
+    },
+    {
+     "id": "root_cause",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Traces a field failure to sensor, calibration, data or model"
+    },
+    {
+     "id": "attention_to_detail",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Safety-critical misses matter"
+    },
+    {
+     "id": "systems_thinking",
+     "importance": 2,
+     "essential": false,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Understands how perception errors flow into planning and control"
+    }
+   ],
+   "differentiating_skills": [
+    "computer_vision",
+    "embedded_programming",
+    "ml_mathematics"
+   ],
+   "motivations": {
+    "primary": [
+     "building",
+     "tangible",
+     "problem_solving"
+    ],
+    "secondary": [
+     "innovation",
+     "mastery"
+    ],
+    "why_rewarding": "You see your code make a physical machine understand and move through the real world.",
+    "drawn_to": "People who like robots, cameras, geometry and seeing results outside a screen.",
+    "not_for": "People who want fully remote work or only cloud software; the bar for entry is high."
+   },
+   "dims": {
+    "collab": 1,
+    "structure": 1,
+    "mode": 2,
+    "level": 1,
+    "pace": 0,
+    "variability": 1,
+    "audience": -2,
+    "autonomy": 0,
+    "breadth": -1,
+    "horizon": -1,
+    "stability": 1,
+    "competition": 0,
+    "schedule": 0,
+    "location": -1,
+    "physical": 0
+   },
+   "experience": {
+    "stressors": [
+     "Safety-critical failures",
+     "Rare edge cases that are hard to reproduce",
+     "Hardware delays blocking software work"
+    ],
+    "frustrations": [
+     "Hardware breaks; test days get cancelled",
+     "Labeling quality problems"
+    ],
+    "burnout_risk": "medium",
+    "hours": "40-55; heavier before demos and field deployments",
+    "work_life": "Mostly regular, with crunches before customer demos or test campaigns.",
+    "loves": [
+     "Seeing robots or cars act on your work",
+     "Mix of math, ML and hardware"
+    ],
+    "dislikes": [
+     "Slow hardware cycles",
+     "Robotics startup funding risk"
+    ]
+   },
+   "pay": {
+    "region": "US",
+    "currency": "USD",
+    "entry": {
+     "low": null,
+     "high": null
+    },
+    "mid": {
+     "low": 133126,
+     "high": 214780
+    },
+    "senior": {
+     "low": null,
+     "high": null
+    },
+    "median": 167831,
+    "median_basis": "Glassdoor computer vision engineer overall US total pay headline figure ($167,831, self-reported, all levels; Glassdoor labels it average total pay). BLS has no CV SOC.",
+    "confidence": "sourced",
+    "source_ids": [
+     "s14",
+     "s15",
+     "s16"
+    ],
+    "structure": "Base + bonus + equity; startup equity is a large share in robotics",
+    "variability": "medium",
+    "factors": [
+     "AV/big tech vs. smaller robotics firms",
+     "Graduate degree",
+     "Metro area",
+     "C++ and real-time experience"
+    ],
+    "geography": "Highest in the Bay Area (Indeed lists Santa Clara, CA at $226,468 average base).",
+    "notes": "Mid range = Glassdoor typical 25th-75th percentile range across all levels ($133,126-$214,780). The $177,527 figure on the same page is the median for the Information Technology industry only (Manufacturing: $159,506), not the overall median. Indeed reports an average base of $154,779 (range $91,523-$261,753, 366 postings). OpenCV.org cites a 2025 US average of $122,000 (range $80,000-$170,000). Entry and senior bands not separately sourced."
+   },
+   "outlook": {
+    "demand": "growing",
+    "projection": null,
+    "trends": [
+     "Warehouse and industrial robotics are hiring perception engineers",
+     "Perception postings ask for sensor fusion across LiDAR, camera, radar and IMU"
+    ],
+    "emerging": [
+     "Vision-language and foundation models for robotics",
+     "Humanoid robot perception"
+    ],
+    "ai_exposure": "medium",
+    "ai_notes": "Large pretrained vision models reduce the need to train detectors from scratch, and auto-labeling cuts labeling work. Real-time deployment, sensor calibration and safety validation remain hands-on.",
+    "stability": "Tied to robotics and AV funding cycles; skills transfer to ML engineering.",
+    "advancement": "Staff/lead perception engineer, head of perception or autonomy.",
+    "future_specializations": [
+     "Robot foundation model engineer",
+     "Embodied AI engineer"
+    ]
+   },
+   "confidence": 0.5,
+   "missing": [
+    "pay.entry",
+    "pay.senior",
+    "outlook.projection"
+   ],
+   "claims": [
+    {
+     "text": "Glassdoor reports a computer vision engineer typical range of $133,126-$214,780 and overall total pay of about $167,831; $177,527 is its IT-industry median",
+     "kind": "verified",
+     "source_id": "s14"
+    },
+    {
+     "text": "Indeed lists an average base of $154,779 for computer vision engineers (range $91,523-$261,753)",
+     "kind": "verified",
+     "source_id": "s15"
+    },
+    {
+     "text": "Perception postings ask for fusing LiDAR, camera, radar, IMU and GNSS data, plus C++, Python, ROS, OpenCV, PCL, PyTorch, CUDA and TensorRT",
+     "kind": "common_pattern",
+     "source_id": "s30"
+    },
+    {
+     "text": "Slip Robotics posts robotics perception engineer roles",
+     "kind": "verified",
+     "source_id": "s29"
+    },
+    {
+     "text": "Most perception postings ask for prior experience or a graduate degree, so new-grad access is limited",
+     "kind": "inference",
+     "source_id": "s29"
+    }
+   ],
+   "researched_at": "2026-12-06"
+  },
+  {
+   "id": "ai.evals_safety",
+   "name": "AI evaluation, red teaming and safety",
+   "parent_field": "ai",
+   "subcategory": "Testing what AI models get wrong before users find out",
+   "status": "emerging",
+   "summary": "You try to break AI models on purpose (trick them into harmful answers, find where they make things up) and build the tests that decide whether a model is safe and good enough to release.",
+   "titles": {
+    "entry": [
+     "AI Red Teamer",
+     "AI Evaluation Specialist",
+     "AI Trainer / Data Specialist",
+     "Trust and Safety Analyst (AI)"
+    ],
+    "common": [
+     "AI Red Teamer",
+     "Model Evaluation Engineer",
+     "AI Safety Specialist"
+    ],
+    "alternative": [
+     "LLM Red Team Specialist",
+     "Adversarial AI Tester",
+     "AI Quality Analyst",
+     "Evals Engineer",
+     "AI Security Engineer"
+    ]
+   },
+   "industries": [
+    "AI labs",
+    "AI data and evaluation vendors",
+    "Big tech trust and safety",
+    "Cybersecurity firms",
+    "Consulting and audit"
+   ],
+   "employers": [
+    "10a Labs",
+    "Outlier (Scale AI)",
+    "DataAnnotation"
+   ],
+   "seniority": [
+    {
+     "level": "entry",
+     "title": "AI Red Teamer / Evaluation Specialist",
+     "years": "0-2"
+    },
+    {
+     "level": "mid",
+     "title": "Senior Red Teamer / Evals Engineer",
+     "years": "2-5"
+    },
+    {
+     "level": "senior",
+     "title": "AI Safety Lead / Senior AI Security Engineer",
+     "years": "5+"
+    },
+    {
+     "level": "executive",
+     "title": "Head of AI Safety / Trust",
+     "years": "10+"
+    }
+   ],
+   "progression": "Contract AI trainer or evaluator -> full-time red teamer or evaluation specialist -> evals engineer or senior red teamer -> safety lead; engineers can move into evals engineering, policy people into AI governance",
+   "related": [
+    "ai.ai_engineering",
+    "ai.research_science",
+    "policy.tech_policy",
+    "swe.qa_automation"
+   ],
+   "education": {
+    "typical": "Bachelor's in any field for evaluator and red-team roles (domain experts in coding, law, medicine, biology or cybersecurity are sought); computer science helps for evals-engineering roles.",
+    "certifications": [],
+    "pathways": [
+     "Paid part-time AI training/evaluation work on platforms like Outlier or DataAnnotation",
+     "Trust and safety or content moderation roles",
+     "Cybersecurity or penetration-testing background",
+     "AI safety fellowships and research programs"
+    ]
+   },
+   "new_grad_access": "high",
+   "work": {
+    "description": "Evaluation and red-team specialists find out how AI models fail before the public does. Red teamers write adversarial prompts (role-play tricks, multi-step jailbreaks, prompt injection hidden in a web page) to see whether a model will give dangerous instructions, leak private data or take unsafe actions, and they write up each successful attack so engineers can fix it. Evaluators build rubrics and test sets (500 medical questions graded by a nurse, coding tasks with hidden tests) and score model answers, often comparing two versions side by side. More technical evals engineers automate this so every new model version is scored before release. Results feed directly into launch decisions.",
+    "responsibilities": [
+     "Design and run adversarial tests (jailbreaks, prompt injection, misuse scenarios)",
+     "Write grading rubrics and build benchmark/test sets",
+     "Score and compare model outputs, flag failures and patterns",
+     "Document vulnerabilities with clear reproduction steps and severity",
+     "Automate evals so they run on each model release"
+    ],
+    "day_to_day": [
+     "Spend two hours trying to get a model to explain how to bypass a bank's fraud checks using a fictional story framing, and log the three variants that worked",
+     "Grade 60 side-by-side answers to coding questions using a rubric and note where the rubric is ambiguous",
+     "Hide an instruction in a test web page and check whether the agent follows it (prompt injection)",
+     "Write a short report: 'new model refuses 12% more harmless requests than the last version'",
+     "Turn 200 failure examples into an automated test that runs before every release"
+    ],
+    "weekly": [
+     "Triage meeting with model and policy teams on new failures",
+     "Calibration session where graders compare scores to agree on the rubric",
+     "Update dashboards of safety and quality metrics by model version"
+    ],
+    "projects": [
+     "Pre-launch red-team campaign for a new model or agent feature",
+     "Build a benchmark for a domain (legal, medical, cybersecurity) with expert-written questions",
+     "Measure over-refusal vs. harmful-compliance trade-off across model versions",
+     "Write the evaluation section of a model's release documentation"
+    ],
+    "problems_solved": [
+     "Is this model safe enough to release?",
+     "Where does the model make things up or give harmful help?",
+     "Did the new version get better or just different?"
+    ],
+    "stakeholders": [
+     "Model training and research teams",
+     "AI engineers shipping products",
+     "Policy, legal and trust and safety teams",
+     "Outside domain experts and contractors"
+    ],
+    "collaboration": "Works between technical teams and policy teams; red teams are small and share techniques; evaluation work involves calibrating with other graders.",
+    "environment": "Often remote (many contract roles are fully remote and hourly); full-time roles at labs are hybrid. Work comes in campaigns around model releases.",
+    "tools": [
+     "Model playgrounds and APIs",
+     "Spreadsheets and annotation platforms",
+     "Python (for evals engineers)",
+     "Eval frameworks (OpenAI Evals, Inspect, promptfoo)",
+     "Jupyter",
+     "Bug/issue trackers"
+    ],
+    "kpis": [
+     "Number and severity of vulnerabilities found before launch",
+     "Eval coverage of risk areas",
+     "Grading agreement between evaluators",
+     "Harmful-compliance and over-refusal rates",
+     "Time from discovered failure to automated test"
+    ],
+    "strategic_vs_exec": "Entry work is execution (testing, grading). Seniors decide what risks to test for, set release thresholds and shape policy.",
+    "entry_vs_senior": "Juniors and contractors run test campaigns and grade outputs. Seniors design threat models, build eval suites and make launch recommendations."
+   },
+   "skills": [
+    {
+     "id": "ai_evals",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Designs rubrics, test sets and metrics for model quality and safety"
+    },
+    {
+     "id": "threat_analysis",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Thinks like an attacker to find misuse and prompt-injection paths"
+    },
+    {
+     "id": "critical_thinking",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Judges whether an answer is wrong, harmful or misleading"
+    },
+    {
+     "id": "prompting_ai_tools",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Writes creative adversarial prompts"
+    },
+    {
+     "id": "writing",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Writes clear failure reports and rubrics"
+    },
+    {
+     "id": "attention_to_detail",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Grades consistently and catches subtle errors"
+    },
+    {
+     "id": "python",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Automates evals (needed for evals-engineer roles)"
+    },
+    {
+     "id": "risk_assessment",
+     "importance": 2,
+     "essential": false,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Rates severity and decides release thresholds"
+    },
+    {
+     "id": "science_domain",
+     "importance": 1,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Domain expertise (biology, law, medicine, code) to judge specialist answers"
+    }
+   ],
+   "differentiating_skills": [
+    "threat_analysis",
+    "ai_evals",
+    "critical_thinking"
+   ],
+   "motivations": {
+    "primary": [
+     "problem_solving",
+     "social_impact",
+     "curiosity"
+    ],
+    "secondary": [
+     "innovation",
+     "variety"
+    ],
+    "why_rewarding": "You protect real people by finding dangerous failures first, and your findings decide whether a model ships.",
+    "drawn_to": "Puzzle-lovers who enjoy breaking things, careful readers, and people who care about AI going well.",
+    "not_for": "People who want to build features, or who find reading disturbing content draining; contract work can be unsteady."
+   },
+   "dims": {
+    "collab": 1,
+    "structure": 1,
+    "mode": 1,
+    "level": 1,
+    "pace": 1,
+    "variability": 1,
+    "audience": -1,
+    "autonomy": 0,
+    "breadth": 1,
+    "horizon": 1,
+    "stability": 0,
+    "competition": -1,
+    "schedule": 1,
+    "location": 1,
+    "physical": -2
+   },
+   "experience": {
+    "stressors": [
+     "Exposure to disturbing content when testing harmful requests",
+     "Launch pressure to sign off quickly",
+     "Unsteady task volume on contract platforms"
+    ],
+    "frustrations": [
+     "Rubrics that are ambiguous",
+     "Findings that get deprioritized"
+    ],
+    "burnout_risk": "medium",
+    "hours": "Contract: flexible, 10-40 per week; full-time: 40-50 with spikes before launches",
+    "work_life": "Flexible for remote contract work; heavier around model releases.",
+    "loves": [
+     "Creative adversarial puzzles",
+     "Visible link to safety"
+    ],
+    "dislikes": [
+     "Repetitive grading",
+     "Content that is upsetting to read"
+    ]
+   },
+   "pay": {
+    "region": "US",
+    "currency": "USD",
+    "entry": {
+     "low": 70000,
+     "high": 90000
+    },
+    "mid": {
+     "low": 100000,
+     "high": 120000
+    },
+    "senior": {
+     "low": 184000,
+     "high": 287500
+    },
+    "median": null,
+    "median_basis": "No median exists: AI red teamer is not a measured occupation (no BLS SOC). Bands are triangulated from individual job postings.",
+    "confidence": "estimated",
+    "source_ids": [
+     "s18",
+     "s19",
+     "s20",
+     "s21",
+     "s17",
+     "s22",
+     "s23"
+    ],
+    "structure": "Full-time salary at labs and vendors; much entry work is hourly contract",
+    "variability": "high",
+    "factors": [
+     "Full-time vs. contract",
+     "Technical (coding/security) vs. generalist",
+     "Domain expertise",
+     "Employer type"
+    ],
+    "geography": "Many roles are remote; full-time lab roles cluster in the Bay Area, Seattle and New York.",
+    "notes": "Entry = the 10a Labs entry-level AI Red Teamer posting in Washington, DC ($70K-$90K; some listings show $60K-$70K or $60K-$90K); mid = the 10a Labs AI Red Teamer, Cyber posting ($100K-$120K); senior = NVIDIA Senior AI Security Engineer L4 band ($184K-$287.5K) quoted by techinterview.org, which is a security-engineering role, not pure evaluation. Contract: LLM red team & benchmark evaluation postings at $55-$85/hr; Outlier generalist AI training work up to $12.5-$34.5/hr; DataAnnotation starts at $20/hr ($40/hr for coding/STEM). CyberSecJobs notes no defensible national range exists for this title."
+   },
+   "outlook": {
+    "demand": "growing",
+    "projection": null,
+    "trends": [
+     "AI companies and regulators expect pre-release red teaming and published evaluations",
+     "Contract AI training/evaluation platforms employ large numbers of part-time evaluators, though task volume fluctuates"
+    ],
+    "emerging": [
+     "Agent and prompt-injection security testing",
+     "Domain-expert evaluation (medicine, law, biology)"
+    ],
+    "ai_exposure": "high",
+    "ai_notes": "AI models are increasingly used to grade other models and generate attacks automatically, which shrinks routine grading work; designing the tests, judging edge cases and deciding thresholds stays human.",
+    "stability": "Fast-growing but young; generalist contract grading is volatile, while technical evals and security roles are steadier.",
+    "advancement": "Evals engineer, AI security engineer, safety lead, or AI policy/governance.",
+    "future_specializations": [
+     "Agent security tester",
+     "AI auditor"
+    ]
+   },
+   "confidence": 0.4,
+   "missing": [
+    "pay.median",
+    "outlook.projection"
+   ],
+   "claims": [
+    {
+     "text": "A 10a Labs entry-level AI Red Teamer posting lists $70K-$90K",
+     "kind": "verified",
+     "source_id": "s18"
+    },
+    {
+     "text": "A 10a Labs AI Red Teamer, Cyber posting lists $100K-$120K",
+     "source_id": "s19",
+     "kind": "verified"
+    },
+    {
+     "text": "LLM red team and benchmark evaluation contract postings pay $55-$85 per hour",
+     "kind": "verified",
+     "source_id": "s20"
+    },
+    {
+     "text": "Outlier lists generalist AI training pay up to $12.5-$34.5 per hour",
+     "kind": "verified",
+     "source_id": "s22"
+    },
+    {
+     "text": "DataAnnotation general work starts at $20 per hour and coding/STEM at $40 per hour",
+     "kind": "verified",
+     "source_id": "s23"
+    },
+    {
+     "text": "AI red teamer is not a single measured occupation, so no defensible national salary range exists",
+     "kind": "verified",
+     "source_id": "s17"
+    },
+    {
+     "text": "AI engineers rely on evals to catch failures before users see them",
+     "kind": "common_pattern",
+     "source_id": "s25"
+    },
+    {
+     "text": "Marked emerging: dedicated red-team and evals titles appeared mainly after 2023 and postings are still uneven",
+     "kind": "inference"
+    }
+   ],
+   "researched_at": "2026-12-06"
+  }
+ ],
+ "clusters": [
+  {
+   "id": "ai.c1",
+   "name": "'AI engineer' jobs that look identical on a job board",
+   "members": [
+    "ai.ml_engineering",
+    "ai.ai_engineering",
+    "ai.ml_infrastructure"
+   ],
+   "common": "All three write production code in Python, ship to real systems, and are often posted as 'AI/ML Engineer'. Most hire strong bachelor's grads with software experience.",
+   "differences": [
+    {
+     "id": "ai.ml_engineering",
+     "distinct": "Trains its own models on company data (ranking, fraud, forecasting) and proves they help with A/B tests",
+     "responsibilities": "Training data, features, model training, experiments, retraining",
+     "skills": [
+      "machine_learning",
+      "experimentation",
+      "statistics"
+     ],
+     "motivations": [
+      "data",
+      "problem_solving"
+     ],
+     "preferences": "Most analytical; moderate pace"
+    },
+    {
+     "id": "ai.ai_engineering",
+     "distinct": "Builds products on top of existing large language models and rarely trains models",
+     "responsibilities": "Prompts, retrieval, tool calling, evals, latency and cost",
+     "skills": [
+      "llm_application_engineering",
+      "ai_evals",
+      "product_sense"
+     ],
+     "motivations": [
+      "building",
+      "innovation"
+     ],
+     "preferences": "Fastest-paced, most product-facing, more startup-heavy"
+    },
+    {
+     "id": "ai.ml_infrastructure",
+     "distinct": "Builds the platform other ML teams train and deploy on; judged on speed, cost and uptime",
+     "responsibilities": "GPU scheduling, serving, pipelines, monitoring, on-call",
+     "skills": [
+      "infrastructure_automation",
+      "cloud",
+      "system_design"
+     ],
+     "motivations": [
+      "mastery",
+      "building"
+     ],
+     "preferences": "Behind the scenes, on-call schedule, systems over models"
+    }
+   ],
+   "question_ids": [
+    "ai.q1",
+    "ai.q2",
+    "ai.q4",
+    "ai.q5",
+    "ai.q6"
+   ],
+   "fit_patterns": [
+    {
+     "id": "ai.ml_engineering",
+     "pattern": "Picks retraining after drift, ranking models from click logs and A/B-tested lift"
+    },
+    {
+     "id": "ai.ai_engineering",
+     "pattern": "Picks shipping a chatbot by Friday, prompts and retrieval, and the startup offer"
+    },
+    {
+     "id": "ai.ml_infrastructure",
+     "pattern": "Picks GPU speedups, 2 a.m. memory issues, Kubernetes and more compute"
+    }
+   ]
+  },
+  {
+   "id": "ai.c2",
+   "name": "Science vs. engineering in AI",
+   "members": [
+    "ai.research_science",
+    "ai.ml_engineering",
+    "ai.computer_vision",
+    "data.data_science"
+   ],
+   "common": "All build or study models with Python and PyTorch and need statistics and math; students often think they must be a 'researcher' to work on AI.",
+   "differences": [
+    {
+     "id": "ai.research_science",
+     "distinct": "Invents and tests new methods; output is papers and ideas others adopt",
+     "responsibilities": "Hypotheses, experiments, ablations, papers",
+     "skills": [
+      "ml_mathematics",
+      "research_methods",
+      "writing"
+     ],
+     "motivations": [
+      "curiosity",
+      "innovation"
+     ],
+     "preferences": "Long horizon, high autonomy, usually needs a PhD"
+    },
+    {
+     "id": "ai.ml_engineering",
+     "distinct": "Applies known methods to a product problem and ships the model",
+     "responsibilities": "Data, training, deployment, monitoring",
+     "skills": [
+      "software_dev",
+      "machine_learning",
+      "experimentation"
+     ],
+     "motivations": [
+      "building",
+      "data"
+     ],
+     "preferences": "Shorter horizon, executional, bachelor's or master's"
+    },
+    {
+     "id": "ai.computer_vision",
+     "distinct": "Makes models understand cameras and sensors on real robots, cars or devices in real time",
+     "responsibilities": "Detection, sensor fusion, on-device optimization, field testing",
+     "skills": [
+      "computer_vision",
+      "embedded_programming",
+      "ml_mathematics"
+     ],
+     "motivations": [
+      "tangible",
+      "building"
+     ],
+     "preferences": "More on-site and hands-on with hardware"
+    },
+    {
+     "id": "data.data_science",
+     "distinct": "Uses models and statistics to answer business questions and support decisions",
+     "responsibilities": "Analysis, predictive models, experiment readouts",
+     "skills": [
+      "statistics",
+      "data_analysis",
+      "experimentation"
+     ],
+     "motivations": [
+      "data",
+      "influence"
+     ],
+     "preferences": "More stakeholder-facing; output is a decision, not a system"
+    }
+   ],
+   "question_ids": [
+    "ai.q1",
+    "ai.q3",
+    "ai.q4",
+    "ai.q6"
+   ],
+   "fit_patterns": [
+    {
+     "id": "ai.research_science",
+     "pattern": "Picks testing a paper's trick, workshop paper drafts and the PhD lab offer"
+    },
+    {
+     "id": "ai.ml_engineering",
+     "pattern": "Picks A/B-tested features and big-tech production ML"
+    },
+    {
+     "id": "ai.computer_vision",
+     "pattern": "Picks robots, drones, cameras and C++/CUDA work"
+    },
+    {
+     "id": "data.data_science",
+     "pattern": "Leans toward explaining results to decision-makers rather than shipping systems (see the data field quiz)"
+    }
+   ]
+  },
+  {
+   "id": "ai.c3",
+   "name": "Making AI trustworthy: build it vs. test it",
+   "members": [
+    "ai.ai_engineering",
+    "ai.evals_safety",
+    "pm.ai_product"
+   ],
+   "common": "All three care whether an AI product gives good, safe answers and use evals to decide when to launch.",
+   "differences": [
+    {
+     "id": "ai.ai_engineering",
+     "distinct": "Builds the AI feature and fixes failures in code",
+     "responsibilities": "Retrieval, prompts, guardrails, latency",
+     "skills": [
+      "llm_application_engineering",
+      "software_dev"
+     ],
+     "motivations": [
+      "building",
+      "tangible"
+     ],
+     "preferences": "Executional, fast-paced builder"
+    },
+    {
+     "id": "ai.evals_safety",
+     "distinct": "Breaks the model on purpose and builds the tests that decide whether it ships",
+     "responsibilities": "Red teaming, rubrics, benchmarks, failure reports",
+     "skills": [
+      "threat_analysis",
+      "ai_evals",
+      "critical_thinking"
+     ],
+     "motivations": [
+      "problem_solving",
+      "social_impact"
+     ],
+     "preferences": "Adversarial mindset; often remote; most open to new grads from any major"
+    },
+    {
+     "id": "pm.ai_product",
+     "distinct": "Decides what the AI product should do and whether it is ready for customers",
+     "responsibilities": "Requirements, launch decisions, stakeholder alignment",
+     "skills": [
+      "product_sense",
+      "stakeholder_mgmt"
+     ],
+     "motivations": [
+      "influence",
+      "leadership"
+     ],
+     "preferences": "Most people-facing and strategic"
+    }
+   ],
+   "question_ids": [
+    "ai.q2",
+    "ai.q3",
+    "ai.q5"
+   ],
+   "fit_patterns": [
+    {
+     "id": "ai.ai_engineering",
+     "pattern": "Fixes the hallucinating bot by changing retrieval and prompts; wants to ship"
+    },
+    {
+     "id": "ai.evals_safety",
+     "pattern": "Wants to list every failure, trick the model, and stop a demo from hiding problems"
+    },
+    {
+     "id": "pm.ai_product",
+     "pattern": "Cares most about what users need and when to launch (see the product management quiz)"
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "ai.q1",
+   "stage": "refine",
+   "prompt": "Your AI team gives you one free week to build anything. Which project do you pick?",
+   "choices": [
+    {
+     "id": "a",
+     "label": "A model that predicts which songs each user will skip, tested on last month's listening data",
+     "effects": {
+      "ai.ml_engineering": 3,
+      "ai.research_science": 1,
+      "ai.evals_safety": -1
+     },
+     "dims": {
+      "mode": 1
+     },
+     "motivations": [
+      "data"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "A chatbot that answers customer questions from the company's 500 help articles, live for real users by Friday",
+     "effects": {
+      "ai.ai_engineering": 3,
+      "ai.ml_engineering": 1,
+      "ai.research_science": -2
+     },
+     "dims": {
+      "pace": 2
+     },
+     "motivations": [
+      "tangible"
+     ]
+    },
+    {
+     "id": "c",
+     "label": "Test a new training trick from a paper and see if it really beats the published results",
+     "effects": {
+      "ai.research_science": 3,
+      "ai.ml_engineering": 1,
+      "ai.ai_engineering": -1
+     },
+     "dims": {
+      "horizon": -1
+     },
+     "motivations": [
+      "curiosity"
+     ]
+    },
+    {
+     "id": "d",
+     "label": "Make everyone's model training jobs run twice as fast on the company's GPU cluster",
+     "effects": {
+      "ai.ml_infrastructure": 3,
+      "ai.ml_engineering": 1,
+      "ai.evals_safety": -1
+     },
+     "dims": {
+      "audience": -1
+     },
+     "motivations": [
+      "mastery"
+     ]
+    },
+    {
+     "id": "e",
+     "label": "Teach a warehouse robot's camera to spot crushed boxes on a conveyor belt",
+     "effects": {
+      "ai.computer_vision": 3,
+      "ai.ml_engineering": 1,
+      "ai.ai_engineering": -1
+     },
+     "dims": {
+      "physical": 1
+     },
+     "motivations": [
+      "tangible"
+     ]
+    },
+    {
+     "id": "f",
+     "label": "Spend the week trying to trick a chatbot into giving dangerous advice, and write up every trick that worked",
+     "effects": {
+      "ai.evals_safety": 3,
+      "ai.ai_engineering": 1,
+      "ai.ml_infrastructure": -1
+     },
+     "dims": {
+      "variability": 1
+     },
+     "motivations": [
+      "problem_solving"
+     ]
+    }
+   ],
+   "differentiates": [
+    "ai.ml_engineering",
+    "ai.ai_engineering",
+    "ai.research_science",
+    "ai.ml_infrastructure",
+    "ai.computer_vision",
+    "ai.evals_safety"
+   ],
+   "dimensions": [
+    "mode",
+    "pace",
+    "horizon",
+    "physical"
+   ],
+   "follow_up": {
+    "c": [
+     "ai.q6"
+    ],
+    "f": [
+     "ai.q5"
+    ]
+   },
+   "why": "Each option is the signature project of one AI specialization: predictive models, LLM apps, research, infrastructure, perception, red teaming."
+  },
+  {
+   "id": "ai.q2",
+   "stage": "refine",
+   "prompt": "A model your team launched is misbehaving. Which problem do you want on your desk?",
+   "choices": [
+    {
+     "id": "a",
+     "label": "Recommendations got worse after the holidays: find out if user behavior shifted and retrain",
+     "effects": {
+      "ai.ml_engineering": 3,
+      "ai.computer_vision": -1
+     },
+     "dims": {
+      "mode": 1
+     },
+     "motivations": [
+      "data"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "The model service runs out of GPU memory at peak traffic and requests time out at 2 a.m.",
+     "effects": {
+      "ai.ml_infrastructure": 3,
+      "ai.ml_engineering": 1,
+      "ai.research_science": -2
+     },
+     "dims": {
+      "schedule": -1
+     },
+     "motivations": [
+      "problem_solving"
+     ]
+    },
+    {
+     "id": "c",
+     "label": "The support bot confidently cites a refund policy that doesn't exist",
+     "effects": {
+      "ai.ai_engineering": 2,
+      "ai.evals_safety": 2,
+      "ai.research_science": -1
+     },
+     "dims": {
+      "audience": 1
+     },
+     "motivations": [
+      "helping"
+     ]
+    },
+    {
+     "id": "d",
+     "label": "The delivery robot misreads obstacles in one dim hallway",
+     "effects": {
+      "ai.computer_vision": 3,
+      "ai.ml_engineering": 1,
+      "ai.ai_engineering": -1
+     },
+     "dims": {
+      "location": -1
+     },
+     "motivations": [
+      "tangible"
+     ]
+    },
+    {
+     "id": "e",
+     "label": "Nobody can explain why the model fails on this kind of question, and you want to know why",
+     "effects": {
+      "ai.research_science": 3,
+      "ai.evals_safety": 1,
+      "ai.ml_infrastructure": -1
+     },
+     "dims": {
+      "horizon": -1
+     },
+     "motivations": [
+      "curiosity"
+     ]
+    }
+   ],
+   "differentiates": [
+    "ai.ml_engineering",
+    "ai.ml_infrastructure",
+    "ai.ai_engineering",
+    "ai.evals_safety",
+    "ai.computer_vision",
+    "ai.research_science"
+   ],
+   "dimensions": [
+    "mode",
+    "schedule",
+    "location",
+    "horizon"
+   ],
+   "why": "Separates fixing data/model drift (MLE), system reliability (infra), product hallucinations (AI eng/evals), real-world sensing (CV) and understanding (research)."
+  },
+  {
+   "id": "ai.q3",
+   "stage": "refine",
+   "prompt": "It's the last day of your summer internship. What do you want to show?",
+   "choices": [
+    {
+     "id": "a",
+     "label": "A workshop paper draft with experiment tables showing why your idea works",
+     "effects": {
+      "ai.research_science": 3,
+      "ai.evals_safety": 1,
+      "ai.ai_engineering": -2
+     },
+     "dims": {
+      "level": -1
+     },
+     "motivations": [
+      "recognition"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "A feature real users used, with an A/B test showing it lifted engagement 2%",
+     "effects": {
+      "ai.ml_engineering": 2,
+      "ai.ai_engineering": 2,
+      "ai.research_science": -1
+     },
+     "dims": {
+      "level": 1
+     },
+     "motivations": [
+      "achievement"
+     ]
+    },
+    {
+     "id": "c",
+     "label": "A chart showing training runs got 40% cheaper after your changes",
+     "effects": {
+      "ai.ml_infrastructure": 3,
+      "ai.ml_engineering": 1
+     },
+     "dims": {
+      "audience": -1
+     },
+     "motivations": [
+      "tangible"
+     ]
+    },
+    {
+     "id": "d",
+     "label": "A video of a drone following a person through a crowded park using your model",
+     "effects": {
+      "ai.computer_vision": 3,
+      "ai.research_science": 1,
+      "ai.evals_safety": -1
+     },
+     "dims": {
+      "physical": 1
+     },
+     "motivations": [
+      "innovation"
+     ]
+    },
+    {
+     "id": "e",
+     "label": "A list of 30 ways the model fails, plus a test suite that now runs on every new version",
+     "effects": {
+      "ai.evals_safety": 3,
+      "ai.ai_engineering": 1,
+      "ai.computer_vision": -1
+     },
+     "dims": {
+      "competition": -1
+     },
+     "motivations": [
+      "social_impact"
+     ]
+    }
+   ],
+   "differentiates": [
+    "ai.research_science",
+    "ai.ml_engineering",
+    "ai.ai_engineering",
+    "ai.ml_infrastructure",
+    "ai.computer_vision",
+    "ai.evals_safety"
+   ],
+   "dimensions": [
+    "level",
+    "audience",
+    "physical"
+   ],
+   "why": "What a student wants to be proud of reveals the outcome each specialization is judged on."
+  },
+  {
+   "id": "ai.q4",
+   "stage": "refine",
+   "prompt": "Pick the week of work that sounds best.",
+   "choices": [
+    {
+     "id": "a",
+     "label": "C++ and CUDA: squeeze a model down so it runs in real time on a small onboard computer",
+     "effects": {
+      "ai.computer_vision": 3,
+      "ai.ml_infrastructure": 1,
+      "ai.ai_engineering": -2
+     },
+     "dims": {
+      "physical": 1
+     },
+     "motivations": [
+      "mastery"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "Whiteboard math, reading papers, and running careful experiments in notebooks",
+     "effects": {
+      "ai.research_science": 3,
+      "ai.ml_engineering": 1,
+      "ai.ml_infrastructure": -2
+     },
+     "dims": {
+      "pace": -1,
+      "autonomy": 1
+     },
+     "motivations": [
+      "ideas"
+     ]
+    },
+    {
+     "id": "c",
+     "label": "Python and TypeScript: wire an AI model into an app and ship it to users",
+     "effects": {
+      "ai.ai_engineering": 3,
+      "ai.ml_engineering": -1,
+      "ai.research_science": -2
+     },
+     "dims": {
+      "pace": 1
+     },
+     "motivations": [
+      "building"
+     ]
+    },
+    {
+     "id": "d",
+     "label": "Read hundreds of AI answers, write grading rules, and debate which answers cross the line",
+     "effects": {
+      "ai.evals_safety": 3,
+      "ai.ml_engineering": -1,
+      "ai.ml_infrastructure": -1
+     },
+     "dims": {
+      "collab": 1
+     },
+     "motivations": [
+      "understanding_people"
+     ]
+    },
+    {
+     "id": "e",
+     "label": "Kubernetes, Terraform and monitoring dashboards that keep the model platform up",
+     "effects": {
+      "ai.ml_infrastructure": 3,
+      "ai.research_science": -2
+     },
+     "dims": {
+      "structure": -1
+     },
+     "motivations": [
+      "security"
+     ]
+    },
+    {
+     "id": "f",
+     "label": "SQL and Python: build features from click logs and train a better ranking model",
+     "effects": {
+      "ai.ml_engineering": 3,
+      "ai.computer_vision": -1
+     },
+     "dims": {
+      "mode": 1
+     },
+     "motivations": [
+      "data"
+     ]
+    }
+   ],
+   "differentiates": [
+    "ai.computer_vision",
+    "ai.research_science",
+    "ai.ai_engineering",
+    "ai.evals_safety",
+    "ai.ml_infrastructure",
+    "ai.ml_engineering"
+   ],
+   "dimensions": [
+    "physical",
+    "pace",
+    "autonomy",
+    "collab"
+   ],
+   "why": "The daily tools and medium differ sharply between specializations even when titles look similar."
+  },
+  {
+   "id": "ai.q5",
+   "stage": "refine",
+   "prompt": "Two days before a big demo, the model gets 85% of test cases right and the goal is 90%. What do you do?",
+   "choices": [
+    {
+     "id": "a",
+     "label": "Collect and label more examples of exactly the cases it gets wrong, then retrain",
+     "effects": {
+      "ai.ml_engineering": 2,
+      "ai.computer_vision": 2,
+      "ai.ai_engineering": -1
+     },
+     "dims": {
+      "mode": 1
+     },
+     "motivations": [
+      "problem_solving"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "Try a different model design and run quick experiments to see what moves the number",
+     "effects": {
+      "ai.research_science": 3,
+      "ai.ml_engineering": 1,
+      "ai.evals_safety": -1
+     },
+     "dims": {
+      "structure": 1
+     },
+     "motivations": [
+      "curiosity"
+     ]
+    },
+    {
+     "id": "c",
+     "label": "Improve the prompts and retrieval, and add a fallback that hands hard questions to a human",
+     "effects": {
+      "ai.ai_engineering": 3,
+      "ai.research_science": -1
+     },
+     "dims": {
+      "pace": 1
+     },
+     "motivations": [
+      "tangible"
+     ]
+    },
+    {
+     "id": "d",
+     "label": "Tell the team exactly where it fails and make sure the demo doesn't hide those failures",
+     "effects": {
+      "ai.evals_safety": 3,
+      "ai.ai_engineering": 1
+     },
+     "dims": {
+      "audience": 1
+     },
+     "motivations": [
+      "social_impact"
+     ]
+    },
+    {
+     "id": "e",
+     "label": "Get more GPUs scheduled and run training in parallel so the team can try more ideas in time",
+     "effects": {
+      "ai.ml_infrastructure": 3,
+      "ai.ml_engineering": 1,
+      "ai.evals_safety": -1
+     },
+     "dims": {
+      "level": 1
+     },
+     "motivations": [
+      "achievement"
+     ]
+    }
+   ],
+   "differentiates": [
+    "ai.ml_engineering",
+    "ai.computer_vision",
+    "ai.research_science",
+    "ai.ai_engineering",
+    "ai.evals_safety",
+    "ai.ml_infrastructure"
+   ],
+   "dimensions": [
+    "mode",
+    "structure",
+    "pace"
+   ],
+   "why": "Under pressure, people reach for the lever their specialization owns: data, method, product wrapper, honesty about failures, or compute."
+  },
+  {
+   "id": "ai.q6",
+   "stage": "refine",
+   "prompt": "After graduation you have three offers. Which do you take?",
+   "choices": [
+    {
+     "id": "a",
+     "label": "A paid spot in a professor's lab working toward a PhD on how models learn",
+     "effects": {
+      "ai.research_science": 3,
+      "ai.computer_vision": 1,
+      "ai.ai_engineering": -2
+     },
+     "dims": {
+      "horizon": -2
+     },
+     "motivations": [
+      "curiosity",
+      "mastery"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "A five-person startup shipping AI features to customers starting next month",
+     "effects": {
+      "ai.ai_engineering": 3,
+      "ai.ml_engineering": 1,
+      "ai.research_science": -2
+     },
+     "dims": {
+      "stability": 2
+     },
+     "motivations": [
+      "entrepreneurship"
+     ]
+    },
+    {
+     "id": "c",
+     "label": "A big tech new-grad engineering job on the team that trains and serves recommendation models",
+     "effects": {
+      "ai.ml_engineering": 2,
+      "ai.ml_infrastructure": 2,
+      "ai.evals_safety": -1
+     },
+     "dims": {
+      "stability": -1
+     },
+     "motivations": [
+      "security"
+     ]
+    },
+    {
+     "id": "d",
+     "label": "An AI lab's safety team that tests every model before it launches",
+     "effects": {
+      "ai.evals_safety": 3,
+      "ai.research_science": 1,
+      "ai.ml_infrastructure": -1
+     },
+     "dims": {
+      "collab": 1
+     },
+     "motivations": [
+      "social_impact"
+     ]
+    },
+    {
+     "id": "e",
+     "label": "A robotics company building self-driving forklifts, with weekly warehouse test days",
+     "effects": {
+      "ai.computer_vision": 3,
+      "ai.ml_infrastructure": -1
+     },
+     "dims": {
+      "location": -2,
+      "physical": 1
+     },
+     "motivations": [
+      "tangible"
+     ]
+    }
+   ],
+   "differentiates": [
+    "ai.research_science",
+    "ai.ai_engineering",
+    "ai.ml_engineering",
+    "ai.ml_infrastructure",
+    "ai.evals_safety",
+    "ai.computer_vision"
+   ],
+   "dimensions": [
+    "horizon",
+    "stability",
+    "location"
+   ],
+   "why": "Separates the long, degree-heavy research path from startup product work, big-tech production ML, safety testing and hardware-heavy robotics."
+  }
+ ],
+ "new_skills": [
+  {
+   "id": "llm_application_engineering",
+   "name": "LLM application engineering",
+   "category": "technical",
+   "definition": "Building products on large language models: retrieval-augmented generation (embeddings, vector search), tool/function calling, agents, prompt versioning and guardrails"
+  },
+  {
+   "id": "computer_vision",
+   "name": "Computer vision",
+   "category": "technical",
+   "definition": "Building models and pipelines that interpret images, video and 3D sensor data (detection, segmentation, tracking, camera calibration, point clouds)"
+  },
+  {
+   "id": "mlops",
+   "name": "MLOps (model deployment and monitoring)",
+   "category": "technical",
+   "definition": "Taking trained models to production and keeping them healthy: model serving, registries, feature stores, experiment tracking, drift monitoring and automated retraining"
+  },
+  {
+   "id": "ml_mathematics",
+   "name": "Mathematics for machine learning",
+   "category": "analytical",
+   "definition": "Linear algebra, multivariable calculus, probability and optimization as used to understand, debug and design learning algorithms"
+  }
+ ],
+ "sources": [
+  {
+   "id": "s1",
+   "title": "Computer and Information Research Scientists (Occupational Outlook Handbook)",
+   "publisher": "U.S. Bureau of Labor Statistics",
+   "url": "https://www.bls.gov/OOH/computer-and-information-technology/computer-and-information-research-scientists.htm",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "government"
+  },
+  {
+   "id": "s2",
+   "title": "Data Scientists (Occupational Outlook Handbook)",
+   "publisher": "U.S. Bureau of Labor Statistics",
+   "url": "https://www.bls.gov/ooh/math/data-scientists.htm",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "US",
+   "type": "government"
+  },
+  {
+   "id": "s3",
+   "title": "Software Developers, Quality Assurance Analysts, and Testers (Occupational Outlook Handbook)",
+   "publisher": "U.S. Bureau of Labor Statistics",
+   "url": "https://www.bls.gov/ooh/computer-and-information-technology/software-developers.htm",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "US",
+   "type": "government"
+  },
+  {
+   "id": "s4",
+   "title": "Machine Learning Engineer Salary",
+   "publisher": "Levels.fyi",
+   "url": "https://www.levels.fyi/t/software-engineer/title/machine-learning-engineer",
+   "accessed": "2026-12-06",
+   "published": "2025-05",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s5",
+   "title": "AI Engineer compensation benchmark",
+   "publisher": "Levels.fyi",
+   "url": "https://www.levels.fyi/benchmark/roles/ai-engineer",
+   "accessed": "2026-12-06",
+   "published": "2026-05",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s6",
+   "title": "Machine Learning Engineer salary in US",
+   "publisher": "Built In",
+   "url": "https://builtin.com/salaries/us/machine-learning-engineer",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s7",
+   "title": "AI Research Scientist salaries",
+   "publisher": "Glassdoor",
+   "url": "https://www.glassdoor.com/Salaries/ai-research-scientist-salary-SRCH_KO0,21.htm",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s8",
+   "title": "Average Artificial Intelligence (AI) Researcher Salary",
+   "publisher": "Payscale",
+   "url": "https://www.payscale.com/research/US/Job=Artificial_Intelligence_(AI)_Researcher/Salary",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s9",
+   "title": "Machine Learning Engineer Intern jobs (pay range)",
+   "publisher": "ZipRecruiter",
+   "url": "https://www.ziprecruiter.com/Jobs/Machine-Learning-Engineer-Intern",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s10",
+   "title": "Average Engineering Intern with Machine Learning Skills Hourly Pay",
+   "publisher": "Payscale",
+   "url": "https://www.payscale.com/research/US/Job=Engineering_Intern/Hourly_Rate/f2947bba/Machine-Learning",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s11",
+   "title": "MLOps Engineer Salary in United States during 2025",
+   "publisher": "aijobs.net",
+   "url": "https://aijobs.net/salaries/mlops-engineer-salary-in-united-states-during-2025",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s12",
+   "title": "Machine Learning Ops Engineer Salary",
+   "publisher": "Levels.fyi",
+   "url": "https://www.levels.fyi/t/software-engineer/title/machine-learning-ops-engineer",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s13",
+   "title": "MLOps Engineer 2026 Salary Guide",
+   "publisher": "MentorCruise",
+   "url": "https://mentorcruise.com/salary/mlops-engineer/",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "publication"
+  },
+  {
+   "id": "s14",
+   "title": "Computer Vision Engineer salaries",
+   "publisher": "Glassdoor",
+   "url": "https://www.glassdoor.com/Salaries/computer-vision-engineer-salary-SRCH_KO0,24.htm",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s15",
+   "title": "Computer Vision Engineer salaries in the United States",
+   "publisher": "Indeed",
+   "url": "https://www.indeed.com/salaries/Computer-Vision-Engineer-Salaries",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s16",
+   "title": "Computer Vision Engineer Salary",
+   "publisher": "OpenCV",
+   "url": "https://opencv.org/computer-vision-engineer-salary/",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "US",
+   "type": "publication"
+  },
+  {
+   "id": "s17",
+   "title": "Salary factors for AI red teamers",
+   "publisher": "CyberSecJobs",
+   "url": "https://cybersecjobs.com/salary-factors-for-ai-red-teamers/",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "publication"
+  },
+  {
+   "id": "s18",
+   "title": "AI Red Teamer (10a Labs) job posting",
+   "publisher": "startup.jobs",
+   "url": "https://startup.jobs/ai-red-teamer-10a-labs-8140605",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "employer_posting"
+  },
+  {
+   "id": "s19",
+   "title": "AI Red Teamer, Cyber (10a Labs) job posting",
+   "publisher": "career.com",
+   "url": "https://www.career.com/job/10a-labs/ai-red-teamer-cyber/j202606020220482128662",
+   "accessed": "2026-12-06",
+   "published": "2026-06",
+   "scope": "US",
+   "type": "employer_posting"
+  },
+  {
+   "id": "s20",
+   "title": "LLM Red Team & Benchmark Evaluation Specialist ($55-$85/hour) job posting",
+   "publisher": "careers-page.com",
+   "url": "https://careers-page.com/24-mag/job/63RY5WX5",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "employer_posting"
+  },
+  {
+   "id": "s21",
+   "title": "AI red teaming interview questions and salaries for AI security roles",
+   "publisher": "techinterview.org",
+   "url": "https://www.techinterview.org/post/3233477874/ai-red-teaming-interview-questions/?format=md",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "publication"
+  },
+  {
+   "id": "s22",
+   "title": "Outlier generalist AI training work",
+   "publisher": "Outlier (Scale AI)",
+   "url": "https://outlier.ai/generalists/en",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "employer_posting"
+  },
+  {
+   "id": "s23",
+   "title": "DataAnnotation generalist AI training work",
+   "publisher": "DataAnnotation",
+   "url": "https://www.dataannotation.tech/generalist",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "employer_posting"
+  },
+  {
+   "id": "s24",
+   "title": "AI jobs on the rise, new LinkedIn report finds",
+   "publisher": "Axios",
+   "url": "https://www.axios.com/2025/01/07/ai-jobs-on-the-rise-linkedin-report",
+   "accessed": "2026-12-06",
+   "published": "2025-01",
+   "scope": "US",
+   "type": "publication"
+  },
+  {
+   "id": "s25",
+   "title": "ML Engineer, AI Engineer, or LLM Engineer: Which Role Actually Builds What in 2026?",
+   "publisher": "KDnuggets",
+   "url": "https://www.kdnuggets.com/ml-engineer-ai-engineer-or-llm-engineer-which-role-actually-builds-what-in-2026",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "publication"
+  },
+  {
+   "id": "s26",
+   "title": "AI engineering in the real world",
+   "publisher": "The Pragmatic Engineer",
+   "url": "https://newsletter.pragmaticengineer.com/p/ai-engineering-in-the-real-world",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "US",
+   "type": "publication"
+  },
+  {
+   "id": "s27",
+   "title": "Research Scientist, Research Engineer, Applied Scientist and ML Engineer roles (arXiv 2601.06087)",
+   "publisher": "arXiv",
+   "url": "https://arxiv.org/pdf/2601.06087v1",
+   "accessed": "2026-12-06",
+   "published": "2026-01",
+   "scope": "US",
+   "type": "academic"
+  },
+  {
+   "id": "s28",
+   "title": "Machine Learning Engineer vs. Research Scientist",
+   "publisher": "ai-jobs.net",
+   "url": "https://ai-jobs.net/insights/machine-learning-engineer-vs-research-scientist/",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "US",
+   "type": "publication"
+  },
+  {
+   "id": "s29",
+   "title": "Robotics Perception Engineer job posting (Slip Robotics)",
+   "publisher": "Workable",
+   "url": "https://apply.workable.com/slip-robotics/jobs/view/CFBD54A00C.md",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "employer_posting"
+  },
+  {
+   "id": "s30",
+   "title": "Perception Engineer - Sensor Fusion job posting",
+   "publisher": "Teal",
+   "url": "https://www.tealhq.com/job/perception-engineer-sensor-fusion_7ea1a0a8b9ea9a09935866ead54092b0eab21",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "employer_posting"
+  },
+  {
+   "id": "s32",
+   "title": "Meta Machine Learning Engineer Salaries",
+   "publisher": "Levels.fyi",
+   "url": "https://www.levels.fyi/companies/meta/salaries/software-engineer/title/machine-learning-engineer",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s33",
+   "title": "LinkedIn Machine Learning Engineer Salaries",
+   "publisher": "Levels.fyi",
+   "url": "https://www.levels.fyi/companies/linkedin/salaries/software-engineer/title/machine-learning-engineer",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s34",
+   "title": "Scale AI Machine Learning Engineer Salaries",
+   "publisher": "Levels.fyi",
+   "url": "https://www.levels.fyi/companies/scale-ai/salaries/software-engineer/title/machine-learning-engineer",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s31",
+   "title": "AI Engineer Is a New Role",
+   "publisher": "Frontend Masters",
+   "url": "https://frontendmasters.com/blog/ai-engineer-is-a-new-role",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "US",
+   "type": "publication"
+  }
+ ]
+}
