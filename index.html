@@ -4316,11 +4316,35 @@ function areaModel(R){const a=S.answers.arch||{},p=S.profile||{},dn=S.stepsDone|
   return AREA_ORDER.map(k=>{const d=DIMS.find(x=>x.k===k),v=R.dims[k],A=areaPairs(k,a,p),n=A.pairs.length,done=A.pairs.filter(x=>dn[x.fix.key]).length,per=n?(100-v)/n:0,prx=v+per*done;
     return {...d,n:dimName(d,a),v:Math.round(v),pairs:A.pairs,wins:A.wins,done,per,prx,pr:Math.round(prx)}})}
 function ringSvg(v){const R=52,C=2*Math.PI*R;return `<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="${R}" fill="none" stroke="rgba(13,14,20,.08)" stroke-width="10"/><circle cx="60" cy="60" r="${R}" fill="none" stroke="var(--blue)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${(C*v/100).toFixed(1)} ${C.toFixed(1)}"${v?"":' opacity="0"'} transform="rotate(-90 60 60)"/><text x="60" y="60" text-anchor="middle" dominant-baseline="central">${v}%</text></svg>`}
+/* make each to-do concrete: real employers for their matched role (from its career profile), their target company,
+   and when that field posts. Display only: the saved key stays the generic title, so ticks survive. */
+function taskCtx(){const a=S.answers.arch||{},J=jobOf(a),co=a.c_mode==="spec"&&coName(a)!=="this company"?coName(a):null;let pr=null;try{pr=specPick()}catch(e){}
+  const d=targetDir(a),fid=pr?pr.p.f:d&&d.id,F=fid&&CFILE[fid];
+  if(fid&&!F&&!UI.empLoad){UI.empLoad=1;cfileLoad(fid).then(()=>planSwap(),()=>{})}
+  if(!CDB&&!UI.cdbPlan){UI.cdbPlan=1;cdbLoad().then(()=>planSwap(),()=>{})}
+  const sp=F&&(pr&&F.specializations.find(x=>x.id===pr.id)||F.specializations[0]),emp=(sp&&sp.employers||[]).filter(x=>x&&x.length<28&&(!co||x!==co)).slice(0,3);
+  const role=(pr?pr.p.name.replace(/\s*\(.*\)\s*$/,""):J?(jobType(a)||{}).name:tLabel(a))||null,title=pr&&pr.p.title;
+  return {co,emp,role:role&&role.toLowerCase(),title,when:d?postTime(d.id).replace(/^Posts early: usually |^Usually posts /,""):null}}
+function specTask(t,c){c=c||{};const E=c.emp||[],e2=E.slice(0,2).join(" or "),e3=E.length>=3?`${E[0]}, ${E[1]} and ${E[2]}`:E.join(" and "),R=c.role;
+  const M=[
+    [/^Check the careers page of 3 target companies/,E.length>=2&&`Check careers pages at ${e3}`],
+    [/^Name 3 companies you.d actually want/,E.length>=2&&`Look at ${e3}. Pick 3 you’d want`],
+    [/^Set a reminder for when applications open/,R&&c.when&&`Set a reminder: ${R} roles open ${c.when}`],
+    [/^Message 2 more people this week/,E.length&&R&&`Message 2 people in ${R} at ${E[0]}`],
+    [/^Book 2 more coffee chats/,E.length&&`Book 2 coffee chats with people at ${e2}`],
+    [/^Have one coffee chat/,E.length&&R&&`Have a coffee chat with someone in ${R} at ${E[0]}`],
+    [/^Ask one person (directly|you know) for a referral/,c.co?`Ask someone at ${c.co} for a referral`:E.length&&`Ask someone at ${e2} for a referral`],
+    [/^Before you apply, message 1 person there/,c.co&&`Before you apply, message 1 person at ${c.co}`],
+    [/^Pick your 5 best-fit postings/,(c.title||R)&&`Search “${c.title||R}” and pick your 5 best-fit postings`],
+    [/^Write down the exact titles from 3 postings/,E.length>=2&&`Write down the job titles ${e2} use`],
+    [/^Connect with 20 classmates and alumni/,R&&`Connect with 20 alumni who work in ${R}`],
+    [/^Comment on 3 posts this week/,E.length&&`Comment on 3 posts from people at ${e2}`]];
+  for(const [rx,v] of M)if(rx.test(t)&&v)return v;return t}
 const taskT=t=>String(t).split(/:\s|\s[—–-]\s|\.\s/)[0].replace(/\.$/,"");
-function areaSys(areas){const dn=S.stepsDone||{},nT=areas.reduce((n,z)=>n+z.pairs.length,0),dT=areas.reduce((n,z)=>n+z.done,0),rc=UI.recal,jt=UI.justTicked;UI.justTicked=null;
+function areaSys(areas){const tc=taskCtx(),dn=S.stepsDone||{},nT=areas.reduce((n,z)=>n+z.pairs.length,0),dT=areas.reduce((n,z)=>n+z.done,0),rc=UI.recal,jt=UI.justTicked;UI.justTicked=null;
   const col=z=>{const L=z.pairs.map(y=>y.fix),all=L.length&&L.every(f=>dn[f.key]),v=rc&&rc.k===z.k?rc.from:z.v;
     const op=(UI.plOpen||{})[z.k];return `<div class="plc${op?" open":""}" data-k="${z.k}"><div class="plc-top">${ringSvg(v)}<b>${esc(z.n)}</b><button class="plc-tg" data-act="plcx" data-k="${z.k}" aria-expanded="${!!op}" aria-label="Show to-do list">+</button></div>
-      <ul class="plc-l">${L.length?L.map(f=>{const d=!!dn[f.key];return `<li class="${d?"done":""}${jt===f.key&&d?" pop":""}"><button class="plc-ck" data-act="tick" data-k="${esc(f.key)}" aria-pressed="${d}"><i aria-hidden="true">${d?"✓":""}</i><span>${esc(taskT(f.t))}</span></button></li>`}).join(""):`<li class="plc-none">Nothing to fix 🎉</li>`}</ul>
+      <ul class="plc-l">${L.length?L.map(f=>{const d=!!dn[f.key];return `<li class="${d?"done":""}${jt===f.key&&d?" pop":""}"><button class="plc-ck" data-act="tick" data-k="${esc(f.key)}" aria-pressed="${d}"><i aria-hidden="true">${d?"✓":""}</i><span>${esc(specTask(taskT(f.t),tc))}</span></button></li>`}).join(""):`<li class="plc-none">Nothing to fix 🎉</li>`}</ul>
       <button class="plc-re" data-act="recal" data-k="${z.k}" ${all?"":"disabled"}>Recalibrate</button></div>`};
   return `<section class="asys" id="plan"><div class="asys-hd"><h2 class="sech">Your plan <span class="pl-n">· ${dT} of ${nT} done</span></h2></div>
     <div class="pl4">${areas.map(col).join("")}</div></section>`}
