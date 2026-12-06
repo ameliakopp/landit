@@ -40,7 +40,7 @@ const PLANS = {
   type: {
     c_g: "x", c_track: "job", c_self: 60, c_mode: "type",
     c_line: "Brand marketing at a beauty company, because I ran our club’s Instagram and grew it 3x by testing what made people stop scrolling",
-    c_sure: "pretty", c_targets: "one", c_line2: "skip",
+    c_sure: "pretty", c_recent: "1", c_line2: "skip",
     c_resfile: "none", c_exp: "club", c_why: WHY.replace("TikTok Shop sellers", "a beauty brand"),
     c_src: "read", c_cos3: "Glossier, Rare Beauty, Fenty Beauty",
     c_cowhy: "Glossier built its brand from customer feedback, which is how I ran our club account, and Rare Beauty’s mental health mission matters to me personally.",

@@ -2620,7 +2620,13 @@ function knowScore(sel){sel=sel||[];if(!sel.length||sel.includes("idk"))return 0
 function cosCount(t){return String(t||"").split(/,|\n|;|\band\b/i).map(x=>x.trim()).filter(x=>x.length>1).length}
 const TIMING_V={early:"Posts early: usually Jul–Oct",mid:"Usually posts Aug–Dec",late:"Usually posts Nov–Mar"};
 function timingOk(a){const d=targetDir(a);if(!d||!a.c_open||a.c_open==="idk")return null;return TIMING_V[a.c_open]===postTime(d.id)}
-const shaky=a=>dayScore(a.c_tuesday)<1.5||a.c_src==="guess"||a.c_src==="media";
+/* already done this kind of work: a related internship/club (c_exp), a resume title in the field, or a real example in their "why" */
+function didIt(a){if(a.c_exp==="club"||a.c_exp==="real")return true;const d=targetDir(a),stop=["intern","internship","role","work","this","that","with","company","especially","because","assistant","associate"],
+  W=String((d&&d.t)||a.c_line||"").toLowerCase().split(/[^a-z]+/).filter(w=>w.length>3&&!stop.includes(w));if(!W.length)return false;
+  const ex=((S.profile||{}).experience||[]).map(e=>String(e.title||"").toLowerCase()),why=String(a.c_why||"").toLowerCase();
+  return ex.some(t=>W.some(w=>t.includes(w)))||(whyScore(a.c_why)>=2&&W.some(w=>why.includes(w)))}
+const srcOf=a=>a.c_src||(didIt(a)?"done":null);
+const shaky=a=>dayScore(a.c_tuesday)<1.5||srcOf(a)==="guess"||srcOf(a)==="media";
 const coName=a=>(jobOf(a)&&jobOf(a).company)||a.c_co||postingCompany(a.c_link)||"that company";
 /* rough hourly intern pay by direction (US, varies a lot by city and company) */
 const PAY_BAND={swe:3,finance:3,consult:3,pm:2,data:2,strategy:2,ux:2,vc:1,sales:1,partner:1,brand:1,social:1,events:1,comms:1,ops:1,people:1,research:1,recruit:1,creator:1,visual:1,journal:0,program:0,policy:0,sustain:1};
@@ -2703,8 +2709,8 @@ function readiness(a){a=liNorm(a);const P={cla:[],art:[],net:[],str:[]},add=(k,v
   if(J){if(a.c_have){const F=fitCount(a);if(F.n)add("cla",3*F.ok.length/F.n)}add("cla",m({work:2.5,school:1.5,none:0},a.c_gap1));add("cla",m({yes:3,close:1.5,no:0},a.c_lvl));add("cla",m({yes:3,remote:1.5,no:0},a.c_locok));
     add("str",m({cold:0,fair:1.5,recruiter:2.5,ref:3},a.c_route));add("str",m({none:2,similar:3,lots:.5},a.c_more));add("net",m({yes:3,no:0},a.c_rolechat));add("net",m({yes:3,maybe:1.5,none:0},a.c_ref2))}
   {const cv=analyzeCover(S.profile,a);if(cv)add("art",cv.score/100*3);else if(a.c_covfile==="none")add("art",1)}
-  {const ok=timingOk(a);add("str",ok==null?(a.c_open==="idk"?0:null):ok?3:1)}add("cla",m({guess:0,lean:1,pretty:2,locked:3},a.c_sure));add("cla",m({none:1,any:0,few:2,one:3},a.c_targets));
-  add("cla",a.c_tuesday!=null?dayScore(a.c_tuesday):null);add("cla",m({guess:0,media:.5,read:1.5,talked:3,done:3},a.c_src));
+  {const ok=timingOk(a);add("str",ok==null?(a.c_open==="idk"?0:null):ok?3:1)}add("cla",m({guess:0,lean:1,pretty:2,locked:3},a.c_sure));add("str",m({"0":.5,"1":2,"4":3,"20":2},a.c_recent));
+  add("cla",a.c_tuesday!=null?dayScore(a.c_tuesday):null);add("cla",m({guess:0,media:.5,read:1.5,talked:3,done:3},srcOf(a)));
   if(a.c_best!=null)add("cla",a.c_best==="none"?0:2);if(a.c_bestwhy)add("cla",a.c_bestwhy.length?3:0);
   if(a.c_city)add("cla",a.c_city.includes("any")&&a.c_city.length===1?1:3);add("cla",m({any:3,some:2.5,no:2},a.c_move));if(a.c_when)add("cla",a.c_when==="unsure"?1:3);
   if(a.c_pay){const d=targetDir(a);if(a.c_pay==="idk")add("cla",0);else if(d){const g=Math.abs(+a.c_pay-PAY_BAND[d.id]);add("cla",g===0?3:g===1?2:.5)}else add("cla",1.5)}
@@ -2720,7 +2726,7 @@ function readiness(a){a=liNorm(a);const P={cla:[],art:[],net:[],str:[]},add=(k,v
   if(isTrack(a))trackScore(a,add);
   const dims={};DIMS.forEach(({k})=>dims[k]=P[k].length?Math.round(100*P[k].reduce((s,x)=>s+x,0)/(3*P[k].length)):0);
   const score=clamp(Math.round(DIMS.reduce((s,{k})=>s+dims[k]*DIM_W[k],0)),3,100);
-  const mass=a.c_month==="all"||a.c_targets==="any"||a.c_more==="lots"||(a.c_month==="tweak"&&manyApps(a));
+  const mass=a.c_month==="all"||a.c_more==="lots"||(a.c_month==="tweak"&&manyApps(a));
   let stage=score<25?1:score<45?2:score<65?3:score<100?4:5;if(mass&&stage>2)stage--;if(lineScore(goalLine(a))<2&&stage>3)stage=3;if(dims.cla<35&&stage>2)stage=2;
   return{score,stage,dims,mass}}
 function roleText(){const p=S.profile||{},t=p.target&&DIRS.find(d=>d.id===p.target),a=S.answers.arch||{};
@@ -3304,9 +3310,9 @@ const QUIZ={
       {id:"c_role",kind:"text",short:true,when:a=>!!jobOf(a)&&!jobOf(a).title,l:"And what’s the role called?",ph:"e.g. Product Marketing Intern"},
       {id:"c_line",kind:"text",when:a=>a.c_mode==="type"&&!a._from,l:"What kind of role? One line, and why.",ph:"e.g. Brand marketing at a beauty company, because I love figuring out why people buy things"},
       {id:"c_sure",kind:"one",when:a=>a.c_mode==="type",l:"How sure are you?",opts:o(["guess","Just a guess"],["lean","Leaning"],["pretty","Pretty sure"],["locked","Locked in"])},
-      {id:"c_targets",kind:"one",when:a=>a.c_mode==="type",l:"How many kinds of roles are you applying to?",opts:o(["none","Haven’t started"],["any","Anything open"],["few","3 to 5"],["one","1 or 2"])},
-      {id:"c_line2",kind:"text",short:true,optional:true,when:a=>a.c_mode==="type"&&(a.c_targets==="few"||a.c_targets==="one"),l:"Your 2nd kind of role, and why (optional)",ph:"e.g. Social media at a startup, because I already run our club’s TikTok"},
-      {id:"c_line3",kind:"text",short:true,optional:true,when:a=>a.c_mode==="type"&&a.c_targets==="few"&&String(a.c_line2||"").trim().length>2,l:"A 3rd one? (optional)",ph:"e.g. Partnerships at a music label, because I love connecting people"}]},
+      {id:"c_recent",kind:"one",when:a=>a.c_mode==="type",l:"Have you applied to this role in the past month?",opts:o(["0","No applications"],["1","1–3"],["4","4–20"],["20","20+"])},
+      {id:"c_line2",kind:"text",short:true,optional:true,when:()=>false,l:"Your 2nd kind of role, and why (optional)",ph:"e.g. Social media at a startup, because I already run our club’s TikTok"},
+      {id:"c_line3",kind:"text",short:true,optional:true,when:()=>false,l:"A 3rd one? (optional)",ph:"e.g. Partnerships at a music label, because I love connecting people"}]},
     {id:"q_docs",sec:"What you want",kind:"combo",when:a=>a.c_mode==="spec"||(a.c_resfile!=null&&!(S.profile&&S.profile.resumeStats)),q:a=>a.c_mode==="spec"?`Your cover letter for ${coName(a)}.`:"Your experience.",sub:a=>a.c_mode==="spec"?"Upload what you’d actually send. We’ll check it against this job.":"",parts:[
       {id:"c_covfile",kind:"file",doc:"cover",when:a=>a.c_mode==="spec",l:a=>`Your cover letter for ${coName(a)}`,none:"No cover letter for this one"},
       {id:"c_exp",kind:"one",l:"Have you done anything related to the role you want?",when:a=>a.c_resfile!=null&&!(S.profile&&S.profile.resumeStats),opts:o(["none","Nothing yet"],["class","Class projects"],["club","Club or part-time job"],["real","Internship in it"])}]},
@@ -3322,7 +3328,7 @@ const QUIZ={
       {id:"c_lvl",kind:"one",when:a=>(a.c_have||[]).length>0&&!!jobOf(a)&&(jobOf(a).years>=1||!!jobOf(a).degree),l:a=>{const J=jobOf(a);return J.years>=1?`They ask for ${J.years}+ years of experience. Do you have that?`:`They ask for: “${J.degree.replace(/[,;.]?\s*$/,"")}”. Does that describe you?`},opts:o(["yes","Yes"],["close","Close"],["no","No"])}],
       react:a=>{const F=fitCount(a);return F.n?`You can show ${F.ok.length} of the ${F.n} things they ask for most.`+(F.ok.length<F.n?" We’ll turn the rest into steps.":""):null}},
     {id:"q_real",sec:"What you want",kind:"combo",when:a=>!jobOf(a),intro:a=>{const d=a._from==="career"?null:targetDir(a);return d?{h:`Got it: <b>${esc(lcw(d.t))}</b>.`,img:fimg(d.id)}:null},q:a=>`How well do you know ${targetDir(a)?targetDir(a).t.toLowerCase():"this job"}?`,parts:[
-      {id:"c_src",kind:"one",when:a=>a._srcKnown==null,l:"Where does your picture of this job come from?",opts:o(["guess","Honestly a guess"],["media","TV or social media"],["read","I’ve read about it"],["talked","Someone who does it told me"],["done","I’ve done some of it"])},
+      {id:"c_src",kind:"one",when:a=>a._srcKnown==null&&!didIt(a),l:"Where does your picture of this job come from?",opts:o(["guess","Honestly a guess"],["media","TV or social media"],["read","I’ve read about it"],["talked","Someone who does it told me"],["done","I’ve done some of it"])},
       {id:"c_skills",kind:"many",when:a=>!!targetDir(a),l:a=>`Which skills do ${targetDir(a).t.toLowerCase()} postings usually ask for? Pick all that apply.`,opts:skillOpts}]},
     {id:"q_co",sec:"What you want",kind:"combo",q:a=>a.c_mode==="spec"?`Why ${coName(a)}?`:"Which companies?",parts:[
       {id:"c_whyco",kind:"text",when:a=>a.c_mode==="spec",l:a=>`Why ${coName(a)} and not a competitor? One or two lines.`,ph:"e.g. Their Wrapped campaign is the reason I got into marketing, and I want to work on data-driven brand stories"},
@@ -3346,7 +3352,7 @@ const QUIZ={
     {id:"q_apps",sec:"How you apply",kind:"combo",when:a=>!jobOf(a),q:"Your track record so far.",parts:[
       {id:"c_apps",kind:"one",l:"Applications sent",opts:o(["0","None"],["1","1–10"],["11","11–50"],["51","51–100"],["101","101–200"],["200","200+"])},
       {id:"c_reply",kind:"one",l:"Interviews you got",when:a=>a.c_apps&&a.c_apps!=="0",opts:o(["0","None"],["1","1–2"],["3","3+"],["wait","Waiting"])},
-      {id:"c_how",kind:"one",l:"How did most of them go out?",when:a=>a.c_apps&&a.c_apps!=="0",opts:o(["cold","Online, no contact"],["ref","Through a referral"],["fair","Career fair or event"])},
+      {id:"c_how",kind:"one",l:"How did most of them go out?",when:()=>false,opts:o(["cold","Online, no contact"],["ref","Through a referral"],["fair","Career fair or event"])},
       {id:"c_month",kind:"one",l:"Be honest. Next month you’ll…",opts:o(["all","Keep applying to everything"],["tweak","Apply a lot, better resume"],["narrow","Narrow down, apply less"],["people","Talk to people, then apply"])}],
       react:a=>manyApps(a)&&a.c_reply==="0"?"That’s a lot of silence. It’s the method, not you.":null},
     {id:"q_appspec",sec:"How you apply",kind:"combo",when:a=>!!jobOf(a),q:a=>`Your application to ${coName(a)}.`,sub:a=>`Just this one: ${jobRole(a)}.`,parts:[
@@ -3553,9 +3559,9 @@ function areaGaps(k,a,p){a=liNorm(a||{});p=p||{};const G=[],Y=[],F=[],W=[],C=[],
       if(a.c_locok==="no"||a.c_locok==="remote")g(`The ${J.location} location may not work for you.`,a.c_locok==="no"?"You said the location doesn’t work. Check before you put time into this application.":"You’d only do it remotely, and the posting lists an office.",[`Ask ${co} whether it can be remote or in another office`,"Or find the same role in a city that works."]);else if(a.c_locok==="yes")w(`Can work in ${J.location}`)}
     else if(a.c_mode==="spec"){if(linkOk(a.c_link))w("A specific posting")}
     else{const n=lineScore(a["c_line"]);if(n>=2)w("Clear goal");else g("You can’t say what job you want yet.",`You wrote ${q(a["c_line"]||"nothing",50)}. If you can’t say it, a recruiter can’t picture you in it.`,["Write one line: “I want to do ___ at ___.”","Say it out loud until it sounds true."])}
-    if(a.c_targets==="any")g("You’re applying to everything.","Employers say targeted applications stand out. People who apply the most hear back less.",["Pick 1 or 2 kinds of roles","Only apply to those for the next month."],"tailor");else if(a.c_targets==="one")w("Focused on 1–2 roles");
+    if(a.c_recent==="4"||a.c_recent==="20")w("Already applying");
     if(a.c_sure==="guess"||a.c_sure==="lean")g("You’re not sure this is the right direction.","It shows in interviews. Test it with one real conversation first.",S.results.career?["Talk to one person who does this job","Ask what they like least about it."]:["Take the career match quiz","5 min. See if this direction fits you.","career"]);else if(a.c_sure)w("Confident in your direction");
-    if(a.c_src==="guess"||a.c_src==="media")g("You haven’t heard about the job from someone who does it.",`Your picture comes from ${a.c_src==="guess"?"a guess":"TV or social media"}. The real job might be different.`,[`Watch or read one “day in the life” of ${r}`,"Better: ask someone who does it."]);else if(a.c_src==="talked"||a.c_src==="done")w("Know the real job");
+    if(srcOf(a)==="guess"||srcOf(a)==="media")g("You haven’t heard about the job from someone who does it.",`Your picture comes from ${a.c_src==="guess"?"a guess":"TV or social media"}. The real job might be different.`,[`Watch or read one “day in the life” of ${r}`,"Better: ask someone who does it."]);else if(a.c_src==="talked"||a.c_src==="done")w("Know the real job");
     if(a.c_tuesday!=null){if(dayScore(a.c_tuesday)<1.5)g("You can’t picture a normal day in the job.","Interviewers ask this. A vague answer reads as “hasn’t looked into it.”",[`Read 5 job posts for ${r}`,"List the tasks that keep repeating."]);else w("Know the day-to-day")}
     if(a.c_skills){if(a.c_skills.includes("idk"))g("You don’t know which skills the job needs.","So your resume can’t show them.",[`Highlight the skills in 5 ${r} job posts`,"The ones that repeat are the ones that matter."]);else{const f=a.c_skills.filter(v=>v[0]==="f").map(v=>v.slice(2)),n=a.c_skills.filter(v=>v[0]==="r").length;if(f.length)g(`Some skills you picked aren’t what ${fld} jobs ask for.`,`${listJoin(f.map(x=>"“"+x+"”"))} rarely show up in those postings.`,[`Highlight the skills in 5 ${r} job posts`,"Lead with the ones that repeat."]);if(n>=3)w("Know the skills")}}
     if(a.c_title&&(a.c_title.includes("idk")||a.c_title.some(v=>v[0]==="f")))g("You might be searching for the wrong job title.","Companies use specific names for the role. Search those.",["Write down the exact titles from 3 postings","Search by those from now on."]);
@@ -4081,7 +4087,7 @@ function vResArch(){const R=archR0();if(!R)return go("home"),"";const a=S.answer
     <h1 class="gap-top">${H}</h1>
     ${self!=null?`<div class="gap"><div><span>You think</span><b>${self}<small>%</small></b></div><div class="gap-mid">→</div><div class="real"><span>Reality</span><b>${R.score}<small>%</small></b></div></div>`:`${ring(R.score,"hirable")}`}
     <a class="btn t2btn" href="#why">See why →</a>
-    ${shareReady()?`<button class="btn glass t2share" data-act="share">Share my era <i>↗</i></button><button class="txt t2send" data-act="sendf">Send the quiz to a friend</button>`:""}
+    ${shareReady()?`<button class="btn glass t2share" data-act="sendf">Send the quiz to a friend <i>↗</i></button>`:""}
   </main>
   <p class="rd-note t2-note">${READY_NOTE}</p>`)}
 const VCOL={y:"#0D0E14",a:"#0D0E14",n:"#0D0E14",x:"#0D0E14"};
@@ -4243,7 +4249,7 @@ function board(name,all,areas,demo,plan,bud){const now=demo?new Date("2026-11-24
     <section class="hb"><div class="hb-top"><div class="hb-l"><h1 class="hb-h">Hi ${esc(((S.profile||{}).first||(S.profile||{}).name||"there").split(" ")[0])}</h1><p class="ns-you">${YOU_ARE[readyBand(all)]}</p></div>
       <div class="hb-rc">${roleTag()}<div class="hb-r"><b class="hb-n">${all}<small>%</small></b><span>hirable</span></div></div></div>
       <div class="hb-bar" role="progressbar" aria-valuenow="${all}" aria-valuemin="0" aria-valuemax="100" aria-label="Hirable score"><i style="width:${all}%"></i></div>
-      ${shareReady()?`<button class="btn hb-share" data-act="share"><span>Share my era</span><i>↗</i></button>`:""}</section>
+      ${shareReady()?`<button class="btn hb-share" data-act="sendf"><span>Send the quiz to a friend</span><i>↗</i></button>`:""}</section>
     ${areaSys(areas)}
     ${reportTabs()}
     <button class="txt rpt-retake" data-act="${S.journey?"jretake":"begin"}" data-k="arch">Retake the diagnostic</button>`;
@@ -4752,14 +4758,14 @@ const DEV_SAMPLES={
     1:{label:"Not ready (low)",
       profile:{first:"Maya",name:"Maya Chen",done:true,experience:[{title:"Brand Marketing Intern",company:"Glossier"}],skills:["Excel","Canva"],resumeText:"marketing",
         resumeStats:{bullets:6,nums:2,weak:1,weakEx:"Responsible for social posts",pages:1,hasLi:false,roles:1,intern:true,lead:false,skills:2}},
-      answers:{c_self:85,c_mode:"type",c_line:"Brand marketing at a beauty company",c_sure:"pretty",c_targets:"few",c_resfile:"ok",c_why:"I love marketing",c_tuesday:"Meetings",c_src:"media",
+      answers:{c_self:85,c_mode:"type",c_line:"Brand marketing at a beauty company",c_sure:"pretty",c_recent:"4",c_resfile:"ok",c_why:"I love marketing",c_tuesday:"Meetings",c_src:"media",
         c_skills:["r|Copywriting","f|Sales quotas"],c_cos3:"Glossier",c_cowhy:"cool",c_open:"idk",c_env:{},c_best:"xp0",c_city:["nyc"],c_move:"any",c_when:"summer",c_pay:"0",
         c_apps:"51",c_reply:"0",c_how:"cold",c_people:"0",c_chat:"never",c_ref:"none",c_lilink:"none",c_month:"tweak"}},
     /* 2: middle, still "not ready" but closer (some network, a narrower plan) */
     2:{label:"Almost (middle)",
       profile:{first:"Jordan",name:"Jordan Lee",done:true,experience:[{title:"Marketing Intern",company:"Local startup"},{title:"Social Media Lead",company:"Campus club"}],skills:["Excel","Canva","Figma"],resumeText:"brand marketing social media campaigns",
         resumeStats:{bullets:9,nums:5,weak:1,weakEx:"Helped with events",pages:1,hasLi:true,roles:2,intern:true,lead:true,skills:3}},
-      answers:{c_self:70,c_mode:"type",c_line:"Brand marketing at a consumer company, working on campaigns",c_sure:"pretty",c_targets:"few",c_resfile:"ok",c_why:"I ran our club's Instagram and grew it, and I like seeing what makes people care about a brand",
+      answers:{c_self:70,c_mode:"type",c_line:"Brand marketing at a consumer company, working on campaigns",c_sure:"pretty",c_recent:"4",c_resfile:"ok",c_why:"I ran our club's Instagram and grew it, and I like seeing what makes people care about a brand",
         c_tuesday:"Planning a campaign, writing briefs, checking how posts did",c_src:"read",c_skills:["r|Copywriting","r|Campaign planning","f|Sales quotas"],c_cos3:"Glossier, Liquid Death, Duolingo",c_cowhy:"Their social voice is funny and people actually share it",
         c_open:"idk",c_env:{},c_best:"xp0",c_city:["nyc","la"],c_move:"some",c_when:"summer",c_pay:"1",c_apps:"11",c_reply:"1",c_how:"fair",c_people:"1",c_chat:"once",c_ref:"maybe",
         c_lilink:"https://linkedin.com/in/sample",c_lihead:"kinda",c_liprof:"one",c_liconn:"100",c_lipost:"rare",c_month:"narrow"}},
@@ -4767,14 +4773,14 @@ const DEV_SAMPLES={
     4:{label:"International (F-1)",
       profile:{first:"Wei",name:"Wei Zhang",done:true,school:"New York University",experience:[{title:"Marketing Intern",company:"Startup"}],skills:["Excel","Canva"],resumeText:"marketing campaigns Languages: Mandarin (native)",languages:["Mandarin"],
         resumeStats:{bullets:7,nums:3,weak:1,weakEx:"Helped with social media",pages:1,hasLi:true,roles:1,intern:true,lead:false,skills:2}},
-      answers:{c_self:65,c_mode:"type",c_line:"Brand marketing at a consumer company, because I love why people buy things",c_sure:"pretty",c_targets:"few",c_resfile:"ok",c_why:"I ran social for a startup and grew our following 2x by testing what content worked.",
+      answers:{c_self:65,c_mode:"type",c_line:"Brand marketing at a consumer company, because I love why people buy things",c_sure:"pretty",c_recent:"4",c_resfile:"ok",c_why:"I ran social for a startup and grew our following 2x by testing what content worked.",
         c_src:"read",c_skills:["r|Copywriting","f|Sales quotas"],c_cos3:"Glossier, Spotify",c_open:"idk",c_visa:"f1",c_city:["nyc"],c_when:"summer",c_pay:"1",
         c_auth:"some",c_sponsorq:"no",c_sponsor:"no",c_apps:"11",c_reply:"0",c_how:"cold",c_month:"tweak",c_people:"1",c_chat:"once",c_ref:"none",c_lilink:"https://linkedin.com/in/sample",c_lihead:"kinda",c_liprof:"one"}},
     /* 3: high, "You're ready to apply." (clear target, real network) */
     3:{label:"Ready (high)",
       profile:{first:"Sam",name:"Sam Rivera",done:true,experience:[{title:"Brand Marketing Intern",company:"Glossier"},{title:"Marketing Coordinator",company:"Agency"},{title:"President",company:"Marketing Club"}],skills:["Excel","Figma","Google Analytics","Canva"],resumeText:"brand marketing campaigns grew engagement 40% launched",
         resumeStats:{bullets:12,nums:9,weak:0,weakEx:"",pages:1,hasLi:true,roles:3,intern:true,lead:true,skills:4}},
-      answers:{c_self:75,c_mode:"type",c_line:"Brand marketing at a beauty company, owning social campaigns",c_sure:"locked",c_targets:"one",c_resfile:"ok",c_why:"I interned in brand marketing, grew engagement 40%, and want to own campaigns end to end",
+      answers:{c_self:75,c_mode:"type",c_line:"Brand marketing at a beauty company, owning social campaigns",c_sure:"locked",c_recent:"1",c_resfile:"ok",c_why:"I interned in brand marketing, grew engagement 40%, and want to own campaigns end to end",
         c_tuesday:"Briefing creatives, reviewing campaign numbers, meeting with the social team",c_src:"done",c_skills:["r|Copywriting","r|Campaign planning","r|Brand strategy"],c_cos3:"Glossier, Rare Beauty, Summer Fridays",c_cowhy:"I've studied their launches and know the people on their brand teams",
         c_open:"idk",c_env:{},c_best:"xp0",c_city:["nyc"],c_move:"any",c_when:"summer",c_pay:"1",c_apps:"3",c_reply:"3",c_how:"ref",c_people:"6",c_chat:"lots",c_ref:"yes",
         c_lilink:"https://linkedin.com/in/sample",c_lihead:"yes",c_liprof:"both",c_liconn:"500",c_lipost:"monthly",c_month:"people"}}},

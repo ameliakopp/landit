@@ -48,7 +48,7 @@ const WHY = "I ran our club’s Instagram and grew it 3x by testing what made pe
 const ANS = {
   c_g: "x", c_track: "job", c_self: 60, c_mode: "type",
   c_line: "Customer Insights Intern at a beauty brand, because I love finding out why shoppers buy what they buy",
-  c_sure: "pretty", c_targets: "one", c_line2: "skip", c_line3: "skip", c_resfile: "none", c_lishot: "none", c_exp: "club", c_why: WHY,
+  c_sure: "pretty", c_recent: "1", c_line2: "skip", c_line3: "skip", c_resfile: "none", c_lishot: "none", c_exp: "club", c_why: WHY,
   c_src: "read", c_cos3: "Glossier, Rare Beauty, Fenty Beauty", c_open: "early", c_visa: "no", c_pay: "1", c_city: ["nyc", "remote"], c_when: "summer",
   c_apps: "1", c_reply: "0", c_how: "cold", c_month: "narrow", c_people: "1", c_chat: "once", c_ref: "maybe", c_liup: "yes",
   c_kgood: "Turning messy survey data into a clear story", dream: "skip", qnot: "skip",
@@ -200,52 +200,20 @@ async function run(type, width) {
 async function share(pg, type, errs) {
   const tag = `${type} share`;
   await pg.evaluate(() => { S.profile = S.profile || {}; S.profile.first = "Maya"; save(); render(); });
-  const btn = pg.locator('[data-act="share"]').first();
+  check(await pg.locator('[data-act="share"]').count() === 0, `${tag}: no era card for now`);
+  const btn = pg.locator('[data-act="sendf"]').first();
   if (await btn.count()) { await btn.scrollIntoViewIfNeeded(); await pg.screenshot({ path: path.join(root, `tests/out/share-${type}-button.png`) }); }
-  check(await btn.count() > 0, `${tag}: Share button on the results`);
+  check(await btn.count() > 0, `${tag}: Send the quiz to a friend on the results`);
   if (!await btn.count()) return;
-  await btn.click();
-  const shown = await pg.waitForFunction(() => document.querySelectorAll(".shr [data-shimg]").length === 3 && UI.share && UI.share.blob, null, { timeout: 15000 }).then(() => true, () => false);
-  check(shown, `${tag}: cards appear in the sheet without tapping anything`);
-  const st = await pg.evaluate(() => { const s = UI.share, size = u => new Promise(ok => { const i = new Image(); i.onload = () => ok([i.naturalWidth, i.naturalHeight]); i.src = u; });
-    return Promise.all([size(s.img.story), size(s.img.square)]).then(([a, b]) => ({ story: a, square: b, role: s.d.role, stats: s.d.stats.map(x => x.l + " " + x.v), qr: !!s.qr, blob: !!s.blob, name: s.name, txt: document.querySelector(".shr").textContent })); });
-  check(st.story.join("x") === "1080x1920" && st.square.join("x") === "1080x1080", `${tag}: preview in both sizes (${st.story.join("x")}, ${st.square.join("x")})`);
-  check(!!st.role && st.stats.length >= 2 && st.qr, `${tag}: card shows the role, 2-3 stats and a QR code ("${st.role}" · ${st.stats.join(" · ")})`);
-  check(st.name === false && !/@/.test(st.txt), `${tag}: no name or email on the card unless they add it`);
-  await pg.waitForTimeout(500);
-  await pg.screenshot({ path: path.join(root, `tests/out/share-${type}-sheet.png`) });
-  const save = async (fmt, th) => { const u = await pg.evaluate(() => UI.share.img[UI.share.fmt]); fs.writeFileSync(path.join(root, `tests/out/share-${type}-${fmt}-${th}.png`), Buffer.from(u.split(",")[1], "base64")); };
-  await save("story", 0);
-  // swipe-free color change, hide a stat, add the first name, switch to square
-  await pg.locator('.shr-nav.r').click(); await pg.waitForTimeout(150);
-  const th = await pg.evaluate(() => UI.share.th);
-  check(th === 1, `${tag}: arrows change the color (${th})`);
-  await pg.locator('.shr-tog [data-k="hire"]').click(); await pg.waitForTimeout(150);
-  check(await pg.evaluate(() => UI.share.on.hire === false && !!UI.share.img.story), `${tag}: a stat can be hidden`);
-  await pg.locator('.shr-tog [data-k="name"]').click(); await pg.waitForTimeout(150);
-  check(await pg.evaluate(() => UI.share.name === true), `${tag}: first name can be added`);
-  await save("story", 1);
-  await pg.locator('.shr-fmt [data-f="square"]').click();
-  await pg.waitForFunction(() => UI.share.fmt === "square" && UI.share.blob, null, { timeout: 5000 }).catch(() => {});
-  await save("square", 1);
-  await pg.locator('.shr-dots button').nth(2).click(); await pg.waitForTimeout(200); await save("square", 2);
-  const [dl] = await Promise.all([pg.waitForEvent("download", { timeout: 5000 }).catch(() => null), pg.locator('[data-act="shdl"]').click()]);
-  check(!!dl && /hirable-square\.png/.test(dl.suggestedFilename()), `${tag}: Download image (${dl && dl.suggestedFilename()})`);
+  await pg.evaluate(() => { window.__shared = null; navigator.share = d => { window.__shared = { files: (d.files || []).length, text: d.text, url: d.url }; return Promise.resolve(); }; });
+  await btn.click(); await pg.waitForTimeout(200);
+  const url = await pg.evaluate(() => inviteUrl()), sf = await pg.evaluate(() => window.__shared);
+  check(sf && !sf.files && sf.url === url && /\?i=[a-z0-9]{8}$/.test(url), `${tag}: shares just the quiz link (${sf && sf.url})`);
+  // no share sheet on this browser: the link is copied instead
   await pg.context().grantPermissions(["clipboard-read", "clipboard-write"]).catch(() => {});
-  await pg.locator('[data-act="shcopy"]').click(); await pg.waitForTimeout(300);
-  const url = await pg.evaluate(() => inviteUrl()), clip = await pg.evaluate(() => navigator.clipboard.readText().catch(() => ""));
-  check(clip === url && /\?i=[a-z0-9]{8}$/.test(url), `${tag}: Copy invite link (${clip})`);
-  // Share: the phone's share sheet gets the image file
-  await pg.evaluate(() => { window.__shared = null; navigator.canShare = () => true; navigator.share = d => { window.__shared = { files: (d.files || []).map(f => f.name + ":" + f.type), text: d.text }; return Promise.resolve(); }; });
-  await pg.locator('[data-act="shshare"]').click(); await pg.waitForTimeout(200);
-  const sh = await pg.evaluate(() => window.__shared);
-  check(sh && sh.files[0] === "hirable-square.png:image/png" && sh.text.includes(url), `${tag}: Share sends the image to the share sheet (${JSON.stringify(sh)})`);
-  await pg.locator('[data-act="shclose"]').click();
-  await pg.evaluate(() => { window.__shared = null; });
-  await pg.locator('[data-act="sendf"]').click(); await pg.waitForTimeout(200);
-  const sf = await pg.evaluate(() => window.__shared);
-  check(sf && !sf.files.length && sf.text && /\?i=/.test(await pg.evaluate(() => inviteUrl())), `${tag}: Send the quiz to a friend shares just the link`);
-  check(await pg.locator(".shr").count() === 0, `${tag}: sheet closes`);
+  await pg.evaluate(() => { delete Navigator.prototype.share; navigator.share = undefined; });
+  await btn.click(); await pg.waitForTimeout(300);
+  check(await pg.evaluate(() => navigator.clipboard.readText().catch(() => "")) === url, `${tag}: copies the link when there's no share sheet`);
   // a friend opens the link in another browser
   const code = url.split("?i=")[1];
   const ctx = await browser.newContext({ viewport: { width: 390, height: 860 } }), fr = await ctx.newPage(), ferr = [];
