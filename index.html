@@ -1738,6 +1738,65 @@ a{color:inherit}
 .cp-no{font:inherit;font-weight:600;font-size:16px;padding:14px 18px;min-height:48px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;flex:none}
 .cp-foot .go{flex:1;max-width:340px}
 .qfoot .cp-no{pointer-events:auto}
+/* report: the four areas + fixes, then tabs */
+main.ns.rpt:not(.pf-ns){display:flex!important;flex-direction:column;align-items:stretch}
+.asys{margin:36px 0 0;width:100%}
+.asys-hd{display:flex;align-items:baseline;justify-content:space-between;gap:6px 14px;flex-wrap:wrap;margin-bottom:14px}
+.asys-hd .sech{margin:0!important;text-align:left!important}.asys-hd p{margin:0;color:var(--mute);font-size:15px}
+.aq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.aq-t{font:inherit;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:16px 10px 14px;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;text-align:center;transition:border-color .15s,box-shadow .15s,transform .15s}
+.aq-t:hover{border-color:rgba(13,14,20,.35)}
+.aq-t svg{width:78px;height:78px}.aq-t svg text{font:800 26px Inter,system-ui,sans-serif;fill:var(--ink)}
+.aq-t b{font-weight:700;font-size:15.5px;line-height:1.2}
+.aq-t small{font-size:13px;color:var(--mute);font-weight:500}.aq-t small.st{color:var(--blue);font-weight:700}
+.aq-t.on{border-color:var(--ink);box-shadow:0 0 0 1.5px var(--ink)}
+.aq-p{margin-top:12px;border:1.5px solid var(--ink);border-radius:20px;padding:22px 20px;background:#fff;animation:fade .25s var(--ease) both}
+.aq-ph{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+.aq-ph h3{margin:0;font:700 24px/1.15 Inter,system-ui,sans-serif;letter-spacing:-.02em}
+.aq-ph p{margin:6px 0 0;color:var(--mute);font-size:15px;line-height:1.4}
+.aq-n{font:800 46px/1 Inter,system-ui,sans-serif;letter-spacing:-.04em;flex:none}.aq-n small{font-size:.45em;color:var(--mute);margin-left:1px}
+.aq-bar{display:flex;height:10px;border-radius:999px;background:rgba(13,14,20,.08);overflow:hidden;margin:16px 0 8px}
+.aq-bar i{display:block;height:100%;background:var(--blue);transition:width .4s var(--ease)}.aq-bar i.g{background:#1FA866}
+.aq-lab{margin:0 0 12px;font-size:13.5px;color:var(--mute)}.aq-lab .g{color:#178a57;font-weight:600;margin-left:6px}
+.aq-why{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.aq-why span{padding:7px 12px;border-radius:999px;font-size:14px;font-weight:500;line-height:1.3}
+.aq-why .w{background:rgba(31,168,102,.1)}.aq-why .x{background:rgba(229,72,77,.08)}
+.aq-pr h4{margin:0 0 4px;font-size:14px;font-weight:600;color:var(--mute)}
+.aq-fx{list-style:none;margin:0;padding:0}
+.aq-f{display:flex;gap:14px;align-items:flex-start;padding:16px 0;border-bottom:1.5px solid var(--line)}
+.aq-f .ck{flex:none;width:30px;height:30px;border-radius:50%;border:1.5px solid rgba(13,14,20,.35);background:#fff;color:var(--ink);font:700 14px Inter,system-ui,sans-serif;display:grid;place-items:center;cursor:pointer;margin-top:-2px;transition:background .15s,border-color .15s}
+.aq-f .ck:hover{border-color:var(--ink)}
+.aq-f.done .ck{background:#1FA866;border-color:#1FA866;color:#fff}
+.aq-ft{flex:1;min-width:0}.aq-ft b{display:block;font-weight:700;font-size:16px;line-height:1.3}
+.aq-ft small{display:block;color:var(--mute);font-size:14px;margin-top:4px;line-height:1.4}
+.aq-for{display:inline-block;margin-top:9px;font-size:12.5px;color:var(--mute);background:rgba(13,14,20,.05);padding:3px 9px;border-radius:999px}
+.aq-ft .tpl{margin-top:10px}.aq-ft .go2{margin-top:10px}
+.aq-pts{font-style:normal;font-weight:700;font-size:14px;color:#178a57;background:rgba(31,168,102,.12);padding:4px 10px;border-radius:999px;flex:none;font-variant-numeric:tabular-nums}
+.aq-f.done .aq-ft b{text-decoration:line-through;text-decoration-thickness:1.5px;color:var(--mute)}.aq-f.done .aq-pts{background:#1FA866;color:#fff}
+.aq-none{margin:4px 0 0;color:var(--mute)}
+.aq-pr .sech{font-size:18px!important;margin:24px 0 10px!important;text-align:left!important}
+.aq-next{display:block;margin:16px 0 0 auto;padding:8px 0!important;font-weight:600}
+.aq-how{margin-top:14px;font-size:14px;color:var(--mute)}.aq-how summary{cursor:pointer;font-weight:600;min-height:36px;display:inline-flex;align-items:center}.aq-how p{margin:4px 0 0;max-width:70ch;line-height:1.5}
+.rtabs{margin:48px 0 0;width:100%}
+.rtabs .sech{text-align:left!important;margin:0 0 14px!important}
+.rt-bar{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px;margin:0 -2px 14px}
+.rt-bar::-webkit-scrollbar{display:none}
+.rt-b{flex:none;font:inherit;font-weight:600;font-size:15px;padding:10px 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;min-height:44px}
+.rt-b.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.rt-p{border:1.5px solid var(--line);border-radius:20px;padding:20px;background:#fff;animation:fade .25s var(--ease) both}
+.rt-p .intab{border:0;background:none;margin:0}.rt-p .intab>summary{display:none}.rt-p .intab>.more-in{padding:0}
+.rt-p .tfit{margin:0}.rt-p .rsum,.rt-p .rs-grid{margin:0}
+.rt-why{padding-bottom:20px;margin-bottom:20px;border-bottom:1.5px solid var(--line)}
+.rt-why h3{margin:2px 0 6px;font:700 24px/1.2 Inter,system-ui,sans-serif;letter-spacing:-.02em}
+.rt-k{margin:0;font-weight:600;color:var(--mute);font-size:14px}.rt-k b{color:var(--blue)}
+.rt-sum{margin:0 0 10px;color:var(--ink-soft);line-height:1.5}.rt-why h4{margin:14px 0 4px;font-size:14px;color:var(--mute)}
+.rt-a{display:inline-block;margin-top:10px;padding-left:0!important;font-weight:600}
+.rt-h{margin:0 0 6px;font:700 18px/1.3 Inter,system-ui,sans-serif}
+.rt-r{color:inherit;text-decoration:none}
+.rt-cta p{margin:0 0 14px;font-size:16px}.rt-cta .btn{width:auto;display:inline-flex}
+.rpt-retake{align-self:center;margin:36px auto 0;font-weight:600}
+@media (min-width:760px){.aq{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.aq-t svg{width:92px;height:92px}}
+@media (min-width:900px){.aq-p{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:0 48px;padding:30px 32px}.rt-p{padding:26px 30px}}
 .cpx .gap-top.long b{display:inline;transform:none;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 .1em;line-height:1.18}
 @media (min-width:900px){.cp-hero{min-height:52vh}}
 @media (max-width:899px){.cpx .cp-hero{display:flex;flex-direction:column-reverse;gap:18px;align-items:stretch}.cpx .crs-fig{width:100%}.cpx .crs-fig img{height:clamp(170px,46vw,300px)}.cpx .gap-top{font-size:clamp(34px,9vw,52px)!important}.cpx .gap-top.long{font-size:clamp(28px,7.6vw,44px)!important}.cp-terms span{font-size:14px;padding:7px 12px}}
@@ -2449,7 +2508,7 @@ const ROLE_WORDS=/market|analy|product|design|ux|engineer|software|develop|finan
 function lineScore(t){t=String(t||"").trim().toLowerCase();if(!t||/^(idk|i don.?t know|not sure|no idea|anything|whatever|unsure|nothing)/.test(t))return 0;
   const w=t.split(/\s+/).length;let n=w>=3?1:0;if(ROLE_WORDS.test(t))n++;if(w>=7&&/because|since|so that|\bi (love|like|enjoy)|\bat (a|an)\b|compan|startup|brand|agency|team|industry|\bin (tech|media|fashion|finance|health|sports)/.test(t))n++;
   if(/something in|maybe|kind of|sort of|anything|\bor\b|not sure/.test(t))n--;return clamp(n,0,3)}
-const DIMS=[{k:"cla",n:"Career Clarity",q:"Do you know what to apply for?",fix:"Get clear on what you’re going for",d:"Knowing the job, what it takes and where it fits you"},{k:"art",n:"Resume & LinkedIn",q:"Do your resume, cover letter and LinkedIn back you up?",fix:"Make your resume, cover letter and LinkedIn prove it",d:"Your resume, cover letter and LinkedIn"},{k:"str",n:"Application Strategy",q:"Are you applying the smart way?",fix:"Apply smarter, not more",d:"Targeted applications, timing and a strong “why”"},{k:"net",n:"Networking Ability",q:"Do you know people who can get you in?",fix:"Meet people in your field",d:"People who can tell you about the job or refer you"}];
+const DIMS=[{k:"cla",n:"Career Clarity",q:"Do you know what to apply for?",fix:"Get clear on what you’re going for",d:"Knowing the job, what it takes and where it fits you"},{k:"art",n:"Resume & LinkedIn",q:"Do your resume, cover letter and LinkedIn back you up?",fix:"Make your resume, cover letter and LinkedIn prove it",d:"Your resume, cover letter and LinkedIn"},{k:"str",n:"Application Strategy",q:"Are you applying the smart way?",fix:"Apply smarter, not more",d:"Targeted applications, timing and a strong “why”"},{k:"net",n:"Networking",q:"Do you know people who can get you in?",fix:"Meet people in your field",d:"People who can tell you about the job or refer you"}];
 const DIM_W={cla:.3,art:.3,str:.2,net:.2};
 const STAGE=[null,
   {n:"Developing your foundation",line:"Start with the basics: a clear target, a resume that shows it, and one person to talk to."},
@@ -3317,7 +3376,8 @@ function finishQuiz(k){const a=S.draft[k].a;S.answers[k]=a;{const p=S.profile||(
   if(k==="arch"){const p=S.profile||(S.profile={});if(a.c_resfile==="none"){p.noResume=true}if(a.c_covfile==="none"){delete p.cover;delete p.coverText}if(p.name)p.first=p.name.split(" ")[0];p.done=true;const R=readiness(a);S.results.arch={score:R.score,stage:R.stage,dims:R.dims,at:new Date().toISOString().slice(0,10)};S.stepsDone={}}
   else{const m=careerResult(flatPairs(a));S.results.career={top:m.map(x=>({id:x.d.id,pct:x.pct,loves:x.loves,likes:x.likes,rb:x.rb})),at:new Date().toISOString().slice(0,10)};
     try{const st=CDB&&CE()?spFinal(a):null;if(st)S.spec={st,only:null,v:CDB.v,at:S.results.career.at,quiz:true,pick:a.k_role||null};else if(S.spec&&S.spec.quiz)S.spec=null}catch(e){console.warn(e)}
-    if(!isTrack(a)){const t=cpTop(a);S.results.career.pick=t?t.d.id:m[0].d.id;S.draft[k]={i:0,a:{},stack:[]};save();
+    if(!isTrack(a)){const t=cpTop(a),rc=S.results.career;rc.pick=t?t.d.id:m[0].d.id;if(t){const f=rc.top.find(x=>x.id===t.d.id);if(f)f.pct=t.pct}
+      try{const D=cp2Data(a);if(D)rc.rolePct=rolePct(D.R,D.m,D.fp)}catch(e){}S.draft[k]={i:0,a:{},stack:[]};save();
       const d=handoffArch(S.results.career.pick),pr=specPick(),nm=pr&&d&&pr.p.f===d.id?pr.p.name.toLowerCase():d?fHead(d):"this role";
       bridge(`Now, how hirable are you for <b>${esc(nm)}</b>?`,"Same quiz, last part. We skip what we already know.",()=>go("q-arch"),3000,d?fimg(d.id):null);return}}
   UI.loadSteps=loadSteps(k,a);UI.said=saidQuotes(k,a);S.draft[k]={i:0,a:{},stack:[]};save();UI.loading=k;render();setTimeout(()=>{UI.loading=null;go("r-"+k)},Math.max(4,(UI.said||[]).length)*1500+900)}
@@ -3960,16 +4020,16 @@ function jobsBlock(C,f1){const d=C.m1.d,full=(ROLE_TITLES[d.id]||[d.t+" Intern"]
   return `<details class="more tlk"><summary>Open ${esc(f1)} roles<span>Internships and entry-level${city?" near "+esc(city):""}</span></summary><div class="more-in">
     ${L.map(([i,t,s2,u])=>`<div class="tlk-r"><span class="ppl-i">${i}</span><div class="tlk-t"><b>${esc(t)}</b><small>${esc(s2)}</small></div><a class="tlk-go" href="${esc(u)}" target="_blank" rel="noopener">See roles ↗</a></div>`).join("")}</div></details>`}
 /* where people in the top field work, from the career research files */
-function indBlock(C,f1){const id=C.m1.d.id;if(!CDB){if(!CDB_ERR&&CE())cdbLoad().then(()=>{if(route()==="r-career")render()},()=>{});return""}
+function indBlock(C,f1){const id=C.m1.d.id;if(!CDB){if(!CDB_ERR&&CE())cdbLoad().then(()=>{if(["r-career","me","why"].includes(route()))render()},()=>{});return""}
   const F=CDB.fields[id];if(!F||!F.ind||!F.ind.length)return"";
   return `<details class="more tlk ind"><summary>Common industries<span>Where ${esc(f1)} people work</span></summary><div class="more-in">
     <div class="ind-c">${F.ind.map(x=>`<span>${esc(x)}</span>`).join("")}</div>
     ${F.emp&&F.emp.length?`<p class="ind-h">Companies that hire</p><div class="ind-c ind-e">${F.emp.map(x=>`<span>${esc(x)}</span>`).join("")}</div>`:""}</div></details>`}
 /* the other top fields plus the specific roles surfaced from O*NET */
-function otherBlock(C){const{R}=C,o=R.M.filter(x=>x!==C.m1).slice(0,3),pk=PATH_FIELD[C.m1.d.id];if(!o.length)return"";
+function otherBlock(C,noRoles){const{R}=C,o=R.M.filter(x=>x!==C.m1).slice(0,3),pk=PATH_FIELD[C.m1.d.id];if(!o.length)return"";
   return `<details class="more cgd"><summary>Other roles to look into<span>${esc(o.slice(0,2).map(x=>x.d.t).join(", "))}${o.length>2?" and more":""}</span></summary><div class="more-in">
     ${o.map(x=>`<div class="cg-r"><span>${esc(x.d.t)}</span><b>${x.pct}%</b><i><em style="width:${x.pct}%"></em></i></div>`).join("")}
-    ${rolesBlock(R.M,flatPairs(C.a))}
+    ${noRoles?"":rolesBlock(R.M,flatPairs(C.a))}
     <a class="ppl-a pth-sug" href="#compare"><span class="ppl-i">⚖︎</span><b>Torn between options? Compare them side by side</b><i>→</i></a>
     ${pk?`<a class="ppl-a pth-sug" href="#path-${pk}"><span class="ppl-i">${PATHS[pk].em}</span><b>Thinking about ${PATHS[pk].t.toLowerCase()} instead? See how to prepare</b><i>→</i></a>`:""}
     ${R.M.slice(0,3).some(x=>isPoli(x.d.id))?orgsBlock():""}</div></details>`}
@@ -4011,13 +4071,69 @@ str:`<svg viewBox="0 0 120 120" aria-hidden="true"><g transform="rotate(-6 60 60
 net:`<svg viewBox="0 0 120 120" aria-hidden="true"><g transform="rotate(5 60 60)"><path d="M22 34h52a10 10 0 0 1 10 10v22a10 10 0 0 1-10 10H46l-14 12v-12h-10a10 10 0 0 1-10-10V44a10 10 0 0 1 10-10z" fill="#fff"/><path d="M24 38h48a8 8 0 0 1 8 8v18a8 8 0 0 1-8 8H46l-11 9v-9H24a8 8 0 0 1-8-8V46a8 8 0 0 1 8-8z" fill="#CBD3FC" stroke="#0D0E14" stroke-width="3" stroke-linejoin="round"/><circle cx="36" cy="55" r="3.5" fill="#0D0E14"/><circle cx="48" cy="55" r="3.5" fill="#0D0E14"/><circle cx="60" cy="55" r="3.5" fill="#0D0E14"/></g><g transform="rotate(-8 82 82)"><path d="M66 70h34a8 8 0 0 1 8 8v12a8 8 0 0 1-8 8h-4v8l-10-8H66a8 8 0 0 1-8-8V78a8 8 0 0 1 8-8z" fill="#BDC6FB" stroke="#0D0E14" stroke-width="3" stroke-linejoin="round"/><path d="M74 84l6 6 12-12" stroke="#0D0E14" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></svg>`};
 const STK_BG={cla:"#E3E7FD",art:"#E3E7FD",str:"#E3E7FD",net:"#DDE2FD"};
 function areaActs(k,R){return areaPairs(k,S.answers.arch||{},S.profile||{}).pairs.map(x=>x.fix)}
+/* ---------- the report: the four areas and their fixes are one system ----------
+   Each area's score comes from the quiz. Each fix is worth an equal share of the points the area is missing,
+   so finishing every fix takes the area to 100. The hirable score is the weighted blend (DIM_W). */
+const AREA_ORDER=["str","cla","art","net"];
+function areaModel(R){const a=S.answers.arch||{},p=S.profile||{},dn=S.stepsDone||{};
+  return AREA_ORDER.map(k=>{const d=DIMS.find(x=>x.k===k),v=R.dims[k],A=areaPairs(k,a,p),n=A.pairs.length,done=A.pairs.filter(x=>dn[x.fix.key]).length,per=n?(100-v)/n:0,prx=v+per*done;
+    return {...d,n:dimName(d,a),v:Math.round(v),pairs:A.pairs,wins:A.wins,done,per,prx,pr:Math.round(prx)}})}
+function ringSvg(v){const R=52,C=2*Math.PI*R;return `<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="${R}" fill="none" stroke="rgba(13,14,20,.08)" stroke-width="10"/><circle cx="60" cy="60" r="${R}" fill="none" stroke="var(--blue)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${(C*v/100).toFixed(1)} ${C.toFixed(1)}"${v?"":' opacity="0"'} transform="rotate(-90 60 60)"/><text x="60" y="60" text-anchor="middle" dominant-baseline="central">${v}%</text></svg>`}
+function areaSys(areas){const weak=areas.slice().sort((x,y)=>x.pr-y.pr)[0],x=areas.find(z=>z.k===UI.openArea)||weak,dn=S.stepsDone||{},a=S.answers.arch||{};
+  const nT=areas.reduce((n,z)=>n+z.pairs.length,0),dT=areas.reduce((n,z)=>n+z.done,0),gain=x.pr-x.v,nx=areas[(areas.indexOf(x)+1)%areas.length];
+  const tile=z=>{const on=z===x,left=z.pairs.length-z.done;return `<button class="aq-t${on?" on":""}" role="tab" id="aq-${z.k}" aria-selected="${on}" aria-controls="aq-p" data-act="aqsel" data-k="${z.k}">${ringSvg(z.pr)}<b>${esc(z.n)}</b><small class="${z===weak&&left?"st":""}">${!z.pairs.length?"A strength":!left?"✓ All done":z===weak?"Start here":`${z.done} of ${z.pairs.length} done`}</small></button>`};
+  const fix=(y,i)=>{const s=y.fix,done=!!dn[s.key],m=msgFor(s.t);
+    return `<li class="aq-f${done?" done":""}"><button class="ck" data-act="tick" data-k="${esc(s.key)}" aria-label="Mark done: ${esc(s.t)}" aria-pressed="${done}">${done?"✓":i+1}</button>
+      <div class="aq-ft"><b>${esc(s.t)}</b>${s.sub?`<small>${esc(s.sub)}</small>`:""}<span class="aq-for">Fixes: ${esc(gapShort(y.gap))}</span>
+      ${m?`<details class="tpl" data-k="${esc(s.key)}"${UI.tplOpen===s.key?" open":""}><summary>${/work-authorization answer/i.test(s.t)?"See what to say":"See a message you can send"}</summary><p>${esc(m)}</p><button class="btn glass" data-act="copytpl">Copy message</button></details>`:""}
+      ${s.quiz&&!S.results.career?`<button class="go2" data-act="begin" data-k="${s.quiz}">Start</button>`:""}</div><em class="aq-pts" title="Points this adds to ${esc(x.n)}">+${Math.round(x.per)}</em></li>`};
+  const W=areas.slice().sort((p,q)=>DIM_W[q.k]-DIM_W[p.k]),w1=W.filter(z=>DIM_W[z.k]===DIM_W[W[0].k]),w2=W.filter(z=>!w1.includes(z)),nm=L=>L.map(z=>z.n).join(" and ");
+  return `<section class="asys" id="plan"><div class="asys-hd"><h2 class="sech">Your plan</h2><p>${dT} of ${nT} fixes done · each one raises your score</p></div>
+    <div class="aq" role="tablist" aria-label="Your 4 areas">${areas.map(tile).join("")}</div>
+    <div class="aq-p" id="aq-p" role="tabpanel" aria-labelledby="aq-${x.k}">
+      <div class="aq-pl"><div class="aq-ph"><div><h3>${esc(x.n)}</h3><p>${esc(AREA_LEAD[x.k][x.v>=75?0:x.v>=45?1:2])}</p></div><b class="aq-n">${x.pr}<small>%</small></b></div>
+        <div class="aq-bar" aria-hidden="true"><i style="width:${x.v}%"></i>${gain>0?`<i class="g" style="width:${gain}%"></i>`:""}</div>
+        <p class="aq-lab">${gain>0?`${x.v}% from your quiz <span class="g">+${gain} from fixes</span>`:`Why ${x.v}%`}</p>
+        <div class="aq-why">${x.wins.slice(0,3).map(t=>`<span class="w">✓ ${esc(gapShort(t))}</span>`).join("")}${x.pairs.map(y=>`<span class="x">✗ ${esc(gapShort(y.gap))}</span>`).join("")}</div></div>
+      <div class="aq-pr">${x.pairs.length?`<h4>Fix it, in this order</h4><ol class="aq-fx">${x.pairs.map(fix).join("")}</ol>`:`<h4>Nothing to fix</h4><p class="aq-none">This is a strength. Keep it that way.</p>`}
+        ${x.k==="net"?peopleBlock():""}${x.k==="str"?intlBlock():""}
+        <button class="txt aq-next" data-act="aqsel" data-k="${nx.k}">Next: ${esc(nx.n)} →</button></div>
+    </div>
+    <details class="aq-how"><summary>How scoring works</summary><p>Your quiz answers set each score. Each fix is worth an equal share of the points that area is missing, so finishing them all takes it to 100%. Your hirable score blends the four: ${esc(nm(w1))} count ${Math.round(DIM_W[w1[0].k]*100)}% each${w2.length?`, ${esc(nm(w2))} ${Math.round(DIM_W[w2[0].k]*100)}% each`:""}.</p></details>
+  </section>`}
+/* the career report below the plan, as tabs: reuses the career page blocks, opened up */
+const openD=h=>String(h||"").replace(/<details class="more/g,'<details open class="intab more');
+function whyTab(C){let h="";const pr=specPick();
+  if(pr&&CDB){const sp=S.spec,R=CE().result(CDB,sp.st),X=CE().explain(CDB,sp.st,pr.id,R.ranked),pc=specPickPct();
+    h=`<div class="rt-why"><p class="rt-k">Your role match${pc!=null?` <b>${pc}%</b>`:""}</p><h3>${esc(pr.p.name)}</h3>${pr.p.sum?`<p class="rt-sum">${esc(pr.p.sum)}</p>`:""}
+      ${X.why.length?`<ul class="sp-ul">${X.why.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`:""}
+      ${X.against.length?`<h4>What might not fit</h4><ul class="sp-ul neg">${X.against.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`:""}
+      <a class="txt rt-a" href="#sp-${esc(pr.id)}">See what the work is really like →</a></div>`}
+  return h+fitBlock(C.a,careerFit(C),true)}
+function relTab(C){let h="";const pr=specPick(),rc=S.results.career||{};
+  if(pr&&CDB){const R=CE().result(CDB,S.spec.st),f=(rc.top||[]).find(t=>t.id===pr.p.f),fp=f?f.pct:80,o=R.ranked.filter(x=>x.id!==pr.id&&x.p.f===pr.p.f).slice(0,4);
+    if(o.length)h=`<h3 class="rt-h">Other roles in ${esc(fHead(C.m1.d))}</h3><div class="rt-list">${o.map(x=>{const v=rolePct(R,x,fp);return `<a class="cg-r rt-r" href="#sp-${esc(x.id)}"><span>${esc(x.p.name)}</span><b>${v}%</b><i><em style="width:${v}%"></em></i></a>`}).join("")}</div><a class="txt rt-a" href="#spec-r">How every option scored →</a>`}
+  return h+rolesBlock(C.R.M,flatPairs(C.a))}
+function reportTabs(){const C=careerCtx(),a=S.answers.arch||{},T=[],J=jobOf(a);let ttl="";
+  if(J)T.push(["post","The posting",postingGrid(a)]);
+  if(C&&!isTrack(C.a)){const f1=fHead(C.m1.d),pr=(()=>{try{return specPick()}catch(e){return null}})();ttl=pr?pr.p.name:f1;
+    if(!CDB&&!CDB_ERR&&CE())cdbLoad().then(()=>{if(["me","why"].includes(route()))render()},()=>{});
+    T.push(["why","Why this role",whyTab(C)],["roles","Related roles",relTab(C)],["ind","Industry",openD(indBlock(C,f1))],["people","People",openD(talkBlock(C,f1))],["jobs","Open roles",openD(jobsBlock(C,f1))],["other","Other matches",openD(otherBlock(C,true))])}
+  else if(!C){const d=targetDir(a);if(d){const L={m1:{d},a:{}},f1=fHead(d);ttl=f1;T.push(["people","People",openD(talkBlock(L,f1))],["jobs","Open roles",openD(jobsBlock(L,f1))],["ind","Industry",openD(indBlock(L,f1))])}
+    T.push(["fit","Find your fit",`<div class="rt-cta"><p>Not sure this is the one? Find the roles that fit you, and why.</p><button class="btn" data-act="begin" data-k="career">Take the career quiz →</button></div>`])}
+  const L=T.filter(t=>t[2]);if(!L.length)return"";const on=L.find(t=>t[0]===UI.rtab)||L[0];
+  if(J)ttl=`${jobRole(a)} at ${coName(a)}`;else ttl=lcw(ttl);
+  return `<section class="rtabs"><h2 class="sech">${ttl?`More on <b>${esc(ttl)}</b>`:"More for you"}</h2>
+    <div class="rt-bar" role="tablist" aria-label="Your report">${L.map(t=>`<button class="rt-b${t===on?" on":""}" role="tab" aria-selected="${t===on}" data-act="rtab" data-k="${t[0]}">${t[1]}</button>`).join("")}</div>
+    <div class="rt-p" role="tabpanel">${on[2]}</div></section>`}
 function board(name,all,areas,demo,plan,bud){const now=demo?new Date("2026-11-24T12:00:00"):new Date(),day=now.toLocaleDateString("en-US",{weekday:"long"}),date=now.toLocaleDateString("en-US",{day:"numeric",month:"long"});
   if(!demo)return `${S.path&&PATHS[S.path]?`<a class="ppl-a pth-sug pth-dash" href="#path-${S.path}"><span class="ppl-i">${PATHS[S.path].em}</span><b>Your ${PATHS[S.path].t.toLowerCase()} plan</b><i>→</i></a>`:""}
     <section class="hb"><div class="hb-top"><div class="hb-l"><h1 class="hb-h">Hi ${esc(((S.profile||{}).first||(S.profile||{}).name||"there").split(" ")[0])}</h1><p class="ns-you">${YOU_ARE[readyBand(all)]}</p></div>
       <div class="hb-rc">${roleTag()}<div class="hb-r"><b class="hb-n">${all}<small>%</small></b><span>hirable</span></div></div></div>
       <div class="hb-bar" role="progressbar" aria-valuenow="${all}" aria-valuemin="0" aria-valuemax="100" aria-label="Hirable score"><i style="width:${all}%"></i></div></section>
-    <div class="ns-mid ns-plan">${plan?planBlock(plan):""}</div>
-    <div class="ns-right ns-areas">${resultSummary(all,areas)}</div>`;
+    ${areaSys(areas)}
+    ${reportTabs()}
+    <button class="txt rpt-retake" data-act="begin" data-k="arch">Retake the diagnostic</button>`;
   return `<div class="ns-left"><p class="ns-d"><b>${day}</b><span>${date}</span></p>
     <div class="ns-scorerow"><div class="ns-big">${all}<small>%</small></div>${bud||""}</div>
     <p class="ns-l">${name?esc(name)+"’s":"Your"} hirable score</p>${bud?bud.replace('class="buddy','class="buddy bud-m'):""}</div>
@@ -4028,13 +4144,19 @@ function board(name,all,areas,demo,plan,bud){const now=demo?new Date("2026-11-24
 /* one line under the name, from the score band */
 const YOU_ARE=[null,"You’re developing your foundation.","You’re building your fit.","You’re a strong candidate.","You’re almost ready.","You’re ready to apply."];
 /* the role the score is for, as a tag under the ring: the posting, the typed target, or the top career match */
-function roleTag(){const a=S.answers.arch||{},rc=S.results.career,top=rc&&rc.top&&rc.top[0];let t="",pct=null;
-  if(a.c_mode==="spec")t=goalLine(a);else{const d=targetDir(a)||(top&&DIRS.find(x=>x.id===top.id));if(d){t=TRADE_HEAD[d.id]||d.t;if(top&&top.id===d.id)pct=top.pct}}
+function roleTag(){const a=S.answers.arch||{},rc=S.results.career,top=rc&&rc.top&&(rc.top.find(x=>x.id===rc.pick)||rc.top[0]);let t="",pct=null;
+  if(a.c_mode==="spec")t=goalLine(a);else{const d=targetDir(a)||(top&&DIRS.find(x=>x.id===top.id));let pr=null;try{pr=rc?specPick():null}catch(e){}
+    if(d&&pr&&pr.p.f===d.id){t=pr.p.name;pct=specPickPct()}else if(d){t=TRADE_HEAD[d.id]||d.t;if(top&&top.id===d.id)pct=top.pct}}
   if(!t)return"";return `<span class="ns-tag"><i aria-hidden="true">✦</i>${esc(t.charAt(0).toUpperCase()+t.slice(1))}${pct!=null?` <b>${pct}% match</b>`:""}</span>`}
 /* the results overview: label, strengths, what to improve, the posting's skills, next actions. Nothing to click into. */
-function resultSummary(all,areas){const a=S.answers.arch||{},p=S.profile||{},J=jobOf(a),G=areas.map(x=>({x,g:areaGaps(x.k,a,p)}));
-  const uniq=L=>[...new Set(L)],wins=uniq(G.flatMap(z=>z.g.wins)).slice(0,4),gaps=uniq(G.flatMap(z=>z.g.gaps)).slice(0,4);
-  const li=L=>`<ul>${L.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;let job="";
+function resultSummary(all,areas){const a=S.answers.arch||{},J=jobOf(a),job=postingGrid(a);
+  return `<section class="rsum"><h2 class="sech ns-gl">Most recent results${J?` for ${esc(jobRole(a))} at ${esc(coName(a))}`:""}</h2>
+    <div class="rs-rings">${areas.map(x=>`<div class="rs-r">${ringSvg(x.pr)}<span>${esc(x.n)}</span></div>`).join("")}</div>
+    <button class="btn rs-retake" data-act="begin" data-k="arch">Retake the diagnostic →</button>
+    ${job}
+</section>`}
+/* the posting's skills: what they show, what to build, what's missing */
+function postingGrid(a){const J=jobOf(a);const li=L=>`<ul>${L.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;let job="";
   if(J){const F=fitCount(a),dev=F.R.filter(r=>!F.ok.includes(r)),miss=[];
     if(a.c_lvl==="no"||a.c_lvl==="close")miss.push(J.years>=1?`${J.years}+ years of experience (you said: ${a.c_lvl==="no"?"no":"close"})`:`Their education requirement (you said: ${a.c_lvl==="no"?"no":"close"})`);
     if(a.c_locok==="no")miss.push(`Working in ${J.location}`);else if(a.c_locok==="remote")miss.push(`Working in ${J.location} (you’d need remote)`);
@@ -4043,11 +4165,7 @@ function resultSummary(all,areas){const a=S.answers.arch||{},p=S.profile||{},J=j
       <div class="rs-b"><h3>Skills you show</h3>${F.ok.length?`<div class="rs-chips">${F.ok.map(r=>`<span>${esc(r.label)}</span>`).join("")}</div>`:`<p class="rs-e">None of their top skills yet.</p>`}</div>
       <div class="rs-b"><h3>Skills to develop</h3>${dev.length?`<div class="rs-chips rs-dev">${dev.map(r=>`<span>${esc(r.label)}</span>`).join("")}</div>`:`<p class="rs-e">You can show all of their top skills.</p>`}</div>
       <div class="rs-b rs-w"><h3>Missing qualifications</h3>${miss.length?li(miss):`<p class="rs-e">None that you told us about.</p>`}</div></div>`}
-  return `<section class="rsum"><h2 class="sech ns-gl">Most recent results${J?` for ${esc(jobRole(a))} at ${esc(coName(a))}`:""}</h2>
-    <div class="rs-rings">${areas.map(x=>{const R=52,C=2*Math.PI*R;return `<div class="rs-r"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="${R}" fill="none" stroke="rgba(13,14,20,.08)" stroke-width="10"/><circle cx="60" cy="60" r="${R}" fill="none" stroke="var(--blue)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${(C*x.pr/100).toFixed(1)} ${C.toFixed(1)}"${x.pr?"":' opacity="0"'} transform="rotate(-90 60 60)"/><text x="60" y="60" text-anchor="middle" dominant-baseline="central">${x.pr}%</text></svg><span>${esc(x.n)}</span></div>`}).join("")}</div>
-    <button class="btn rs-retake" data-act="begin" data-k="arch">Retake the diagnostic →</button>
-    ${job}
-</section>`}
+  return job}
 /* streak: days in a row with at least one step done (today can still be pending) */
 function streak(){const L=S.dayLog||{};let n=0,d=TODAY;if(!L[d])d=addDays(d,-1);while(L[d]){n++;d=addDays(d,-1)}return{n,today:!!L[TODAY]}}
 function buddy(){const st=streak(),any=Object.values(S.stepsDone||{}).some(Boolean),hop=UI.hop;UI.hop=0;
@@ -4095,9 +4213,8 @@ function planBlock(P){const cur=P.st.findIndex(x=>!x.done),n=P.st.length;
       <h3>${esc(x.t)}</h3><p>${x.done?"Finished":i===cur?`Now → ${x.by}`:i===n-1?`Apply by ${x.by}`:`By ${x.by}`}</p>
       ${x.done?`<button class="pl5-undo" data-act="stage" data-i="${i}" data-v="0">Undo</button>`:i===cur?(i===0&&!S.results.career?`<button class="btn pl5-go" data-act="begin" data-k="career">Take the career diagnostic →</button>`:`<button class="btn pl5-go" data-act="stage" data-i="${i}" data-v="1">Mark as done ✓</button>`):""}</li>`}).join("")}</ol>`}
 function vSteps(){const R=archR0();if(!R)return go("home"),"";const dn=S.stepsDone||{},p=S.profile||{};
-  const areas=DIMS.map(d=>{const acts=areaActs(d.k,R),done=acts.filter(z=>dn[z.key]).length,v=R.dims[d.k];return{...d,n:dimName(d,S.answers.arch),pr:Math.round(v+(100-v)*(acts.length?done/acts.length:0))}}).sort((x,y)=>x.pr-y.pr);
-  const all=Math.round(areas.reduce((n,x)=>n+x.pr*DIM_W[x.k],0));
-  return shell(`<main class="screen anim-in ns">${checkinBlock()}${board(p.first,all,areas,0,realPlan(R),buddy())}</main>`,{tabs:"me"})}
+  const areas=areaModel(R),all=Math.round(areas.reduce((n,x)=>n+x.prx*DIM_W[x.k],0));
+  return shell(`<main class="screen anim-in ns rpt">${checkinBlock()}${board(p.first,all,areas,0,realPlan(R),buddy())}</main>`,{tabs:"me"})}
 let BOARD_MODE="dash";
 function vWhy(){BOARD_MODE="why";try{return vSteps()}finally{BOARD_MODE="dash"}}
 function vMe(){return vSteps()}
@@ -4457,7 +4574,9 @@ const ACT={
   edit:()=>{UI.edit=true;render()},
   mic:el=>{const id=el.dataset.for;if(UI.mic&&UI.mic.id===id){micStop();render()}else micStart(id)},
   edit2:()=>{UI.edit=!UI.edit;render()},
-  tick:el=>{const d=S.stepsDone||(S.stepsDone={}),k=el.dataset.k;d[k]=!d[k];if(d[k]){(S.dayLog||(S.dayLog={}))[TODAY]=1;UI.hop=1}UI.openArea=k.split(":")[0];save();render()},
+  tick:el=>{const d=S.stepsDone||(S.stepsDone={}),k=el.dataset.k,ak=k.split(":")[0];d[k]=!d[k];if(d[k]){(S.dayLog||(S.dayLog={}))[TODAY]=1;UI.hop=1;const R=archR0(),n=R?areaActs(ak,R).length:0,dd=DIMS.find(x=>x.k===ak);if(n&&dd)fxPill(`+${Math.round((100-R.dims[ak])/n)} ${dimName(dd,S.answers.arch)}`)}UI.openArea=ak;save();render()},
+  aqsel:el=>{UI.openArea=el.dataset.k;render();if(el.classList.contains("aq-next")){const q=$(".aq");if(q)q.scrollIntoView({block:"start",behavior:"smooth"})}},
+  rtab:el=>{UI.rtab=el.dataset.k;render()},
   logout:async()=>{if(sb)await sb.auth.signOut();AUTH.user=null;S=fresh();save();go("home")},
   help:()=>{UI.help={};render()},helpx:(el,e)=>{if(el.classList.contains("modal-bg")&&e.target!==el)return;UI.help=null;render()},
   helptype:el=>{UI.help.type=el.dataset.v;UI.help.msg=($("#help-msg")||{}).value||"";render()},helpsend:()=>helpSend(),
@@ -4619,7 +4738,7 @@ function rolePct(R,x,fp){const top=R.ranked[0];if(!top)return fp;const b=x===top
 const cp2Data=memo1(a=>{if(isTrack(a)||!cdbReady())return null;let st;try{st=spFinal(a)}catch(e){return null}if(!st)return null;const R=CE().result(CDB,st);if(!R.ranked.length)return null;
   const ft=cpTop(a),fp=ft?ft.pct:80,m=(a.k_role&&R.ranked.find(x=>x.id===a.k_role))||R.ranked[0];return {R,m,fp}},/^k_cp\d$/);
 function specPick(){const sp=S.spec;if(!sp||!sp.quiz||!sp.st||!CDB||!CE())return null;const R=CE().result(CDB,sp.st);return (sp.pick&&R.ranked.find(x=>x.id===sp.pick))||R.primary}
-function specPickPct(){const sp=S.spec,rc=S.results.career;if(!sp||!sp.st||!CDB||!CE()||!rc)return null;const R=CE().result(CDB,sp.st),x=specPick();if(!x)return null;const f=(rc.top||[]).find(t=>t.id===x.p.f);return rolePct(R,x,f?f.pct:80)}
+function specPickPct(){const sp=S.spec,rc=S.results.career;if(rc&&rc.rolePct!=null&&sp&&sp.quiz)return rc.rolePct;if(!sp||!sp.st||!CDB||!CE()||!rc)return null;const R=CE().result(CDB,sp.st),x=specPick();if(!x)return null;const f=(rc.top||[]).find(t=>t.id===x.p.f);return rolePct(R,x,f?f.pct:80)}
 const cap1=t=>String(t||"").charAt(0).toUpperCase()+String(t||"").slice(1);
 const ROLE_DIMS=["collab","mode","level","pace","audience","autonomy","variability","competition"];
 function roleTerms(p){const out=[];if(p.do)out.push(p.do);const D=CE().DIMS;(p.dims||[]).map((v,i)=>({k:D[i],v})).filter(x=>ROLE_DIMS.includes(x.k)&&Math.abs(x.v)>=1).sort((x,y)=>Math.abs(y.v)-Math.abs(x.v)).slice(0,p.title?1:2).forEach(x=>out.push(cap1(CE().dimWord(x.k,x.v))));if(p.title)out.push("Start as "+p.title);return out}

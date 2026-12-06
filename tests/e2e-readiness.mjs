@@ -144,16 +144,31 @@ async function runPath(name, width) {
   check(await pg.locator(".rd-note").count() > 0, `${tag}: score page says it doesn't predict hiring`);
   if (width === 1280) await pg.screenshot({ path: path.join(root, `tests/out/readiness-${name}-score.png`), fullPage: true });
   await pg.goto(`http://localhost:${port}/#why`);
-  await pg.locator(".rsum").waitFor({ timeout: 8000 }).catch(() => {});
-  const sum = (await pg.locator(".rsum").count()) ? (await pg.locator(".rsum").textContent()).replace(/\s+/g, " ") : "";
+  await pg.locator(".asys").waitFor({ timeout: 8000 }).catch(() => {});
+  const txt = async sel => (await pg.locator(sel).count()) ? (await pg.locator(sel).first().textContent()).replace(/\s+/g, " ") : "";
+  const sum = ((await txt(".asys")) + " " + (await txt(".rtabs"))).trim();
   check(!!sum, `${tag}: results overview renders`);
+  // the four scores and the plan are one system: same names, 1-3 fixes each, ticking a fix raises the score
+  const tiles = await pg.locator(".aq-t b").allTextContents();
+  check(JSON.stringify(tiles) === JSON.stringify(["Application Strategy", "Career Clarity", "Resume & LinkedIn", "Networking"]), `${tag}: the 4 areas use the plan's names (${tiles.join(", ")})`);
+  const nFix = await pg.locator(".aq-f").count();
+  check((nFix >= 1 && nFix <= 3) || /Nothing to fix/.test(sum), `${tag}: open area has 1 to 3 fixes (${nFix})`);
+  if (nFix) {
+    const num = async sel => +((await pg.locator(sel).first().textContent()).replace(/\D/g, ""));
+    const all0 = await num(".hb-n"), area0 = await num(".aq-n");
+    await pg.locator(".aq-f .ck").first().click(); await pg.waitForTimeout(300);
+    const all1 = await num(".hb-n"), area1 = await num(".aq-n");
+    check(area1 > area0 && all1 >= all0 && (await pg.locator(".aq-f.done").count()) === 1, `${tag}: checking a fix raises the score (area ${area0}→${area1}, hirable ${all0}→${all1})`);
+    await pg.locator(".aq-f .ck").first().click(); await pg.waitForTimeout(300);
+    check((await num(".aq-n")) === area0, `${tag}: unchecking puts the score back`);
+  }
   check(await pg.locator('main a[href^="#area-"]').count() === 0, `${tag}: results have no click-through into areas`);
   check(!/See how to fix it/.test(await pg.locator("main").textContent()), `${tag}: no "See how to fix it" links`);
   check(!/Strengths|Areas to improve|Do these next/.test(sum), `${tag}: results are a short summary`);
   const label = (await pg.locator(".ns-you").textContent().catch(() => "")).trim();
   check(["You’re developing your foundation.", "You’re building your fit.", "You’re a strong candidate.", "You’re almost ready.", "You’re ready to apply."].includes(label), `${tag}: line under the name "${label}"`);
   check(await pg.locator(".ns-tag").count() === 1, `${tag}: role tag under the score`);
-  check(await pg.locator(".pl5").count() === 1, `${tag}: plan and results on one page`);
+  check(await pg.locator(".asys").count() === 1 && await pg.locator(".rtabs").count() === 1, `${tag}: plan and results on one page`);
   await pg.waitForTimeout(900); // let the fade-in finish before the screenshot
   if (width === 1280) await pg.screenshot({ path: path.join(root, `tests/out/readiness-${name}-results.png`), fullPage: true });
   if (width === 390) {
@@ -173,8 +188,8 @@ async function runPath(name, width) {
     check(!titles.some(t => /brand marketing/i.test(t)), `${tag}: no question mentions brand marketing`);
     check(SPEC_ONLY.every(q => screens.includes(q)) && !TYPE_ONLY.some(q => screens.includes(q)), `${tag}: only specific-role questions (no exploration screens)`);
     check(titles.some(t => /strong fit for Product Marketing Manager Intern at TikTok/.test(t)), `${tag}: "why" question names the role and company`);
-    check(/for Product Marketing Manager Intern at TikTok/.test(sum), `${tag}: results are for this posting`);
-    for (const h of ["Most recent results", "Skills you show", "Skills to develop", "Missing qualifications"]) check(sum.includes(h), `${tag}: results show ${h}`);
+    check(/More on Product Marketing Manager Intern at TikTok/.test(sum), `${tag}: results are for this posting`);
+    for (const h of ["Your plan", "Skills you show", "Skills to develop", "Missing qualifications"]) check(sum.includes(h), `${tag}: results show ${h}`);
     check(/Positioning and messaging|Go-to-market/i.test(sum), `${tag}: results use the posting's own skills`);
     check(/Pay\b.*\$45–\$50\/hr|\$45–\$50\/hr/.test(await pg.evaluate(() => JSON.stringify(learned(S.answers.arch)))), `${tag}: pay kept in what we learned`);
   } else {
