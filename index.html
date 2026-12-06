@@ -1722,7 +1722,14 @@ a{color:inherit}
 .crs .gap-top.long{font-size:clamp(26px,7.2vw,48px)!important}
 .crs .gap-top .nw{white-space:nowrap}
 .crs .crs-kick{font-size:clamp(20px,2.4vw,26px)!important;font-weight:600!important;letter-spacing:-.01em!important;text-transform:none!important;margin:0 0 30px!important;display:flex;align-items:baseline;gap:10px}
-.cgd{margin-bottom:16px}.cgd .cg-r:first-child{padding-top:4px}
+.cgd{margin-bottom:16px}
+.tb-l{display:inline-flex;align-items:center;gap:12px}.tb-back{flex:none}
+.crs-role{display:inline-flex;align-items:center;gap:10px;margin:28px 0 0;padding:12px 18px;border-radius:14px;background:rgba(13,14,20,.05);color:var(--ink);text-decoration:none;font-size:16.5px;line-height:1.4}
+.crs-role>span:first-child{color:#7C5CFF;font-size:18px}.crs-role b{font-weight:700}.crs-role small{color:var(--mute);font-size:14px}.crs-role i{font-style:normal;color:var(--mute)}
+.part .pairs.wide .pair{align-items:stretch}
+.part .pairs.wide .pair .tile{font-size:16.5px;font-weight:500;line-height:1.42;text-align:left;justify-content:flex-start;align-items:flex-start;min-height:100px;padding:18px 20px;border-radius:16px}
+.part .pairs.wide .pair>span{align-self:center}
+@media (max-width:640px){.part .pairs.wide .pair{grid-template-columns:1fr;gap:6px}.part .pairs.wide .pair>span{text-align:center}.part .pairs.wide .pair .tile{min-height:0}}.cgd .cg-r:first-child{padding-top:4px}
 .crs-next{margin:56px 0 24px;padding:40px 0 8px;border-top:1.5px solid var(--line)}
 .crs-next h2{font-size:clamp(28px,4.4vw,44px);line-height:1.08;letter-spacing:-.035em;font-weight:800;margin:0 0 14px;max-width:20ch}
 .crs-next h2 b{color:var(--blue)}
@@ -2187,7 +2194,7 @@ main.trx .trx-next{display:grid;grid-template-columns:1fr;gap:14px}main.trx .trx
 <body>
 <div id="app"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="career-engine.js?v=3"></script>
+<script src="career-engine.js?v=4"></script>
 <script src="job-engine.js?v=3"></script>
 <script>
 /* ================= Hirable ================= */
@@ -3175,6 +3182,9 @@ const QUIZ={
       {id:"q_tried",kind:"many",l:"Pick any you’ve talked to someone about, or tried",opts:a=>[...topSoFar(a,5).map(d=>({v:d.id,l:d.t})),{v:"none",l:"None of them yet"}]},
       {id:"q_people",kind:"one",l:"How many people do you know who work in any of them?",opts:o(["0","Nobody"],["1","1 or 2"],["3","3 or more"])}]},
     {id:"k_dream",kind:"combo",q:"Any job you’ve always been curious about?",sub:"Even if it feels random. We’ll factor it in.",parts:[{id:"dream",kind:"text",optional:true,ph:"e.g. Working at a music label"}]},
+    {id:"k_vs1",kind:"combo",q:"This or that: which would you rather do?",sub:"Real jobs in the fields you matched. Pick the one that sounds more like you.",when:a=>vsPairs(a).length>=3,parts:[{id:"vs1",kind:"pairs",wide:true,pairs:[],make:a=>({pairs:vsPairs(a).slice(0,3)})}]},
+    {id:"k_vs2",kind:"combo",q:"A few more. Which sounds better?",sub:"No wrong answers. Go with your gut.",when:a=>vsPairs(a).length>=6,parts:[{id:"vs2",kind:"pairs",wide:true,pairs:[],make:a=>({pairs:vsPairs(a).slice(3,6)})}]},
+    ...[1,2,3,4,5,6,7].map(n=>({id:"k_sp"+n,kind:"one",cols:1,q:a=>(spAt(a,n).q||{}).p||"",sub:a=>{const b=spBase(a);return b?`Finding your best-fit role in ${fTitle(b.field).toLowerCase()}. Pick the one you’d actually want.`:""},when:a=>!!spAt(a,n).q,opts:a=>spOpts(a,n)})),
   ]},
 };
 const TILE_C=["var(--cream)","var(--orange)","var(--mint)","var(--olive)","var(--pink)","var(--yellow)"];
@@ -3200,7 +3210,7 @@ function resumeBoost(d){const p=S.profile||{},t=[p.resumeText||"",(p.experience|
 const ENV_F={startup:["swe","pm","vc","ai","ux","data"],corp:["finance","consult","accounting","strategy","ops","supply"],creative:["brand","visual","creator","ux","social","journal"],mission:["policy","advocacy","legis","edu","health","sustain","intl","program"],client:["sales","consult","partner","recruit","events","comms"],heads:["data","research","swe","accounting","ai"],collab:["pm","brand","events","people","campaign"],remote:["swe","creator","social","data"]};
 const envBonus=(v,id)=>Array.isArray(v)?v.reduce((n,k)=>n+((ENV_F[k]||[]).includes(id)?.7:0),0):0;
 function payPref(w){if(w.k_pay)return w.k_pay;const v=w.qval||[];if(!v.length)return null;return w.q_val1==="money"||(v.length===1&&v[0]==="money")?"high":v.includes("money")?"mid":null}
-function careerResult(w){const sv=studentRia(w);const all=DIRS.map(d=>{const r=qScore(w,d),fr=fieldRia(d.id),ria=fr?3*cosv(sv,fr):0,hit=d.tags.filter(t=>qWant(w).includes(t)),rb=resumeBoost(d),bonus=envBonus(w.c_kenv,d.id)+(w.c_track==="startup"&&["swe","pm","ux","ai","vc","data"].includes(d.id)?1:0)+(w.c_track==="corp"&&["finance","consult","accounting","strategy","sales"].includes(d.id)?1:0)+(payPref(w)==="high"?(PAY_BAND[d.id]||0)*.8:payPref(w)==="low"?-(PAY_BAND[d.id]||0)*.3:0)+(w.c_skown&&DIR_KW[d.id]&&DIR_KW[d.id].test(w.c_skown)?2:0)+(d.tags.includes(w.q_top)?1.5:0)+(d.tags.includes(w.q_8h)?1.5:0)+(d.tags.includes(w.q_val1)?1:0);
+function careerResult(w){const sv=studentRia(w);const all=DIRS.map(d=>{const r=qScore(w,d),fr=fieldRia(d.id),ria=fr?3*cosv(sv,fr):0,hit=d.tags.filter(t=>qWant(w).includes(t)),rb=resumeBoost(d),bonus=envBonus(w.c_kenv,d.id)+(w.c_track==="startup"&&["swe","pm","ux","ai","vc","data"].includes(d.id)?1:0)+(w.c_track==="corp"&&["finance","consult","accounting","strategy","sales"].includes(d.id)?1:0)+(payPref(w)==="high"?(PAY_BAND[d.id]||0)*.8:payPref(w)==="low"?-(PAY_BAND[d.id]||0)*.3:0)+(w.c_skown&&DIR_KW[d.id]&&DIR_KW[d.id].test(w.c_skown)?2:0)+(d.tags.includes(w.q_top)?1.5:0)+((SAT_TAGS[w.q_8h]||[w.q_8h]).some(t=>d.tags.includes(t))?1.5:0)+vsBonus(w,d.id)+(d.tags.includes(w.q_val1)?1:0);
     return{d,score:r.sc+rb+bonus+ria,rb,loves:r.love.slice(0,2).map(l=>l.charAt(0).toLowerCase()+l.slice(1)),likes:hit.slice(0,2).map(t=>QLAB[t]).filter(Boolean)}}).sort((a,b)=>b.score-a.score);
   if(DEV_FIELD){const i=all.findIndex(x=>x.d.id===DEV_FIELD);if(i>0){const x=all.splice(i,1)[0];x.score=Math.max(x.score,all[0].score+.01);all.unshift(x)}}
   const top=Math.max(1,all[0].score);all.forEach((x,i)=>x.pct=Math.max(40,Math.min(97,Math.round(96*x.score/top-(i?3:0)))));return all.slice(0,6)}
@@ -3210,10 +3220,10 @@ let QZ=null;
 /* tracks skip the job-search screens */
 ["q_target","q_real","q_co","q_where","q_visa","q_apps","q_li"].forEach(id=>{const q=QUIZ.arch.qs.find(x=>x.id===id);if(!q)return;const w=q.when;q.when=a=>!isTrack(a)&&(!w||w(a))});
 QUIZ.career.qs.forEach(q=>{if(["k_track","k_self","k_strong","rate1","rate2"].includes(q.id))return;const w=q.when;q.when=a=>!isTrack(a)&&(!w||w(a))});
-function startQuiz(k){S.draft[k]=S.draft[k]||{i:0,a:{},stack:[]};if(S.draft[k].i>=QUIZ[k].qs.length)S.draft[k]={i:0,a:{},stack:[]};
+function startQuiz(k){if(k==="career"&&typeof cdbLoad==="function")cdbLoad().catch(()=>{});S.draft[k]=S.draft[k]||{i:0,a:{},stack:[]};if(S.draft[k].i>=QUIZ[k].qs.length)S.draft[k]={i:0,a:{},stack:[]};
   {const src=k==="arch"?S.answers.career:S.answers.arch,d=S.draft[k];if(src&&isTrack(src)&&!d.a.c_track&&d.i===0)Object.keys(src).forEach(x=>{if(TRACK_KEYS.test(x))d.a[x]=src[x]})}save();go("q-"+k)}
 function qVisible(k,a){return QUIZ[k].qs.filter(q=>!q.when||q.when(a))}
-function partsOf(q,a){return (q.parts||[]).filter(x=>!x.when||x.when(a))}
+function partsOf(q,a){return (q.parts||[]).filter(x=>!x.when||x.when(a)).map(x=>x.make?Object.assign({},x,x.make(a)):x)}
 function shownParts(q,a){const ps=partsOf(q,a),out=[];for(const x of ps){out.push(x);if(!x.optional&&!hasAns(x,a[x.id]))break}return out}
 function comboOk(q,a){return partsOf(q,a).every(x=>x.optional||hasAns(x,a[x.id]))}
 function hasAns(q,v){if(q.kind==="job")return v==="ok";if(q.kind==="url"&&!q.optional)return v==="none"||linkOk(v);if(q.kind==="file")return v==="none"||v==="ok"||(v==null&&!!(q.doc==="cover"?null:q.doc==="li"?(S.profile||{}).li:(S.profile||{}).resume));if(q.kind==="slider")return v!=null;if(q.kind==="pairs")return v&&q.pairs.every(p=>v[p[0]]);if(q.kind==="rate")return v&&q.tasks.every(t=>v[t]);if(Array.isArray(v))return v.length>0;return v!=null&&String(v).trim()!==""}
@@ -3222,7 +3232,8 @@ function qNext(k){const d=S.draft[k],qs=QUIZ[k].qs;d.stack.push(d.i);let n=d.i+1
 function qBack(k){const d=S.draft[k];if(!d.stack.length){go(S.profile?"me":"home");return}d.i=d.stack.pop();d.react=null;save();render();window.scrollTo(0,0)}
 function finishQuiz(k){const a=S.draft[k].a;S.answers[k]=a;{const p=S.profile||(S.profile={});if(isTrack(a)){p.track=a.c_track;p.sub=trackSub(a)}else if(!isTrack(a)&&k==="arch"){p.track=null;p.sub=null}}
   if(k==="arch"){const p=S.profile||(S.profile={});if(a.c_resfile==="none"){p.noResume=true}if(a.c_covfile==="none"){delete p.cover;delete p.coverText}if(p.name)p.first=p.name.split(" ")[0];p.done=true;const R=readiness(a);S.results.arch={score:R.score,stage:R.stage,dims:R.dims,at:new Date().toISOString().slice(0,10)};S.stepsDone={}}
-  else{const m=careerResult(flatPairs(a));S.results.career={top:m.map(x=>({id:x.d.id,pct:x.pct,loves:x.loves,likes:x.likes,rb:x.rb})),at:new Date().toISOString().slice(0,10)}}
+  else{const m=careerResult(flatPairs(a));S.results.career={top:m.map(x=>({id:x.d.id,pct:x.pct,loves:x.loves,likes:x.likes,rb:x.rb})),at:new Date().toISOString().slice(0,10)};
+    try{const st=CDB&&CE()?spFinal(a):null;if(st)S.spec={st,only:null,v:CDB.v,at:S.results.career.at,quiz:true};else if(S.spec&&S.spec.quiz)S.spec=null}catch(e){console.warn(e)}}
   UI.loadSteps=loadSteps(k,a);UI.said=saidQuotes(k,a);S.draft[k]={i:0,a:{},stack:[]};save();UI.loading=k;render();setTimeout(()=>{UI.loading=null;go("r-"+k)},Math.max(4,(UI.said||[]).length)*1500+900)}
 
 /* ---------- resume analysis: strengths and gaps a recruiter would spot ---------- */
@@ -3453,9 +3464,12 @@ function ring(val,label){const r=90,c=2*Math.PI*r,off=c*(1-val/100);
   return `<div class="ring"><div class="glow"></div><svg viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0D0E14"/><stop offset="1" stop-color="#0D0E14"/></linearGradient></defs><circle class="trk" cx="100" cy="100" r="${r}"/><circle class="val" cx="100" cy="100" r="${r}" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" style="--full:${c.toFixed(1)}"/></svg>
     <div class="num"><b>${val}<small>%</small></b><span>${label}</span></div></div>`}
 function topbar(right){const p=S.profile,me=p&&p.done;
-  return `<header class="top">${WORD}${right!=null?right:me?`<a class="circ" href="#me" aria-label="Your dashboard">${p.avatar?`<img src="${esc(p.avatar)}" alt="">`:esc((p.first||"?").charAt(0).toUpperCase())}</a>`:AUTH.user?`<a class="chipc" href="#setup">Profile</a>`:`<a class="chipc" href="#join">Log in</a>`}</header>`}
+  const bk=!/data-act="(qback|spback)"/.test(right||"")&&!["home",""].includes(route())?`<button class="circ tb-back" data-act="navback" aria-label="Back">←</button>`:"";
+  return `<header class="top"><span class="tb-l">${bk}${WORD}</span>${right!=null?right:me?`<a class="circ" href="#me" aria-label="Your dashboard">${p.avatar?`<img src="${esc(p.avatar)}" alt="">`:esc((p.first||"?").charAt(0).toUpperCase())}</a>`:AUTH.user?`<a class="chipc" href="#setup">Profile</a>`:`<a class="chipc" href="#join">Log in</a>`}</header>`}
 const TAB_I={me:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 1.8" stroke-linecap="round"/></svg>`,steps:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M5 7h14M5 12h10M5 17h6"/></svg>`,setup:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1.2-3.6 4-5 7-5s5.8 1.4 7 5" stroke-linecap="round"/></svg>`};
 function tabs(cur){const pl=S.answers.arch&&planFor(archR0()),n=pl?pl.all.length-pl.done:0;return `<nav class="tabs" aria-label="Main"><div class="in">${[["me","Dashboard"],["setup","Profile"]].map(([r,l])=>`<a href="#${r}" class="${cur===r?"on":""}">${TAB_I[r]}${l}${r==="steps"&&n?`<b class="badge">${n}</b>`:""}</a>`).join("")}</div></nav>`}
+/* in-app back: remembers the pages visited in this session */
+const NAV={stack:[],cur:location.hash,skip:false};addEventListener("hashchange",()=>{if(NAV.skip)NAV.skip=false;else if(NAV.cur!==location.hash)NAV.stack.push(NAV.cur||"#home");NAV.cur=location.hash;if(NAV.stack.length>50)NAV.stack.shift()});
 const shell=(inner,opt)=>{opt=opt||{};const t=opt.tabs&&S.results.arch;return `${amb}<div class="app${t?" has-tabs":""}">${opt.bare?"":topbar(opt.top)}${inner}${t?tabs(opt.tabs):""}</div>`};
 const ICON_OK=`<i class="ok">✓</i>`,ICON_NO=`<i class="no">!</i>`;
 
@@ -3472,14 +3486,13 @@ function vHome(){const ra=S.results.arch,rc=S.results.career;
   </main>`)}
 /* first question: which path */
 function vStart(){return shell(`<main class="screen anim-in stq">
-    <a class="txt stq-back" href="#home">← Back</a>
     <h1 class="t1 stq-h">Do you know what role you’re applying for?</h1>
     <div class="stq-g">
       <button class="stq-c" data-act="begin" data-k="arch"><img src="img/q/have-plan.jpg" alt="A man in a suit at his desk, fingers steepled, totally in control"><b>I have a plan</b></button>
       <button class="stq-c" data-act="begin" data-k="career"><img src="img/q/figure-out.jpg" alt="A man in a suit holding his head in his hands"><b>I need to figure it out</b></button>
     </div></main>`)}
 function vAbout(){return `<div class="aboutpg"><div class="ab-glow" aria-hidden="true"></div>
-  <header class="top">${WORD.replace('href="#about"','href="#home"')}<span></span></header>
+  <header class="top"><span class="tb-l"><button class="circ tb-back" data-act="navback" aria-label="Back">←</button>${WORD.replace('href="#about"','href="#home"')}</span><span></span></header>
   <main class="ab-main anim-in">
     <div class="ab-txt">
     <h1 class="ab-h"><span class="nw2">Know if you’re hirable.</span> <i class="nw2">Before you apply.</i></h1>
@@ -3600,7 +3613,7 @@ function ctl(q,v,a,pid){if(q.kind==="job")return jobCtl(a);const opts=typeof q.o
   if(q.sug)return skillBox(q,v,pid);
   if(q.kind==="text"&&q.short)return micWrap(`<input class="in" id="qz-text${pid?"-"+pid:""}" data-qtext${P} value="${esc(v||"")}" placeholder="${esc(q.ph||"")}" autocomplete="off">`,"qz-text"+(pid?"-"+pid:""));
   if(q.kind==="text")return micWrap(`<textarea class="qtext${mini?" sm":""}" id="qz-text${pid?"-"+pid:""}" data-qtext${P} placeholder="${esc(q.ph||"What do you think?")}">${esc(v||"")}</textarea>`,"qz-text"+(pid?"-"+pid:""));
-  if(q.kind==="pairs"){const cur=v||{};return `<div class="pairs">${q.pairs.map(([pk,a1,l1,b1,l2])=>`<div class="pair"><button class="tile" data-act="pair" data-p="${pk}" data-v="${a1}"${P} aria-pressed="${cur[pk]===a1}"><span>${esc(l1)}</span></button><span>or</span><button class="tile" data-act="pair" data-p="${pk}" data-v="${b1}"${P} aria-pressed="${cur[pk]===b1}"><span>${esc(l2)}</span></button></div>`).join("")}</div>`}
+  if(q.kind==="pairs"){const cur=v||{};return `<div class="pairs${q.wide?" wide":""}">${q.pairs.map(([pk,a1,l1,b1,l2])=>`<div class="pair"><button class="tile" data-act="pair" data-p="${pk}" data-v="${a1}"${P} aria-pressed="${cur[pk]===a1}"><span>${esc(l1)}</span></button><span>or</span><button class="tile" data-act="pair" data-p="${pk}" data-v="${b1}"${P} aria-pressed="${cur[pk]===b1}"><span>${esc(l2)}</span></button></div>`).join("")}</div>`}
   if(q.kind==="rate"){const cur=v||{};return `<div class="rate">${taskList(q,a).map(t=>`<div class="rate-row"><b>${esc(QT[t][1])}</b><div class="rate-b">${[["love","Love it"],["maybe","Maybe"],["no","No"]].map(([x,l])=>`<button data-act="rate" data-t="${t}" data-v="${x}" aria-pressed="${cur[t]===x}">${l}</button>`).join("")}</div></div>`).join("")}</div>`}
   return ""}
 const DEPTH_MSG={"c_line": "Give more detail: What kind of role exactly? At what kind of company? Why does it fit you?", "c_cowhy": "Give more detail: What differentiates them? Why do you have a unique perspective to work there? What about their culture speaks to you?", "c_whyco": "Give more detail: What differentiates them? Why do you have a unique perspective to work there? What about their culture speaks to you?", "c_why": "Give more detail: What have you actually done that points to this role? What part of the work excites you? What would you bring?", "c_tuesday": "Give more detail: Who do they meet with? What do they make or decide? What tools do they use?", "c_hard": "Give more detail: What makes it hard? A skill, the pace, the people, the pressure?"};
@@ -3677,7 +3690,7 @@ function qFig(k,q,idx){const f=QIMG[q.id];if(!f)return"";
   if(f.m)return `<figure class="memefig${idx%2?" r":""}"><img src="${isrc(f.m)}" alt="${esc(IMG[f.m])}" loading="eager"></figure>`;
   return `<figure class="indfig n1"><img src="${isrc(f.i[0])}" alt="${esc(IMG[f.i[0]])}"></figure>`}
 /* section breaks: a small chapter label when the section changes */
-const CSEC={k_track:"Part 1 · Your path",k_self:"Part 1 · You",k_energy:"Part 2 · What you love",rate1:"Part 3 · Try on some jobs",k_want:"Part 4 · What you want"};
+const CSEC={k_vs1:"Part 5 · Your best-fit role",k_track:"Part 1 · Your path",k_self:"Part 1 · You",k_energy:"Part 2 · What you love",rate1:"Part 3 · Try on some jobs",k_want:"Part 4 · What you want"};
 function qSection(k,q,vis,idx){const sec=k==="arch"?q.sec:CSEC[q.id]?CSEC[q.id].split(" · ")[1]:null,prev=idx>0?(k==="arch"?vis[idx-1].sec:null):null;
   if(k==="arch"){if(!sec||sec===prev)return"";const n=[...new Set(vis.map(x=>x.sec))].indexOf(sec)+1;return `<p class="qsec"><span>Part ${n}</span>${esc(sec)}</p>`}
   return CSEC[q.id]?`<p class="qsec"><span>${CSEC[q.id].split(" · ")[0]}</span>${CSEC[q.id].split(" · ")[1]}</p>`:""}
@@ -4060,7 +4073,7 @@ function vResCareer(){const C=careerCtx();if(!C)return go("home"),"";if(isTrack(
     <section class="crs-hero">
       <div class="crs-txt"><p class="kick crs-kick">Your top match <b>${m1.pct}%</b></p>
         <h1 class="gap-top${f1.length>15?' long':''}">You’re built for<br><span class="nw"><b>${esc(f1)}</b>.</span></h1>
-        <p class="crs-fit">${fit}</p></div>
+        <p class="crs-fit">${fit}</p>${bestRole()}</div>
       <figure class="crs-fig"><img src="${isrc(mk)}" alt="${esc(IMG[mk])}"></figure>
     </section>
     ${fitBlock(C.a,careerFit(C),true)}
@@ -4419,7 +4432,41 @@ function cfileLoad(f){if(CFILE[f])return Promise.resolve(CFILE[f]);return CFILE_
 const CE=()=>window.CareerEngine;
 function specWait(msg){if(!CDB_ERR)cdbLoad().then(render,render);return shell(`<main class="screen center">${CDB_ERR?`<h1>We couldn’t load the career data</h1><p class="kick">Check your connection and try again.</p><button class="btn" data-act="spretry">Try again</button>`:`<div class="orb busy"></div><span class="loadpill"><i></i>${esc(msg||"Loading careers")}</span>`}</main>`,{bare:false})}
 function specFieldsFor(){const rc=S.results.career;return rc&&rc.top?rc.top.map(x=>({id:x.id,pct:x.pct})):[]}
-function specNew(only){const a=S.answers.career||{},st=CE().start(CDB,specFieldsFor(),CE().studentFromAnswers(flatPairs(a)),only?{fields:[only]}:{});S.spec={st,only:only||null,v:CDB.v,at:new Date().toISOString().slice(0,10)};save();return S.spec}
+/* ---------- in-quiz this-or-that + best-fit role (career quiz screens k_vs1, k_vs2, k_sp1..7) ---------- */
+const CUTW=/^(and|then|so|from|which|while|using|often|usually|with|plus|write|keep|secure|plan|run|track|report|manage|build|help|make|work|find|decide|test|answer|set|pitch|design|create|edit|review|train|teach|coach|care|sell|negotiate|measure|analyze|study|turn|lead|handle|coordinate|organize|check|prepare|draft|file|support|monitor|respond|treat|fix|install|inspect|repair|explain|advise|research|recommend|raise|buy|launch|schedule|book|talk|meet|visit|travel|pick|get|give|take|tell|show|move|spend|bring|update|maintain|ship|grow|reach|close|prove|follow|lay|draw)\b/;
+function shortSum(s){let t=String(s||"").split(/(?<=[.!?])\s/)[0].replace(/[.!?]$/,"");const c=t.split(/[:;]\s/);if(c.length>1&&c[0].length>=30)t=c[0];
+  if(t.length<=120)return t;let d=0;for(let i=0;i<t.length;i++){const ch=t[i];if(ch==="(")d++;else if(ch===")")d--;else if(d===0&&i>=40&&t.startsWith(", ",i)&&CUTW.test(t.slice(i+2)))return t.slice(0,i)}return t}
+const memo1=(fn,X=/^(vs1|vs2|k_sp\d)$/)=>{let k=null,v;return a=>{const key=JSON.stringify(a,(x,y)=>X.test(x)?undefined:y)+(CDB?1:0)+JSON.stringify((S.profile||{}).resumeText||"").length;if(key!==k){v=fn(a);k=key}return v}};
+function cdbHave(){return cdbHave.s||(cdbHave.s=CDB?new Set(CDB.profiles.map(p=>p.f)):null)}
+function cdbReady(){if(CDB&&CE())return true;if(!CDB_ERR)cdbLoad().then(()=>{if(/^q-/.test(route()))render()},()=>{});return false}
+/* top fields from everything answered before the this-or-that pages */
+const vsFields=memo1(a=>{if(!cdbReady()||isTrack(a))return [];const w=flatPairs(a);delete w.vs1;delete w.vs2;const H=cdbHave();
+  const M=careerResult(w).filter(x=>H.has(x.d.id)),out=M.slice(0,3);if(M[3]&&M[2].pct-M[3].pct<=4)out.push(M[3]);return out.map(x=>x.d.id)});
+/* six this-or-that pairs, each a real specialization from one top field against one from another */
+const vsPairs=memo1(a=>{const F=vsFields(a);if(F.length<2)return [];const st=CE().studentFromAnswers(flatPairs(a)),Q={};
+  F.forEach(f=>Q[f]=CE().rank(CDB,CE().start(CDB,[],st,{fields:[f],noScreen:true})).map(x=>x.p));
+  const M=F.length>=4?[[0,1],[2,3],[0,2],[1,3],[0,3],[1,2]]:F.length===3?[[0,1],[0,2],[1,2],[0,1],[0,2],[1,2]]:[[0,1],[0,1],[0,1],[0,1],[0,1],[0,1]],used={};
+  const take=f=>{const L=Q[f];const i=(used[f]=(used[f]||0)+1)-1;return L[i%L.length]};
+  return M.map(([x,y],i)=>{const A=take(F[x]),B=take(F[y]);return ["x"+(i+1),A.id,shortSum(A.sum),B.id,shortSum(B.sum)]}).filter(p=>p[1]!==p[3])});
+function vsPicks(w){return [...Object.values(w.vs1||{}),...Object.values(w.vs2||{})].filter(v=>typeof v==="string")}
+function vsBonus(w,f){return vsPicks(w).filter(id=>id.split(".")[0]===f).length*3}
+/* the specialization questions run inside the field that comes out on top after the this-or-that pages */
+const spBase=memo1(a=>{if(!vsFields(a).length)return null;const w=flatPairs(a),fs=careerResult(w).map(x=>({id:x.d.id,pct:x.pct})),H=cdbHave(),top=fs.find(x=>H.has(x.id));if(!top)return null;
+  const pre={};vsPicks(w).forEach(id=>{const p=CDB.profiles.find(x=>x.id===id);if(p&&p.f===top.id)pre[id]={v:(pre[id]?pre[id].v:0)+1.5,l:shortSum(p.sum)}});
+  return {field:top.id,fs,student:CE().studentFromAnswers(w),pre}},/^k_sp\d$/);
+const spSplit=v=>{const i=String(v).lastIndexOf("|");return [String(v).slice(0,i),String(v).slice(i+1)||null]};
+function spAt(a,n){const b=spBase(a);if(!b)return {};const st=CE().start(CDB,b.fs,b.student,{fields:[b.field],noScreen:true,pre:b.pre});
+  for(let i=1;i<=n;i++){const q=CE().next(CDB,st);if(!q)return {st};if(i===n)return {st,q};const v=a["k_sp"+i];if(v==null)return {st};const[qid,cid]=spSplit(v);if(qid!==q.id)return {st};CE().answer(st,qid,cid)}
+  return {st}}
+function spOpts(a,n){const q=spAt(a,n).q;if(!q)return [];const v=a["k_sp"+n];if(v!=null&&spSplit(v)[0]!==q.id)delete a["k_sp"+n];return [...q.ch.map(c=>({v:q.id+"|"+c.id,l:c.l})),{v:q.id+"|",l:"Not sure"}]}
+/* final state after the quiz, saved as S.spec so the best-fit role page works */
+function spFinal(a){const b=spBase(a);if(!b)return null;const st=CE().start(CDB,b.fs,b.student,{fields:[b.field],noScreen:true,pre:b.pre});
+  for(let i=1;i<=7;i++){const q=CE().next(CDB,st),v=a["k_sp"+i];if(!q||v==null)break;const[qid,cid]=spSplit(v);if(qid!==q.id)break;CE().answer(st,qid,cid)}
+  return st.asked.length?st:null}
+function bestRole(){const sp=S.spec;if(!sp||!sp.quiz||!sp.st||!CE())return"";if(!CDB){if(!CDB_ERR)cdbLoad().then(()=>{if(route()==="r-career")render()},()=>{});return""}
+  let r;try{r=CE().result(CDB,sp.st)}catch(e){return""}const p=r&&r.primary&&r.primary.p;if(!p)return"";
+  return `<a class="crs-role" href="#spec-r"><span aria-hidden="true">✦</span><span>Your best-fit role: <b>${esc(p.name)}</b>${p.title?` <small>(${esc(p.title)})</small>`:""}</span><i>→</i></a>`}
+function specNew(only){const a=S.answers.career||{},st=CE().start(CDB,specFieldsFor(),CE().studentFromAnswers(flatPairs(a)),only?{fields:[only],noScreen:true}:{noScreen:true});S.spec={st,only:only||null,v:CDB.v,at:new Date().toISOString().slice(0,10)};save();return S.spec}
 function specCur(only){let sp=S.spec;if(!sp||!sp.st||(only&&sp.only!==only)||(!only&&sp.only))sp=specNew(only);
   // drop answers to questions that no longer exist after a data update
   const Q=new Set(CDB.questions.map(q=>q.id)),P=new Set(CDB.profiles.map(p=>p.id));if(sp.st.asked.some(q=>!Q.has(q)&&q!==CE().SCREEN_ID)||sp.st.cands.some(c=>!P.has(c))){sp=specNew(sp.only)}return sp}
@@ -4499,6 +4546,7 @@ Object.assign(ACT,{
   spans:el=>{const sp=S.spec;if(!sp||!sp.st)return go("spec");CE().answer(sp.st,el.dataset.q,el.dataset.v||null);save();go(sp.only?"spec-"+sp.only:"spec")},
   spback:()=>{const sp=S.spec;if(sp&&sp.st&&sp.st.asked.length){CE().undo(sp.st);save();render()}else go("r-career")},
   spexit:()=>go("r-career"),
+  navback:()=>{let h=NAV.stack.pop();while(h!=null&&(/^#q-/.test(h)||h===location.hash))h=NAV.stack.pop();if(h!=null){NAV.skip=true;location.hash=h}else go("home")},
   spredo:()=>{const o=S.spec&&S.spec.only;S.spec=null;save();go(o?"spec-"+o:"spec")},
   spretry:()=>{CDB_ERR=false;render()},
 });

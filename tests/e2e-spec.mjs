@@ -1,6 +1,6 @@
 // End-to-end check of the specialization flow in a real browser (Chromium via Playwright).
 // Run: node tests/e2e-spec.mjs [field ...]     (needs data/careers-index.json; serves the repo on a local port)
-// For each sample: open a dev-preview career result with that field on top, take the "Narrow it down" link,
+// For each sample: open a dev-preview career result with that field on top, open the specialization flow,
 // answer every question (first choice, or skip on odd steps), land on results, open the best-fit profile.
 import http from "node:http";
 import fs from "node:fs";
@@ -26,24 +26,19 @@ for (const field of samples) {
   for (const width of [390, 1280]) {
     const pg = await browser.newPage({ viewport: { width, height: 900 } });
     const errs = [];
-    let screened = false;
     pg.on("pageerror", e => errs.push(e.message));
     await pg.route("**/supabase.min.js", r => r.abort());
     await pg.route("**/sw.js", r => r.abort());
     const step = async (what, fn) => { try { await fn(); } catch (e) { fails++; console.log(`FAIL ${field} @${width}: ${what}: ${e.message.split("\n")[0]}`); throw e; } };
     try {
       await step("open result", () => pg.goto(`http://localhost:${port}/?devmode=on&skipQuiz=true&quiz=career&field=${field}#r-career`));
-      await step("CTA visible", () => pg.locator(".sp-cta").first().waitFor({ timeout: 8000 }));
-      await pg.locator(".sp-cta").first().click();
-      // With more than one field on top, the first question is the field screen: one choice per field in play.
-      await step("field screen first", async () => {
+      await pg.waitForTimeout(400);
+      await pg.evaluate(() => { location.hash = "spec"; });
+      // The "which field" opener is gone: the first question is always a real specialization question.
+      await step("no field screen", async () => {
         await pg.locator(".spq .tile").first().waitFor({ timeout: 8000 });
-        // Count fields from the session itself: some field titles contain commas ("Firefighting, EMT & police").
         const qid = await pg.locator(".spq").getAttribute("data-q");
-        const nf = await pg.evaluate(() => S.spec.st.fields.length + (S.spec.st.adj || []).length), tiles = await pg.locator(".spq .tile").count();
-        if (nf > 1 && (qid !== "screen.fields" || tiles < nf)) throw new Error(`first question ${qid}, ${tiles} choices for ${nf} fields`);
-        if (nf === 1 && qid === "screen.fields") throw new Error("screen shown with one field");
-        screened = qid === "screen.fields";
+        if (qid === "screen.fields") throw new Error("field screen still shown");
       });
       let n = 0;
       while (n < 13) {
@@ -70,7 +65,7 @@ for (const field of samples) {
       // back to results, then back button through the quiz
       await pg.goBack(); await pg.locator(".spr").waitFor({ timeout: 8000 });
       await step("no page errors", async () => { if (errs.length) throw new Error(errs.join(" | ")); });
-      console.log(`ok   ${field} @${width}: ${n} questions${screened ? " (field screen first)" : ""} -> "${name.trim()}" (${conf}), ${why} reasons, ${rows} ranked, ${boxes} profile sections`);
+      console.log(`ok   ${field} @${width}: ${n} questions -> "${name.trim()}" (${conf}), ${why} reasons, ${rows} ranked, ${boxes} profile sections`);
     } catch { /* already reported */ }
     await pg.close();
   }

@@ -86,6 +86,7 @@
   // choice moves every profile in that field by the same amount, so it never reorders profiles inside a field.
   const SCREEN_ID = "screen.fields", SCREEN_EFFECT = 2;
   function screenQ(index, st) {
+    if (st.noScreen) return null;
     const fs = (st.fields || []).concat(st.adj || []).filter(f => index.fields[f]);
     if (fs.length < 2) return null;
     return { id: SCREEN_ID, f: null, stage: "screen", p: "Which of these sounds closest to the work you want?",
@@ -128,7 +129,12 @@
     }
     const all = fields.concat(adj.map(x => x.f));
     const cands = index.profiles.filter(p => all.includes(p.f)).map(p => p.id).sort();
-    return { v: 1, fields, adj: adj.map(x => x.f), cands, fieldPrior: fp, student: student || studentFromAnswers({}), asked: [], answers: {} };
+    const st = { v: 1, fields, adj: adj.map(x => x.f), cands, fieldPrior: fp, student: student || studentFromAnswers({}), asked: [], answers: {} };
+    // noScreen: skip the "which field" opener (the app asks its own this-or-that questions instead).
+    // pre: {profileId: {v, l}} head starts from those this-or-that picks.
+    if (opts.noScreen) st.noScreen = true;
+    if (opts.pre) st.pre = opts.pre;
+    return st;
   }
 
   /* ---------- 3. scoring ---------- */
@@ -150,6 +156,8 @@
       const hit = avoidHit(a, p);
       if (hit) parts.push({ kind: "avoid", v: -W.avoid * hit.w, label: hit.label });
     });
+    const pre = st.pre && st.pre[p.id];
+    if (pre) parts.push({ kind: "pick", v: pre.v, label: `You picked “${pre.l}”` });
     st.asked.forEach(qid => {
       const c = st.answers[qid];
       if (c == null) return;
