@@ -38,8 +38,9 @@ for (const field of samples) {
       // With more than one field on top, the first question is the field screen: one choice per field in play.
       await step("field screen first", async () => {
         await pg.locator(".spq .tile").first().waitFor({ timeout: 8000 });
-        const qid = await pg.locator(".spq").getAttribute("data-q"), sec = await pg.locator(".sp-sec").textContent();
-        const nf = sec.split("·")[1].split(",").length, tiles = await pg.locator(".spq .tile").count();
+        // Count fields from the session itself: some field titles contain commas ("Firefighting, EMT & police").
+        const qid = await pg.locator(".spq").getAttribute("data-q");
+        const nf = await pg.evaluate(() => S.spec.st.fields.length + (S.spec.st.adj || []).length), tiles = await pg.locator(".spq .tile").count();
         if (nf > 1 && (qid !== "screen.fields" || tiles < nf)) throw new Error(`first question ${qid}, ${tiles} choices for ${nf} fields`);
         if (nf === 1 && qid === "screen.fields") throw new Error("screen shown with one field");
         screened = qid === "screen.fields";

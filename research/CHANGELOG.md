@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-12-06 (research complete)
+- Research batches 2 to 10: all 63 app fields and 9 new career families researched and fact-checked
+  (72 files, 493 specializations, 430 questions, 2,273 source URLs).
+- Career quiz: multi-field sessions now open with a field screen. It doesn't count toward the question limit
+  or the minimum answers, and it can be skipped. See PLAN.md, "Cross-field differentiation".
+- Build: reads every DIRS.push block in index.html (it had read only the first, so the tracker filed 39 app
+  fields under new families and new families couldn't name those fields as adjacent).
+- Build: shared titles are weighted instead of dropped, so a posting titled like a common role still
+  matches (fixed the brand fixture reading as visual design).
+- Data fixes where a specialization could never be the top match: realestate.asset_management,
+  fundraise.planned_giving, insure.cat_modeling, wealth.trust_administration (one separating choice each).
+- research.competitive_intelligence merged into strategy.market_intelligence (same job in two files).
+
 ## 2026-12-06
 - Readiness quiz, specific internship path: reads job postings (pasted, or Greenhouse/Lever/Ashby links),
   classifies the role from its duties against the research profiles (Product Marketing is no longer read as
