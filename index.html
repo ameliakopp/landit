@@ -1749,7 +1749,9 @@ main.ns .hb .ns-you{margin:10px 0 0!important}
 .hb-r span{font-weight:600;color:var(--mute);font-size:17px}
 .hb-bar{height:14px;border-radius:999px;background:rgba(13,14,20,.08);margin:20px 0 0;overflow:hidden}
 .hb-bar i{display:block;height:100%;border-radius:999px;background:var(--blue)}
-.hb .ns-tag{margin-top:16px}
+.hb-rc{display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+.hb .ns-tag{margin:0}
+@media (max-width:600px){.hb-rc{align-items:flex-start;width:100%}}
 .rs-rings{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:8px}
 .rs-r{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
 .rs-r svg{width:min(100%,128px);height:auto}
@@ -3965,9 +3967,8 @@ function areaActs(k,R){return areaPairs(k,S.answers.arch||{},S.profile||{}).pair
 function board(name,all,areas,demo,plan,bud){const now=demo?new Date("2026-11-24T12:00:00"):new Date(),day=now.toLocaleDateString("en-US",{weekday:"long"}),date=now.toLocaleDateString("en-US",{day:"numeric",month:"long"});
   if(!demo)return `${S.path&&PATHS[S.path]?`<a class="ppl-a pth-sug pth-dash" href="#path-${S.path}"><span class="ppl-i">${PATHS[S.path].em}</span><b>Your ${PATHS[S.path].t.toLowerCase()} plan</b><i>→</i></a>`:""}
     <section class="hb"><div class="hb-top"><div class="hb-l"><h1 class="hb-h">Hi ${esc(((S.profile||{}).first||(S.profile||{}).name||"there").split(" ")[0])}</h1><p class="ns-you">${YOU_ARE[readyBand(all)]}</p></div>
-      <div class="hb-r"><b class="hb-n">${all}<small>%</small></b><span>hirable</span></div></div>
-      <div class="hb-bar" role="progressbar" aria-valuenow="${all}" aria-valuemin="0" aria-valuemax="100" aria-label="Hirable score"><i style="width:${all}%"></i></div>
-      ${roleTag()}</section>
+      <div class="hb-rc">${roleTag()}<div class="hb-r"><b class="hb-n">${all}<small>%</small></b><span>hirable</span></div></div></div>
+      <div class="hb-bar" role="progressbar" aria-valuenow="${all}" aria-valuemin="0" aria-valuemax="100" aria-label="Hirable score"><i style="width:${all}%"></i></div></section>
     <div class="ns-mid ns-plan">${plan?planBlock(plan):""}</div>
     <div class="ns-right ns-areas">${resultSummary(all,areas)}</div>`;
   return `<div class="ns-left"><p class="ns-d"><b>${day}</b><span>${date}</span></p>
