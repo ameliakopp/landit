@@ -203,8 +203,30 @@ async function run(type, width) {
   }
   if (width === 1280) await pg.screenshot({ path: path.join(root, `tests/out/journey-${type}-results.png`), fullPage: false });
   if (width === 390) await share(pg, type, errs);
+  if (width === 390) await checkin(pg, type);
   check(!errs.length, `${tag}: no page errors${errs.length ? " (" + errs.slice(0, 3).join(" | ") + ")" : ""}`);
   await pg.close();
+}
+
+// the 2-week check-in: a meme, X closes it without re-rendering the page, Retake starts the whole hirable quiz
+async function checkin(pg, type) {
+  const tag = `${type} check-in`;
+  await pg.evaluate(() => { const old = "2026-01-01"; if (S.results.arch) S.results.arch.at = old; if (S.results.career) S.results.career.at = old; S.checkins = []; delete S.checkinSkip; UI.ciOff = 0; save(); go("me"); render(); });
+  await pg.locator(".ci-pop").waitFor({ timeout: 4000 }).catch(() => {});
+  const h = await pg.locator("#ci-h").textContent().catch(() => "");
+  check(h === "Ready to re-calibrate your score?" && await pg.locator(".ci-pop .chip").count() === 0, `${tag}: just the meme and one question ("${h}")`);
+  if (type === "B") await pg.screenshot({ path: path.join(root, "tests/out/checkin.png") });
+  await pg.evaluate(() => { document.querySelector("main").__keep = 1; });
+  await pg.locator(".ci-x").click(); await pg.waitForTimeout(400);
+  check(await pg.locator(".ci-pop").count() === 0 && await pg.evaluate(() => document.querySelector("main").__keep === 1), `${tag}: X closes it without redrawing the page`);
+  const tab = pg.locator(".rt-b:not(.on)").first();
+  if (await tab.count()) { await tab.click(); await pg.waitForTimeout(200);
+    check(await pg.evaluate(() => document.querySelector("main").__keep === 1 && !!document.querySelector(".rt-b.on")), `${tag}: report tabs switch without redrawing the page`); }
+  await pg.evaluate(() => { delete S.checkinSkip; UI.ciOff = 0; render(); });
+  await pg.locator('[data-act="cigo"]').click();
+  await pg.waitForTimeout(400);
+  const st = await pg.evaluate(() => ({ h: location.hash, a: S.draft.arch && S.draft.arch.a, n: S.checkins.length }));
+  check(st.h === "#q-arch" && st.n === 1 && !st.a._j && !st.a._short, `${tag}: Retake starts the full hirable quiz (${st.h})`);
 }
 
 // the Share button on the results, the share sheet, and the invite link opened by a friend in another browser

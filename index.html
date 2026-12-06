@@ -2183,6 +2183,9 @@ main.screen.pf2 .pf-id *{text-align:left!important;margin-left:0!important}
 .ci-pop .chips{display:flex;flex-wrap:wrap;gap:8px}
 .ci-pop .chip{border:1px solid rgba(13,14,20,.14);background:#fff;border-radius:999px!important;padding:10px 18px;font-size:15px}
 .ci-pop .chip[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+.ci-pop.out{opacity:0;transition:opacity .2s}
+.ci-fig{margin:0 0 18px}.ci-fig img{display:block;width:100%;max-height:46vh;object-fit:cover;object-position:50% 30%;border-radius:12px}
+.ci-meme h2{padding-right:0!important}
 .ci-acts{display:flex;align-items:center;gap:18px;margin-top:24px}
 .ci-acts .btn{width:auto!important;padding:14px 26px!important}
 .ci-acts .btn:disabled{background:#E6E7EB!important;color:rgba(13,14,20,.4)!important;-webkit-text-fill-color:rgba(13,14,20,.4)!important;box-shadow:none!important;transform:none!important}
@@ -4420,13 +4423,14 @@ function rolesBlock(M,w){const R=rolesFor(M,w),code=hollandCode(studentRia(w));i
 function checkinDue(){const at=[(S.results.arch||{}).at,(S.results.career||{}).at].filter(Boolean).sort()[0];if(!at)return false;
   if(DEV_ON&&DEV_Q.get("checkin")==="1")return true;const last=(S.checkins||[]).slice(-1)[0],ref=[at,last&&last.at,S.checkinSkip].filter(Boolean).sort().pop(),days=(new Date(TODAY)-new Date(ref))/DAY;
   return days>=14}
-function checkinBlock(){if(!checkinDue())return"";const c=UI.ci||(UI.ci={}),rc=S.results.career,t=(S.profile||{}).target&&DIRS.find(d=>d.id===S.profile.target)||rc&&DIRS.find(d=>d.id===rc.top[0].id),f=t?t.t.toLowerCase():"your target";
-  const q=(k,l,opts)=>`<div class="ci-q"><p>${l}</p><div class="chips">${opts.map(([v,n])=>`<button class="chip" data-act="ci" data-k="${k}" data-v="${v}" aria-pressed="${c[k]===v}">${n}</button>`).join("")}</div></div>`;
-  return `<div class="ci-pop" role="dialog" aria-modal="true" aria-labelledby="ci-h"><div class="ci-bg" data-act="ciskip"></div><section class="checkin"><button class="ci-x" data-act="ciskip" aria-label="Close">×</button><p class="ci-k">Every 2 weeks · 30 seconds</p><h2 id="ci-h">Recalibrate your hirability score</h2><p class="ci-sub">A lot can change in two weeks. Answer two quick questions to keep your score accurate.</p>
-    ${q("applied","How many applications have you sent?",[["0","None"],["1","1–5"],["6","6–20"],["20","20+"]])}
-    ${c.applied&&c.applied!=="0"?q("heard","Heard back?",[["no","Not yet"],["interview","Got an interview"],["offer","Got an offer"]]):""}
-    ${q("fit",`Does ${esc(f)} still feel right?`,[["yes","Yes"],["unsure","Not sure"],["no","No"]])}
-    <div class="ci-acts"><button class="btn" data-act="cisave" ${c.applied&&c.fit?"":"disabled"}>Update my score</button><button class="txt" data-act="ciskip">Not now</button></div></section></div>`}
+/* swap one section in place: a full render replays every entrance animation and the page shakes */
+function swapIn(sel,html){const o=document.querySelector(sel),t=document.createElement("div");t.innerHTML=html;const n=t.firstElementChild;if(!o||!n)return render();n.classList.add("still");o.replaceWith(n)}
+function planSwap(){const R=archR0();if(!R||location.hash!=="#me")return render();swapIn("#plan",areaSys(areaModel(R)))}
+function checkinBlock(){if(UI.ciOff||!checkinDue())return"";
+  return `<div class="ci-pop" role="dialog" aria-modal="true" aria-labelledby="ci-h"><div class="ci-bg" data-act="ciskip"></div><section class="checkin ci-meme"><button class="ci-x" data-act="ciskip" aria-label="Close">×</button>
+    <figure class="ci-fig"><img src="img/q/recal.jpg" alt="A man in a suit at his desk, staring straight at you" onerror="this.parentNode&&this.parentNode.remove()"></figure>
+    <h2 id="ci-h">Ready to re-calibrate your score?</h2><p class="ci-sub">A lot can change in 2 weeks. Retake the quiz.</p>
+    <div class="ci-acts"><button class="btn" data-act="cigo">Retake the quiz</button><button class="txt" data-act="ciskip">Not now</button></div></section></div>`}
 const TRAIT={lead:["leading",["org","closer","people","talking"]],support:["supporting the team",["help","trusted","people"]],ideas:["coming up with ideas",["creative","make","blank","design"]],execute:["execution",["doer","org","plan"]],bigpic:["big-picture thinking",["biz","voice","strategy","fig"]],detail:["attention to detail",["numbers","depth","clear","fig"]],plan:["planning ahead",["plan","org"]],improv:["thinking on your feet",["improv","fast"]],people:["working with people",["people","talking"]],alone:["working on your own",["alone","depth"]]};
 const HOURS={fashion:2,film:3,music:3,sports:3,hosp:3,nursing:3,teaching:2,realestate:2,arch:3,cyber:2,labsci:1,socwork:2,fundraise:2,construct:2,firstresp:3,military:3,beauty:2,fitness:2,aviation:3,wealth:2,insure:1,bank:1,elec:2,auto:1,plumb:2,hvac:2,finance:3,consult:3,legal:3,legis:3,campaign:3,polcomms:3,events:3,vc:2,pm:2,social:2,journal:2,policy:2,sales:2,ops:2,strategy:2,creator:2,comms:2,health:2,advocacy:2,polling:2,intl:2,hardware:2,ai:2,accounting:2,swe:1,data:1,brand:1,partner:1,ux:1,research:1,people:1,recruit:1,visual:1,program:1,edu:1,sustain:1,supply:1};
 Object.assign(HOURS,{itsupport:2,civileng:2,manufact:2,agri:2,vet:3,geo:2,planning:1,museum:1,translate:2});
@@ -4701,7 +4705,10 @@ const ACT={
   ci:el=>{(UI.ci||(UI.ci={}))[el.dataset.k]=el.dataset.v;if(el.dataset.k==="applied"&&el.dataset.v==="0")delete UI.ci.heard;
     const box=document.querySelector(".ci-pop .checkin"),t=document.createElement("div");t.innerHTML=checkinBlock();const nb=t.querySelector(".checkin");
     if(box&&nb)box.innerHTML=nb.innerHTML;else render()},
-  ciskip:()=>{S.checkinSkip=TODAY;save();render()},
+  ciskip:()=>{S.checkinSkip=TODAY;UI.ciOff=1;save();const el=document.querySelector(".ci-pop");if(!el)return render();el.classList.add("out");setTimeout(()=>el.remove(),200)},
+  cigo:()=>{const ra=S.results.arch,rc=S.results.career,o=S.answers.arch||{};(S.checkins||(S.checkins=[])).push({at:TODAY,retake:1,score:ra?ra.score:null,quizAt:(ra||rc||{}).at||null});
+    if(o._from==="career"&&rc&&rc.pick){handoffArch(rc.pick);const a=S.draft.arch.a;delete a._j;delete a._short;const qs=QUIZ.arch.qs;let i=0;while(i<qs.length&&qs[i].when&&!qs[i].when(a))i++;S.draft.arch.i=i;save();go("q-arch")}
+    else{S.draft.arch={i:0,a:{},stack:[]};startQuiz("arch")}},
   cisave:()=>{const c=UI.ci||{},rc=S.results.career,ra=S.results.arch;(S.checkins||(S.checkins=[])).push({at:TODAY,...c,target:(S.profile||{}).target||null,match:rc?rc.top.slice(0,3).map(x=>x.id):null,score:ra?ra.score:null,quizAt:(ra||rc||{}).at||null});
     UI.ci={};save();toast("Thanks! That helps Hirable get smarter.");render()},
   mxadd:()=>{const M=mxInit();M.opts.push("");save();render()},
@@ -4721,9 +4728,9 @@ const ACT={
   edit:()=>{UI.edit=true;render()},
   mic:el=>{const id=el.dataset.for;if(UI.mic&&UI.mic.id===id){micStop();render()}else micStart(id)},
   edit2:()=>{UI.edit=!UI.edit;render()},
-  tick:el=>{const d=S.stepsDone||(S.stepsDone={}),k=el.dataset.k,ak=k.split(":")[0];d[k]=!d[k];if(d[k]){(S.dayLog||(S.dayLog={}))[TODAY]=1;UI.hop=1;const R=archR0(),n=R?areaActs(ak,R).length:0,dd=DIMS.find(x=>x.k===ak);if(n&&dd)fxPill(`+${Math.round((100-R.dims[ak])/n)} ${dimName(dd,S.answers.arch)}`)}UI.openArea=ak;save();render()},
-  aqsel:el=>{UI.openArea=el.dataset.k;render();if(el.classList.contains("aq-next")){const q=$(".aq");if(q)q.scrollIntoView({block:"start",behavior:"smooth"})}},
-  rtab:el=>{UI.rtab=el.dataset.k;render()},
+  tick:el=>{const d=S.stepsDone||(S.stepsDone={}),k=el.dataset.k,ak=k.split(":")[0];d[k]=!d[k];if(d[k]){(S.dayLog||(S.dayLog={}))[TODAY]=1;UI.hop=1;const R=archR0(),n=R?areaActs(ak,R).length:0,dd=DIMS.find(x=>x.k===ak);if(n&&dd)fxPill(`+${Math.round((100-R.dims[ak])/n)} ${dimName(dd,S.answers.arch)}`)}UI.openArea=ak;save();planSwap()},
+  aqsel:el=>{UI.openArea=el.dataset.k;planSwap();if(el.classList.contains("aq-next")){const q=$(".aq");if(q)q.scrollIntoView({block:"start",behavior:"smooth"})}},
+  rtab:el=>{UI.rtab=el.dataset.k;swapIn(".rtabs",reportTabs())},
   logout:async()=>{if(sb)await sb.auth.signOut();AUTH.user=null;S=fresh();save();go("home")},
   help:()=>{UI.help={};render()},helpx:(el,e)=>{if(el.classList.contains("modal-bg")&&e.target!==el)return;UI.help=null;render()},
   helptype:el=>{UI.help.type=el.dataset.v;UI.help.msg=($("#help-msg")||{}).value||"";render()},helpsend:()=>helpSend(),
