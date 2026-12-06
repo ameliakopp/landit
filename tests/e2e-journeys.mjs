@@ -220,8 +220,13 @@ async function plan(pg, type) {
     tall: [...document.querySelectorAll(".plc-ck span")].filter(x => x.getClientRects()[0] && x.getBoundingClientRect().height > 2 * parseFloat(getComputedStyle(x).lineHeight) + 2).length,
     dis: [...document.querySelectorAll(".plc-re")].map(b => b.disabled), hd: document.querySelector("#plan .sech").textContent }));
   check(info.cols === 4 && info.rings === 4 && !info.junk && !info.tall, `${tag}: 4 columns, one score each, tasks ≤2 lines (${JSON.stringify(info)})`);
-  await pg.locator("#plan").scrollIntoViewIfNeeded(); await pg.screenshot({ path: path.join(root, "tests/out/plan-390.png") });
   await pg.setViewportSize({ width: 1280, height: 900 }); await pg.locator("#plan").scrollIntoViewIfNeeded(); await pg.screenshot({ path: path.join(root, "tests/out/plan-1280.png") });
+  await pg.setViewportSize({ width: 390, height: 900 });
+  const rows = await pg.evaluate(() => [...document.querySelectorAll(".plc")].map(c => Math.round(c.getBoundingClientRect().height)));
+  check(rows.every(h => h < 80) && await pg.locator(".plc-ck:visible").count() === 0, `${tag}: phone shows 4 short rows, lists closed (${rows})`);
+  await pg.locator("#plan").scrollIntoViewIfNeeded(); await pg.screenshot({ path: path.join(root, "tests/out/plan-390-closed.png") });
+  await pg.evaluate(() => document.querySelectorAll(".plc-tg").forEach(b => { if (getComputedStyle(b).display !== "none" && b.getAttribute("aria-expanded") !== "true") b.click(); }));
+  await pg.screenshot({ path: path.join(root, "tests/out/plan-390-open.png") });
   const k = await pg.evaluate(() => [...document.querySelectorAll(".plc")].find(c => c.querySelector(".plc-ck")).dataset.k);
   const col = pg.locator(`.plc[data-k="${k}"]`);
   check(await col.locator(".plc-re").isDisabled(), `${tag}: Recalibrate greyed out until the list is done`);
@@ -249,6 +254,7 @@ async function plan(pg, type) {
     await go.click(); await pg.waitForTimeout(400);
   }
   await pg.waitForTimeout(800);
+  await pg.evaluate(() => document.querySelectorAll(".plc-tg").forEach(b => { if (getComputedStyle(b).display !== "none" && b.getAttribute("aria-expanded") !== "true") b.click(); }));
   const after = await pg.evaluate(k => ({ h: location.hash, v: Math.round(readiness(S.answers.arch).dims[k]), badge: (document.querySelector(".plc-d") || {}).textContent || "", left: [...document.querySelectorAll(`.plc[data-k="${k}"] .plc-ck`)].filter(b => b.getAttribute("aria-pressed") === "true").length }), k);
   const REC = await pg.evaluate(k => REC[k], k), off = [...pids].filter(x => !REC.includes(x));
   check(!off.length && pids.size > 0, `${tag}: re-asked only ${k} questions (${[...pids].join(", ")})`);

@@ -395,6 +395,25 @@ a.door{text-decoration:none}
 .jres-in{max-width:520px;width:100%;text-align:left}.jres-in .t1{margin:18px 0 8px}.jres-in .stack{margin-top:26px}
 .qp-n b{font-weight:700;color:var(--ink)}
 button.door{font:inherit;cursor:pointer}
+/* role pill: one short line, never wraps */
+.hb-rc .ns-tag{display:inline-flex!important;align-items:center;gap:6px;max-width:100%;padding:6px 12px!important;font-size:13px!important;line-height:1.2!important;white-space:nowrap;border-radius:999px!important}
+.hb-rc .ns-tag .ns-tt{overflow:hidden;text-overflow:ellipsis;min-width:0}.hb-rc .ns-tag b{flex:none;font-size:12px!important}
+.hb-rc{min-width:0}
+.plc-tg{display:none}
+@media(max-width:899px){
+  .pl4{display:flex!important;flex-direction:column;overflow:visible!important;margin:12px 0 0!important;padding:0!important;gap:8px!important}
+  .plc{flex:none!important;padding:10px 14px!important;border-radius:14px!important}
+  .plc-top{flex-direction:row!important;gap:12px!important;padding:0!important;border:0!important;text-align:left!important}
+  .plc-top svg{width:46px!important;height:46px!important;flex:none}.plc-top svg text{font-size:30px!important}
+  .plc-top b{flex:1;font-size:16px!important}
+  .plc-tg{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:50%;border:1.5px solid rgba(13,14,20,.15);background:#fff;font:600 22px/1 Inter,system-ui,sans-serif;color:var(--ink);cursor:pointer;transition:transform .2s}
+  .plc.open .plc-tg{transform:rotate(45deg)}
+  .plc-l,.plc-re{display:none!important}
+  .plc.open .plc-l{display:flex!important;margin:10px 0 10px;padding-top:8px;border-top:1px solid rgba(13,14,20,.08)}.plc.open .plc-re{display:block!important;margin-bottom:4px}
+  .plc-d{top:auto;right:52px}
+  .hb-rc .ns-tag b{display:none}
+}
+
 /* long example answers as boxes: 2 or 3 across, bigger text */
 .tiles.boxes{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
 .tiles.boxes .tile{display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:flex-start!important;gap:10px!important;min-height:132px;padding:18px 18px 20px!important;text-align:left!important;border-radius:16px!important;font-size:19px!important;line-height:1.35!important;font-weight:500!important}
@@ -4253,7 +4272,7 @@ function ringSvg(v){const R=52,C=2*Math.PI*R;return `<svg viewBox="0 0 120 120" 
 const taskT=t=>String(t).split(/:\s|\s[—–-]\s|\.\s/)[0].replace(/\.$/,"");
 function areaSys(areas){const dn=S.stepsDone||{},nT=areas.reduce((n,z)=>n+z.pairs.length,0),dT=areas.reduce((n,z)=>n+z.done,0),rc=UI.recal,jt=UI.justTicked;UI.justTicked=null;
   const col=z=>{const L=z.pairs.map(y=>y.fix),all=L.length&&L.every(f=>dn[f.key]),v=rc&&rc.k===z.k?rc.from:z.v;
-    return `<div class="plc" data-k="${z.k}"><div class="plc-top">${ringSvg(v)}<b>${esc(z.n)}</b></div>
+    const op=(UI.plOpen||{})[z.k];return `<div class="plc${op?" open":""}" data-k="${z.k}"><div class="plc-top">${ringSvg(v)}<b>${esc(z.n)}</b><button class="plc-tg" data-act="plcx" data-k="${z.k}" aria-expanded="${!!op}" aria-label="Show to-do list">+</button></div>
       <ul class="plc-l">${L.length?L.map(f=>{const d=!!dn[f.key];return `<li class="${d?"done":""}${jt===f.key&&d?" pop":""}"><button class="plc-ck" data-act="tick" data-k="${esc(f.key)}" aria-pressed="${d}"><i aria-hidden="true">${d?"✓":""}</i><span>${esc(taskT(f.t))}</span></button></li>`}).join(""):`<li class="plc-none">Nothing to fix 🎉</li>`}</ul>
       <button class="plc-re" data-act="recal" data-k="${z.k}" ${all?"":"disabled"}>Recalibrate</button></div>`};
   return `<section class="asys" id="plan"><div class="asys-hd"><h2 class="sech">Your plan <span class="pl-n">· ${dT} of ${nT} done</span></h2></div>
@@ -4310,7 +4329,7 @@ const YOU_ARE=[null,"You’re developing your foundation.","You’re building yo
 function roleTag(){const a=S.answers.arch||{},rc=S.results.career,top=rc&&rc.top&&(rc.top.find(x=>x.id===rc.pick)||rc.top[0]);let t="",pct=null;
   if(a.c_mode==="spec")t=goalLine(a);else{const d=targetDir(a)||(top&&DIRS.find(x=>x.id===top.id));let pr=null;try{pr=rc?specPick():null}catch(e){}
     if(d&&pr&&pr.p.f===d.id){t=pr.p.name;pct=specPickPct()}else if(d){t=TRADE_HEAD[d.id]||d.t;if(top&&top.id===d.id)pct=top.pct}}
-  if(!t)return"";return `<span class="ns-tag"><i aria-hidden="true">✦</i>${esc(t.charAt(0).toUpperCase()+t.slice(1))}${pct!=null?` <b>${pct}% match</b>`:""}</span>`}
+  if(!t)return"";t=t.replace(/\s*\(.*?\)\s*/g," ").trim();return `<span class="ns-tag" title="${esc(t)}"><i aria-hidden="true">✦</i><span class="ns-tt">${esc(t.charAt(0).toUpperCase()+t.slice(1))}</span>${pct!=null?` <b>${pct}% match</b>`:""}</span>`}
 /* the results overview: label, strengths, what to improve, the posting's skills, next actions. Nothing to click into. */
 function resultSummary(all,areas){const a=S.answers.arch||{},J=jobOf(a),job=postingGrid(a);
   return `<section class="rsum"><h2 class="sech ns-gl">Most recent results${J?` for ${esc(jobRole(a))} at ${esc(coName(a))}`:""}</h2>
@@ -4759,6 +4778,7 @@ const ACT={
   mic:el=>{const id=el.dataset.for;if(UI.mic&&UI.mic.id===id){micStop();render()}else micStart(id)},
   edit2:()=>{UI.edit=!UI.edit;render()},
   tick:el=>{const d=S.stepsDone||(S.stepsDone={}),k=el.dataset.k,ak=k.split(":")[0];d[k]=!d[k];if(d[k]){(S.dayLog||(S.dayLog={}))[TODAY]=1;UI.hop=1;UI.justTicked=k}UI.openArea=ak;save();planSwap()},
+  plcx:el=>{const k=el.dataset.k,o=UI.plOpen||(UI.plOpen={});o[k]=!o[k];const c=el.closest(".plc");c.classList.toggle("open",o[k]);el.setAttribute("aria-expanded",o[k])},
   recal:el=>{const k=el.dataset.k,o=S.answers.arch||{},a=JSON.parse(JSON.stringify(o));delete a._j;REC[k].forEach(x=>delete a[x]);a._recal=k;
     const qs=QUIZ.arch.qs;let i=0;while(i<qs.length&&qs[i].when&&!qs[i].when(a))i++;if(i>=qs.length)return toast("Nothing to re-ask here yet.");S.draft.arch={i,a,stack:[],seen:{}};save();go("q-arch")},
   aqsel:el=>{UI.openArea=el.dataset.k;planSwap();if(el.classList.contains("aq-next")){const q=$(".aq");if(q)q.scrollIntoView({block:"start",behavior:"smooth"})}},

@@ -155,6 +155,7 @@ async function runPath(name, width) {
   check(per.every(n => n <= 3) && per.some(n => n > 0), `${tag}: each column has 0 to 3 tasks (${per})`);
   const nFix = per.reduce((a, b) => a + b, 0);
   if (nFix) {
+    await pg.evaluate(() => document.querySelectorAll(".plc-tg").forEach(b => { if (getComputedStyle(b).display !== "none" && b.getAttribute("aria-expanded") !== "true") b.click(); }));
     const hd0 = await pg.locator("#plan .sech").textContent();
     await pg.locator(".plc-ck").first().click(); await pg.waitForTimeout(300);
     const hd1 = await pg.locator("#plan .sech").textContent();
