@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "field_id": "new-planning",
+ "field_id": "planning",
  "field_title": "Urban & regional planning",
  "family": "Planning & community development",
- "is_new_family": true,
+ "is_new_family": false,
  "adjacent_fields": [
   "policy",
   "arch",
@@ -11,13 +11,13 @@
   "realestate"
  ],
  "researched_at": "2026-12-06",
- "researcher_notes": "Split by what planners actually produce: permit decisions (current planning), adopted plans and code rewrites (long-range), regional transportation plans and models (transportation), legally required environmental documents (environmental), federal housing and community development grants (housing/CD) and business attraction deals (economic development). Planning technician, zoning analyst and historic preservation review were merged into current planning because they are the same case-review job at different levels (SF and Watsonville put preservation and counter work inside current planning). Urban design was folded into long-range. GIS planning analyst was not split out: GIS is a skill every specialty uses. Climate resilience planning appears only as an emerging trend because no search was spent to confirm distinct job demand. The existing policy.urban_planning profile is a one-card summary of this family; this file breaks it down. new-civileng.transportation (engineering design) is kept separate from transportation planning and compared in cluster c3. Pay: BLS covers SOC 19-3051 only; transportation uses O*NET 19-3099.01 (wages from a broader group, so estimated); environmental, housing/CD and economic development rely on salary databases that disagree, noted in each profile.",
+ "researcher_notes": "Split by what planners actually produce: permit decisions (current planning), adopted plans and code rewrites (long-range), regional transportation plans and models (transportation), legally required environmental documents (environmental), federal housing and community development grants (housing/CD) and business attraction deals (economic development). Planning technician, zoning analyst and historic preservation review were merged into current planning because they are the same case-review job at different levels (SF and Watsonville put preservation and counter work inside current planning). Urban design was folded into long-range. GIS planning analyst was not split out: GIS is a skill every specialty uses. Climate resilience planning appears only as an emerging trend because no search was spent to confirm distinct job demand. The existing policy.urban_planning profile is a one-card summary of this family; this file breaks it down. civileng.transportation (engineering design) is kept separate from transportation planning and compared in cluster c3. Pay: BLS covers SOC 19-3051 only; transportation uses O*NET 19-3099.01 (wages from a broader group, so estimated); environmental, housing/CD and economic development rely on salary databases that disagree, noted in each profile.",
  "specializations": [
   {
-   "parent_field": "new-planning",
+   "parent_field": "planning",
    "status": "established",
    "researched_at": "2026-12-06",
-   "id": "new-planning.current_planning",
+   "id": "planning.current_planning",
    "name": "Current planning and zoning review",
    "subcategory": "Development review and permitting",
    "summary": "You check every building or business proposal in a city against the zoning rules, answer residents' questions at the planning counter, and write the reports the planning commission votes on.",
@@ -75,12 +75,12 @@
    ],
    "progression": "Planning Technician -> Assistant Planner -> Associate Planner -> Senior Planner -> Zoning Administrator or Planning Manager -> Planning Director",
    "related": [
-    "new-planning.long_range",
-    "new-planning.environmental",
+    "planning.long_range",
+    "planning.environmental",
     "policy.urban_planning",
     "realestate.development",
     "arch.project_architect",
-    "new-civileng.land_development"
+    "civileng.land_development"
    ],
    "education": {
     "typical": "Bachelor's in urban planning, geography, urban studies, environmental studies or public policy can get you a technician or assistant planner job; a PAB-accredited master's (MUP/MCRP) is the typical route to Planner I and up.",
@@ -407,10 +407,10 @@
    ]
   },
   {
-   "parent_field": "new-planning",
+   "parent_field": "planning",
    "status": "established",
    "researched_at": "2026-12-06",
-   "id": "new-planning.long_range",
+   "id": "planning.long_range",
    "name": "Long-range and comprehensive planning",
    "subcategory": "Comprehensive plans, area plans and zoning code rewrites",
    "summary": "You help a city decide what it should look like in 20 years, running community workshops and turning what you learn into the plan and zoning rules that guide future building.",
@@ -469,9 +469,9 @@
    ],
    "progression": "Intern -> Planner I -> Associate Planner -> Senior Planner (leads a plan) -> Principal Planner or consulting project manager -> Planning Director",
    "related": [
-    "new-planning.current_planning",
-    "new-planning.transportation",
-    "new-planning.housing_community_dev",
+    "planning.current_planning",
+    "planning.transportation",
+    "planning.housing_community_dev",
     "policy.urban_planning",
     "policy.government_analyst",
     "sustain.policy"
@@ -787,10 +787,10 @@
    ]
   },
   {
-   "parent_field": "new-planning",
+   "parent_field": "planning",
    "status": "established",
    "researched_at": "2026-12-06",
-   "id": "new-planning.transportation",
+   "id": "planning.transportation",
    "name": "Transportation and transit planning",
    "subcategory": "Regional transportation plans, transit service and active transportation",
    "summary": "You figure out which roads, bus routes, rail lines and bike paths a region should fund over the next 20 years, using travel data and models and asking the public what they need.",
@@ -853,9 +853,9 @@
    ],
    "progression": "Transportation Planner I -> Planner II -> Senior Planner (leads the long-range plan or TIP) -> Principal / Planning Manager -> MPO Executive Director or transit agency planning director",
    "related": [
-    "new-civileng.transportation",
-    "new-planning.long_range",
-    "new-planning.environmental",
+    "civileng.transportation",
+    "planning.long_range",
+    "planning.environmental",
     "policy.government_analyst",
     "data.business_intelligence"
    ],
@@ -1169,10 +1169,10 @@
    ]
   },
   {
-   "parent_field": "new-planning",
+   "parent_field": "planning",
    "status": "established",
    "researched_at": "2026-12-06",
-   "id": "new-planning.environmental",
+   "id": "planning.environmental",
    "name": "Environmental planning and impact review",
    "subcategory": "CEQA/NEPA environmental review and permitting",
    "summary": "You write the environmental reviews that big projects (housing, highways, solar farms) legally need before they can be approved, explaining their effects on things like traffic, noise, wildlife and air.",
@@ -1233,9 +1233,9 @@
    ],
    "progression": "Assistant Environmental Planner -> Environmental Planner -> Project Manager (runs EIRs/EISs) -> Senior PM -> Principal or agency environmental manager",
    "related": [
-    "new-planning.current_planning",
-    "new-planning.transportation",
-    "new-civileng.environmental",
+    "planning.current_planning",
+    "planning.transportation",
+    "civileng.environmental",
     "sustain.policy",
     "sustain.programs"
    ],
@@ -1561,10 +1561,10 @@
    ]
   },
   {
-   "parent_field": "new-planning",
+   "parent_field": "planning",
    "status": "established",
    "researched_at": "2026-12-06",
-   "id": "new-planning.housing_community_dev",
+   "id": "planning.housing_community_dev",
    "name": "Housing and community development",
    "subcategory": "Affordable housing programs and federal community development grants",
    "summary": "You manage the federal and local money a city spends on affordable housing and low-income neighborhoods, picking projects, writing the required plans and making sure every dollar follows the rules.",
@@ -1624,8 +1624,8 @@
    ],
    "progression": "Specialist -> Program Manager (CDBG/HOME) -> Division Manager -> Housing or Community Development Director; or move to HUD, a housing finance agency or affordable housing developer",
    "related": [
-    "new-planning.long_range",
-    "new-planning.economic_development",
+    "planning.long_range",
+    "planning.economic_development",
     "realestate.development",
     "program.grants_management",
     "program.community_engagement",
@@ -1931,10 +1931,10 @@
    ]
   },
   {
-   "parent_field": "new-planning",
+   "parent_field": "planning",
    "status": "established",
    "researched_at": "2026-12-06",
-   "id": "new-planning.economic_development",
+   "id": "planning.economic_development",
    "name": "Economic development",
    "subcategory": "Business attraction, retention and downtown revitalization",
    "summary": "You work for a city or region to bring in new employers and help local businesses grow, by marketing available sites, putting together incentive packages and fixing up commercial districts.",
@@ -1992,8 +1992,8 @@
    ],
    "progression": "Specialist -> Project Manager -> Economic Development Manager -> Director or CEO of a regional economic development organization",
    "related": [
-    "new-planning.housing_community_dev",
-    "new-planning.long_range",
+    "planning.housing_community_dev",
+    "planning.long_range",
     "realestate.development",
     "realestate.commercial_brokerage",
     "policy.fiscal_economic",
@@ -2290,17 +2290,17 @@
  ],
  "clusters": [
   {
-   "id": "new-planning.c1",
+   "id": "planning.c1",
    "name": "Permits, plans or environmental review?",
    "members": [
-    "new-planning.current_planning",
-    "new-planning.long_range",
-    "new-planning.environmental"
+    "planning.current_planning",
+    "planning.long_range",
+    "planning.environmental"
    ],
    "common": "All three are 'city planner' jobs that deal with land use and development, use GIS and planning law, and often sit in the same department or firm.",
    "differences": [
     {
-     "id": "new-planning.current_planning",
+     "id": "planning.current_planning",
      "distinct": "Applies existing zoning rules to specific projects, case by case, on deadlines",
      "responsibilities": "Permit review, staff reports, counter questions, hearings",
      "skills": [
@@ -2315,7 +2315,7 @@
      "preferences": "Fast, short-horizon, people-facing, structured"
     },
     {
-     "id": "new-planning.long_range",
+     "id": "planning.long_range",
      "distinct": "Writes the rules and the 20-year vision before anyone applies",
      "responsibilities": "Comprehensive plans, area plans, zoning rewrites, community engagement",
      "skills": [
@@ -2330,7 +2330,7 @@
      "preferences": "Long-term, strategic, collaborative, ambiguous"
     },
     {
-     "id": "new-planning.environmental",
+     "id": "planning.environmental",
      "distinct": "Studies a project's environmental effects in legally required documents, usually as a consultant",
      "responsibilities": "CEQA/NEPA chapters, technical studies coordination, mitigation",
      "skills": [
@@ -2346,37 +2346,37 @@
     }
    ],
    "question_ids": [
-    "new-planning.q1",
-    "new-planning.q3",
-    "new-planning.q5",
-    "new-planning.q6"
+    "planning.q1",
+    "planning.q3",
+    "planning.q5",
+    "planning.q6"
    ],
    "fit_patterns": [
     {
-     "id": "new-planning.current_planning",
+     "id": "planning.current_planning",
      "pattern": "Picks the zoning check (q1a), the 30-day permit clock (q3a), the homeowner at the counter (q4a) and marking up plans (q5e)"
     },
     {
-     "id": "new-planning.long_range",
+     "id": "planning.long_range",
      "pattern": "Picks the workshops (q2a), the two-year plan (q3d) and the changed neighborhood (q6a)"
     },
     {
-     "id": "new-planning.environmental",
+     "id": "planning.environmental",
      "pattern": "Picks the environmental chapters (q1b), the 400-page report (q3b), the wetland meeting (q4d) and the clean creek (q6e)"
     }
    ]
   },
   {
-   "id": "new-planning.c2",
+   "id": "planning.c2",
    "name": "Housing money or business deals?",
    "members": [
-    "new-planning.housing_community_dev",
-    "new-planning.economic_development"
+    "planning.housing_community_dev",
+    "planning.economic_development"
    ],
    "common": "Both manage public money and incentives to change what happens in a community, often in the same 'community and economic development' department.",
    "differences": [
     {
-     "id": "new-planning.housing_community_dev",
+     "id": "planning.housing_community_dev",
      "distinct": "Spends federal and local housing money on low-income households and proves it followed the rules",
      "responsibilities": "Consolidated Plan, funding rounds, IDIS, subrecipient monitoring",
      "skills": [
@@ -2392,7 +2392,7 @@
      "preferences": "Structured by regulations, cooperative, steady"
     },
     {
-     "id": "new-planning.economic_development",
+     "id": "planning.economic_development",
      "distinct": "Competes with other places to attract and keep employers",
      "responsibilities": "Site-selection responses, business visits, incentive deals",
      "skills": [
@@ -2409,34 +2409,34 @@
     }
    ],
    "question_ids": [
-    "new-planning.q1",
-    "new-planning.q3",
-    "new-planning.q4",
-    "new-planning.q6"
+    "planning.q1",
+    "planning.q3",
+    "planning.q4",
+    "planning.q6"
    ],
    "fit_patterns": [
     {
-     "id": "new-planning.housing_community_dev",
+     "id": "planning.housing_community_dev",
      "pattern": "Picks the HOME financing (q1c), the federal grant report (q3c), the nonprofit file review (q4c) and the affordable homes (q6c)"
     },
     {
-     "id": "new-planning.economic_development",
+     "id": "planning.economic_development",
      "pattern": "Picks the tax-break pitch (q1d), the business interviews (q2d), the executive meeting (q4b) and the 300-job plant (q6d)"
     }
    ]
   },
   {
-   "id": "new-planning.c3",
+   "id": "planning.c3",
    "name": "Transportation planner or transportation engineer?",
    "members": [
-    "new-planning.transportation",
-    "new-planning.long_range",
-    "new-civileng.transportation"
+    "planning.transportation",
+    "planning.long_range",
+    "civileng.transportation"
    ],
    "common": "All three shape how people get around; students interested in transit and streets often can't tell planning from engineering.",
    "differences": [
     {
-     "id": "new-planning.transportation",
+     "id": "planning.transportation",
      "distinct": "Decides which projects a region should fund and forecasts travel, using data and models",
      "responsibilities": "Long-range transportation plan, TIP, travel model, transit service planning",
      "skills": [
@@ -2451,7 +2451,7 @@
      "preferences": "Analytical, long-term, regional scale"
     },
     {
-     "id": "new-planning.long_range",
+     "id": "planning.long_range",
      "distinct": "Plans land use and housing for a whole city, with transportation as one chapter",
      "responsibilities": "Comprehensive plans and zoning rewrites",
      "skills": [
@@ -2464,7 +2464,7 @@
      "preferences": "Broader, more engagement-heavy"
     },
     {
-     "id": "new-civileng.transportation",
+     "id": "civileng.transportation",
      "distinct": "Designs the actual roads, intersections and signals; needs an engineering degree and PE license",
      "responsibilities": "Traffic studies, roadway design plans",
      "skills": [
@@ -2479,22 +2479,22 @@
     }
    ],
    "question_ids": [
-    "new-planning.q2",
-    "new-planning.q4",
-    "new-planning.q5",
-    "new-planning.q6"
+    "planning.q2",
+    "planning.q4",
+    "planning.q5",
+    "planning.q6"
    ],
    "fit_patterns": [
     {
-     "id": "new-planning.transportation",
+     "id": "planning.transportation",
      "pattern": "Picks the travel model (q2b), the bus-route analyst (q4e), mapping boardings (q5a) and the bus network (q6b)"
     },
     {
-     "id": "new-planning.long_range",
+     "id": "planning.long_range",
      "pattern": "Picks the workshops (q2a) and the changed neighborhood (q6a) over the travel model"
     },
     {
-     "id": "new-civileng.transportation",
+     "id": "civileng.transportation",
      "pattern": "Asks to design the intersection itself rather than plan which projects get funded (see the civil engineering field)"
     }
    ]
@@ -2502,7 +2502,7 @@
  ],
  "questions": [
   {
-   "id": "new-planning.q1",
+   "id": "planning.q1",
    "stage": "refine",
    "prompt": "A developer wants to build a 120-unit apartment building on an empty lot near downtown. Which piece of the job do you grab?",
    "choices": [
@@ -2510,9 +2510,9 @@
      "id": "a",
      "label": "Check the site plan against the zoning code (height, setbacks, parking) and write the report recommending approval with conditions",
      "effects": {
-      "new-planning.current_planning": 3,
-      "new-planning.long_range": -1,
-      "new-planning.economic_development": -1
+      "planning.current_planning": 3,
+      "planning.long_range": -1,
+      "planning.economic_development": -1
      },
      "dims": {
       "structure": -1,
@@ -2526,9 +2526,9 @@
      "id": "b",
      "label": "Write the traffic, noise and creek sections of the environmental review the project legally needs",
      "effects": {
-      "new-planning.environmental": 3,
-      "new-planning.transportation": 1,
-      "new-planning.current_planning": -1
+      "planning.environmental": 3,
+      "planning.transportation": 1,
+      "planning.current_planning": -1
      },
      "dims": {
       "audience": -1
@@ -2541,9 +2541,9 @@
      "id": "c",
      "label": "Work out whether federal HOME money can make 30 of the units affordable, and what rents would be allowed",
      "effects": {
-      "new-planning.housing_community_dev": 3,
-      "new-planning.economic_development": 1,
-      "new-planning.environmental": -1
+      "planning.housing_community_dev": 3,
+      "planning.economic_development": 1,
+      "planning.environmental": -1
      },
      "motivations": [
       "social_impact"
@@ -2553,9 +2553,9 @@
      "id": "d",
      "label": "Pitch a tax break to council and line up a grocery store to fill the ground floor",
      "effects": {
-      "new-planning.economic_development": 3,
-      "new-planning.housing_community_dev": -1,
-      "new-planning.environmental": -1
+      "planning.economic_development": 3,
+      "planning.housing_community_dev": -1,
+      "planning.environmental": -1
      },
      "dims": {
       "audience": 2,
@@ -2567,10 +2567,10 @@
     }
    ],
    "differentiates": [
-    "new-planning.current_planning",
-    "new-planning.environmental",
-    "new-planning.housing_community_dev",
-    "new-planning.economic_development"
+    "planning.current_planning",
+    "planning.environmental",
+    "planning.housing_community_dev",
+    "planning.economic_development"
    ],
    "dimensions": [
     "level",
@@ -2579,15 +2579,15 @@
    "why": "Same project, four planning jobs: permit review, environmental review, housing finance and business deal-making.",
    "follow_up": {
     "b": [
-     "new-planning.q3"
+     "planning.q3"
     ],
     "d": [
-     "new-planning.q4"
+     "planning.q4"
     ]
    }
   },
   {
-   "id": "new-planning.q2",
+   "id": "planning.q2",
    "stage": "refine",
    "prompt": "Your city is writing its plan for the next 20 years. Which week of work sounds best?",
    "choices": [
@@ -2595,9 +2595,9 @@
      "id": "a",
      "label": "Run three evening workshops and sort 1,400 resident comments into what people actually want",
      "effects": {
-      "new-planning.long_range": 3,
-      "new-planning.housing_community_dev": 1,
-      "new-planning.current_planning": -1
+      "planning.long_range": 3,
+      "planning.housing_community_dev": 1,
+      "planning.current_planning": -1
      },
      "dims": {
       "collab": 2,
@@ -2611,9 +2611,9 @@
      "id": "b",
      "label": "Run the regional travel model to see how a new rail line changes commute times in 2050",
      "effects": {
-      "new-planning.transportation": 3,
-      "new-planning.long_range": 1,
-      "new-planning.economic_development": -1
+      "planning.transportation": 3,
+      "planning.long_range": 1,
+      "planning.economic_development": -1
      },
      "dims": {
       "mode": 2,
@@ -2627,9 +2627,9 @@
      "id": "c",
      "label": "Map every parcel in GIS and calculate how many homes today's zoning allows",
      "effects": {
-      "new-planning.long_range": 2,
-      "new-planning.current_planning": 1,
-      "new-planning.housing_community_dev": 1
+      "planning.long_range": 2,
+      "planning.current_planning": 1,
+      "planning.housing_community_dev": 1
      },
      "dims": {
       "mode": 1
@@ -2642,8 +2642,8 @@
      "id": "d",
      "label": "Interview 20 business owners about why they would expand here or leave",
      "effects": {
-      "new-planning.economic_development": 3,
-      "new-planning.transportation": -1
+      "planning.economic_development": 3,
+      "planning.transportation": -1
      },
      "dims": {
       "audience": 2
@@ -2654,9 +2654,9 @@
     }
    ],
    "differentiates": [
-    "new-planning.long_range",
-    "new-planning.transportation",
-    "new-planning.economic_development"
+    "planning.long_range",
+    "planning.transportation",
+    "planning.economic_development"
    ],
    "dimensions": [
     "mode",
@@ -2665,12 +2665,12 @@
    "why": "Separates engagement-heavy plan writing from modeling and from business-facing work.",
    "follow_up": {
     "a": [
-     "new-planning.q6"
+     "planning.q6"
     ]
    }
   },
   {
-   "id": "new-planning.q3",
+   "id": "planning.q3",
    "stage": "refine",
    "prompt": "Which deadline would you rather have hanging over you?",
    "choices": [
@@ -2678,8 +2678,8 @@
      "id": "a",
      "label": "State law says you must decide each permit within 30 days, and you have 15 open cases",
      "effects": {
-      "new-planning.current_planning": 3,
-      "new-planning.long_range": -2
+      "planning.current_planning": 3,
+      "planning.long_range": -2
      },
      "dims": {
       "pace": 2,
@@ -2693,8 +2693,8 @@
      "id": "b",
      "label": "A 400-page impact report due to a client Friday, and a weak chapter could get the project sued",
      "effects": {
-      "new-planning.environmental": 3,
-      "new-planning.housing_community_dev": -1
+      "planning.environmental": 3,
+      "planning.housing_community_dev": -1
      },
      "dims": {
       "pace": 1
@@ -2707,8 +2707,8 @@
      "id": "c",
      "label": "A federal report showing how every grant dollar was spent, due 90 days after the year ends",
      "effects": {
-      "new-planning.housing_community_dev": 3,
-      "new-planning.economic_development": -1
+      "planning.housing_community_dev": 3,
+      "planning.economic_development": -1
      },
      "dims": {
       "structure": -1
@@ -2721,9 +2721,9 @@
      "id": "d",
      "label": "No hard deadline: a plan that takes two years and only counts if elected officials vote it in",
      "effects": {
-      "new-planning.long_range": 2,
-      "new-planning.transportation": 2,
-      "new-planning.current_planning": -2
+      "planning.long_range": 2,
+      "planning.transportation": 2,
+      "planning.current_planning": -2
      },
      "dims": {
       "pace": -2,
@@ -2735,11 +2735,11 @@
     }
    ],
    "differentiates": [
-    "new-planning.current_planning",
-    "new-planning.environmental",
-    "new-planning.housing_community_dev",
-    "new-planning.long_range",
-    "new-planning.transportation"
+    "planning.current_planning",
+    "planning.environmental",
+    "planning.housing_community_dev",
+    "planning.long_range",
+    "planning.transportation"
    ],
    "dimensions": [
     "pace",
@@ -2748,7 +2748,7 @@
    "why": "Planning specialties run on very different clocks: permit deadlines, consultant deliverables, grant reporting and multi-year plans."
   },
   {
-   "id": "new-planning.q4",
+   "id": "planning.q4",
    "stage": "refine",
    "prompt": "Who would you most want on your calendar tomorrow?",
    "choices": [
@@ -2756,8 +2756,8 @@
      "id": "a",
      "label": "A homeowner at the counter asking if they can build a backyard cottage",
      "effects": {
-      "new-planning.current_planning": 3,
-      "new-planning.economic_development": -1
+      "planning.current_planning": 3,
+      "planning.economic_development": -1
      },
      "dims": {
       "audience": 2
@@ -2770,8 +2770,8 @@
      "id": "b",
      "label": "A company executive choosing between your county and one in another state for a new plant",
      "effects": {
-      "new-planning.economic_development": 3,
-      "new-planning.environmental": -2
+      "planning.economic_development": 3,
+      "planning.environmental": -2
      },
      "dims": {
       "competition": 2
@@ -2784,8 +2784,8 @@
      "id": "c",
      "label": "A nonprofit director, for an on-site review of the files behind their city grant",
      "effects": {
-      "new-planning.housing_community_dev": 3,
-      "new-planning.current_planning": -1
+      "planning.housing_community_dev": 3,
+      "planning.current_planning": -1
      },
      "motivations": [
       "social_impact"
@@ -2795,8 +2795,8 @@
      "id": "d",
      "label": "A biologist and a state reviewer, to settle how a project will protect a wetland",
      "effects": {
-      "new-planning.environmental": 3,
-      "new-planning.economic_development": -1
+      "planning.environmental": 3,
+      "planning.economic_development": -1
      },
      "dims": {
       "audience": -1
@@ -2809,8 +2809,8 @@
      "id": "e",
      "label": "The transit agency's data analyst, to decide which bus routes to add or cut",
      "effects": {
-      "new-planning.transportation": 3,
-      "new-planning.current_planning": -1
+      "planning.transportation": 3,
+      "planning.current_planning": -1
      },
      "dims": {
       "mode": 1
@@ -2821,11 +2821,11 @@
     }
    ],
    "differentiates": [
-    "new-planning.current_planning",
-    "new-planning.economic_development",
-    "new-planning.housing_community_dev",
-    "new-planning.environmental",
-    "new-planning.transportation"
+    "planning.current_planning",
+    "planning.economic_development",
+    "planning.housing_community_dev",
+    "planning.environmental",
+    "planning.transportation"
    ],
    "dimensions": [
     "audience",
@@ -2834,7 +2834,7 @@
    "why": "Each specialty works with a different kind of person: residents, executives, nonprofits, scientists or data analysts."
   },
   {
-   "id": "new-planning.q5",
+   "id": "planning.q5",
    "stage": "refine",
    "prompt": "Pick the internship task you'd volunteer for.",
    "choices": [
@@ -2842,8 +2842,8 @@
      "id": "a",
      "label": "Clean a year of bus boarding counts and map the busiest stops",
      "effects": {
-      "new-planning.transportation": 2,
-      "new-planning.long_range": 1
+      "planning.transportation": 2,
+      "planning.long_range": 1
      },
      "dims": {
       "mode": 2
@@ -2856,8 +2856,8 @@
      "id": "b",
      "label": "Draft a memo on why a new bike path won't harm historic sites or wildlife",
      "effects": {
-      "new-planning.environmental": 2,
-      "new-planning.transportation": 1
+      "planning.environmental": 2,
+      "planning.transportation": 1
      },
      "motivations": [
       "mastery"
@@ -2867,8 +2867,8 @@
      "id": "c",
      "label": "Use Census data to write the housing needs chapter: who pays too much rent, and where",
      "effects": {
-      "new-planning.housing_community_dev": 2,
-      "new-planning.long_range": 2
+      "planning.housing_community_dev": 2,
+      "planning.long_range": 2
      },
      "motivations": [
       "social_impact"
@@ -2878,8 +2878,8 @@
      "id": "d",
      "label": "Build a profile of an empty factory site for business recruiters: acreage, power, nearby workers",
      "effects": {
-      "new-planning.economic_development": 2,
-      "new-planning.current_planning": -1
+      "planning.economic_development": 2,
+      "planning.current_planning": -1
      },
      "motivations": [
       "achievement"
@@ -2889,8 +2889,8 @@
      "id": "e",
      "label": "Shadow a reviewer and mark up building plans for zoning problems",
      "effects": {
-      "new-planning.current_planning": 2,
-      "new-planning.environmental": -1
+      "planning.current_planning": 2,
+      "planning.environmental": -1
      },
      "dims": {
       "level": 1
@@ -2901,11 +2901,11 @@
     }
    ],
    "differentiates": [
-    "new-planning.transportation",
-    "new-planning.environmental",
-    "new-planning.housing_community_dev",
-    "new-planning.economic_development",
-    "new-planning.current_planning"
+    "planning.transportation",
+    "planning.environmental",
+    "planning.housing_community_dev",
+    "planning.economic_development",
+    "planning.current_planning"
    ],
    "dimensions": [
     "mode",
@@ -2914,7 +2914,7 @@
    "why": "Concrete starter tasks that map directly to entry-level work in each specialty."
   },
   {
-   "id": "new-planning.q6",
+   "id": "planning.q6",
    "stage": "refine",
    "prompt": "In ten years, what would you most like to point to and say 'I did that'?",
    "choices": [
@@ -2922,8 +2922,8 @@
      "id": "a",
      "label": "A neighborhood that changed because the plan and zoning I wrote allowed it",
      "effects": {
-      "new-planning.long_range": 3,
-      "new-planning.current_planning": 1
+      "planning.long_range": 3,
+      "planning.current_planning": 1
      },
      "dims": {
       "level": -2,
@@ -2937,7 +2937,7 @@
      "id": "b",
      "label": "A bus network or bike route thousands of people use every day",
      "effects": {
-      "new-planning.transportation": 3
+      "planning.transportation": 3
      },
      "motivations": [
       "social_impact"
@@ -2947,8 +2947,8 @@
      "id": "c",
      "label": "Five hundred families living in affordable homes I helped fund",
      "effects": {
-      "new-planning.housing_community_dev": 3,
-      "new-planning.economic_development": -1
+      "planning.housing_community_dev": 3,
+      "planning.economic_development": -1
      },
      "motivations": [
       "helping"
@@ -2958,8 +2958,8 @@
      "id": "d",
      "label": "A plant with 300 jobs that picked our town because of the deal I put together",
      "effects": {
-      "new-planning.economic_development": 3,
-      "new-planning.environmental": -1
+      "planning.economic_development": 3,
+      "planning.environmental": -1
      },
      "dims": {
       "competition": 2
@@ -2972,8 +2972,8 @@
      "id": "e",
      "label": "A creek that's still clean because a project changed after my review",
      "effects": {
-      "new-planning.environmental": 3,
-      "new-planning.economic_development": -2
+      "planning.environmental": 3,
+      "planning.economic_development": -2
      },
      "motivations": [
       "social_impact"
@@ -2981,11 +2981,11 @@
     }
    ],
    "differentiates": [
-    "new-planning.long_range",
-    "new-planning.transportation",
-    "new-planning.housing_community_dev",
-    "new-planning.economic_development",
-    "new-planning.environmental"
+    "planning.long_range",
+    "planning.transportation",
+    "planning.housing_community_dev",
+    "planning.economic_development",
+    "planning.environmental"
    ],
    "dimensions": [
     "level",

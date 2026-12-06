@@ -3,7 +3,7 @@
 Plain list of what this build does not do, or does with less certainty than it may look.
 
 ## Research coverage
-- Every app field and the 9 new families are researched. Each file is a snapshot from 2026-12-05/06; pay and
+- All 72 app fields are researched (63 original, plus 9 families added on 2026-12-06). Each file is a snapshot from 2026-12-05/06; pay and
   outlook figures age, and the BLS moved from its 2024-2034 to its 2025-2035 cycle during the build, so some
   files cite one-cycle-old figures (each figure says which release it is from).
 - Pay is "sourced" for 375 of 493 specializations, "estimated" for 114 (usually a broader occupation's median,
@@ -24,8 +24,6 @@ Plain list of what this build does not do, or does with less certainty than it m
 - The specialization step narrows within the student's top fields using the 15 work dimensions and
   motivations. It is a structured guess from a handful of answers, shown with a confidence level and its
   reasons, not a measurement.
-- New career families only join through an adjacent app field, so a student whose top fields aren't
-  adjacent to a new family won't see it.
 - When more than one field is in play, the first question asks which field sounds closest. If the student skips
   it, the engine falls back to the old behavior and mostly explores the top-ranked field.
 - In simulation, about 1.4% of students who answer with the closest-sounding choice (rather than only choices

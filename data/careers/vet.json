@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "field_id": "new-vet",
+ "field_id": "vet",
  "field_title": "Veterinary medicine & animal care",
  "family": "Animal health & care",
- "is_new_family": true,
+ "is_new_family": false,
  "adjacent_fields": [
   "nursing",
   "health",
@@ -13,9 +13,9 @@
  "researcher_notes": "Split into seven profiles by what the work actually is. The clinic is three separate jobs with different credentials and authority: veterinarian (DVM + NAVLE, SOC 29-1131), credentialed vet technician (associate/bachelor's + VTNE, SOC 29-2056) and veterinary assistant (no credential, SOC 31-9096); they are kept apart because schooling, pay and decision rights differ sharply, even though they share patients. Outside the clinic: zookeeper/aquarist (daily husbandry of captive animals), animal trainer (behavior shaping; SOC 39-2011, added because marine mammal and service-dog training is a common student goal), shelter and welfare operations (adoption, foster and volunteer programs; mostly people work), and wildlife technician/biologist (field surveys and data; SOC 19-1023). Merged: emergency, specialty, equine and shelter vets into one veterinarian profile (same license and core work; noted in titles.alternative); laboratory animal caretakers into the assistant profile (same SOC), while lab-research animal work stays with labsci; aquarists into zookeeper. Not included: animal-health pharma sales (belongs to sales) and practice management (a later move from tech/assistant). Pay for zookeepers, trainers, shelter and wildlife roles relies on broader BLS groups or salary aggregators, so those are marked estimated or have gaps. Zoo/aquarium educators already live in edu.informal_education.",
  "specializations": [
   {
-   "id": "new-vet.veterinarian",
+   "id": "vet.veterinarian",
    "name": "Veterinarian (clinical practice)",
-   "parent_field": "new-vet",
+   "parent_field": "vet",
    "subcategory": "Veterinary medicine",
    "status": "established",
    "summary": "The animal doctor: you examine pets or livestock, figure out what is wrong, do surgery and prescribe treatment, after four years of vet school and a state license.",
@@ -73,8 +73,8 @@
    ],
    "progression": "Pre-vet undergrad -> DVM (4 years) + NAVLE -> Associate vet -> Lead vet / Medical director or practice owner; optional internship + 3-year residency -> board-certified specialist",
    "related": [
-    "new-vet.vet_technician",
-    "new-vet.vet_assistant",
+    "vet.vet_technician",
+    "vet.vet_assistant",
     "nursing.nurse_practitioner",
     "labsci.clinical_lab"
    ],
@@ -416,9 +416,9 @@
    "researched_at": "2026-12-06"
   },
   {
-   "id": "new-vet.vet_technician",
+   "id": "vet.vet_technician",
    "name": "Veterinary technician (vet nurse)",
-   "parent_field": "new-vet",
+   "parent_field": "vet",
    "subcategory": "Veterinary nursing",
    "status": "established",
    "summary": "The animal hospital's nurse: you run anesthesia, draw blood, take x-rays, clean teeth and care for hospitalized pets, after a vet tech degree and the VTNE exam.",
@@ -476,8 +476,8 @@
    ],
    "progression": "Vet tech program (2-year associate or 4-year bachelor's) + VTNE -> Credentialed tech -> Specialty tech (surgery, ER, anesthesia, dentistry) -> Head tech / VTS / practice manager; some move to industry or teaching",
    "related": [
-    "new-vet.veterinarian",
-    "new-vet.vet_assistant",
+    "vet.veterinarian",
+    "vet.vet_assistant",
     "nursing.bedside_rn",
     "nursing.patient_care_tech"
    ],
@@ -812,9 +812,9 @@
    "researched_at": "2026-12-06"
   },
   {
-   "id": "new-vet.vet_assistant",
+   "id": "vet.vet_assistant",
    "name": "Veterinary assistant and animal hospital support",
-   "parent_field": "new-vet",
+   "parent_field": "vet",
    "subcategory": "Animal hospital support",
    "status": "established",
    "summary": "The entry door into animal medicine: you hold animals for exams, clean kennels and surgery tools, feed and walk patients, and help the vets and techs keep the day moving, no degree needed.",
@@ -869,9 +869,9 @@
    ],
    "progression": "Kennel attendant -> Veterinary assistant -> Lead assistant; most use it as a stepping stone to vet tech school, vet school or practice management",
    "related": [
-    "new-vet.vet_technician",
-    "new-vet.veterinarian",
-    "new-vet.shelter",
+    "vet.vet_technician",
+    "vet.veterinarian",
+    "vet.shelter",
     "nursing.patient_care_tech",
     "labsci.academic_research"
    ],
@@ -1152,9 +1152,9 @@
    "researched_at": "2026-12-06"
   },
   {
-   "id": "new-vet.zookeeper",
+   "id": "vet.zookeeper",
    "name": "Zookeeper and aquarist",
-   "parent_field": "new-vet",
+   "parent_field": "vet",
    "subcategory": "Zoo and aquarium animal care",
    "status": "established",
    "summary": "You care for one group of zoo or aquarium animals every day: preparing their food, cleaning their habitats, training them for vet checks, watching for sickness and talking to visitors.",
@@ -1210,8 +1210,8 @@
    ],
    "progression": "Unpaid or paid internship -> seasonal keeper -> full-time keeper -> senior keeper -> supervisor -> curator",
    "related": [
-    "new-vet.animal_trainer",
-    "new-vet.wildlife",
+    "vet.animal_trainer",
+    "vet.wildlife",
     "edu.informal_education"
    ],
    "education": {
@@ -1523,9 +1523,9 @@
    "researched_at": "2026-12-06"
   },
   {
-   "id": "new-vet.animal_trainer",
+   "id": "vet.animal_trainer",
    "name": "Animal trainer and behavior",
-   "parent_field": "new-vet",
+   "parent_field": "vet",
    "subcategory": "Animal training and behavior",
    "status": "established",
    "summary": "You teach animals new behaviors with rewards: dogs for service or obedience, sea lions and dolphins for shows and vet care, and you often teach their owners too.",
@@ -1583,8 +1583,8 @@
    ],
    "progression": "Apprentice/assistant -> Trainer -> Senior trainer or supervisor; many dog trainers go independent and build their own client book",
    "related": [
-    "new-vet.zookeeper",
-    "new-vet.shelter",
+    "vet.zookeeper",
+    "vet.shelter",
     "edu.informal_education"
    ],
    "education": {
@@ -1874,9 +1874,9 @@
    "researched_at": "2026-12-06"
   },
   {
-   "id": "new-vet.shelter",
+   "id": "vet.shelter",
    "name": "Animal shelter and welfare operations",
-   "parent_field": "new-vet",
+   "parent_field": "vet",
    "subcategory": "Animal welfare and rescue",
    "status": "established",
    "summary": "You help homeless animals get out of the shelter alive: matching pets with adopters, running foster and volunteer programs, and keeping a crowded shelter organized.",
@@ -1933,8 +1933,8 @@
    ],
    "progression": "Volunteer -> Animal care attendant / adoption counselor -> Program coordinator -> Manager -> Director / Executive director",
    "related": [
-    "new-vet.vet_assistant",
-    "new-vet.animal_trainer",
+    "vet.vet_assistant",
+    "vet.animal_trainer",
     "socwork.community_case_mgmt"
    ],
    "education": {
@@ -2250,9 +2250,9 @@
    "researched_at": "2026-12-06"
   },
   {
-   "id": "new-vet.wildlife",
+   "id": "vet.wildlife",
    "name": "Wildlife technician and biologist",
-   "parent_field": "new-vet",
+   "parent_field": "vet",
    "subcategory": "Wildlife field work and management",
    "status": "established",
    "summary": "You study and manage wild animals in their habitats: trapping, tagging and counting them in the field, then turning the data into decisions about hunting seasons, endangered species or land use.",
@@ -2309,7 +2309,7 @@
    ],
    "progression": "Seasonal technician jobs (often several in different states) -> permanent technician or master's degree -> Wildlife Biologist -> Project lead / Program manager",
    "related": [
-    "new-vet.zookeeper",
+    "vet.zookeeper",
     "sustain.programs",
     "labsci.academic_research"
    ],
@@ -2615,17 +2615,17 @@
  ],
  "clusters": [
   {
-   "id": "new-vet.c1",
+   "id": "vet.c1",
    "name": "The animal hospital team: vet, tech or assistant?",
    "members": [
-    "new-vet.veterinarian",
-    "new-vet.vet_technician",
-    "new-vet.vet_assistant"
+    "vet.veterinarian",
+    "vet.vet_technician",
+    "vet.vet_assistant"
    ],
    "common": "All three work in the same animal hospital on the same patients, so pre-vet students often see them as one ladder; in reality they are different jobs with different schooling, authority and pay.",
    "differences": [
     {
-     "id": "new-vet.veterinarian",
+     "id": "vet.veterinarian",
      "distinct": "Diagnoses, does surgery, prescribes and has the hard conversations with owners",
      "responsibilities": "Diagnosis, surgery, treatment plans, cost estimates, euthanasia decisions",
      "skills": [
@@ -2640,7 +2640,7 @@
      "preferences": "Most strategic (makes the call), most people-facing, longest training (DVM + license)"
     },
     {
-     "id": "new-vet.vet_technician",
+     "id": "vet.vet_technician",
      "distinct": "The skilled nurse: anesthesia, catheters, lab work, x-rays and dentals",
      "responsibilities": "Anesthesia monitoring, sample collection and lab tests, radiographs, nursing care",
      "skills": [
@@ -2655,7 +2655,7 @@
      "preferences": "Hands-on, executional, fixed shifts; 2-4 year credential (VTNE)"
     },
     {
-     "id": "new-vet.vet_assistant",
+     "id": "vet.vet_assistant",
      "distinct": "Support and handling with no credential required; the usual entry job",
      "responsibilities": "Restraint, cleaning, feeding, walking, instrument sterilizing",
      "skills": [
@@ -2671,38 +2671,38 @@
     }
    ],
    "question_ids": [
-    "new-vet.q1",
-    "new-vet.q3",
-    "new-vet.q5"
+    "vet.q1",
+    "vet.q3",
+    "vet.q5"
    ],
    "fit_patterns": [
     {
-     "id": "new-vet.veterinarian",
+     "id": "vet.veterinarian",
      "pattern": "Picks the x-ray and cost conversation (q1a), the drug and dose (q3c) and accepts vet school debt (q5a)"
     },
     {
-     "id": "new-vet.vet_technician",
+     "id": "vet.vet_technician",
      "pattern": "Picks the catheter and monitor (q1b), the anesthesia setup (q3d) and the 2-year VTNE path (q5b)"
     },
     {
-     "id": "new-vet.vet_assistant",
+     "id": "vet.vet_assistant",
      "pattern": "Picks holding and cleaning (q1c) and starting work now (q5c)"
     }
    ]
   },
   {
-   "id": "new-vet.c2",
+   "id": "vet.c2",
    "name": "Working with animals outside the clinic",
    "members": [
-    "new-vet.zookeeper",
-    "new-vet.animal_trainer",
-    "new-vet.shelter",
-    "new-vet.wildlife"
+    "vet.zookeeper",
+    "vet.animal_trainer",
+    "vet.shelter",
+    "vet.wildlife"
    ],
    "common": "All four are for students who love animals but do not want to practice medicine; they are often lumped together as 'working with animals' even though the daily work differs a lot.",
    "differences": [
     {
-     "id": "new-vet.zookeeper",
+     "id": "vet.zookeeper",
      "distinct": "Daily husbandry for the same captive animals: food, cleaning, enrichment, health watch",
      "responsibilities": "Diets, habitat cleaning, observation records, keeper talks",
      "skills": [
@@ -2717,7 +2717,7 @@
      "preferences": "Predictable routine, physical, outdoors, executional"
     },
     {
-     "id": "new-vet.animal_trainer",
+     "id": "vet.animal_trainer",
      "distinct": "Teaches behaviors with positive reinforcement and coaches the humans",
      "responsibilities": "Training plans, sessions, owner coaching, shows",
      "skills": [
@@ -2732,7 +2732,7 @@
      "preferences": "Most creative and autonomous; can be entrepreneurial"
     },
     {
-     "id": "new-vet.shelter",
+     "id": "vet.shelter",
      "distinct": "Gets homeless animals out alive by organizing people: adopters, fosters, volunteers",
      "responsibilities": "Adoption counseling, foster and volunteer programs, capacity tracking",
      "skills": [
@@ -2747,7 +2747,7 @@
      "preferences": "Most collaborative and people-facing; most variable days"
     },
     {
-     "id": "new-vet.wildlife",
+     "id": "vet.wildlife",
      "distinct": "Studies wild populations in the field and turns data into management decisions",
      "responsibilities": "Surveys, trapping and tagging, GIS and statistics, reports",
      "skills": [
@@ -2763,25 +2763,25 @@
     }
    ],
    "question_ids": [
-    "new-vet.q2",
-    "new-vet.q4",
-    "new-vet.q6"
+    "vet.q2",
+    "vet.q4",
+    "vet.q6"
    ],
    "fit_patterns": [
     {
-     "id": "new-vet.zookeeper",
+     "id": "vet.zookeeper",
      "pattern": "Picks the rhino barn (q2a), keeping extra dogs cared for (q4d) and the zoo birth (q6c)"
     },
     {
-     "id": "new-vet.animal_trainer",
+     "id": "vet.animal_trainer",
      "pattern": "Picks the puppy class or sea lion session (q2d), working with shy dogs (q4b) and the service dog placement (q6d)"
     },
     {
-     "id": "new-vet.shelter",
+     "id": "vet.shelter",
      "pattern": "Picks the adoption event (q2c), the adoption push (q4a) and the foster program result (q6b)"
     },
     {
-     "id": "new-vet.wildlife",
+     "id": "vet.wildlife",
      "pattern": "Picks the marsh bird count (q2b), seasonal field jobs (q5d) and the population map (q6a)"
     }
    ]
@@ -2789,7 +2789,7 @@
  ],
  "questions": [
   {
-   "id": "new-vet.q1",
+   "id": "vet.q1",
    "stage": "refine",
    "prompt": "A dog hit by a car is carried into the animal hospital at 6 p.m. Which job do you jump into?",
    "choices": [
@@ -2797,9 +2797,9 @@
      "id": "a",
      "label": "Look at the x-rays, decide if the leg needs surgery tonight, and talk the family through the cost",
      "effects": {
-      "new-vet.veterinarian": 3,
-      "new-vet.vet_technician": 1,
-      "new-vet.vet_assistant": -1
+      "vet.veterinarian": 3,
+      "vet.vet_technician": 1,
+      "vet.vet_assistant": -1
      },
      "dims": {
       "level": -1,
@@ -2813,9 +2813,9 @@
      "id": "b",
      "label": "Get an IV catheter in, start fluids and pain meds, and watch the monitor",
      "effects": {
-      "new-vet.vet_technician": 3,
-      "new-vet.veterinarian": 1,
-      "new-vet.vet_assistant": 1
+      "vet.vet_technician": 3,
+      "vet.veterinarian": 1,
+      "vet.vet_assistant": 1
      },
      "dims": {
       "physical": 2
@@ -2828,9 +2828,9 @@
      "id": "c",
      "label": "Hold the dog calm and still, then prep the kennel and clean the treatment room",
      "effects": {
-      "new-vet.vet_assistant": 3,
-      "new-vet.vet_technician": 1,
-      "new-vet.veterinarian": -1
+      "vet.vet_assistant": 3,
+      "vet.vet_technician": 1,
+      "vet.veterinarian": -1
      },
      "dims": {
       "level": 2,
@@ -2844,19 +2844,19 @@
      "id": "d",
      "label": "Honestly, none of these. I'd rather be working with animals somewhere other than a hospital",
      "effects": {
-      "new-vet.zookeeper": 1,
-      "new-vet.wildlife": 1,
-      "new-vet.animal_trainer": 1,
-      "new-vet.shelter": 1,
-      "new-vet.veterinarian": -2,
-      "new-vet.vet_technician": -2
+      "vet.zookeeper": 1,
+      "vet.wildlife": 1,
+      "vet.animal_trainer": 1,
+      "vet.shelter": 1,
+      "vet.veterinarian": -2,
+      "vet.vet_technician": -2
      }
     }
    ],
    "differentiates": [
-    "new-vet.veterinarian",
-    "new-vet.vet_technician",
-    "new-vet.vet_assistant"
+    "vet.veterinarian",
+    "vet.vet_technician",
+    "vet.vet_assistant"
    ],
    "dimensions": [
     "level",
@@ -2865,22 +2865,22 @@
    ],
    "follow_up": {
     "a": [
-     "new-vet.q5"
+     "vet.q5"
     ],
     "b": [
-     "new-vet.q5"
+     "vet.q5"
     ],
     "c": [
-     "new-vet.q5"
+     "vet.q5"
     ],
     "d": [
-     "new-vet.q2"
+     "vet.q2"
     ]
    },
    "why": "Same emergency, three clinic roles: deciding and talking to the owner (vet), skilled nursing (tech), or support and handling (assistant). Choice d routes away from clinical work."
   },
   {
-   "id": "new-vet.q2",
+   "id": "vet.q2",
    "stage": "refine",
    "prompt": "It is 7 a.m. on a summer Saturday. Where would you most want to be starting work?",
    "choices": [
@@ -2888,9 +2888,9 @@
      "id": "a",
      "label": "Hosing out the rhino barn and weighing out produce for 20 animals before the zoo opens",
      "effects": {
-      "new-vet.zookeeper": 3,
-      "new-vet.animal_trainer": 1,
-      "new-vet.wildlife": -1
+      "vet.zookeeper": 3,
+      "vet.animal_trainer": 1,
+      "vet.wildlife": -1
      },
      "dims": {
       "physical": 2,
@@ -2904,9 +2904,9 @@
      "id": "b",
      "label": "Hiking to a marsh with binoculars and a GPS to count nesting birds",
      "effects": {
-      "new-vet.wildlife": 3,
-      "new-vet.zookeeper": -1,
-      "new-vet.shelter": -1
+      "vet.wildlife": 3,
+      "vet.zookeeper": -1,
+      "vet.shelter": -1
      },
      "dims": {
       "audience": -2,
@@ -2921,9 +2921,9 @@
      "id": "c",
      "label": "Setting up a weekend adoption event and briefing 15 volunteers",
      "effects": {
-      "new-vet.shelter": 3,
-      "new-vet.wildlife": -1,
-      "new-vet.vet_technician": -1
+      "vet.shelter": 3,
+      "vet.wildlife": -1,
+      "vet.vet_technician": -1
      },
      "dims": {
       "collab": 2,
@@ -2938,8 +2938,8 @@
      "id": "d",
      "label": "Running a puppy class for six owners, or a training session with a sea lion",
      "effects": {
-      "new-vet.animal_trainer": 3,
-      "new-vet.zookeeper": 1
+      "vet.animal_trainer": 3,
+      "vet.zookeeper": 1
      },
      "dims": {
       "audience": 1
@@ -2952,10 +2952,10 @@
      "id": "e",
      "label": "Starting a shift in the animal hospital treatment area",
      "effects": {
-      "new-vet.vet_technician": 2,
-      "new-vet.vet_assistant": 2,
-      "new-vet.veterinarian": 2,
-      "new-vet.wildlife": -1
+      "vet.vet_technician": 2,
+      "vet.vet_assistant": 2,
+      "vet.veterinarian": 2,
+      "vet.wildlife": -1
      },
      "dims": {
       "pace": 1
@@ -2966,10 +2966,10 @@
     }
    ],
    "differentiates": [
-    "new-vet.zookeeper",
-    "new-vet.wildlife",
-    "new-vet.shelter",
-    "new-vet.animal_trainer"
+    "vet.zookeeper",
+    "vet.wildlife",
+    "vet.shelter",
+    "vet.animal_trainer"
    ],
    "dimensions": [
     "physical",
@@ -2979,22 +2979,22 @@
    ],
    "follow_up": {
     "a": [
-     "new-vet.q3"
+     "vet.q3"
     ],
     "b": [
-     "new-vet.q6"
+     "vet.q6"
     ],
     "c": [
-     "new-vet.q4"
+     "vet.q4"
     ],
     "d": [
-     "new-vet.q3"
+     "vet.q3"
     ]
    },
    "why": "Separates the four non-clinic paths by setting: zoo husbandry, wild field work, shelter/people work and training."
   },
   {
-   "id": "new-vet.q3",
+   "id": "vet.q3",
    "stage": "refine",
    "prompt": "A sea lion at the aquarium will not let anyone check a cut on its flipper. You have a month. What do you want to do?",
    "choices": [
@@ -3002,9 +3002,9 @@
      "id": "a",
      "label": "Teach it, with fish rewards, step by step to put its flipper on a mat and hold still",
      "effects": {
-      "new-vet.animal_trainer": 3,
-      "new-vet.zookeeper": 1,
-      "new-vet.vet_assistant": -1
+      "vet.animal_trainer": 3,
+      "vet.zookeeper": 1,
+      "vet.vet_assistant": -1
      },
      "dims": {
       "horizon": -1,
@@ -3018,8 +3018,8 @@
      "id": "b",
      "label": "Watch it every day, log whether it is eating and swimming normally, and adjust its diet and habitat",
      "effects": {
-      "new-vet.zookeeper": 3,
-      "new-vet.wildlife": 1
+      "vet.zookeeper": 3,
+      "vet.wildlife": 1
      },
      "dims": {
       "variability": -1
@@ -3032,8 +3032,8 @@
      "id": "c",
      "label": "Decide whether it needs sedation and antibiotics, and pick the drug and dose",
      "effects": {
-      "new-vet.veterinarian": 3,
-      "new-vet.animal_trainer": -1
+      "vet.veterinarian": 3,
+      "vet.animal_trainer": -1
      },
      "dims": {
       "level": -1
@@ -3046,8 +3046,8 @@
      "id": "d",
      "label": "Set up the anesthesia and monitoring so the vet can treat it safely",
      "effects": {
-      "new-vet.vet_technician": 3,
-      "new-vet.animal_trainer": -1
+      "vet.vet_technician": 3,
+      "vet.animal_trainer": -1
      },
      "dims": {
       "physical": 1
@@ -3058,10 +3058,10 @@
     }
    ],
    "differentiates": [
-    "new-vet.animal_trainer",
-    "new-vet.zookeeper",
-    "new-vet.veterinarian",
-    "new-vet.vet_technician"
+    "vet.animal_trainer",
+    "vet.zookeeper",
+    "vet.veterinarian",
+    "vet.vet_technician"
    ],
    "dimensions": [
     "horizon",
@@ -3071,7 +3071,7 @@
    "why": "Training vs husbandry vs medical decision vs nursing: four answers to the same animal-care problem."
   },
   {
-   "id": "new-vet.q4",
+   "id": "vet.q4",
    "stage": "refine",
    "prompt": "The county shelter is 30 dogs over capacity this week. Which piece do you take on?",
    "choices": [
@@ -3079,8 +3079,8 @@
      "id": "a",
      "label": "Run a weekend adoption push: photos, bios, social posts and matching families to dogs",
      "effects": {
-      "new-vet.shelter": 3,
-      "new-vet.animal_trainer": -1
+      "vet.shelter": 3,
+      "vet.animal_trainer": -1
      },
      "dims": {
       "audience": 2,
@@ -3095,8 +3095,8 @@
      "id": "b",
      "label": "Work with the shy, jumpy dogs so they show well and get adopted",
      "effects": {
-      "new-vet.animal_trainer": 3,
-      "new-vet.shelter": 1
+      "vet.animal_trainer": 3,
+      "vet.shelter": 1
      },
      "dims": {
       "audience": -1
@@ -3109,9 +3109,9 @@
      "id": "c",
      "label": "Examine the sick dogs and decide which ones can be treated quickly",
      "effects": {
-      "new-vet.veterinarian": 3,
-      "new-vet.vet_technician": 1,
-      "new-vet.shelter": -1
+      "vet.veterinarian": 3,
+      "vet.vet_technician": 1,
+      "vet.shelter": -1
      },
      "dims": {
       "mode": 1
@@ -3124,9 +3124,9 @@
      "id": "d",
      "label": "Keep 30 extra dogs fed, walked and in clean kennels every day",
      "effects": {
-      "new-vet.vet_assistant": 2,
-      "new-vet.zookeeper": 2,
-      "new-vet.veterinarian": -1
+      "vet.vet_assistant": 2,
+      "vet.zookeeper": 2,
+      "vet.veterinarian": -1
      },
      "dims": {
       "physical": 2,
@@ -3138,11 +3138,11 @@
     }
    ],
    "differentiates": [
-    "new-vet.shelter",
-    "new-vet.animal_trainer",
-    "new-vet.veterinarian",
-    "new-vet.vet_assistant",
-    "new-vet.zookeeper"
+    "vet.shelter",
+    "vet.animal_trainer",
+    "vet.veterinarian",
+    "vet.vet_assistant",
+    "vet.zookeeper"
    ],
    "dimensions": [
     "audience",
@@ -3152,7 +3152,7 @@
    "why": "Shelter crises split people into organizers (shelter programs), behavior workers (trainer), medical deciders (vet) and daily-care doers (assistant/keeper)."
   },
   {
-   "id": "new-vet.q5",
+   "id": "vet.q5",
    "stage": "refine",
    "prompt": "You are graduating soon and want to work with animals. Which next four years would you actually sign up for?",
    "choices": [
@@ -3160,9 +3160,9 @@
      "id": "a",
      "label": "Four more years of vet school, likely $150K+ in loans, then a starting salary well over $100K",
      "effects": {
-      "new-vet.veterinarian": 3,
-      "new-vet.vet_assistant": -1,
-      "new-vet.vet_technician": -1
+      "vet.veterinarian": 3,
+      "vet.vet_assistant": -1,
+      "vet.vet_technician": -1
      },
      "dims": {
       "horizon": -2
@@ -3176,8 +3176,8 @@
      "id": "b",
      "label": "A 2-year vet tech program and the VTNE, then hands-on medical work right away",
      "effects": {
-      "new-vet.vet_technician": 3,
-      "new-vet.veterinarian": -1
+      "vet.vet_technician": 3,
+      "vet.veterinarian": -1
      },
      "dims": {
       "horizon": 1
@@ -3191,10 +3191,10 @@
      "id": "c",
      "label": "Start working with animals now for modest pay and decide on more school later",
      "effects": {
-      "new-vet.vet_assistant": 2,
-      "new-vet.shelter": 2,
-      "new-vet.zookeeper": 1,
-      "new-vet.veterinarian": -1
+      "vet.vet_assistant": 2,
+      "vet.shelter": 2,
+      "vet.zookeeper": 1,
+      "vet.veterinarian": -1
      },
      "dims": {
       "horizon": 2
@@ -3207,9 +3207,9 @@
      "id": "d",
      "label": "A string of seasonal field jobs in different states, then a master's degree",
      "effects": {
-      "new-vet.wildlife": 3,
-      "new-vet.zookeeper": 1,
-      "new-vet.vet_technician": -1
+      "vet.wildlife": 3,
+      "vet.zookeeper": 1,
+      "vet.vet_technician": -1
      },
      "dims": {
       "stability": 1
@@ -3223,8 +3223,8 @@
      "id": "e",
      "label": "An apprenticeship with an experienced trainer, then building my own clients",
      "effects": {
-      "new-vet.animal_trainer": 3,
-      "new-vet.veterinarian": -1
+      "vet.animal_trainer": 3,
+      "vet.veterinarian": -1
      },
      "dims": {
       "stability": 2,
@@ -3237,11 +3237,11 @@
     }
    ],
    "differentiates": [
-    "new-vet.veterinarian",
-    "new-vet.vet_technician",
-    "new-vet.vet_assistant",
-    "new-vet.wildlife",
-    "new-vet.animal_trainer"
+    "vet.veterinarian",
+    "vet.vet_technician",
+    "vet.vet_assistant",
+    "vet.wildlife",
+    "vet.animal_trainer"
    ],
    "dimensions": [
     "horizon",
@@ -3251,7 +3251,7 @@
    "why": "The education and debt path is the biggest real difference between these jobs; this checks which trade-off the student will accept."
   },
   {
-   "id": "new-vet.q6",
+   "id": "vet.q6",
    "stage": "refine",
    "prompt": "At the end of a project, which result would make you proudest?",
    "choices": [
@@ -3259,9 +3259,9 @@
      "id": "a",
      "label": "A map and population trend from 3 months of my field data that changed a state's management plan",
      "effects": {
-      "new-vet.wildlife": 3,
-      "new-vet.shelter": -1,
-      "new-vet.vet_assistant": -1
+      "vet.wildlife": 3,
+      "vet.shelter": -1,
+      "vet.vet_assistant": -1
      },
      "dims": {
       "mode": 2,
@@ -3276,8 +3276,8 @@
      "id": "b",
      "label": "200 animals adopted this quarter through the foster program I built",
      "effects": {
-      "new-vet.shelter": 3,
-      "new-vet.wildlife": -1
+      "vet.shelter": 3,
+      "vet.wildlife": -1
      },
      "dims": {
       "collab": 2
@@ -3291,8 +3291,8 @@
      "id": "c",
      "label": "A rare species born at the zoo because I kept the parents healthy and calm",
      "effects": {
-      "new-vet.zookeeper": 3,
-      "new-vet.wildlife": 1
+      "vet.zookeeper": 3,
+      "vet.wildlife": 1
      },
      "dims": {
       "horizon": -1
@@ -3305,8 +3305,8 @@
      "id": "d",
      "label": "A service dog I trained placed with a veteran who now leaves the house on his own",
      "effects": {
-      "new-vet.animal_trainer": 3,
-      "new-vet.shelter": 1
+      "vet.animal_trainer": 3,
+      "vet.shelter": 1
      },
      "dims": {
       "audience": 1
@@ -3320,9 +3320,9 @@
      "id": "e",
      "label": "A diagnosis nobody else caught, and the patient walking out of the hospital",
      "effects": {
-      "new-vet.veterinarian": 3,
-      "new-vet.vet_technician": 2,
-      "new-vet.wildlife": -1
+      "vet.veterinarian": 3,
+      "vet.vet_technician": 2,
+      "vet.wildlife": -1
      },
      "dims": {
       "mode": 1
@@ -3334,11 +3334,11 @@
     }
    ],
    "differentiates": [
-    "new-vet.wildlife",
-    "new-vet.shelter",
-    "new-vet.zookeeper",
-    "new-vet.animal_trainer",
-    "new-vet.veterinarian"
+    "vet.wildlife",
+    "vet.shelter",
+    "vet.zookeeper",
+    "vet.animal_trainer",
+    "vet.veterinarian"
    ],
    "dimensions": [
     "mode",

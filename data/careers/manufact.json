@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "field_id": "new-manufact",
+ "field_id": "manufact",
  "field_title": "Manufacturing & production technology",
  "family": "Production / industrial engineering",
- "is_new_family": true,
+ "is_new_family": false,
  "adjacent_fields": [
   "hardware",
   "supply",
@@ -14,9 +14,9 @@
  "researcher_notes": "Split by what you do on the plant floor: redesign the flow (industrial engineering), judge parts (quality), make parts (CNC machining), fix machines (maintenance/mechatronics), run chip tools in a cleanroom (semiconductor fab) and lead the crew (production supervision). Product-specific manufacturing/process engineering already lives in hardware.manufacturing and Lean/Six Sigma generalists in ops.process_improvement, so IE here is the plant flow, capacity and layout job (SOC 17-2112) and links to both. CNC machinist and CNC programmer (SOC 51-4041 and 51-9162) were merged because programming is the usual promotion from setup machining. Quality technician and quality inspector are one profile; quality engineer is listed as the next step because the engineer version overlaps hardware.manufacturing. Maintenance is the mechanical/multi-craft and mechatronics technician (SOC 49-9041); the electrician-led version stays in elec.industrial_maintenance. Battery cell technicians were folded into the semiconductor fab profile as an alternative title because the cleanroom, procedure-driven tool work is similar. Pay figures come from BLS OOH/OEWS for the closest SOC plus dated Payscale, Salary.com and posting data; the 14-search budget did not allow level-matched mid/senior bands or a projection for production supervisors.",
  "specializations": [
   {
-   "id": "new-manufact.industrial_engineering",
+   "id": "manufact.industrial_engineering",
    "name": "Industrial engineering (plant flow, capacity and cost)",
-   "parent_field": "new-manufact",
+   "parent_field": "manufact",
    "subcategory": "Production engineering",
    "status": "established",
    "summary": "You figure out how a factory should be laid out and staffed so it makes more with the same people, machines and floor space: you time the work, find the bottleneck and redesign the flow.",
@@ -83,7 +83,7 @@
     "hardware.manufacturing",
     "ops.process_improvement",
     "supply.supply_planning",
-    "new-manufact.production_supervision"
+    "manufact.production_supervision"
    ],
    "education": {
     "typical": "Bachelor's in industrial engineering (most common), or manufacturing or mechanical engineering",
@@ -388,9 +388,9 @@
    "researched_at": "2026-12-06"
   },
   {
-   "id": "new-manufact.quality",
+   "id": "manufact.quality",
    "name": "Quality technician and inspection",
-   "parent_field": "new-manufact",
+   "parent_field": "manufact",
    "subcategory": "Quality assurance",
    "status": "established",
    "summary": "You measure parts with gauges and a CMM to prove they match the drawing, catch defects before they ship, and track down why bad parts happened.",
@@ -455,7 +455,7 @@
     "hardware.manufacturing",
     "hardware.test_reliability",
     "labsci.quality_control",
-    "new-manufact.cnc_machining"
+    "manufact.cnc_machining"
    ],
    "education": {
     "typical": "High school plus on-the-job training is the BLS norm; a two-year machining, quality or engineering technology degree helps. Engineering grads usually enter as quality engineers instead.",
@@ -760,9 +760,9 @@
    "researched_at": "2026-12-06"
   },
   {
-   "id": "new-manufact.cnc_machining",
+   "id": "manufact.cnc_machining",
    "name": "CNC machining and programming",
-   "parent_field": "new-manufact",
+   "parent_field": "manufact",
    "subcategory": "Machining",
    "status": "established",
    "summary": "You set up and run computer-controlled mills and lathes that cut metal into precise parts, and with experience you write the programs that tell the machines how to cut.",
@@ -827,7 +827,7 @@
    "related": [
     "construct.fabrication_welding",
     "hardware.mechanical_design",
-    "new-manufact.quality",
+    "manufact.quality",
     "hardware.manufacturing"
    ],
    "education": {
@@ -1129,9 +1129,9 @@
    "researched_at": "2026-12-06"
   },
   {
-   "id": "new-manufact.maintenance",
+   "id": "manufact.maintenance",
    "name": "Industrial maintenance and mechatronics technician",
-   "parent_field": "new-manufact",
+   "parent_field": "manufact",
    "subcategory": "Plant maintenance",
    "status": "established",
    "summary": "You keep a factory's machines, conveyors and robots running: when something breaks you find out why and fix it fast, and between breakdowns you service machines so they do not break.",
@@ -1197,7 +1197,7 @@
     "elec.industrial_maintenance",
     "hvac.facilities",
     "hardware.robotics_mechatronics",
-    "new-manufact.semiconductor_fab"
+    "manufact.semiconductor_fab"
    ],
    "education": {
     "typical": "High school plus more than a year of on-the-job training is the BLS norm; two-year mechatronics or industrial maintenance degrees and 4-year millwright apprenticeships are common routes.",
@@ -1496,9 +1496,9 @@
    "researched_at": "2026-12-06"
   },
   {
-   "id": "new-manufact.semiconductor_fab",
+   "id": "manufact.semiconductor_fab",
    "name": "Semiconductor fab technician",
-   "parent_field": "new-manufact",
+   "parent_field": "manufact",
    "subcategory": "Semiconductor and advanced manufacturing",
    "status": "established",
    "summary": "You work in a chip factory's cleanroom, in a full-body suit, running and repairing the multimillion-dollar machines that build computer chips layer by layer on silicon wafers.",
@@ -1562,8 +1562,8 @@
    "related": [
     "labsci.biomanufacturing",
     "hardware.electrical_hardware",
-    "new-manufact.maintenance",
-    "new-manufact.quality"
+    "manufact.maintenance",
+    "manufact.quality"
    ],
    "education": {
     "typical": "BLS lists a high school diploma as the minimum; many hires complete a semiconductor technician certificate or associate degree, and equipment techs often have electronics or military training.",
@@ -1875,9 +1875,9 @@
    "researched_at": "2026-12-06"
   },
   {
-   "id": "new-manufact.production_supervision",
+   "id": "manufact.production_supervision",
    "name": "Production supervision (first-line plant leadership)",
-   "parent_field": "new-manufact",
+   "parent_field": "manufact",
    "subcategory": "Plant operations",
    "status": "established",
    "summary": "You run a shift on a factory floor: you lead a crew of 15-50 operators, make sure the line hits its safety, quality and output targets, and fix whatever goes wrong during your shift.",
@@ -1940,7 +1940,7 @@
    "progression": "Supervisor trainee -> Production Supervisor -> Area/Department Manager -> Operations Manager -> Plant Manager",
    "related": [
     "ops.frontline_ops",
-    "new-manufact.industrial_engineering",
+    "manufact.industrial_engineering",
     "supply.supply_planning",
     "people.hr_generalist"
    ],
@@ -2242,18 +2242,18 @@
  ],
  "clusters": [
   {
-   "id": "new-manufact.c1",
+   "id": "manufact.c1",
    "name": "Hands-on plant technician roles",
    "members": [
-    "new-manufact.quality",
-    "new-manufact.cnc_machining",
-    "new-manufact.maintenance",
-    "new-manufact.semiconductor_fab"
+    "manufact.quality",
+    "manufact.cnc_machining",
+    "manufact.maintenance",
+    "manufact.semiconductor_fab"
    ],
    "common": "All four are skilled, hands-on technician jobs inside a factory that you can enter without a four-year degree, on fixed shifts with steady demand.",
    "differences": [
     {
-     "id": "new-manufact.quality",
+     "id": "manufact.quality",
      "distinct": "Measures and judges parts; does not make or fix them",
      "responsibilities": "Inspection, CMM programming, SPC and nonconformance records",
      "skills": [
@@ -2267,7 +2267,7 @@
      "preferences": "Most structured and least physical; comfortable saying no"
     },
     {
-     "id": "new-manufact.cnc_machining",
+     "id": "manufact.cnc_machining",
      "distinct": "Makes the parts: sets up and programs machines that cut metal",
      "responsibilities": "Setups, offsets, prove-outs and CAM programming",
      "skills": [
@@ -2281,7 +2281,7 @@
      "preferences": "Most independent and specialized; one machine, deep craft"
     },
     {
-     "id": "new-manufact.maintenance",
+     "id": "manufact.maintenance",
      "distinct": "Fixes whatever breaks anywhere in the plant",
      "responsibilities": "Breakdowns, preventive maintenance, rebuilds, PLC troubleshooting",
      "skills": [
@@ -2296,7 +2296,7 @@
      "preferences": "Highest variability and physical demand; on-call"
     },
     {
-     "id": "new-manufact.semiconductor_fab",
+     "id": "manufact.semiconductor_fab",
      "distinct": "Runs and maintains chipmaking tools in a cleanroom",
      "responsibilities": "Lot processing, SPC monitoring, tool PMs and qualifications",
      "skills": [
@@ -2311,43 +2311,43 @@
     }
    ],
    "question_ids": [
-    "new-manufact.q2",
-    "new-manufact.q3",
-    "new-manufact.q4",
-    "new-manufact.q5"
+    "manufact.q2",
+    "manufact.q3",
+    "manufact.q4",
+    "manufact.q5"
    ],
    "fit_patterns": [
     {
-     "id": "new-manufact.quality",
+     "id": "manufact.quality",
      "pattern": "Picks measuring and charting the bad parts; reaches for data first"
     },
     {
-     "id": "new-manufact.cnc_machining",
+     "id": "manufact.cnc_machining",
      "pattern": "Proudest of a part they made; wants a machine shop with their own toolbox"
     },
     {
-     "id": "new-manufact.maintenance",
+     "id": "manufact.maintenance",
      "pattern": "Wants to tear into the broken machine; reaches for the schematic and meter"
     },
     {
-     "id": "new-manufact.semiconductor_fab",
+     "id": "manufact.semiconductor_fab",
      "pattern": "Chooses the cleanroom and the wafer tool; likes high-tech and strict procedure"
     }
    ]
   },
   {
-   "id": "new-manufact.c2",
+   "id": "manufact.c2",
    "name": "Improve the plant vs. run the plant",
    "members": [
-    "new-manufact.industrial_engineering",
-    "new-manufact.production_supervision",
+    "manufact.industrial_engineering",
+    "manufact.production_supervision",
     "hardware.manufacturing",
     "ops.process_improvement"
    ],
    "common": "All are degree-friendly plant jobs aimed at output, cost and quality, and new grads often apply to all of them at the same manufacturer.",
    "differences": [
     {
-     "id": "new-manufact.industrial_engineering",
+     "id": "manufact.industrial_engineering",
      "distinct": "Redesigns how the work flows, from the data and the layout",
      "responsibilities": "Time studies, line balancing, layouts, capacity models",
      "skills": [
@@ -2362,7 +2362,7 @@
      "preferences": "Analytical, mostly day shift, influence without authority"
     },
     {
-     "id": "new-manufact.production_supervision",
+     "id": "manufact.production_supervision",
      "distinct": "Leads the people who do the work, shift by shift",
      "responsibilities": "Huddles, staffing, safety, discipline, hourly output",
      "skills": [
@@ -2402,16 +2402,16 @@
     }
    ],
    "question_ids": [
-    "new-manufact.q1",
-    "new-manufact.q6"
+    "manufact.q1",
+    "manufact.q6"
    ],
    "fit_patterns": [
     {
-     "id": "new-manufact.industrial_engineering",
+     "id": "manufact.industrial_engineering",
      "pattern": "Wants to time the stations, model staffing and redraw the layout"
     },
     {
-     "id": "new-manufact.production_supervision",
+     "id": "manufact.production_supervision",
      "pattern": "Wants to talk to the crew, cover absences and lead the new shift"
     }
    ]
@@ -2419,7 +2419,7 @@
  ],
  "questions": [
   {
-   "id": "new-manufact.q1",
+   "id": "manufact.q1",
    "stage": "refine",
    "prompt": "Line 3 has missed its daily output target three days in a row. You get to tackle it first. What do you do?",
    "choices": [
@@ -2427,9 +2427,9 @@
      "id": "a",
      "label": "Stand at each station with a stopwatch, find the slowest step and rebalance the work",
      "effects": {
-      "new-manufact.industrial_engineering": 3,
-      "new-manufact.production_supervision": 1,
-      "new-manufact.cnc_machining": -1
+      "manufact.industrial_engineering": 3,
+      "manufact.production_supervision": 1,
+      "manufact.cnc_machining": -1
      },
      "dims": {
       "mode": 1
@@ -2443,9 +2443,9 @@
      "id": "b",
      "label": "Pull the rejected parts, measure them and chart which dimension keeps drifting",
      "effects": {
-      "new-manufact.quality": 3,
-      "new-manufact.cnc_machining": 1,
-      "new-manufact.production_supervision": -1
+      "manufact.quality": 3,
+      "manufact.cnc_machining": 1,
+      "manufact.production_supervision": -1
      },
      "dims": {
       "structure": -1
@@ -2458,8 +2458,8 @@
      "id": "c",
      "label": "Check the downtime log, then open up the conveyor gearbox that keeps jamming",
      "effects": {
-      "new-manufact.maintenance": 3,
-      "new-manufact.industrial_engineering": -1
+      "manufact.maintenance": 3,
+      "manufact.industrial_engineering": -1
      },
      "dims": {
       "physical": 2
@@ -2472,9 +2472,9 @@
      "id": "d",
      "label": "Talk to the crew at shift start, move two people around and cover the operator who keeps calling off",
      "effects": {
-      "new-manufact.production_supervision": 3,
-      "new-manufact.industrial_engineering": 1,
-      "new-manufact.quality": -1
+      "manufact.production_supervision": 3,
+      "manufact.industrial_engineering": 1,
+      "manufact.quality": -1
      },
      "dims": {
       "collab": 2,
@@ -2487,10 +2487,10 @@
     }
    ],
    "differentiates": [
-    "new-manufact.industrial_engineering",
-    "new-manufact.quality",
-    "new-manufact.maintenance",
-    "new-manufact.production_supervision"
+    "manufact.industrial_engineering",
+    "manufact.quality",
+    "manufact.maintenance",
+    "manufact.production_supervision"
    ],
    "dimensions": [
     "mode",
@@ -2499,13 +2499,13 @@
    ],
    "follow_up": {
     "b": [
-     "new-manufact.q4"
+     "manufact.q4"
     ]
    },
    "why": "Same plant problem, four different lenses: flow, quality, equipment or people."
   },
   {
-   "id": "new-manufact.q2",
+   "id": "manufact.q2",
    "stage": "refine",
    "prompt": "It's Friday afternoon. Which result from your week would you most want to show someone?",
    "choices": [
@@ -2513,9 +2513,9 @@
      "id": "a",
      "label": "A titanium bracket you set up and cut that measured within half a thousandth of an inch",
      "effects": {
-      "new-manufact.cnc_machining": 3,
-      "new-manufact.quality": 1,
-      "new-manufact.production_supervision": -1
+      "manufact.cnc_machining": 3,
+      "manufact.quality": 1,
+      "manufact.production_supervision": -1
      },
      "dims": {
       "breadth": -1,
@@ -2530,8 +2530,8 @@
      "id": "b",
      "label": "A model showing a new layout frees up two forklifts and saves $300K a year",
      "effects": {
-      "new-manufact.industrial_engineering": 3,
-      "new-manufact.cnc_machining": -2
+      "manufact.industrial_engineering": 3,
+      "manufact.cnc_machining": -2
      },
      "dims": {
       "mode": 2,
@@ -2546,9 +2546,9 @@
      "id": "c",
      "label": "A week of chip wafers that came through your etch tools with zero problems",
      "effects": {
-      "new-manufact.semiconductor_fab": 3,
-      "new-manufact.quality": 1,
-      "new-manufact.industrial_engineering": -1
+      "manufact.semiconductor_fab": 3,
+      "manufact.quality": 1,
+      "manufact.industrial_engineering": -1
      },
      "dims": {
       "structure": -1
@@ -2562,8 +2562,8 @@
      "id": "d",
      "label": "A week with zero injuries and every shift hitting its number",
      "effects": {
-      "new-manufact.production_supervision": 3,
-      "new-manufact.maintenance": 1
+      "manufact.production_supervision": 3,
+      "manufact.maintenance": 1
      },
      "dims": {
       "collab": 2
@@ -2575,10 +2575,10 @@
     }
    ],
    "differentiates": [
-    "new-manufact.cnc_machining",
-    "new-manufact.industrial_engineering",
-    "new-manufact.semiconductor_fab",
-    "new-manufact.production_supervision"
+    "manufact.cnc_machining",
+    "manufact.industrial_engineering",
+    "manufact.semiconductor_fab",
+    "manufact.production_supervision"
    ],
    "dimensions": [
     "mode",
@@ -2588,7 +2588,7 @@
    "why": "Separates craft output, analytical savings, high-tech process results and team results."
   },
   {
-   "id": "new-manufact.q3",
+   "id": "manufact.q3",
    "stage": "refine",
    "prompt": "You get four job offers at the same pay. Which daily setup do you take for the next two years?",
    "choices": [
@@ -2596,8 +2596,8 @@
      "id": "a",
      "label": "Gowned head to toe in a cleanroom, 12-hour shifts, three or four days a week",
      "effects": {
-      "new-manufact.semiconductor_fab": 3,
-      "new-manufact.production_supervision": -1
+      "manufact.semiconductor_fab": 3,
+      "manufact.production_supervision": -1
      },
      "dims": {
       "schedule": -2,
@@ -2611,8 +2611,8 @@
      "id": "b",
      "label": "A machine shop where you run your own mill and lathe on a steady day shift",
      "effects": {
-      "new-manufact.cnc_machining": 3,
-      "new-manufact.semiconductor_fab": -1
+      "manufact.cnc_machining": 3,
+      "manufact.semiconductor_fab": -1
      },
      "dims": {
       "collab": -1,
@@ -2626,10 +2626,10 @@
      "id": "c",
      "label": "Walking the whole plant with a radio, called to whatever just broke",
      "effects": {
-      "new-manufact.maintenance": 2,
-      "new-manufact.production_supervision": 2,
-      "new-manufact.cnc_machining": -1,
-      "new-manufact.quality": -1
+      "manufact.maintenance": 2,
+      "manufact.production_supervision": 2,
+      "manufact.cnc_machining": -1,
+      "manufact.quality": -1
      },
      "dims": {
       "variability": 2,
@@ -2643,9 +2643,9 @@
      "id": "d",
      "label": "A desk next to the floor: half the day on a laptop, half walking the lines",
      "effects": {
-      "new-manufact.industrial_engineering": 3,
-      "new-manufact.quality": 1,
-      "new-manufact.maintenance": -1
+      "manufact.industrial_engineering": 3,
+      "manufact.quality": 1,
+      "manufact.maintenance": -1
      },
      "dims": {
       "physical": -1
@@ -2656,11 +2656,11 @@
     }
    ],
    "differentiates": [
-    "new-manufact.semiconductor_fab",
-    "new-manufact.cnc_machining",
-    "new-manufact.maintenance",
-    "new-manufact.production_supervision",
-    "new-manufact.industrial_engineering"
+    "manufact.semiconductor_fab",
+    "manufact.cnc_machining",
+    "manufact.maintenance",
+    "manufact.production_supervision",
+    "manufact.industrial_engineering"
    ],
    "dimensions": [
     "schedule",
@@ -2670,13 +2670,13 @@
    ],
    "follow_up": {
     "a": [
-     "new-manufact.q5"
+     "manufact.q5"
     ]
    },
    "why": "The work setting differs a lot across this family, and many students rule jobs in or out on it."
   },
   {
-   "id": "new-manufact.q4",
+   "id": "manufact.q4",
    "stage": "refine",
    "prompt": "A customer says 1 in 200 of your parts won't fit their assembly. Which piece of the fix do you want?",
    "choices": [
@@ -2684,8 +2684,8 @@
      "id": "a",
      "label": "Measure 50 parts, run a capability study and write up the root cause report",
      "effects": {
-      "new-manufact.quality": 3,
-      "new-manufact.industrial_engineering": 1
+      "manufact.quality": 3,
+      "manufact.industrial_engineering": 1
      },
      "dims": {
       "mode": 2
@@ -2698,8 +2698,8 @@
      "id": "b",
      "label": "Change the CNC program's tool offsets and set a schedule for swapping worn tools",
      "effects": {
-      "new-manufact.cnc_machining": 3,
-      "new-manufact.maintenance": 1
+      "manufact.cnc_machining": 3,
+      "manufact.maintenance": 1
      },
      "dims": {
       "physical": 1
@@ -2712,9 +2712,9 @@
      "id": "c",
      "label": "Brief the crew, sort every suspect part on the floor and keep orders shipping",
      "effects": {
-      "new-manufact.production_supervision": 2,
-      "new-manufact.quality": 1,
-      "new-manufact.industrial_engineering": -1
+      "manufact.production_supervision": 2,
+      "manufact.quality": 1,
+      "manufact.industrial_engineering": -1
      },
      "dims": {
       "audience": 1,
@@ -2728,9 +2728,9 @@
      "id": "d",
      "label": "Replace the worn spindle bearing and realign the fixture that's causing the drift",
      "effects": {
-      "new-manufact.maintenance": 3,
-      "new-manufact.cnc_machining": 1,
-      "new-manufact.industrial_engineering": -2
+      "manufact.maintenance": 3,
+      "manufact.cnc_machining": 1,
+      "manufact.industrial_engineering": -2
      },
      "dims": {
       "physical": 2
@@ -2741,10 +2741,10 @@
     }
    ],
    "differentiates": [
-    "new-manufact.quality",
-    "new-manufact.cnc_machining",
-    "new-manufact.production_supervision",
-    "new-manufact.maintenance"
+    "manufact.quality",
+    "manufact.cnc_machining",
+    "manufact.production_supervision",
+    "manufact.maintenance"
    ],
    "dimensions": [
     "mode",
@@ -2754,7 +2754,7 @@
    "why": "A quality escape pulls in inspection, machining, maintenance and supervision in different ways."
   },
   {
-   "id": "new-manufact.q5",
+   "id": "manufact.q5",
    "stage": "refine",
    "prompt": "You're stuck on a problem that has beaten the last shift too. What do you reach for first?",
    "choices": [
@@ -2762,9 +2762,9 @@
      "id": "a",
      "label": "The data: control charts and the machine's alarm and sensor logs",
      "effects": {
-      "new-manufact.semiconductor_fab": 3,
-      "new-manufact.quality": 2,
-      "new-manufact.maintenance": -1
+      "manufact.semiconductor_fab": 3,
+      "manufact.quality": 2,
+      "manufact.maintenance": -1
      },
      "dims": {
       "mode": 1
@@ -2777,8 +2777,8 @@
      "id": "b",
      "label": "The wiring schematic and a multimeter",
      "effects": {
-      "new-manufact.maintenance": 3,
-      "new-manufact.production_supervision": -1
+      "manufact.maintenance": 3,
+      "manufact.production_supervision": -1
      },
      "dims": {
       "physical": 1,
@@ -2792,8 +2792,8 @@
      "id": "c",
      "label": "The operator who has run that line for 20 years",
      "effects": {
-      "new-manufact.production_supervision": 3,
-      "new-manufact.semiconductor_fab": -1
+      "manufact.production_supervision": 3,
+      "manufact.semiconductor_fab": -1
      },
      "dims": {
       "collab": 2,
@@ -2807,8 +2807,8 @@
      "id": "d",
      "label": "A spreadsheet or simulation to test fixes before touching anything",
      "effects": {
-      "new-manufact.industrial_engineering": 3,
-      "new-manufact.cnc_machining": -1
+      "manufact.industrial_engineering": 3,
+      "manufact.cnc_machining": -1
      },
      "dims": {
       "mode": 2,
@@ -2820,11 +2820,11 @@
     }
    ],
    "differentiates": [
-    "new-manufact.semiconductor_fab",
-    "new-manufact.quality",
-    "new-manufact.maintenance",
-    "new-manufact.production_supervision",
-    "new-manufact.industrial_engineering"
+    "manufact.semiconductor_fab",
+    "manufact.quality",
+    "manufact.maintenance",
+    "manufact.production_supervision",
+    "manufact.industrial_engineering"
    ],
    "dimensions": [
     "mode",
@@ -2834,7 +2834,7 @@
    "why": "How someone attacks an unknown problem (data, hardware, people or models) maps to different plant roles."
   },
   {
-   "id": "new-manufact.q6",
+   "id": "manufact.q6",
    "stage": "refine",
    "prompt": "Your plant is adding a second shift next quarter. Which part of the launch do you own?",
    "choices": [
@@ -2842,9 +2842,9 @@
      "id": "a",
      "label": "Hire, train and lead the new 25-person crew",
      "effects": {
-      "new-manufact.production_supervision": 3,
-      "new-manufact.industrial_engineering": -1,
-      "new-manufact.cnc_machining": -2
+      "manufact.production_supervision": 3,
+      "manufact.industrial_engineering": -1,
+      "manufact.cnc_machining": -2
      },
      "dims": {
       "collab": 2,
@@ -2858,8 +2858,8 @@
      "id": "b",
      "label": "Calculate how many people, machines and square feet the new shift needs",
      "effects": {
-      "new-manufact.industrial_engineering": 3,
-      "new-manufact.production_supervision": 1
+      "manufact.industrial_engineering": 3,
+      "manufact.production_supervision": 1
      },
      "dims": {
       "mode": 2,
@@ -2873,7 +2873,7 @@
      "id": "c",
      "label": "Write the maintenance plan so machines survive running 16 hours a day",
      "effects": {
-      "new-manufact.maintenance": 3
+      "manufact.maintenance": 3
      },
      "dims": {
       "horizon": -1
@@ -2886,8 +2886,8 @@
      "id": "d",
      "label": "Prove out the part programs on the second set of machines",
      "effects": {
-      "new-manufact.cnc_machining": 3,
-      "new-manufact.quality": 1
+      "manufact.cnc_machining": 3,
+      "manufact.quality": 1
      },
      "dims": {
       "breadth": -2
@@ -2900,8 +2900,8 @@
      "id": "e",
      "label": "Qualify the new deposition chamber so its film thickness matches the first one",
      "effects": {
-      "new-manufact.semiconductor_fab": 3,
-      "new-manufact.maintenance": 1
+      "manufact.semiconductor_fab": 3,
+      "manufact.maintenance": 1
      },
      "dims": {
       "structure": -1
@@ -2912,11 +2912,11 @@
     }
    ],
    "differentiates": [
-    "new-manufact.production_supervision",
-    "new-manufact.industrial_engineering",
-    "new-manufact.maintenance",
-    "new-manufact.cnc_machining",
-    "new-manufact.semiconductor_fab"
+    "manufact.production_supervision",
+    "manufact.industrial_engineering",
+    "manufact.maintenance",
+    "manufact.cnc_machining",
+    "manufact.semiconductor_fab"
    ],
    "dimensions": [
     "collab",

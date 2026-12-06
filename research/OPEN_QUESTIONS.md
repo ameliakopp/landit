@@ -1,9 +1,6 @@
 # Open questions for the owner
 
-1. New families. Nine families are researched (IT support, civil engineering, manufacturing, agriculture and
-   food, veterinary and animal care, earth science and GIS, urban planning, libraries and museums,
-   translation). Today they appear only in the specialization step, next to their adjacent fields. Should any
-   become full fields in the main career quiz? (PLAN.md, "How to continue", says how.)
+1. Pictures for the nine new fields (FIELD_IMG in index.html). They show the default picture until added.
 2. Field screen wording. The first multi-field question reads "Which of these sounds closest to the work you
    want?" with the field names as choices. Change the wording if wanted.
 3. Job-board links. If Greenhouse/Lever/Ashby block browser requests, reading links would need a small

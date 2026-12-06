@@ -29,9 +29,9 @@ Nothing was filled with guesses: where no source was found, the field is null an
 - **Field screen (new today)**: when more than one field is in play, the quiz first asks which field's work
   sounds closest. Simulated over every pair of fields (26,784 runs), a student whose fit is in a nearly tied
   second field now reaches it 99.99% of the time, up from 20%. The full explanation is in research/PLAN.md.
-- **New families** (IT support, civil engineering, manufacturing, agriculture and food, veterinary and animal
-  care, earth science and GIS, urban planning, libraries and museums, translation) join the quiz when their
-  neighboring fields lead a student's career match.
+- **New fields** (IT support, civil engineering, manufacturing, agriculture and food, veterinary and animal
+  care, earth science and GIS, urban planning, libraries and museums, translation): added as full app fields
+  on 2026-12-06, so 72 fields in all. Their pictures are still the default.
 - **Readiness quiz, specific internship path**: reads the posting, classifies the role against these profiles,
   and asks about that job. Done earlier (commit 52989b1).
 
@@ -47,7 +47,6 @@ Nothing was filled with guesses: where no source was found, the field is null an
 - **No `data/careers/_cross.json`.** It was planned for hand-written questions that separate look-alike jobs
   across fields. Measuring first showed the real problem was the engine never exploring the second field; the
   generated field screen fixed that for every pair. Hand-written cross-field questions are now optional.
-- **New families are not full fields** in the main career quiz. That is a product decision (research/OPEN_QUESTIONS.md).
 - **Career index not split by field** (about 890 KB). Optional; see research/LIMITATIONS.md.
 
 ## Limitations to know

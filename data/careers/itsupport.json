@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "field_id": "new-itsupport",
+ "field_id": "itsupport",
  "field_title": "IT support & cloud infrastructure",
  "family": "Computer & information technology",
- "is_new_family": true,
+ "is_new_family": false,
  "adjacent_fields": [
   "cyber",
   "swe",
@@ -14,9 +14,9 @@
  "researcher_notes": "Split by the actual work and setting rather than by title. Help desk (remote/phone ticket queue) and desktop/field support (on-site hardware, imaging, refresh projects) share SOC 15-1232 but differ in day-to-day, physical demands and location, so they are separate. NOC monitoring (SOC 15-1231) is separate because it is shift-based detect-and-escalate work on systems, not people. Systems administration and network administration share SOC 15-1244 but use different skills (servers/identity/M365 vs routing/switching/firewalls) and certification ladders (Server+/Linux+/M365 vs CCNA/CCNP). Cloud support & operations is its own profile (AWS/Azure case work and cloud admin) and is kept distinct from swe.devops_sre, which builds CI/CD and infrastructure-as-code for software teams; security monitoring stays in cyber.soc_analysis and security engineering in cyber.security_engineering. MSP technician was not split out because it is an employer type spanning help desk and sysadmin work; it is listed under industries. Data center technician (hands-on racking and hardware at hyperscale sites) is a plausible further profile but was not added because no clean pay data was found within the search budget. Pay for help desk, desktop, NOC, sysadmin and network comes from BLS OOH (May 2024) plus dated Salary.com/Payscale/Indeed/Zippia figures; salary sites disagree widely. Cloud pay is estimated because BLS has no cloud-specific occupation.",
  "specializations": [
   {
-   "id": "new-itsupport.service_desk",
+   "id": "itsupport.service_desk",
    "name": "Help desk & service desk support",
-   "parent_field": "new-itsupport",
+   "parent_field": "itsupport",
    "subcategory": "End-user support (Tier 1-2)",
    "status": "established",
    "summary": "You are the person employees or customers call, chat or ticket when their computer, password, email or app stops working, and your job is to get them back to work fast, mostly over the phone and remote-control tools.",
@@ -79,8 +79,8 @@
    ],
    "progression": "Tier 1 Help Desk -> Tier 2 / Desktop Support -> Junior Sysadmin or Network Admin (technical ladder) OR Service Desk Lead -> Service Desk Manager (people ladder)",
    "related": [
-    "new-itsupport.desktop_field",
-    "new-itsupport.sysadmin",
+    "itsupport.desktop_field",
+    "itsupport.sysadmin",
     "cyber.soc_analysis",
     "ops.workplace_facilities"
    ],
@@ -399,9 +399,9 @@
    "researched_at": "2026-12-06"
   },
   {
-   "id": "new-itsupport.desktop_field",
+   "id": "itsupport.desktop_field",
    "name": "Desktop, field & deployment support",
-   "parent_field": "new-itsupport",
+   "parent_field": "itsupport",
    "subcategory": "On-site end-user computing",
    "status": "established",
    "summary": "You are the IT person who shows up in person: you set up, image and repair laptops, desktops, printers and conference rooms, and roll out new computers to whole offices, schools or hospital floors.",
@@ -464,8 +464,8 @@
    ],
    "progression": "Desktop Support I -> Desktop Support II -> Desktop/EUC Engineer (Intune, SCCM) -> Endpoint Architect or Sysadmin; or Desktop Support Supervisor -> IT Manager",
    "related": [
-    "new-itsupport.service_desk",
-    "new-itsupport.sysadmin",
+    "itsupport.service_desk",
+    "itsupport.sysadmin",
     "ops.workplace_facilities"
    ],
    "education": {
@@ -783,9 +783,9 @@
    "researched_at": "2026-12-06"
   },
   {
-   "id": "new-itsupport.noc",
+   "id": "itsupport.noc",
    "name": "Network operations center (NOC) monitoring",
-   "parent_field": "new-itsupport",
+   "parent_field": "itsupport",
    "subcategory": "Infrastructure monitoring & incident triage",
    "status": "established",
    "summary": "You sit in a 24/7 operations center watching dashboards for a company's or carrier's networks and servers, spot outages the moment they happen, and get the right engineer working on them fast.",
@@ -847,7 +847,7 @@
    ],
    "progression": "NOC Technician -> NOC Engineer -> Network Administrator/Engineer or Site Reliability/Ops Engineer; or Shift Lead -> NOC Manager",
    "related": [
-    "new-itsupport.network_admin",
+    "itsupport.network_admin",
     "cyber.soc_analysis",
     "swe.devops_sre"
    ],
@@ -1155,9 +1155,9 @@
    "researched_at": "2026-12-06"
   },
   {
-   "id": "new-itsupport.sysadmin",
+   "id": "itsupport.sysadmin",
    "name": "Systems administration",
-   "parent_field": "new-itsupport",
+   "parent_field": "itsupport",
    "subcategory": "Servers, identity & Microsoft 365 / Linux",
    "status": "established",
    "summary": "You keep the company's servers, user accounts, email and backups running: patching, fixing what breaks, and automating chores so a few hundred or a few thousand people can work without thinking about IT.",
@@ -1220,8 +1220,8 @@
    ],
    "progression": "Help desk or desktop support -> Junior Sysadmin -> Sysadmin -> Senior Sysadmin / Systems Engineer -> Cloud Engineer, Infrastructure Architect or IT Manager",
    "related": [
-    "new-itsupport.cloud_ops",
-    "new-itsupport.network_admin",
+    "itsupport.cloud_ops",
+    "itsupport.network_admin",
     "swe.devops_sre",
     "cyber.security_engineering"
    ],
@@ -1542,9 +1542,9 @@
    "researched_at": "2026-12-06"
   },
   {
-   "id": "new-itsupport.network_admin",
+   "id": "itsupport.network_admin",
    "name": "Network administration & engineering",
-   "parent_field": "new-itsupport",
+   "parent_field": "itsupport",
    "subcategory": "LAN, WAN, Wi-Fi and firewalls",
    "status": "established",
    "summary": "You build and run the network itself: the switches, routers, Wi-Fi and firewalls that connect every computer, phone and camera in a building or across dozens of offices.",
@@ -1606,8 +1606,8 @@
    ],
    "progression": "Help desk or NOC -> Network Technician/Admin -> Network Engineer (CCNP) -> Senior Network Engineer -> Network Architect",
    "related": [
-    "new-itsupport.noc",
-    "new-itsupport.sysadmin",
+    "itsupport.noc",
+    "itsupport.sysadmin",
     "cyber.security_engineering"
    ],
    "education": {
@@ -1918,9 +1918,9 @@
    "researched_at": "2026-12-06"
   },
   {
-   "id": "new-itsupport.cloud_ops",
+   "id": "itsupport.cloud_ops",
    "name": "Cloud support & cloud operations",
-   "parent_field": "new-itsupport",
+   "parent_field": "itsupport",
    "subcategory": "AWS / Azure / Google Cloud administration and support",
    "status": "established",
    "summary": "You help companies run their systems on AWS, Azure or Google Cloud: either troubleshooting customers' cloud problems at a cloud provider, or managing a company's own cloud accounts, virtual machines, storage and access.",
@@ -1982,7 +1982,7 @@
    ],
    "progression": "Help desk or sysadmin -> Cloud Support Associate / Junior Cloud Admin -> Cloud Engineer -> Senior Cloud Engineer -> Cloud Architect (or move to DevOps/SRE)",
    "related": [
-    "new-itsupport.sysadmin",
+    "itsupport.sysadmin",
     "swe.devops_sre",
     "ai.ml_infrastructure",
     "cyber.security_engineering"
@@ -2288,17 +2288,17 @@
  ],
  "clusters": [
   {
-   "id": "new-itsupport.c1",
+   "id": "itsupport.c1",
    "name": "Front-line IT: which kind of support?",
    "members": [
-    "new-itsupport.service_desk",
-    "new-itsupport.desktop_field",
-    "new-itsupport.noc"
+    "itsupport.service_desk",
+    "itsupport.desktop_field",
+    "itsupport.noc"
    ],
    "common": "All three are common first jobs in IT, need CompTIA-level knowledge, work from tickets, and escalate hard problems to engineers. Students often see them all as 'help desk'.",
    "differences": [
     {
-     "id": "new-itsupport.service_desk",
+     "id": "itsupport.service_desk",
      "distinct": "Fixes people's problems over phone, chat and remote tools all day",
      "responsibilities": "Ticket queue, account resets, software fixes, knowledge articles",
      "skills": [
@@ -2313,7 +2313,7 @@
      "preferences": "Most people-facing; often remote; fast pace"
     },
     {
-     "id": "new-itsupport.desktop_field",
+     "id": "itsupport.desktop_field",
      "distinct": "Fixes and deploys physical devices in person",
      "responsibilities": "Imaging, hardware repair, refresh projects, AV",
      "skills": [
@@ -2328,7 +2328,7 @@
      "preferences": "On site, on your feet (physical +1, location -2)"
     },
     {
-     "id": "new-itsupport.noc",
+     "id": "itsupport.noc",
      "distinct": "Watches systems, not people: detects outages and escalates",
      "responsibilities": "Monitoring, alert triage, incident tickets, shift handoffs",
      "skills": [
@@ -2344,38 +2344,38 @@
     }
    ],
    "question_ids": [
-    "new-itsupport.q1",
-    "new-itsupport.q2",
-    "new-itsupport.q6"
+    "itsupport.q1",
+    "itsupport.q2",
+    "itsupport.q6"
    ],
    "fit_patterns": [
     {
-     "id": "new-itsupport.service_desk",
+     "id": "itsupport.service_desk",
      "pattern": "Picks the panicking caller, remote work, and explaining things in plain English"
     },
     {
-     "id": "new-itsupport.desktop_field",
+     "id": "itsupport.desktop_field",
      "pattern": "Picks unboxing laptops, walking a campus, and fixing the cable in person"
     },
     {
-     "id": "new-itsupport.noc",
+     "id": "itsupport.noc",
      "pattern": "Picks overnight shifts with study time and being first to spot the outage"
     }
    ]
   },
   {
-   "id": "new-itsupport.c2",
+   "id": "itsupport.c2",
    "name": "Running infrastructure: servers, network or cloud?",
    "members": [
-    "new-itsupport.sysadmin",
-    "new-itsupport.network_admin",
-    "new-itsupport.cloud_ops",
+    "itsupport.sysadmin",
+    "itsupport.network_admin",
+    "itsupport.cloud_ops",
     "swe.devops_sre"
    ],
    "common": "All keep the systems behind everyone's work running, involve on-call and maintenance, and grow out of help desk or NOC experience. DevOps/SRE (in the swe field) overlaps but writes code and pipelines for software teams.",
    "differences": [
     {
-     "id": "new-itsupport.sysadmin",
+     "id": "itsupport.sysadmin",
      "distinct": "Owns servers, accounts, email and backups for an organization",
      "responsibilities": "Patching, Active Directory/M365, backups, escalations, scripting",
      "skills": [
@@ -2390,7 +2390,7 @@
      "preferences": "Generalist breadth; some people contact"
     },
     {
-     "id": "new-itsupport.network_admin",
+     "id": "itsupport.network_admin",
      "distinct": "Owns the switches, routers, firewalls and Wi-Fi that connect everything",
      "responsibilities": "VLANs, firewall rules, Wi-Fi, circuits, maintenance windows",
      "skills": [
@@ -2405,7 +2405,7 @@
      "preferences": "Most specialist; some hands-on closet work"
     },
     {
-     "id": "new-itsupport.cloud_ops",
+     "id": "itsupport.cloud_ops",
      "distinct": "Runs or supports systems on AWS/Azure/GCP instead of on-prem hardware",
      "responsibilities": "Cloud cases, IAM, VMs, monitoring, cost",
      "skills": [
@@ -2434,21 +2434,21 @@
     }
    ],
    "question_ids": [
-    "new-itsupport.q3",
-    "new-itsupport.q4",
-    "new-itsupport.q5"
+    "itsupport.q3",
+    "itsupport.q4",
+    "itsupport.q5"
    ],
    "fit_patterns": [
     {
-     "id": "new-itsupport.sysadmin",
+     "id": "itsupport.sysadmin",
      "pattern": "Picks the Windows Server/PowerShell lab and fixing the server at 2 a.m."
     },
     {
-     "id": "new-itsupport.network_admin",
+     "id": "itsupport.network_admin",
      "pattern": "Picks the Cisco home lab, tracing routes, and zero network outages"
     },
     {
-     "id": "new-itsupport.cloud_ops",
+     "id": "itsupport.cloud_ops",
      "pattern": "Picks the AWS account, remote customer cases and cloud migration results"
     },
     {
@@ -2460,7 +2460,7 @@
  ],
  "questions": [
   {
-   "id": "new-itsupport.q1",
+   "id": "itsupport.q1",
    "stage": "refine",
    "prompt": "It's 9 a.m. Monday at a 300-person company and four problems land at once. Which one do you grab?",
    "choices": [
@@ -2468,10 +2468,10 @@
      "id": "a",
      "label": "A sales manager on the phone, panicking because Outlook won't open before a client call",
      "effects": {
-      "new-itsupport.service_desk": 3,
-      "new-itsupport.desktop_field": 1,
-      "new-itsupport.noc": -1,
-      "new-itsupport.cloud_ops": -1
+      "itsupport.service_desk": 3,
+      "itsupport.desktop_field": 1,
+      "itsupport.noc": -1,
+      "itsupport.cloud_ops": -1
      },
      "dims": {
       "audience": 2
@@ -2484,9 +2484,9 @@
      "id": "b",
      "label": "Twelve new hires start tomorrow and their laptops are still in boxes",
      "effects": {
-      "new-itsupport.desktop_field": 3,
-      "new-itsupport.service_desk": 1,
-      "new-itsupport.network_admin": -1
+      "itsupport.desktop_field": 3,
+      "itsupport.service_desk": 1,
+      "itsupport.network_admin": -1
      },
      "dims": {
       "physical": 1
@@ -2499,9 +2499,9 @@
      "id": "c",
      "label": "The file server is at 95% full and last night's backup failed",
      "effects": {
-      "new-itsupport.sysadmin": 3,
-      "new-itsupport.cloud_ops": 1,
-      "new-itsupport.service_desk": -1
+      "itsupport.sysadmin": 3,
+      "itsupport.cloud_ops": 1,
+      "itsupport.service_desk": -1
      },
      "dims": {
       "audience": -1
@@ -2514,9 +2514,9 @@
      "id": "d",
      "label": "Wi-Fi on the second floor keeps dropping and the switch logs show errors",
      "effects": {
-      "new-itsupport.network_admin": 3,
-      "new-itsupport.noc": 1,
-      "new-itsupport.service_desk": -1
+      "itsupport.network_admin": 3,
+      "itsupport.noc": 1,
+      "itsupport.service_desk": -1
      },
      "dims": {
       "mode": 1
@@ -2527,10 +2527,10 @@
     }
    ],
    "differentiates": [
-    "new-itsupport.service_desk",
-    "new-itsupport.desktop_field",
-    "new-itsupport.sysadmin",
-    "new-itsupport.network_admin"
+    "itsupport.service_desk",
+    "itsupport.desktop_field",
+    "itsupport.sysadmin",
+    "itsupport.network_admin"
    ],
    "dimensions": [
     "audience",
@@ -2539,7 +2539,7 @@
    "why": "Separates people-first support from hardware deployment, server and network work."
   },
   {
-   "id": "new-itsupport.q2",
+   "id": "itsupport.q2",
    "stage": "refine",
    "prompt": "Two offers pay about the same. Which schedule and setting would you actually take?",
    "choices": [
@@ -2547,9 +2547,9 @@
      "id": "a",
      "label": "Three 12-hour overnight shifts a week watching dashboards, with quiet hours to study for a cert",
      "effects": {
-      "new-itsupport.noc": 3,
-      "new-itsupport.cloud_ops": 1,
-      "new-itsupport.desktop_field": -1
+      "itsupport.noc": 3,
+      "itsupport.cloud_ops": 1,
+      "itsupport.desktop_field": -1
      },
      "dims": {
       "schedule": -2
@@ -2562,10 +2562,10 @@
      "id": "b",
      "label": "Monday-Friday 8-5 walking a hospital campus fixing workstations and printers",
      "effects": {
-      "new-itsupport.desktop_field": 3,
-      "new-itsupport.service_desk": 1,
-      "new-itsupport.noc": -1,
-      "new-itsupport.cloud_ops": -1
+      "itsupport.desktop_field": 3,
+      "itsupport.service_desk": 1,
+      "itsupport.noc": -1,
+      "itsupport.cloud_ops": -1
      },
      "dims": {
       "physical": 2,
@@ -2579,9 +2579,9 @@
      "id": "c",
      "label": "Hybrid office job with one on-call week a month for server or network outages",
      "effects": {
-      "new-itsupport.sysadmin": 2,
-      "new-itsupport.network_admin": 2,
-      "new-itsupport.service_desk": -1
+      "itsupport.sysadmin": 2,
+      "itsupport.network_admin": 2,
+      "itsupport.service_desk": -1
      },
      "dims": {
       "autonomy": 1
@@ -2591,9 +2591,9 @@
      "id": "d",
      "label": "Fully remote, solving technical cases from customers by chat and phone",
      "effects": {
-      "new-itsupport.cloud_ops": 3,
-      "new-itsupport.service_desk": 1,
-      "new-itsupport.desktop_field": -2
+      "itsupport.cloud_ops": 3,
+      "itsupport.service_desk": 1,
+      "itsupport.desktop_field": -2
      },
      "dims": {
       "location": 2
@@ -2601,12 +2601,12 @@
     }
    ],
    "differentiates": [
-    "new-itsupport.noc",
-    "new-itsupport.desktop_field",
-    "new-itsupport.sysadmin",
-    "new-itsupport.network_admin",
-    "new-itsupport.cloud_ops",
-    "new-itsupport.service_desk"
+    "itsupport.noc",
+    "itsupport.desktop_field",
+    "itsupport.sysadmin",
+    "itsupport.network_admin",
+    "itsupport.cloud_ops",
+    "itsupport.service_desk"
    ],
    "dimensions": [
     "schedule",
@@ -2616,7 +2616,7 @@
    "why": "Schedule and location are the sharpest real differences in this family: NOC is shift work, desktop support is on site, cloud and service desk are often remote."
   },
   {
-   "id": "new-itsupport.q3",
+   "id": "itsupport.q3",
    "stage": "refine",
    "prompt": "You have $100 and a free month to build IT skills. What do you spend it on?",
    "choices": [
@@ -2624,8 +2624,8 @@
      "id": "a",
      "label": "Used Cisco switches off eBay to build a home lab with VLANs, aiming for the CCNA",
      "effects": {
-      "new-itsupport.network_admin": 3,
-      "new-itsupport.noc": 1
+      "itsupport.network_admin": 3,
+      "itsupport.noc": 1
      },
      "motivations": [
       "mastery"
@@ -2635,8 +2635,8 @@
      "id": "b",
      "label": "An AWS account: host a site on a cloud server, break it on purpose, fix it, and study for an AWS cert",
      "effects": {
-      "new-itsupport.cloud_ops": 3,
-      "new-itsupport.sysadmin": 1
+      "itsupport.cloud_ops": 3,
+      "itsupport.sysadmin": 1
      },
      "motivations": [
       "curiosity"
@@ -2646,8 +2646,8 @@
      "id": "c",
      "label": "An old mini PC running Windows Server and Active Directory, plus a PowerShell script that creates 50 users",
      "effects": {
-      "new-itsupport.sysadmin": 3,
-      "new-itsupport.desktop_field": 1
+      "itsupport.sysadmin": 3,
+      "itsupport.desktop_field": 1
      },
      "motivations": [
       "problem_solving"
@@ -2657,9 +2657,9 @@
      "id": "d",
      "label": "A CompTIA A+ voucher, and volunteering at the library's tech help night",
      "effects": {
-      "new-itsupport.service_desk": 2,
-      "new-itsupport.desktop_field": 2,
-      "new-itsupport.cloud_ops": -1
+      "itsupport.service_desk": 2,
+      "itsupport.desktop_field": 2,
+      "itsupport.cloud_ops": -1
      },
      "dims": {
       "audience": 1
@@ -2670,11 +2670,11 @@
     }
    ],
    "differentiates": [
-    "new-itsupport.network_admin",
-    "new-itsupport.cloud_ops",
-    "new-itsupport.sysadmin",
-    "new-itsupport.service_desk",
-    "new-itsupport.desktop_field"
+    "itsupport.network_admin",
+    "itsupport.cloud_ops",
+    "itsupport.sysadmin",
+    "itsupport.service_desk",
+    "itsupport.desktop_field"
    ],
    "dimensions": [
     "mode",
@@ -2683,7 +2683,7 @@
    "why": "Which technical layer someone wants to go deep in (network, cloud, servers, or people support)."
   },
   {
-   "id": "new-itsupport.q4",
+   "id": "itsupport.q4",
    "stage": "refine",
    "prompt": "At 2 a.m. an alert fires: the company website is down. What role do you want in that moment?",
    "choices": [
@@ -2691,8 +2691,8 @@
      "id": "a",
      "label": "First to see it: confirm it's real, open the incident ticket and page the right engineer within five minutes",
      "effects": {
-      "new-itsupport.noc": 3,
-      "new-itsupport.service_desk": 1
+      "itsupport.noc": 3,
+      "itsupport.service_desk": 1
      },
      "dims": {
       "structure": -1
@@ -2705,9 +2705,9 @@
      "id": "b",
      "label": "The one logged into the server reading logs until you find what crashed",
      "effects": {
-      "new-itsupport.sysadmin": 2,
-      "new-itsupport.cloud_ops": 2,
-      "new-itsupport.noc": -1
+      "itsupport.sysadmin": 2,
+      "itsupport.cloud_ops": 2,
+      "itsupport.noc": -1
      },
      "dims": {
       "mode": 2
@@ -2720,7 +2720,7 @@
      "id": "c",
      "label": "Tracing the traffic hop by hop to find the bad route or firewall rule",
      "effects": {
-      "new-itsupport.network_admin": 3
+      "itsupport.network_admin": 3
      },
      "dims": {
       "mode": 2
@@ -2733,10 +2733,10 @@
      "id": "d",
      "label": "Asleep. You'd rather handle the flood of calls at 8 a.m. and explain to everyone what happened in plain English",
      "effects": {
-      "new-itsupport.service_desk": 3,
-      "new-itsupport.desktop_field": 1,
-      "new-itsupport.noc": -1,
-      "new-itsupport.sysadmin": -1
+      "itsupport.service_desk": 3,
+      "itsupport.desktop_field": 1,
+      "itsupport.noc": -1,
+      "itsupport.sysadmin": -1
      },
      "dims": {
       "audience": 2,
@@ -2748,11 +2748,11 @@
     }
    ],
    "differentiates": [
-    "new-itsupport.noc",
-    "new-itsupport.sysadmin",
-    "new-itsupport.cloud_ops",
-    "new-itsupport.network_admin",
-    "new-itsupport.service_desk"
+    "itsupport.noc",
+    "itsupport.sysadmin",
+    "itsupport.cloud_ops",
+    "itsupport.network_admin",
+    "itsupport.service_desk"
    ],
    "dimensions": [
     "schedule",
@@ -2762,7 +2762,7 @@
    "why": "Separates detect-and-escalate (NOC), fix-the-system (sysadmin/cloud), network tracing, and user communication."
   },
   {
-   "id": "new-itsupport.q5",
+   "id": "itsupport.q5",
    "stage": "refine",
    "prompt": "At your six-month review, which result would you most want to point to?",
    "choices": [
@@ -2770,8 +2770,8 @@
      "id": "a",
      "label": "94% satisfaction across 1,800 tickets and the lowest reopen rate on the team",
      "effects": {
-      "new-itsupport.service_desk": 3,
-      "new-itsupport.network_admin": -1
+      "itsupport.service_desk": 3,
+      "itsupport.network_admin": -1
      },
      "motivations": [
       "helping"
@@ -2781,8 +2781,8 @@
      "id": "b",
      "label": "Refreshed 400 laptops over summer break with zero lost files",
      "effects": {
-      "new-itsupport.desktop_field": 3,
-      "new-itsupport.cloud_ops": -1
+      "itsupport.desktop_field": 3,
+      "itsupport.cloud_ops": -1
      },
      "motivations": [
       "tangible"
@@ -2792,9 +2792,9 @@
      "id": "c",
      "label": "Moved the company's file shares and servers to the cloud and cut the server bill by 30%",
      "effects": {
-      "new-itsupport.cloud_ops": 2,
-      "new-itsupport.sysadmin": 2,
-      "new-itsupport.desktop_field": -1
+      "itsupport.cloud_ops": 2,
+      "itsupport.sysadmin": 2,
+      "itsupport.desktop_field": -1
      },
      "motivations": [
       "achievement"
@@ -2804,8 +2804,8 @@
      "id": "d",
      "label": "Zero unplanned network outages and a redesigned guest Wi-Fi",
      "effects": {
-      "new-itsupport.network_admin": 3,
-      "new-itsupport.noc": 1
+      "itsupport.network_admin": 3,
+      "itsupport.noc": 1
      },
      "motivations": [
       "mastery"
@@ -2815,9 +2815,9 @@
      "id": "e",
      "label": "Caught three outages before customers noticed and wrote runbooks that halved alert-handling time",
      "effects": {
-      "new-itsupport.noc": 3,
-      "new-itsupport.sysadmin": 1,
-      "new-itsupport.service_desk": -1
+      "itsupport.noc": 3,
+      "itsupport.sysadmin": 1,
+      "itsupport.service_desk": -1
      },
      "motivations": [
       "achievement"
@@ -2825,12 +2825,12 @@
     }
    ],
    "differentiates": [
-    "new-itsupport.service_desk",
-    "new-itsupport.desktop_field",
-    "new-itsupport.noc",
-    "new-itsupport.sysadmin",
-    "new-itsupport.network_admin",
-    "new-itsupport.cloud_ops"
+    "itsupport.service_desk",
+    "itsupport.desktop_field",
+    "itsupport.noc",
+    "itsupport.sysadmin",
+    "itsupport.network_admin",
+    "itsupport.cloud_ops"
    ],
    "dimensions": [
     "audience",
@@ -2839,7 +2839,7 @@
    "why": "Each answer matches the KPI that defines one specialization."
   },
   {
-   "id": "new-itsupport.q6",
+   "id": "itsupport.q6",
    "stage": "refine",
    "prompt": "A teacher says the projector, laptop and printer 'all stopped working' ten minutes before class. What do you do?",
    "choices": [
@@ -2847,9 +2847,9 @@
      "id": "a",
      "label": "Walk over, reseat the cable, swap the adapter and have them running in five minutes",
      "effects": {
-      "new-itsupport.desktop_field": 3,
-      "new-itsupport.service_desk": 1,
-      "new-itsupport.cloud_ops": -1
+      "itsupport.desktop_field": 3,
+      "itsupport.service_desk": 1,
+      "itsupport.cloud_ops": -1
      },
      "dims": {
       "physical": 2,
@@ -2863,8 +2863,8 @@
      "id": "b",
      "label": "Fix it remotely while talking them through it, then write a how-to so other teachers can fix it themselves",
      "effects": {
-      "new-itsupport.service_desk": 3,
-      "new-itsupport.desktop_field": -1
+      "itsupport.service_desk": 3,
+      "itsupport.desktop_field": -1
      },
      "dims": {
       "audience": 1
@@ -2877,9 +2877,9 @@
      "id": "c",
      "label": "Notice 15 similar tickets this week, trace them to a bad driver update, and push a fix to every machine",
      "effects": {
-      "new-itsupport.sysadmin": 3,
-      "new-itsupport.desktop_field": 1,
-      "new-itsupport.service_desk": -1
+      "itsupport.sysadmin": 3,
+      "itsupport.desktop_field": 1,
+      "itsupport.service_desk": -1
      },
      "dims": {
       "breadth": -1
@@ -2892,9 +2892,9 @@
      "id": "d",
      "label": "Check whether the classroom's network port or Wi-Fi access point is the common cause",
      "effects": {
-      "new-itsupport.network_admin": 2,
-      "new-itsupport.noc": 1,
-      "new-itsupport.cloud_ops": 1
+      "itsupport.network_admin": 2,
+      "itsupport.noc": 1,
+      "itsupport.cloud_ops": 1
      },
      "motivations": [
       "mastery"
@@ -2902,10 +2902,10 @@
     }
    ],
    "differentiates": [
-    "new-itsupport.desktop_field",
-    "new-itsupport.service_desk",
-    "new-itsupport.sysadmin",
-    "new-itsupport.network_admin"
+    "itsupport.desktop_field",
+    "itsupport.service_desk",
+    "itsupport.sysadmin",
+    "itsupport.network_admin"
    ],
    "dimensions": [
     "physical",

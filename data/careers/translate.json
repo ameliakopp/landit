@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "field_id": "new-translate",
+ "field_id": "translate",
  "field_title": "Translation & interpreting",
  "family": "Languages & language services",
- "is_new_family": true,
+ "is_new_family": false,
  "adjacent_fields": [
   "intl",
   "journal",
@@ -14,9 +14,9 @@
  "researcher_notes": "Split into seven profiles by setting and output, because the credential, daily work and employer change completely between them. Live interpreting is four jobs: medical (patients and clinicians; 40-hour course + CMI/CHI), court (word-for-word on the record; state/federal certification), ASL (a separate visual language; RID NIC requires a bachelor's), and conference/diplomatic (simultaneous in a booth; usually a master's). Written work is three: translation (producing the text, mostly freelance, increasingly MT post-editing), localization project management (running multi-language software/content pipelines; rarely translating) and government language specialist (FBI/State/DoD linguists summarizing and translating intercepted or seized material with a clearance). Merged: in-house vs. freelance translators and post-editors into one translation profile (same work); phone/video remote interpreters into medical; educational K-12 and VRS interpreters into ASL; 'language specialist' and contract linguist into government linguist. Military cryptologic linguists stay with military.intelligence and analysts with intl.intelligence_analysis; ESL teaching stays with teaching.esl_bilingual. Pay uses the BLS OOH median for SOC 27-3091 (May 2025, $60,170; 2% projected growth 2025-2035) as a broad anchor; specialty ranges come from Salary.com, Payscale, Zippia, Glassdoor, ATA survey and court postings. Conference, ASL and government pay lack reliable specialty figures and are marked estimated. Search budget: 14 searches; State Department and federal staff interpreter pay scales were not found.",
  "specializations": [
   {
-   "id": "new-translate.medical_interpreting",
+   "id": "translate.medical_interpreting",
    "name": "Medical and healthcare interpreting",
-   "parent_field": "new-translate",
+   "parent_field": "translate",
    "subcategory": "Community interpreting (healthcare)",
    "status": "established",
    "summary": "You stand next to a doctor and a patient who don't share a language and say everything each of them says in the other language, so the patient understands their diagnosis and the doctor gets the real story.",
@@ -71,8 +71,8 @@
    ],
    "progression": "Bilingual student or patient-services job -> 40+ hour medical interpreter course -> Medical Interpreter -> CMI or CHI certification -> Lead interpreter / trainer -> Language Services Manager",
    "related": [
-    "new-translate.asl_interpreting",
-    "new-translate.court_interpreting",
+    "translate.asl_interpreting",
+    "translate.court_interpreting",
     "health.health_education",
     "nursing.nurse_practitioner"
    ],
@@ -382,9 +382,9 @@
    "researched_at": "2026-12-06"
   },
   {
-   "id": "new-translate.court_interpreting",
+   "id": "translate.court_interpreting",
    "name": "Court and legal interpreting",
-   "parent_field": "new-translate",
+   "parent_field": "translate",
    "subcategory": "Judicial interpreting",
    "status": "established",
    "summary": "You interpret in courtrooms, depositions and attorney meetings, word for word, so a defendant or witness who doesn't speak English gets a fair hearing.",
@@ -437,8 +437,8 @@
    ],
    "progression": "Bilingual + legal terminology training -> pass state written exam -> registered/provisional interpreter -> pass state oral certification -> staff court interpreter -> federal certification (FCICE, Spanish) or coordinator role",
    "related": [
-    "new-translate.medical_interpreting",
-    "new-translate.conference_interpreting",
+    "translate.medical_interpreting",
+    "translate.conference_interpreting",
     "legal.litigation_paralegal",
     "legal.litigation_attorney"
    ],
@@ -745,9 +745,9 @@
    "researched_at": "2026-12-06"
   },
   {
-   "id": "new-translate.asl_interpreting",
+   "id": "translate.asl_interpreting",
    "name": "ASL and signed language interpreting",
-   "parent_field": "new-translate",
+   "parent_field": "translate",
    "subcategory": "Signed language interpreting",
    "status": "established",
    "summary": "You interpret between American Sign Language and spoken English so Deaf and hearing people can talk in classrooms, doctor visits, workplaces and video calls.",
@@ -802,7 +802,7 @@
    ],
    "progression": "ASL classes + Deaf community involvement -> Interpreter Training Program (associate or bachelor's) -> educational/VRS work -> NIC certification -> specialized or freelance community work -> mentor/coordinator",
    "related": [
-    "new-translate.medical_interpreting",
+    "translate.medical_interpreting",
     "teaching.special_education",
     "edu.student_advising"
    ],
@@ -1093,9 +1093,9 @@
    "researched_at": "2026-12-06"
   },
   {
-   "id": "new-translate.conference_interpreting",
+   "id": "translate.conference_interpreting",
    "name": "Conference and diplomatic interpreting",
-   "parent_field": "new-translate",
+   "parent_field": "translate",
    "subcategory": "Conference interpreting",
    "status": "established",
    "summary": "You sit in a soundproof booth with headphones and speak a speaker's words in another language at the same time they say them, at international meetings, summits and business conferences.",
@@ -1147,8 +1147,8 @@
    ],
    "progression": "Near-native in 2+ languages -> graduate degree in conference interpreting -> freelance and remote meetings -> test into government/international rosters -> staff or senior diplomatic interpreter",
    "related": [
-    "new-translate.court_interpreting",
-    "new-translate.government_linguist",
+    "translate.court_interpreting",
+    "translate.government_linguist",
     "intl.foreign_service"
    ],
    "education": {
@@ -1436,9 +1436,9 @@
    "researched_at": "2026-12-06"
   },
   {
-   "id": "new-translate.translation",
+   "id": "translate.translation",
    "name": "Written translation",
-   "parent_field": "new-translate",
+   "parent_field": "translate",
    "subcategory": "Translation",
    "status": "established",
    "summary": "You turn written documents, like contracts, medical records, websites or books, from one language into another so they read as if they were written in that language from the start.",
@@ -1496,8 +1496,8 @@
    ],
    "progression": "Language major or heritage speaker -> translation certificate or MA -> reviewer/post-editor at an LSP or freelance on platforms -> specialty translator -> ATA certification -> senior reviser, lead linguist, or own translation business",
    "related": [
-    "new-translate.localization",
-    "new-translate.government_linguist",
+    "translate.localization",
+    "translate.government_linguist",
     "journal.copy_fact",
     "journal.book_publishing"
    ],
@@ -1804,9 +1804,9 @@
    "researched_at": "2026-12-06"
   },
   {
-   "id": "new-translate.localization",
+   "id": "translate.localization",
    "name": "Localization project management",
-   "parent_field": "new-translate",
+   "parent_field": "translate",
    "subcategory": "Localization",
    "status": "established",
    "summary": "You run the process that gets an app, game or website released in 10 or 20 languages at once: sending text to translators, tracking deadlines, and catching bugs like German words that don't fit on a button.",
@@ -1860,7 +1860,7 @@
    ],
    "progression": "Coordinator at an LSP or tech company -> Localization project manager -> Program manager (owns languages/markets, vendors, tooling) -> Head of localization / globalization",
    "related": [
-    "new-translate.translation",
+    "translate.translation",
     "ops.project_coordination",
     "pm.technical_program"
    ],
@@ -2183,9 +2183,9 @@
    "researched_at": "2026-12-06"
   },
   {
-   "id": "new-translate.government_linguist",
+   "id": "translate.government_linguist",
    "name": "Government language specialist (national security linguist)",
-   "parent_field": "new-translate",
+   "parent_field": "translate",
    "subcategory": "Government and intelligence language work",
    "status": "established",
    "summary": "You use a critical language like Arabic, Chinese, Russian or Persian for a federal agency, translating and summarizing intercepted calls, seized documents and foreign media, usually with a security clearance.",
@@ -2242,8 +2242,8 @@
    "related": [
     "intl.intelligence_analysis",
     "military.intelligence",
-    "new-translate.translation",
-    "new-translate.conference_interpreting"
+    "translate.translation",
+    "translate.conference_interpreting"
    ],
    "education": {
     "typical": "Bachelor's degree helps (and is needed for some GS grades); the real gates are passing agency language proficiency tests (reading, listening, translation) and a background investigation for a security clearance. U.S. citizenship required.",
@@ -2527,18 +2527,18 @@
  ],
  "clusters": [
   {
-   "id": "new-translate.c1",
+   "id": "translate.c1",
    "name": "Live interpreting: which setting?",
    "members": [
-    "new-translate.medical_interpreting",
-    "new-translate.court_interpreting",
-    "new-translate.asl_interpreting",
-    "new-translate.conference_interpreting"
+    "translate.medical_interpreting",
+    "translate.court_interpreting",
+    "translate.asl_interpreting",
+    "translate.conference_interpreting"
    ],
    "common": "All four interpret live speech (or sign) between people in real time, follow a code of ethics, and are judged on accuracy under pressure. Students often think 'interpreter' is one job, but the setting changes the credential, the stress and the pay.",
    "differences": [
     {
-     "id": "new-translate.medical_interpreting",
+     "id": "translate.medical_interpreting",
      "distinct": "Patients and clinicians, mostly consecutive, emotional moments, fastest entry (40-hour course)",
      "responsibilities": "Exams, consents, discharges, ER calls; sight-translating forms",
      "skills": [
@@ -2553,7 +2553,7 @@
      "preferences": "People-facing, shift-based, in hospital or remote queue"
     },
     {
-     "id": "new-translate.court_interpreting",
+     "id": "translate.court_interpreting",
      "distinct": "Word-for-word accuracy on the record in front of a judge; hard certification exams",
      "responsibilities": "Hearings, trials, depositions, plea forms",
      "skills": [
@@ -2568,7 +2568,7 @@
      "preferences": "Most structured and rule-bound; in person at courthouses"
     },
     {
-     "id": "new-translate.asl_interpreting",
+     "id": "translate.asl_interpreting",
      "distinct": "A visual language and Deaf culture; physical, team-interpreted, many settings",
      "responsibilities": "Classes, VRS calls, appointments, meetings",
      "skills": [
@@ -2583,7 +2583,7 @@
      "preferences": "Most variable and physical; strong community"
     },
     {
-     "id": "new-translate.conference_interpreting",
+     "id": "translate.conference_interpreting",
      "distinct": "Simultaneous in a booth at international meetings; usually needs a master's",
      "responsibilities": "Speeches, negotiations, summits, prep glossaries",
      "skills": [
@@ -2599,42 +2599,42 @@
     }
    ],
    "question_ids": [
-    "new-translate.q1",
-    "new-translate.q2",
-    "new-translate.q4",
-    "new-translate.q6"
+    "translate.q1",
+    "translate.q2",
+    "translate.q4",
+    "translate.q6"
    ],
    "fit_patterns": [
     {
-     "id": "new-translate.medical_interpreting",
+     "id": "translate.medical_interpreting",
      "pattern": "Picks the ER exam room (q1a), the doctor's bad news (q4a) and the medical terminology elective (q6c)"
     },
     {
-     "id": "new-translate.court_interpreting",
+     "id": "translate.court_interpreting",
      "pattern": "Picks the trial testimony (q1b), lawyers objecting to every word (q4b) and the criminal procedure elective (q6b)"
     },
     {
-     "id": "new-translate.asl_interpreting",
+     "id": "translate.asl_interpreting",
      "pattern": "Picks the Deaf community event (q2a) and ASL III (q6a)"
     },
     {
-     "id": "new-translate.conference_interpreting",
+     "id": "translate.conference_interpreting",
      "pattern": "Picks the booth (q1d), shadowing news out loud (q2b) and the microphone in front of 500 delegates (q4d)"
     }
    ]
   },
   {
-   "id": "new-translate.c2",
+   "id": "translate.c2",
    "name": "Written language work: translator, localization or government linguist?",
    "members": [
-    "new-translate.translation",
-    "new-translate.localization",
-    "new-translate.government_linguist"
+    "translate.translation",
+    "translate.localization",
+    "translate.government_linguist"
    ],
    "common": "All three work with written or recorded language at a desk rather than live in front of people, and all are being reshaped by machine translation.",
    "differences": [
     {
-     "id": "new-translate.translation",
+     "id": "translate.translation",
      "distinct": "You produce the translated text yourself, mostly alone, often freelance",
      "responsibilities": "Translate, post-edit and review documents",
      "skills": [
@@ -2649,7 +2649,7 @@
      "preferences": "Independent, remote, flexible schedule"
     },
     {
-     "id": "new-translate.localization",
+     "id": "translate.localization",
      "distinct": "You manage the pipeline for many languages at a tech company or agency; you rarely translate",
      "responsibilities": "Route jobs, manage vendors, organize QA, ship releases",
      "skills": [
@@ -2664,7 +2664,7 @@
      "preferences": "Collaborative, fast-paced, tech environment"
     },
     {
-     "id": "new-translate.government_linguist",
+     "id": "translate.government_linguist",
      "distinct": "You translate and summarize intercepted or seized material for federal investigations, with a clearance",
      "responsibilities": "Audio summaries, transcripts, document translation, flagging leads",
      "skills": [
@@ -2680,21 +2680,21 @@
     }
    ],
    "question_ids": [
-    "new-translate.q3",
-    "new-translate.q5",
-    "new-translate.q2"
+    "translate.q3",
+    "translate.q5",
+    "translate.q2"
    ],
    "fit_patterns": [
     {
-     "id": "new-translate.translation",
+     "id": "translate.translation",
      "pattern": "Picks translating the strings yourself (q3a) and freelance (q5a)"
     },
     {
-     "id": "new-translate.localization",
+     "id": "translate.localization",
      "pattern": "Picks chasing 12 vendors (q3b), the tech company team (q5c) and the i18n elective (q6d)"
     },
     {
-     "id": "new-translate.government_linguist",
+     "id": "translate.government_linguist",
      "pattern": "Picks summarizing an Arabic article (q2d), the badge and clearance (q5b) and the critical language elective (q6e)"
     }
    ]
@@ -2702,7 +2702,7 @@
  ],
  "questions": [
   {
-   "id": "new-translate.q1",
+   "id": "translate.q1",
    "stage": "refine",
    "prompt": "You speak two languages and an agency offers you four paid jobs this week. Which one do you take?",
    "choices": [
@@ -2710,10 +2710,10 @@
      "id": "a",
      "label": "Interpret in an ER exam room while a mother describes her toddler's seizure to the nurse",
      "effects": {
-      "new-translate.medical_interpreting": 3,
-      "new-translate.asl_interpreting": 1,
-      "new-translate.court_interpreting": 1,
-      "new-translate.translation": -1
+      "translate.medical_interpreting": 3,
+      "translate.asl_interpreting": 1,
+      "translate.court_interpreting": 1,
+      "translate.translation": -1
      },
      "dims": {
       "audience": 2
@@ -2726,9 +2726,9 @@
      "id": "b",
      "label": "Interpret a witness's testimony in a criminal trial, word for word, slang and swearing included",
      "effects": {
-      "new-translate.court_interpreting": 3,
-      "new-translate.medical_interpreting": 1,
-      "new-translate.localization": -1
+      "translate.court_interpreting": 3,
+      "translate.medical_interpreting": 1,
+      "translate.localization": -1
      },
      "dims": {
       "structure": -2
@@ -2741,11 +2741,11 @@
      "id": "c",
      "label": "Translate a 20-page product manual on your laptop by Friday",
      "effects": {
-      "new-translate.translation": 3,
-      "new-translate.localization": 1,
-      "new-translate.government_linguist": 1,
-      "new-translate.medical_interpreting": -2,
-      "new-translate.conference_interpreting": -1
+      "translate.translation": 3,
+      "translate.localization": 1,
+      "translate.government_linguist": 1,
+      "translate.medical_interpreting": -2,
+      "translate.conference_interpreting": -1
      },
      "dims": {
       "audience": -2,
@@ -2759,9 +2759,9 @@
      "id": "d",
      "label": "Sit in a booth at an international trade conference, interpreting speeches as they happen, swapping with a partner every 30 minutes",
      "effects": {
-      "new-translate.conference_interpreting": 3,
-      "new-translate.court_interpreting": 1,
-      "new-translate.translation": -1
+      "translate.conference_interpreting": 3,
+      "translate.court_interpreting": 1,
+      "translate.translation": -1
      },
      "dims": {
       "pace": 2
@@ -2772,10 +2772,10 @@
     }
    ],
    "differentiates": [
-    "new-translate.medical_interpreting",
-    "new-translate.court_interpreting",
-    "new-translate.translation",
-    "new-translate.conference_interpreting"
+    "translate.medical_interpreting",
+    "translate.court_interpreting",
+    "translate.translation",
+    "translate.conference_interpreting"
    ],
    "dimensions": [
     "audience",
@@ -2784,22 +2784,22 @@
    ],
    "follow_up": {
     "a": [
-     "new-translate.q4"
+     "translate.q4"
     ],
     "b": [
-     "new-translate.q4"
+     "translate.q4"
     ],
     "c": [
-     "new-translate.q3"
+     "translate.q3"
     ],
     "d": [
-     "new-translate.q4"
+     "translate.q4"
     ]
    },
    "why": "Separates live interpreting settings (hospital, court, booth) from written translation at the first step."
   },
   {
-   "id": "new-translate.q2",
+   "id": "translate.q2",
    "stage": "refine",
    "prompt": "You have a free evening to get better at language work. What do you actually spend it on?",
    "choices": [
@@ -2807,9 +2807,9 @@
      "id": "a",
      "label": "Going to a Deaf community social night to practice ASL",
      "effects": {
-      "new-translate.asl_interpreting": 3,
-      "new-translate.medical_interpreting": 1,
-      "new-translate.translation": -1
+      "translate.asl_interpreting": 3,
+      "translate.medical_interpreting": 1,
+      "translate.translation": -1
      },
      "dims": {
       "audience": 2
@@ -2822,9 +2822,9 @@
      "id": "b",
      "label": "Shadowing a news broadcast out loud in your second language, trying to keep up",
      "effects": {
-      "new-translate.conference_interpreting": 2,
-      "new-translate.court_interpreting": 1,
-      "new-translate.medical_interpreting": 1
+      "translate.conference_interpreting": 2,
+      "translate.court_interpreting": 1,
+      "translate.medical_interpreting": 1
      },
      "dims": {
       "pace": 1
@@ -2837,9 +2837,9 @@
      "id": "c",
      "label": "Reading an Arabic, Chinese or Russian news article and writing a tight English summary of what matters",
      "effects": {
-      "new-translate.government_linguist": 3,
-      "new-translate.translation": 1,
-      "new-translate.asl_interpreting": -1
+      "translate.government_linguist": 3,
+      "translate.translation": 1,
+      "translate.asl_interpreting": -1
      },
      "dims": {
       "audience": -1,
@@ -2853,10 +2853,10 @@
      "id": "d",
      "label": "Learning how a translation app stores its text strings so you can help localize an open-source project",
      "effects": {
-      "new-translate.localization": 3,
-      "new-translate.translation": 1,
-      "new-translate.asl_interpreting": -1,
-      "new-translate.court_interpreting": -1
+      "translate.localization": 3,
+      "translate.translation": 1,
+      "translate.asl_interpreting": -1,
+      "translate.court_interpreting": -1
      },
      "dims": {
       "mode": 1
@@ -2867,10 +2867,10 @@
     }
    ],
    "differentiates": [
-    "new-translate.asl_interpreting",
-    "new-translate.conference_interpreting",
-    "new-translate.government_linguist",
-    "new-translate.localization"
+    "translate.asl_interpreting",
+    "translate.conference_interpreting",
+    "translate.government_linguist",
+    "translate.localization"
    ],
    "dimensions": [
     "audience",
@@ -2879,7 +2879,7 @@
    "why": "What people practice for fun reveals which modality (sign, live speech, written analysis, software) they would enjoy daily."
   },
   {
-   "id": "new-translate.q3",
+   "id": "translate.q3",
    "stage": "refine",
    "prompt": "An app is launching in 12 languages next Thursday. Which part do you want?",
    "choices": [
@@ -2887,8 +2887,8 @@
      "id": "a",
      "label": "Translate the Spanish version yourself, making each phrase fit the button and sound natural",
      "effects": {
-      "new-translate.translation": 3,
-      "new-translate.localization": 1
+      "translate.translation": 3,
+      "translate.localization": 1
      },
      "dims": {
       "collab": -1,
@@ -2902,8 +2902,8 @@
      "id": "b",
      "label": "Track 12 vendors in the translation system, chase late files, and file a bug when German text overflows a button",
      "effects": {
-      "new-translate.localization": 3,
-      "new-translate.translation": -1
+      "translate.localization": 3,
+      "translate.translation": -1
      },
      "dims": {
       "collab": 2,
@@ -2917,9 +2917,9 @@
      "id": "c",
      "label": "Review the finished French version against the glossary and catch mistranslations before launch",
      "effects": {
-      "new-translate.translation": 2,
-      "new-translate.localization": 1,
-      "new-translate.government_linguist": 1
+      "translate.translation": 2,
+      "translate.localization": 1,
+      "translate.government_linguist": 1
      },
      "dims": {
       "mode": 1
@@ -2929,12 +2929,12 @@
      "id": "d",
      "label": "None of these. I'd rather be in a room helping people talk to each other",
      "effects": {
-      "new-translate.medical_interpreting": 1,
-      "new-translate.court_interpreting": 1,
-      "new-translate.asl_interpreting": 1,
-      "new-translate.conference_interpreting": 1,
-      "new-translate.localization": -2,
-      "new-translate.translation": -2
+      "translate.medical_interpreting": 1,
+      "translate.court_interpreting": 1,
+      "translate.asl_interpreting": 1,
+      "translate.conference_interpreting": 1,
+      "translate.localization": -2,
+      "translate.translation": -2
      },
      "dims": {
       "audience": 2
@@ -2942,8 +2942,8 @@
     }
    ],
    "differentiates": [
-    "new-translate.translation",
-    "new-translate.localization"
+    "translate.translation",
+    "translate.localization"
    ],
    "dimensions": [
     "collab",
@@ -2952,13 +2952,13 @@
    ],
    "follow_up": {
     "d": [
-     "new-translate.q4"
+     "translate.q4"
     ]
    },
    "why": "Separates doing the translation (translator) from running the multi-language pipeline (localization), and routes people-oriented students back to interpreting."
   },
   {
-   "id": "new-translate.q4",
+   "id": "translate.q4",
    "stage": "refine",
    "prompt": "Every language job has pressure. Which kind could you handle on a Tuesday afternoon?",
    "choices": [
@@ -2966,9 +2966,9 @@
      "id": "a",
      "label": "A doctor waiting on your words to tell a family their father's cancer has spread",
      "effects": {
-      "new-translate.medical_interpreting": 3,
-      "new-translate.asl_interpreting": 1,
-      "new-translate.conference_interpreting": -1
+      "translate.medical_interpreting": 3,
+      "translate.asl_interpreting": 1,
+      "translate.conference_interpreting": -1
      },
      "motivations": [
       "helping"
@@ -2978,9 +2978,9 @@
      "id": "b",
      "label": "A judge and two lawyers who will object if you add or leave out a single word",
      "effects": {
-      "new-translate.court_interpreting": 3,
-      "new-translate.government_linguist": 1,
-      "new-translate.asl_interpreting": -1
+      "translate.court_interpreting": 3,
+      "translate.government_linguist": 1,
+      "translate.asl_interpreting": -1
      },
      "dims": {
       "structure": -2
@@ -2990,9 +2990,9 @@
      "id": "c",
      "label": "5,000 words due by tomorrow morning and nobody to talk to about it",
      "effects": {
-      "new-translate.translation": 3,
-      "new-translate.government_linguist": 1,
-      "new-translate.medical_interpreting": -1
+      "translate.translation": 3,
+      "translate.government_linguist": 1,
+      "translate.medical_interpreting": -1
      },
      "dims": {
       "collab": -2,
@@ -3006,9 +3006,9 @@
      "id": "d",
      "label": "A minister speaking fast into a microphone while 500 delegates hear your voice in their headsets",
      "effects": {
-      "new-translate.conference_interpreting": 3,
-      "new-translate.court_interpreting": 1,
-      "new-translate.translation": -1
+      "translate.conference_interpreting": 3,
+      "translate.court_interpreting": 1,
+      "translate.translation": -1
      },
      "dims": {
       "pace": 2
@@ -3019,10 +3019,10 @@
     }
    ],
    "differentiates": [
-    "new-translate.medical_interpreting",
-    "new-translate.court_interpreting",
-    "new-translate.translation",
-    "new-translate.conference_interpreting"
+    "translate.medical_interpreting",
+    "translate.court_interpreting",
+    "translate.translation",
+    "translate.conference_interpreting"
    ],
    "dimensions": [
     "structure",
@@ -3032,7 +3032,7 @@
    "why": "Each specialization has a signature stress: emotional (medical), procedural scrutiny (court), solo deadlines (translation), real-time performance (conference)."
   },
   {
-   "id": "new-translate.q5",
+   "id": "translate.q5",
    "stage": "refine",
    "prompt": "Pick the job setup you'd want two years after graduating.",
    "choices": [
@@ -3040,10 +3040,10 @@
      "id": "a",
      "label": "Freelance: choose your own jobs, set your rates, invoice clients, work from anywhere",
      "effects": {
-      "new-translate.translation": 2,
-      "new-translate.conference_interpreting": 1,
-      "new-translate.asl_interpreting": 1,
-      "new-translate.government_linguist": -2
+      "translate.translation": 2,
+      "translate.conference_interpreting": 1,
+      "translate.asl_interpreting": 1,
+      "translate.government_linguist": -2
      },
      "dims": {
       "stability": 2,
@@ -3057,9 +3057,9 @@
      "id": "b",
      "label": "A federal badge, a security clearance and a steady GS salary, but you can't talk about your work at dinner",
      "effects": {
-      "new-translate.government_linguist": 3,
-      "new-translate.localization": -1,
-      "new-translate.translation": -1
+      "translate.government_linguist": 3,
+      "translate.localization": -1,
+      "translate.translation": -1
      },
      "dims": {
       "stability": -2,
@@ -3073,9 +3073,9 @@
      "id": "c",
      "label": "Salaried on a tech company team with sprints, Slack and release dates",
      "effects": {
-      "new-translate.localization": 3,
-      "new-translate.conference_interpreting": -1,
-      "new-translate.asl_interpreting": -1
+      "translate.localization": 3,
+      "translate.conference_interpreting": -1,
+      "translate.asl_interpreting": -1
      },
      "dims": {
       "collab": 2
@@ -3088,10 +3088,10 @@
      "id": "d",
      "label": "Staff job at a hospital or courthouse with set shifts, walking between rooms all day",
      "effects": {
-      "new-translate.medical_interpreting": 2,
-      "new-translate.court_interpreting": 2,
-      "new-translate.asl_interpreting": 1,
-      "new-translate.translation": -1
+      "translate.medical_interpreting": 2,
+      "translate.court_interpreting": 2,
+      "translate.asl_interpreting": 1,
+      "translate.translation": -1
      },
      "dims": {
       "schedule": -1,
@@ -3103,11 +3103,11 @@
     }
    ],
    "differentiates": [
-    "new-translate.government_linguist",
-    "new-translate.localization",
-    "new-translate.translation",
-    "new-translate.medical_interpreting",
-    "new-translate.court_interpreting"
+    "translate.government_linguist",
+    "translate.localization",
+    "translate.translation",
+    "translate.medical_interpreting",
+    "translate.court_interpreting"
    ],
    "dimensions": [
     "stability",
@@ -3117,7 +3117,7 @@
    "why": "Employment model differs sharply: freelance (translation, conference, much ASL), federal (government linguist), tech salary (localization), institutional staff (medical, court)."
   },
   {
-   "id": "new-translate.q6",
+   "id": "translate.q6",
    "stage": "refine",
    "prompt": "You can add one elective next semester. Which do you pick?",
    "choices": [
@@ -3125,8 +3125,8 @@
      "id": "a",
      "label": "ASL III and Deaf culture",
      "effects": {
-      "new-translate.asl_interpreting": 3,
-      "new-translate.medical_interpreting": 1
+      "translate.asl_interpreting": 3,
+      "translate.medical_interpreting": 1
      },
      "dims": {
       "physical": 1
@@ -3139,8 +3139,8 @@
      "id": "b",
      "label": "Criminal law and courtroom procedure",
      "effects": {
-      "new-translate.court_interpreting": 3,
-      "new-translate.government_linguist": 1
+      "translate.court_interpreting": 3,
+      "translate.government_linguist": 1
      },
      "motivations": [
       "ideas"
@@ -3150,8 +3150,8 @@
      "id": "c",
      "label": "Medical terminology and anatomy",
      "effects": {
-      "new-translate.medical_interpreting": 3,
-      "new-translate.translation": 1
+      "translate.medical_interpreting": 3,
+      "translate.translation": 1
      },
      "motivations": [
       "helping"
@@ -3161,8 +3161,8 @@
      "id": "d",
      "label": "Intro to coding and software internationalization",
      "effects": {
-      "new-translate.localization": 3,
-      "new-translate.translation": -1
+      "translate.localization": 3,
+      "translate.translation": -1
      },
      "dims": {
       "mode": 1
@@ -3175,8 +3175,8 @@
      "id": "e",
      "label": "Advanced Arabic, Chinese, Persian or Russian plus a regional politics seminar",
      "effects": {
-      "new-translate.government_linguist": 3,
-      "new-translate.conference_interpreting": 2
+      "translate.government_linguist": 3,
+      "translate.conference_interpreting": 2
      },
      "motivations": [
       "curiosity"
@@ -3184,12 +3184,12 @@
     }
    ],
    "differentiates": [
-    "new-translate.asl_interpreting",
-    "new-translate.court_interpreting",
-    "new-translate.medical_interpreting",
-    "new-translate.localization",
-    "new-translate.government_linguist",
-    "new-translate.conference_interpreting"
+    "translate.asl_interpreting",
+    "translate.court_interpreting",
+    "translate.medical_interpreting",
+    "translate.localization",
+    "translate.government_linguist",
+    "translate.conference_interpreting"
    ],
    "dimensions": [
     "mode"

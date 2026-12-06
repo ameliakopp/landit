@@ -1,9 +1,9 @@
 {
  "schema": 1,
- "field_id": "new-museum",
+ "field_id": "museum",
  "field_title": "Libraries, museums & archives",
  "family": "Cultural heritage & information",
- "is_new_family": true,
+ "is_new_family": false,
  "adjacent_fields": [
   "edu",
   "research",
@@ -14,9 +14,9 @@
  "researcher_notes": "Split by what you actually do with information or objects, following BLS's SOC lines where they fit: librarians (25-4022), library technicians/assistants (25-4031, 43-4121), archivists (25-4011), curators (25-4012), and museum technicians vs conservators (both 25-4013, split because conservation is bench treatment with its own 3-4 year master's while collections/registrar work is records, loans and handling). Records management and digital asset management are merged into one corporate/government information profile (same skills: taxonomy, metadata, retention), separate from archives because the employers, tools and goals (current records, legal compliance) differ. Public, academic and school librarians are one profile (titles.alternative) since the core work (reference, instruction, collections) is shared; cataloging/metadata librarians are folded in too. Museum educators are NOT a profile here because edu.informal_education already covers them; it is listed in related. Preparators/art handlers are folded into collections. Pay for archivists and curators uses BLS May 2023 hourly medians converted at 2,080 hours (stated in median_basis); the 6% projection is for the combined archivists/curators/museum workers group. Search budget limited role-level museum surveys; AAMD figures cited are dated and art-museum only.",
  "specializations": [
   {
-   "id": "new-museum.librarian",
+   "id": "museum.librarian",
    "name": "Librarian (public, academic and school)",
-   "parent_field": "new-museum",
+   "parent_field": "museum",
    "subcategory": "Libraries",
    "status": "established",
    "summary": "You help people find and use information: answering research questions, teaching search skills, choosing what the library buys and running programs, usually after a master's in library science.",
@@ -77,9 +77,9 @@
    ],
    "progression": "Library assistant or student worker -> MLIS -> Librarian I -> Librarian II / subject or youth specialist -> Branch or department head -> Library director / dean",
    "related": [
-    "new-museum.library_technician",
-    "new-museum.archivist",
-    "new-museum.records_dam",
+    "museum.library_technician",
+    "museum.archivist",
+    "museum.records_dam",
     "edu.informal_education",
     "research.policy_research_assistant"
    ],
@@ -394,9 +394,9 @@
    "researched_at": "2026-12-06"
   },
   {
-   "id": "new-museum.library_technician",
+   "id": "museum.library_technician",
    "name": "Library assistant / technician",
-   "parent_field": "new-museum",
+   "parent_field": "museum",
    "subcategory": "Libraries",
    "status": "established",
    "summary": "You keep the library running: checking items in and out, processing holds and new books, helping patrons at the front desk and keeping the shelves in order. No master's needed.",
@@ -450,9 +450,9 @@
    ],
    "progression": "Page or student worker -> Library assistant -> Library technician / associate -> Circulation or technical services supervisor; many go on to an MLIS and become librarians",
    "related": [
-    "new-museum.librarian",
-    "new-museum.archivist",
-    "new-museum.collections"
+    "museum.librarian",
+    "museum.archivist",
+    "museum.collections"
    ],
    "education": {
     "typical": "High school diploma to bachelor's; some technician jobs prefer a library technology certificate or associate degree. Lots of library experience counts more than the degree.",
@@ -730,9 +730,9 @@
    "researched_at": "2026-12-06"
   },
   {
-   "id": "new-museum.archivist",
+   "id": "museum.archivist",
    "name": "Archives (processing and reference)",
-   "parent_field": "new-museum",
+   "parent_field": "museum",
    "subcategory": "Archives and special collections",
    "status": "established",
    "summary": "You organize and describe one-of-a-kind papers, photos and records (a senator's letters, a company's old ads, a university's history) so researchers can find them, and help those researchers in the reading room.",
@@ -792,9 +792,9 @@
    ],
    "progression": "Student worker or intern in archives -> Archives assistant or term project archivist -> Archivist -> Lead / head of processing or special collections -> Department head / state archivist",
    "related": [
-    "new-museum.records_dam",
-    "new-museum.librarian",
-    "new-museum.curator",
+    "museum.records_dam",
+    "museum.librarian",
+    "museum.curator",
     "research.policy_research_assistant"
    ],
    "education": {
@@ -1121,9 +1121,9 @@
    "researched_at": "2026-12-06"
   },
   {
-   "id": "new-museum.curator",
+   "id": "museum.curator",
    "name": "Curatorial (exhibitions and collections research)",
-   "parent_field": "new-museum",
+   "parent_field": "museum",
    "subcategory": "Museums",
    "status": "established",
    "summary": "You decide what a museum collects and shows: researching objects, arguing for acquisitions, choosing what goes in an exhibition and writing the labels and catalogue that explain why it matters.",
@@ -1181,9 +1181,9 @@
    ],
    "progression": "Curatorial internship -> Curatorial assistant -> (MA or PhD) -> Assistant curator -> Associate curator -> Curator -> Chief curator / deputy director",
    "related": [
-    "new-museum.collections",
-    "new-museum.archivist",
-    "new-museum.conservation",
+    "museum.collections",
+    "museum.archivist",
+    "museum.conservation",
     "edu.informal_education",
     "journal.book_publishing"
    ],
@@ -1519,9 +1519,9 @@
    "researched_at": "2026-12-06"
   },
   {
-   "id": "new-museum.collections",
+   "id": "museum.collections",
    "name": "Collections management and registration",
-   "parent_field": "new-museum",
+   "parent_field": "museum",
    "subcategory": "Museums",
    "status": "established",
    "summary": "You are responsible for the museum's objects as physical things: where every item is, its condition, its paperwork, and getting it safely packed, shipped, installed and stored.",
@@ -1579,10 +1579,10 @@
    ],
    "progression": "Collections intern or art handler -> Collections assistant / assistant registrar -> Associate registrar -> Registrar or collections manager -> Director of collections",
    "related": [
-    "new-museum.curator",
-    "new-museum.conservation",
-    "new-museum.archivist",
-    "new-museum.library_technician"
+    "museum.curator",
+    "museum.conservation",
+    "museum.archivist",
+    "museum.library_technician"
    ],
    "education": {
     "typical": "Bachelor's (art history, history, anthropology, a science for natural history collections); museum technicians typically need a bachelor's (BLS). A museum studies MA helps for registrar and collections manager roles.",
@@ -1901,9 +1901,9 @@
    "researched_at": "2026-12-06"
   },
   {
-   "id": "new-museum.conservation",
+   "id": "museum.conservation",
    "name": "Conservation",
-   "parent_field": "new-museum",
+   "parent_field": "museum",
    "subcategory": "Museums",
    "status": "established",
    "summary": "You are part scientist, part craftsperson: examining paintings, documents or artifacts under a microscope and carefully repairing and stabilizing them so they last.",
@@ -1960,8 +1960,8 @@
    ],
    "progression": "Studio art + chemistry undergrad -> pre-program internships and technician work -> 3-4 year conservation master's -> fellowship -> Assistant conservator -> Conservator -> Head of department or private practice",
    "related": [
-    "new-museum.collections",
-    "new-museum.curator",
+    "museum.collections",
+    "museum.curator",
     "labsci.academic_research"
    ],
    "education": {
@@ -2282,9 +2282,9 @@
    "researched_at": "2026-12-06"
   },
   {
-   "id": "new-museum.records_dam",
+   "id": "museum.records_dam",
    "name": "Records and digital asset management",
-   "parent_field": "new-museum",
+   "parent_field": "museum",
    "subcategory": "Information management",
    "status": "established",
    "summary": "You organize an organization's information so people can find the right file and the company keeps (or deletes) records as the law requires: think brand image libraries, contracts and government records.",
@@ -2340,8 +2340,8 @@
    ],
    "progression": "Records or DAM coordinator -> Specialist -> Records or digital asset manager -> Information governance lead / director",
    "related": [
-    "new-museum.archivist",
-    "new-museum.library_technician",
+    "museum.archivist",
+    "museum.library_technician",
     "legal.ediscovery",
     "data.business_intelligence"
    ],
@@ -2643,18 +2643,18 @@
  ],
  "clusters": [
   {
-   "id": "new-museum.c1",
+   "id": "museum.c1",
    "name": "Information jobs: librarian, library technician, archivist or records manager?",
    "members": [
-    "new-museum.librarian",
-    "new-museum.library_technician",
-    "new-museum.archivist",
-    "new-museum.records_dam"
+    "museum.librarian",
+    "museum.library_technician",
+    "museum.archivist",
+    "museum.records_dam"
    ],
    "common": "All four organize information so people can find it, and all lean on cataloging and metadata; students often assume they are one career with one degree.",
    "differences": [
     {
-     "id": "new-museum.librarian",
+     "id": "museum.librarian",
      "distinct": "Helps and teaches the public; needs an MLIS",
      "responsibilities": "Reference, instruction, programs, collection choices",
      "skills": [
@@ -2669,7 +2669,7 @@
      "preferences": "Most people-facing; variable days; evening/weekend shifts"
     },
     {
-     "id": "new-museum.library_technician",
+     "id": "museum.library_technician",
      "distinct": "Runs daily library operations without a graduate degree",
      "responsibilities": "Circulation, holds, processing, shelving, copy cataloging",
      "skills": [
@@ -2684,7 +2684,7 @@
      "preferences": "Most structured and directed; fixed shifts"
     },
     {
-     "id": "new-museum.archivist",
+     "id": "museum.archivist",
      "distinct": "Describes unique, unpublished collections for researchers",
      "responsibilities": "Processing, finding aids, reading room, digitization",
      "skills": [
@@ -2699,7 +2699,7 @@
      "preferences": "Deliberate, independent, behind the scenes"
     },
     {
-     "id": "new-museum.records_dam",
+     "id": "museum.records_dam",
      "distinct": "Manages a company's or agency's own current files and records rules",
      "responsibilities": "DAM taxonomy, retention schedules, legal holds",
      "skills": [
@@ -2715,42 +2715,42 @@
     }
    ],
    "question_ids": [
-    "new-museum.q2",
-    "new-museum.q3",
-    "new-museum.q4",
-    "new-museum.q6"
+    "museum.q2",
+    "museum.q3",
+    "museum.q4",
+    "museum.q6"
    ],
    "fit_patterns": [
     {
-     "id": "new-museum.librarian",
+     "id": "museum.librarian",
      "pattern": "Picks helping a student at the desk (q2a), the MLIS path (q3a) and a patron's thank-you (q6a)"
     },
     {
-     "id": "new-museum.library_technician",
+     "id": "museum.library_technician",
      "pattern": "Picks checking in returns and holds (q2b) and starting work right away (q3b)"
     },
     {
-     "id": "new-museum.archivist",
+     "id": "museum.archivist",
      "pattern": "Picks sorting the letters into a finding aid (q1a), the MLIS path (q3a) and the historian finding the folder (q6b)"
     },
     {
-     "id": "new-museum.records_dam",
+     "id": "museum.records_dam",
      "pattern": "Picks the DAM tagging scheme or retention schedule (q4a/q4b) and the passed audit (q6c)"
     }
    ]
   },
   {
-   "id": "new-museum.c2",
+   "id": "museum.c2",
    "name": "Museum object jobs: curator, collections/registrar or conservator?",
    "members": [
-    "new-museum.curator",
-    "new-museum.collections",
-    "new-museum.conservation"
+    "museum.curator",
+    "museum.collections",
+    "museum.conservation"
    ],
    "common": "All three work with the same museum objects and the same exhibitions, so students who 'want to work in a museum' often lump them together.",
    "differences": [
     {
-     "id": "new-museum.curator",
+     "id": "museum.curator",
      "distinct": "Decides what to collect and show, and explains why",
      "responsibilities": "Research, object selection, labels, catalogues, acquisitions",
      "skills": [
@@ -2765,7 +2765,7 @@
      "preferences": "Most strategic and idea-driven; long horizons; competitive"
     },
     {
-     "id": "new-museum.collections",
+     "id": "museum.collections",
      "distinct": "Keeps track of objects and moves them safely",
      "responsibilities": "Records, condition reports, loans, shipping, storage, installs",
      "skills": [
@@ -2780,7 +2780,7 @@
      "preferences": "Executional, hands-on, structured"
     },
     {
-     "id": "new-museum.conservation",
+     "id": "museum.conservation",
      "distinct": "Physically repairs and stabilizes objects with science and craft",
      "responsibilities": "Examination, treatment, technical imaging, preventive advice",
      "skills": [
@@ -2796,21 +2796,21 @@
     }
    ],
    "question_ids": [
-    "new-museum.q1",
-    "new-museum.q3",
-    "new-museum.q5"
+    "museum.q1",
+    "museum.q3",
+    "museum.q5"
    ],
    "fit_patterns": [
     {
-     "id": "new-museum.curator",
+     "id": "museum.curator",
      "pattern": "Picks building the exhibit (q1d), the art history MA/PhD (q3d) and arguing why the painting matters (q5c)"
     },
     {
-     "id": "new-museum.collections",
+     "id": "museum.collections",
      "pattern": "Picks numbering and shelving the donation (q1c) and the condition report and crate (q5a)"
     },
     {
-     "id": "new-museum.conservation",
+     "id": "museum.conservation",
      "pattern": "Picks checking the quilt for damage (q1b), the chemistry plus conservation master's path (q3c) and retouching under the microscope (q5b)"
     }
    ]
@@ -2818,7 +2818,7 @@
  ],
  "questions": [
   {
-   "id": "new-museum.q1",
+   "id": "museum.q1",
    "stage": "refine",
    "prompt": "A family donates 40 boxes of their grandmother's letters, photos and a hand-stitched quilt to your local history center. Which job do you grab first?",
    "choices": [
@@ -2826,9 +2826,9 @@
      "id": "a",
      "label": "Read through the letters, sort them into groups and write the guide researchers will use to find them",
      "effects": {
-      "new-museum.archivist": 3,
-      "new-museum.records_dam": 1,
-      "new-museum.curator": -1
+      "museum.archivist": 3,
+      "museum.records_dam": 1,
+      "museum.curator": -1
      },
      "dims": {
       "pace": -1,
@@ -2842,9 +2842,9 @@
      "id": "b",
      "label": "Look closely at the quilt for mold, pests and torn seams and figure out how to stabilize it",
      "effects": {
-      "new-museum.conservation": 3,
-      "new-museum.collections": 1,
-      "new-museum.library_technician": -1
+      "museum.conservation": 3,
+      "museum.collections": 1,
+      "museum.library_technician": -1
      },
      "dims": {
       "physical": 2,
@@ -2858,9 +2858,9 @@
      "id": "c",
      "label": "Give every item a number, photograph it, enter it in the database and find it a safe spot in storage",
      "effects": {
-      "new-museum.collections": 3,
-      "new-museum.archivist": 1,
-      "new-museum.library_technician": 1
+      "museum.collections": 3,
+      "museum.archivist": 1,
+      "museum.library_technician": 1
      },
      "dims": {
       "structure": -1,
@@ -2874,9 +2874,9 @@
      "id": "d",
      "label": "Pick the 10 most powerful items and plan a small exhibit about her life",
      "effects": {
-      "new-museum.curator": 3,
-      "new-museum.archivist": -1,
-      "new-museum.conservation": -1
+      "museum.curator": 3,
+      "museum.archivist": -1,
+      "museum.conservation": -1
      },
      "dims": {
       "mode": -1,
@@ -2889,10 +2889,10 @@
     }
    ],
    "differentiates": [
-    "new-museum.archivist",
-    "new-museum.conservation",
-    "new-museum.collections",
-    "new-museum.curator"
+    "museum.archivist",
+    "museum.conservation",
+    "museum.collections",
+    "museum.curator"
    ],
    "dimensions": [
     "physical",
@@ -2901,19 +2901,19 @@
    ],
    "follow_up": {
     "d": [
-     "new-museum.q5"
+     "museum.q5"
     ],
     "b": [
-     "new-museum.q5"
+     "museum.q5"
     ],
     "c": [
-     "new-museum.q5"
+     "museum.q5"
     ]
    },
    "why": "Same donation, four kinds of work: describing it (archives), saving it physically (conservation), tracking it (collections) or interpreting it (curatorial)."
   },
   {
-   "id": "new-museum.q2",
+   "id": "museum.q2",
    "stage": "refine",
    "prompt": "It's a busy Saturday at a big public library. Which shift do you want?",
    "choices": [
@@ -2921,8 +2921,8 @@
      "id": "a",
      "label": "At the help desk: a job seeker needs resume help and a student needs sources for a paper",
      "effects": {
-      "new-museum.librarian": 3,
-      "new-museum.library_technician": 1
+      "museum.librarian": 3,
+      "museum.library_technician": 1
      },
      "dims": {
       "audience": 2,
@@ -2936,8 +2936,8 @@
      "id": "b",
      "label": "Running circulation: checking in carts of returns, filling holds and fixing the self-checkout",
      "effects": {
-      "new-museum.library_technician": 3,
-      "new-museum.librarian": -1
+      "museum.library_technician": 3,
+      "museum.librarian": -1
      },
      "dims": {
       "structure": -2,
@@ -2951,10 +2951,10 @@
      "id": "c",
      "label": "In the back office fixing messy catalog records and tagging the new digital collection",
      "effects": {
-      "new-museum.records_dam": 2,
-      "new-museum.archivist": 1,
-      "new-museum.library_technician": 1,
-      "new-museum.librarian": -1
+      "museum.records_dam": 2,
+      "museum.archivist": 1,
+      "museum.library_technician": 1,
+      "museum.librarian": -1
      },
      "dims": {
       "audience": -2
@@ -2967,10 +2967,10 @@
      "id": "d",
      "label": "Honestly, none of these. I'd rather be working with objects than with the public",
      "effects": {
-      "new-museum.collections": 2,
-      "new-museum.conservation": 2,
-      "new-museum.librarian": -2,
-      "new-museum.library_technician": -1
+      "museum.collections": 2,
+      "museum.conservation": 2,
+      "museum.librarian": -2,
+      "museum.library_technician": -1
      },
      "dims": {
       "audience": -2,
@@ -2979,10 +2979,10 @@
     }
    ],
    "differentiates": [
-    "new-museum.librarian",
-    "new-museum.library_technician",
-    "new-museum.records_dam",
-    "new-museum.collections"
+    "museum.librarian",
+    "museum.library_technician",
+    "museum.records_dam",
+    "museum.collections"
    ],
    "dimensions": [
     "audience",
@@ -2991,13 +2991,13 @@
    ],
    "follow_up": {
     "d": [
-     "new-museum.q1"
+     "museum.q1"
     ]
    },
    "why": "Separates public-facing librarianship from operational library work, behind-the-scenes metadata work and object-focused museum work."
   },
   {
-   "id": "new-museum.q3",
+   "id": "museum.q3",
    "stage": "refine",
    "prompt": "You graduate next spring. Which next three years sounds most like you?",
    "choices": [
@@ -3005,9 +3005,9 @@
      "id": "a",
      "label": "A two-year library and information science master's, online, while working part-time in a library",
      "effects": {
-      "new-museum.librarian": 3,
-      "new-museum.archivist": 2,
-      "new-museum.library_technician": -1
+      "museum.librarian": 3,
+      "museum.archivist": 2,
+      "museum.library_technician": -1
      },
      "dims": {
       "horizon": -1
@@ -3020,11 +3020,11 @@
      "id": "b",
      "label": "Start working right away with your bachelor's and learn on the job",
      "effects": {
-      "new-museum.library_technician": 2,
-      "new-museum.collections": 2,
-      "new-museum.records_dam": 2,
-      "new-museum.conservation": -2,
-      "new-museum.curator": -1
+      "museum.library_technician": 2,
+      "museum.collections": 2,
+      "museum.records_dam": 2,
+      "museum.conservation": -2,
+      "museum.curator": -1
      },
      "dims": {
       "horizon": 1
@@ -3037,8 +3037,8 @@
      "id": "c",
      "label": "More chemistry and studio art classes, a year of pre-program lab work, then a 3-year conservation master's",
      "effects": {
-      "new-museum.conservation": 3,
-      "new-museum.curator": -1
+      "museum.conservation": 3,
+      "museum.curator": -1
      },
      "dims": {
       "breadth": -2,
@@ -3053,9 +3053,9 @@
      "id": "d",
      "label": "A master's or PhD in art history: years of research, foreign languages and writing",
      "effects": {
-      "new-museum.curator": 3,
-      "new-museum.archivist": 1,
-      "new-museum.library_technician": -1
+      "museum.curator": 3,
+      "museum.archivist": 1,
+      "museum.library_technician": -1
      },
      "dims": {
       "horizon": -2,
@@ -3067,12 +3067,12 @@
     }
    ],
    "differentiates": [
-    "new-museum.librarian",
-    "new-museum.library_technician",
-    "new-museum.conservation",
-    "new-museum.curator",
-    "new-museum.collections",
-    "new-museum.records_dam"
+    "museum.librarian",
+    "museum.library_technician",
+    "museum.conservation",
+    "museum.curator",
+    "museum.collections",
+    "museum.records_dam"
    ],
    "dimensions": [
     "horizon",
@@ -3081,7 +3081,7 @@
    "why": "Training paths differ sharply in this family (MLIS, no degree, conservation master's, art history PhD); willingness to take one is a strong fit signal."
   },
   {
-   "id": "new-museum.q4",
+   "id": "museum.q4",
    "stage": "refine",
    "prompt": "A company's marketing team can never find the approved logo, and legal wants to know which old contracts it can shred. Which fix do you take on?",
    "choices": [
@@ -3089,8 +3089,8 @@
      "id": "a",
      "label": "Build the tags, folders and permissions in their image library so anyone finds the right logo in 10 seconds",
      "effects": {
-      "new-museum.records_dam": 3,
-      "new-museum.library_technician": 1
+      "museum.records_dam": 3,
+      "museum.library_technician": 1
      },
      "dims": {
       "location": 1,
@@ -3104,8 +3104,8 @@
      "id": "b",
      "label": "Write the rules for how long each kind of document must be kept, then run the shredding",
      "effects": {
-      "new-museum.records_dam": 2,
-      "new-museum.archivist": 1
+      "museum.records_dam": 2,
+      "museum.archivist": 1
      },
      "dims": {
       "structure": -1
@@ -3118,8 +3118,8 @@
      "id": "c",
      "label": "Pull the 1950s ad campaigns out of storage and start a company archive and history exhibit",
      "effects": {
-      "new-museum.archivist": 2,
-      "new-museum.curator": 2
+      "museum.archivist": 2,
+      "museum.curator": 2
      },
      "dims": {
       "horizon": -1
@@ -3132,17 +3132,17 @@
      "id": "d",
      "label": "Neither. I want to work for a library or museum that serves the public, not a company",
      "effects": {
-      "new-museum.librarian": 1,
-      "new-museum.curator": 1,
-      "new-museum.collections": 1,
-      "new-museum.records_dam": -2
+      "museum.librarian": 1,
+      "museum.curator": 1,
+      "museum.collections": 1,
+      "museum.records_dam": -2
      }
     }
    ],
    "differentiates": [
-    "new-museum.records_dam",
-    "new-museum.archivist",
-    "new-museum.curator"
+    "museum.records_dam",
+    "museum.archivist",
+    "museum.curator"
    ],
    "dimensions": [
     "location",
@@ -3151,7 +3151,7 @@
    "why": "Tests appetite for corporate information management versus heritage work for the public."
   },
   {
-   "id": "new-museum.q5",
+   "id": "museum.q5",
    "stage": "refine",
    "prompt": "Your museum is lending a painting to another museum across the country. Which part do you want?",
    "choices": [
@@ -3159,8 +3159,8 @@
      "id": "a",
      "label": "Write the condition report, book the climate-controlled truck, sort the insurance and fly along as courier",
      "effects": {
-      "new-museum.collections": 3,
-      "new-museum.conservation": 1
+      "museum.collections": 3,
+      "museum.conservation": 1
      },
      "dims": {
       "level": 1,
@@ -3174,8 +3174,8 @@
      "id": "b",
      "label": "Spend two weeks under a microscope securing flaking paint so it survives the trip",
      "effects": {
-      "new-museum.conservation": 3,
-      "new-museum.collections": -1
+      "museum.conservation": 3,
+      "museum.collections": -1
      },
      "dims": {
       "pace": -2,
@@ -3189,8 +3189,8 @@
      "id": "c",
      "label": "Write the essay for the exhibition catalogue explaining why this painting changes how we see the artist",
      "effects": {
-      "new-museum.curator": 3,
-      "new-museum.archivist": -1
+      "museum.curator": 3,
+      "museum.archivist": -1
      },
      "dims": {
       "mode": -1,
@@ -3205,9 +3205,9 @@
      "id": "d",
      "label": "Make the high-res images and online record so people can still see it while it's away",
      "effects": {
-      "new-museum.records_dam": 2,
-      "new-museum.archivist": 1,
-      "new-museum.library_technician": 1
+      "museum.records_dam": 2,
+      "museum.archivist": 1,
+      "museum.library_technician": 1
      },
      "dims": {
       "location": 1
@@ -3218,10 +3218,10 @@
     }
    ],
    "differentiates": [
-    "new-museum.collections",
-    "new-museum.conservation",
-    "new-museum.curator",
-    "new-museum.records_dam"
+    "museum.collections",
+    "museum.conservation",
+    "museum.curator",
+    "museum.records_dam"
    ],
    "dimensions": [
     "level",
@@ -3231,7 +3231,7 @@
    "why": "One loan, four roles: logistics and risk (registrar), treatment (conservator), interpretation (curator), digital access (DAM/archives)."
   },
   {
-   "id": "new-museum.q6",
+   "id": "museum.q6",
    "stage": "refine",
    "prompt": "It's Friday. Which message would make your week?",
    "choices": [
@@ -3239,8 +3239,8 @@
      "id": "a",
      "label": "\"Thanks to your help I finished my paper / got the job interview.\"",
      "effects": {
-      "new-museum.librarian": 3,
-      "new-museum.library_technician": 1
+      "museum.librarian": 3,
+      "museum.library_technician": 1
      },
      "dims": {
       "audience": 2
@@ -3253,8 +3253,8 @@
      "id": "b",
      "label": "\"A historian found the exact letter she needed because of how you described that collection.\"",
      "effects": {
-      "new-museum.archivist": 3,
-      "new-museum.curator": 1
+      "museum.archivist": 3,
+      "museum.curator": 1
      },
      "dims": {
       "audience": -1,
@@ -3268,9 +3268,9 @@
      "id": "c",
      "label": "\"The audit passed and legal found every document it needed in an hour.\"",
      "effects": {
-      "new-museum.records_dam": 3,
-      "new-museum.collections": 1,
-      "new-museum.curator": -1
+      "museum.records_dam": 3,
+      "museum.collections": 1,
+      "museum.curator": -1
      },
      "dims": {
       "structure": -1,
@@ -3284,8 +3284,8 @@
      "id": "d",
      "label": "\"A critic called your exhibition the most thought-provoking show of the year.\"",
      "effects": {
-      "new-museum.curator": 3,
-      "new-museum.library_technician": -1
+      "museum.curator": 3,
+      "museum.library_technician": -1
      },
      "dims": {
       "competition": 1
@@ -3296,10 +3296,10 @@
     }
    ],
    "differentiates": [
-    "new-museum.librarian",
-    "new-museum.archivist",
-    "new-museum.records_dam",
-    "new-museum.curator"
+    "museum.librarian",
+    "museum.archivist",
+    "museum.records_dam",
+    "museum.curator"
    ],
    "dimensions": [
     "audience",

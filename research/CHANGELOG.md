@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-06 (nine new fields)
+- The nine researched families are now full app fields (72 total): itsupport, civileng, manufact, agri, vet,
+  geo, planning, museum, translate. Each has career-quiz tags and tasks, skills, titles, title keywords, pay
+  band, hours, O*NET occupations (36 occupations added to the embedded O*NET table) and the specialization
+  research. Their keywords are checked before broad ones (KW_FIRST). Field pictures still use the default.
+- Research files renamed from new-<slug> to <slug>.
+
 ## 2026-12-06 (research complete)
 - Research batches 2 to 10: all 63 app fields and 9 new career families researched and fact-checked
   (72 files, 493 specializations, 430 questions, 2,273 source URLs).
