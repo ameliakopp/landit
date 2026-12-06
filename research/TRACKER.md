@@ -40,30 +40,38 @@ Status ladder: discovered → researched (file exists) → structured (passes sc
 | accounting | Accounting & audit | validated, integrated | 7 | 6 / 1 / 0 | 19 | 0.64 | 6 |
 | advocacy | Advocacy & organizing | validated, integrated | 6 | 4 / 2 / 0 | 43 | 0.64 | 6 |
 | ai | AI & machine learning | validated, integrated | 6 | 5 / 1 / 0 | 34 | 0.53 | 6 |
+| arch | Architecture & interior design | validated, integrated | 7 | 5 / 2 / 0 | 35 | 0.54 | 6 |
 | auto | Auto mechanic | validated, integrated | 6 | 4 / 2 / 0 | 24 | 0.63 | 6 |
 | campaign | Political campaigns | validated, integrated | 7 | 5 / 2 / 0 | 38 | 0.60 | 6 |
+| construct | Construction, welding & carpentry | validated, integrated | 8 | 7 / 1 / 0 | 31 | 0.66 | 6 |
+| cyber | Cybersecurity | validated, integrated | 7 | 5 / 2 / 0 | 38 | 0.58 | 6 |
 | edu | Education & learning design | validated, integrated | 8 | 8 / 0 / 0 | 24 | 0.64 | 6 |
 | elec | Electrician | validated, integrated | 6 | 2 / 4 / 0 | 33 | 0.64 | 6 |
 | fashion | Fashion design & buying | validated, integrated | 7 | 4 / 3 / 0 | 36 | 0.64 | 6 |
 | film | Film & TV production | validated, integrated | 8 | 6 / 1 / 1 | 33 | 0.59 | 6 |
+| firstresp | Firefighting, EMT & police | validated, integrated | 6 | 6 / 0 / 0 | 21 | 0.67 | 6 |
+| fundraise | Nonprofit fundraising | validated, integrated | 7 | 4 / 3 / 0 | 31 | 0.61 | 6 |
 | hardware | Hardware & mechanical engineering | validated, integrated | 7 | 7 / 0 / 0 | 29 | 0.61 | 6 |
 | health | Healthcare & public health | validated, integrated | 6 | 4 / 2 / 0 | 42 | 0.62 | 5 |
 | hosp | Hospitality & restaurants | validated, integrated | 6 | 6 / 0 / 0 | 36 | 0.64 | 6 |
 | hvac | HVAC technician | validated, integrated | 6 | 5 / 1 / 0 | 27 | 0.62 | 6 |
 | intl | International affairs | validated, integrated | 6 | 3 / 3 / 0 | 33 | 0.55 | 6 |
+| labsci | Lab science & biotech | validated, integrated | 7 | 6 / 1 / 0 | 34 | 0.60 | 6 |
 | legal | Law & legal | validated, integrated | 7 | 7 / 0 / 0 | 22 | 0.69 | 6 |
 | legis | Legislative & government offices | validated, integrated | 7 | 5 / 2 / 0 | 22 | 0.63 | 6 |
+| military | Military | validated, integrated | 7 | 7 / 0 / 0 | 29 | 0.64 | 6 |
 | music | Music & entertainment | validated, integrated | 7 | 6 / 1 / 0 | 37 | 0.56 | 6 |
 | nursing | Nursing & allied health | validated, integrated | 7 | 7 / 0 / 0 | 24 | 0.69 | 6 |
 | plumb | Plumber | validated, integrated | 6 | 4 / 2 / 0 | 36 | 0.62 | 6 |
 | polcomms | Political communications | validated, integrated | 7 | 7 / 0 / 0 | 32 | 0.61 | 6 |
 | polling | Polling & political data | validated, integrated | 5 | 4 / 1 / 0 | 38 | 0.63 | 6 |
 | realestate | Real estate | validated, integrated | 7 | 6 / 1 / 0 | 33 | 0.64 | 6 |
+| socwork | Social work & counseling | validated, integrated | 7 | 4 / 3 / 0 | 29 | 0.60 | 6 |
 | sports | Sports business | validated, integrated | 7 | 5 / 1 / 1 | 58 | 0.59 | 6 |
 | supply | Supply chain & logistics | validated, integrated | 7 | 5 / 2 / 0 | 44 | 0.62 | 6 |
 | teaching | Teaching | validated, integrated | 7 | 6 / 1 / 0 | 19 | 0.71 | 6 |
 
-Totals: 24 app fields; 49 research files; 335 specialization profiles; 292 questions; 127 clusters.
+Totals: 24 app fields; 57 research files; 391 specialization profiles; 340 questions; 149 clusters.
 
 ## Warnings
 

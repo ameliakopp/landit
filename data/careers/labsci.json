@@ -673,12 +673,12 @@
     "region": "US",
     "currency": "USD",
     "entry": {
-     "low": 50000,
-     "high": 90000
+     "low": 45000,
+     "high": 78000
     },
     "mid": {
-     "low": 80000,
-     "high": 118000
+     "low": 56000,
+     "high": 97000
     },
     "senior": {
      "low": null,
@@ -689,6 +689,8 @@
     "confidence": "sourced",
     "source_ids": [
      "s4",
+     "s33",
+     "s34",
      "s5",
      "s31",
      "s2"
@@ -702,7 +704,7 @@
      "Automation or specialized assay skills"
     ],
     "geography": "Highest in Boston/Cambridge, the San Francisco Bay Area and San Diego.",
-    "notes": "Entry = Payscale typical base range $50k-$90k; ZipRecruiter average $67,685 (Aug 2026). Mid = one Cambridge, MA Senior Research Associate (Automated Chemistry) posting at $80,000-$118,000, a single data point. Senior (PhD Scientist) pay not sourced at the specialty level; BLS medical scientists' 10th-90th percentile was $61,860-$168,210 (May 2024)."
+    "notes": "Entry = Payscale entry-level Research Associate, Biotechnology 10th-90th percentile base ($45k-$78k, 2026; ~$62k average). Mid = Payscale mid-career 10th-90th ($56k-$97k, 2026; ~$74.7k average). Median = Payscale 2025 all-levels average ($69,440; 2026 average ~$70.4k, 10th-90th $51k-$90k). ZipRecruiter average $67,685 (Aug 2026). Hub pay runs higher: one Cambridge, MA Senior Research Associate (Automated Chemistry) posting listed $80,000-$118,000. Senior (PhD Scientist) pay not sourced at the specialty level; BLS medical scientists' 10th-90th percentile was $61,860-$168,210 (May 2024)."
    },
    "outlook": {
     "demand": "mixed",
@@ -735,8 +737,18 @@
    ],
    "claims": [
     {
-     "text": "Payscale lists 2025 average base pay of $69,440 for Research Associate, Biotechnology, with a typical range of $50k-$90k",
+     "text": "Payscale lists 2025 average base pay of $69,440 for Research Associate, Biotechnology (2026: about $70.4k average, 10th-90th $51k-$90k)",
      "source_id": "s4",
+     "kind": "verified"
+    },
+    {
+     "text": "Payscale's entry-level Research Associate, Biotechnology base pay runs $45k-$78k (10th-90th, 2026), about $62k average",
+     "source_id": "s33",
+     "kind": "verified"
+    },
+    {
+     "text": "Payscale's mid-career Research Associate, Biotechnology base pay runs $56k-$97k (10th-90th, 2026), about $74.7k average",
+     "source_id": "s34",
      "kind": "verified"
     },
     {
@@ -750,7 +762,7 @@
      "kind": "verified"
     },
     {
-     "text": "BLS projects 9% growth for medical scientists from 2024 to 2034 (from a search snippet of the OOH page)",
+     "text": "BLS projects 9% growth for medical scientists from 2024 to 2034",
      "source_id": "s2",
      "kind": "verified"
     },
@@ -1063,8 +1075,8 @@
      "high": null
     },
     "median": 99418,
-    "median_basis": "Salary.com national average for Scientist, Upstream Process Development (scientist level, not entry). No BLS SOC is specific to process development.",
-    "confidence": "sourced",
+    "median_basis": "Approximate: Salary.com Scientist, Upstream Process Development listing as reported by the researcher ($99,418 national average, scientist level, not entry). A fact-check search found that page's figures varying by date (about $86k-$102k), so this is not a confirmed current figure. No BLS SOC is specific to process development.",
+    "confidence": "estimated",
     "source_ids": [
      "s12",
      "s13"
@@ -1078,7 +1090,7 @@
      "CDMO vs innovator company"
     ],
     "geography": "Highest in the San Francisco Bay Area, Boston/Cambridge and other biotech hubs.",
-    "notes": "Entry = Zippia 'process development associate' 10th-90th percentile ($53k-$93k), a broad title that likely includes non-biotech roles. Mid = Salary.com upstream PD scientist 25th-75th ($87,772-$112,373). Senior pay not separately sourced."
+    "notes": "Estimated, not confirmed. Entry = Zippia 'process development associate' 10th-90th percentile ($53k-$93k), a broad title that likely includes non-biotech roles. Mid = Salary.com upstream PD scientist 25th-75th ($87,772-$112,373) as reported by the researcher; the fact-check could not re-find these exact numbers (Salary.com showed other values for the same title, from about $86k to $102k depending on date and page). Treat all ranges as rough. Senior pay not separately sourced."
    },
    "outlook": {
     "demand": "growing",
@@ -1100,16 +1112,18 @@
      "Process analytical technology (PAT) specialist"
     ]
    },
-   "confidence": 0.6,
+   "confidence": 0.5,
    "missing": [
     "pay.senior",
-    "outlook.projection"
+    "outlook.projection",
+    "pay.median",
+    "pay.mid"
    ],
    "claims": [
     {
-     "text": "Salary.com puts the national average for Scientist, Upstream Process Development at $99,418, 25th-75th percentile about $87,772-$112,373",
+     "text": "Salary.com's Scientist, Upstream Process Development listing puts national pay roughly in the high-$80k to low-$100k range (a $99,418 average was reported but could not be re-confirmed; the page's figures vary by date)",
      "source_id": "s12",
-     "kind": "verified"
+     "kind": "inference"
     },
     {
      "text": "Zippia reports an average of about $70,655 for process development associates, 10th-90th percentile $53,000-$93,000",
@@ -1418,8 +1432,8 @@
      "low": null,
      "high": null
     },
-    "median": 60650,
-    "median_basis": "Salary.com average (not median) for Biomanufacturing Technician, United States, 2026; no BLS SOC specific to biomanufacturing",
+    "median": 60653,
+    "median_basis": "Salary.com average (not median) for Biomanufacturing Technician, United States, as of April 1, 2026; no BLS SOC specific to biomanufacturing",
     "confidence": "sourced",
     "source_ids": [
      "s10",
@@ -1469,7 +1483,7 @@
      "kind": "verified"
     },
     {
-     "text": "Salary.com lists an average of about $60,650 for biomanufacturing technicians, middle half $51,426-$65,805, 90th percentile $70,495",
+     "text": "Salary.com lists an average of $60,653 for biomanufacturing technicians (April 2026), middle half $51,426-$65,805, 90th percentile $70,495",
      "source_id": "s10",
      "kind": "verified"
     },
@@ -1803,7 +1817,7 @@
      "Experience level"
     ],
     "geography": "Higher in biotech hubs (Boston, New Jersey, the Bay Area, North Carolina's Research Triangle).",
-    "notes": "Entry low = Payscale 10th percentile ($45K); entry high = Payscale early-career average ($63,864, 2026). Senior high = Payscale 90th percentile ($94K). Zippia reports $75,400 average for quality control scientists (2025). Mid range not separately sourced."
+    "notes": "Entry low = Payscale 10th percentile ($45K, all levels); entry high = Payscale early-career average for QC analysts with QA/QC skills ($63,864, 2026). Senior high = Payscale 90th percentile across all QC analysts ($94K), used as a proxy for the top of the ladder, not a senior-specific figure. Zippia reports $75,400 average for quality control scientists (2025). Mid range not separately sourced."
    },
    "outlook": {
     "demand": "stable",
@@ -2200,7 +2214,7 @@
      "kind": "verified"
     },
     {
-     "text": "BLS projects 2% growth (about 6,000 jobs) from 2024 to 2034, from about 351,200 jobs",
+     "text": "BLS projects 2% growth from 2024 to 2034 from about 351,200 jobs in 2024, with about 22,600 openings a year",
      "source_id": "s3",
      "kind": "verified"
     },
@@ -3653,6 +3667,26 @@
    "published": "2026",
    "scope": "US",
    "type": "employer_posting"
+  },
+  {
+   "id": "s33",
+   "title": "Average Entry-Level Research Associate, Biotechnology Salary",
+   "publisher": "Payscale",
+   "url": "https://www.payscale.com/research/US/Job=Research_Associate%2C_Biotechnology/Salary/09615a5c/Entry-Level",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s34",
+   "title": "Average Mid-Career Research Associate, Biotechnology Salary",
+   "publisher": "Payscale",
+   "url": "https://www.payscale.com/research/US/Job=Research_Associate%2C_Biotechnology/Salary/b8852b63/Mid-Career",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "salary_database"
   }
  ]
 }

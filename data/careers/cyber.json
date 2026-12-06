@@ -328,7 +328,7 @@
      "Night-shift differential"
     ],
     "geography": "Higher in DC-area defense/government hubs, New York and the Bay Area; MSSP roles in lower-cost cities pay toward the low end.",
-    "notes": "Entry range runs from ZipRecruiter's entry-level SOC average ($57,761, Sep 2026) to iSecJobs' 2025 entry-level median ($80,000, n=70). Other entry figures: Payscale junior SOC entry-level average $61,068; KORE1 Tier 1 base $58K-$75K; Salary.com SOC analyst average $75,886 (Apr 2025). No reliable source found for Tier 2/3 or SOC manager pay."
+    "notes": "Entry range runs from ZipRecruiter's entry-level SOC average ($57,761, Sep 2026) to iSecJobs' 2025 entry-level median ($80,000, n=70). Other entry figures: Payscale junior SOC entry-level average $61,068; KORE1 Tier 1 base $58K-$75K; Salary.com SOC analyst average $75,886 (Apr 2025). No reliable source found for Tier 2/3 or SOC manager pay. Fact-check (2026-12-06): ZipRecruiter $57,761 and Payscale $61,068 re-confirmed; the iSecJobs $80,000 top of the range was not re-confirmed."
    },
    "outlook": {
     "demand": "mixed",
@@ -701,8 +701,8 @@
      "high": 77472
     },
     "mid": {
-     "low": 100000,
-     "high": 150000
+     "low": 92000,
+     "high": 154000
     },
     "senior": {
      "low": null,
@@ -726,7 +726,7 @@
      "Experience leading cases"
     ],
     "geography": "Salary.com lists the Bay Area as the highest-paying region; many IR consulting roles are remote, which narrows geographic gaps.",
-    "notes": "Entry range uses Salary.com's DFIR analyst median (~$69,452 in 2025) and average ($77,472, May 2026). Mid range is ZipRecruiter's figure for experienced DFIR professionals ($100,000-$150,000+). Forensic Focus advertised-salary data (job postings, all levels) shows digital forensics roles at $92K-$154K (median $122K) and incident response roles at $125K-$177K (median $149K). Glassdoor's $99,296 average rests on only 11 salaries."
+    "notes": "Entry range uses Salary.com's DFIR analyst median (~$69,452 in 2025) and average ($77,472, May 2026; 25th-75th percentile $72,322-$86,908). Mid range is Forensic Focus advertised-salary data for digital forensics roles ($92K-$154K, median $122K, job postings, all levels, so it mixes experience levels); Forensic Focus shows incident response postings higher, at $125K-$177K (median $149K). ZipRecruiter's DFIR analyst page shows a lower average ($73,261, Aug 2026; most $52,500-$87,000). Glassdoor's $99,296 average rests on only 11 salaries. An earlier draft cited ZipRecruiter for a $100,000-$150,000 experienced range; a fact-check found no such figure on that page and it was removed."
    },
    "outlook": {
     "demand": "growing",
@@ -776,17 +776,22 @@
      "kind": "verified"
     },
     {
-     "text": "Experienced DFIR professionals can earn $100,000 to $150,000 or more",
-     "source_id": "s10",
-     "kind": "verified"
-    },
-    {
      "text": "Most incident responders move into IR after time in a SOC or IT role rather than straight from school",
      "kind": "inference"
     },
     {
      "text": "IR consulting combines quiet lab/report periods with intense, unpredictable breach work and on-call rotations",
      "kind": "common_pattern"
+    },
+    {
+     "text": "ZipRecruiter reports a DFIR analyst average of $73,261 (Aug 2026), with most between $52,500 and $87,000",
+     "source_id": "s10",
+     "kind": "verified"
+    },
+    {
+     "text": "Advertised US salaries for digital forensics roles typically fall between $92K and $154K, median $122K (job-posting data, all levels)",
+     "source_id": "s11",
+     "kind": "verified"
     }
    ],
    "researched_at": "2026-12-06"
@@ -889,7 +894,7 @@
     "weekly": [
      "Weekly threat briefing for the security team",
      "Share and receive intel with an industry ISAC",
-     "Review intelligence requirements with stakeholders",
+     "Check in with the SOC, incident responders and the CISO on which questions they need intel to answer this month",
      "Update threat actor profiles"
     ],
     "projects": [
@@ -1080,7 +1085,7 @@
     },
     "median": 129180,
     "median_basis": "BLS OOH May 2025 median for SOC 15-1212 Information security analysts ($129,180; May 2024 was $124,910). BLS does not separate threat intelligence analysts.",
-    "confidence": "sourced",
+    "confidence": "estimated",
     "source_ids": [
      "s1",
      "s12",
@@ -1096,7 +1101,7 @@
      "DC-area location"
     ],
     "geography": "Highest concentration and pay around Washington DC/Northern Virginia defense hubs; commercial CTI roles are more often remote.",
-    "notes": "Sources disagree widely and sample sizes are small. Low end is Salary.com's generic Cyber Threat Analyst average ($77,523, May 2026); Salary.com employer data for Cyber Intelligence Analyst shows about $118K-$141K at defense contractors such as Leidos and Peraton; The Ladders lists a $127,833 average. No reliable entry-level-only or senior-only figure found."
+    "notes": "Sources disagree widely and sample sizes are small. Low end is Salary.com's generic Cyber Threat Analyst average ($77,523, May 2026); Salary.com employer data for Cyber Intelligence Analyst shows about $118K-$141K at defense contractors such as Leidos and Peraton; The Ladders lists a $127,833 average. No reliable entry-level-only or senior-only figure found. Fact-check (2026-12-06): none of these three specialty figures could be re-confirmed by search; the mid range is stitched from different job titles (generic cyber threat analyst at the low end, employer-reported contractor pay at the high end), so treat it as an estimate."
    },
    "outlook": {
     "demand": "stable",
@@ -1123,7 +1128,7 @@
      "Fraud and cybercrime intelligence"
     ]
    },
-   "confidence": 0.5,
+   "confidence": 0.45,
    "missing": [
     "pay.entry",
     "pay.senior"
@@ -1142,12 +1147,12 @@
     {
      "text": "Employer-reported pay for Cyber Intelligence Analysts at defense and government contractors such as Leidos and Peraton averages roughly $118,000-$141,000",
      "source_id": "s13",
-     "kind": "verified"
+     "kind": "common_pattern"
     },
     {
      "text": "The Ladders lists an average of $127,833 for cyber threat intelligence analysts",
      "source_id": "s14",
-     "kind": "verified"
+     "kind": "common_pattern"
     },
     {
      "text": "Government and contractor CTI roles often require a security clearance and on-site work",
@@ -1476,7 +1481,7 @@
      "Specialty (web, cloud, red team)"
     ],
     "geography": "Largely remote, so pay varies more by employer than location; DC-area cleared roles pay a premium.",
-    "notes": "Mid range runs from Indeed's average base ($122,132) to Glassdoor's average total pay ($143,000, July 2025, as reported by Coursera). Payscale's mid-career average is $125,165. No reliable entry-level-only figure found; sources disagree widely."
+    "notes": "Mid range runs from Indeed's average base ($122,132) to Glassdoor's average total pay ($143,000, July 2025, as reported by Coursera). Payscale's mid-career average is $125,165. No reliable entry-level-only figure found; sources disagree widely. Fact-check (2026-12-06): Indeed $122,132 (base, June 2026) and Coursera/Glassdoor $143,000 (total pay, July 2025) re-confirmed; Glassdoor's live page has since risen to about $154,569 total pay."
    },
    "outlook": {
     "demand": "growing",
@@ -1857,7 +1862,7 @@
      "Level"
     ],
     "geography": "Highest at Bay Area, Seattle and New York tech companies; remote roles common.",
-    "notes": "Entry range is total compensation for entry-level security software engineers on Levels.fyi company pages: about $91.4K at Cisco (Grade 4) up to about $192K at Google (L3) and $226K at Meta (E3); these are self-reported, big-tech-heavy and not a national benchmark. Mid range runs from ZipRecruiter's AppSec average ($138,117, Aug 2026) to Indeed's average ($148,366, June 2026); senior low is Indeed's senior AppSec average ($172,529). Payscale and Salary.com report lower base-only averages (~$97K)."
+    "notes": "Entry range is total compensation for entry-level security software engineers on Levels.fyi company pages: about $91.4K at Cisco (Grade 4) up to about $192K at Google (L3) and $226K at Meta (E3); these are self-reported, big-tech-heavy and not a national benchmark. Mid range runs from ZipRecruiter's AppSec average ($138,117, Aug 2026) to Indeed's average ($148,366, June 2026); senior low is Indeed's senior AppSec average ($172,529). Payscale and Salary.com report lower base-only averages (~$97K). Fact-check (2026-12-06): Indeed $148,366 and ZipRecruiter $138,117 re-confirmed; the $172,529 senior figure is on Indeed's separate Senior Application Security Engineer page. Levels.fyi company figures were not re-checked. The entry range reflects big-tech total pay (stock included), so most new grads outside big tech will earn well below the top of it."
    },
    "outlook": {
     "demand": "growing",
@@ -2235,7 +2240,7 @@
      "Metro area"
     ],
     "geography": "Highest in Bay Area, Seattle, New York and DC; many roles are remote or hybrid.",
-    "notes": "Mid range is the 2025 cloud security engineer average base from Payscale ($136,485; its base range is $77K-$144K) to Built In ($140,052; average total compensation $166,163). Salary.com reports a much lower $93,037 (Apr 2025) and Glassdoor $168,516 (June 2026). No source found specifically for entry-level or senior security engineers; general (non-cloud) security engineers likely earn somewhat less."
+    "notes": "Mid range is the cloud security engineer average base from Payscale (2026 page) ($136,485; its base range is $77K-$144K) to Built In ($140,052; average total compensation $166,163). Salary.com reports a much lower $93,037 (Apr 2025) and Glassdoor about $169K total pay (2026). No source found specifically for entry-level or senior security engineers; general (non-cloud) security engineers likely earn somewhat less. Fact-check (2026-12-06): Payscale and Built In figures re-confirmed. These are cloud-specific base-pay averages, not entry pay."
    },
    "outlook": {
     "demand": "growing",
@@ -2605,11 +2610,12 @@
     },
     "median": 129180,
     "median_basis": "BLS OOH May 2025 median for SOC 15-1212 Information security analysts ($129,180; May 2024 was $124,910). GRC analysts fall within this SOC but BLS does not publish a GRC-only figure.",
-    "confidence": "sourced",
+    "confidence": "estimated",
     "source_ids": [
      "s1",
      "s25",
-     "s26"
+     "s26",
+     "s38"
     ],
     "structure": "Base salary plus modest bonus; advisory firms have set level-based pay",
     "variability": "low",
@@ -2620,7 +2626,7 @@
      "Metro area"
     ],
     "geography": "Higher in New York, the Bay Area and DC; many roles are remote.",
-    "notes": "Entry range is the lower part of Salary.com's GRC analyst data (typical range starts at $58,928; average $72,510, Mar 2025). Mid range runs from that average to iSecJobs' 2025 median ($117,498, 107 self-reported salaries). Sources disagree widely; Glassdoor shows higher figures on very few submissions. No reliable senior/manager figure found."
+    "notes": "Entry range is the lower part of Salary.com's GRC analyst data (typical range starts at $58,928; average $72,510, Mar 2025). Mid range runs from that average to iSecJobs' 2025 median ($117,498, 107 self-reported salaries). Sources disagree widely; Glassdoor shows higher figures on very few submissions. No reliable senior/manager figure found. Fact-check (2026-12-06): the Salary.com ($72,510) and iSecJobs ($117,498) figures could not be re-confirmed by search. ZipRecruiter (Dec 2026) reports a GRC analyst average of $97,659 with the middle half between $55,000 and $111,000, which is broadly consistent with these ranges, so they are kept as estimates."
    },
    "outlook": {
     "demand": "growing",
@@ -2648,7 +2654,7 @@
      "CMMC compliance"
     ]
    },
-   "confidence": 0.6,
+   "confidence": 0.55,
    "missing": [
     "pay.senior",
     "employers"
@@ -2672,16 +2678,21 @@
     {
      "text": "Salary.com reports a GRC analyst average of $72,510 with most between $58,928 and $104,106 (Mar 2025)",
      "source_id": "s25",
-     "kind": "verified"
+     "kind": "common_pattern"
     },
     {
      "text": "iSecJobs reports a 2025 GRC analyst median of $117,498 from 107 self-reported salaries",
      "source_id": "s26",
-     "kind": "verified"
+     "kind": "common_pattern"
     },
     {
      "text": "GRC is one of the more accessible security entry points for people without heavy coding skills",
      "kind": "inference"
+    },
+    {
+     "text": "ZipRecruiter reports a GRC analyst average of $97,659 (Dec 2026), with the middle half between $55,000 and $111,000",
+     "source_id": "s38",
+     "kind": "verified"
     }
    ],
    "researched_at": "2026-12-06"
@@ -3616,9 +3627,9 @@
   },
   {
    "id": "s7",
-   "title": "SOC Analyst Salary Guide",
+   "title": "SOC Analyst Career Path & Salary Guide",
    "publisher": "KORE1",
-   "url": "https://www.kore1.com/soc-analyst-salary-guide/",
+   "url": "https://www.kore1.com/soc-analyst-career-path-salary-guide/",
    "accessed": "2026-12-06",
    "published": "2026-09",
    "scope": "US",
@@ -3923,6 +3934,16 @@
    "published": "",
    "scope": "US",
    "type": "publication"
+  },
+  {
+   "id": "s38",
+   "title": "GRC Analyst Salary",
+   "publisher": "ZipRecruiter",
+   "url": "https://www.ziprecruiter.com/Salaries/Grc-Analyst-Salary",
+   "accessed": "2026-12-06",
+   "published": "2026-12",
+   "scope": "US",
+   "type": "salary_database"
   }
  ]
 }
