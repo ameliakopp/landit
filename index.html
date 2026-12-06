@@ -4697,7 +4697,6 @@ function devBar(k,n){const base=location.pathname,bar=document.createElement("di
     mode=!DEV_PREVIEW?"":k==="arch"?"score"+n:Q("cp")?"cp"+Q("cp"):Q("handoff")?"hq":Q("ready")?"rep"+n:"",on=x=>mode===x?' class="on"':"";bar.className="devbar";
   bar.innerHTML=`<b>DEV</b><a href="${base}#dev-careers">Journey</a><a href="${L.cp1}"${on("cp1")}>Checkpoint 1</a><a href="${L.cp2}"${on("cp2")}>Checkpoint 2</a><a href="${L.hq}"${on("hq")}>Hirable quiz</a>
     ${Object.entries(DEV_SAMPLES.arch).map(([i,x])=>`<a href="${base}?skipQuiz=true&quiz=arch&result=${i}#r-arch"${on("score"+i)}>Score ${i}: ${esc(x.label)}</a>`).join("")}
-    ${Object.entries(DEV_SAMPLES.career).map(([i,x])=>`<a href="${devLinks(i,f).rep}"${on("rep"+i)}>Report ${i}: ${esc(x.label)}</a>`).join("")}
     <a href="${base}?skipQuiz=true&quiz=arch&result=2&checkin=1#me">Check-in</a><a href="${base}#home">Real data</a><a href="${base}?devmode=off#home">Turn off</a>`;
   document.body.appendChild(bar);document.body.classList.add("has-devbar")}
 /* DEV: tap through the this-or-that and role questions with the first choice */
