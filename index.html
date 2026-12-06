@@ -3716,6 +3716,11 @@ Object.assign(GTAG,{agriw:"w",agrim:"m",civilw:"w",civilm:"m",itsupportw:"w",its
 Object.assign(GALT,{agriw:["agrim"],agrim:["agriw"],civilw:["civilm"],civilm:["civilw"],itsupportw:["itsupportm"],itsupportm:["itsupportw"],geow:["geom"],geom:["geow"],manufw:["manufm"],manufm:["manufw"],vetw:["vetm"],vetm:["vetw"]});
 Object.assign(GALT,{hardwarew:["hardwarem"],hardwarem:["hardwarew"],hvacw:["hvacm"],hvacm:["hvacw"],dataw:["datam"],datam:["dataw"],opsw:["opsm"],opsm:["opsw"],sustainw:["sustainm"],sustainm:["sustainw"],planningw:["planningm"],planningm:["planningw"],pmw:["pmm"],pmm:["pmw"],intlw:["intlm"],intlm:["intlw"],uxw:["uxm"],uxm:["uxw"],museumw:["museumm"],museumm:["museumw"],peoplew:["peoplem"],peoplem:["peoplew"],realestatew:["realestatem"],realestatem:["realestatew"],translatew:["translatem"],translatem:["translatew"]});
 Object.assign(GMAP,{hvacm:"warehouse",partnerw:"speech"});
+/* memes added Dec 2026 */
+Object.assign(IFILE,{cattype:"cat-typing",barbiefire:"barbie-fire",dwightyell:"dwight-yell",gosling:"gosling-cereal",dogdesk:"dog-desk",manifest:"michael-manifest",bean:"mr-bean",shades:"michael-shades",barbiecry:"barbie-cry",imin:"im-in",prisonmike:"prison-mike",payphone:"payphone",emily:"emily-laptop",mirandaglass:"miranda-glasses",chains:"michael-chains",carly:"carly-computer",conspiracy:"conspiracy-board",sandra:"sandra-wait",peephole:"peephole-wink",partyhat:"michael-party"});
+Object.assign(IMG,{cattype:"A cat typing furiously on a laptop",barbiefire:"A doll smiling at a laptop that’s on fire, “it’s fine, I’m fine” on the wall",dwightyell:"Dwight yelling in Jim’s ear while he’s on the phone",gosling:"Ryan Gosling holding out a spoon of cereal: “can’t wait to retire (I’m an intern)”",dogdesk:"A golden retriever in glasses sitting at an office desk",manifest:"Michael Scott with his eyes closed and hands up, manifesting",bean:"Mr. Bean squinting, very unsure",shades:"Michael Scott in sunglasses, hands out",barbiecry:"Barbie crying in Barbieland",imin:"Michael Scott on the phone: “I’m in.”",prisonmike:"Prison Mike in his bandana",payphone:"Leaning on a payphone in a pink tracksuit, completely drained",emily:"Emily stressed at her laptop, hand on her forehead",mirandaglass:"Miranda Priestly looking over her glasses",chains:"Michael Scott in a straitjacket wrapped in chains",carly:"Carly grinning at her computer with a soda",conspiracy:"Charlie pointing at a wall of papers and red string",sandra:"Hand on her head, staring up at the sky, waiting",peephole:"Winking through a door peephole",partyhat:"Michael Scott in a party hat, two thumbs up"});
+Object.assign(GTAG,{barbiefire:"w",dwightyell:"m",gosling:"m",manifest:"m",bean:"m",shades:"m",barbiecry:"w",imin:"m",prisonmike:"m",payphone:"w",emily:"w",mirandaglass:"w",chains:"m",carly:"w",conspiracy:"m",sandra:"w",peephole:"m",partyhat:"m"});
+Object.assign(GALT,{barbiefire:["laptops"],laptops:["barbiefire","mariah","scream"],dwightyell:["payphone"],payphone:["dwightyell"],gosling:["money"],manifest:["sandra"],sandra:["manifest"],bean:["barbiecry"],barbiecry:["bean"],imin:["carly"],carly:["imin"],mirandaglass:["michaelface"],meditate:["conspiracy","headphones"],conspiracy:["meditate"],gisele:["shades","michael"],shades:["gisele"],drum:["emily","carriewrite","laptop"],emily:["drum"],partyhat:["thumbs"],peephole:["sandra"],chains:["barbiecry"],prisonmike:["barbiecry"]});
 function gimg(k){const g=(S.profile||{}).g;if(g!=="w"&&g!=="m")return k;const t=GTAG[k];if(!t||t===g)return k;
   for(const a of GALT[k]||[])if(GTAG[a]===g)return a;const n=GMAP[k];return n&&GTAG[n]!==t?n:k}
 const isrc=k=>`img/q/${IFILE[gimg(k)]}.jpg`;
@@ -3731,23 +3736,28 @@ const QIMG={
   rate1:{i:["jpm"],tag:"Finance · Content · Design"},
   rate2:{i:["podcast"],tag:"Media · Brand · E-commerce"},
   rate3:{i:["bloodbath"],tag:"Finance · Media · Government"},
-  k_want:{m:"moneyarms",c:""},
+  k_want:{m:"gosling",c:""},
   k_expo:{i:["office"],tag:"Your first internship"},
   k_dream:{i:["fbcard"],tag:"Building your own thing"},
   q_track:{m:"meditate",c:"Me deciding what I’m applying for"},
   q_self:{m:"fguns",c:"Me saying I’m “basically ready”"},
   q_target:{m:"gisele",c:"Me deciding which companies make the cut"},
-  q_docs:{m:"judging",c:"The recruiter reading my resume"},q_up:{m:"officeteam",c:"The whole team pulling up my LinkedIn"},k_up:{m:"judging",c:"The recruiter reading my resume"},
+  q_docs:{m:"mirandaglass",c:"The recruiter reading my resume"},q_up:{m:"imin",c:"Me starting this quiz"},k_up:{m:"judging",c:"The recruiter reading my resume"},
   q_why:{m:"drum",c:"Writing my “why this role” answer for the 4th hour"},
   q_real:{m:"mindblown",c:"What I think the internship is"},
   q_co:{m:"worth",c:"Of course I’m picky. I know my worth."},
   q_where:{m:"moneyrain",c:"Me picturing my intern salary"},k_life:{m:"map",c:""},
   q_visa:{m:"andy",c:"On hold with the international office"},
-  q_apps:{m:"laptops",c:"Application #87. Everything is fine."},
+  q_apps:{m:"barbiefire",c:"Application #87. Everything is fine."},
+  q_fit:{m:"barbiecry",c:"Me reading “3+ years required” on an internship"},
+  q_appspec:{m:"sandra",c:"Week 3 of waiting to hear back"},
+  q_netspec:{m:"dwightyell",c:"Me on my first coffee chat"},
   q_net:{m:"oscars",c:"Me and my roommate drafting one LinkedIn message"},
-  q_li:{m:"officeteam",c:"The whole team pulling up my LinkedIn"}};
+  q_li:{m:"dogdesk",c:"Me after updating my LinkedIn"}};
+/* crop focus for tall memes whose face sits near the top */
+const IFOC={bean:"center 12%",manifest:"center 14%",dogdesk:"center 30%"};
 function qFig(k,q,idx){const f=QIMG[q.id];if(!f)return"";
-  if(f.m)return `<figure class="memefig${idx%2?" r":""}"><img src="${isrc(f.m)}" alt="${esc(IMG[f.m])}" loading="eager"></figure>`;
+  if(f.m){const k2=gimg(f.m),fp=IFOC[k2];return `<figure class="memefig${idx%2?" r":""}"><img src="${isrc(f.m)}" alt="${esc(IMG[k2])}"${fp?` style="object-position:${fp}"`:""} loading="eager"></figure>`}
   return `<figure class="indfig n1"><img src="${isrc(f.i[0])}" alt="${esc(IMG[f.i[0]])}"></figure>`}
 /* section breaks: a small chapter label when the section changes */
 const CSEC={k_vs1:"Part 5 · Your best-fit role",k_track:"Part 1 · Your path",k_self:"Part 1 · You",k_energy:"Part 2 · What you love",rate1:"Part 3 · Try on some jobs",k_want:"Part 4 · What you want"};
@@ -3807,7 +3817,7 @@ Object.assign(IMG_WHY,{agriw:"Agriculture is hands in the soil, reading what the
 const TRACK_IMG={med:"scrubs",law:"suits",fellow:"un",grad:"designteam"};
 function resultFig(main,extra,why){return `<section class="resfig"><figure class="rf-main"><img src="${isrc(main)}" alt="${esc(IMG[main])}"></figure>
   <div class="rf-txt"><p class="kick">Why this picture</p><p class="rf-why">${esc(IMG_WHY[main]||"")}</p>${why?`<p class="rf-you">${why}</p>`:""}</div></section>`}
-function scoreMeme(v){return v<25?["slump","Your job search right now. We’re about to fix that."]:v<50?["panic","Close, but not there yet. Here’s why."]:v<65?["clap","So close. Just a few things to fix."]:["stanley","Future you. Let’s make it real."]}
+function scoreMeme(v){return v>=90?["partyhat","Almost there. One last push."]:v<25?["slump","Your job search right now. We’re about to fix that."]:v<50?["panic","Close, but not there yet. Here’s why."]:v<65?["clap","So close. Just a few things to fix."]:["stanley","Future you. Let’s make it real."]}
 function vQuiz(k){const Q=QUIZ[k];let d=S.draft[k];if(!d){startQuiz(k);d=S.draft[k]}if(d.i>=Q.qs.length)d.i=0;if(Q.qs[d.i].id==="q_li"&&d.a.c_lilink==null&&(S.profile||{}).linkedinUrl)d.a.c_lilink=S.profile.linkedinUrl;
   const q=Q.qs[d.i],a=d.a,vis=qVisible(k,a),idx=vis.indexOf(q),N=vis.length,ok=qOk(q,a),last=idx===N-1,V=x=>typeof x==="function"?x(a):x;
   const hint=q.kind==="combo"?(partsOf(q,a).length>1?`${partsOf(q,a).length} quick ones`:"Be honest"):q.kind==="many"?(q.max?`Pick up to ${q.max}`:"Pick all that apply"):q.kind==="one"?"Pick one":q.kind==="rate"?"Gut reaction":q.kind==="pairs"?"This or that":q.optional?"Optional":"In your own words";
@@ -3838,7 +3848,7 @@ function handoffArch(fid){const c=S.answers.career||{},p=S.profile||(S.profile={
   const qs=QUIZ.arch.qs;let i=0;while(i<qs.length&&qs[i].when&&!qs[i].when(a))i++;S.draft.arch={i,a,stack:[],seen:{}};save();return d}
 function vLoading(k){const q=UI.said||[],p=S.profile||{},T=Math.max(4,q.length)*1500+900;
   return `${amb}<div class="app"><main class="screen center loadv2" style="--T:${T}ms">
-    <figure class="${k==="arch"?"memefig":"indfig n1"} ldfig"><img src="${isrc(k==="arch"?"blurwalk":"typing")}" alt=""></figure>
+    <figure class="${k==="arch"?"memefig":"indfig n1"} ldfig"><img src="${isrc(k==="arch"?"cattype":"typing")}" alt=""></figure>
     <h1 class="t1" style="font-size:clamp(32px,8vw,44px);margin:28px 0 8px">${p.first?`Hang tight, ${esc(p.first)}.`:"Hang tight."}</h1>
     <div class="lbar" style="margin-top:34px"><i></i></div>
   </main></div>`}
