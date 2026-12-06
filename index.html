@@ -1721,6 +1721,18 @@ a{color:inherit}
 .crs .gap-top b{-webkit-text-fill-color:#fff}
 .crs .gap-top.long{font-size:clamp(26px,7.2vw,48px)!important}
 .crs .gap-top .nw{white-space:nowrap}
+.crs .crs-kick{font-size:clamp(20px,2.4vw,26px)!important;font-weight:600!important;letter-spacing:-.01em!important;text-transform:none!important;margin:0 0 30px!important;display:flex;align-items:baseline;gap:10px}
+.cgd{margin-bottom:16px}.cgd .cg-r:first-child{padding-top:4px}
+.crs-next{margin:56px 0 24px;padding:40px 0 8px;border-top:1.5px solid var(--line)}
+.crs-next h2{font-size:clamp(28px,4.4vw,44px);line-height:1.08;letter-spacing:-.035em;font-weight:800;margin:0 0 14px;max-width:20ch}
+.crs-next h2 b{color:var(--blue)}
+.crs-next p{font-size:17px;line-height:1.55;color:var(--ink-soft);margin:0 0 28px;max-width:46ch}
+@media (min-width:900px){.crs-next .btn{width:auto;display:inline-flex;padding:17px 28px}}
+.crs .crs-kick b{font-size:1.5em;font-weight:800;letter-spacing:-.03em}
+.crs .gap-top{margin:0 0 40px!important}
+.crs-fit{margin:0!important;line-height:1.6!important}
+.crs-hero{margin:36px 0 56px!important}
+@media (min-width:900px){.crs-hero{min-height:0;margin:64px 0 96px!important}}
 .door,.door.main,.door:hover,.door.main:hover{background:#fff!important;color:var(--ink)!important;border:1.5px solid rgba(13,14,20,.18)!important;box-shadow:none!important;transform:none!important}
 .door:hover,.door.main:hover{border-color:var(--ink)!important}
 .door i,.door.main i{background:none!important;color:var(--ink)!important}
@@ -3759,7 +3771,7 @@ function traitCard(d,a,v,href){v=Math.max(0,Math.min(100,Math.round(v)));const[L
     <div class="tc-why"><h4>${esc(head)}</h4><p>${esc(bd)}</p>${more.length?`<div class="tc-more"><span>Also holding you back</span><ul>${more.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:""}${href?`<span class="tc-go">See how to fix it →</span>`:""}</div></${T}>`}
 function archGlance(R,a){return `<section class="glance"><h2 class="sech">Your results at a glance</h2><div class="traits">${DIMS.map(d=>traitCard(d,a,R.dims[d.k])).join("")}</div>
   <a class="btn t2btn gl-go" href="#me">See how to fix it →</a></section>`}
-function careerGlance(R){return `<section class="glance cg"><h2 class="sech">Your top matches</h2>${R.M.slice(0,4).map((x,i)=>`<div class="cg-r${i?"":" top"}"><span>${esc(x.d.t)}</span><b>${x.pct}%</b><i><em style="width:${x.pct}%"></em></i></div>`).join("")}</section>`}
+function careerGlance(R){return `<details class="more cgd"><summary>Your top matches<span>${esc(R.M[0].d.t)} and ${Math.min(3,R.M.length-1)} more</span></summary><div class="more-in">${R.M.slice(0,4).map((x,i)=>`<div class="cg-r${i?"":" top"}"><span>${esc(x.d.t)}</span><b>${x.pct}%</b><i><em style="width:${x.pct}%"></em></i></div>`).join("")}</div></details>`}
 function vResArch(){const R=archR0();if(!R)return go("home"),"";const a=S.answers.arch,self=a.c_self!=null?+a.c_self:null,
   H=["","Developing your foundation.<br>Start with the basics.","Building your fit.<br>Some gaps to close.","Strong candidate potential.<br>A few gaps stand out.","Almost ready.<br>A few final touches.","Ready to apply.<br>Everything we check is in place."][readyBand(R.score)];
   const SM=scoreMeme(R.score);
@@ -4046,13 +4058,11 @@ function vResCareer(){const C=careerCtx();if(!C)return go("home"),"";if(isTrack(
   return shell(`<main class="screen anim-in crx cr1 crs">${checkinBlock()}
     <div class="cr-top">${cPager(1)}<button class="txt cr-retake" data-act="begin" data-k="career">Retake quiz</button></div>
     <section class="crs-hero">
-      <div class="crs-txt"><p class="kick">Your top match · ${m1.pct}%</p>
+      <div class="crs-txt"><p class="kick crs-kick">Your top match <b>${m1.pct}%</b></p>
         <h1 class="gap-top${f1.length>15?' long':''}">You’re built for<br><span class="nw"><b>${esc(f1)}</b>.</span></h1>
-        <p class="crs-fit">${fit}</p>
-        <button class="btn" data-act="pickgo" data-v="${(tgt||m1.d).id}">${tgt?"See how hirable I am →":"Make this my target →"}</button></div>
+        <p class="crs-fit">${fit}</p></div>
       <figure class="crs-fig"><img src="${isrc(mk)}" alt="${esc(IMG[mk])}"></figure>
     </section>
-    ${specCta()}
     ${fitBlock(C.a,careerFit(C),true)}
     ${careerGlance(R)}
     ${talkBlock(C,f1)}
@@ -4061,6 +4071,7 @@ function vResCareer(){const C=careerCtx();if(!C)return go("home"),"";if(isTrack(
     <a class="ppl-a pth-sug" href="#compare"><span class="ppl-i">⚖︎</span><b>Torn between options? Compare them side by side</b><i>→</i></a>
     ${pk?`<a class="ppl-a pth-sug" href="#path-${pk}"><span class="ppl-i">${PATHS[pk].em}</span><b>Thinking about ${PATHS[pk].t.toLowerCase()} instead? See how to prepare</b><i>→</i></a>`:""}
     ${R.M.slice(0,3).some(x=>isPoli(x.d.id))?orgsBlock():""}</div></details>
+    ${(()=>{const d=tgt||m1.d,n=TRADE_HEAD[d.id]||d.t.toLowerCase();return `<section class="crs-next"><h2>See how hirable you are now for ${/^[aeiou]/i.test(n)?"an":"a"} <b>${esc(n)}</b> role</h2><p>10 quick questions. We use your resume to skip what it already answers.</p><button class="btn" data-act="pickgo" data-v="${d.id}">See how hirable I am →</button></section>`})()}
   </main>`,{tabs:"me"})}
 /* the pause between the career quiz and the readiness quiz */
 /* ---------- other paths: grad school, law school, med school, fellowships (from NYU Wasserman Center guides) ---------- */
