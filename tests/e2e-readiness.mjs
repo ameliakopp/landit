@@ -149,7 +149,7 @@ async function runPath(name, width) {
   check(!!sum, `${tag}: results overview renders`);
   check(await pg.locator('main a[href^="#area-"]').count() === 0, `${tag}: results have no click-through into areas`);
   check(!/See how to fix it/.test(await pg.locator("main").textContent()), `${tag}: no "See how to fix it" links`);
-  for (const h of ["Strengths", "Areas to improve"]) check(sum.includes(h), `${tag}: results show ${h}`);
+  check(!/Strengths|Areas to improve|Do these next/.test(sum), `${tag}: results are a short summary`);
   const label = (await pg.locator(".ns-you").textContent().catch(() => "")).trim();
   check(["You’re developing your foundation.", "You’re building your fit.", "You’re a strong candidate.", "You’re almost ready.", "You’re ready to apply."].includes(label), `${tag}: line under the name "${label}"`);
   check(await pg.locator(".ns-tag").count() === 1, `${tag}: role tag under the score`);

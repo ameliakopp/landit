@@ -3975,8 +3975,6 @@ function resultSummary(all,areas){const a=S.answers.arch||{},p=S.profile||{},J=j
       <div class="rs-b rs-w"><h3>Missing qualifications</h3>${miss.length?li(miss):`<p class="rs-e">None that you told us about.</p>`}</div></div>`}
   return `<section class="rsum"><h2 class="sech ns-gl">Most recent results${J?` for ${esc(jobRole(a))} at ${esc(coName(a))}`:""}</h2>
     <div class="rs-areas">${areas.map(x=>`<div class="rs-a"><span>${esc(x.n)}</span><b>${x.pr}%</b><i><em style="width:${x.pr}%"></em></i></div>`).join("")}</div>
-    <div class="rs-grid"><div class="rs-b"><h3>Strengths</h3>${wins.length?li(wins):`<p class="rs-e">Nothing stands out yet.</p>`}</div>
-      <div class="rs-b"><h3>Areas to improve</h3>${gaps.length?li(gaps):`<p class="rs-e">Nothing major.</p>`}</div></div>
     ${job}
 </section>`}
 /* streak: days in a row with at least one step done (today can still be pending) */
