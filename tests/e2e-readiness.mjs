@@ -180,7 +180,7 @@ async function runPath(name, width) {
     check(TYPE_ONLY.every(q => screens.includes(q)) && !SPEC_ONLY.some(q => screens.includes(q)), `${tag}: only exploration questions (no posting screens)`);
     check(!/Skills you show|Missing qualifications/.test(sum), `${tag}: no posting sections in results`);
   }
-  check(screens.includes("q_li") && titles[screens.indexOf("q_li")] === "Is your LinkedIn profile up to date?", `${tag}: LinkedIn is one question`);
+  check(screens[0] === "q_up" && (!screens.includes("q_li") || titles[screens.indexOf("q_li")] === "Is your LinkedIn profile up to date?"), `${tag}: LinkedIn is asked up front, once`);
   check(!errs.length, `${tag}: no page errors${errs.length ? ": " + errs.join(" | ") : ""}`);
   await pg.close();
 }

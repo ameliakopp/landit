@@ -2027,7 +2027,7 @@ ol.pl5 li.pl5-now p{margin-bottom:18px}
 @media (max-width:699px){ol.pl5{grid-template-columns:1fr}ol.pl5 li{min-height:0}}
 
 /* skill suggestions */
-.sk-btn{margin-top:12px;display:inline-flex;align-items:center;gap:8px;background:none;border:0;padding:6px 0;font:inherit;font-size:15px;font-weight:500;color:var(--blue,#2F45F0);cursor:pointer}
+.sk-btn{margin-top:14px;display:inline-flex;align-items:center;gap:10px;background:none;border:0;padding:8px 0;font:inherit;font-size:18px;font-weight:600;color:var(--blue,#2F45F0);cursor:pointer}
 .sk-btn:hover{text-decoration:underline}
 .sk-h{margin:14px 0 8px;font-size:13px;color:#8A8D96}.sk-h a{color:inherit;text-decoration:underline}
 .sk-sug{display:flex;flex-wrap:wrap;gap:8px}
@@ -2158,6 +2158,16 @@ main.trx .trx-next{display:grid;grid-template-columns:1fr;gap:14px}main.trx .trx
 .rs-chips{display:flex;flex-wrap:wrap;gap:6px}.rs-chips span{padding:4px 10px;border-radius:999px;background:#F1F1F1;font-size:13.5px}.rs-dev span{background:#fff;border:1px dashed #BDBDBD}
 .rd-note{margin:10px 0 0;font-size:13px;line-height:1.45;color:var(--mute);max-width:520px}
 @media (max-width:640px){.rs-grid,.rs-areas{grid-template-columns:1fr}}
+/* readable quiz labels and either/or buttons */
+.qz .plabel,.plabel{font-size:clamp(18px,2.1vw,21px);color:var(--ink);font-weight:600;letter-spacing:-.01em;line-height:1.35;margin-bottom:16px}
+.plabel span{font-weight:500;color:var(--mute);font-size:.85em}
+.qsub{font-size:17px;color:rgba(13,14,20,.72)}
+.pairs,.part .pairs{gap:20px}
+.pair{gap:14px}
+.part+.part{margin-top:clamp(28px,4vh,40px)}
+.pair .tile,.part .pair .tile{border-radius:18px;min-height:76px;padding:18px 16px;font-size:clamp(17px,1.9vw,19px);font-weight:600;justify-content:center;align-items:center;text-align:center}
+.pair>span{font-size:15px;color:var(--mute);font-weight:500}
+.tiles.mini .tile{font-size:clamp(16px,1.4vw,17.5px);padding:13px 18px}
 </style>
 </head>
 <body>
@@ -2235,6 +2245,30 @@ async function emailAuth(form){const email=form.querySelector("#au-email").value
 /* ---------- resume reader ---------- */
 const PDFJS="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/";
 function loadPdf(){if(window.pdfjsLib)return Promise.resolve(window.pdfjsLib);return new Promise((ok,no)=>{const s=document.createElement("script");s.src=PDFJS+"pdf.min.js";s.onload=()=>{window.pdfjsLib.GlobalWorkerOptions.workerSrc=PDFJS+"pdf.worker.min.js";ok(window.pdfjsLib)};s.onerror=()=>no(new Error("Couldn’t load the PDF reader"));document.head.appendChild(s)})}
+/* LinkedIn screenshot: read the text in the browser (Tesseract, loaded only when someone uploads one) */
+const OCRJS="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/";
+function loadOcr(){if(window.Tesseract)return Promise.resolve(window.Tesseract);return new Promise((ok,no)=>{const s=document.createElement("script");s.src=OCRJS+"tesseract.min.js";s.onload=()=>ok(window.Tesseract);s.onerror=()=>no(new Error("Couldn’t load the screenshot reader. Check your connection."));document.head.appendChild(s)})}
+async function ocrText(file){const T=await loadOcr(),w=await T.createWorker("eng",1,{workerPath:OCRJS+"worker.min.js",corePath:"https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.1",langPath:"https://cdn.jsdelivr.net/npm/@tesseract.js-data/eng@1.0.0/4.0.0_best_int"});
+  try{return (await w.recognize(file)).data.text||""}finally{w.terminate()}}
+const LI_UI=/^(home|my network|jobs|messaging|notifications|me|search|for business|try premium|premium|open to|add profile section|add section|enhance profile|resources|more|message|follow|following|connect|edit|see all|show all|view|activity|analytics|profile language|public profile|people also viewed|\d+ (profile|post|search))/i;
+function parseLi(text){const lines=String(text).split(/\n+/).map(x=>x.replace(/\s+/g," ").trim()).filter(Boolean);
+  if(!/\bconnections?\b|\bfollowers?\b|contact info|linkedin/i.test(text))throw new Error("That doesn’t look like a LinkedIn profile. Screenshot the top of your profile page.");
+  const cm=text.match(/(\d[\d,.]*)\s*(\+)?\s*connections?\b/i),conns=cm?(cm[2]?500:+cm[1].replace(/[,.]/g,"")):null;
+  let stop=lines.findIndex(x=>/contact info|\bconnections?\b|\bfollowers?\b/i.test(x));if(stop<0)stop=lines.length;
+  const cand=lines.slice(0,stop).filter(x=>x.length>=4&&!LI_UI.test(x)&&(x.match(/[a-z]/gi)||[]).length/x.length>.6&&!/united states|united kingdom|canada|\barea\b|metropolitan/i.test(x));
+  // the name is the first short line that starts with two capitalized words (pronouns after it often read badly); the headline is the next line
+  const ni=cand.findIndex(x=>x.length<=45&&/^[A-Z][\w’'.-]*\s+[A-Z][\w’'.-]*/.test(x)&&x.split(" ").length<=6);
+  let headline=ni<0?"":(cand.slice(ni+1).find(x=>x.split(" ").length>=2&&!/^\(?(she|he|they)\/(her|him|them)/i.test(x))||"").replace(/\s*[|·•]\s*$/,"").slice(0,220);
+  if(!headline&&conns==null)throw new Error("We couldn’t read your headline or connections. Try a sharper screenshot of the top of your profile.");
+  return {headline,conns,about:/^about$/im.test(text)}}
+/* how well the headline names the role they want: yes / kinda / student (null if we have no headline) */
+function liHeadKind(h,a){if(!h)return null;const t=h.toLowerCase();let d=null;try{d=targetDir(a)}catch(e){}
+  if(d&&DIR_KW[d.id]&&DIR_KW[d.id].test(h))return"yes";
+  let role="";try{role=jobOf(a)?jobRole(a):""}catch(e){}
+  const src=[d?d.t:"",...(d?ROLE_TITLES[d.id]||[]:[]),a.c_line||"",role].join(" ").toLowerCase(),stop=new Set("intern internship interns summer analyst associate assistant student program role team other with work".split(" "));
+  const kw=[...new Set(src.match(/[a-z]{4,}/g)||[])].filter(w=>!stop.has(w));if(kw.some(w=>t.includes(w.slice(0,Math.max(4,w.length-2)))))return"yes";
+  const rest=t.replace(/student|undergrad\w*|candidate|class of|university|college|school|[’'‘]\d\d|20\d\d|[|•·,@&-]/g," ").replace(/\b(at|of|the|and|in|freshman|sophomore|junior|senior)\b/g," ").split(/\s+/).filter(x=>x.length>2);
+  return /student|undergrad|candidate|class of|freshman|sophomore|junior|senior/.test(t)&&rest.length<=3?"student":"kinda"}
 async function pdfLines(file){const lib=await loadPdf(),doc=await lib.getDocument({data:await file.arrayBuffer()}).promise,out=[],links=[];UI.pages=doc.numPages;
   for(let p=1;p<=Math.min(doc.numPages,4);p++){const pg=await doc.getPage(p),tc=await pg.getTextContent(),rows=[];
     try{(await pg.getAnnotations()).forEach(an=>{const u=an.url||an.unsafeUrl;if(u)links.push(String(u))})}catch(e){}
@@ -2439,7 +2473,9 @@ function whyScore(t){t=String(t||"").trim().toLowerCase();if(!t||/^(idk|i don.?t
   if(/because|since|so that|that’s why|which is why/.test(t))n+=.75;if(/\b(i (led|built|ran|grew|started|worked|interned|organized|planned|created)|at (my|the) (internship|job|club))/.test(t))n+=.75;if(ROLE_WORDS.test(t))n+=.5;if(/\b(passion|passionate|dream|always wanted|love people|good with people)\b/.test(t))n-=.5;return clamp(Math.round(n*2)/2,0,3)}
 function resumeExp(){const st=(S.profile||{}).resumeStats;if(!st)return null;return st.intern?3:st.roles>=2?2:st.roles===1?1.2:0}
 const liHas=a=>a.c_lilink&&a.c_lilink!=="none"&&(!!liClean(a.c_lilink)||linkOk(a.c_lilink));
-const liNorm=a=>a&&a.c_lilink==="none"?Object.assign({},a,{c_lihead:"none"}):a;
+const liNorm=a=>{if(!a)return a;if(a.c_lilink==="none")return Object.assign({},a,{c_lihead:"none"});if(a.c_liup!=null)return a;
+  if(a.c_lishot==="none")return Object.assign({},a,{c_liup:"none"});const L=(S.profile||{}).li;if(!L||L.none)return a;const x={};
+  if(a.c_lihead==null){const h=liHeadKind(L.headline,a);if(h)x.c_lihead=h}if(a.c_liconn==null&&L.conns!=null)x.c_liconn=L.conns>=500?"500":L.conns>=100?"100":"0";return Object.assign({},a,x)};
 function readiness(a){a=liNorm(a);const P={cla:[],art:[],net:[],str:[]},add=(k,v)=>{if(v!=null&&!isNaN(v))P[k].push(v)},m=(map,v)=>v==null||Array.isArray(v)?null:map[v];
   add("cla",a.c_mode==="spec"?null:(a["c_line"]!=null?lineScore(a["c_line"]):null));
   if(a.c_skills)add("cla",knowScore(a.c_skills));if(a.c_title){const t=a.c_title;add("cla",t.includes("idk")?0:clamp(1.5*t.filter(v=>v[0]==="r").length-1.5*t.filter(v=>v[0]==="f").length,0,3))}
@@ -2494,6 +2530,25 @@ function TARGETS(){const n=new Date(),y=n.getFullYear(),m=n.getMonth(),sy=m>=5?y
 
 /* ---------- career matching ---------- */
 const QSAT=[["make","Making something"],["org","Organizing people or an event"],["fig","Figuring something out"],["help","Helping a friend"],["out","Out meeting new people"],["solo","Reading or doing my own thing"]];
+/* "free Saturday" options tailored to the niche we read from the resume (or chosen track); tags keep scoring in the same vocabulary */
+const SAT_N={
+ media:{name:"media and marketing",o:[["m_edit","Editing a video or making a TikTok",["make","creative","visual","tech"]],["m_show","At a concert, screening or pop-up",["out","arts","hype","fun"]],["m_write","Writing, journaling or posting something",["words","writing","voice"]],["m_trend","Down a rabbit hole of what’s trending",["trend","fig","comm"]],["m_shoot","Planning a shoot or event with friends",["org","people","make"]],["m_help","Helping a friend with their page or brand",["help","advice","creative"]],["m_pod","Listening to podcasts or reading the news",["learn","explain","alone"]],["m_style","Styling an outfit or making a mood board",["visual","design","arts"]]]},
+ design:{name:"design",o:[["d_sketch","Sketching or designing something",["make","design","visual","arts"]],["d_space","Rearranging or redecorating my space",["design","make","fix"]],["d_museum","At a museum, gallery or design shop",["arts","out","learn"]],["d_app","Fixing an app or site that annoys me",["fig","tech","fix","design"]],["d_photo","Taking photos around the city",["visual","creative","out"]],["d_hand","Making something by hand",["make","creative","alone"]],["d_watch","Noticing how people use things",["research","people","fig"]],["d_help","Helping a friend with a logo or flyer",["help","visual","advice"]]]},
+ biz:{name:"business",o:[["b_mkt","Reading about markets or a company",["numbers","research","money","smart"]],["b_hustle","Working on a side hustle",["deals","money","fast","doer"]],["b_plan","Planning a trip down to the details",["plan","organize","org"]],["b_net","Out meeting people and making connections",["out","people","talking"]],["b_stats","Following a game, league or fantasy stats",["numbers","fig"]],["b_advice","Helping a friend make a big decision",["help","advice","trusted"]],["b_deal","Hunting for the best deal",["deals","numbers","persuade"]],["b_pitch","Pitching a friend on an idea",["persuade","voice","closer"]]]},
+ tech:{name:"tech and data",o:[["t_code","Building or coding a side project",["code","tech","make","build"]],["t_data","Digging into stats or a spreadsheet",["numbers","research","fig"]],["t_gadget","Trying a new app, game or gadget",["tech","learn","trend"]],["t_puzzle","Playing a strategy game or puzzle",["fig","smart","depth"]],["t_teach","Fixing a friend’s laptop or phone",["help","fix","explain","tech"]],["t_deep","Watching explainers or reading deep dives",["learn","depth","alone"]],["t_hack","At a hackathon or meetup",["out","code","people","fast"]],["t_auto","Automating something annoying",["fix","build","doer"]]]},
+ mission:{name:"people and public service",o:[["p_vol","Volunteering somewhere",["help","impact","people"]],["p_friend","Helping a friend through something",["help","advice","trusted"]],["p_event","At a rally, talk or community event",["out","impact","soc"]],["p_news","Reading the news and debating it",["learn","words","soc","research"]],["p_org","Organizing a group plan or a cause",["org","people","plan"]],["p_teach","Tutoring or teaching someone",["explain","help","people"]],["p_meet","Meeting new people",["out","people","talking"]],["p_solo","Reading or doing my own thing",["alone","depth"]]]},
+ care:{name:"health and science",o:[["h_care","Taking care of someone or a pet",["help","people","trusted"]],["h_vol","Volunteering at a clinic or shelter",["help","impact"]],["h_sci","Reading about how the body or science works",["stem","research","learn"]],["h_gym","At the gym or out for a run",["doer","alone"]],["h_cook","Cooking or trying a new recipe",["make","doer"]],["h_out","Outside hiking or exploring",["doer","alone","stem"]],["h_fig","Figuring out a puzzle or mystery",["fig","depth"]],["h_team","Playing a team sport",["people","fast","doer"]]]},
+ build:{name:"hands-on work",o:[["r_fix","Fixing or building something",["make","fix","build","doer"]],["r_out","Outside hiking, gardening or exploring",["doer","alone"]],["r_apart","Taking something apart to see how it works",["fig","tech","build"]],["r_proj","Working on a car, bike or house project",["fix","make","doer"]],["r_help","Helping a friend move or set something up",["help","doer","people"]],["r_plan","Planning out a project step by step",["plan","organize"]],["r_team","Playing a team sport",["people","fast"]],["r_solo","Reading or doing my own thing",["alone","depth"]]]}};
+const NICHE_OF={};Object.entries({media:"social creator journal comms brand events polcomms film music fashion campaign sports",design:"ux visual arch beauty museum",biz:"partner consult finance sales strategy vc ops supply accounting realestate wealth insure bank hosp",tech:"pm data swe ai hardware cyber itsupport research polling",mission:"people recruit program sustain policy edu legal legis advocacy intl elec socwork fundraise teaching translate planning",care:"health nursing labsci vet fitness firstresp",build:"auto plumb hvac construct civileng manufact agri geo military aviation"}).forEach(([k,v])=>v.split(" ").forEach(id=>NICHE_OF[id]=k));
+const SAT_ALL=Object.values(SAT_N).flatMap(n=>n.o);
+const SAT_TAGS=Object.fromEntries(SAT_ALL.map(([v,,t])=>[v,t]));
+const satLab=v=>lab(QSAT,v)||lab(SAT_ALL,v);
+function nicheOf(a){a=a||{};const p=S.profile||{},t=[p.resumeText||"",(p.experience||[]).map(x=>(x.title||"")+" "+(x.company||"")).join(" "),(p.skills||[]).join(" "),p.major||""].join(" ");let d=null,src="";
+  if(t.trim()){let best=0;DIRS.forEach(x=>{const k=DIR_KW[x.id];if(!k||!NICHE_OF[x.id])return;const n=(t.match(new RegExp(k.source,k.flags.replace("g","")+"g"))||[]).length;if(n>best){best=n;d=x}});if(d)src="resume"}
+  if(!d){try{d=targetDir(a);if(d)src="goal"}catch(e){}}
+  let k=d&&NICHE_OF[d.id];if(!k&&a.c_track){k={med:"care",law:"mission"}[a.c_track];if(k)src="track"}
+  return k?{k,name:SAT_N[k].name,src}:null}
+const satOpts=a=>{const n=nicheOf(a);return (n?SAT_N[n.k].o:QSAT).map(([v,l])=>({v,l}))};
 const QAREA=[["biz","Business"],["arts","Arts & design"],["stem","Science & tech"],["soc","Social science"],["hum","Writing & humanities"],["comm","Media & comms"]];
 const QPAIRS=[["t1","people","Talking to people","alone","Working solo"],["t2","numbers","Numbers","words","Words"],["t3","plan","Planning ahead","improv","Figuring it out live"],["t4","big","Big company","small","Small team"],["t5","steady","Steady, predictable weeks","fast","Fast, every day different"],["t6","front","Front of the room","back","Behind the scenes"],["t7","depth","Going deep on one thing","breadth","Juggling lots of things"],["t8","clear","Clear instructions","blank","A blank page"]];
 const QFOR=[["advice","Advice"],["tech","Fixing tech"],["design","Making things look good"],["organize","Organizing"],["explain","Explaining things"],["hype","Hyping people up"],["edit","Editing their writing"],["deals","Finding the best deal"]];
@@ -2566,7 +2621,7 @@ const DIRS=[
   {id:"recruit",t:"Recruiting & talent",role:"recruiting intern",ind:["tech","finance","startups"],tags:["people","talking","help","trusted","fast","out","advice"],not:["sales"]},
   {id:"creator",t:"Creator & influencer marketing",role:"influencer marketing intern",ind:["fashion","media","consumer"],tags:["creative","hype","comm","fast","fun","voice","writing","improv"],not:[]},
 ];
-const QLAB=Object.fromEntries([...QSAT,...QAREA,...QFOR,...QSKILL,...QKNOWN,...QVAL,...QIND,...QPAIRS.flatMap(p=>[[p[1],p[2]],[p[3],p[4]]])].map(([k,l])=>[k,l.toLowerCase()]));
+const QLAB=Object.fromEntries([...QSAT,...SAT_ALL.map(([v,l])=>[v,l]),...QAREA,...QFOR,...QSKILL,...QKNOWN,...QVAL,...QIND,...QPAIRS.flatMap(p=>[[p[1],p[2]],[p[3],p[4]]])].map(([k,l])=>[k,l.toLowerCase()]));
 /* ---------- career data, extended: more fields, field-specific tasks, real internship titles ---------- */
 DIRS.push(
   {id:"accounting",t:"Accounting & audit",role:"audit intern",ind:["finance"],tags:["numbers","plan","clear","depth","organize","stable","big","alone"],not:["numbers"]},
@@ -2635,7 +2690,7 @@ const ENV_SETUP={startup:["startup"],corp:["big"],creative:["collective"],missio
 const SETUPS=[["big","Big company"],["small","Small team"],["startup","Startup"],["founder","My own thing (entrepreneur)"],["freelance","Freelance"],["collective","Collective or creative studio"],["agency","Agency (many clients)"],["mission","Nonprofit or mission-driven"]];
 const SETUP_TAGS={big:["big","stable","clear"],small:["small"],startup:["small","fast","learn","blank"],founder:["small","blank","doer","closer"],freelance:["alone","blank","flex"],collective:["people","creative","small"],agency:["fast","breadth","people"],mission:["impact","help"]};
 const SETUP_ENV={big:"A big company with structure and resources",small:"A small team where your work is visible",startup:"A startup where you wear lots of hats",founder:"Building your own thing",freelance:"Freelance, choosing your own projects",collective:"A collective or studio of creative people",agency:"An agency, working with lots of clients",mission:"A mission-driven org where the work matters"};
-function extraWant(w){const out=[];(w.qskill||[]).forEach(k=>(SKILL_TAGS[k]||[]).forEach(t=>out.push(t)));(w.c_skmore||[]).forEach(l=>MORE_TAG[l]&&out.push(MORE_TAG[l]));[...(w.c_setup||[]),...(Array.isArray(w.c_kenv)?w.c_kenv.flatMap(k=>ENV_SETUP[k]||[]):[])].forEach(k=>(SETUP_TAGS[k]||[]).forEach(t=>out.push(t)));return out}
+function extraWant(w){const out=[];[].concat(w.sat||[]).forEach(v=>(SAT_TAGS[v]||[]).forEach(t=>out.push(t)));(w.qskill||[]).forEach(k=>(SKILL_TAGS[k]||[]).forEach(t=>out.push(t)));(w.c_skmore||[]).forEach(l=>MORE_TAG[l]&&out.push(MORE_TAG[l]));[...(w.c_setup||[]),...(Array.isArray(w.c_kenv)?w.c_kenv.flatMap(k=>ENV_SETUP[k]||[]):[])].forEach(k=>(SETUP_TAGS[k]||[]).forEach(t=>out.push(t)));return out}
 /* the seat on the team: same field, different people */
 const SEAT_ARCH={analyst:["numbers","research","depth","smart","detail","alone","stem"],creative:["visual","writing","creative","voice","make","design","arts","words","social"],connector:["talking","persuade","people","hype","closer","out","sell","front"],organizer:["organize","doer","plan","clear","events","lead","org"],strategist:["fig","explain","smart","breadth","problem","advice","teach"]};
 const SEATS={brand:{analyst:"Consumer insights analyst",creative:"Brand content & creative lead",connector:"Brand partnerships coordinator",organizer:"Brand campaign manager",strategist:"Brand strategist"},
@@ -3004,7 +3059,8 @@ function vResTrack(a){const T=TRACKS[a.c_track],s=trackSub(a),sl=subShort(a),k=T
 const STAGES=[["early","First or second year"],["junior","Third year"],["senior","Final year"],["grad","Graduated recently"]];
 const QUIZ={
   arch:{n:"01",title:"Where do you actually stand?",short:"Readiness",qs:[
-    {id:"q_track",sec:"What you want",kind:"combo",q:"First, what are you going for?",parts:trackParts(false)},
+    {id:"q_up",sec:"Start here",kind:"combo",q:"First, your resume and LinkedIn.",sub:"We read them so you skip questions they already answer.",parts:[{id:"c_resfile",kind:"file",doc:"resume",l:"Your resume (PDF)",none:"I don’t have one yet"},{id:"c_lishot",kind:"file",doc:"li",l:"A screenshot of your LinkedIn profile",none:"I don’t have a LinkedIn"}]},
+    {id:"q_track",sec:"What you want",kind:"combo",q:"What are you going for?",parts:trackParts(false)},
     {id:"q_self",sec:"Gut check",kind:"combo",q:a=>isTrack(a)?`How ready are you to apply for ${lcw(subShort(a))||TRACKS[a.c_track].t}?`:"How ready are you to land an internship right now?",parts:[{id:"c_self",kind:"slider"}],
       react:a=>+a.c_self>=60?"Noted. Let’s see if the answers agree.":"Noted. Let’s see where you really are."},
     {id:"q_target",sec:"What you want",kind:"combo",q:"What are you going for?",sub:a=>{const x=((S.profile||{}).experience||[])[0];return x&&x.title?`Your resume says ${x.title}${x.company?" at "+x.company:""}.`:""},parts:[
@@ -3020,8 +3076,7 @@ const QUIZ={
       {id:"c_targets",kind:"one",when:a=>a.c_mode==="type",l:"How many kinds of roles are you applying to?",opts:o(["none","Haven’t started"],["any","Anything open"],["few","3 to 5"],["one","1 or 2"])},
       {id:"c_line2",kind:"text",short:true,optional:true,when:a=>a.c_mode==="type"&&(a.c_targets==="few"||a.c_targets==="one"),l:"Your 2nd kind of role, and why (optional)",ph:"e.g. Social media at a startup, because I already run our club’s TikTok"},
       {id:"c_line3",kind:"text",short:true,optional:true,when:a=>a.c_mode==="type"&&a.c_targets==="few"&&String(a.c_line2||"").trim().length>2,l:"A 3rd one? (optional)",ph:"e.g. Partnerships at a music label, because I love connecting people"}]},
-    {id:"q_docs",sec:"What you want",kind:"combo",q:a=>a.c_mode==="spec"?`Your application for ${coName(a)}.`:"Your resume.",sub:a=>a.c_mode==="spec"?"Upload what you’d actually send. We’ll check it against this job.":"We’ll use it so you answer fewer questions. It stays on your device.",parts:[
-      {id:"c_resfile",kind:"file",doc:"resume",l:a=>a.c_mode==="spec"?`The resume you’d send to ${coName(a)}`:"Your resume",none:"I don’t have one yet"},
+    {id:"q_docs",sec:"What you want",kind:"combo",when:a=>a.c_mode==="spec"||(a.c_resfile!=null&&!(S.profile&&S.profile.resumeStats)),q:a=>a.c_mode==="spec"?`Your cover letter for ${coName(a)}.`:"Your experience.",sub:a=>a.c_mode==="spec"?"Upload what you’d actually send. We’ll check it against this job.":"",parts:[
       {id:"c_covfile",kind:"file",doc:"cover",when:a=>a.c_mode==="spec",l:a=>`Your cover letter for ${coName(a)}`,none:"No cover letter for this one"},
       {id:"c_exp",kind:"one",l:"Have you done anything related to the role you want?",when:a=>a.c_resfile!=null&&!(S.profile&&S.profile.resumeStats),opts:o(["none","Nothing yet"],["class","Class projects"],["club","Club or part-time job"],["real","Internship in it"])}]},
     {id:"q_why",sec:"How you apply",kind:"combo",q:a=>isTrack(a)?`Quick test. Why ${lcw(subShort(a))||TRACKS[a.c_track].t}?`:jobOf(a)?`Why are you a strong fit for ${jobRole(a)} at ${coName(a)}?`:"Quick test. Why this role?",
@@ -3075,36 +3130,28 @@ const QUIZ={
       {id:"c_people",kind:"one",l:"People in your target field you’ve talked to in 3 months",opts:o(["0","Zero"],["1","1–2"],["3","3–5"],["6","6+"])},
       {id:"c_chat",kind:"one",l:"Coffee chats you’ve ever had",opts:o(["never","Never"],["once","One"],["few","A few"],["lots","Lots"])},
       {id:"c_ref",kind:"one",when:a=>!isTrack(a),l:"Anyone who’d refer you at a company you want?",opts:o(["none","No one"],["maybe","Maybe"],["yes","Yes"])}]},
-    {id:"q_li",sec:"Your LinkedIn",kind:"combo",q:"Is your LinkedIn profile up to date?",parts:[
+    {id:"q_li",sec:"Your LinkedIn",kind:"combo",when:a=>!a.c_lishot&&!(S.profile||{}).li,q:"Is your LinkedIn profile up to date?",parts:[
       {id:"c_liup",kind:"one",opts:o(["yes","Yes"],["mostly","Mostly"],["no","Not really"],["none","I don’t have one"])}]},
   ]},
   career:{n:"02",title:"What should you go for?",short:"Career",qs:[
-    {id:"k_track",kind:"combo",q:"First, what are you considering?",sub:"We’ll tailor everything to your path.",parts:trackParts(true)},
-    {id:"k_self",kind:"combo",q:"First: how well do you know yourself?",parts:[
-      {id:"c_kgood",kind:"text",short:true,sug:true,l:"What would your friends and coworkers say your #1 skill is?",ph:"e.g. Turning messy data into a clear story"}]},
-    {id:"k_env",kind:"combo",q:"Where do you do your best work?",parts:[
-      {id:"c_kenv",kind:"many",desc:true,l:"Pick up to 3 that sound like you.",max:3,opts:[
-        {v:"startup",l:"Fast-paced startup",d:"Small team, lots of hats, things change weekly"},
-        {v:"corp",l:"Big, structured company",d:"Clear roles, real training and a ladder to climb"},
-        {v:"creative",l:"Creative studio",d:"Ideas, visuals and lots of feedback"},
-        {v:"mission",l:"Mission-driven",d:"Nonprofit, government or a cause you care about"},
-        {v:"client",l:"Client-facing",d:"Meetings, pitches and talking to people all day"},
-        {v:"heads",l:"Heads-down and independent",d:"Quiet focus, deep work, few meetings"},
-        {v:"collab",l:"Collaborative team",d:"Brainstorms, group projects, always talking it through"},
-        {v:"remote",l:"Remote or flexible",d:"Work from anywhere, set your own hours"},
-        {v:"unsure",l:"Honestly, not sure yet",d:"I haven’t worked in enough places to know"}]}]},
+    {id:"k_up",kind:"combo",q:"First, your resume and LinkedIn.",sub:"We read them so your matches fit what you’ve actually done.",parts:[{id:"c_resfile",kind:"file",doc:"resume",l:"Your resume (PDF)",none:"I don’t have one yet"},{id:"c_lishot",kind:"file",doc:"li",l:"A screenshot of your LinkedIn profile",none:"I don’t have a LinkedIn"}]},
+    {id:"k_track",kind:"combo",q:"What are you considering?",sub:"We’ll tailor everything to your path.",parts:trackParts(true)},
+    {id:"k_self",kind:"combo",q:"What would your friends and coworkers say your #1 skill is?",parts:[
+      {id:"c_kgood",kind:"text",short:true,sug:true,ph:"e.g. Turning messy data into a clear story"}]},
+    {id:"k_env",kind:"combo",q:"Where do you do your best work?",sub:"Pick the one that’s more you.",parts:[
+      {id:"c_kenv",kind:"pairs",pairs:[["e1","corp","Big company","startup","Small startup"],["e2","mission","Mission-driven","biz","Business and growth"],["e3","collab","Collaborative team","heads","Heads-down, on my own"],["e4","remote","Remote or flexible","office","In the office"]]}]},
     {id:"k_strong",kind:"combo",q:"What role do you play on a team?",sub:"Think about your last group project, club or job. Pick the one that’s more you.",parts:[
       {id:"pairs3",kind:"pairs",pairs:[...ROLE_PAIRS,QPAIRS[2],QPAIRS[0]]}]},
-    {id:"k_energy",kind:"combo",q:"What gives you energy?",parts:[
-      {id:"sat",kind:"many",l:"On a free Saturday, you’re most likely…",opts:QSAT.map(([v,l])=>({v,l}))},
-      {id:"q_8h",kind:"one",l:"Which of those could you do for 8 hours straight?",when:a=>(a.sat||[]).length>1,opts:a=>(a.sat||[]).map(v=>({v,l:lab(QSAT,v)}))},
+    {id:"k_energy",kind:"combo",q:"What gives you energy?",sub:a=>{const n=nicheOf(a);return n?`Picked for ${n.name}, ${n.src==="resume"?"based on your resume":"based on what you’re going for"}.`:"Pick everything that sounds like you."},parts:[
+      {id:"sat",kind:"many",l:"On a free Saturday, you’re most likely…",opts:satOpts},
+      {id:"q_8h",kind:"one",l:"Which of those could you do for 8 hours straight?",when:a=>(a.sat||[]).length>1,opts:a=>(a.sat||[]).map(v=>({v,l:satLab(v)}))},
       {id:"area",kind:"many",l:"Which classes or projects made you lose track of time?",opts:QAREA.map(([v,l])=>({v,l}))}]},
     {id:"k_days",kind:"combo",q:"What kind of days do you want?",parts:[{id:"pairs2",kind:"pairs",pairs:[QPAIRS[1],...QPAIRS.slice(4)]}]},
     {id:"rate1",kind:"rate",q:a=>isTrack(a)?`Would you actually enjoy this part of ${TRACKS[a.c_track].t}?`:"Would you actually enjoy doing this at work?",tasks:a=>isTrack(a)?trackTasks(a,1):BROAD_TASKS},
     {id:"rate2",kind:"rate",q:"Based on that, how about these?",tasks:a=>isTrack(a)?trackTasks(a,2):adaptTasks(a,8,6)},
     {id:"rate3",kind:"rate",when:a=>!isTrack(a),q:"Getting closer. Last few.",tasks:a=>adaptTasks(a,4,6)},
     {id:"k_want",kind:"combo",q:"What do you want from your first job?",parts:[
-      {id:"qval",kind:"many",l:"Pick everything that matters",opts:QVAL.map(([v,l])=>({v,l}))},
+      {id:"qval",kind:"many",max:2,l:"Pick the 2 that matter most",opts:QVAL.map(([v,l])=>({v,l}))},
       {id:"q_val1",kind:"one",l:"If you could only have one?",when:a=>(a.qval||[]).length>1,opts:a=>(a.qval||[]).map(v=>({v,l:lab(QVAL,v)}))},
       {id:"qind",kind:"many",l:"Which industries sound interesting?",opts:QIND.map(([v,l])=>({v,l}))},
       {id:"qnot",kind:"many",optional:true,l:"Anything you already know you don’t want? (optional)",opts:QNOT.map(([v,l])=>({v,l}))}]},
@@ -3143,7 +3190,7 @@ function careerResult(w){const sv=studentRia(w);const all=DIRS.map(d=>{const r=q
     return{d,score:r.sc+rb+bonus+ria,rb,loves:r.love.slice(0,2).map(l=>l.charAt(0).toLowerCase()+l.slice(1)),likes:hit.slice(0,2).map(t=>QLAB[t]).filter(Boolean)}}).sort((a,b)=>b.score-a.score);
   if(DEV_FIELD){const i=all.findIndex(x=>x.d.id===DEV_FIELD);if(i>0){const x=all.splice(i,1)[0];x.score=Math.max(x.score,all[0].score+.01);all.unshift(x)}}
   const top=Math.max(1,all[0].score);all.forEach((x,i)=>x.pct=Math.max(40,Math.min(97,Math.round(96*x.score/top-(i?3:0)))));return all.slice(0,6)}
-function flatPairs(a){const w=Object.assign({},a);["pairs1","pairs2","pairs3"].forEach(k=>Object.assign(w,a[k]||{}));["rate1","rate2","rate3"].forEach(k=>Object.entries(a[k]||{}).forEach(([t,v])=>w["r_"+t]=v));return w}
+function flatPairs(a){const w=Object.assign({},a);["pairs1","pairs2","pairs3"].forEach(k=>Object.assign(w,a[k]||{}));if(a.c_kenv&&typeof a.c_kenv==="object"&&!Array.isArray(a.c_kenv))w.c_kenv=Object.values(a.c_kenv);["rate1","rate2","rate3"].forEach(k=>Object.entries(a[k]||{}).forEach(([t,v])=>w["r_"+t]=v));return w}
 
 let QZ=null;
 /* tracks skip the job-search screens */
@@ -3155,7 +3202,7 @@ function qVisible(k,a){return QUIZ[k].qs.filter(q=>!q.when||q.when(a))}
 function partsOf(q,a){return (q.parts||[]).filter(x=>!x.when||x.when(a))}
 function shownParts(q,a){const ps=partsOf(q,a),out=[];for(const x of ps){out.push(x);if(!x.optional&&!hasAns(x,a[x.id]))break}return out}
 function comboOk(q,a){return partsOf(q,a).every(x=>x.optional||hasAns(x,a[x.id]))}
-function hasAns(q,v){if(q.kind==="job")return v==="ok";if(q.kind==="url"&&!q.optional)return v==="none"||linkOk(v);if(q.kind==="file")return v==="none"||v==="ok"||(v==null&&!!(q.doc==="cover"?null:(S.profile||{}).resume));if(q.kind==="slider")return v!=null;if(q.kind==="pairs")return v&&q.pairs.every(p=>v[p[0]]);if(q.kind==="rate")return v&&q.tasks.every(t=>v[t]);if(Array.isArray(v))return v.length>0;return v!=null&&String(v).trim()!==""}
+function hasAns(q,v){if(q.kind==="job")return v==="ok";if(q.kind==="url"&&!q.optional)return v==="none"||linkOk(v);if(q.kind==="file")return v==="none"||v==="ok"||(v==null&&!!(q.doc==="cover"?null:q.doc==="li"?(S.profile||{}).li:(S.profile||{}).resume));if(q.kind==="slider")return v!=null;if(q.kind==="pairs")return v&&q.pairs.every(p=>v[p[0]]);if(q.kind==="rate")return v&&q.tasks.every(t=>v[t]);if(Array.isArray(v))return v.length>0;return v!=null&&String(v).trim()!==""}
 function qNext(k){const d=S.draft[k],qs=QUIZ[k].qs;d.stack.push(d.i);let n=d.i+1;while(n<qs.length&&qs[n].when&&!qs[n].when(d.a))n++;const cs=qs[d.i].sec,ns=n<qs.length?qs[n].sec:null,left=new Set(qs.slice(n).filter(x=>!x.when||x.when(d.a)).map(x=>x.sec).filter(x=>DIMS.some(dd=>dd.n===x))).size;const qr=qs[d.i].react?qs[d.i].react(d.a):null,ms=cs&&ns&&cs!==ns&&DIMS.some(dd=>dd.n===cs)?`${cs} done. ${left?left+" to go.":"Last one."}`:null;d.react=qr&&ms?qr+" "+ms:(qr||ms);d.i=n;save();
   if(n>=qs.length)finishQuiz(k);else render();window.scrollTo(0,0)}
 function qBack(k){const d=S.draft[k];if(!d.stack.length){go(S.profile?"me":"home");return}d.i=d.stack.pop();d.react=null;save();render();window.scrollTo(0,0)}
@@ -3514,7 +3561,7 @@ function micStart(id){micStop();const el=document.getElementById(id);if(!el)retu
   rec.onend=()=>{if(UI.mic&&UI.mic.rec===rec){UI.mic=null;render()}};
   UI.mic={id,rec};try{rec.start()}catch(e){UI.mic=null}render()}
 const SUG_RX=[[/market|brand|campaign|social media|instagram|tiktok|content/i,"Marketing and brand storytelling"],[/data|analy|excel|sql|python|tableau|statistic/i,"Turning data into clear decisions"],[/president|captain|founder|lead|head of|chair|manager/i,"Leading a team"],[/sales|sponsor|fundrais|business development|cold call/i,"Selling and persuading people"],[/writ|editor|journal|newsletter|blog|copy/i,"Writing that people actually read"],[/event|organiz|coordinat|planning/i,"Running events from start to finish"],[/research|lab|study|survey/i,"Digging into research"],[/design|figma|canva|photoshop|adobe/i,"Visual design"],[/software|develop|engineer|javascript|react|coding|code/i,"Building software"],[/tutor|teach|mentor|coach/i,"Explaining things simply"],[/customer|server|retail|barista|hostess|front desk/i,"Staying calm with customers"],[/financ|accounting|budget|invest/i,"Working with numbers and money"],[/video|film|edit|photo/i,"Making video and photo content"]];
-function kenvPts(v){if(typeof v==="string")return {none:0,some:1.5,yes:3}[v]??0;const n=(v||[]).length;return !n||v.includes("unsure")?0:n<=3?3:1.5}
+function kenvPts(v){if(v&&typeof v==="object"&&!Array.isArray(v))return Object.keys(v).length?3:0;if(typeof v==="string")return {none:0,some:1.5,yes:3}[v]??0;const n=(v||[]).length;return !n||v.includes("unsure")?0:n<=3?3:1.5}
 function kworkPts(a){if(a.c_kwork)return {"0":.5,"2":2,"4":3}[a.c_kwork];const n=kworkN();return n==null?1.5:n<=1?.5:n<=3?2:3}
 function kworkN(){const p=S.profile||{};return p.resume||(p.experience||[]).length?(p.experience||[]).length:null}
 function kgoodPts(v){const t=String(v||"").trim();if(v==="three")return 3;if(v==="one")return 1.5;if(!t||v==="none")return 0;return /^(hard[- ]?work(ing|er)?|team ?player|communication|leadership|detail[- ]oriented|motivated|fast learner|people person|organized)\.?$/i.test(t)||t.length<4?1.5:3}
@@ -3530,6 +3577,9 @@ function ctl(q,v,a,pid){if(q.kind==="job")return jobCtl(a);const opts=typeof q.o
     return `<div class="tiles${one?" one-col":""}${mini?" mini":""}${q.desc?" tdesc":""}">${opts.map((x,i)=>`<button class="tile" data-act="${q.kind}" data-v="${esc(x.v)}"${P} aria-pressed="${sel(x.v)}">${mini?"":`<span class="k">${String(i+1).padStart(2,"0")}</span>`}<span>${esc(x.l)}${x.d?`<small class="t-d">${esc(x.d)}</small>`:""}</span></button>`).join("")}</div>`}
   if(q.kind==="slider"){const val=v==null?50:+v;return `<div class="slide"><div class="slide-n"><b id="sl-n">${v==null?"?":val}</b><small>%</small></div><p class="slide-l" id="sl-l">${esc(v==null?"Drag to answer":selfLabel(val))}</p><input type="range" min="0" max="100" step="1" value="${val}" data-slider${P} aria-label="How ready you think you are"><div class="slide-ends"><span>Not at all</span><span>Fully ready</span></div></div>`}
   if(q.kind==="url"){const vv=v==="none"?"":v,co=q.none?"":postingCompany(vv),sr=q.none?"":slugRole(vv);return `<input class="in qlink" type="url" inputmode="url" autocomplete="off" id="qz-text${pid?"-"+pid:""}" data-qtext${P} value="${esc(vv||"")}" placeholder="${esc(q.ph||"Paste a link")}">${co||sr?`<p class="tiny" style="margin:8px 2px 0">Got it: <b style="color:var(--ink);font-weight:500">${esc([sr,co].filter(Boolean).join(" at "))}</b></p>`:""}${q.none?`<div class="tiles mini" style="margin-top:10px"><button class="tile" data-act="one" data-pid="${pid}" data-v="none" aria-pressed="${v==="none"}"><span>${esc(q.none)}</span></button></div>`:""}`}
+  if(q.kind==="file"&&q.doc==="li"){const L=(S.profile||{}).li,has=L&&!L.none&&v!=="none",st=(UI.fileSt||{})[pid]||{},cn=L&&L.conns!=null?`${L.conns>=500?"500+":L.conns} connections`:"";
+    return `<label class="fdrop${has?" done":""}"><input type="file" accept="image/*" data-qfile="li"${P} aria-label="Upload a screenshot of your LinkedIn profile"><i>${has?"✓":"↑"}</i><span><b>${st.busy?"Reading your screenshot…":has?(L.headline?"“"+esc(L.headline.length>70?L.headline.slice(0,68)+"…":L.headline)+"”":"LinkedIn read"):"Upload screenshot"}</b><em>${st.err?esc(st.err):st.busy?"This takes a few seconds":has?(cn?cn+" · ":"")+"tap to replace":"The top of your profile: name, headline, connections"}</em></span></label>
+    <div class="tiles mini" style="margin-top:10px"><button class="tile" data-act="one" data-pid="${pid}" data-v="none" aria-pressed="${v==="none"}"><span>${esc(q.none)}</span></button></div>`}
   if(q.kind==="file"){const pr=S.profile||{},has=q.doc==="cover"?pr.cover:pr.resume,st=(UI.fileSt||{})[pid]||{},xp=(pr.experience||[]).length;
     return `<label class="fdrop${has&&v!=="none"?" done":""}"><input type="file" accept="application/pdf,.pdf" data-qfile="${q.doc}"${P} aria-label="Upload ${q.doc==="cover"?"cover letter":"resume"} as a PDF"><i>${has&&v!=="none"?"✓":"↑"}</i><span><b>${st.busy?"Reading…":has&&v!=="none"?esc(has.name):"Upload PDF"}</b><em>${st.err?esc(st.err):has&&v!=="none"?(q.doc==="cover"?"Got it · tap to replace":`${xp} role${xp===1?"":"s"}${pr.school?" · "+esc(pr.school.split(",")[0]):""} · tap to replace`):"Tap to choose a file"}</em></span></label>
     <div class="tiles mini" style="margin-top:10px"><button class="tile" data-act="one" data-pid="${pid}" data-v="none" aria-pressed="${v==="none"}"><span>${esc(q.none)}</span></button></div>`}
@@ -3600,7 +3650,7 @@ const QIMG={
   q_track:{m:"meditate",c:"Me deciding what I’m applying for"},
   q_self:{m:"fguns",c:"Me saying I’m “basically ready”"},
   q_target:{m:"gisele",c:"Me deciding which companies make the cut"},
-  q_docs:{m:"judging",c:"The recruiter reading my resume"},
+  q_docs:{m:"judging",c:"The recruiter reading my resume"},q_up:{m:"officeteam",c:"The whole team pulling up my LinkedIn"},k_up:{m:"judging",c:"The recruiter reading my resume"},
   q_why:{m:"drum",c:"Writing my “why this role” answer for the 4th hour"},
   q_real:{m:"mindblown",c:"What I think the internship is"},
   q_co:{m:"worth",c:"Of course I’m picky. I know my worth."},
@@ -4252,6 +4302,10 @@ function footSync(k){{const p=qPct(k),bi=$(".qp-bar i"),bn=$(".qp-pct");if(bi)bi
 document.addEventListener("input",e=>{if(e.target.matches&&e.target.matches("[data-mx]"))mxInput(e.target)});
 document.addEventListener("change",e=>{if(e.target.matches("[data-avatar]"))handleAvatar(e.target.files[0]);if(e.target.matches("[data-resume]"))handleResume(e.target.files[0]);if(e.target.matches("[data-qfile]"))handleQFile(e.target.files[0],e.target.dataset.qfile,e.target.dataset.pid)});
 async function handleQFile(file,doc,pid){if(!file)return;const k=route().slice(2),d=S.draft[k];UI.fileSt=UI.fileSt||{};
+  if(doc==="li"){if(!/^image\//.test(file.type)){UI.fileSt[pid]={err:"That’s not an image. Upload a screenshot (PNG or JPG)."};render();return}
+    UI.fileSt[pid]={busy:true};render();
+    try{const r=parseLi(await ocrText(file)),p=S.profile||(S.profile={});p.li=Object.assign({file:file.name,at:new Date().toISOString().slice(0,10)},r);d.a[pid]="ok";UI.fileSt[pid]={};save()}catch(er){UI.fileSt[pid]={err:er.message||"Couldn’t read that screenshot."}}
+    render();return}
   if(!/pdf$/i.test(file.type)&&!/\.pdf$/i.test(file.name)){UI.fileSt[pid]={err:"That’s not a PDF. Export it as a PDF and try again."};render();return}
   UI.fileSt[pid]={busy:true};render();
   try{const lines=await pdfLines(file);if(lines.length<3)throw new Error("We couldn’t read any text in that file.");
