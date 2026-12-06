@@ -1665,6 +1665,8 @@ a{color:inherit}
 .tlk-t{flex:1;min-width:0}.tlk-t b{display:block;font-weight:700;font-size:16px}.tlk-t small{display:block;color:var(--mute);font-size:13.5px;margin-top:2px}
 .tlk-go{flex:none;font:inherit;font-weight:600;font-size:14px;padding:10px 14px;border-radius:999px;border:0;background:#0D0E14;color:#fff;cursor:pointer}
 .tlk-n{margin:14px 0 0;color:var(--mute);font-size:13.5px}
+.more.tlk{margin-bottom:16px}.more.tlk .tlk-r:first-child{padding-top:4px}
+.tfit-top{margin:0;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:rgba(13,14,20,.05);font-weight:600;font-size:14.5px}.tfit-top span{color:#7C5CFF}
 @media (max-width:480px){.tlk-r{flex-wrap:wrap}.tlk-go{margin-left:44px;width:calc(100% - 44px)}}
 .cg-r span{font-weight:700;font-size:16px}
 .cg-r b{font-family:"Inter",sans-serif;font-weight:800;font-size:17px;color:rgba(13,14,20,.5)}
@@ -3036,8 +3038,8 @@ function careerFit(C){const{a,m1}=C,w=flatPairs(a),d=m1.d,sc=qScore(w,d),lc=x=>/
    else if(wantBal&&h<=1)y="You want balance, and this field usually gives it.";else if(wantBal){st="mid";y="You want balance, so look for teams with sane hours."}
    rows.push({r:"Pay and hours",d:dd,st,y})}
   return rows}
-function fitBlock(a,rows0){const rows=rows0||trackFit(a),n=rows.filter(x=>x.st==="ok").length,M={ok:["✓","You have this"],mid:["~","In progress"],gap:["!","To build"]};
-  return `<section class="tfit"><div class="tfit-hd"><h2 class="sech">Why it’s a match</h2><p class="sub">${n} of ${rows.length} already in place.</p></div>
+function fitBlock(a,rows0,top){const rows=rows0||trackFit(a),n=rows.filter(x=>x.st==="ok").length,M={ok:["✓","You have this"],mid:["~","In progress"],gap:["!","To build"]};
+  return `<section class="tfit"><div class="tfit-hd"><h2 class="sech">Why it’s a match</h2>${top||(rows.length&&n===rows.length)?`<p class="tfit-top"><span aria-hidden="true">✦</span> You’re a top match</p>`:""}</div>
     <div class="tfit-cols" aria-hidden="true"><b>What this role requires</b><b>What you bring</b></div>
     ${rows.map(x=>`<div class="tfit-r s-${x.st}"><div class="tfit-l"><b>${esc(x.r)}</b><p>${esc(x.d)}</p></div>
       <div class="tfit-y"><span class="tfit-m" title="${M[x.st][1]}">${M[x.st][0]}</span><div><i>${M[x.st][1]}</i><p>${esc(x.y)}</p></div></div></div>`).join("")}
@@ -3803,9 +3805,9 @@ function talkBlock(C,f1){const d=C.m1.d,p=S.profile||{},full=(ROLE_TITLES[d.id]|
   const L=[{t:`Works in ${f1}${city?" · "+city:""}`,s:"Doing the job now",q:`${role}${city?" "+city:""}`,m:chatMsg(d.t)},
     school?{t:`${school} alum in ${f1}`,s:"Went to your school",q:`${school} ${role}`,m:chatMsg(d.t)}:{t:`Started as ${/^[aeiou]/i.test(full)?"an":"a"} ${full.toLowerCase()}`,s:"Did the internship you want",q:full,m:chatMsg(d.t)},
     {t:`Recruiter for ${f1}${city?" · "+city:""}`,s:"Hires for this field",q:`recruiter ${role}${city?" "+city:""}`,m:rec}];
-  return `<section class="glance tlk"><h2 class="sech">People to talk to</h2><p class="tlk-sub">People on LinkedIn in ${esc(f1)}${city?" near "+esc(city):""}.</p>
+  return `<details class="more tlk"><summary>People to talk to<span>On LinkedIn in ${esc(f1)}${city?" near "+esc(city):""}</span></summary><div class="more-in">
     ${L.map(x=>`<div class="tlk-r"><span class="ppl-i">in</span><div class="tlk-t"><b>${esc(x.t)}</b><small>${esc(x.s)}</small></div><button class="tlk-go" data-act="outreach" data-u="${esc("https://www.linkedin.com/search/results/people/?keywords="+encodeURIComponent(x.q))}" data-m="${esc(x.m)}">Send cold outreach</button></div>`).join("")}
-    <p class="tlk-n">Each button copies a short message and opens LinkedIn. Pick someone, fill in [Name] and [Company], and send it.</p></section>`}
+    <p class="tlk-n">Each button copies a short message and opens LinkedIn. Pick someone, fill in [Name] and [Company], and send it.</p></div></details>`}
 function intlBlock(){const a=S.answers.arch||{},p=S.profile||{},nyu=/\bNYU\b|New York University/i.test(p.school||"");if(!isIntl(a))return"";
   const L=[["Interstride","Find employers that sponsor and international-friendly jobs.","https://www.interstride.com"],["USCIS H-1B Employer Data Hub","See which companies have filed H-1B petitions.","https://www.uscis.gov/tools/reports-and-studies/h-1b-employer-data-hub"],
     [nyu?"NYU Office of Global Services":"Your international student office",`The people to ask about ${authName(a)}.`,""],...(nyu?[["Violet Network","NYU alumni worldwide, open to mentoring students.",""]]:[])];
@@ -4051,10 +4053,10 @@ function vResCareer(){const C=careerCtx();if(!C)return go("home"),"";if(isTrack(
       <figure class="crs-fig"><img src="${isrc(mk)}" alt="${esc(IMG[mk])}"></figure>
     </section>
     ${specCta()}
-    ${fitBlock(C.a,careerFit(C))}
+    ${fitBlock(C.a,careerFit(C),true)}
     ${careerGlance(R)}
     ${talkBlock(C,f1)}
-    <details class="more"><summary>More for you<span>Specific roles, other options</span></summary><div class="more-in">
+    <details class="more"><summary>Specific roles we surfaced<span>Plus other options</span></summary><div class="more-in">
     ${rolesBlock(R.M,flatPairs(C.a))}
     <a class="ppl-a pth-sug" href="#compare"><span class="ppl-i">⚖︎</span><b>Torn between options? Compare them side by side</b><i>→</i></a>
     ${pk?`<a class="ppl-a pth-sug" href="#path-${pk}"><span class="ppl-i">${PATHS[pk].em}</span><b>Thinking about ${PATHS[pk].t.toLowerCase()} instead? See how to prepare</b><i>→</i></a>`:""}
