@@ -1788,6 +1788,28 @@ a{color:inherit}
 /* report: the four areas + fixes, then tabs */
 main.ns.rpt:not(.pf-ns){display:flex!important;flex-direction:column;align-items:stretch}
 .asys{margin:36px 0 0;width:100%}
+.pl-n{font-weight:500;color:var(--mute);font-size:.62em;letter-spacing:0;white-space:nowrap}
+.pl4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}
+.plc{display:flex;flex-direction:column;background:#fff;border:1.5px solid var(--line,rgba(13,14,20,.1));border-radius:18px;padding:16px 14px 14px;min-width:0}
+.plc-top{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding-bottom:14px;border-bottom:1px solid rgba(13,14,20,.08)}
+.plc-top svg{width:84px;height:84px}.plc-top svg text{font:800 26px Inter,system-ui,sans-serif;fill:var(--ink)}
+.plc-top b{font-weight:700;font-size:15px;line-height:1.2}
+.plc-d{position:absolute;top:-6px;right:-4px;background:var(--blue);color:#fff;font-style:normal;font-weight:700;font-size:12.5px;padding:4px 9px;border-radius:999px;animation:plcIn .35s var(--ease,ease) both;transition:opacity .4s}.plc-d.out{opacity:0}
+@keyframes plcIn{from{opacity:0;transform:translateY(6px) scale(.9)}}
+.plc-l{list-style:none;margin:12px 0;padding:0;display:flex;flex-direction:column;gap:4px;flex:1}
+.plc-ck{display:flex;align-items:flex-start;gap:10px;width:100%;background:none;border:0;padding:7px 2px;font:inherit;font-size:14.5px;line-height:1.3;text-align:left;color:var(--ink);cursor:pointer}
+.plc-ck i{flex:none;width:20px;height:20px;border-radius:6px;border:1.8px solid rgba(13,14,20,.3);display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:800;color:#fff;margin-top:1px;transition:background .15s,border-color .15s}
+.plc-ck span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;background:linear-gradient(currentColor,currentColor) 0 55%/0 1.5px no-repeat;transition:background-size .35s ease,color .2s}
+.done .plc-ck i{background:var(--blue);border-color:var(--blue)}
+.done .plc-ck span{color:var(--mute)}
+.pop .plc-ck i{animation:ckPop .4s cubic-bezier(.3,1.6,.5,1)}
+@keyframes ckPop{0%{transform:scale(.6)}60%{transform:scale(1.25)}100%{transform:scale(1)}}
+.done .plc-ck span{text-decoration:line-through;text-decoration-color:var(--mute)}
+.plc-none{font-size:14px;color:var(--mute);padding:7px 2px}
+.plc-re{width:100%;padding:11px 12px;border-radius:12px;border:0;background:var(--blue);color:#fff;font:inherit;font-weight:700;font-size:14.5px;cursor:pointer}
+.plc-re:disabled{background:#EEF0F3;color:rgba(13,14,20,.35);cursor:default}
+@media(max-width:899px){.pl4{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin-left:-16px;margin-right:-16px;padding:0 16px 6px;scrollbar-width:none}.pl4::-webkit-scrollbar{display:none}
+  .plc{flex:0 0 78%;scroll-snap-align:start;scroll-margin-left:16px}}
 .asys-hd{display:flex;align-items:baseline;justify-content:space-between;gap:6px 14px;flex-wrap:wrap;margin-bottom:14px}
 .asys-hd .sech{margin:0!important;text-align:left!important}.asys-hd p{margin:0;color:var(--mute);font-size:15px}
 .aq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -3460,10 +3482,16 @@ QUIZ.career.qs.forEach(q=>{if(["k_track","k_self","k_strong","rate1","rate2"].in
 /* the short hirable quiz (type C, who just found their role): only where, when and who they know */
 const SHORT_Q=new Set(["q_s1","q_s2","q_s3"]);
 QUIZ.arch.qs.forEach(q=>{const w=q.when;q.when=SHORT_Q.has(q.id)?a=>!!a._short:a=>!a._short&&(!w||w(a))});
+QUIZ.arch.qs.forEach(q=>{const w=q.when;q.when=a=>(!w||w(a))&&(!a._recal||(q.parts||[]).some(x=>recOk(a,x.id)&&(!x.when||x.when(a))))});
 function startQuiz(k){if(k==="career"&&typeof cdbLoad==="function")cdbLoad().catch(()=>{});S.draft[k]=S.draft[k]||{i:0,a:{},stack:[]};if(S.draft[k].i>=QUIZ[k].qs.length)S.draft[k]={i:0,a:{},stack:[]};
   {const src=k==="arch"?S.answers.career:S.answers.arch,d=S.draft[k];if(src&&isTrack(src)&&!d.a.c_track&&d.i===0)Object.keys(src).forEach(x=>{if(TRACK_KEYS.test(x))d.a[x]=src[x]})}save();go("q-"+k)}
 function qVisible(k,a){return QUIZ[k].qs.filter(q=>!q.when||q.when(a))}
-function partsOf(q,a){return (q.parts||[]).filter(x=>!x.when||x.when(a)).map(x=>x.make?Object.assign({},x,x.make(a)):x)}
+const REC={art:["c_resfile","c_lishot","c_covfile","c_exp","c_liup","c_liconn","c_lihead","c_lipost","c_liprof"],
+  cla:["c_sure","c_have","c_gap1","c_lvl","c_src","c_skills","c_team","c_cos3","c_locok","c_city","c_when","c_best","c_bestwhy","c_cowhy","c_hard","c_move","c_tuesday"],
+  str:["c_recent","c_why","c_whyco","c_news","c_open","c_auth","c_sponsorq","c_sponsor","c_apps","c_reply","c_month","c_route","c_more","c_cofind","c_dl","c_re"],
+  net:["c_insider","c_rolechat","c_ref2","c_people","c_chat","c_ref"]};
+const recOk=(a,id)=>!a._recal||REC[a._recal].includes(id);
+function partsOf(q,a){return (q.parts||[]).filter(x=>(!x.when||x.when(a))&&recOk(a,x.id)).map(x=>x.make?Object.assign({},x,x.make(a)):x)}
 function shownParts(q,a){const ps=partsOf(q,a),out=[];for(const x of ps){out.push(x);if(!x.optional&&!hasAns(x,a[x.id]))break}return out}
 function comboOk(q,a){return partsOf(q,a).every(x=>x.optional||hasAns(x,a[x.id]))}
 function hasAns(q,v){if(q.kind==="job")return v==="ok";if(q.kind==="url"&&!q.optional)return v==="none"||linkOk(v);if(q.kind==="file")return v==="none"||v==="ok"||(v==null&&!!(q.doc==="cover"?null:q.doc==="li"?(S.profile||{}).li:(S.profile||{}).resume));if(q.kind==="slider")return v!=null;if(q.kind==="pairs")return v&&q.pairs.every(p=>v[p[0]]);if(q.kind==="rate")return v&&q.tasks.every(t=>v[t]);if(Array.isArray(v))return v.length>0;return v!=null&&String(v).trim()!==""}
@@ -3476,7 +3504,10 @@ function qBack(k){const d=S.draft[k];if(!d.stack.length){const c=S.answers.caree
     if(k==="arch"&&d.a._from==="career"&&c&&!isTrack(c)){const a=JSON.parse(JSON.stringify(c)),qs=QUIZ.career.qs,vis=qVisible("career",a).map(q=>qs.indexOf(q)),i=vis.pop();S.draft.career={i,a,stack:vis,seen:{k_vs1:1,k_cp1:1,k_sp1:1,k_cp2:1}};if(J&&J.done){delete J.done.field;delete J.done.role}save();go("q-career");return}
     if(k==="career"&&J&&J.t==="A"&&S.answers.arch){const a=JSON.parse(JSON.stringify(S.answers.arch)),qs=QUIZ.arch.qs,vis=qVisible("arch",a).map(q=>qs.indexOf(q)),i=vis.pop();S.draft.arch={i,a,stack:vis,seen:{}};delete J.done.hire;save();go("q-arch");return}
     if(J)return go("start");go(S.profile?"me":"home");return}d.i=d.stack.pop();d.react=null;save();render();window.scrollTo(0,0)}
-function finishQuiz(k){const a=S.draft[k].a;S.answers[k]=a;const J=a._j&&S.journey&&S.journey.t===a._j?S.journey:null;
+function finishQuiz(k){const a=S.draft[k].a;
+  if(k==="arch"&&a._recal){const r=a._recal,o=S.answers.arch||{},from=Math.round(readiness(o).dims[r]);delete a._recal;["_j","_short"].forEach(x=>{if(o[x]!=null)a[x]=o[x]});
+    S.answers.arch=a;const R=readiness(a);S.results.arch={...(S.results.arch||{}),score:R.score,stage:R.stage,dims:R.dims};
+    Object.keys(S.stepsDone||{}).forEach(x=>{if(x.startsWith(r+":"))delete S.stepsDone[x]});UI.recal={k:r,from,to:Math.round(R.dims[r])};S.draft.arch={i:0,a:{},stack:[]};save();go("me");setTimeout(()=>{const e=document.getElementById("plan");if(e)e.scrollIntoView({block:"start"});recalAnim()},60);return}S.answers[k]=a;const J=a._j&&S.journey&&S.journey.t===a._j?S.journey:null;
   if(J){J.done=J.done||{};if(k==="arch")J.done.hire=1;else if(!isTrack(a)){J.done.field=1;J.done.role=1}}
   if(J&&isTrack(a))S.journey=null; // med, law, fellowships and grad school keep their own path
   if(J&&jDone())inviteLog("finish");
@@ -4051,7 +4082,7 @@ function vQuiz(k){const Q=QUIZ[k];let d=S.draft[k];if(!d){startQuiz(k);d=S.draft
       ${k==="arch"&&jobOf(a)&&!["q_track","q_target"].includes(q.id)?`<p class="jobchip">Your application: <b>${esc(jobRole(a))}</b> at <b>${esc(coName(a))}</b>${jobPay(jobOf(a))?` · ${esc(jobPay(jobOf(a)))}`:""}</p>`:""}
       <div class="qhead"><h1 class="qq">${esc(qt)}</h1>${q.sub?`<p class="qsub">${esc(V(q.sub))}</p>`:""}</div>${fig}</div>
       <div class="qz-r"><p class="qz-pick">Choose your answer</p>${body}</div></main>
-    <div class="qfoot qz-foot"><div class="in">${cnt}<button class="go" data-act="qnext" ${!ok&&!q.optional?"disabled":""}>${!ok&&q.optional?"Skip":last?(k==="arch"&&jT(a)==="A"?"Next checkpoint":"Show me the truth"):"Next"}<i>→</i></button></div></div>`,
+    <div class="qfoot qz-foot"><div class="in">${cnt}<button class="go" data-act="qnext" ${!ok&&!q.optional?"disabled":""}>${!ok&&q.optional?"Skip":last?(k==="arch"&&a._recal?"Update my score":k==="arch"&&jT(a)==="A"?"Next checkpoint":"Show me the truth"):"Next"}<i>→</i></button></div></div>`,
     {top:`<button class="circ" data-act="qback" aria-label="Back">←</button><span class="chipc">${left} min left</span><button class="circ" data-act="qexit" aria-label="Close">×</button>`}).replace(WORD,"")}
 function selfLabel(v){return v>=85?"“I’m basically ready.”":v>=65?"“I’m pretty close.”":v>=40?"“I’m getting there.”":v>=20?"“I’m behind.”":"“I haven’t started.”"}
 
@@ -4211,28 +4242,19 @@ function areaModel(R){const a=S.answers.arch||{},p=S.profile||{},dn=S.stepsDone|
   return AREA_ORDER.map(k=>{const d=DIMS.find(x=>x.k===k),v=R.dims[k],A=areaPairs(k,a,p),n=A.pairs.length,done=A.pairs.filter(x=>dn[x.fix.key]).length,per=n?(100-v)/n:0,prx=v+per*done;
     return {...d,n:dimName(d,a),v:Math.round(v),pairs:A.pairs,wins:A.wins,done,per,prx,pr:Math.round(prx)}})}
 function ringSvg(v){const R=52,C=2*Math.PI*R;return `<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="${R}" fill="none" stroke="rgba(13,14,20,.08)" stroke-width="10"/><circle cx="60" cy="60" r="${R}" fill="none" stroke="var(--blue)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${(C*v/100).toFixed(1)} ${C.toFixed(1)}"${v?"":' opacity="0"'} transform="rotate(-90 60 60)"/><text x="60" y="60" text-anchor="middle" dominant-baseline="central">${v}%</text></svg>`}
-function areaSys(areas){const weak=areas.slice().sort((x,y)=>x.pr-y.pr)[0],x=areas.find(z=>z.k===UI.openArea)||weak,dn=S.stepsDone||{},a=S.answers.arch||{};
-  const nT=areas.reduce((n,z)=>n+z.pairs.length,0),dT=areas.reduce((n,z)=>n+z.done,0),gain=x.pr-x.v,nx=areas[(areas.indexOf(x)+1)%areas.length];
-  const tile=z=>{const on=z===x,left=z.pairs.length-z.done;return `<button class="aq-t${on?" on":""}" role="tab" id="aq-${z.k}" aria-selected="${on}" aria-controls="aq-p" data-act="aqsel" data-k="${z.k}">${ringSvg(z.pr)}<b>${esc(z.n)}</b><small class="${z===weak&&left?"st":""}">${!z.pairs.length?"A strength":!left?"✓ All done":z===weak?"Start here":`${z.done} of ${z.pairs.length} done`}</small></button>`};
-  const fix=(y,i)=>{const s=y.fix,done=!!dn[s.key],m=msgFor(s.t);
-    return `<li class="aq-f${done?" done":""}"><button class="ck" data-act="tick" data-k="${esc(s.key)}" aria-label="Mark done: ${esc(s.t)}" aria-pressed="${done}">${done?"✓":i+1}</button>
-      <div class="aq-ft"><b>${esc(s.t)}</b>${s.sub?`<small>${esc(s.sub)}</small>`:""}<span class="aq-for">Fixes: ${esc(gapShort(y.gap))}</span>
-      ${m?`<details class="tpl" data-k="${esc(s.key)}"${UI.tplOpen===s.key?" open":""}><summary>${/work-authorization answer/i.test(s.t)?"See what to say":"See a message you can send"}</summary><p>${esc(m)}</p><button class="btn glass" data-act="copytpl">Copy message</button></details>`:""}
-      ${s.quiz&&!S.results.career?`<button class="go2" data-act="begin" data-k="${s.quiz}">Start</button>`:""}</div><em class="aq-pts" title="Points this adds to ${esc(x.n)}">+${Math.round(x.per)}</em></li>`};
-  const W=areas.slice().sort((p,q)=>DIM_W[q.k]-DIM_W[p.k]),w1=W.filter(z=>DIM_W[z.k]===DIM_W[W[0].k]),w2=W.filter(z=>!w1.includes(z)),nm=L=>L.map(z=>z.n).join(" and ");
-  return `<section class="asys" id="plan"><div class="asys-hd"><h2 class="sech">Your plan</h2><p>${dT} of ${nT} fixes done · each one raises your score</p></div>
-    <div class="aq" role="tablist" aria-label="Your 4 areas">${areas.map(tile).join("")}</div>
-    <div class="aq-p" id="aq-p" role="tabpanel" aria-labelledby="aq-${x.k}">
-      <div class="aq-pl"><div class="aq-ph"><div><h3>${esc(x.n)}</h3><p>${esc(AREA_LEAD[x.k][x.v>=75?0:x.v>=45?1:2])}</p></div><b class="aq-n">${x.pr}<small>%</small></b></div>
-        <div class="aq-bar" aria-hidden="true"><i style="width:${x.v}%"></i>${gain>0?`<i class="g" style="width:${gain}%"></i>`:""}</div>
-        <p class="aq-lab">${gain>0?`${x.v}% from your quiz <span class="g">+${gain} from fixes</span>`:`Why ${x.v}%`}</p>
-        <div class="aq-why">${x.wins.slice(0,3).map(t=>`<span class="w">✓ ${esc(gapShort(t))}</span>`).join("")}${x.pairs.map(y=>`<span class="x">✗ ${esc(gapShort(y.gap))}</span>`).join("")}</div></div>
-      <div class="aq-pr">${x.pairs.length?`<h4>Fix it, in this order</h4><ol class="aq-fx">${x.pairs.map(fix).join("")}</ol>`:`<h4>Nothing to fix</h4><p class="aq-none">This is a strength. Keep it that way.</p>`}
-        ${x.k==="net"?peopleBlock():""}${x.k==="str"?intlBlock():""}
-        <button class="txt aq-next" data-act="aqsel" data-k="${nx.k}">Next: ${esc(nx.n)} →</button></div>
-    </div>
-    <details class="aq-how"><summary>How scoring works</summary><p>Your quiz answers set each score. Each fix is worth an equal share of the points that area is missing, so finishing them all takes it to 100%. Your hirable score blends the four: ${esc(nm(w1))} count ${Math.round(DIM_W[w1[0].k]*100)}% each${w2.length?`, ${esc(nm(w2))} ${Math.round(DIM_W[w2[0].k]*100)}% each`:""}.</p></details>
-  </section>`}
+const taskT=t=>String(t).split(/:\s|\s[—–-]\s|\.\s/)[0].replace(/\.$/,"");
+function areaSys(areas){const dn=S.stepsDone||{},nT=areas.reduce((n,z)=>n+z.pairs.length,0),dT=areas.reduce((n,z)=>n+z.done,0),rc=UI.recal,jt=UI.justTicked;UI.justTicked=null;
+  const col=z=>{const L=z.pairs.map(y=>y.fix),all=L.length&&L.every(f=>dn[f.key]),v=rc&&rc.k===z.k?rc.from:z.v;
+    return `<div class="plc" data-k="${z.k}"><div class="plc-top">${ringSvg(v)}<b>${esc(z.n)}</b></div>
+      <ul class="plc-l">${L.length?L.map(f=>{const d=!!dn[f.key];return `<li class="${d?"done":""}${jt===f.key&&d?" pop":""}"><button class="plc-ck" data-act="tick" data-k="${esc(f.key)}" aria-pressed="${d}"><i aria-hidden="true">${d?"✓":""}</i><span>${esc(taskT(f.t))}</span></button></li>`}).join(""):`<li class="plc-none">Nothing to fix 🎉</li>`}</ul>
+      <button class="plc-re" data-act="recal" data-k="${z.k}" ${all?"":"disabled"}>Recalibrate</button></div>`};
+  return `<section class="asys" id="plan"><div class="asys-hd"><h2 class="sech">Your plan <span class="pl-n">· ${dT} of ${nT} done</span></h2></div>
+    <div class="pl4">${areas.map(col).join("")}</div></section>`}
+function recalAnim(){const r=UI.recal;if(!r)return;const c=document.querySelector(`.plc[data-k="${r.k}"]`);if(!c){UI.recal=null;return}
+  const t=c.querySelector("svg text"),arc=c.querySelectorAll("svg circle")[1],C=2*Math.PI*52,t0=performance.now(),dur=1000,top=c.querySelector(".plc-top");
+  const d=r.to-r.from,b=document.createElement("em");b.className="plc-d";b.textContent=`${r.from} → ${r.to}${d?` · ${d>0?"+":""}${d}`:""}`;top.appendChild(b);
+  const f=now=>{const k=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-k,3),v=Math.round(r.from+d*e);t.textContent=v+"%";arc.setAttribute("stroke-dasharray",`${(C*v/100).toFixed(1)} ${C.toFixed(1)}`);arc.removeAttribute("opacity");if(k<1)requestAnimationFrame(f)};
+  UI.recal=null;setTimeout(()=>requestAnimationFrame(f),350);setTimeout(()=>b.classList.add("out"),3200);setTimeout(()=>b.remove(),3700)}
 /* the career report below the plan, as tabs: reuses the career page blocks, opened up */
 const openD=h=>String(h||"").replace(/<details class="more/g,'<details open class="intab more');
 function whyTab(C){let h="";const pr=specPick();
@@ -4728,7 +4750,9 @@ const ACT={
   edit:()=>{UI.edit=true;render()},
   mic:el=>{const id=el.dataset.for;if(UI.mic&&UI.mic.id===id){micStop();render()}else micStart(id)},
   edit2:()=>{UI.edit=!UI.edit;render()},
-  tick:el=>{const d=S.stepsDone||(S.stepsDone={}),k=el.dataset.k,ak=k.split(":")[0];d[k]=!d[k];if(d[k]){(S.dayLog||(S.dayLog={}))[TODAY]=1;UI.hop=1;const R=archR0(),n=R?areaActs(ak,R).length:0,dd=DIMS.find(x=>x.k===ak);if(n&&dd)fxPill(`+${Math.round((100-R.dims[ak])/n)} ${dimName(dd,S.answers.arch)}`)}UI.openArea=ak;save();planSwap()},
+  tick:el=>{const d=S.stepsDone||(S.stepsDone={}),k=el.dataset.k,ak=k.split(":")[0];d[k]=!d[k];if(d[k]){(S.dayLog||(S.dayLog={}))[TODAY]=1;UI.hop=1;UI.justTicked=k}UI.openArea=ak;save();planSwap()},
+  recal:el=>{const k=el.dataset.k,o=S.answers.arch||{},a=JSON.parse(JSON.stringify(o));delete a._j;REC[k].forEach(x=>delete a[x]);a._recal=k;
+    const qs=QUIZ.arch.qs;let i=0;while(i<qs.length&&qs[i].when&&!qs[i].when(a))i++;if(i>=qs.length)return toast("Nothing to re-ask here yet.");S.draft.arch={i,a,stack:[],seen:{}};save();go("q-arch")},
   aqsel:el=>{UI.openArea=el.dataset.k;planSwap();if(el.classList.contains("aq-next")){const q=$(".aq");if(q)q.scrollIntoView({block:"start",behavior:"smooth"})}},
   rtab:el=>{UI.rtab=el.dataset.k;swapIn(".rtabs",reportTabs())},
   logout:async()=>{if(sb)await sb.auth.signOut();AUTH.user=null;S=fresh();save();go("home")},

@@ -204,8 +204,56 @@ async function run(type, width) {
   if (width === 1280) await pg.screenshot({ path: path.join(root, `tests/out/journey-${type}-results.png`), fullPage: false });
   if (width === 390) await share(pg, type, errs);
   if (width === 390) await checkin(pg, type);
+  if (width === 390 && type === "B") await plan(pg, type);
   check(!errs.length, `${tag}: no page errors${errs.length ? " (" + errs.slice(0, 3).join(" | ") + ")" : ""}`);
   await pg.close();
+}
+
+// the plan: 4 columns, tick every task in one, Recalibrate re-asks only that area and gives a new score + fresh list
+async function plan(pg, type) {
+  const tag = `${type} plan`;
+  await pg.evaluate(() => { S.checkinSkip = TODAY; UI.ciOff = 1; S.stepsDone = {}; save(); go("me"); render(); });
+  await pg.locator(".pl4").waitFor({ timeout: 5000 }).catch(() => {});
+  const info = await pg.evaluate(() => ({ cols: document.querySelectorAll(".plc").length, rings: document.querySelectorAll("#plan svg").length,
+    junk: !!document.querySelector("#plan .aq-p,#plan .aq-pts,#plan .aq-next,#plan .aq-why"),
+    tall: [...document.querySelectorAll(".plc-ck span")].filter(x => x.getClientRects()[0] && x.getBoundingClientRect().height > 2 * parseFloat(getComputedStyle(x).lineHeight) + 2).length,
+    dis: [...document.querySelectorAll(".plc-re")].map(b => b.disabled), hd: document.querySelector("#plan .sech").textContent }));
+  check(info.cols === 4 && info.rings === 4 && !info.junk && !info.tall, `${tag}: 4 columns, one score each, tasks ≤2 lines (${JSON.stringify(info)})`);
+  await pg.locator("#plan").scrollIntoViewIfNeeded(); await pg.screenshot({ path: path.join(root, "tests/out/plan-390.png") });
+  await pg.setViewportSize({ width: 1280, height: 900 }); await pg.locator("#plan").scrollIntoViewIfNeeded(); await pg.screenshot({ path: path.join(root, "tests/out/plan-1280.png") });
+  const k = await pg.evaluate(() => [...document.querySelectorAll(".plc")].find(c => c.querySelector(".plc-ck")).dataset.k);
+  const col = pg.locator(`.plc[data-k="${k}"]`);
+  check(await col.locator(".plc-re").isDisabled(), `${tag}: Recalibrate greyed out until the list is done`);
+  const n = await col.locator(".plc-ck").count();
+  for (let i = 0; i < n; i++) { await pg.locator(`.plc[data-k="${k}"] .plc-ck`).nth(i).click(); await pg.waitForTimeout(150); }
+  const hd = await pg.locator("#plan .sech").textContent();
+  check(new RegExp(`${n} of \\d+ done`).test(hd), `${tag}: count goes up ("${hd.trim()}")`);
+  const re = pg.locator(`.plc[data-k="${k}"] .plc-re`);
+  check(!(await re.isDisabled()), `${tag}: Recalibrate lights up once all ${n} are checked`);
+  const before = await pg.evaluate(k => Math.round(readiness(S.answers.arch).dims[k]), k);
+  await re.click(); await pg.waitForTimeout(300);
+  const pids = new Set();
+  for (let step = 0; step < 15 && await pg.evaluate(() => location.hash) === "#q-arch"; step++) {
+   const did = new Set();
+   for (let round = 0; round < 4; round++) {
+    const groups = await pg.evaluate(() => { const g = {}; document.querySelectorAll("[data-pid]").forEach(e => { (g[e.dataset.pid] = g[e.dataset.pid] || []).push(e.tagName + "|" + (e.dataset.v || "")) }); return g; });
+    for (const [pid, els] of Object.entries(groups)) {
+      if (did.has(pid)) continue; did.add(pid); pids.add(pid);
+      if (els[0].startsWith("TEXTAREA") || els[0].startsWith("INPUT")) { await pg.locator(`[data-pid="${pid}"]`).first().fill("I ran a 200-person career night: budget, speakers and sign-ups."); await pg.waitForTimeout(700); }
+      else { const vs = els.map(x => x.split("|")[1]); const v = vs.includes("none") && pid === "c_resfile" ? "none" : vs.filter(x => x !== "none").pop() || vs[0]; await pg.locator(`[data-pid="${pid}"][data-v="${v}"]`).first().click().catch(() => {}); }
+      await pg.waitForTimeout(150);
+    }
+   }
+    const go = pg.locator(".qz-foot button.go"); if (!(await go.count()) || await go.isDisabled()) { console.log("  stuck", await pg.evaluate(() => document.querySelector(".qz-body").dataset.q), JSON.stringify(await scan(pg))); break; }
+    await go.click(); await pg.waitForTimeout(400);
+  }
+  await pg.waitForTimeout(800);
+  const after = await pg.evaluate(k => ({ h: location.hash, v: Math.round(readiness(S.answers.arch).dims[k]), badge: (document.querySelector(".plc-d") || {}).textContent || "", left: [...document.querySelectorAll(`.plc[data-k="${k}"] .plc-ck`)].filter(b => b.getAttribute("aria-pressed") === "true").length }), k);
+  const REC = await pg.evaluate(k => REC[k], k), off = [...pids].filter(x => !REC.includes(x));
+  check(!off.length && pids.size > 0, `${tag}: re-asked only ${k} questions (${[...pids].join(", ")})`);
+  check(after.h === "#me" && after.left === 0 && /→/.test(after.badge), `${tag}: back on the plan, ${before} → ${after.v}, badge "${after.badge}", fresh list ${JSON.stringify(after)}`);
+  await pg.screenshot({ path: path.join(root, "tests/out/plan-recal.png") });
+  await pg.setViewportSize({ width: 390, height: 900 });
 }
 
 // the 2-week check-in: a meme, X closes it without re-rendering the page, Retake starts the whole hirable quiz

@@ -148,19 +148,19 @@ async function runPath(name, width) {
   const txt = async sel => (await pg.locator(sel).count()) ? (await pg.locator(sel).first().textContent()).replace(/\s+/g, " ") : "";
   const sum = ((await txt(".asys")) + " " + (await txt(".rtabs"))).trim();
   check(!!sum, `${tag}: results overview renders`);
-  // the four scores and the plan are one system: same names, 1-3 fixes each, ticking a fix raises the score
-  const tiles = await pg.locator(".aq-t b").allTextContents();
+  // the plan: 4 columns, names match, 0-3 tasks each, ticking one strikes it through and counts up (scores move only on Recalibrate)
+  const tiles = (await pg.locator(".plc-top b").allTextContents()).map(s => s.trim());
   check(JSON.stringify(tiles) === JSON.stringify(["Application Strategy", "Career Clarity", "Resume & LinkedIn", "Networking"]), `${tag}: the 4 areas use the plan's names (${tiles.join(", ")})`);
-  const nFix = await pg.locator(".aq-f").count();
-  check((nFix >= 1 && nFix <= 3) || /Nothing to fix/.test(sum), `${tag}: open area has 1 to 3 fixes (${nFix})`);
+  const per = await pg.locator(".plc").evaluateAll(cs => cs.map(c => c.querySelectorAll(".plc-ck").length));
+  check(per.every(n => n <= 3) && per.some(n => n > 0), `${tag}: each column has 0 to 3 tasks (${per})`);
+  const nFix = per.reduce((a, b) => a + b, 0);
   if (nFix) {
-    const num = async sel => +((await pg.locator(sel).first().textContent()).replace(/\D/g, ""));
-    const all0 = await num(".hb-n"), area0 = await num(".aq-n");
-    await pg.locator(".aq-f .ck").first().click(); await pg.waitForTimeout(300);
-    const all1 = await num(".hb-n"), area1 = await num(".aq-n");
-    check(area1 > area0 && all1 >= all0 && (await pg.locator(".aq-f.done").count()) === 1, `${tag}: checking a fix raises the score (area ${area0}→${area1}, hirable ${all0}→${all1})`);
-    await pg.locator(".aq-f .ck").first().click(); await pg.waitForTimeout(300);
-    check((await num(".aq-n")) === area0, `${tag}: unchecking puts the score back`);
+    const hd0 = await pg.locator("#plan .sech").textContent();
+    await pg.locator(".plc-ck").first().click(); await pg.waitForTimeout(300);
+    const hd1 = await pg.locator("#plan .sech").textContent();
+    check(/· 1 of \d+ done/.test(hd1) && /· 0 of/.test(hd0) && (await pg.locator(".plc-l li.done").count()) === 1, `${tag}: ticking a task counts up ("${hd1.trim()}")`);
+    await pg.locator(".plc-ck").first().click(); await pg.waitForTimeout(300);
+    check((await pg.locator(".plc-l li.done").count()) === 0, `${tag}: unticking puts it back`);
   }
   check(await pg.locator('main a[href^="#area-"]').count() === 0, `${tag}: results have no click-through into areas`);
   check(!/See how to fix it/.test(await pg.locator("main").textContent()), `${tag}: no "See how to fix it" links`);
