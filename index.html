@@ -385,7 +385,10 @@ a.door{text-decoration:none}
 .stq-c b{font-weight:700;font-size:clamp(16px,4.4vw,20px);letter-spacing:-.02em}
 .stq-c small{font-size:13.5px;color:var(--mute);margin-top:-6px;line-height:1.3}
 .stq-3{grid-template-columns:repeat(3,1fr);gap:12px}.stq-3 .stq-c b{font-size:clamp(14px,3.9vw,19px);line-height:1.2}
-@media(max-width:560px){.stq-3 .stq-c small{display:none}.stq-3 .stq-c img{aspect-ratio:3/4}}
+@media(max-width:560px){.stq .stq-g,.stq .stq-3{grid-template-columns:1fr!important;gap:12px!important}
+  .stq .stq-c{flex-direction:row!important;align-items:center!important;gap:16px!important;padding:10px!important;border:1.5px solid var(--line)!important;border-radius:16px!important}
+  .stq .stq-c img{width:96px!important;flex:none;aspect-ratio:1!important;border:0!important;border-radius:10px!important}
+  .stq .stq-c b{font-size:19px!important;line-height:1.25}.stq .stq-c small{display:none}}
 .jarea{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;width:100%}
 @media(max-width:560px){.jarea{grid-template-columns:1fr 1fr;gap:10px}}
 .ja-c{display:flex;flex-direction:column;gap:8px;padding:0;border:0;background:none;text-align:left;cursor:pointer;font:inherit;color:var(--ink)}
