@@ -1739,6 +1739,8 @@ main.truth2.t2-split>.t2btn{margin-top:44px!important}
 main.ns .ns-hi .ns-you{font-size:clamp(18px,2vw,22px)!important;font-weight:600!important;color:var(--ink)!important;margin-top:14px!important}
 main.ns .ns-plan{margin-top:56px!important}
 main.ns .ns-areas{margin-top:72px!important;width:100%}
+main.ns .rsum .btn.rs-retake{display:inline-flex!important;width:auto!important;max-width:max-content;align-self:flex-start;margin:28px 0 0!important;padding:15px 28px!important}
+@media (max-width:600px){main.ns .rsum .btn.rs-retake{width:100%!important;max-width:none;justify-content:center}}
 .ind-c{display:flex;flex-wrap:wrap;gap:10px;padding:4px 0 6px}
 .ind-c span{padding:10px 16px;border-radius:999px;background:rgba(13,14,20,.05);font-weight:600;font-size:15.5px}
 .ind-e span{background:none;border:1.5px solid var(--line);font-weight:500}
@@ -3975,6 +3977,7 @@ function resultSummary(all,areas){const a=S.answers.arch||{},p=S.profile||{},J=j
       <div class="rs-b rs-w"><h3>Missing qualifications</h3>${miss.length?li(miss):`<p class="rs-e">None that you told us about.</p>`}</div></div>`}
   return `<section class="rsum"><h2 class="sech ns-gl">Most recent results${J?` for ${esc(jobRole(a))} at ${esc(coName(a))}`:""}</h2>
     <div class="rs-areas">${areas.map(x=>`<div class="rs-a"><span>${esc(x.n)}</span><b>${x.pr}%</b><i><em style="width:${x.pr}%"></em></i></div>`).join("")}</div>
+    <button class="btn rs-retake" data-act="begin" data-k="arch">Retake the diagnostic →</button>
     ${job}
 </section>`}
 /* streak: days in a row with at least one step done (today can still be pending) */
