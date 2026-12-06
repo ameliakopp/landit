@@ -3744,18 +3744,25 @@ const QIMG={
   q_target:{m:"gisele",c:"Me deciding which companies make the cut"},
   q_docs:{m:"mirandaglass",c:"The recruiter reading my resume"},q_up:{m:"imin",c:"Me starting this quiz"},k_up:{m:"judging",c:"The recruiter reading my resume"},
   q_why:{m:"drum",c:"Writing my “why this role” answer for the 4th hour"},
-  q_real:{m:"mindblown",c:"What I think the internship is"},
+  q_real:{m:"hathsmile",c:"Me when they ask what the job actually is"},
   q_co:{m:"worth",c:"Of course I’m picky. I know my worth."},
   q_where:{m:"moneyrain",c:"Me picturing my intern salary"},k_life:{m:"map",c:""},
-  q_visa:{m:"andy",c:"On hold with the international office"},
+  q_visa:{m:"andytired",c:"On hold with the international office"},
   q_apps:{m:"barbiefire",c:"Application #87. Everything is fine."},
   q_fit:{m:"barbiecry",c:"Me reading “3+ years required” on an internship"},
   q_appspec:{m:"sandra",c:"Week 3 of waiting to hear back"},
   q_netspec:{m:"dwightyell",c:"Me on my first coffee chat"},
   q_net:{m:"oscars",c:"Me and my roommate drafting one LinkedIn message"},
   q_li:{m:"dogdesk",c:"Me after updating my LinkedIn"}};
+/* memes, batch 2 */
+Object.assign(IFILE,{hudson:"hudson-scream",satc:"satc-table",cillian:"cillian-stare",kris:"kris-camcorder",andytired:"andy-tired",britney:"britney-car",housewives:"housewives-yell",zendaya:"zendaya-told",joey:"joey-mug",kanye:"kanye-taylor",mbj:"mbj-oscar",kimcry:"kim-pool",hathsmile:"hathaway-smile",jonah:"jonah-facepalm",crossed:"michael-crossed",garner:"garner-milk",tony:"tony-peace"});
+Object.assign(IMG,{hudson:"Screaming with joy at a Knicks game",satc:"Four friends at the table, completely unimpressed",cillian:"Cillian Murphy staring blankly",kris:"Kris Jenner filming with a camcorder, pointing proudly",andytired:"Andy on the phone, eyes shut, hand on her head",britney:"Britney in a pink wig, on the phone in the car",housewives:"A woman yelling and pointing while her friend holds her back",zendaya:"Zendaya in an “I told ya” T-shirt",joey:"Joey grinning over a smiley-face mug",kanye:"Kanye taking the mic from Taylor Swift",mbj:"Michael B. Jordan with his Oscar and a burger",kimcry:"Kim crying in the pool",hathsmile:"Mia forcing an awkward smile",jonah:"Jonah Hill pinching the bridge of his nose",crossed:"Michael Scott, arms crossed, not impressed",garner:"Sipping milk through a straw, side-eye",tony:"Tony Stark in sunglasses throwing a peace sign"});
+Object.assign(GTAG,{hudson:"w",satc:"w",cillian:"m",kris:"w",andytired:"w",britney:"w",housewives:"w",zendaya:"w",joey:"m",mbj:"m",kimcry:"w",hathsmile:"w",jonah:"m",crossed:"m",garner:"w",tony:"m"});
+Object.assign(GALT,{hudson:["mbj"],mbj:["hudson"],zendaya:["joey"],joey:["zendaya"],hathsmile:["cillian"],cillian:["hathsmile"],oscars:["satc","marie","bed"],satc:["oscars"],simsdw:["kris","fashtable"],kris:["simsdw"],gisele:["crossed","shades","michael"],crossed:["gisele"],andytired:["jonah","copier","facepalm"],jonah:["andytired"],dwightyell:["britney","payphone"],britney:["dwightyell"],fguns:["housewives","thumbs"],housewives:["fguns"],slump:["kimcry","studioslump","headdesk"],kimcry:["slump"],garner:["crossed"],tony:["zendaya"]});
+/* score page: the meme follows the gap between what you guessed and your real score */
+function gapMeme(self,v){const d=self-v;return d>=15?"kanye":d<=-15?"hudson":"zendaya"}
 /* crop focus for tall memes whose face sits near the top */
-const IFOC={bean:"center 12%",manifest:"center 14%",dogdesk:"center 30%"};
+const IFOC={bean:"center 12%",manifest:"center 14%",dogdesk:"center 30%",zendaya:"center 18%",joey:"center 18%",britney:"center 15%",mbj:"center 40%",crossed:"center 20%"};
 function qFig(k,q,idx){const f=QIMG[q.id];if(!f)return"";
   if(f.m){const k2=gimg(f.m),fp=IFOC[k2];return `<figure class="memefig${idx%2?" r":""}"><img src="${isrc(f.m)}" alt="${esc(IMG[k2])}"${fp?` style="object-position:${fp}"`:""} loading="eager"></figure>`}
   return `<figure class="indfig n1"><img src="${isrc(f.i[0])}" alt="${esc(IMG[f.i[0]])}"></figure>`}
@@ -3870,9 +3877,9 @@ function archGlance(R,a){return `<section class="glance"><h2 class="sech">Your r
 function careerGlance(R){return `<details class="more cgd"><summary>Your top matches<span>${esc(R.M[0].d.t)} and ${Math.min(3,R.M.length-1)} more</span></summary><div class="more-in">${R.M.slice(0,4).map((x,i)=>`<div class="cg-r${i?"":" top"}"><span>${esc(x.d.t)}</span><b>${x.pct}%</b><i><em style="width:${x.pct}%"></em></i></div>`).join("")}</div></details>`}
 function vResArch(){const R=archR0();if(!R)return go("home"),"";const a=S.answers.arch,self=a.c_self!=null?+a.c_self:null,
   H=["","Developing your foundation.<br>Start with the basics.","Building your fit.<br>Some gaps to close.","Strong candidate potential.<br>A few gaps stand out.","Almost ready.<br>A few final touches.","Ready to apply.<br>Everything we check is in place."][readyBand(R.score)];
-  const SM=scoreMeme(R.score);
+  const SM=self!=null?[gapMeme(self,R.score)]:scoreMeme(R.score),SK=gimg(SM[0]),SF=IFOC[SK];
   return shell(`<main class="screen center truth2 anim-in dsk-score t2-split">
-    <figure class="memefig big t2-fig"><img src="${isrc(SM[0])}" alt="${esc(IMG[SM[0]])}"></figure>
+    <figure class="memefig big t2-fig"><img src="${isrc(SM[0])}" alt="${esc(IMG[SK])}"${SF?` style="object-position:${SF}"`:""}></figure>
     <h1 class="gap-top">${H}</h1>
     ${self!=null?`<div class="gap"><div><span>You think</span><b>${self}<small>%</small></b></div><div class="gap-mid">→</div><div class="real"><span>Reality</span><b>${R.score}<small>%</small></b></div></div>`:`${ring(R.score,"hirable")}`}
     <a class="btn t2btn" href="#why">See why →</a>
