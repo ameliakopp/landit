@@ -1733,6 +1733,12 @@ main.truth2.t2-split>.t2btn{margin-top:44px!important}
 .crs-role{display:flex;width:100%;box-sizing:border-box;margin:0 0 72px;padding:22px 26px;border-radius:18px;font-size:18px;gap:14px}
 .crs-role>span:nth-child(2){flex:1}.crs-role i{font-size:20px}
 @media (max-width:640px){.crs-role{padding:18px 18px;font-size:16.5px;margin-bottom:48px}}
+.ns-sc{display:flex;flex-direction:column;align-items:center;gap:16px}
+.ns-tag{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;background:rgba(13,14,20,.05);font-weight:600;font-size:15px;max-width:280px;text-align:center;line-height:1.3}
+.ns-tag i{font-style:normal;color:#7C5CFF}.ns-tag b{font-weight:600;color:var(--mute);white-space:nowrap}
+main.ns .ns-hi .ns-you{font-size:clamp(18px,2vw,22px)!important;font-weight:600!important;color:var(--ink)!important;margin-top:14px!important}
+main.ns .ns-plan{margin-top:56px!important}
+main.ns .ns-areas{margin-top:72px!important;width:100%}
 .ind-c{display:flex;flex-wrap:wrap;gap:10px;padding:4px 0 6px}
 .ind-c span{padding:10px 16px;border-radius:999px;background:rgba(13,14,20,.05);font-weight:600;font-size:15.5px}
 .ind-e span{background:none;border:1.5px solid var(--line);font-weight:500}
@@ -3939,9 +3945,9 @@ const STK_BG={cla:"#E3E7FD",art:"#E3E7FD",str:"#E3E7FD",net:"#DDE2FD"};
 function areaActs(k,R){return areaPairs(k,S.answers.arch||{},S.profile||{}).pairs.map(x=>x.fix)}
 function board(name,all,areas,demo,plan,bud){const now=demo?new Date("2026-11-24T12:00:00"):new Date(),day=now.toLocaleDateString("en-US",{weekday:"long"}),date=now.toLocaleDateString("en-US",{day:"numeric",month:"long"});
   if(!demo)return `${S.path&&PATHS[S.path]?`<a class="ppl-a pth-sug pth-dash" href="#path-${S.path}"><span class="ppl-i">${PATHS[S.path].em}</span><b>Your ${PATHS[S.path].t.toLowerCase()} plan</b><i>→</i></a>`:""}
-    <div class="ns-hero"><div class="ns-ringbox ns-ya"><div class="ns-hi"><h1 class="ns-youare">Hi ${esc(((S.profile||{}).first||(S.profile||{}).name||"there").split(" ")[0])}</h1><p>Here’s how hirable you are right now.</p><p class="rs-label">${esc(readyLabel(all))}</p></div><div class="ns-sc">${ring(all,"hirable")}${BOARD_MODE==="why"?"":`<a class="btn ns-bd" href="#why">See breakdown →</a>`}</div></div>
-    <div class="ns-right ns-areas">${BOARD_MODE==="why"?resultSummary(all,areas):`<div class="ns-none"></div>`}</div></div>
-    <div class="ns-mid ns-plan">${BOARD_MODE==="why"?`<a class="btn ns-plan-go" href="#me">See your plan →</a>`:(plan?planBlock(plan):"")}</div>`;
+    <div class="ns-hero"><div class="ns-ringbox ns-ya"><div class="ns-hi"><h1 class="ns-youare">Hi ${esc(((S.profile||{}).first||(S.profile||{}).name||"there").split(" ")[0])}</h1><p class="ns-you">${YOU_ARE[readyBand(all)]}</p></div><div class="ns-sc">${ring(all,"hirable")}${roleTag()}</div></div></div>
+    <div class="ns-mid ns-plan">${plan?planBlock(plan):""}</div>
+    <div class="ns-right ns-areas">${resultSummary(all,areas)}</div>`;
   return `<div class="ns-left"><p class="ns-d"><b>${day}</b><span>${date}</span></p>
     <div class="ns-scorerow"><div class="ns-big">${all}<small>%</small></div>${bud||""}</div>
     <p class="ns-l">${name?esc(name)+"’s":"Your"} hirable score</p>${bud?bud.replace('class="buddy','class="buddy bud-m'):""}</div>
@@ -3949,6 +3955,12 @@ function board(name,all,areas,demo,plan,bud){const now=demo?new Date("2026-11-24
     ${plan?planBlock(plan):""}</div><div class="ns-right">
     <h2 class="ns-h">${demo?"Work on":"Your 4 areas"}</h2>${demo?"":`<p class="ns-tap">Tap one to see what’s holding you back.</p>`}
     <div class="ns-row">${areas.map((x,i)=>`<${demo?"div":"a"} class="ns-c"${demo?"":` href="#area-${x.k}"`} style="animation-delay:${i*90}ms"><span class="ns-go">↗</span><b>${esc(x.n).replace(" ","<br>")}</b><span class="ns-f"><span class="ns-n">${x.pr}%</span></span></${demo?"div":"a"}>`).join("")}</div></div>`}
+/* one line under the name, from the score band */
+const YOU_ARE=[null,"You’re developing your foundation.","You’re building your fit.","You’re a strong candidate.","You’re almost ready.","You’re ready to apply."];
+/* the role the score is for, as a tag under the ring: the posting, the typed target, or the top career match */
+function roleTag(){const a=S.answers.arch||{},rc=S.results.career,top=rc&&rc.top&&rc.top[0];let t="",pct=null;
+  if(a.c_mode==="spec")t=goalLine(a);else{const d=targetDir(a)||(top&&DIRS.find(x=>x.id===top.id));if(d){t=TRADE_HEAD[d.id]||d.t;if(top&&top.id===d.id)pct=top.pct}}
+  if(!t)return"";return `<span class="ns-tag"><i aria-hidden="true">✦</i>${esc(t.charAt(0).toUpperCase()+t.slice(1))}${pct!=null?` <b>${pct}% match</b>`:""}</span>`}
 /* the results overview: label, strengths, what to improve, the posting's skills, next actions. Nothing to click into. */
 function resultSummary(all,areas){const a=S.answers.arch||{},p=S.profile||{},J=jobOf(a),G=areas.map(x=>({x,g:areaGaps(x.k,a,p)}));
   const uniq=L=>[...new Set(L)],wins=uniq(G.flatMap(z=>z.g.wins)).slice(0,4),gaps=uniq(G.flatMap(z=>z.g.gaps)).slice(0,4),acts=nextPlan(areas).filter(x=>!x.apply).slice(0,3);
@@ -4018,7 +4030,7 @@ function planBlock(P){const cur=P.st.findIndex(x=>!x.done),n=P.st.length;
 function vSteps(){const R=archR0();if(!R)return go("home"),"";const dn=S.stepsDone||{},p=S.profile||{};
   const areas=DIMS.map(d=>{const acts=areaActs(d.k,R),done=acts.filter(z=>dn[z.key]).length,v=R.dims[d.k];return{...d,n:dimName(d,S.answers.arch),pr:Math.round(v+(100-v)*(acts.length?done/acts.length:0))}}).sort((x,y)=>x.pr-y.pr);
   const all=Math.round(areas.reduce((n,x)=>n+x.pr*DIM_W[x.k],0));
-  return shell(`<main class="screen anim-in ns${BOARD_MODE==="why"?" ns-whyp":""}">${checkinBlock()}${board(p.first,all,areas,0,realPlan(R),buddy())}</main>`,{tabs:"me"})}
+  return shell(`<main class="screen anim-in ns">${checkinBlock()}${board(p.first,all,areas,0,realPlan(R),buddy())}</main>`,{tabs:"me"})}
 let BOARD_MODE="dash";
 function vWhy(){BOARD_MODE="why";try{return vSteps()}finally{BOARD_MODE="dash"}}
 function vMe(){return vSteps()}

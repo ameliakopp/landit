@@ -150,8 +150,10 @@ async function runPath(name, width) {
   check(await pg.locator('main a[href^="#area-"]').count() === 0, `${tag}: results have no click-through into areas`);
   check(!/See how to fix it/.test(await pg.locator("main").textContent()), `${tag}: no "See how to fix it" links`);
   for (const h of ["Strengths", "Areas to improve"]) check(sum.includes(h), `${tag}: results show ${h}`);
-  const label = (await pg.locator(".rs-label").textContent().catch(() => "")).trim();
-  check(["Developing your foundation", "Building your fit", "Strong candidate potential", "Almost ready", "Ready to apply"].includes(label), `${tag}: label "${label}"`);
+  const label = (await pg.locator(".ns-you").textContent().catch(() => "")).trim();
+  check(["You’re developing your foundation.", "You’re building your fit.", "You’re a strong candidate.", "You’re almost ready.", "You’re ready to apply."].includes(label), `${tag}: line under the name "${label}"`);
+  check(await pg.locator(".ns-tag").count() === 1, `${tag}: role tag under the score`);
+  check(await pg.locator(".pl5").count() === 1, `${tag}: plan and results on one page`);
   await pg.waitForTimeout(900); // let the fade-in finish before the screenshot
   if (width === 1280) await pg.screenshot({ path: path.join(root, `tests/out/readiness-${name}-results.png`), fullPage: true });
   if (width === 390) {
