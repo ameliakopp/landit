@@ -383,6 +383,18 @@ a.door{text-decoration:none}
 .stq-c img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;border-radius:6px;border:1.5px solid var(--line);transition:transform .15s}
 .stq-c:hover img,.stq-c:focus-visible img{transform:translateY(-3px)}
 .stq-c b{font-weight:700;font-size:clamp(16px,4.4vw,20px);letter-spacing:-.02em}
+.stq-c small{font-size:13.5px;color:var(--mute);margin-top:-6px;line-height:1.3}
+.stq-3{grid-template-columns:repeat(3,1fr);gap:12px}.stq-3 .stq-c b{font-size:clamp(14px,3.9vw,19px);line-height:1.2}
+@media(max-width:560px){.stq-3 .stq-c small{display:none}.stq-3 .stq-c img{aspect-ratio:3/4}}
+.jarea{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;width:100%}
+@media(max-width:560px){.jarea{grid-template-columns:1fr 1fr;gap:10px}}
+.ja-c{display:flex;flex-direction:column;gap:8px;padding:0;border:0;background:none;text-align:left;cursor:pointer;font:inherit;color:var(--ink)}
+.ja-c img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px;border:1.5px solid var(--line);transition:transform .15s}
+.ja-c:hover img,.ja-c:focus-visible img{transform:translateY(-3px)}
+.ja-c b{font-weight:600;font-size:15px;letter-spacing:-.01em;line-height:1.25}
+.jres-in{max-width:520px;width:100%;text-align:left}.jres-in .t1{margin:18px 0 8px}.jres-in .stack{margin-top:26px}
+.qp-n b{font-weight:700;color:var(--ink)}
+button.door{font:inherit;cursor:pointer}
 .door.main em{color:rgba(255,255,255,.62)}
 .door.main i{background:#FFFFFF;color:var(--ink)}
 .nw{white-space:nowrap}.hook{text-wrap:balance}
@@ -2636,6 +2648,7 @@ function fitReqs(a){const J=jobOf(a);return J?JobEngine.evidence(J,userEvidence(
 function fitGap(a){const have=a.c_have||[];return fitReqs(a).find(r=>r.must&&!have.includes(r.id)&&!r.shown)||null}
 function fitCount(a){const have=new Set((a.c_have||[]).filter(v=>v!=="none")),R=fitReqs(a);return{R,n:R.length,ok:R.filter(r=>have.has(r.id)||r.shown)}}
 function targetDir(a){const p=S.profile||{},t=goalLine(a);if(a&&a.c_mode==="spec"){const jt=jobType(a);if(jt)return jt.field?DIRS.find(x=>x.id===jt.field)||null:null}if(p.target){const d=DIRS.find(x=>x.id===p.target);if(d)return d}
+  {const sl=t&&specFromLine(t),d=sl&&DIRS.find(x=>x.id===sl.split(".")[0]);if(d)return d}
   const ord=[...DIRS.filter(d=>(typeof POLI!=="undefined"&&POLI.has(d.id))||(typeof KW_FIRST!=="undefined"&&KW_FIRST.has(d.id))),...DIRS];return ord.find(d=>DIR_KW[d.id]&&DIR_KW[d.id].test(t))||null}
 const VERBS=/\b(meet|meeting|write|writ|analy|build|call|plan|review|present|email|design|research|pitch|code|edit|coordinat|manag|report|test|interview|sketch|brainstorm|negotiat|spreadsheet|deck|campaign|launch|track|model)\w*/gi;
 function dayScore(t){t=String(t||"").trim();if(!t||/^(idk|i don.?t know|no idea|not sure)/i.test(t)||t.split(/\s+/).length<4)return 0;const v=new Set((t.match(VERBS)||[]).map(x=>x.toLowerCase().slice(0,5))).size;return v>=3?3:v===2?2.5:v===1?1.5:1}
@@ -2667,6 +2680,7 @@ function readiness(a){a=liNorm(a);const P={cla:[],art:[],net:[],str:[]},add=(k,v
   add("net",m({"0":0,"1":1,"3":2,"6":3},a.c_people));add("net",m({none:0,maybe:1.5,yes:3},a.c_ref));add("net",m({never:0,once:1,few:2,lots:3},a.c_chat));
   add("str",m({all:0,tweak:1,narrow:2,people:3},a.c_month));add("str",m({cold:0,fair:1.5,ref:3,none:1},a.c_how));add("str",a.c_apps&&a.c_apps!=="0"?m({"0":0,"1":2,"3":3,wait:1},a.c_reply):null);
   add("str",a.c_why!=null?whyScore(a.c_why):null);
+  if(a._short){const ab=a.c_when&&a.c_when!=="unsure"&&applyBy(a),dl=ab?(new Date(ab+"T12:00")-Date.now())/DAY:null;add("str",dl==null?.5:dl>=42?2:dl>=0?1.5:.5)}
   if(isIntl(a)){add("str",m({yes:3,no:0,unsure:.5},a.c_sponsorq));add("str",m({yes:3,some:1.5,no:0},a.c_sponsor));add("str",m({yes:3,some:1.5,no:0},a.c_auth))}
   if(isTrack(a))trackScore(a,add);
   const dims={};DIMS.forEach(({k})=>dims[k]=P[k].length?Math.round(100*P[k].reduce((s,x)=>s+x,0)/(3*P[k].length)):0);
@@ -3045,13 +3059,15 @@ function hirableNow(a){const w=flatPairs(a),pts=[],m=(map,v)=>v==null?null:map[v
 function hirableLine(v){return v>=75?"You know yourself well. Recruiters can tell.":v>=50?"You know some of what you want. Interviews will expose the gaps.":"You can’t explain what you’re good at yet. That’s what recruiters test first."}
 SKILL_WHY.social="You know what makes people stop and look.";SKILL_WHY.teach="You make hard things click for people.";SKILL_WHY.lead="People follow your lead.";SKILL_WHY.events="You make big things happen on time.";SKILL_WHY.problem="You untangle what others give up on.";SKILL_WHY.listen="People open up to you.";SKILL_WHY.sell="You get people to yes.";SKILL_WHY.detail="You catch what everyone else misses.";
 QSKILL.slice(8).forEach(([k,l])=>QLAB[k]=l.toLowerCase());
-function adaptTasks(a,topN,n){const w=flatPairs(a),rank=DIRS.map(d=>({d,s:qScore(w,d).sc})).sort((x,y)=>y.s-x.s).slice(0,topN).map(x=>x.d.id);
-  const seen=new Set([...BROAD_TASKS,...(a.rate2_t||[])]),lf={};["rate1","rate2"].forEach(q=>Object.entries(a[q]||{}).forEach(([k,v])=>{if(v==="love"&&QT[k])QT[k][2].forEach(id=>lf[id]=(lf[id]||0)+1)}));
+function adaptTasks(a,topN,n){const w=flatPairs(a),rank=dirsIn(w).map(d=>({d,s:qScore(w,d).sc})).sort((x,y)=>y.s-x.s).slice(0,topN).map(x=>x.d.id);
+  const seen=new Set([...BROAD_TASKS,...(a.rate1_t||[]),...(a.rate2_t||[])]),lf={};["rate1","rate2"].forEach(q=>Object.entries(a[q]||{}).forEach(([k,v])=>{if(v==="love"&&QT[k])QT[k][2].forEach(id=>lf[id]=(lf[id]||0)+1)}));
   const C=QTASKS.filter(t=>!seen.has(t[0])).map(t=>({k:t[0],f:t[2],s:t[2].reduce((s,id)=>{const r=rank.indexOf(id);return s+(r<0?0:topN-r)+(lf[id]||0)*topN},0)})).filter(x=>x.s>0).sort((x,y)=>y.s-x.s),out=[];
   /* every field they loved a task for gets at least one follow-up (up to half the screen), then fill by score */
   Object.keys(lf).sort((x,y)=>lf[y]-lf[x]).forEach(id=>{if(out.length>=Math.ceil(n/2)||C.some(x=>out.includes(x.k)&&x.f.includes(id)))return;const t=C.find(x=>!out.includes(x.k)&&x.f.includes(id));if(t)out.push(t.k)});
   C.forEach(x=>{if(out.length<n&&!out.includes(x.k))out.push(x.k)});return out.sort((x,y)=>C.findIndex(c=>c.k===x)-C.findIndex(c=>c.k===y))}
-function topSoFar(a,n){const w=flatPairs(a);return DIRS.map(d=>({d,s:qScore(w,d).sc})).sort((x,y)=>y.s-x.s).slice(0,n).map(x=>x.d)}
+/* type B: the first rating screen uses tasks from their area's fields (the broad mix if the area is too small) */
+function areaTasks(a){const L=adaptTasks(a,8,6);return L.length>=3?L:BROAD_TASKS}
+function topSoFar(a,n){const w=flatPairs(a);return dirsIn(w).map(d=>({d,s:qScore(w,d).sc})).sort((x,y)=>y.s-x.s).slice(0,n).map(x=>x.d)}
 function qWant(w){return [...extraWant(w),...[].concat(w.sat||[]),...[].concat(w.area||[]),...QPAIRS.map(x=>w[x[0]]),...[].concat(w.known||[]),...(w.qfor||[]),...(w.qval||[]),...(w.qskill||[])].filter(Boolean)}
 /* how much a matched trait counts: less if many fields share it (df) or many quiz answers produce it (supply) */
 function tagW(t){if(!tagW.m){const df={},sup={},bump=k=>{if(k)sup[k]=(sup[k]||0)+1};DIRS.forEach(d=>d.tags.forEach(x=>df[x]=(df[x]||0)+1));
@@ -3243,15 +3259,15 @@ const QUIZ={
     {id:"q_track",sec:"What you want",kind:"combo",when:a=>!a._from,q:"What are you going for?",parts:trackParts(false)},
     {id:"q_self",sec:"Gut check",kind:"combo",q:a=>isTrack(a)?`How ready are you to apply for ${lcw(subShort(a))||TRACKS[a.c_track].t}?`:"How ready are you to land an internship right now?",parts:[{id:"c_self",kind:"slider"}],
       react:a=>+a.c_self>=60?"Noted. Let’s see if the answers agree.":"Noted. Let’s see where you really are."},
-    {id:"q_target",sec:"What you want",kind:"combo",q:"What are you going for?",sub:a=>{const x=((S.profile||{}).experience||[])[0];return x&&x.title?`Your resume says ${x.title}${x.company?" at "+x.company:""}.`:""},parts:[
-      {id:"c_mode",kind:"one",l:"Pick one",opts:o(["spec","A specific internship"],["type","A type of role"])},
+    {id:"q_target",sec:"What you want",kind:"combo",q:a=>a._from?`Your role: ${jRoleName(a)}.`:"What are you going for?",sub:a=>{if(a._from)return "Two quick ones about it.";const x=((S.profile||{}).experience||[])[0];return x&&x.title?`Your resume says ${x.title}${x.company?" at "+x.company:""}.`:""},parts:[
+      {id:"c_mode",kind:"one",when:a=>!a._from,l:"Pick one",opts:o(["spec","A specific internship"],["type","A type of role"])},
       {id:"c_link",kind:"url",when:a=>a.c_mode==="spec",none:"No link. I’ll paste the description",l:"Paste the link to the posting",ph:"e.g. jobs.lever.co/spotify/…"},
       {id:"c_jobread",kind:"job",when:a=>a.c_mode==="spec"&&(linkOk(a.c_link)||a.c_link==="none")},
       {id:"c_jobtype",kind:"one",cols:1,desc:true,when:a=>!!jobOf(a)&&!UI.jdPaste,l:a=>{const t=jobType(a);return t&&a.c_jobtype!=="other"?`From the responsibilities, this reads as ${t.name.toLowerCase()} work. Is that right?`:"What kind of role is this?"},
         opts:a=>{const C=((jobOf(a)||{}).cls||{}).cands||[];return [...C.slice(0,3).map(c=>({v:candKey(c),l:c.name})),{v:"other",l:"Something else"}]}},
       {id:"c_co",kind:"text",short:true,when:a=>!!jobOf(a)&&!jobOf(a).company,l:"We couldn’t find the company name in it. Which company?",ph:"e.g. Spotify"},
       {id:"c_role",kind:"text",short:true,when:a=>!!jobOf(a)&&!jobOf(a).title,l:"And what’s the role called?",ph:"e.g. Product Marketing Intern"},
-      {id:"c_line",kind:"text",when:a=>a.c_mode==="type",l:"What kind of role? One line, and why.",ph:"e.g. Brand marketing at a beauty company, because I love figuring out why people buy things"},
+      {id:"c_line",kind:"text",when:a=>a.c_mode==="type"&&!a._from,l:"What kind of role? One line, and why.",ph:"e.g. Brand marketing at a beauty company, because I love figuring out why people buy things"},
       {id:"c_sure",kind:"one",when:a=>a.c_mode==="type",l:"How sure are you?",opts:o(["guess","Just a guess"],["lean","Leaning"],["pretty","Pretty sure"],["locked","Locked in"])},
       {id:"c_targets",kind:"one",when:a=>a.c_mode==="type",l:"How many kinds of roles are you applying to?",opts:o(["none","Haven’t started"],["any","Anything open"],["few","3 to 5"],["one","1 or 2"])},
       {id:"c_line2",kind:"text",short:true,optional:true,when:a=>a.c_mode==="type"&&(a.c_targets==="few"||a.c_targets==="one"),l:"Your 2nd kind of role, and why (optional)",ph:"e.g. Social media at a startup, because I already run our club’s TikTok"},
@@ -3259,7 +3275,7 @@ const QUIZ={
     {id:"q_docs",sec:"What you want",kind:"combo",when:a=>a.c_mode==="spec"||(a.c_resfile!=null&&!(S.profile&&S.profile.resumeStats)),q:a=>a.c_mode==="spec"?`Your cover letter for ${coName(a)}.`:"Your experience.",sub:a=>a.c_mode==="spec"?"Upload what you’d actually send. We’ll check it against this job.":"",parts:[
       {id:"c_covfile",kind:"file",doc:"cover",when:a=>a.c_mode==="spec",l:a=>`Your cover letter for ${coName(a)}`,none:"No cover letter for this one"},
       {id:"c_exp",kind:"one",l:"Have you done anything related to the role you want?",when:a=>a.c_resfile!=null&&!(S.profile&&S.profile.resumeStats),opts:o(["none","Nothing yet"],["class","Class projects"],["club","Club or part-time job"],["real","Internship in it"])}]},
-    {id:"q_why",sec:"How you apply",kind:"combo",q:a=>isTrack(a)?`Quick test. Why ${lcw(subShort(a))||TRACKS[a.c_track].t}?`:jobOf(a)?`Why are you a strong fit for ${jobRole(a)} at ${coName(a)}?`:"Quick test. Why this role?",
+    {id:"q_why",sec:"How you apply",kind:"combo",q:a=>isTrack(a)?`Quick test. Why ${lcw(subShort(a))||TRACKS[a.c_track].t}?`:jobOf(a)?`Why are you a strong fit for ${jobRole(a)} at ${coName(a)}?`:a._from?`Quick test. Why ${lcw(jRoleName(a))}?`:"Quick test. Why this role?",
       sub:a=>{const J=jobOf(a);if(!J)return "Answer like it’s a real interview. Two sentences.";const t=fitReqs(a).slice(0,3).map(r=>r.label.toLowerCase());return `${coName(a)} is looking for ${listJoin(t)}. Answer like it’s the interview: 2–3 sentences, with one thing you actually did.`},parts:[
       {id:"c_why",kind:"text",ph:"e.g. I ran our club’s Instagram and grew it 3x, and I loved testing what made people stop scrolling. That’s brand work."}],
       react:a=>{const n=whyScore(a.c_why),base=n>=2.5?"Strong answer. Specific and real.":n>=1.5?"Decent. Add one thing you actually did.":"Interviewers hear this a lot. We’ll fix it.";if(!jobOf(a))return base;
@@ -3271,7 +3287,7 @@ const QUIZ={
       {id:"c_lvl",kind:"one",when:a=>(a.c_have||[]).length>0&&!!jobOf(a)&&(jobOf(a).years>=1||!!jobOf(a).degree),l:a=>{const J=jobOf(a);return J.years>=1?`They ask for ${J.years}+ years of experience. Do you have that?`:`They ask for: “${J.degree.replace(/[,;.]?\s*$/,"")}”. Does that describe you?`},opts:o(["yes","Yes"],["close","Close"],["no","No"])}],
       react:a=>{const F=fitCount(a);return F.n?`You can show ${F.ok.length} of the ${F.n} things they ask for most.`+(F.ok.length<F.n?" We’ll turn the rest into steps.":""):null}},
     {id:"q_real",sec:"What you want",kind:"combo",when:a=>!jobOf(a),intro:a=>{const d=a._from==="career"?null:targetDir(a);return d?{h:`Got it: <b>${esc(lcw(d.t))}</b>.`,img:fimg(d.id)}:null},q:a=>`How well do you know ${targetDir(a)?targetDir(a).t.toLowerCase():"this job"}?`,parts:[
-      {id:"c_src",kind:"one",l:"Where does your picture of this job come from?",opts:o(["guess","Honestly a guess"],["media","TV or social media"],["read","I’ve read about it"],["talked","Someone who does it told me"],["done","I’ve done some of it"])},
+      {id:"c_src",kind:"one",when:a=>a._srcKnown==null,l:"Where does your picture of this job come from?",opts:o(["guess","Honestly a guess"],["media","TV or social media"],["read","I’ve read about it"],["talked","Someone who does it told me"],["done","I’ve done some of it"])},
       {id:"c_skills",kind:"many",when:a=>!!targetDir(a),l:a=>`Which skills do ${targetDir(a).t.toLowerCase()} postings usually ask for? Pick all that apply.`,opts:skillOpts}]},
     {id:"q_co",sec:"What you want",kind:"combo",q:a=>a.c_mode==="spec"?`Why ${coName(a)}?`:"Which companies?",parts:[
       {id:"c_whyco",kind:"text",when:a=>a.c_mode==="spec",l:a=>`Why ${coName(a)} and not a competitor? One or two lines.`,ph:"e.g. Their Wrapped campaign is the reason I got into marketing, and I want to work on data-driven brand stories"},
@@ -3310,12 +3326,19 @@ const QUIZ={
       {id:"c_people",kind:"one",l:"People in your target field you’ve talked to in 3 months",opts:o(["0","Zero"],["1","1–2"],["3","3–5"],["6","6+"])},
       {id:"c_chat",kind:"one",l:"Coffee chats you’ve ever had",opts:o(["never","Never"],["once","One"],["few","A few"],["lots","Lots"])},
       {id:"c_ref",kind:"one",when:a=>!isTrack(a),l:"Anyone who’d refer you at a company you want?",opts:o(["none","No one"],["maybe","Maybe"],["yes","Yes"])}]},
+    {id:"q_s1",sec:"Your fit",kind:"combo",q:"Where do you want to work?",sub:a=>{const t=jCoType(a);return t?`You said ${t}. Now pick a place.`:""},parts:[
+      {id:"c_city",kind:"many",l:"Pick all that apply.",opts:CITIES.map(([v,l])=>({v,l}))},
+      {id:"c_cotype",kind:"one",when:a=>!jCoType(a),l:"What kind of company?",opts:o(["corp","Big company"],["startup","Small startup"],["any","Either"])}]},
+    {id:"q_s2",sec:"Your fit",kind:"combo",q:"When do you want your internship?",parts:[
+      {id:"c_when",kind:"one",opts:()=>[...TARGETS().map(t=>({v:t.v,l:t.l})),{v:"unsure",l:"Not sure"}]}]},
+    {id:"q_s3",sec:"Your people",kind:"combo",q:a=>`Do you know anyone in ${jFieldName(a)}?`,parts:[
+      {id:"c_people",kind:"one",opts:o(["0","No one"],["1","1–2 people"],["3","3–5"],["6","6+"])}]},
     {id:"q_li",sec:"Your LinkedIn",kind:"combo",when:a=>!a.c_lishot&&!(S.profile||{}).li,q:"Is your LinkedIn profile up to date?",parts:[
       {id:"c_liup",kind:"one",opts:o(["yes","Yes"],["mostly","Mostly"],["no","Not really"],["none","I don’t have one"])}]},
   ]},
   career:{n:"02",title:"What should you go for?",short:"Career",qs:[
-    {id:"k_up",kind:"combo",q:"First, your resume and LinkedIn.",sub:"We read them so your matches fit what you’ve actually done.",parts:[{id:"c_resfile",kind:"file",doc:"resume",l:"Your resume (PDF)",none:"I don’t have one yet"},{id:"c_lishot",kind:"file",doc:"li",l:"A screenshot of your LinkedIn profile",none:"I don’t have a LinkedIn"}]},
-    {id:"k_track",kind:"combo",q:"What are you considering?",sub:"We’ll tailor everything to your path.",parts:trackParts(true)},
+    {id:"k_up",kind:"combo",when:a=>!(a.c_resfile!=null&&a.c_lishot!=null),q:"First, your resume and LinkedIn.",sub:"We read them so your matches fit what you’ve actually done.",parts:[{id:"c_resfile",kind:"file",doc:"resume",l:"Your resume (PDF)",none:"I don’t have one yet"},{id:"c_lishot",kind:"file",doc:"li",l:"A screenshot of your LinkedIn profile",none:"I don’t have a LinkedIn"}]},
+    {id:"k_track",kind:"combo",when:a=>!a._j||a._j==="C",q:"What are you considering?",sub:"We’ll tailor everything to your path.",parts:trackParts(true)},
     {id:"k_self",kind:"combo",q:"What would your friends and coworkers say your #1 skill is?",parts:[
       {id:"c_kgood",kind:"text",short:true,sug:true,ph:"e.g. Turning messy data into a clear story"}]},
     {id:"k_env",kind:"combo",q:"Where do you do your best work?",sub:"Pick the one that’s more you.",parts:[
@@ -3327,24 +3350,24 @@ const QUIZ={
       {id:"q_8h",kind:"one",l:"Which of those could you do for 8 hours straight?",when:a=>(a.sat||[]).length>1,opts:a=>(a.sat||[]).map(v=>({v,l:satLab(v)}))},
       {id:"area",kind:"many",l:"Which classes or projects made you lose track of time?",opts:QAREA.map(([v,l])=>({v,l}))}]},
     {id:"k_days",kind:"combo",q:"What kind of days do you want?",parts:[{id:"pairs2",kind:"pairs",pairs:[QPAIRS[1],...QPAIRS.slice(4)]}]},
-    {id:"rate1",kind:"rate",q:a=>isTrack(a)?`Would you actually enjoy this part of ${TRACKS[a.c_track].t}?`:"Would you actually enjoy doing this at work?",tasks:a=>isTrack(a)?trackTasks(a,1):BROAD_TASKS},
-    {id:"rate2",kind:"rate",q:"Based on that, how about these?",tasks:a=>isTrack(a)?trackTasks(a,2):adaptTasks(a,8,6)},
-    {id:"rate3",kind:"rate",when:a=>!isTrack(a),q:"Getting closer. Last few.",tasks:a=>adaptTasks(a,4,6)},
+    {id:"rate1",kind:"rate",q:a=>isTrack(a)?`Would you actually enjoy this part of ${TRACKS[a.c_track].t}?`:"Would you actually enjoy doing this at work?",tasks:a=>isTrack(a)?trackTasks(a,1):a._areaF?areaTasks(a):BROAD_TASKS},
+    {id:"rate2",kind:"rate",when:a=>!a._areaF||(a.rate2_t||adaptTasks(a,8,6)).length>=2,q:"Based on that, how about these?",tasks:a=>isTrack(a)?trackTasks(a,2):adaptTasks(a,8,6)},
+    {id:"rate3",kind:"rate",when:a=>!isTrack(a)&&(!a._areaF||(a.rate3_t||adaptTasks(a,4,6)).length>=2),q:"Getting closer. Last few.",tasks:a=>adaptTasks(a,4,6)},
     {id:"k_want",kind:"combo",q:"What do you want from your first job?",parts:[
       {id:"qval",kind:"many",max:2,l:"Pick the 2 that matter most",opts:QVAL.map(([v,l])=>({v,l}))},
       {id:"q_val1",kind:"one",l:"If you could only have one?",when:a=>(a.qval||[]).length>1,opts:a=>(a.qval||[]).map(v=>({v,l:lab(QVAL,v)}))},
       {id:"qind",kind:"many",l:"Which industries sound interesting?",opts:QIND.map(([v,l])=>({v,l}))},
       {id:"qnot",kind:"many",optional:true,l:"Anything you already know you don’t want? (optional)",opts:QNOT.map(([v,l])=>({v,l}))}]},
-    {id:"k_life",kind:"combo",q:"Would you move for work?",parts:[
+    {id:"k_life",kind:"combo",when:()=>false,q:"Would you move for work?",parts:[
       {id:"k_move",kind:"one",l:"For the right job, would you relocate?",opts:o(["any","Yes, anywhere"],["city","Yes, for the right city"],["near","Only nearby or remote"],["no","No, I’m staying put"])}]},
     {id:"k_expo",kind:"combo",q:"Have you actually tested any of these?",sub:"Your top matches so far.",parts:[
       {id:"q_tried",kind:"many",l:"Pick any you’ve talked to someone about, or tried",opts:a=>[...topSoFar(a,5).map(d=>({v:d.id,l:d.t})),{v:"none",l:"None of them yet"}]},
-      {id:"q_people",kind:"one",l:"How many people do you know who work in any of them?",opts:o(["0","Nobody"],["1","1 or 2"],["3","3 or more"])}]},
-    {id:"k_dream",kind:"combo",q:"Any job you’ve always been curious about?",sub:"Even if it feels random. We’ll factor it in.",parts:[{id:"dream",kind:"text",optional:true,ph:"e.g. Working at a music label"}]},
+      {id:"q_people",kind:"one",when:()=>false,l:"How many people do you know who work in any of them?",opts:o(["0","Nobody"],["1","1 or 2"],["3","3 or more"])}]},
+    {id:"k_dream",kind:"combo",when:a=>a._j!=="A",q:"Any job you’ve always been curious about?",sub:"Even if it feels random. We’ll factor it in.",parts:[{id:"dream",kind:"text",optional:true,ph:"e.g. Working at a music label"}]},
     {id:"k_vs1",kind:"combo",intro:a=>({h:"Now let’s <b>narrow it down</b>.",img:"img/q/figure-out.jpg"}),q:"Which would you rather do?",sub:"This or that.",when:a=>vsPairs(a).length>=3,parts:[{id:"vs1",kind:"pairs",wide:true,pairs:[],make:a=>({pairs:vsPairs(a).slice(0,3)})}]},
     {id:"k_vs2",kind:"combo",q:"A few more.",sub:"Go with your gut.",when:a=>vsPairs(a).length>=6,parts:[{id:"vs2",kind:"pairs",wide:true,pairs:[],make:a=>({pairs:vsPairs(a).slice(3,6)})}]},
-    {id:"k_cp1",kind:"checkpoint",cp:1,when:a=>!isTrack(a)&&!!cpTop(a),intro:a=>{const t=cpTop(a);return t?{h:`Based on your answers, we think you’re built for <b>${esc(fHead(t.d))}</b>.`,ms:2800}:null}},
-    ...[1,2,3,4,5,6,7].map(n=>({id:"k_sp"+n,kind:"one",intro:n>1?null:a=>{const b=spBase(a);return b?{h:`Now let’s find your exact role in <b>${esc(lcw(fTitle(b.field)))}</b>.`,ms:2200}:null},cols:1,q:a=>(spAt(a,n).q||{}).p||"",sub:"Pick one.",when:a=>!!spAt(a,n).q,opts:a=>spOpts(a,n)})),
+    {id:"k_cp1",kind:"checkpoint",cp:1,when:a=>!isTrack(a)&&!!cpTop(a),intro:a=>{const t=cpTop(a);return t?{h:a._j==="A"?`Checking your fit for <b>${esc(fHead(t.d))}</b>…`:`Based on your answers, we think you’re built for <b>${esc(fHead(t.d))}</b>.`,ms:2800}:null}},
+    ...[1,2,3,4,5,6,7].map(n=>({id:"k_sp"+n,kind:"one",intro:n>1?null:a=>{const b=spBase(a);if(!b)return null;const t=a._j==="A"&&!a.k_field&&jSpec(a._ts);return {h:t?`Now, is <b>${esc(t.name.toLowerCase())}</b> your best role?`:`Now let’s find your exact role in <b>${esc(lcw(fTitle(b.field)))}</b>.`,ms:2200}},cols:1,q:a=>(spAt(a,n).q||{}).p||"",sub:"Pick one.",when:a=>!!spAt(a,n).q,opts:a=>spOpts(a,n)})),
     {id:"k_cp2",kind:"checkpoint",cp:2,when:a=>!isTrack(a)&&!!cp2Data(a),intro:()=>({h:"Narrowing it down…",ms:1600})},
   ]},
 };
@@ -3371,16 +3394,21 @@ function resumeBoost(d){const p=S.profile||{},t=[p.resumeText||"",(p.experience|
 const ENV_F={startup:["swe","pm","vc","ai","ux","data"],corp:["finance","consult","accounting","strategy","ops","supply"],creative:["brand","visual","creator","ux","social","journal"],mission:["policy","advocacy","legis","edu","health","sustain","intl","program"],client:["sales","consult","partner","recruit","events","comms"],heads:["data","research","swe","accounting","ai"],collab:["pm","brand","events","people","campaign"],remote:["swe","creator","social","data"]};
 const envBonus=(v,id)=>Array.isArray(v)?v.reduce((n,k)=>n+((ENV_F[k]||[]).includes(id)?.7:0),0):0;
 function payPref(w){if(w.k_pay)return w.k_pay;const v=w.qval||[];if(!v.length)return null;return w.q_val1==="money"||(v.length===1&&v[0]==="money")?"high":v.includes("money")?"mid":null}
-function careerResult(w){const sv=studentRia(w);const all=DIRS.map(d=>{const r=qScore(w,d),fr=fieldRia(d.id),ria=fr?3*cosv(sv,fr):0,hit=d.tags.filter(t=>qWant(w).includes(t)),rb=resumeBoost(d),bonus=envBonus(w.c_kenv,d.id)+(w.c_track==="startup"&&["swe","pm","ux","ai","vc","data"].includes(d.id)?1:0)+(w.c_track==="corp"&&["finance","consult","accounting","strategy","sales"].includes(d.id)?1:0)+(payPref(w)==="high"?(PAY_BAND[d.id]||0)*.8:payPref(w)==="low"?-(PAY_BAND[d.id]||0)*.3:0)+(w.c_skown&&DIR_KW[d.id]&&DIR_KW[d.id].test(w.c_skown)?2:0)+(d.tags.includes(w.q_top)?1.5:0)+((SAT_TAGS[w.q_8h]||[w.q_8h]).some(t=>d.tags.includes(t))?1.5:0)+vsBonus(w,d.id)+(d.tags.includes(w.q_val1)?1:0);
+/* type B picked an area: the career diagnostic only weighs fields in it */
+const dirsIn=w=>{const A=w&&w._areaF;if(!A||!A.length)return DIRS;const L=DIRS.filter(d=>A.includes(d.id));return L.length?L:DIRS};
+function careerResult(w,n){const sv=studentRia(w);const all=dirsIn(w).map(d=>{const r=qScore(w,d),fr=fieldRia(d.id),ria=fr?3*cosv(sv,fr):0,hit=d.tags.filter(t=>qWant(w).includes(t)),rb=resumeBoost(d),bonus=envBonus(w.c_kenv,d.id)+(w.c_track==="startup"&&["swe","pm","ux","ai","vc","data"].includes(d.id)?1:0)+(w.c_track==="corp"&&["finance","consult","accounting","strategy","sales"].includes(d.id)?1:0)+(payPref(w)==="high"?(PAY_BAND[d.id]||0)*.8:payPref(w)==="low"?-(PAY_BAND[d.id]||0)*.3:0)+(w.c_skown&&DIR_KW[d.id]&&DIR_KW[d.id].test(w.c_skown)?2:0)+(d.tags.includes(w.q_top)?1.5:0)+((SAT_TAGS[w.q_8h]||[w.q_8h]).some(t=>d.tags.includes(t))?1.5:0)+vsBonus(w,d.id)+(d.tags.includes(w.q_val1)?1:0);
     return{d,score:r.sc+rb+bonus+ria,rb,loves:r.love.slice(0,2).map(l=>l.charAt(0).toLowerCase()+l.slice(1)),likes:hit.slice(0,2).map(t=>QLAB[t]).filter(Boolean)}}).sort((a,b)=>b.score-a.score);
   if(DEV_FIELD){const i=all.findIndex(x=>x.d.id===DEV_FIELD);if(i>0){const x=all.splice(i,1)[0];x.score=Math.max(x.score,all[0].score+.01);all.unshift(x)}}
-  const top=Math.max(1,all[0].score);all.forEach((x,i)=>x.pct=Math.max(40,Math.min(97,Math.round(96*x.score/top-(i?3:0)))));return all.slice(0,6)}
+  const top=Math.max(1,all[0].score);all.forEach((x,i)=>x.pct=Math.max(40,Math.min(97,Math.round(96*x.score/top-(i?3:0)))));return all.slice(0,n||6)}
 function flatPairs(a){const w=Object.assign({},a);["pairs1","pairs2","pairs3"].forEach(k=>Object.assign(w,a[k]||{}));if(a.c_kenv&&typeof a.c_kenv==="object"&&!Array.isArray(a.c_kenv))w.c_kenv=Object.values(a.c_kenv);["rate1","rate2","rate3"].forEach(k=>Object.entries(a[k]||{}).forEach(([t,v])=>w["r_"+t]=v));return w}
 
 let QZ=null;
 /* tracks skip the job-search screens */
 ["q_target","q_real","q_co","q_where","q_visa","q_apps","q_li"].forEach(id=>{const q=QUIZ.arch.qs.find(x=>x.id===id);if(!q)return;const w=q.when;q.when=a=>!isTrack(a)&&(!w||w(a))});
 QUIZ.career.qs.forEach(q=>{if(["k_track","k_self","k_strong","rate1","rate2"].includes(q.id))return;const w=q.when;q.when=a=>!isTrack(a)&&(!w||w(a))});
+/* the short hirable quiz (type C, who just found their role): only where, when and who they know */
+const SHORT_Q=new Set(["q_s1","q_s2","q_s3"]);
+QUIZ.arch.qs.forEach(q=>{const w=q.when;q.when=SHORT_Q.has(q.id)?a=>!!a._short:a=>!a._short&&(!w||w(a))});
 function startQuiz(k){if(k==="career"&&typeof cdbLoad==="function")cdbLoad().catch(()=>{});S.draft[k]=S.draft[k]||{i:0,a:{},stack:[]};if(S.draft[k].i>=QUIZ[k].qs.length)S.draft[k]={i:0,a:{},stack:[]};
   {const src=k==="arch"?S.answers.career:S.answers.arch,d=S.draft[k];if(src&&isTrack(src)&&!d.a.c_track&&d.i===0)Object.keys(src).forEach(x=>{if(TRACK_KEYS.test(x))d.a[x]=src[x]})}save();go("q-"+k)}
 function qVisible(k,a){return QUIZ[k].qs.filter(q=>!q.when||q.when(a))}
@@ -3390,13 +3418,24 @@ function comboOk(q,a){return partsOf(q,a).every(x=>x.optional||hasAns(x,a[x.id])
 function hasAns(q,v){if(q.kind==="job")return v==="ok";if(q.kind==="url"&&!q.optional)return v==="none"||linkOk(v);if(q.kind==="file")return v==="none"||v==="ok"||(v==null&&!!(q.doc==="cover"?null:q.doc==="li"?(S.profile||{}).li:(S.profile||{}).resume));if(q.kind==="slider")return v!=null;if(q.kind==="pairs")return v&&q.pairs.every(p=>v[p[0]]);if(q.kind==="rate")return v&&q.tasks.every(t=>v[t]);if(Array.isArray(v))return v.length>0;return v!=null&&String(v).trim()!==""}
 function qNext(k){const d=S.draft[k],qs=QUIZ[k].qs;d.stack.push(d.i);let n=d.i+1;while(n<qs.length&&qs[n].when&&!qs[n].when(d.a))n++;const cs=qs[d.i].sec,ns=n<qs.length?qs[n].sec:null,left=new Set(qs.slice(n).filter(x=>!x.when||x.when(d.a)).map(x=>x.sec).filter(x=>DIMS.some(dd=>dd.n===x))).size;const qr=qs[d.i].react?qs[d.i].react(d.a):null,ms=cs&&ns&&cs!==ns&&DIMS.some(dd=>dd.n===cs)?`${cs} done. ${left?left+" to go.":"Last one."}`:null;d.react=qr&&ms?qr+" "+ms:(qr||ms);d.i=n;save();
   if(n>=qs.length)finishQuiz(k);else{const nq=qs[d.i],it=nq&&nq.intro&&!(d.seen||(d.seen={}))[nq.id]?nq.intro(d.a):null;if(it){d.seen[nq.id]=1;save();bridge(it.h,it.sub,render,it.ms,it.img)}else render()}window.scrollTo(0,0)}
-function qBack(k){const d=S.draft[k];if(!d.stack.length){const c=S.answers.career;if(k==="arch"&&d.a._from==="career"&&c&&!isTrack(c)){const a=JSON.parse(JSON.stringify(c)),qs=QUIZ.career.qs,vis=qVisible("career",a).map(q=>qs.indexOf(q)),i=vis.pop();S.draft.career={i,a,stack:vis,seen:{k_vs1:1,k_cp1:1,k_sp1:1,k_cp2:1}};save();go("q-career");return}go(S.profile?"me":"home");return}d.i=d.stack.pop();d.react=null;save();render();window.scrollTo(0,0)}
-function finishQuiz(k){const a=S.draft[k].a;S.answers[k]=a;{const p=S.profile||(S.profile={});if(isTrack(a)){p.track=a.c_track;p.sub=trackSub(a)}else if(!isTrack(a)&&k==="arch"){p.track=null;p.sub=null}}
-  if(k==="arch"){const p=S.profile||(S.profile={});if(a.c_resfile==="none"){p.noResume=true}if(a.c_covfile==="none"){delete p.cover;delete p.coverText}if(p.name)p.first=p.name.split(" ")[0];p.done=true;const R=readiness(a);S.results.arch={score:R.score,stage:R.stage,dims:R.dims,at:new Date().toISOString().slice(0,10)};S.stepsDone={}}
+function qBack(k){const d=S.draft[k];if(!d.stack.length){const c=S.answers.career,J=S.journey&&d.a._j&&S.journey.t===d.a._j?S.journey:null;
+    if(k==="arch"&&d.a._from==="career"&&c&&!isTrack(c)){const a=JSON.parse(JSON.stringify(c)),qs=QUIZ.career.qs,vis=qVisible("career",a).map(q=>qs.indexOf(q)),i=vis.pop();S.draft.career={i,a,stack:vis,seen:{k_vs1:1,k_cp1:1,k_sp1:1,k_cp2:1}};if(J&&J.done){delete J.done.field;delete J.done.role}save();go("q-career");return}
+    if(k==="career"&&J&&J.t==="A"&&S.answers.arch){const a=JSON.parse(JSON.stringify(S.answers.arch)),qs=QUIZ.arch.qs,vis=qVisible("arch",a).map(q=>qs.indexOf(q)),i=vis.pop();S.draft.arch={i,a,stack:vis,seen:{}};delete J.done.hire;save();go("q-arch");return}
+    if(J)return go("start");go(S.profile?"me":"home");return}d.i=d.stack.pop();d.react=null;save();render();window.scrollTo(0,0)}
+function finishQuiz(k){const a=S.draft[k].a;S.answers[k]=a;const J=a._j&&S.journey&&S.journey.t===a._j?S.journey:null;
+  if(J){J.done=J.done||{};if(k==="arch")J.done.hire=1;else if(!isTrack(a)){J.done.field=1;J.done.role=1}}
+  if(J&&isTrack(a))S.journey=null; // med, law, fellowships and grad school keep their own path
+  {const p=S.profile||(S.profile={});if(isTrack(a)){p.track=a.c_track;p.sub=trackSub(a)}else if(!isTrack(a)&&k==="arch"){p.track=null;p.sub=null}}
+  if(k==="arch"){const p=S.profile||(S.profile={});if(a.c_resfile==="none"){p.noResume=true}if(a.c_covfile==="none"){delete p.cover;delete p.coverText}if(p.name)p.first=p.name.split(" ")[0];p.done=true;const R=readiness(a);S.results.arch={score:R.score,stage:R.stage,dims:R.dims,at:new Date().toISOString().slice(0,10)};S.stepsDone={};
+    // type A did the hirable quiz first: on to the career diagnostic
+    if(J&&J.t==="A"&&!isTrack(a)){S.draft[k]={i:0,a:{},stack:[]};save();return jToCareerA()}
+    // B and C: who they know went into the hirable quiz; the career report reads it too
+    const c=S.answers.career;if(J&&c&&c.q_people==null&&a.c_people!=null)c.q_people={"0":"0","1":"1","3":"3","6":"3"}[a.c_people]}
   else{careerDone(a);
     if(!isTrack(a)){S.draft[k]={i:0,a:{},stack:[]};save();
+      if(J&&J.t==="A")return jFinal();
       const d=handoffArch(S.results.career.pick),pr=specPick(),nm=pr&&d&&pr.p.f===d.id?pr.p.name.toLowerCase():d?fHead(d):"this role";
-      bridge(`Now, how hirable are you for <b>${esc(nm)}</b>?`,"Same quiz, last part. We skip what we already know.",()=>go("q-arch"),3000,d?fimg(d.id):null);return}}
+      bridge(`Now, how hirable are you for <b>${esc(nm)}</b>?`,J&&J.t==="C"?"Last checkpoint. 3 quick ones.":"Last checkpoint. We skip what we already know.",()=>go("q-arch"),3000,d?fimg(d.id):null);return}}
   UI.loadSteps=loadSteps(k,a);UI.said=saidQuotes(k,a);S.draft[k]={i:0,a:{},stack:[]};save();UI.loading=k;render();setTimeout(()=>{UI.loading=null;go("r-"+k)},Math.max(4,(UI.said||[]).length)*1500+900)}
 
 /* career quiz results: field matches, the role picked at the checkpoints, and the specialization state */
@@ -3650,17 +3689,24 @@ function vHome(){const ra=S.results.arch,rc=S.results.career;
       <h1 class="t1 hook">How <b>hirable</b><br>are you?</h1>
       </div></section>
     <div class="doors">
-      <a class="door main" href="#start"><span><b>Start</b></span><i>→</i></a>
+      ${jNext()?`<button class="door main" data-act="jgo"><span><b>Keep going</b></span><i>→</i></button><a class="door" href="#start"><span><b>Start over</b></span><i>→</i></a>`:`<a class="door main" href="#start"><span><b>Start</b></span><i>→</i></a>`}
     </div>
         <p class="tiny foot-note">A free tool for students</p>
   </main>`)}
-/* first question: which path */
-function vStart(){return shell(`<main class="screen anim-in stq">
-    <h1 class="t1 stq-h">Do you know what role you’re applying for?</h1>
-    <div class="stq-g">
-      <button class="stq-c" data-act="begin" data-k="arch"><img src="img/q/have-plan.jpg" alt="A man in a suit at his desk, fingers steepled, totally in control"><b>I have a plan</b></button>
-      <button class="stq-c" data-act="begin" data-k="career"><img src="img/q/figure-out.jpg" alt="A man in a suit holding his head in his hands"><b>I need to figure it out</b></button>
+/* first question: what they came in with. It sets the order of the 3 checkpoints. */
+function vStart(){if(UI.stq==="area")return vStartArea();return shell(`<main class="screen anim-in stq">
+    <h1 class="t1 stq-h">Do you know what role you want?</h1>
+    <div class="stq-g stq-3">
+      <button class="stq-c" data-act="jt" data-t="A"><img src="img/q/have-plan.jpg" alt="A man in a suit at his desk, fingers steepled, totally in control"><b>Yes, a specific role</b><small>e.g. Customer Insights Intern</small></button>
+      <button class="stq-c" data-act="jt" data-t="B"><img src="img/q/conspiracy-board.jpg" alt="Charlie pointing at a wall of papers and red string"><b>I know the area</b><small>e.g. something in marketing</small></button>
+      <button class="stq-c" data-act="jt" data-t="C"><img src="img/q/figure-out.jpg" alt="A man in a suit holding his head in his hands"><b>No idea yet</b><small>Help me figure it out</small></button>
     </div></main>`)}
+/* type B: which area */
+function vStartArea(){if(!CDB){if(!CDB_ERR)cdbLoad().then(()=>{if(route()==="start")render()},()=>render());return shell(`<main class="screen center"><span class="loadpill"><i></i>Loading areas</span></main>`)}
+  return shell(`<main class="screen anim-in stq">
+    <button class="txt stq-back" data-act="stqback">← Back</button>
+    <h1 class="t1 stq-h">Which area?</h1>
+    <div class="jarea">${CDB.families.filter(f=>famFields(f.id).length).map(f=>`<button class="ja-c" data-act="jarea" data-f="${f.id}"><img src="${fimg(f.img)}" alt="" loading="lazy"><b>${esc(f.name)}</b></button>`).join("")}</div></main>`)}
 function vAbout(){return `<div class="aboutpg"><div class="ab-glow" aria-hidden="true"></div>
   <header class="top"><span class="tb-l"><button class="circ tb-back" data-act="navback" aria-label="Back">←</button>${WORD.replace('href="#about"','href="#home"')}</span><span></span></header>
   <main class="ab-main anim-in">
@@ -3801,7 +3847,9 @@ function qOk(q,a){if(q.kind==="checkpoint")return true;if(q.kind==="rate"){const
 function qPct(k){const d=S.draft[k],a=d.a,vis=qVisible(k,a),q=QUIZ[k].qs[d.i],idx=Math.max(0,vis.indexOf(q)),N=vis.length||1;
   let f=0;if(q.kind==="combo"){const P=partsOf(q,a).filter(x=>!x.optional);f=P.length?P.filter(x=>hasAns(x,a[x.id])).length/P.length:0}else if(q.kind==="rate"){const c=a[q.id]||{},T=taskList(q,a);f=T.length?T.filter(t=>c[t]).length/T.length:0}else f=hasAns(q,a[q.id])?1:0;
   return Math.min(100,Math.round(100*(idx+f*.95)/N))}
-function qBar(k){const d=S.draft[k],vis=qVisible(k,d.a),idx=vis.indexOf(QUIZ[k].qs[d.i]),p=qPct(k);
+function qBar(k){const d=S.draft[k],vis=qVisible(k,d.a),idx=vis.indexOf(QUIZ[k].qs[d.i]),p=qPct(k),t=jT(d.a);
+  if(t){const st=jStageOf(k,QUIZ[k].qs[d.i]),V=vis.filter(q=>q.kind!=="checkpoint"&&jStageOf(k,q)===st),i=V.indexOf(QUIZ[k].qs[d.i]);
+    return `<div class="qprog"><span class="qp-n"><b>Checkpoint ${jNum(st,t)} of 3</b>${i>=0?` · ${i+1} of ${V.length}`:""}</span><span class="qp-bar"><i style="width:${Math.max(2,p)}%"></i></span><b class="qp-pct">${p}%</b></div>`}
   return `<div class="qprog"><span class="qp-n">Question ${idx+1} of ${vis.length}</span><span class="qp-bar"><i style="width:${Math.max(2,p)}%"></i></span><b class="qp-pct">${p}%</b></div>`}
 /* ---------- quiz imagery: every image lives here, so any one can be swapped in seconds ----------
    career quiz = real industry photos (clean photo cards); readiness quiz = memes (tilted polaroids) */
@@ -3947,7 +3995,7 @@ function vQuiz(k){const Q=QUIZ[k];let d=S.draft[k];if(!d){startQuiz(k);d=S.draft
       ${k==="arch"&&jobOf(a)&&!["q_track","q_target"].includes(q.id)?`<p class="jobchip">Your application: <b>${esc(jobRole(a))}</b> at <b>${esc(coName(a))}</b>${jobPay(jobOf(a))?` · ${esc(jobPay(jobOf(a)))}`:""}</p>`:""}
       <div class="qhead"><h1 class="qq">${esc(V(q.q))}</h1>${q.sub?`<p class="qsub">${esc(V(q.sub))}</p>`:""}</div>${qFig(k,q,idx)}</div>
       <div class="qz-r"><p class="qz-pick">Choose your answer</p>${body}</div></main>
-    <div class="qfoot qz-foot"><div class="in">${cnt}<button class="go" data-act="qnext" ${!ok&&!q.optional?"disabled":""}>${!ok&&q.optional?"Skip":last?"Show me the truth":"Next"}<i>→</i></button></div></div>`,
+    <div class="qfoot qz-foot"><div class="in">${cnt}<button class="go" data-act="qnext" ${!ok&&!q.optional?"disabled":""}>${!ok&&q.optional?"Skip":last?(k==="arch"&&jT(a)==="A"?"Next checkpoint":"Show me the truth"):"Next"}<i>→</i></button></div></div>`,
     {top:`<button class="circ" data-act="qback" aria-label="Back">←</button><span class="chipc">${left} min left</span><button class="circ" data-act="qexit" aria-label="Close">×</button>`}).replace(WORD,"")}
 function selfLabel(v){return v>=85?"“I’m basically ready.”":v>=65?"“I’m pretty close.”":v>=40?"“I’m getting there.”":v>=20?"“I’m behind.”":"“I haven’t started.”"}
 
@@ -3961,6 +4009,9 @@ function vBridge(b){return `${amb}<div class="app"><main class="screen brg${b.im
 /* career match -> hirable quiz for that field, carrying over what we already know */
 function handoffArch(fid){const c=S.answers.career||{},p=S.profile||(S.profile={}),d=DIRS.find(x=>x.id===fid);p.target=fid;
   const a={_from:"career",c_track:"job",c_mode:"type"};["c_g","c_resfile","c_lishot","c_move"].forEach(x=>{if(c[x]!=null)a[x]=c[x]});
+  if(c._j&&S.journey&&S.journey.t===c._j){a._j=c._j;if(c._j==="C")a._short=true}
+  // they told the career quiz they've talked to someone about, or tried, this field
+  if((c.q_tried||[]).includes(fid)){a.c_src="talked";a._srcKnown=1}
   let role="";try{const pr=specPick();if(pr&&pr.p.f===fid)role=pr.p.name}catch(e){}
   if(d)a.c_line=d.t+(role?`, especially ${role.toLowerCase()}`:"");
   const qs=QUIZ.arch.qs;let i=0;while(i<qs.length&&qs[i].when&&!qs[i].when(a))i++;S.draft.arch={i,a,stack:[],seen:{}};save();return d}
@@ -4526,6 +4577,7 @@ function render0(){const r=route();let html;
   else if(r==="auth")html=shell(`<main class="screen center"><div class="orb busy"></div><span class="loadpill"><i></i>Logging you in</span></main>`,{bare:true});
   else if(r==="join")html=vJoin();else if(r==="setup")html=vSetup();
   else if(r==="q-arch"||r==="q-career")html=vQuiz(r.slice(2));
+  else if(jNext()&&["me","why","steps","next","breakdown","r-arch","r-career"].includes(r))html=vJResume();
   else if(r==="dev-careers")html=vDevCareers();else if(r==="spec")html=vSpec();else if(r==="spec-r")html=vSpecR();else if(r.startsWith("spec-r-"))html=vSpecR(r.slice(7));else if(r.startsWith("spec-"))html=vSpec(r.slice(5));else if(r.startsWith("sp-"))html=vSpecP(r.slice(3));else if(r==="r-arch")html=vResArch();else if(r==="r-career")html=vCareerHub();else if(r==="r-career2")html=vResCareer2();else if(r==="r-career3")html=vResCareer3();
   else if(r==="next")html=vNext();else if(r==="paths")html=vPaths();else if(r==="compare")html=vCompare();else if(r.startsWith("path-"))html=vPath(r.slice(5));else if(r==="me")html=vMe();else if(r==="why")html=vWhy();else if(r==="steps")html=vSteps();else if(r==="about")html=vAbout();else if(r==="breakdown")html=vBreak();else if(r.startsWith("area-"))html=vArea(r.slice(5));else if(r==="start")html=vStart();else html=vHome();
   const vk=UI.loading?"load":r+(r.startsWith("q-")&&S.draft[r.slice(2)]?":"+S.draft[r.slice(2)].i:"");document.body.classList.toggle("still",UI.lastView===vk);UI.lastView=vk;
@@ -4550,6 +4602,10 @@ const ACT={
   sksug:()=>{UI.sksug=true;render()},
   skpick:el=>{const k=route().slice(2),d=S.draft[k],q=QUIZ[k].qs[d.i],pid=el.dataset.pid||q.id;d.a[pid]=el.dataset.v;save();render()},
   begin:el=>{const k=el.dataset.k;startQuiz(k)},
+  jt:el=>{const t=el.dataset.t;if(t==="B"){UI.stq="area";render();window.scrollTo(0,0);return}UI.stq=null;jStart(t)},
+  jarea:el=>{UI.stq=null;jStart("B",el.dataset.f)},
+  stqback:()=>{UI.stq=null;render()},
+  jgo:()=>jGo(),
   toquizzes:(el,e)=>{if(route()==="home"){e.preventDefault();const q=$("#quizzes");if(q)q.scrollIntoView({behavior:"smooth"})}else{e.preventDefault();go("home");setTimeout(()=>{const q=$("#quizzes");if(q)q.scrollIntoView()},50)}},
   authmode:()=>{UI.mode=UI.mode==="signup"?"login":"signup";UI.msg="";render()},
   guest:()=>{S.guest=true;const n=S.pending||"q-arch";S.pending=null;save();startQuiz(n.slice(2))},
@@ -4769,8 +4825,10 @@ const vsPairs=memo1(a=>{const F=vsFields(a);if(F.length<2)return [];const st=CE(
 function vsPicks(w){return [...Object.values(w.vs1||{}),...Object.values(w.vs2||{})].filter(v=>typeof v==="string")}
 function vsBonus(w,f){return vsPicks(w).filter(id=>id.split(".")[0]===f).length*3}
 /* the specialization questions run inside the field that comes out on top after the this-or-that pages */
-const spBase=memo1(a=>{if(!vsFields(a).length)return null;const w=flatPairs(a),fs=careerResult(w).map(x=>({id:x.d.id,pct:x.pct})),H=cdbHave(),kf=a.k_field,top=kf?(H.has(kf)?(fs.find(x=>x.id===kf)||{id:kf,pct:fs[0].pct}):null):fs.find(x=>H.has(x.id));if(!top)return null;
+const spBase=memo1(a=>{if(!vsFields(a).length)return null;const w=flatPairs(a),fs=careerResult(w).map(x=>({id:x.d.id,pct:x.pct})),H=cdbHave(),kf=a.k_field||a._tf,top=kf?(H.has(kf)?(fs.find(x=>x.id===kf)||{id:kf,pct:fs[0].pct}):null):fs.find(x=>H.has(x.id));if(!top)return null;
   const pre={};vsPicks(w).forEach(id=>{const p=CDB.profiles.find(x=>x.id===id);if(p&&p.f===top.id)pre[id]={v:(pre[id]?pre[id].v:0)+1.5,l:p.do||shortSum(p.sum)}});
+  // type A: the role they came in with starts a step ahead, and the questions confirm it or find a better one nearby
+  {const ts=!a.k_field&&a._ts,p=ts&&CDB.profiles.find(x=>x.id===ts);if(p&&p.f===top.id)pre[ts]={v:(pre[ts]?pre[ts].v:0)+1.5,l:p.do||shortSum(p.sum)}}
   return {field:top.id,fs,student:CE().studentFromAnswers(w),pre}},/^k_sp\d$/);
 const spSplit=v=>{const i=String(v).lastIndexOf("|");return [String(v).slice(0,i),String(v).slice(i+1)||null]};
 function spAt(a,n){const b=spBase(a);if(!b)return {};const st=CE().start(CDB,b.fs,b.student,{fields:[b.field],noScreen:true,pre:b.pre});
@@ -4783,12 +4841,12 @@ function spFinal(a){const b=spBase(a);if(!b)return null;const st=CE().start(CDB,
   return st.asked.length?st:null}
 /* ---------- checkpoints inside the career quiz: first the field, then the exact role ---------- */
 const fHead=d=>TRADE_HEAD[d.id]||lcw(d.t);
-const cpList=memo1(a=>isTrack(a)?[]:careerResult(flatPairs(a)),/^(k_sp\d|k_field|k_role)$/);
-function cpTop(a){const L=cpList(a);if(!L.length)return null;const H=cdbHave();return (a.k_field&&L.find(x=>x.d.id===a.k_field))||(H&&L.find(x=>H.has(x.d.id)))||L[0]}
+const cpList=memo1(a=>isTrack(a)?[]:careerResult(flatPairs(a),a._tf?99:6),/^(k_sp\d|k_field|k_role)$/);
+function cpTop(a){const L=cpList(a);if(!L.length)return null;const H=cdbHave();return (a.k_field&&L.find(x=>x.d.id===a.k_field))||(a._tf&&L.find(x=>x.d.id===a._tf&&(!H||H.has(x.d.id))))||(H&&L.find(x=>H.has(x.d.id)))||L[0]}
 /* a role's match %: the field match, nudged by how far the role sits behind the top role and how sure we are */
 function rolePct(R,x,fp){const top=R.ranked[0];if(!top)return fp;const b=x===top?({high:2,medium:1,low:-2}[R.confidence.level]||0):0;return Math.max(40,Math.min(99,Math.round(fp+b-(top.total-x.total)*4)))}
 const cp2Data=memo1(a=>{if(isTrack(a)||!cdbReady())return null;let st;try{st=spFinal(a)}catch(e){return null}if(!st)return null;const R=CE().result(CDB,st);if(!R.ranked.length)return null;
-  const ft=cpTop(a),fp=ft?ft.pct:80,m=(a.k_role&&R.ranked.find(x=>x.id===a.k_role))||R.ranked[0];return {R,m,fp}},/^k_cp\d$/);
+  const ft=cpTop(a),fp=ft?ft.pct:80,m=(a.k_role&&R.ranked.find(x=>x.id===a.k_role))||(!a.k_field&&a._ts&&R.ranked.find(x=>x.id===a._ts))||R.ranked[0];return {R,m,fp}},/^k_cp\d$/);
 function specPick(){const sp=S.spec;if(!sp||!sp.quiz||!sp.st||!CDB||!CE())return null;const R=CE().result(CDB,sp.st);return (sp.pick&&R.ranked.find(x=>x.id===sp.pick))||R.primary}
 function specPickPct(){const sp=S.spec,rc=S.results.career;if(rc&&rc.rolePct!=null&&sp&&sp.quiz)return rc.rolePct;if(!sp||!sp.st||!CDB||!CE()||!rc)return null;const R=CE().result(CDB,sp.st),x=specPick();if(!x)return null;const f=(rc.top||[]).find(t=>t.id===x.p.f);return rolePct(R,x,f?f.pct:80)}
 const cap1=t=>String(t||"").charAt(0).toUpperCase()+String(t||"").slice(1);
@@ -4797,15 +4855,79 @@ function roleTerms(p){const out=[];if(p.do)out.push(p.do);const D=CE().DIMS;(p.d
 function cpView(q,a){
   if(q.cp===1){const t=cpTop(a);if(!t)return null;const H=cdbHave(),L=cpList(a).filter(x=>x!==t&&(!H||H.has(x.d.id))).slice(0,3);
     const terms=[...t.loves.map(cap1),...t.likes.map(cap1)].slice(0,3);
+    if(a._j==="A"&&a._tf===t.d.id&&!a.k_field){const best=cpList(a).find(x=>!H||H.has(x.d.id)),close=!best||best===t||best.pct-t.pct<=5,me=fHead(t.d);
+      return {kick:"Your fit",pct:t.pct,h:close?`You’re built for<br><span class="nw"><b>${esc(me)}</b>.</span>`:`You fit <b>${esc(me)}</b>. Your answers lean <b>${esc(fHead(best.d))}</b>.`,long:!close||me.length>15,terms,img:isrc(FIELD_IMG[t.d.id]||"lobby"),alt:IMG[gimg(FIELD_IMG[t.d.id]||"lobby")],
+        yes:close?"Yep, keep going":`Stick with ${me}`,altQ:"Which sounds more like you?",key:"k_field",alts:L.map(x=>({v:x.d.id,l:x.d.t,pct:x.pct}))}}
     return {kick:"Your field match",pct:t.pct,h:`You’re built for<br><span class="nw"><b>${esc(fHead(t.d))}</b>.</span>`,long:fHead(t.d).length>15,terms,img:isrc(FIELD_IMG[t.d.id]||"lobby"),alt:IMG[gimg(FIELD_IMG[t.d.id]||"lobby")],
       yes:"Yep, keep going",altQ:"Which sounds more like you?",key:"k_field",alts:L.map(x=>({v:x.d.id,l:x.d.t,pct:x.pct}))}}
   const D=cp2Data(a);if(!D)return null;const{R,m,fp}=D,f=m.p.f,k0=FIELD_IMG[f]||"lobby",g=(S.profile||{}).g,k2=(GALT[k0]||[]).find(x=>IFILE[x]&&(!GTAG[x]||GTAG[x]===g))||k0;
+  const done=jT(a)==="A"?"Yep. Show my results":"Yep. Now, am I hirable?";
+  // type A: confirm the role they came in with, or point to a nearby one that fits better
+  if(jT(a)==="A"&&!a.k_field&&a._ts&&m.id===a._ts){const top=R.ranked[0],same=top===m;
+    return {kick:"Your fit for this role",pct:rolePct(R,m,fp),h:same?`Confirmed: <b>${esc(m.p.name.toLowerCase())}</b> is your strongest match.`:`<b>${esc(cap1(m.p.name.toLowerCase()))}</b> fits. <b>${esc(top.p.name.toLowerCase())}</b> might fit you even better.`,long:true,terms:roleTerms(same?m.p:top.p),img:isrc(k2),alt:IMG[gimg(k2)],
+      yes:same?done:`Stick with ${m.p.name.toLowerCase()}`,altQ:same?"Which sounds more like you?":"Want to switch?",key:"k_role",alts:R.ranked.filter(x=>x!==m).slice(0,3).map(x=>({v:x.id,l:x.p.name,pct:rolePct(R,x,fp)}))}}
   return {kick:"Your role match",pct:rolePct(R,m,fp),h:`We think <b>${esc(m.p.name.toLowerCase())}</b> is your strongest match.`,long:true,terms:roleTerms(m.p),img:isrc(k2),alt:IMG[gimg(k2)],
-    yes:"Yep. Now, am I hirable?",altQ:"Which sounds more like you?",key:"k_role",alts:R.ranked.filter(x=>x!==m).slice(0,3).map(x=>({v:x.id,l:x.p.name,pct:rolePct(R,x,fp)}))}}
-function jSteps(n){const L=["Your field","Your role","How hirable"];return `<ol class="jsteps" aria-label="Your progress">${L.map((t,i)=>`<li class="${i+1<n?"d":i+1===n?"on":""}">${t}</li>`).join("")}</ol>`}
+    yes:done,altQ:"Which sounds more like you?",key:"k_role",alts:R.ranked.filter(x=>x!==m).slice(0,3).map(x=>({v:x.id,l:x.p.name,pct:rolePct(R,x,fp)}))}}
+/* ---------- the journey: every student does all 3 checkpoints. What they came in with sets the order and the content.
+   A  a specific role:  hirable quiz (full) -> career diagnostic (is it really you?) -> specific diagnostic (around that role)
+   B  just the area:    career diagnostic (inside that area) -> specific diagnostic -> hirable quiz (full)
+   C  no idea:          career diagnostic -> specific diagnostic -> hirable quiz (short: where, when, who you know) ---------- */
+const J_ORD={A:["hire","field","role"],B:["field","role","hire"],C:["field","role","hire"]};
+const jT=a=>(a&&a._j)||null;
+const jSpec=id=>CDB&&id?CDB.profiles.find(p=>p.id===id)||null:null;
+function jStageOf(k,q){if(k==="arch")return"hire";const qs=QUIZ.career.qs;return qs.indexOf(q)>qs.findIndex(x=>x.id==="k_cp1")?"role":"field"}
+const jNum=(stage,t)=>(J_ORD[t]||J_ORD.C).indexOf(stage)+1;
+function jSteps(stage,t){const O=J_ORD[t]||J_ORD.C,n=O.indexOf(stage),L={hire:"How hirable",field:t==="A"?"Your fit":"Your field",role:"Your role"};
+  return `<ol class="jsteps" aria-label="Your progress">${O.map((x,i)=>`<li class="${i<n?"d":i===n?"on":""}">${L[x]}</li>`).join("")}</ol>`}
+/* the next checkpoint still to do, or null when all 3 are done (or there's no journey) */
+function jNext(){const J=S.journey;if(!J||!J_ORD[J.t])return null;const d=J.done||{},st=J_ORD[J.t].find(x=>!d[x]);return st?{stage:st,k:st==="hire"?"arch":"career"}:null}
+const jDone=()=>!!(S.journey&&J_ORD[S.journey.t]&&!jNext());
+function jFirst(k,a){const qs=QUIZ[k].qs;let i=0;while(i<qs.length&&qs[i].when&&!qs[i].when(a))i++;return i}
+const famOf=id=>(CDB&&CDB.families||[]).find(f=>f.id===id)||null;
+const famFields=id=>CDB?Object.keys(CDB.fields).filter(f=>(CDB.fields[f].fams||[]).includes(id)&&DIRS.some(d=>d.id===f)):[];
+function jStart(t,fam){const F=famOf(fam);S.journey={t,area:F?F.id:null,at:TODAY,done:{}};
+  const p=S.profile||(S.profile={});p.target=null;
+  if(typeof cdbLoad==="function")cdbLoad().catch(()=>{});if(t==="A")cmatchLoad();
+  const ca={_j:t};if(t!=="C")ca.c_track="job";if(F){ca._area=F.id;ca._areaF=famFields(F.id);ca._areaN=F.name}
+  S.draft.career={i:jFirst("career",ca),a:ca,stack:[]};S.draft.arch={i:0,a:{_j:t},stack:[]};save();
+  if(t==="A")return go("q-arch");
+  if(F)return bridge(`Let’s find your fit in <b>${esc(lcw(F.name))}</b>.`,"First, what you’re great at.",()=>go("q-career"),2400,fimg(F.img));
+  go("q-career")}
+/* type A, after the hirable quiz: carry what we know into the career diagnostic */
+const SPEC_NORM=s=>" "+String(s||"").toLowerCase().replace(/customer insight/g,"consumer insight").replace(/[^a-z0-9&+ ]/g," ").replace(/\b(summer|intern|internship|interns|entry level|junior|jr|role|position)\b/g," ").replace(/\s+/g," ").trim()+" ";
+const SFL={};
+function specFromLine(line,f){if(!CMATCH||!CMATCH.profiles||!line)return null;const ck=line+"|"+(f||"");if(ck in SFL)return SFL[ck];const L=SPEC_NORM(line);let best=null,bs=0,nx=0;
+  for(const p of CMATCH.profiles){if(f&&p.id.split(".")[0]!==f)continue;let sc=0;for(const t of [p.name,...(p.titles||[])]){const n=SPEC_NORM(t).trim();if(n.length>=5&&L.includes(" "+n+" "))sc=Math.max(sc,n.length+(t===p.name?2:0))}
+    if(sc>bs){nx=bs;bs=sc;best=p.id}else if(sc>nx)nx=sc}
+  return SFL[ck]=bs&&bs>nx?best:null}
+function jTarget(h){const d=targetDir(h);if(h.c_mode==="spec"){const t=jobType(h);return {f:(t&&t.field)||(d&&d.id)||null,s:(t&&t.spec)||null}}
+  const s=specFromLine(goalLine(h))||(d&&specFromLine(goalLine(h),d.id));return {f:s?s.split(".")[0]:d?d.id:null,s}}
+function jToCareerA(){const h=S.answers.arch||{},a={_j:"A",c_track:"job"};["c_g","c_resfile","c_lishot"].forEach(x=>{if(h[x]!=null)a[x]=h[x]});
+  // who they know was asked in the hirable quiz
+  const pp=h.c_people!=null?{"0":"0","1":"1","3":"3","6":"3"}[h.c_people]:h.c_rolechat?(h.c_rolechat==="yes"?"1":"0"):null;if(pp!=null)a.q_people=pp;
+  const fill=()=>{const T=jTarget(h);if(T.f)a._tf=T.f;if(T.s)a._ts=T.s};fill();
+  S.draft.career={i:jFirst("career",a),a,stack:[]};save();if(typeof cdbLoad==="function")cdbLoad().catch(()=>{});
+  if(!a._ts&&h.c_mode!=="spec")cmatchLoad().then(()=>{if(S.draft.career&&S.draft.career.a===a){fill();save()}});
+  const d=a._tf&&DIRS.find(x=>x.id===a._tf),nm=jobOf(h)?jobRole(h):lineRole(h)||(d?fHead(d):"this role");
+  bridge(`Now, is <b>${esc(nm)}</b> really you?`,"Checkpoint 2: your fit. Then your exact role.",()=>go("q-career"),3000,d?fimg(d.id):null)}
+const lineRole=h=>{const l=String(h.c_line||"").split(/,|\bbecause\b|\bsince\b|\bat\b/i)[0].trim();return l&&l.length<46?lcw(l):""};
+/* type A, after the last checkpoint: the score reveal */
+function jFinal(){const ha=S.answers.arch;if(!ha)return go("me");UI.loadSteps=loadSteps("arch",ha);UI.said=saidQuotes("arch",ha);save();UI.loading="arch";render();setTimeout(()=>{UI.loading=null;go("r-arch")},Math.max(4,(UI.said||[]).length)*1500+900)}
+/* pick the journey back up at the next checkpoint */
+function jGo(){const n=jNext(),J=S.journey;if(!n)return go("me");const dr=S.draft[n.k];
+  if(!(dr&&dr.a&&dr.a._j===J.t)){if(n.k==="career"){if(J.t==="A")return jToCareerA();return jStart(J.t,J.area)}
+    if(J.t==="A")S.draft.arch={i:0,a:{_j:"A"},stack:[]};else{const rc=S.results.career||{};handoffArch(rc.pick||((rc.top||[])[0]||{}).id)}}
+  save();go("q-"+n.k)}
+function vJResume(){const n=jNext(),t=S.journey.t;return shell(`<main class="screen center anim-in jres">
+    <div class="jres-in">${jSteps(n.stage,t)}<h1 class="t1">Finish checkpoint ${jNum(n.stage,t)} of 3.</h1><p class="t2">Your results unlock after all 3.</p>
+    <div class="stack"><button class="btn" data-act="jgo">Keep going <i>→</i></button></div></div></main>`)}
+/* what the hirable quiz needs from the checkpoints before it */
+function jRoleName(a){try{const pr=specPick();if(pr)return pr.p.name}catch(e){}const d=targetDir(a);return d?d.t:"this role"}
+function jFieldName(a){const d=targetDir(a);return d?fHead(d):"this field"}
+function jCoType(a){if(!a._from)return null;const e=((S.answers.career||{}).c_kenv||{}).e1;return e==="corp"?"big company":e==="startup"?"small startup":null}
 function vCheckpoint(k,q,a){const V=cpView(q,a);if(!V&&!CDB&&!CDB_ERR)return specWait("Narrowing it down");if(!V){setTimeout(()=>qNext(k),0);return shell(`<main class="screen center"></main>`)}const open=UI.cpAlt===q.id;
   return shell(`<main class="screen anim-in crs cpx" data-q="${q.id}">
-    ${jSteps(q.cp)}
+    ${jSteps(q.cp===1?"field":"role",jT(a))}
     <section class="crs-hero cp-hero">
       <div class="crs-txt"><p class="kick crs-kick">${V.kick} <b>${V.pct}%</b></p>
         <h1 class="gap-top${V.long?" long":""}">${V.h}</h1>
@@ -4816,7 +4938,7 @@ function vCheckpoint(k,q,a){const V=cpView(q,a);if(!V&&!CDB&&!CDB_ERR)return spe
     </section>
   </main>
   <div class="qfoot qz-foot cp-foot"><div class="in">${V.alts.length?`<button class="cp-no" data-act="cpalt" aria-expanded="${open}">${open?"Never mind":"Not quite"}</button>`:"<span></span>"}<button class="go" data-act="qnext">${V.yes}<i>→</i></button></div></div>`,
-  {top:`<button class="circ" data-act="qback" aria-label="Back">←</button><span class="chipc">Checkpoint ${q.cp} of 2</span><button class="circ" data-act="qexit" aria-label="Close">×</button>`}).replace(WORD,"")}
+  {top:`<button class="circ" data-act="qback" aria-label="Back">←</button><span class="chipc">Checkpoint ${jNum(q.cp===1?"field":"role",jT(a))} of 3</span><button class="circ" data-act="qexit" aria-label="Close">×</button>`}).replace(WORD,"")}
 /* #r-career is no longer a page: it opens the report, or picks the hirable quiz back up */
 function vCareerHub(){const a=S.answers.career;if(!a)return go("home"),"";if(isTrack(a))return vResTrack(a);if(S.results.arch){UI.rtab=UI.rtab||"why";return go("me"),""}
   const da=S.draft.arch;if(!(da&&da.a&&da.a._from==="career"&&da.i>0)){const rc=S.results.career||{};handoffArch(rc.pick||((rc.top||[])[0]||{}).id)}return go("q-arch"),""}
