@@ -21,7 +21,7 @@ Status ladder: discovered → researched (file exists) → structured (passes sc
 | comms | Communications & PR | validated, integrated | 6 | 3 / 3 / 0 | 41 | 0.58 | 6 |
 | journal | Editorial & journalism | validated, integrated | 7 | 7 / 0 / 0 | 38 | 0.60 | 6 |
 | people | People & HR | validated, integrated | 6 | 6 / 0 / 0 | 27 | 0.66 | 5 |
-| ops | Operations | validated, integrated | 7 | 6 / 1 / 0 | 45 | 0.61 | 9 |
+| ops | Operations | validated, integrated | 8 | 6 / 2 / 0 | 56 | 0.63 | 10 |
 | sales | Sales & business development | validated, integrated | 8 | 6 / 2 / 0 | 38 | 0.61 | 7 |
 | program | Program & community work | validated, integrated | 6 | 6 / 0 / 0 | 28 | 0.65 | 6 |
 | sustain | Sustainability | validated, integrated | 7 | 5 / 2 / 0 | 41 | 0.56 | 8 |
@@ -29,14 +29,14 @@ Status ladder: discovered → researched (file exists) → structured (passes sc
 | strategy | Business strategy | validated, integrated | 7 | 6 / 1 / 0 | 38 | 0.60 | 6 |
 | vc | Venture capital & startups | validated, integrated | 6 | 5 / 1 / 0 | 30 | 0.49 | 5 |
 | policy | Public policy research | validated, integrated | 6 | 3 / 2 / 1 | 45 | 0.58 | 9 |
-| visual | Graphic & visual design | validated, integrated | 7 | 7 / 0 / 0 | 32 | 0.64 | 6 |
+| visual | Graphic & visual design | validated, integrated | 8 | 7 / 1 / 0 | 44 | 0.64 | 7 |
 | recruit | Recruiting & talent | validated, integrated | 8 | 7 / 1 / 0 | 44 | 0.63 | 6 |
 | creator | Creator & influencer marketing | validated, integrated | 6 | 4 / 2 / 0 | 34 | 0.54 | 6 |
 | accounting | Accounting & audit | validated, integrated | 7 | 6 / 1 / 0 | 19 | 0.64 | 6 |
 | supply | Supply chain & logistics | validated, integrated | 7 | 5 / 2 / 0 | 44 | 0.62 | 6 |
 | health | Healthcare & public health | validated, integrated | 7 | 5 / 2 / 0 | 49 | 0.63 | 7 |
 | edu | Education & learning design | validated, integrated | 8 | 8 / 0 / 0 | 36 | 0.63 | 8 |
-| legal | Law & legal | validated, integrated | 9 | 8 / 1 / 0 | 47 | 0.67 | 9 |
+| legal | Law & legal | validated, integrated | 10 | 9 / 1 / 0 | 59 | 0.68 | 10 |
 | ai | AI & machine learning | validated, integrated | 7 | 5 / 2 / 0 | 43 | 0.52 | 9 |
 | hardware | Hardware & mechanical engineering | validated, integrated | 7 | 7 / 0 / 0 | 29 | 0.61 | 6 |
 | campaign | Political campaigns | validated, integrated | 5 | 4 / 1 / 0 | 38 | 0.61 | 6 |
@@ -51,13 +51,13 @@ Status ladder: discovered → researched (file exists) → structured (passes sc
 | hvac | HVAC technician | validated, integrated | 6 | 5 / 1 / 0 | 27 | 0.62 | 6 |
 | fashion | Fashion design & buying | validated, integrated | 10 | 7 / 3 / 0 | 55 | 0.61 | 9 |
 | film | Film & TV production | validated, integrated | 9 | 7 / 1 / 1 | 49 | 0.59 | 8 |
-| music | Music & entertainment | validated, integrated | 7 | 6 / 1 / 0 | 37 | 0.56 | 6 |
-| sports | Sports business | validated, integrated | 7 | 5 / 1 / 1 | 58 | 0.59 | 6 |
+| music | Music & entertainment | validated, integrated | 8 | 6 / 2 / 0 | 48 | 0.57 | 7 |
+| sports | Sports business | validated, integrated | 8 | 5 / 2 / 1 | 70 | 0.59 | 7 |
 | hosp | Hospitality & restaurants | validated, integrated | 6 | 6 / 0 / 0 | 36 | 0.64 | 6 |
 | nursing | Nursing & allied health | validated, integrated | 11 | 11 / 0 / 0 | 41 | 0.70 | 9 |
 | teaching | Teaching | validated, integrated | 7 | 6 / 1 / 0 | 19 | 0.71 | 6 |
 | realestate | Real estate | validated, integrated | 7 | 6 / 1 / 0 | 33 | 0.64 | 6 |
-| arch | Architecture & interior design | validated, integrated | 7 | 5 / 2 / 0 | 35 | 0.54 | 6 |
+| arch | Architecture & interior design | validated, integrated | 8 | 5 / 3 / 0 | 46 | 0.56 | 7 |
 | cyber | Cybersecurity | validated, integrated | 7 | 5 / 2 / 0 | 38 | 0.58 | 6 |
 | labsci | Lab science & biotech | validated, integrated | 9 | 8 / 1 / 0 | 46 | 0.61 | 8 |
 | socwork | Social work & counseling | validated, integrated | 9 | 6 / 3 / 0 | 39 | 0.61 | 8 |
@@ -70,8 +70,8 @@ Status ladder: discovered → researched (file exists) → structured (passes sc
 | aviation | Aviation | validated, integrated | 8 | 7 / 1 / 0 | 28 | 0.64 | 6 |
 | wealth | Wealth management | validated, integrated | 6 | 4 / 2 / 0 | 39 | 0.62 | 5 |
 | insure | Insurance & risk | validated, integrated | 7 | 4 / 3 / 0 | 20 | 0.66 | 6 |
-| bank | Commercial banking | validated, integrated | 6 | 6 / 0 / 0 | 41 | 0.64 | 6 |
-| itsupport | IT support & cloud infrastructure | validated, integrated | 7 | 6 / 1 / 0 | 43 | 0.64 | 8 |
+| bank | Commercial banking | validated, integrated | 7 | 6 / 1 / 0 | 52 | 0.64 | 7 |
+| itsupport | IT support & cloud infrastructure | validated, integrated | 8 | 6 / 2 / 0 | 50 | 0.64 | 9 |
 | civileng | Civil & environmental engineering | validated, integrated | 7 | 4 / 3 / 0 | 32 | 0.57 | 7 |
 | manufact | Manufacturing & production technology | validated, integrated | 6 | 6 / 0 / 0 | 23 | 0.68 | 6 |
 | agri | Agriculture & food science | validated, integrated | 9 | 7 / 2 / 0 | 38 | 0.60 | 8 |
@@ -86,7 +86,7 @@ Status ladder: discovered → researched (file exists) → structured (passes sc
 | eng | Aerospace, biomedical & chemical engineering | structured, integrated (not fact-checked) | 5 | 4 / 1 / 0 | 40 | 0.68 | 6 |
 | games | Video games | structured, integrated (not fact-checked) | 5 | 5 / 0 / 0 | 45 | 0.57 | 5 |
 
-Totals: 77 app fields; 77 research files; 539 specialization profiles; 503 questions; 243 clusters.
+Totals: 77 app fields; 77 research files; 547 specialization profiles; 511 questions; 258 clusters.
 
 ## Warnings
 
@@ -99,13 +99,8 @@ Totals: 77 app fields; 77 research files; 539 specialization profiles; 503 quest
 - taxonomy [thin] recruit.high_volume: thin research (1 sourced claims)
 - taxonomy [thin] supply.retail_buying: thin research (1 sourced claims)
 - taxonomy [pay] swe.backend: entry pay range sits above the mid range (mixed bases, e.g. total comp vs base?)
-- taxonomy [missing] coverage gap: "Business systems analyst" (biz.consulting) has no specialization yet (IT business / systems analysts (requirements, process maps, system configuration inside a company) are only partly covered by consult.technology and pm.product_ops.)
-- taxonomy [missing] coverage gap: "Illustrator" (design.graphic) has no specialization yet (Illustration as its own career (editorial, book, freelance) is not researched; graphic design profiles mention it only as a skill.)
-- taxonomy [missing] coverage gap: "Landscape architect" (design.architecture) has no specialization yet (Licensed landscape architecture (parks, campuses, site design) is not researched.)
-- taxonomy [missing] coverage gap: "Sound engineer" (media.music) has no specialization yet (Audio engineering (recording, mixing, live sound) is not researched; podcast audio sits in journal.broadcast_audio.)
 - taxonomy [missing] coverage gap: "Actor" (?) has no specialization yet (Performing careers are out of scope for this database (it covers jobs with salaried or hourly employers).)
 - taxonomy [missing] coverage gap: "Musician" (?) has no specialization yet (Performing careers are out of scope for this database.)
-- taxonomy [missing] coverage gap: "Database administrator" (tech.infra) has no specialization yet (Database administration is folded into systems administration and data engineering; not its own profile.)
 - taxonomy [missing] coverage gap: "Petroleum engineer" (engineering) has no specialization yet (Oil and gas engineering is not researched (small, cyclical entry-level market).)
 - taxonomy [missing] coverage gap: "Nuclear engineer" (engineering) has no specialization yet (Nuclear engineering is not researched.)
 - taxonomy [missing] coverage gap: "Physicist" (science) has no specialization yet (Physics research careers (national labs, academia, industry R&D) are not researched.)
@@ -113,8 +108,5 @@ Totals: 77 app fields; 77 research files; 539 specialization profiles; 503 quest
 - taxonomy [missing] coverage gap: "Home health aide" (care.direct) has no specialization yet (Home health and personal care aides (the largest US healthcare job by headcount) are not researched.)
 - taxonomy [missing] coverage gap: "School principal" (edu) has no specialization yet (School administration (assistant principal, principal) is not researched; it needs teaching experience first.)
 - taxonomy [missing] coverage gap: "Professor" (edu) has no specialization yet (College faculty (tenure-track and adjunct) are not researched as a career path.)
-- taxonomy [missing] coverage gap: "Judicial clerk" (law.attorney) has no specialization yet (Judicial clerkships (a one- to two-year post-law-school role) are not researched.)
 - taxonomy [missing] coverage gap: "Massage therapist" (hosp.beauty) has no specialization yet (Massage therapy is not researched.)
-- taxonomy [missing] coverage gap: "Athlete agent" (media.talent) has no specialization yet (Sports agents are not researched separately; creator.talent_management and sports.athlete_marketing are the nearest.)
-- taxonomy [missing] coverage gap: "Mortgage loan officer" (fin.banking) has no specialization yet (Consumer and mortgage lending (loan officers at banks, credit unions and mortgage lenders) is not its own profile; bank profiles cover commercial lending.)
 - taxonomy [skills] firstresp.fire_prevention: shares none of its core skills with the other 2 safety.fire specializations (wrong function, or skills mis-tagged?)

@@ -11,7 +11,7 @@
   "ai"
  ],
  "researched_at": "2026-12-06",
- "researcher_notes": "Split by the actual work and setting rather than by title. Help desk (remote/phone ticket queue) and desktop/field support (on-site hardware, imaging, refresh projects) share SOC 15-1232 but differ in day-to-day, physical demands and location, so they are separate. NOC monitoring (SOC 15-1231) is separate because it is shift-based detect-and-escalate work on systems, not people. Systems administration and network administration share SOC 15-1244 but use different skills (servers/identity/M365 vs routing/switching/firewalls) and certification ladders (Server+/Linux+/M365 vs CCNA/CCNP). Cloud support & operations is its own profile (AWS/Azure case work and cloud admin) and is kept distinct from swe.devops_sre, which builds CI/CD and infrastructure-as-code for software teams; security monitoring stays in cyber.soc_analysis and security engineering in cyber.security_engineering. MSP technician was not split out because it is an employer type spanning help desk and sysadmin work; it is listed under industries. Data center technician (hands-on racking and hardware at hyperscale sites) is a plausible further profile but was not added because no clean pay data was found within the search budget. Pay for help desk, desktop, NOC, sysadmin and network comes from BLS OOH (May 2024) plus dated Salary.com/Payscale/Indeed/Zippia figures; salary sites disagree widely. Cloud pay is estimated because BLS has no cloud-specific occupation. | 2026-12 supplement: added itsupport.solutions_architecture. Adds solutions / cloud architecture: the people who decide how a system should be built (which cloud services, how networks, identity, data and backups fit together, what it costs and how it fails) before others build and run it. Scope is architects who design for their own employer (enterprise cloud or solutions architects at banks, hospitals, retailers, government) or for consulting and IT-services clients on delivery projects, including vendor professional-services architects who design and stay through implementation. Separated from three look-alikes: (1) sales.sales_engineering, the pre-sales 'Solutions Architect / Solutions Engineer' at a vendor whose goal is winning a deal with demos and proofs of concept; the title overlaps (at large cloud providers SAs can span pre- and post-sales), so the dividing line is what you are judged on: a closed deal (sales engineering) vs a system that works in production (this profile). (2) swe.devops_sre, which builds and operates the infrastructure hands-on (Terraform, CI/CD, on-call); architects design and review it and rarely carry a pager. (3) itsupport.cloud_ops, which administers and supports cloud accounts day to day. Also distinct from consult.technology (choosing and rolling out big business software such as ERP/CRM with change management). 'Enterprise architect' is treated as the senior end of this track, not a separate profile. Pay: Salary.com and Payscale cloud solutions architect pages give specialty ranges; BLS has no architect occupation for cloud, so BLS SOC 15-1241 Computer network architects is cited as the closest OOH proxy for the projection. No search returned employer evidence, so employers is empty. Search budget was shared with two other supplement files (14 searches total).",
+ "researcher_notes": "Split by the actual work and setting rather than by title. Help desk (remote/phone ticket queue) and desktop/field support (on-site hardware, imaging, refresh projects) share SOC 15-1232 but differ in day-to-day, physical demands and location, so they are separate. NOC monitoring (SOC 15-1231) is separate because it is shift-based detect-and-escalate work on systems, not people. Systems administration and network administration share SOC 15-1244 but use different skills (servers/identity/M365 vs routing/switching/firewalls) and certification ladders (Server+/Linux+/M365 vs CCNA/CCNP). Cloud support & operations is its own profile (AWS/Azure case work and cloud admin) and is kept distinct from swe.devops_sre, which builds CI/CD and infrastructure-as-code for software teams; security monitoring stays in cyber.soc_analysis and security engineering in cyber.security_engineering. MSP technician was not split out because it is an employer type spanning help desk and sysadmin work; it is listed under industries. Data center technician (hands-on racking and hardware at hyperscale sites) is a plausible further profile but was not added because no clean pay data was found within the search budget. Pay for help desk, desktop, NOC, sysadmin and network comes from BLS OOH (May 2024) plus dated Salary.com/Payscale/Indeed/Zippia figures; salary sites disagree widely. Cloud pay is estimated because BLS has no cloud-specific occupation. | 2026-12 supplement: added itsupport.solutions_architecture. Adds solutions / cloud architecture: the people who decide how a system should be built (which cloud services, how networks, identity, data and backups fit together, what it costs and how it fails) before others build and run it. Scope is architects who design for their own employer (enterprise cloud or solutions architects at banks, hospitals, retailers, government) or for consulting and IT-services clients on delivery projects, including vendor professional-services architects who design and stay through implementation. Separated from three look-alikes: (1) sales.sales_engineering, the pre-sales 'Solutions Architect / Solutions Engineer' at a vendor whose goal is winning a deal with demos and proofs of concept; the title overlaps (at large cloud providers SAs can span pre- and post-sales), so the dividing line is what you are judged on: a closed deal (sales engineering) vs a system that works in production (this profile). (2) swe.devops_sre, which builds and operates the infrastructure hands-on (Terraform, CI/CD, on-call); architects design and review it and rarely carry a pager. (3) itsupport.cloud_ops, which administers and supports cloud accounts day to day. Also distinct from consult.technology (choosing and rolling out big business software such as ERP/CRM with change management). 'Enterprise architect' is treated as the senior end of this track, not a separate profile. Pay: Salary.com and Payscale cloud solutions architect pages give specialty ranges; BLS has no architect occupation for cloud, so BLS SOC 15-1241 Computer network architects is cited as the closest OOH proxy for the projection. No search returned employer evidence, so employers is empty. Search budget was shared with two other supplement files (14 searches total). Database administration was split out as its own tech.infra profile: it runs the live operational databases (backups, tuning, access), distinct from systems administration (whole server estate) and data engineering (analytics pipelines).",
  "specializations": [
   {
    "id": "itsupport.service_desk",
@@ -2801,6 +2801,424 @@
     }
    ],
    "researched_at": "2026-12-06"
+  },
+  {
+   "id": "itsupport.database_administration",
+   "name": "Database administration (DBA)",
+   "parent_field": "itsupport",
+   "function": "tech.infra",
+   "industry_ids": [
+    "finance",
+    "healthcare",
+    "government",
+    "tech",
+    "insurance",
+    "retail"
+   ],
+   "subcategory": "Running production databases (SQL Server, Oracle, PostgreSQL, MySQL) for companies and agencies",
+   "status": "established",
+   "summary": "You keep a company's databases, where its orders, patient records or bank accounts live, fast, backed up and secure: you install and patch them, fix slow queries, control who can see what, and restore data when something goes wrong.",
+   "titles": {
+    "entry": [
+     "Junior Database Administrator",
+     "Database Administrator I",
+     "Associate DBA"
+    ],
+    "common": [
+     "Database Administrator",
+     "SQL Server DBA",
+     "Oracle DBA",
+     "Database Engineer"
+    ],
+    "alternative": [
+     "PostgreSQL DBA",
+     "Database Reliability Engineer",
+     "Cloud Database Administrator",
+     "Data Platform DBA",
+     "Database Analyst"
+    ]
+   },
+   "industries": [
+    "Banks and insurers",
+    "Hospitals and health systems",
+    "Government agencies",
+    "Software and cloud companies",
+    "Retailers",
+    "IT services and managed service providers"
+   ],
+   "employers": [
+    "JPMorgan Chase",
+    "UnitedHealth Group",
+    "Oracle",
+    "Microsoft",
+    "Accenture",
+    "State government IT departments"
+   ],
+   "seniority": [
+    {
+     "level": "intern",
+     "title": "IT / Database Intern",
+     "years": "0"
+    },
+    {
+     "level": "entry",
+     "title": "Junior DBA",
+     "years": "0-2"
+    },
+    {
+     "level": "mid",
+     "title": "Database Administrator",
+     "years": "2-6"
+    },
+    {
+     "level": "senior",
+     "title": "Senior DBA / Database Reliability Engineer",
+     "years": "6-10"
+    },
+    {
+     "level": "lead",
+     "title": "Lead DBA / Database Architect",
+     "years": "8+"
+    },
+    {
+     "level": "director",
+     "title": "Data Infrastructure Manager / IT Manager",
+     "years": "10+"
+    }
+   ],
+   "progression": "Help desk, junior sysadmin or SQL developer -> Junior DBA -> DBA -> Senior DBA or Database Reliability Engineer -> Database Architect or Data Infrastructure Manager (BLS notes DBAs can advance to computer and information systems managers)",
+   "related": [
+    "itsupport.sysadmin",
+    "itsupport.cloud_ops",
+    "data.data_engineering",
+    "data.analytics_engineering",
+    "swe.devops_sre",
+    "cyber.grc"
+   ],
+   "education": {
+    "typical": "Bachelor's in computer science, information systems or IT is typical (BLS); strong SQL is expected. Many DBAs move in from help desk, sysadmin or SQL developer jobs, and vendor certifications carry weight.",
+    "certifications": [
+     "Microsoft Azure Database Administrator Associate",
+     "Oracle Database Administration certification (OCA/OCP)",
+     "AWS Certified Database Specialty or Solutions Architect (cloud-heavy roles)"
+    ],
+    "pathways": [
+     "Computer information systems degree plus an IT internship",
+     "Help desk or junior sysadmin, then take over the company's SQL Server",
+     "SQL report writer or developer who moves into operations",
+     "Community college database certificate plus a home lab"
+    ]
+   },
+   "new_grad_access": "low",
+   "work": {
+    "description": "A database administrator keeps the databases behind a company's apps running. They install and configure database servers (SQL Server, Oracle, PostgreSQL, MySQL, or managed cloud versions), apply patches and upgrades, and schedule backups, then actually test restoring them, because a backup that will not restore is useless. When an app slows down, the DBA finds the expensive query, adds or rebuilds an index, or adjusts memory and settings. They control access (who can read patient data, who can change it), watch disk space and replication, and are paged at night when a database goes down. Unlike data engineers, who build pipelines that move data into analytics warehouses, DBAs keep the live operational databases reliable, secure and recoverable.",
+    "responsibilities": [
+     "Install, configure, patch and upgrade database servers on-premises and in the cloud",
+     "Schedule, monitor and test backups and disaster recovery",
+     "Tune performance: find slow queries, manage indexes and server settings",
+     "Manage user accounts, roles and permissions so data is available and secure",
+     "Monitor capacity, replication and health, and respond to outages and on-call pages",
+     "Review developers' database changes before they go to production"
+    ],
+    "day_to_day": [
+     "Check last night's backup jobs and restore one to a test server to prove it works",
+     "Find the query that pinned the CPU at 100% during the lunch rush and add the missing index",
+     "Apply a SQL Server cumulative update in the Saturday maintenance window",
+     "Grant a new analyst read-only access to two tables, and nothing else",
+     "Review a developer's script that alters a 200-million-row table before it runs in production",
+     "Get paged at 2 a.m. because the disk holding transaction logs is 98% full"
+    ],
+    "weekly": [
+     "Maintenance windows for patches and index rebuilds",
+     "Change-approval meetings",
+     "Capacity and performance reviews",
+     "On-call rotation (often one week in four)"
+    ],
+    "projects": [
+     "Moving databases to the cloud (Azure SQL, Amazon RDS)",
+     "Upgrading to a new database version",
+     "Setting up high availability and disaster recovery",
+     "Auditing access for a compliance review"
+    ],
+    "problems_solved": [
+     "Why is the app slow, and what in the database is causing it?",
+     "If this server dies right now, how fast can we get the data back?",
+     "Who should be able to see or change this data?"
+    ],
+    "stakeholders": [
+     "Application developers",
+     "Systems and cloud engineers",
+     "Security and compliance teams",
+     "Data engineers and analysts",
+     "Application owners in the business"
+    ],
+    "collaboration": "Works with developers on schema changes and slow queries, with sysadmins and cloud engineers on servers and storage, and with security on access and audits. Often a small team of DBAs covering many databases.",
+    "environment": "Office, hybrid or remote; mostly screen work with scheduled maintenance windows on nights or weekends and an on-call rotation.",
+    "tools": [
+     "Microsoft SQL Server and SSMS",
+     "Oracle Database",
+     "PostgreSQL",
+     "MySQL",
+     "Azure SQL / Amazon RDS",
+     "PowerShell and Bash",
+     "Monitoring tools (SolarWinds DPA, Redgate)",
+     "Git"
+    ],
+    "kpis": [
+     "Database uptime",
+     "Backup success and tested restore time",
+     "Query performance and response time",
+     "Security audit findings",
+     "Incidents caused by database changes"
+    ],
+    "strategic_vs_exec": "Juniors execute routine care: backups, patches, access requests and monitoring. Seniors design high-availability setups, choose platforms, plan cloud migrations and set standards developers must follow.",
+    "entry_vs_senior": "Junior DBAs follow runbooks for backups, restores, patching and user access, with basic tuning. Senior DBAs own architecture, handle the hardest outages and performance problems, and review every risky change."
+   },
+   "skills": [
+    {
+     "id": "sql",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Write and read SQL fluently, including execution plans for slow queries"
+    },
+    {
+     "id": "data_modeling",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Understand tables, keys and indexes well enough to judge a schema change"
+    },
+    {
+     "id": "admin_scripting",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Automate backups, checks and maintenance with PowerShell or Bash"
+    },
+    {
+     "id": "cloud",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Run managed databases in Azure SQL or Amazon RDS"
+    },
+    {
+     "id": "identity_access_mgmt",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Grant and audit roles and permissions on sensitive data"
+    },
+    {
+     "id": "diagnostics",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Track down why the database is slow or down"
+    },
+    {
+     "id": "linux_admin",
+     "importance": 1,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Manage the Linux servers PostgreSQL and MySQL run on"
+    },
+    {
+     "id": "attention_to_detail",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "One wrong command can delete production data; check everything twice"
+    },
+    {
+     "id": "composure_under_pressure",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Restore service calmly during an outage"
+    },
+    {
+     "id": "it_service_management",
+     "importance": 1,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Work tickets and change approvals through ServiceNow-style processes"
+    }
+   ],
+   "differentiating_skills": [
+    "sql",
+    "data_modeling",
+    "identity_access_mgmt"
+   ],
+   "motivations": {
+    "primary": [
+     "mastery",
+     "security",
+     "problem_solving"
+    ],
+    "secondary": [
+     "data"
+    ],
+    "why_rewarding": "You are the person who makes sure a company never loses its data, and you get the quiet satisfaction of turning a 30-second query into a half-second one.",
+    "drawn_to": "Careful, methodical people who like SQL, enjoy deep technical expertise in one area and are comfortable being on call.",
+    "not_for": "People who want to build new products, want variety across many technologies, or dislike nights and weekend maintenance windows."
+   },
+   "dims": {
+    "collab": -1,
+    "structure": -1,
+    "mode": 2,
+    "level": 1,
+    "pace": 0,
+    "variability": -1,
+    "audience": -2,
+    "autonomy": 0,
+    "breadth": -2,
+    "horizon": 0,
+    "stability": -2,
+    "competition": -1,
+    "schedule": -1,
+    "location": 1,
+    "physical": -2
+   },
+   "experience": {
+    "stressors": [
+     "Outages and on-call pages",
+     "Fear of data loss",
+     "Maintenance windows at night and on weekends"
+    ],
+    "frustrations": [
+     "Developers shipping inefficient queries",
+     "Being blamed for app slowness caused elsewhere",
+     "Legacy systems nobody wants to upgrade"
+    ],
+    "burnout_risk": "medium",
+    "hours": "40-45 plus scheduled weekend maintenance and an on-call rotation",
+    "work_life": "Mostly predictable with good remote options, interrupted by on-call weeks and occasional overnight incidents.",
+    "loves": [
+     "Deep expertise",
+     "Clear right answers",
+     "Being trusted with critical systems"
+    ],
+    "dislikes": [
+     "Pager duty",
+     "Repetitive patching",
+     "Little visibility when things go well"
+    ]
+   },
+   "pay": {
+    "region": "US",
+    "currency": "USD",
+    "entry": {
+     "low": 65000,
+     "high": 90000
+    },
+    "mid": {
+     "low": 90000,
+     "high": 125000
+    },
+    "senior": {
+     "low": null,
+     "high": null
+    },
+    "median": 104620,
+    "median_basis": "BLS OOH, May 2025 median for database administrators (SOC 15-1242; this occupation). Database architects (15-1243) had a $139,500 median.",
+    "confidence": "estimated",
+    "source_ids": [
+     "dba1",
+     "dba2",
+     "dba3",
+     "dba4"
+    ],
+    "structure": "Base salary, sometimes an annual bonus and on-call stipend.",
+    "variability": "low",
+    "factors": [
+     "Platform (Oracle and cloud skills pay more)",
+     "Industry (finance and tech highest)",
+     "Metro area",
+     "On-call load",
+     "Certifications"
+    ],
+    "geography": "Highest in large finance and tech metros; junior postings outside major metros (e.g., Colorado Springs, Wilmington NC) list about $65K-$90K.",
+    "notes": "Entry band comes from junior DBA postings reviewed on Dice (ranges of $65K-$90K and $65K-$75K) and ZipRecruiter's $66,690 average for junior database jobs (June 2026); these are posting and aggregator figures, not a survey. Many 'junior' postings still ask for 1-3 years of experience. Mid band is estimated around the BLS median. No sourced senior band; database architects' median ($139,500) suggests the ceiling."
+   },
+   "outlook": {
+    "demand": "stable",
+    "projection": {
+     "pct": 4,
+     "period": "2025-2035",
+     "basis": "BLS OOH, Database administrators and architects (combined)",
+     "source_id": "dba1"
+    },
+    "trends": [
+     "Moving databases to managed cloud services, which automates patching and backups",
+     "DBA work shifting toward cloud cost, security and reliability engineering",
+     "More open-source PostgreSQL"
+    ],
+    "emerging": [
+     "Database reliability engineering",
+     "Vector databases for AI apps"
+    ],
+    "ai_exposure": "medium",
+    "ai_notes": "Cloud platforms and AI tools now auto-tune indexes, suggest query fixes and automate patching, which shrinks routine DBA tasks. Recovery planning, security, design reviews and incident judgment remain human.",
+    "stability": "Steady: every organization with critical data needs it protected; the job is changing more than disappearing.",
+    "advancement": "Senior DBA, database reliability engineer or database architect; or move into cloud engineering, data engineering or IT management.",
+    "future_specializations": [
+     "Database reliability engineering",
+     "Cloud database engineering"
+    ]
+   },
+   "confidence": 0.65,
+   "missing": [
+    "pay.senior"
+   ],
+   "claims": [
+    {
+     "text": "BLS reports May 2025 medians of $104,620 for database administrators and $139,500 for database architects, and projects 4% growth for the combined occupation from 2025 to 2035",
+     "source_id": "dba1",
+     "kind": "verified"
+    },
+    {
+     "text": "BLS says database administrators monitor performance and tuning, keep data available to users and secure from unauthorized access, typically need a bachelor's degree and SQL, and often hold vendor certifications",
+     "source_id": "dba1",
+     "kind": "verified"
+    },
+    {
+     "text": "ZipRecruiter reports a $66,690 average for junior database jobs in the US (June 2026)",
+     "source_id": "dba2",
+     "kind": "verified"
+    },
+    {
+     "text": "Junior DBA postings describe helping with daily operations, backups and restores, troubleshooting, patching SQL Server and basic performance tuning, with some Oracle and PostgreSQL exposure",
+     "source_id": "dba3",
+     "kind": "common_pattern"
+    },
+    {
+     "text": "Some junior DBA postings ask for hands-on Oracle, SQL Server, MySQL and PostgreSQL experience and 1-3 years of experience",
+     "source_id": "dba5",
+     "kind": "common_pattern"
+    },
+    {
+     "text": "Junior DBA work includes maintaining backups and transaction logs and running integrity audits",
+     "source_id": "dba6",
+     "kind": "common_pattern"
+    },
+    {
+     "text": "Dims reflect a specialist, behind-the-scenes, stable role with on-call and maintenance windows",
+     "kind": "inference"
+    }
+   ],
+   "researched_at": "2026-12-06"
   }
  ],
  "clusters": [
@@ -3085,6 +3503,115 @@
      "pattern": "Prefers business software rollouts and client advising over infrastructure design"
     }
    ]
+  },
+  {
+   "id": "itsupport.c3",
+   "name": "Who keeps the data running: DBA vs. sysadmin vs. data engineer vs. cloud ops",
+   "members": [
+    "itsupport.database_administration",
+    "itsupport.sysadmin",
+    "data.data_engineering",
+    "itsupport.cloud_ops"
+   ],
+   "common": "All keep technical systems running behind the scenes, script routine work and share on-call duty; databases come up in all four.",
+   "differences": [
+    {
+     "id": "itsupport.database_administration",
+     "distinct": "Owns the live databases themselves: backups and restores, query speed, patches and who can access the data",
+     "responsibilities": "Backups, tuning, access, database outages",
+     "skills": [
+      "sql",
+      "identity_access_mgmt"
+     ],
+     "motivations": [
+      "mastery",
+      "security"
+     ],
+     "preferences": "Deep specialist in one technology"
+    },
+    {
+     "id": "itsupport.sysadmin",
+     "distinct": "Owns the servers, accounts, email and backups across the whole company, a generalist",
+     "responsibilities": "Servers, users, patching, M365",
+     "skills": [
+      "windows_m365_admin",
+      "admin_scripting"
+     ],
+     "motivations": [
+      "problem_solving"
+     ],
+     "preferences": "Broader, more variety, more user contact"
+    },
+    {
+     "id": "data.data_engineering",
+     "distinct": "Builds pipelines that copy data from many systems into an analytics warehouse; writes code, not just runs databases",
+     "responsibilities": "Pipelines, warehouse tables, data quality",
+     "skills": [
+      "data_pipeline_engineering",
+      "python"
+     ],
+     "motivations": [
+      "building"
+     ],
+     "preferences": "More building and coding, analytics-facing"
+    },
+    {
+     "id": "itsupport.cloud_ops",
+     "distinct": "Runs the company's cloud accounts and services broadly: access, cost, monitoring and support",
+     "responsibilities": "Cloud accounts, monitoring, support cases",
+     "skills": [
+      "cloud"
+     ],
+     "motivations": [
+      "curiosity"
+     ],
+     "preferences": "Cloud generalist"
+    }
+   ],
+   "question_ids": [
+    "itsupport.q1",
+    "itsupport.q3",
+    "itsupport.q7"
+   ],
+   "fit_patterns": [
+    {
+     "id": "itsupport.database_administration",
+     "pattern": "Picks fixing the slow query and testing the backup restore"
+    },
+    {
+     "id": "itsupport.sysadmin",
+     "pattern": "Picks servers, accounts and the full IT stack"
+    },
+    {
+     "id": "data.data_engineering",
+     "pattern": "Picks building pipelines into the warehouse"
+    },
+    {
+     "id": "itsupport.cloud_ops",
+     "pattern": "Picks running cloud accounts and services"
+    }
+   ]
+  },
+  {
+   "id": "itsupport.lx1",
+   "name": "Database administrator vs. data engineer",
+   "kind": "lookalike",
+   "members": [
+    "itsupport.database_administration",
+    "data.data_engineering"
+   ],
+   "common": "Both work with databases and SQL every day and are paged when data breaks.",
+   "differences": [
+    {
+     "id": "itsupport.database_administration",
+     "distinct": "Keeps the live app databases fast, backed up and secure: tuning, patching, restores and permissions."
+    },
+    {
+     "id": "data.data_engineering",
+     "distinct": "Writes code that moves data out of those systems into a warehouse so analysts can use it."
+    }
+   ],
+   "question_ids": []
   }
  ],
  "questions": [
@@ -3153,13 +3680,28 @@
      "motivations": [
       "mastery"
      ]
+    },
+    {
+     "id": "e",
+     "label": "The customer database slowed to a crawl overnight and a backup job failed",
+     "effects": {
+      "itsupport.database_administration": 3,
+      "itsupport.service_desk": -1
+     },
+     "dims": {
+      "mode": 1
+     },
+     "motivations": [
+      "mastery"
+     ]
     }
    ],
    "differentiates": [
     "itsupport.service_desk",
     "itsupport.desktop_field",
     "itsupport.sysadmin",
-    "itsupport.network_admin"
+    "itsupport.network_admin",
+    "itsupport.database_administration"
    ],
    "dimensions": [
     "audience",
@@ -3296,6 +3838,17 @@
      "motivations": [
       "helping"
      ]
+    },
+    {
+     "id": "e",
+     "label": "Install PostgreSQL, load a million-row dataset, then practice backups, restores and speeding up slow queries",
+     "effects": {
+      "itsupport.database_administration": 3,
+      "itsupport.desktop_field": -1
+     },
+     "motivations": [
+      "mastery"
+     ]
     }
    ],
    "differentiates": [
@@ -3303,7 +3856,8 @@
     "itsupport.cloud_ops",
     "itsupport.sysadmin",
     "itsupport.service_desk",
-    "itsupport.desktop_field"
+    "itsupport.desktop_field",
+    "itsupport.database_administration"
    ],
    "dimensions": [
     "mode",
@@ -3451,6 +4005,17 @@
      "motivations": [
       "achievement"
      ]
+    },
+    {
+     "id": "f",
+     "label": "Every database restore test passed and the slowest report now runs in 2 seconds instead of 40",
+     "effects": {
+      "itsupport.database_administration": 3,
+      "itsupport.desktop_field": -1
+     },
+     "motivations": [
+      "mastery"
+     ]
     }
    ],
    "differentiates": [
@@ -3459,7 +4024,8 @@
     "itsupport.noc",
     "itsupport.sysadmin",
     "itsupport.network_admin",
-    "itsupport.cloud_ops"
+    "itsupport.cloud_ops",
+    "itsupport.database_administration"
    ],
    "dimensions": [
     "audience",
@@ -3706,6 +4272,76 @@
     "competition"
    ],
    "why": "Separates being credited for design decisions (architecture) from support volume (cloud ops, service desk), winning deals (sales engineering) and reliability of one domain (network)."
+  },
+  {
+   "id": "itsupport.q7",
+   "stage": "refine",
+   "prompt": "The online store gets slow every day at noon and orders are timing out. What do you want to dig into?",
+   "choices": [
+    {
+     "id": "a",
+     "label": "The database: find the query that is hogging the server, add the right index and make sure last night's backup actually restores",
+     "effects": {
+      "itsupport.database_administration": 3,
+      "itsupport.service_desk": -1,
+      "itsupport.desktop_field": -1
+     },
+     "dims": {
+      "mode": 2,
+      "breadth": -2
+     },
+     "motivations": [
+      "mastery"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "The servers: CPU, memory and disk on every machine, then patch and reboot the bad one",
+     "effects": {
+      "itsupport.sysadmin": 3,
+      "itsupport.database_administration": -1
+     },
+     "dims": {
+      "breadth": 1
+     },
+     "motivations": [
+      "problem_solving"
+     ]
+    },
+    {
+     "id": "c",
+     "label": "The network: trace where traffic is being dropped between the store and the servers",
+     "effects": {
+      "itsupport.network_admin": 3,
+      "itsupport.database_administration": -1
+     },
+     "motivations": [
+      "problem_solving"
+     ]
+    },
+    {
+     "id": "d",
+     "label": "The cloud setup: autoscaling rules and the monitoring alerts that should have fired",
+     "effects": {
+      "itsupport.cloud_ops": 3,
+      "itsupport.database_administration": -1
+     },
+     "motivations": [
+      "curiosity"
+     ]
+    }
+   ],
+   "differentiates": [
+    "itsupport.database_administration",
+    "itsupport.sysadmin",
+    "itsupport.network_admin",
+    "itsupport.cloud_ops"
+   ],
+   "dimensions": [
+    "mode",
+    "breadth"
+   ],
+   "why": "Separates the database specialist from the server, network and cloud generalists when the same outage hits."
   }
  ],
  "new_skills": [
@@ -4170,6 +4806,76 @@
    "published": "",
    "scope": "US",
    "type": "publication"
+  },
+  {
+   "id": "dba1",
+   "title": "Database Administrators and Architects (Occupational Outlook Handbook)",
+   "publisher": "U.S. Bureau of Labor Statistics",
+   "url": "https://www.bls.gov/ooh/computer-and-information-technology/database-administrators.htm",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "government"
+  },
+  {
+   "id": "dba2",
+   "title": "Junior Database Administrator jobs and average pay",
+   "publisher": "ZipRecruiter",
+   "url": "https://www.ziprecruiter.com/Jobs/Junior-Database-Administrator/3",
+   "accessed": "2026-12-06",
+   "published": "2026-06",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "dba3",
+   "title": "Jr. Database Administrator (Hybrid)",
+   "publisher": "Dice",
+   "url": "https://www.dice.com/job-detail/1dc6984e-2764-408a-94d4-0f56b3af4308",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "US",
+   "type": "employer_posting"
+  },
+  {
+   "id": "dba4",
+   "title": "Junior Database Administrator",
+   "publisher": "Dice",
+   "url": "https://www.dice.com/job-detail/f18ffc09-f919-40e7-8d02-c3eee9b35472",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "US",
+   "type": "employer_posting"
+  },
+  {
+   "id": "dba5",
+   "title": "Junior Oracle Database Administrator",
+   "publisher": "Workable",
+   "url": "https://jobs.workable.com/jobs/cfe98457-2c89-4270-ad3f-6314925ee69b.md",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "US",
+   "type": "employer_posting"
+  },
+  {
+   "id": "dba6",
+   "title": "What does a junior database administrator do",
+   "publisher": "Zippia",
+   "url": "https://www.zippia.com/junior-database-administrator-jobs/what-does-a-junior-database-administrator-do",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "US",
+   "type": "publication"
+  },
+  {
+   "id": "dba7",
+   "title": "Database certificate pathway",
+   "publisher": "Montgomery College",
+   "url": "https://www.montgomerycollege.edu/_documents/academics/programs/computer-applications/cmap-database-cert-pathway.pdf",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "US",
+   "type": "academic"
   }
  ]
 }
