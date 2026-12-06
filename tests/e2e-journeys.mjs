@@ -123,6 +123,7 @@ async function run(type, width) {
       await pg.waitForTimeout(400);
       continue;
     }
+    if (process.env.SHOTS && await pg.locator(".tiles.boxes").count()) await pg.screenshot({ path: path.join(root, `tests/out/boxes-${type}-${q}-${width}.png`) });
     if (process.env.SHOTS && await pg.locator("main.qz-body.long").count()) await pg.screenshot({ path: path.join(root, `tests/out/long-${type}-${q}-${width}.png`) });
     const done = new Set();
     for (let round = 0; round < 40; round++) {

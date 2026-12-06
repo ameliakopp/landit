@@ -395,6 +395,14 @@ a.door{text-decoration:none}
 .jres-in{max-width:520px;width:100%;text-align:left}.jres-in .t1{margin:18px 0 8px}.jres-in .stack{margin-top:26px}
 .qp-n b{font-weight:700;color:var(--ink)}
 button.door{font:inherit;cursor:pointer}
+/* long example answers as boxes: 2 or 3 across, bigger text */
+.tiles.boxes{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+.tiles.boxes .tile{display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:flex-start!important;gap:10px!important;min-height:132px;padding:18px 18px 20px!important;text-align:left!important;border-radius:16px!important;font-size:19px!important;line-height:1.35!important;font-weight:500!important}
+.tiles.boxes .tile .k{font-size:13px!important;margin:0!important}
+main.qz-body.nofig .tiles.boxes{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+main.qz-body.nofig:has(.tiles.boxes) .qz-l,main.qz-body.nofig:has(.tiles.boxes) .qz-r{grid-column:1/-1}
+@media(max-width:899px){.tiles.boxes,main.qz-body.nofig .tiles.boxes{grid-template-columns:1fr!important}.tiles.boxes .tile{min-height:0;font-size:17.5px!important;flex-direction:row!important;align-items:center!important;gap:14px!important}}
+
 /* share card sheet + invite page */
 .shr{position:fixed;inset:0;z-index:90;background:rgba(13,14,20,.55);display:flex;align-items:flex-end;justify-content:center}.shr.in{animation:fade .25s both}
 .shr-in{background:#fff;color:#0D0E14;width:100%;max-width:560px;max-height:100dvh;display:flex;flex-direction:column;border-radius:12px 12px 0 0;padding:16px 16px calc(14px + env(safe-area-inset-bottom))}
@@ -3902,8 +3910,8 @@ function skillBox(q,v,pid){const id="qz-text"+(pid?"-"+pid:""),P=pid?` data-pid=
     :`<button class="sk-btn" data-act="sksug"><span aria-hidden="true">✦</span> Get suggestions based on your past experience</button>`)
    :`<p class="sk-h">Add your resume in <a href="#setup">your profile</a> to get suggestions.</p>`)}
 function ctl(q,v,a,pid){if(q.kind==="job")return jobCtl(a);const opts=typeof q.opts==="function"?q.opts(a):q.opts,P=pid?` data-pid="${pid}"`:"",mini=!!pid;
-  if(q.kind==="one"||q.kind==="many"){const sel=x=>q.kind==="one"?v===x:(v||[]).includes(x),one=!mini&&(q.cols===1||opts.some(x=>x.l.length>30));
-    return `<div class="tiles${one?" one-col":""}${mini?" mini":""}${q.desc?" tdesc":""}">${opts.map((x,i)=>`<button class="tile" data-act="${q.kind}" data-v="${esc(x.v)}"${P} aria-pressed="${sel(x.v)}">${mini?"":`<span class="k">${String(i+1).padStart(2,"0")}</span>`}<span>${esc(x.l)}${x.d?`<small class="t-d">${esc(x.d)}</small>`:""}</span></button>`).join("")}</div>`}
+  if(q.kind==="one"||q.kind==="many"){const sel=x=>q.kind==="one"?v===x:(v||[]).includes(x),one=!mini&&(q.cols===1||opts.some(x=>x.l.length>30)),box=one&&!q.desc&&opts.length>=4&&opts.some(x=>x.l.length>40);
+    return `<div class="tiles${box?" boxes":one?" one-col":""}${mini?" mini":""}${q.desc?" tdesc":""}">${opts.map((x,i)=>`<button class="tile" data-act="${q.kind}" data-v="${esc(x.v)}"${P} aria-pressed="${sel(x.v)}">${mini?"":`<span class="k">${String(i+1).padStart(2,"0")}</span>`}<span>${esc(x.l)}${x.d?`<small class="t-d">${esc(x.d)}</small>`:""}</span></button>`).join("")}</div>`}
   if(q.kind==="slider"){const val=v==null?50:+v;return `<div class="slide"><div class="slide-n"><b id="sl-n">${v==null?"?":val}</b><small>%</small></div><p class="slide-l" id="sl-l">${esc(v==null?"Drag to answer":selfLabel(val))}</p><input type="range" min="0" max="100" step="1" value="${val}" data-slider${P} aria-label="How ready you think you are"><div class="slide-ends"><span>Not at all</span><span>Fully ready</span></div></div>`}
   if(q.kind==="url"){const vv=v==="none"?"":v,co=q.none?"":postingCompany(vv),sr=q.none?"":slugRole(vv);return `<input class="in qlink" type="url" inputmode="url" autocomplete="off" id="qz-text${pid?"-"+pid:""}" data-qtext${P} value="${esc(vv||"")}" placeholder="${esc(q.ph||"Paste a link")}">${co||sr?`<p class="tiny" style="margin:8px 2px 0">Got it: <b style="color:var(--ink);font-weight:500">${esc([sr,co].filter(Boolean).join(" at "))}</b></p>`:""}${q.none?`<div class="tiles mini" style="margin-top:10px"><button class="tile" data-act="one" data-pid="${pid}" data-v="none" aria-pressed="${v==="none"}"><span>${esc(q.none)}</span></button></div>`:""}`}
   if(q.kind==="file"&&q.doc==="li"){const L=(S.profile||{}).li,has=L&&!L.none&&v!=="none",st=(UI.fileSt||{})[pid]||{},cn=L&&L.conns!=null?`${L.conns>=500?"500+":L.conns} connections`:"";
@@ -5065,7 +5073,7 @@ function vSpec(only){if(!CE())return shell(`<main class="screen center"><h1>Some
   return shell(`<div class="qprog"><span class="qp-n">Question ${n} of up to ${mq}</span><span class="qp-bar"><i style="width:${Math.max(2,pct)}%"></i></span><b class="qp-pct">${pct}%</b></div>
     <main class="screen qz-body anim-in spq" data-q="${esc(q.id)}"><div class="qz-l"><p class="sp-sec">Narrowing down · ${esc(st.fields.map(fTitle).join(", "))}</p>
       <div class="qhead"><h1 class="qq">${esc(q.p)}</h1><p class="qsub">Pick the one you’d actually want. There’s no right answer.</p></div></div>
-      <div class="qz-r"><p class="qz-pick">Choose your answer</p><div class="tiles one-col">${q.ch.map((c,i)=>`<button class="tile" data-act="spans" data-q="${esc(q.id)}" data-v="${esc(c.id)}"><span class="k">${String(i+1).padStart(2,"0")}</span><span>${esc(c.l)}</span></button>`).join("")}</div>
+      <div class="qz-r"><p class="qz-pick">Choose your answer</p><div class="tiles boxes">${q.ch.map((c,i)=>`<button class="tile" data-act="spans" data-q="${esc(q.id)}" data-v="${esc(c.id)}"><span class="k">${String(i+1).padStart(2,"0")}</span><span>${esc(c.l)}</span></button>`).join("")}</div>
       <button class="txt sp-skip" data-act="spans" data-q="${esc(q.id)}" data-v="">Not sure, skip this one</button></div></main>`,
     {top:`<button class="circ" data-act="spback" aria-label="Back">←</button><span class="chipc">${tot-n+1>1?"About "+Math.max(1,Math.round((tot-n+1)*.25))+" min":"Almost done"}</span><button class="circ" data-act="spexit" aria-label="Close">×</button>`})}
 const CONF_L={high:"Strong match",medium:"Likely match",low:"Early read"};
