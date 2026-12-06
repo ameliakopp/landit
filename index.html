@@ -398,6 +398,7 @@ a.door{text-decoration:none}
 .jres-in{max-width:520px;width:100%;text-align:left}.jres-in .t1{margin:18px 0 8px}.jres-in .stack{margin-top:26px}
 .qp-n b{font-weight:700;color:var(--ink)}
 button.door{font:inherit;cursor:pointer}
+.door-sub{display:block;font-size:13.5px;font-weight:500;opacity:.75;margin-top:2px}
 /* careers explorer */
 .ex{max-width:1080px;margin:0 auto}.ex-h{margin:clamp(20px,5vw,40px) 0 8px!important;text-align:left!important}.ex-sub{color:var(--mute);margin:0 0 20px;font-size:16px}
 .ex-back{padding-left:0!important;margin-top:8px;display:inline-block}
@@ -2514,7 +2515,9 @@ const DEV_ON=(()=>{const k="hirable.dev";try{if(DEV_Q.get("devmode")==="on")loca
   if(location.protocol==="file:"||/^(localhost|127\.0\.0\.1|0\.0\.0\.0|\[::1\])$/.test(location.hostname))return true;try{return localStorage.getItem(k)==="1"}catch(e){return false}})();
 const DEV_PREVIEW=DEV_ON&&DEV_Q.get("skipQuiz")==="true",DEV_FIELD=DEV_PREVIEW&&DEV_Q.get("field");
 if(DEV_PREVIEW)S=fresh();
-function save(){if(DEV_PREVIEW)return;try{localStorage.setItem(STORE,JSON.stringify(S))}catch(e){}cloudSave()}
+function save(){if(DEV_PREVIEW)return;S.at=Date.now();try{localStorage.setItem(STORE,JSON.stringify(S))}catch(e){}cloudSave()}
+// closing the app or switching away: don't wait for the debounce, or the last answers never reach the cloud
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"&&cloudSave.t){clearTimeout(cloudSave.t);cloudSave.t=null;cloudSave(0)}});
 const UI={msg:"",busy:false,mode:"signup",help:null,toast:null,parse:null};
 function toast(t){UI.toast=t;render();clearTimeout(toast.t);toast.t=setTimeout(()=>{UI.toast=null;render()},2600)}
 
@@ -2523,12 +2526,15 @@ const SUPABASE_URL="https://bzumycapvgqkejenexpq.supabase.co";
 const SUPABASE_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJ6dW15Y2Fwdmdxa2VqZW5leHBxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTMwNDIxMTgsImV4cCI6MjEwODYxODExOH0.OgqQUbg5Iy7QBbF9MTdaxJdYGHOR9AfqCQDJvffdggw";
 const sb=(window.supabase&&window.supabase.createClient)?window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY):null;
 const AUTH={user:null};
-function cloudSave(){if(DEV_PREVIEW||!sb||!AUTH.user)return;clearTimeout(cloudSave.t);cloudSave.t=setTimeout(async()=>{
+function cloudSave(wait){if(DEV_PREVIEW||!sb||!AUTH.user)return;clearTimeout(cloudSave.t);cloudSave.t=setTimeout(async()=>{cloudSave.t=null;
   if(typeof inviteSync==="function")inviteSync();const p=S.profile||{},row={id:AUTH.user.id,first_name:p.first||null,company:(p.experience&&p.experience[0]&&p.experience[0].company)||null,state:S,updated_at:new Date().toISOString()};
-  const {error}=await sb.from("students").upsert(row);if(error)console.warn("Cloud save failed:",error.message)},700)}
+  const {error}=await sb.from("students").upsert(row);if(error)console.warn("Cloud save failed:",error.message)},wait==null?700:wait)}
 async function cloudLoad(){if(DEV_PREVIEW)return;let data,error;try{({data,error}=await sb.from("students").select("state").eq("id",AUTH.user.id).maybeSingle())}catch(e){error=e}
   if(error){console.warn("Cloud load failed:",error.message);return}
-  if(data&&data.state&&data.state.v==="clocked1"){S=normS(data.state);try{localStorage.setItem(STORE,JSON.stringify(S))}catch(e){}}else cloudSave()}
+  // keep whichever copy is newer: answers given on this phone before signing in beat an older cloud copy
+  if(pickState(S,data&&data.state)==="cloud"){S=normS(data.state);try{localStorage.setItem(STORE,JSON.stringify(S))}catch(e){}}else cloudSave(0)}
+function pickState(loc,cl){return cl&&cl.v==="clocked1"&&!(hasProgress(loc)&&(loc.at||0)>(cl.at||0))?"cloud":"local"}
+function hasProgress(s){const d=s&&s.draft||{};return !!(s&&(s.journey||Object.keys(s.results||{}).length||["arch","career"].some(k=>d[k]&&d[k].a&&Object.keys(d[k].a).some(x=>x[0]!=="_"))))}
 function metaProfile(u){const m=(u&&u.user_metadata)||{},name=m.full_name||m.name||[m.given_name,m.family_name].filter(Boolean).join(" ")||"";
   return {name,first:(m.given_name||name.split(" ")[0]||"").trim(),email:u.email||m.email||"",avatar:m.avatar_url||m.picture||""}}
 async function setUser(u){try{await setUser0(u)}catch(e){console.error(e);S=normS(S);render()}}
@@ -3832,7 +3838,7 @@ function vHome(){const ra=S.results.arch,rc=S.results.career;
       <h1 class="t1 hook">How <b>hirable</b><br>are you?</h1>
       </div></section>
     <div class="doors">
-      ${jNext()?`<button class="door main" data-act="jgo"><span><b>Keep going</b></span><i>→</i></button><a class="door" href="#start"><span><b>Start over</b></span><i>→</i></a>`:`<a class="door main" href="#start"><span><b>Start</b></span><i>→</i></a>`}
+      ${jNext()?`<button class="door main" data-act="jgo"><span><b>Keep going</b>${(()=>{const n=jNext(),J=S.journey;try{const dr=S.draft[n.k];const pct=dr&&dr.a&&dr.a._j===J.t?qPct(n.k):0;return `<small class="door-sub">Checkpoint ${jNum(n.stage,J.t)} of 3${pct>2?` · ${pct}% through`:""}</small>`}catch(e){return""}})()}</span><i>→</i></button><a class="door" href="#start"><span><b>Start over</b></span><i>→</i></a>`:`<a class="door main" href="#start"><span><b>Start</b></span><i>→</i></a>`}
     </div>
         <p class="tiny foot-note">A free tool for students</p>
   </main>`)}

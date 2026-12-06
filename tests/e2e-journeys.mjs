@@ -342,9 +342,50 @@ async function locked() {
   await pg.close();
 }
 
+// closing the app halfway: answers survive, home says where they are, Keep going returns to the same question,
+// and signing in never lets an older cloud copy wipe newer answers on this device
+async function resume() {
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 900 } });
+  let pg = await ctx.newPage();
+  await pg.route("**/supabase.min.js", r => r.fulfill({ contentType: "text/javascript", body: SB_STUB }));
+  await pg.route("**/sw.js", r => r.abort());
+  await pg.goto(`http://localhost:${port}/#start`);
+  await pg.locator('.stq-c[data-t="C"]').click();
+  await pg.locator(".qz-body").waitFor({ timeout: 8000 });
+  for (let n = 0; n < 4; n++) {
+    for (const p of await scan(pg)) {
+      if (p.pressed || p.filled) continue;
+      if (p.kind === "file" || p.kind === "url") await pg.locator(`.tile[data-pid="${p.pid}"][data-v="none"]`).click().catch(() => {});
+      else if (p.kind === "one" || p.kind === "many") await pg.locator(`.tile[data-pid="${p.pid}"]`).first().click().catch(() => {});
+      else if (p.kind === "slider") await pg.locator("input[data-slider]").evaluate(el => { el.value = 60; el.dispatchEvent(new Event("input", { bubbles: true })); });
+      await pg.waitForTimeout(150);
+    }
+    const go = pg.locator(".qz-foot button.go"); if (!(await go.count()) || await go.isDisabled()) break;
+    await go.click(); await pg.waitForTimeout(500);
+  }
+  const was = await pg.evaluate(() => ({ q: document.querySelector(".qz-body")?.dataset.q, n: Object.keys(S.draft.career.a).filter(k => k[0] !== "_").length }));
+  await pg.close();
+  pg = await ctx.newPage();
+  await pg.route("**/supabase.min.js", r => r.fulfill({ contentType: "text/javascript", body: SB_STUB }));
+  await pg.route("**/sw.js", r => r.abort());
+  await pg.goto(`http://localhost:${port}/`);
+  await pg.locator('[data-act="jgo"]').waitFor({ timeout: 8000 }).catch(() => {});
+  const door = ((await pg.locator('[data-act="jgo"]').textContent().catch(() => "")) || "").replace(/\s+/g, " ").trim();
+  check(/Keep going/.test(door) && /Checkpoint 1 of 3/.test(door), `resume: home says where they left off ("${door}")`);
+  await pg.locator('[data-act="jgo"]').click(); await pg.waitForTimeout(600);
+  const now = await pg.evaluate(() => document.querySelector(".qz-body")?.dataset.q);
+  check(was.n > 0 && now === was.q, `resume: Keep going reopens the same question (${was.q} → ${now}, ${was.n} answers kept)`);
+  // signing in: an OLDER cloud copy never wipes this device's newer answers; a NEWER one (another phone) wins
+  const pick = await pg.evaluate(() => { S.at = Date.now(); const st = { v: "clocked1", results: {}, answers: {}, draft: {} };
+    return [pickState(S, { ...st, at: 1 }), pickState(S, { ...st, at: Date.now() + 60000 }), pickState({ results: {}, draft: {} }, { ...st, at: 1 }), pickState(S, null)]; });
+  check(JSON.stringify(pick) === JSON.stringify(["local", "cloud", "cloud", "local"]), `resume: newer copy wins when signing in (${pick})`);
+  await ctx.close();
+}
+
 const want = process.argv.slice(2).filter(x => /^[ABC]$/.test(x));
 const widths = process.env.W ? [+process.env.W] : [390, 1280];
 for (const t of want.length ? want : ["A", "B", "C"]) for (const w of widths) await run(t, w);
+if (!want.length || process.argv.includes("R")) await resume();
 if (!want.length) await locked();
 await browser.close();
 srv.close();
