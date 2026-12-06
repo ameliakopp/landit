@@ -3963,7 +3963,7 @@ function roleTag(){const a=S.answers.arch||{},rc=S.results.career,top=rc&&rc.top
   if(!t)return"";return `<span class="ns-tag"><i aria-hidden="true">✦</i>${esc(t.charAt(0).toUpperCase()+t.slice(1))}${pct!=null?` <b>${pct}% match</b>`:""}</span>`}
 /* the results overview: label, strengths, what to improve, the posting's skills, next actions. Nothing to click into. */
 function resultSummary(all,areas){const a=S.answers.arch||{},p=S.profile||{},J=jobOf(a),G=areas.map(x=>({x,g:areaGaps(x.k,a,p)}));
-  const uniq=L=>[...new Set(L)],wins=uniq(G.flatMap(z=>z.g.wins)).slice(0,4),gaps=uniq(G.flatMap(z=>z.g.gaps)).slice(0,4),acts=nextPlan(areas).filter(x=>!x.apply).slice(0,3);
+  const uniq=L=>[...new Set(L)],wins=uniq(G.flatMap(z=>z.g.wins)).slice(0,4),gaps=uniq(G.flatMap(z=>z.g.gaps)).slice(0,4);
   const li=L=>`<ul>${L.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;let job="";
   if(J){const F=fitCount(a),dev=F.R.filter(r=>!F.ok.includes(r)),miss=[];
     if(a.c_lvl==="no"||a.c_lvl==="close")miss.push(J.years>=1?`${J.years}+ years of experience (you said: ${a.c_lvl==="no"?"no":"close"})`:`Their education requirement (you said: ${a.c_lvl==="no"?"no":"close"})`);
@@ -3973,14 +3973,12 @@ function resultSummary(all,areas){const a=S.answers.arch||{},p=S.profile||{},J=j
       <div class="rs-b"><h3>Skills you show</h3>${F.ok.length?`<div class="rs-chips">${F.ok.map(r=>`<span>${esc(r.label)}</span>`).join("")}</div>`:`<p class="rs-e">None of their top skills yet.</p>`}</div>
       <div class="rs-b"><h3>Skills to develop</h3>${dev.length?`<div class="rs-chips rs-dev">${dev.map(r=>`<span>${esc(r.label)}</span>`).join("")}</div>`:`<p class="rs-e">You can show all of their top skills.</p>`}</div>
       <div class="rs-b rs-w"><h3>Missing qualifications</h3>${miss.length?li(miss):`<p class="rs-e">None that you told us about.</p>`}</div></div>`}
-  return `<section class="rsum"><h2 class="sech ns-gl">Your results${J?` for ${esc(jobRole(a))} at ${esc(coName(a))}`:""}</h2>
-    <p class="rs-line">${esc(STAGE[readyBand(all)].line)}</p>
+  return `<section class="rsum"><h2 class="sech ns-gl">Most recent results${J?` for ${esc(jobRole(a))} at ${esc(coName(a))}`:""}</h2>
     <div class="rs-areas">${areas.map(x=>`<div class="rs-a"><span>${esc(x.n)}</span><b>${x.pr}%</b><i><em style="width:${x.pr}%"></em></i></div>`).join("")}</div>
-    <div class="rs-grid"><div class="rs-b"><h3>Strengths</h3>${wins.length?li(wins):`<p class="rs-e">Nothing stands out yet. The steps below build them.</p>`}</div>
+    <div class="rs-grid"><div class="rs-b"><h3>Strengths</h3>${wins.length?li(wins):`<p class="rs-e">Nothing stands out yet.</p>`}</div>
       <div class="rs-b"><h3>Areas to improve</h3>${gaps.length?li(gaps):`<p class="rs-e">Nothing major.</p>`}</div></div>
     ${job}
-    ${acts.length?`<div class="rs-b rs-w rs-do"><h3>Do these next</h3><ol>${acts.map(x=>`<li><b>${esc(x.t)}</b>${x.sub?`<span>${esc(x.sub)}</span>`:""}</li>`).join("")}</ol></div>`:""}
-    <p class="rd-note">${READY_NOTE}</p></section>`}
+</section>`}
 /* streak: days in a row with at least one step done (today can still be pending) */
 function streak(){const L=S.dayLog||{};let n=0,d=TODAY;if(!L[d])d=addDays(d,-1);while(L[d]){n++;d=addDays(d,-1)}return{n,today:!!L[TODAY]}}
 function buddy(){const st=streak(),any=Object.values(S.stepsDone||{}).some(Boolean),hop=UI.hop;UI.hop=0;

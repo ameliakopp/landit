@@ -174,7 +174,7 @@ async function runPath(name, width) {
     check(SPEC_ONLY.every(q => screens.includes(q)) && !TYPE_ONLY.some(q => screens.includes(q)), `${tag}: only specific-role questions (no exploration screens)`);
     check(titles.some(t => /strong fit for Product Marketing Manager Intern at TikTok/.test(t)), `${tag}: "why" question names the role and company`);
     check(/for Product Marketing Manager Intern at TikTok/.test(sum), `${tag}: results are for this posting`);
-    for (const h of ["Skills you show", "Skills to develop", "Missing qualifications", "Do these next"]) check(sum.includes(h), `${tag}: results show ${h}`);
+    for (const h of ["Most recent results", "Skills you show", "Skills to develop", "Missing qualifications"]) check(sum.includes(h), `${tag}: results show ${h}`);
     check(/Positioning and messaging|Go-to-market/i.test(sum), `${tag}: results use the posting's own skills`);
     check(/Pay\b.*\$45–\$50\/hr|\$45–\$50\/hr/.test(await pg.evaluate(() => JSON.stringify(learned(S.answers.arch)))), `${tag}: pay kept in what we learned`);
   } else {
