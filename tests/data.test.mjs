@@ -116,3 +116,16 @@ test("a specialization in the second-ranked field is reachable when two fields a
   }
   assert.deepEqual(misses, [], `${misses.length} of ${n} missed`);
 });
+
+test("the core file plus every area's question file rebuild the full index", () => {
+  const core = JSON.parse(fs.readFileSync(path.join(root, "data/careers-core.json"), "utf8"));
+  const { questions, qf, ...rest } = core, { questions: allQ, ...want } = I;
+  assert.deepEqual(rest, want);
+  const got = new Map();
+  qf.forEach(f => JSON.parse(fs.readFileSync(path.join(root, `data/careers-q/${f}.json`), "utf8")).forEach(q => got.set(q.id, q)));
+  assert.equal(got.size, allQ.length);
+  // each area's file must hold every question that can move one of its roles
+  const fileOf = f => new Set(JSON.parse(fs.readFileSync(path.join(root, `data/careers-q/${f}.json`), "utf8")).map(q => q.id));
+  const F = Object.fromEntries(qf.map(f => [f, fileOf(f)])), P = Object.fromEntries(I.profiles.map(p => [p.id, [p.f, ...(p.a || [])]]));
+  allQ.forEach(q => q.ch.forEach(c => Object.keys(c.e).forEach(id => (P[id] || []).forEach(f => assert.ok(F[f] && F[f].has(q.id), `${q.id} missing from ${f}`)))));
+});

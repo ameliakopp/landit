@@ -3588,6 +3588,7 @@ function shownParts(q,a){const ps=partsOf(q,a),out=[];for(const x of ps){out.pus
 function comboOk(q,a){return partsOf(q,a).every(x=>x.optional||hasAns(x,a[x.id]))}
 function hasAns(q,v){if(q.kind==="job")return v==="ok";if(q.kind==="url"&&!q.optional)return v==="none"||linkOk(v);if(q.kind==="file")return v==="none"||v==="ok"||(v==null&&!!(q.doc==="cover"?null:q.doc==="li"?(S.profile||{}).li:(S.profile||{}).resume));if(q.kind==="slider")return v!=null;if(q.kind==="pairs")return v&&q.pairs.every(p=>v[p[0]]);if(q.kind==="rate")return v&&q.tasks.every(t=>v[t]);if(Array.isArray(v))return v.length>0;return v!=null&&String(v).trim()!==""}
 function qNext(k){const d=S.draft[k],qs=QUIZ[k].qs;
+  if(k==="career"&&CDB&&!isTrack(d.a)){let b=null;try{b=spBase(d.a)}catch(e){}if(b&&!cqHas([b.field])){UI.cwait=1;render();cqLoad([b.field]).then(()=>{if(!UI.cwait)return;UI.cwait=0;qNext(k)},()=>{UI.cwait=0;render()});return}}
   if(k==="career"&&!isTrack(d.a)&&!cdbReady()){const iv=qs.findIndex(x=>x.id==="k_vs1");if(d.i<iv){let n=d.i+1;while(n<iv&&qs[n].when&&!qs[n].when(d.a))n++;
     if(n>=iv){UI.cwait=1;render();cdbLoad().then(()=>{if(!UI.cwait)return;UI.cwait=0;qNext(k)},()=>{render()});return}}}
   d.stack.push(d.i);let n=d.i+1;while(n<qs.length&&qs[n].when&&!qs[n].when(d.a))n++;const cs=qs[d.i].sec,ns=n<qs.length?qs[n].sec:null,left=new Set(qs.slice(n).filter(x=>!x.when||x.when(d.a)).map(x=>x.sec).filter(x=>DIMS.some(dd=>dd.n===x))).size;const qr=qs[d.i].react?qs[d.i].react(d.a):null,ms=cs&&ns&&cs!==ns&&DIMS.some(dd=>dd.n===cs)?`${cs} done. ${left?left+" to go.":"Last one."}`:null;d.react=qr&&ms?qr+" "+ms:(qr||ms);d.i=n;save();
@@ -4162,7 +4163,8 @@ const TRACK_IMG={med:"scrubs",law:"suits",fellow:"un",grad:"designteam"};
 function resultFig(main,extra,why){return `<section class="resfig"><figure class="rf-main"><img src="${isrc(main)}" alt="${esc(IMG[main])}"></figure>
   <div class="rf-txt"><p class="kick">Why this picture</p><p class="rf-why">${esc(IMG_WHY[main]||"")}</p>${why?`<p class="rf-you">${why}</p>`:""}</div></section>`}
 function scoreMeme(v){return v>=90?["partyhat","Almost there. One last push."]:v<25?["slump","Your job search right now. We’re about to fix that."]:v<50?["panic","Close, but not there yet. Here’s why."]:v<65?["clap","So close. Just a few things to fix."]:["stanley","Future you. Let’s make it real."]}
-function vQuiz(k){const Q=QUIZ[k];let d=S.draft[k];if(!d){startQuiz(k);d=S.draft[k]}if(d.i>=Q.qs.length)d.i=0;resumePrefill(k,d.a);if(Q.qs[d.i].id==="q_li"&&d.a.c_lilink==null&&(S.profile||{}).linkedinUrl)d.a.c_lilink=S.profile.linkedinUrl;
+function vQuiz(k){const Q=QUIZ[k];let d=S.draft[k];if(!d){startQuiz(k);d=S.draft[k]}if(d.i>=Q.qs.length)d.i=0;
+  if(k==="career"&&/^k_(sp\d|cp2)$/.test(Q.qs[d.i].id)&&(!CDB||!cqHas(cqState())))return specWait("Finding your matches");resumePrefill(k,d.a);if(Q.qs[d.i].id==="q_li"&&d.a.c_lilink==null&&(S.profile||{}).linkedinUrl)d.a.c_lilink=S.profile.linkedinUrl;
   if(Q.qs[d.i].kind==="checkpoint")return vCheckpoint(k,Q.qs[d.i],d.a);
   const q=Q.qs[d.i],a=d.a,vis=qVisible(k,a),idx=vis.indexOf(q),N=vis.length,ok=qOk(q,a),last=idx===N-1,V=x=>typeof x==="function"?x(a):x;
   const hint=q.kind==="combo"?(partsOf(q,a).length>1?`${partsOf(q,a).length} quick ones`:"Be honest"):q.kind==="many"?(q.max?`Pick up to ${q.max}`:"Pick all that apply"):q.kind==="one"?"Pick one":q.kind==="rate"?"Gut reaction":q.kind==="pairs"?"This or that":q.optional?"Optional":"In your own words";
@@ -4769,7 +4771,7 @@ async function helpSend(){const h=UI.help;h.msg=($("#help-msg").value||"").trim(
   h.busy=false;if(ok){h.sent=true;render();return}location.href="mailto:ameliamkopp@gmail.com?subject="+encodeURIComponent("Hirable feedback")+"&body="+encodeURIComponent(h.msg);h.sent=true;render()}
 
 /* ---------- render ---------- */
-function render(){try{render0();if(UI.refocus){const el=document.getElementById(UI.refocus);UI.refocus=null;if(el){el.focus();try{el.setSelectionRange(el.value.length,el.value.length)}catch(e){}}}}catch(e){console.error("Screen failed:",e);UI.loading=null;
+function render(){try{cqEnsure();render0();if(UI.refocus){const el=document.getElementById(UI.refocus);UI.refocus=null;if(el){el.focus();try{el.setSelectionRange(el.value.length,el.value.length)}catch(e){}}}}catch(e){console.error("Screen failed:",e);UI.loading=null;
   const app=document.getElementById("app");if(app)app.innerHTML=`<header class="top">${WORD}<span></span></header><main class="screen center"><div class="orb sm" aria-hidden="true"></div><h1 class="t1">Something went wrong.</h1><p class="t2">Your answers are saved. Let’s get you back.</p><div class="stack"><a class="btn" href="#home" onclick="setTimeout(()=>location.reload(),50)">Go home</a></div></main>`}}
 function render0(){const r=route();let html;
   if(UI.bridge)html=vBridge(UI.bridge);
@@ -5023,16 +5025,27 @@ function vDevCareers(){if(!DEV_ON)return shell(`<main class="screen"><h1>Dev mod
     ${Object.entries(groups).map(([g,L])=>`<h2>${esc(g.charAt(0).toUpperCase()+g.slice(1))}</h2><div class="dvc-grid">${L.map(card).join("")}</div>`).join("")}</main>`)}
 /* ---------- career intelligence: specialization match (data from data/careers-index.json, engine in career-engine.js) ---------- */
 let CDB=null,CDB_P=null,CDB_ERR=false;const CFILE={},CFILE_P={};
-function cdbLoad(){if(CDB)return Promise.resolve(CDB);return CDB_P||(CDB_P=fetch("data/careers-index.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(j=>{CDB=j;CDB_ERR=false;return j}).catch(e=>{CDB_P=null;CDB_ERR=true;throw e}))}
+/* load speed: a core file first (fields, roles, look-alikes), then only the questions for the user's area (data/careers-q/<field>.json) */
+let CQN=0;const CQ={},CQ_P={};
+function cdbLoad(){if(CDB)return Promise.resolve(CDB);return CDB_P||(CDB_P=fetch("data/careers-core.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(j=>{j.questions=j.questions||[];CDB=j;return cqLoad(typeof DEV_PREVIEW!=="undefined"&&DEV_PREVIEW?j.qf:cqState())}).then(()=>{CDB_ERR=false;return CDB}).catch(e=>{CDB=null;CDB_P=null;CDB_ERR=true;throw e}))}
+const cqHas=fs=>!CDB||fs.every(f=>CQ[f]||!(CDB.qf||[]).includes(f));
+function cqLoad(fs){if(!CDB)return cdbLoad();const L=[...new Set(fs)].filter(f=>!CQ[f]&&(CDB.qf||[]).includes(f));
+  return Promise.all(L.map(f=>CQ_P[f]||(CQ_P[f]=fetch(`data/careers-q/${encodeURIComponent(f)}.json`,{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(Q=>{const have=new Set(CDB.questions.map(q=>q.id));Q.forEach(q=>{if(!have.has(q.id))CDB.questions.push(q)});CQ[f]=1;CQN++}).catch(e=>{delete CQ_P[f];throw e})))).then(()=>CDB)}
+/* the areas this user's saved answers touch: their role questions have to be there to score them */
+function cqState(){const out=new Set(),qf=q=>{if(q&&q.includes("."))out.add(q.split(".")[0])};const sp=S.spec&&S.spec.st;
+  if(sp){(sp.asked||[]).forEach(qf);(sp.fields||[]).forEach(x=>out.add(x.id||x))}
+  const a=(S.draft.career||{}).a||{},c=S.answers.career||{};[a,c].forEach(x=>{for(let i=1;i<=8;i++)if(x["k_sp"+i])qf(String(x["k_sp"+i]))});
+  try{if(CDB&&CE()){const b=spBase(a);if(b)out.add(b.field)}}catch(e){}return [...out]}
+function cqEnsure(){if(!CDB||cqEnsure.p)return;const need=cqState();if(cqHas(need))return;cqEnsure.p=cqLoad(need).then(()=>{cqEnsure.p=null;render()},()=>{cqEnsure.p=null})}
 function cfileLoad(f){if(CFILE[f])return Promise.resolve(CFILE[f]);return CFILE_P[f]||(CFILE_P[f]=fetch(`data/careers/${encodeURIComponent(f)}.json`,{cache:"no-cache"}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(j=>CFILE[f]=j).catch(e=>{delete CFILE_P[f];throw e}))}
 const CE=()=>window.CareerEngine;
-function specWait(msg){if(!CDB_ERR)cdbLoad().then(render,render);return shell(`<main class="screen center">${CDB_ERR?`<h1>We couldn’t load the career data</h1><p class="kick">Check your connection and try again.</p><button class="btn" data-act="spretry">Try again</button>`:`<div class="orb busy"></div><span class="loadpill"><i></i>${esc(msg||"Loading careers")}</span>`}</main>`,{bare:false})}
+function specWait(msg){if(!CDB&&!CDB_ERR)cdbLoad().then(render,render);return shell(`<main class="screen center">${CDB_ERR?`<h1>We couldn’t load the career data</h1><p class="kick">Check your connection and try again.</p><button class="btn" data-act="spretry">Try again</button>`:`<div class="orb busy"></div><span class="loadpill"><i></i>${esc(msg||"Loading careers")}</span>`}</main>`,{bare:false})}
 function specFieldsFor(){const rc=S.results.career;return rc&&rc.top?rc.top.map(x=>({id:x.id,pct:x.pct})):[]}
 /* ---------- in-quiz this-or-that + best-fit role (career quiz screens k_vs1, k_vs2, k_sp1..7) ---------- */
 const CUTW=/^(and|then|so|from|which|while|using|often|usually|with|plus|write|keep|secure|plan|run|track|report|manage|build|help|make|work|find|decide|test|answer|set|pitch|design|create|edit|review|train|teach|coach|care|sell|negotiate|measure|analyze|study|turn|lead|handle|coordinate|organize|check|prepare|draft|file|support|monitor|respond|treat|fix|install|inspect|repair|explain|advise|research|recommend|raise|buy|launch|schedule|book|talk|meet|visit|travel|pick|get|give|take|tell|show|move|spend|bring|update|maintain|ship|grow|reach|close|prove|follow|lay|draw)\b/;
 function shortSum(s){let t=String(s||"").split(/(?<=[.!?])\s/)[0].replace(/[.!?]$/,"");const c=t.split(/[:;]\s/);if(c.length>1&&c[0].length>=30)t=c[0];
   if(t.length<=90)return t;let d=0;for(let i=0;i<t.length;i++){const ch=t[i];if(ch==="(")d++;else if(ch===")")d--;else if(d===0&&i>=40&&t.startsWith(", ",i)&&CUTW.test(t.slice(i+2)))return t.slice(0,i)}return t}
-const memo1=(fn,X=/^(vs1|vs2|k_sp\d)$/)=>{let k=null,v;return a=>{const key=JSON.stringify(a,(x,y)=>X.test(x)?undefined:y)+(CDB?1:0)+JSON.stringify((S.profile||{}).resumeText||"").length;if(key!==k){v=fn(a);k=key}return v}};
+const memo1=(fn,X=/^(vs1|vs2|k_sp\d)$/)=>{let k=null,v;return a=>{const key=JSON.stringify(a,(x,y)=>X.test(x)?undefined:y)+(CDB?1+":"+CQN:0)+JSON.stringify((S.profile||{}).resumeText||"").length;if(key!==k){v=fn(a);k=key}return v}};
 function cdbHave(){return cdbHave.s||(cdbHave.s=CDB?new Set(CDB.profiles.map(p=>p.f)):null)}
 function cdbReady(){if(CDB&&CE())return true;if(!CDB_ERR)cdbLoad().then(()=>{if(/^q-/.test(route()))render()},()=>{});return false}
 /* top fields from everything answered before the this-or-that pages */
@@ -5181,6 +5194,7 @@ function specCur(only){let sp=S.spec;if(!sp||!sp.st||(only&&sp.only!==only)||(!o
   const Q=new Set(CDB.questions.map(q=>q.id)),P=new Set(CDB.profiles.map(p=>p.id));if(sp.st.asked.some(q=>!Q.has(q)&&!(CE().isDynamic?CE().isDynamic(q):q===CE().SCREEN_ID))||sp.st.cands.some(c=>!P.has(c))){sp=specNew(sp.only)}return sp}
 const fTitle=f=>(CDB&&CDB.fields[f]&&CDB.fields[f].title)||((DIRS.find(d=>d.id===f)||{}).t)||f;
 function vSpec(only){if(!CE())return shell(`<main class="screen center"><h1>Something didn’t load</h1><p class="kick">Refresh the page to try again.</p></main>`);if(!CDB)return specWait();
+  {const need=only?[only]:specFieldsFor().map(x=>x.id);if(!cqHas(need)){cqLoad(need).then(render,()=>{});return specWait()}}
   if(!only&&!S.results.career)return go("home"),"";
   const sp=specCur(only),st=sp.st;
   if(!st.cands.length)return shell(`<main class="screen anim-in spx"><a class="txt sp-back" href="#r-career">← Back</a><h1>We’re still researching ${esc(only?fTitle(only).toLowerCase():"your top fields")}</h1><p class="kick">Specializations for ${esc(only?fTitle(only).toLowerCase():"these fields")} aren’t in our research database yet. Check back soon.</p></main>`);

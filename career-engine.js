@@ -80,7 +80,8 @@
 
   /* ---------- 2. start a session ---------- */
   const byId = index => index._by || (Object.defineProperty(index, "_by", { value: Object.fromEntries(index.profiles.map(p => [p.id, p])), enumerable: false }), index._by);
-  const qById = index => index._q || (Object.defineProperty(index, "_q", { value: Object.fromEntries(index.questions.map(q => [q.id, q])), enumerable: false }), index._q);
+  // rebuilt when more questions arrive (the app loads them one area at a time)
+  const qById = index => { let c = index._q; if (!c || c.n !== index.questions.length) { c = { n: index.questions.length, m: Object.fromEntries(index.questions.map(q => [q.id, q])) }; Object.defineProperty(index, "_q", { value: c, enumerable: false, configurable: true, writable: true }); } return c.m; };
   // Field screen: when more than one field is in play, one broad question lets the student say which field's
   // work sounds closest. It is built from the field titles, so it needs no research data of its own. Each
   // choice moves every profile in that field by the same amount, so it never reorders profiles inside a field.

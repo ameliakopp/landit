@@ -222,6 +222,16 @@ const index = {
 const body = JSON.stringify(index);
 index.v = crypto.createHash("sha1").update(body).digest("hex").slice(0, 10);
 fs.writeFileSync(P("data/careers-index.json"), JSON.stringify(index));
+// The app loads a core file first, then only the questions for the user's area (data/careers-q/<field>.json).
+// A field's file holds every question that can move one of its roles, so it works on its own.
+{
+  const pf = {}; index.profiles.forEach(p => { pf[p.id] = [p.f, ...(p.a || [])]; });
+  const qs = {}; index.questions.forEach(q => { const fs2 = new Set([q.f]); q.ch.forEach(c => Object.keys(c.e).forEach(id => (pf[id] || []).forEach(f => fs2.add(f)))); fs2.forEach(f => (qs[f] = qs[f] || []).push(q)); });
+  const dir = P("data/careers-q"); fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true });
+  Object.entries(qs).forEach(([f, L]) => fs.writeFileSync(path.join(dir, f + ".json"), JSON.stringify(L)));
+  const { questions, ...core } = index;
+  fs.writeFileSync(P("data/careers-core.json"), JSON.stringify({ ...core, questions: [], qf: Object.keys(qs).sort() }));
+}
 if (added.length) fs.writeFileSync(P("data/taxonomy/skills.json"), JSON.stringify(skillsDoc, null, 1) + "\n");
 
 /* ---------- research/TRACKER.md ---------- */

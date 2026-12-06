@@ -85,12 +85,13 @@ async function scan(pg) {
 async function run(type, width) {
   const tag = `${type} @${width}`;
   const pg = await browser.newPage({ viewport: { width, height: 900 } });
+  if (process.env.NET) pg.on("request", r => { if (/\/data\//.test(r.url())) console.log("NET", r.url().replace(/^.*\/data\//, "data/")); });
   const errs = [];
   pg.on("pageerror", e => errs.push(e.message));
   await pg.route("**/supabase.min.js", r => r.fulfill({ contentType: "text/javascript", body: SB_STUB }));
   await pg.route("**/sw.js", r => r.abort());
   // SLOW=1: the career data arrives late, like on a slow phone. The checkpoints must wait for it, not get skipped.
-  if (process.env.SLOW) await pg.route("**/data/careers-index.json", async r => { await new Promise(ok => setTimeout(ok, 6000)); r.continue(); });
+  if (process.env.SLOW) await pg.route("**/data/careers-{core.json,q/*}", async r => { await new Promise(ok => setTimeout(ok, 6000)); r.continue(); });
   await pg.goto(`http://localhost:${port}/#start`);
   await pg.locator(".stq-c").first().waitFor({ timeout: 8000 });
   if (width === 390 && type === "A") await pg.screenshot({ path: path.join(root, "tests/out/journey-start.png") });
