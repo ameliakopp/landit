@@ -2266,7 +2266,10 @@ main.trx .trx-next{display:grid;grid-template-columns:1fr;gap:14px}main.trx .trx
 .dvc-img figcaption{position:absolute;left:6px;bottom:6px;font-size:11px;background:rgba(0,0,0,.55);color:#fff;padding:2px 6px;border-radius:6px}
 .dvc-none{flex:1;display:grid;place-items:center;background:#f1f1f1;border-radius:9px;font-size:13px;opacity:.6}
 .dvc h3{margin:6px 0 0;font-size:15px}.dvc-sub{margin:0;font-size:12px;opacity:.65}.dvc-sk{margin:2px 0;font-size:12px}
-.dvc-go{margin-top:auto;font-size:13px;font-weight:600;padding-top:6px}
+.dvc-go{margin:auto 0 0;font-size:13px;font-weight:600;padding-top:6px}.dvc-go a{color:var(--blue)}
+.dvj{list-style:none;margin:0 0 14px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+.dvj a{display:flex;flex-direction:column;gap:3px;height:100%;padding:14px;border:1.5px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);text-decoration:none}
+.dvj a:hover{border-color:var(--ink)}.dvj span{font-size:12px;font-weight:700;color:var(--blue)}.dvj b{font-size:16px}.dvj small{font-size:13px;color:var(--mute);line-height:1.35}
 /* career intelligence: specialization match */
 .spx{gap:0}.spx .sp-back{align-self:flex-start;padding-left:0}
 .sp-sec{font-size:14px;color:var(--mute);margin:0 0 10px}
@@ -2362,6 +2365,12 @@ let S=(()=>{try{return normS(JSON.parse(localStorage.getItem(STORE)))}catch(e){}
    get a "Skip to results" button. Or use the URL directly:
      ?skipQuiz=true&quiz=arch&result=3      readiness sample 3
      ?skipQuiz=true&quiz=career&result=2    career sample 2
+   The journey (career quiz -> checkpoints -> hirable quiz -> report):
+     ?skipQuiz=true&quiz=career&result=2&cp=1#q-career        checkpoint 1 (field)
+     ?skipQuiz=true&quiz=career&result=2&cp=2#q-career        checkpoint 2 (role)
+     ?skipQuiz=true&quiz=career&result=2&handoff=1#q-arch     hirable quiz, right after the handoff
+     ?skipQuiz=true&quiz=career&result=2&ready=2#me           the report (career sample 2 + readiness sample 2)
+     add &field=data to any of these to put that field on top
    Preview data lives in memory only: nothing is saved to localStorage or
    the cloud. Leave the ?skipQuiz URL to get your real data back.
    ===================================================================== */
@@ -3374,13 +3383,18 @@ function qNext(k){const d=S.draft[k],qs=QUIZ[k].qs;d.stack.push(d.i);let n=d.i+1
 function qBack(k){const d=S.draft[k];if(!d.stack.length){const c=S.answers.career;if(k==="arch"&&d.a._from==="career"&&c&&!isTrack(c)){const a=JSON.parse(JSON.stringify(c)),qs=QUIZ.career.qs,vis=qVisible("career",a).map(q=>qs.indexOf(q)),i=vis.pop();S.draft.career={i,a,stack:vis,seen:{k_vs1:1,k_cp1:1,k_sp1:1,k_cp2:1}};save();go("q-career");return}go(S.profile?"me":"home");return}d.i=d.stack.pop();d.react=null;save();render();window.scrollTo(0,0)}
 function finishQuiz(k){const a=S.draft[k].a;S.answers[k]=a;{const p=S.profile||(S.profile={});if(isTrack(a)){p.track=a.c_track;p.sub=trackSub(a)}else if(!isTrack(a)&&k==="arch"){p.track=null;p.sub=null}}
   if(k==="arch"){const p=S.profile||(S.profile={});if(a.c_resfile==="none"){p.noResume=true}if(a.c_covfile==="none"){delete p.cover;delete p.coverText}if(p.name)p.first=p.name.split(" ")[0];p.done=true;const R=readiness(a);S.results.arch={score:R.score,stage:R.stage,dims:R.dims,at:new Date().toISOString().slice(0,10)};S.stepsDone={}}
-  else{const m=careerResult(flatPairs(a));S.results.career={top:m.map(x=>({id:x.d.id,pct:x.pct,loves:x.loves,likes:x.likes,rb:x.rb})),at:new Date().toISOString().slice(0,10)};
-    try{const st=CDB&&CE()?spFinal(a):null;if(st)S.spec={st,only:null,v:CDB.v,at:S.results.career.at,quiz:true,pick:a.k_role||null};else if(S.spec&&S.spec.quiz)S.spec=null}catch(e){console.warn(e)}
-    if(!isTrack(a)){const t=cpTop(a),rc=S.results.career;rc.pick=t?t.d.id:m[0].d.id;if(t){const f=rc.top.find(x=>x.id===t.d.id);if(f)f.pct=t.pct}
-      try{const D=cp2Data(a);if(D)rc.rolePct=rolePct(D.R,D.m,D.fp)}catch(e){}S.draft[k]={i:0,a:{},stack:[]};save();
+  else{careerDone(a);
+    if(!isTrack(a)){S.draft[k]={i:0,a:{},stack:[]};save();
       const d=handoffArch(S.results.career.pick),pr=specPick(),nm=pr&&d&&pr.p.f===d.id?pr.p.name.toLowerCase():d?fHead(d):"this role";
       bridge(`Now, how hirable are you for <b>${esc(nm)}</b>?`,"Same quiz, last part. We skip what we already know.",()=>go("q-arch"),3000,d?fimg(d.id):null);return}}
   UI.loadSteps=loadSteps(k,a);UI.said=saidQuotes(k,a);S.draft[k]={i:0,a:{},stack:[]};save();UI.loading=k;render();setTimeout(()=>{UI.loading=null;go("r-"+k)},Math.max(4,(UI.said||[]).length)*1500+900)}
+
+/* career quiz results: field matches, the role picked at the checkpoints, and the specialization state */
+function careerDone(a){const m=careerResult(flatPairs(a));S.results.career={top:m.map(x=>({id:x.d.id,pct:x.pct,loves:x.loves,likes:x.likes,rb:x.rb})),at:new Date().toISOString().slice(0,10)};
+  try{const st=CDB&&CE()?spFinal(a):null;if(st)S.spec={st,only:null,v:CDB.v,at:S.results.career.at,quiz:true,pick:a.k_role||null};else if(S.spec&&S.spec.quiz)S.spec=null}catch(e){console.warn(e)}
+  if(!isTrack(a)){const t=cpTop(a),rc=S.results.career;rc.pick=t?t.d.id:m[0].d.id;if(t){const f=rc.top.find(x=>x.id===t.d.id);if(f)f.pct=t.pct}
+    try{const D=cp2Data(a);if(D)rc.rolePct=rolePct(D.R,D.m,D.fp)}catch(e){}}
+  return m}
 
 /* ---------- resume analysis: strengths and gaps a recruiter would spot ---------- */
 /* action verbs: NYU Wasserman Resume Guide list + common strong verbs */
@@ -4671,12 +4685,35 @@ function devSkipQuiz(){if(!DEV_ON)return;
     if(k==="career"&&fid&&DIRS.some(d=>d.id===fid)){const has=t=>QT[t][2].includes(fid);
       a.rate1=Object.fromEntries(BROAD_TASKS.map(t=>[t,has(t)?"love":"no"]));a.rate2=Object.fromEntries(QTASKS.filter(t=>t[2].includes(fid)).map(t=>[t[0],"love"]));delete a.rate3;delete a.rate2_t}
     S.answers[k]=a;S.draft[k]={i:0,a:{},stack:[]};
+    if(k==="career"&&(DEV_Q.get("cp")||DEV_Q.get("ready")||DEV_Q.get("handoff"))){devJourney(a);return devBar(k,n)}
     if(k==="arch"){S.profile=JSON.parse(JSON.stringify(sm.profile));const R=readiness(a);S.results.arch={score:R.score,stage:R.stage,dims:R.dims,at:new Date().toISOString().slice(0,10)};S.stepsDone={}}
     else{const m=careerResult(flatPairs(a));S.results.career={top:m.map(x=>({id:x.d.id,pct:x.pct,loves:x.loves,likes:x.likes,rb:x.rb})),at:new Date().toISOString().slice(0,10)}}
     if(!location.hash)location.hash="r-"+k}}
-  const base=location.pathname,bar=document.createElement("div");bar.className="devbar";
-  bar.innerHTML=`<b>DEV</b> ${["arch","career"].map(q=>Object.entries(DEV_SAMPLES[q]).map(([i,x])=>`<a href="${base}?skipQuiz=true&quiz=${q}&result=${i}#r-${q}" class="${DEV_PREVIEW&&q===k&&i===n?"on":""}">${q==="arch"?"Ready":"Career"} ${i}: ${esc(x.label)}</a>`).join("")).join("")}<a href="${base}#dev-careers">All careers</a><a href="${base}?skipQuiz=true&quiz=arch&result=2&checkin=1#me">Check-in</a><a href="${base}#home">Real data</a><a href="${base}?devmode=off#home">Turn off</a>`;
+  devBar(k,n)}
+/* DEV: links to every stop of the journey, for a career sample (n) and an optional field on top */
+function devLinks(n,field){const b=location.pathname+"?skipQuiz=true&quiz=career&result="+(n||"2")+(field?"&field="+encodeURIComponent(field):"");
+  return {cp1:b+"&cp=1#q-career",cp2:b+"&cp=2#q-career",hq:b+"&handoff=1#q-arch",rep:b+"&ready=2#me"}}
+function devBar(k,n){const base=location.pathname,bar=document.createElement("div"),Q=x=>DEV_Q.get(x),f=Q("field"),cur=DEV_PREVIEW&&k==="career"?n:"2",L=devLinks(cur,f),
+    mode=!DEV_PREVIEW?"":k==="arch"?"score"+n:Q("cp")?"cp"+Q("cp"):Q("handoff")?"hq":Q("ready")?"rep"+n:"",on=x=>mode===x?' class="on"':"";bar.className="devbar";
+  bar.innerHTML=`<b>DEV</b><a href="${base}#dev-careers">Journey</a><a href="${L.cp1}"${on("cp1")}>Checkpoint 1</a><a href="${L.cp2}"${on("cp2")}>Checkpoint 2</a><a href="${L.hq}"${on("hq")}>Hirable quiz</a>
+    ${Object.entries(DEV_SAMPLES.arch).map(([i,x])=>`<a href="${base}?skipQuiz=true&quiz=arch&result=${i}#r-arch"${on("score"+i)}>Score ${i}: ${esc(x.label)}</a>`).join("")}
+    ${Object.entries(DEV_SAMPLES.career).map(([i,x])=>`<a href="${devLinks(i,f).rep}"${on("rep"+i)}>Report ${i}: ${esc(x.label)}</a>`).join("")}
+    <a href="${base}?skipQuiz=true&quiz=arch&result=2&checkin=1#me">Check-in</a><a href="${base}#home">Real data</a><a href="${base}?devmode=off#home">Turn off</a>`;
   document.body.appendChild(bar);document.body.classList.add("has-devbar")}
+/* DEV: tap through the this-or-that and role questions with the first choice */
+function devCareerFill(a){const P=vsPairs(a),F0=vsFields(a)[0],pf=id=>(CDB.profiles.find(p=>p.id===id)||{}).f;a.vs1={};a.vs2={};
+  P.forEach((p,i)=>{(i<3?a.vs1:a.vs2)[p[0]]=pf(p[3])===F0&&pf(p[1])!==F0?p[3]:p[1]});
+  for(let i=1;i<=7;i++){const o=spOpts(a,i);if(!o.length)break;a["k_sp"+i]=o[0].v}return a}
+/* DEV: open a stop of the new journey with a career sample: cp=1|2 a checkpoint, handoff=1 the hirable quiz, ready=N the report */
+function devJourney(a){const Q=x=>DEV_Q.get(x),qs=QUIZ.career.qs,seen=Object.fromEntries(qs.filter(q=>q.intro).map(q=>[q.id,1]));
+  const at=id=>{const i=qs.findIndex(q=>q.id===id),vis=qVisible("career",a).map(q=>qs.indexOf(q)).filter(j=>j<i);S.draft.career={i,a,stack:vis,seen}};
+  const done=()=>{careerDone(a);S.answers.career=a;handoffArch(S.results.career.pick)};
+  const rep=()=>{done();const sa=DEV_SAMPLES.arch[Q("ready")]||DEV_SAMPLES.arch[2],h=S.draft.arch.a,b=Object.assign(JSON.parse(JSON.stringify(sa.answers)),{_from:"career",c_mode:"type",c_line:h.c_line});
+    S.profile=Object.assign(JSON.parse(JSON.stringify(sa.profile)),{target:S.results.career.pick});S.draft.arch={i:0,a:{},stack:[]};S.answers.arch=b;const R=readiness(b);S.results.arch={score:R.score,stage:R.stage,dims:R.dims,at:new Date().toISOString().slice(0,10)};S.stepsDone={}};
+  const go1=Q("cp")==="1"?()=>at("k_cp1"):Q("cp")==="2"?()=>{devCareerFill(a);at("k_cp2")}:Q("handoff")?()=>{devCareerFill(a);done()}:()=>{devCareerFill(a);rep()};
+  cdbLoad().then(()=>{go1();render()},()=>{});/* first in line, so the answers are filled before any other render */
+  if(Q("cp"))at(Q("cp")==="2"?"k_cp2":"k_cp1");else if(Q("ready"))rep();
+  if(!location.hash)location.hash=Q("cp")?"q-career":Q("handoff")?"q-arch":"me"}
 
 /* DEV ONLY: every career field on one page, with both photos and a link to its result page */
 function vDevCareers(){if(!DEV_ON)return shell(`<main class="screen"><h1>Dev mode is off</h1><p>Open <code>?devmode=on</code> on this site to turn it on for your browser.</p></main>`);
@@ -4687,9 +4724,15 @@ function vDevCareers(){if(!DEV_ON)return shell(`<main class="screen"><h1>Dev mod
       <h3>${esc(d.t)}</h3><p class="dvc-sub">${esc(d.id)} · ${esc(d.role)}</p>
       <p class="dvc-sub">${PAY_L[PAY_BAND[d.id]??1]} · hours ${HOURS[d.id]||1}/3${FIELD_EXP[d.id]?" · "+FIELD_EXP[d.id]:""}</p>
       <p class="dvc-sk">${(FIELD_SKILLS[d.id]||[]).map(esc).join(", ")}</p>
-      <a class="dvc-go" href="${base}?skipQuiz=true&quiz=career&field=${d.id}#r-career">Open result page →</a></article>`};
-  return shell(`<main class="screen devc"><h1>All careers <span class="dvc-n">${DIRS.length}</span></h1>
-    <p class="dvc-sub">Each card shows the photo women and men see. "Open result page" previews that field as someone's top match (nothing is saved).</p>
+      <p class="dvc-go">${(L=>`<a href="${L.cp1}">Checkpoint 1</a> · <a href="${L.cp2}">Checkpoint 2</a> · <a href="${L.rep}">Report</a>`)(devLinks("2",d.id))}</p></article>`};
+  const L=devLinks("2"),J=[["Career quiz","Gut check, then what you like",base+"#start"],["Checkpoint 1","“You’re built for…” the field",L.cp1],["Checkpoint 2","Your strongest role",L.cp2],
+    ["Hirable quiz","Picks up right after the handoff",L.hq],["Score","Your guess vs. your real score",base+"?skipQuiz=true&quiz=arch&result=2#r-arch"],["Report","4 areas + plan, then tabs",L.rep]];
+  return shell(`<main class="screen devc"><h1>Dev</h1>
+    <p class="dvc-sub">Previews use sample answers and save nothing. Leave the preview link to get your real data back.</p>
+    <h2>The journey</h2><ol class="dvj">${J.map(([t,d,u],i)=>`<li><a href="${u}"><span>${i+1}</span><b>${t}</b><small>${d}</small></a></li>`).join("")}</ol>
+    <p class="dvc-sub">Reports for each career sample: ${Object.entries(DEV_SAMPLES.career).map(([i,x])=>`<a href="${devLinks(i).rep}">${esc(x.label)}</a>`).join(" · ")}. Each card below opens the journey with that field on top.</p>
+    <h2>All careers <span class="dvc-n">${DIRS.length}</span></h2>
+    <p class="dvc-sub">Each card shows the photo women and men see.</p>
     ${Object.entries(groups).map(([g,L])=>`<h2>${esc(g.charAt(0).toUpperCase()+g.slice(1))}</h2><div class="dvc-grid">${L.map(card).join("")}</div>`).join("")}</main>`)}
 /* ---------- career intelligence: specialization match (data from data/careers-index.json, engine in career-engine.js) ---------- */
 let CDB=null,CDB_P=null,CDB_ERR=false;const CFILE={},CFILE_P={};
@@ -4751,7 +4794,7 @@ function cpView(q,a){
   return {kick:"Your role match",pct:rolePct(R,m,fp),h:`We think <b>${esc(m.p.name.toLowerCase())}</b> is your strongest match.`,long:true,terms:roleTerms(m.p),img:isrc(k2),alt:IMG[gimg(k2)],
     yes:"Yep. Now, am I hirable?",altQ:"Which sounds more like you?",key:"k_role",alts:R.ranked.filter(x=>x!==m).slice(0,3).map(x=>({v:x.id,l:x.p.name,pct:rolePct(R,x,fp)}))}}
 function jSteps(n){const L=["Your field","Your role","How hirable"];return `<ol class="jsteps" aria-label="Your progress">${L.map((t,i)=>`<li class="${i+1<n?"d":i+1===n?"on":""}">${t}</li>`).join("")}</ol>`}
-function vCheckpoint(k,q,a){const V=cpView(q,a);if(!V){setTimeout(()=>qNext(k),0);return shell(`<main class="screen center"></main>`)}const open=UI.cpAlt===q.id;
+function vCheckpoint(k,q,a){const V=cpView(q,a);if(!V&&!CDB&&!CDB_ERR)return specWait("Narrowing it down");if(!V){setTimeout(()=>qNext(k),0);return shell(`<main class="screen center"></main>`)}const open=UI.cpAlt===q.id;
   return shell(`<main class="screen anim-in crs cpx" data-q="${q.id}">
     ${jSteps(q.cp)}
     <section class="crs-hero cp-hero">
