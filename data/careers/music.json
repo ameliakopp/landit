@@ -5,7 +5,7 @@
  "family": "Media & entertainment",
  "is_new_family": false,
  "researched_at": "2026-12-06",
- "researcher_notes": "Split by who pays you and what you are judged on. Label side: A&R (signing and shaping artists), label marketing/product management (release campaigns; digital/DSP marketing, social and creator marketing coordinators are the same job and folded in as alternative titles), and streaming data and insights (analysts who serve A&R and marketing; kept separate because the day-to-day is SQL and dashboards, and labels post dedicated data roles). Artist side: artist management (paid by commission from the artist). Live side: booking agents at talent agencies (sell shows; 'Talent Agency Assistant' is the entry seat) and concert promotion/talent buying (buy shows and carry the money risk); these are opposite sides of the same deal so they stay separate. Rights side: publishing, sync and royalties merged into one profile because coordinators commonly cover sync and publishing together in postings. Not split out: tour management and show production (covered by events.event_production and events.venue_events, linked in cluster c2), radio promotion and music PR (small, overlapping with label marketing and comms), music supervision (film/TV side; mentioned as a path from sync), and recording/producing (creative craft, not this business-side field). Pay: BLS has no music-specific codes. SOC 13-1011 (median $84,900, OEWS May 2023; newer releases not found by search) anchors agents and managers; SOC 27-2012 ($90,360 May 2025, +4% 2025-2035 in the current OOH edition) is the app's mapped code and only a broad proxy for A&R. Specialty ranges come from 2026 job postings (Sony, UMG, WMG, CAA, Live Nation, Downtown) and salary sites returned by search. No BLS projection was found for 13-1011, so most projections are null.",
+ "researcher_notes": "Split by who pays you and what you are judged on. Label side: A&R (signing and shaping artists), label marketing/product management (release campaigns; digital/DSP marketing, social and creator marketing coordinators are the same job and folded in as alternative titles), and streaming data and insights (analysts who serve A&R and marketing; kept separate because the day-to-day is SQL and dashboards, and labels post dedicated data roles). Artist side: artist management (paid by commission from the artist). Live side: booking agents at talent agencies (sell shows; 'Talent Agency Assistant' is the entry seat) and concert promotion/talent buying (buy shows and carry the money risk); these are opposite sides of the same deal so they stay separate. Rights side: publishing, sync and royalties merged into one profile because coordinators commonly cover sync and publishing together in postings. Not split out: tour management and show production (covered by events.event_production and events.venue_events, linked in cluster c2), radio promotion and music PR (small, overlapping with label marketing and comms), music supervision (film/TV side; mentioned as a path from sync), and recording/producing (creative craft, not this business-side field). Pay: BLS has no music-specific codes. SOC 13-1011 (median $84,900, OEWS May 2023; newer releases not found by search) anchors agents and managers; SOC 27-2012 ($90,360 May 2025, +4% 2025-2035 in the current OOH edition) is the app's mapped code and only a broad proxy for A&R. Specialty ranges come from 2026 job postings (Sony, UMG, WMG, CAA, Live Nation, Downtown) and salary sites returned by search. No BLS projection was found for 13-1011, so most projections are null. Audio engineering (studio recording and mixing plus live sound) was added under media.music as the technical sound role; it is distinct from journal.broadcast_audio, which is news and podcast production. Pay uses SOC 27-4014 (wage earners only), so freelance income is not captured.",
  "specializations": [
   {
    "id": "music.a_and_r",
@@ -2609,6 +2609,423 @@
     }
    ],
    "researched_at": "2026-12-06"
+  },
+  {
+   "id": "music.audio_engineering",
+   "name": "Audio engineering (recording, mixing and live sound)",
+   "parent_field": "music",
+   "function": "media.music",
+   "industry_ids": [
+    "media_ent",
+    "hospitality"
+   ],
+   "subcategory": "Recording studios, live concerts and touring, theater and event audio",
+   "status": "established",
+   "summary": "You run the sound: setting up microphones and the mixing desk, recording and mixing songs in a studio, or making a concert or Broadway show sound right for the crowd every night.",
+   "titles": {
+    "entry": [
+     "Studio Assistant Engineer",
+     "Audio Technician (A2)",
+     "Recording Studio Intern"
+    ],
+    "common": [
+     "Audio Engineer",
+     "Recording Engineer",
+     "Live Sound Engineer",
+     "Mix Engineer"
+    ],
+    "alternative": [
+     "FOH Engineer (front of house)",
+     "Monitor Engineer",
+     "A1 / Head Audio",
+     "Sound Engineering Technician",
+     "Mastering Engineer",
+     "Music Producer/Engineer"
+    ]
+   },
+   "industries": [
+    "Recording studios",
+    "Concert touring and live production companies",
+    "Theater and Broadway tours",
+    "Event and AV rental companies",
+    "Houses of worship and venues"
+   ],
+   "employers": [
+    "Wicked (North American tour)",
+    "Alvin Ailey American Dance Theater",
+    "Rent For Event",
+    "The Great Gatsby national tour",
+    "Asolo Repertory Theatre"
+   ],
+   "seniority": [
+    {
+     "level": "intern",
+     "title": "Studio Intern / Runner",
+     "years": "0"
+    },
+    {
+     "level": "entry",
+     "title": "Assistant Engineer / A2 / Audio Tech",
+     "years": "0-3"
+    },
+    {
+     "level": "mid",
+     "title": "Recording or Mix Engineer / A1 / FOH Engineer",
+     "years": "3-8"
+    },
+    {
+     "level": "senior",
+     "title": "Head Audio / Senior Mix Engineer / Production Sound Designer",
+     "years": "8+"
+    },
+    {
+     "level": "executive",
+     "title": "Studio owner / Audio department head",
+     "years": "10+"
+    }
+   ],
+   "progression": "Studio intern or local stagehand -> assistant engineer (studio) or A2 (live) -> engineer / A1 / FOH mixer -> head of audio, sought-after mix engineer, or studio owner; many end up freelance",
+   "related": [
+    "journal.broadcast_audio",
+    "film.post_supervision",
+    "film.camera_lighting",
+    "events.event_production",
+    "music.a_and_r"
+   ],
+   "education": {
+    "typical": "No single required degree: an audio production, music technology or recording arts program (associate's or bachelor's) is common, but studios and crews hire on skill, references and hours behind the desk. BLS says requirements range from a high school diploma to a college degree.",
+    "certifications": [
+     "Avid Pro Tools certification (optional)",
+     "Dante (audio networking) certification (live sound, optional)",
+     "IATSE union membership for many theater and touring jobs"
+    ],
+    "pathways": [
+     "Studio internship (making coffee, setting up mics, then assisting sessions)",
+     "Local stagehand or AV rental company work, then A2 on tours",
+     "Running sound at campus venues, churches or bars",
+     "Recording and mixing local bands to build a portfolio"
+    ]
+   },
+   "new_grad_access": "medium",
+   "work": {
+    "description": "In a studio, an audio engineer sets up and places microphones, routes signals through the console into Pro Tools, records takes while the artist and producer work, edits and comps the best parts, then balances dozens of tracks into a finished mix. In live sound, the A1 or front-of-house engineer mixes the show for the audience from a desk in the crowd, the monitor engineer gives performers what they need in their in-ear mixes, and the A2 sets up stage microphones, wireless packs and cables and fixes problems mid-show. Assistants and A2s do most of the physical setup, cabling and troubleshooting; mixers make the creative calls. Work is often freelance or per-tour, with long nights and travel.",
+    "responsibilities": [
+     "Set up, place and test microphones, wireless systems, speakers and consoles",
+     "Record sessions in a DAW, keep track of takes and edit performances",
+     "Mix multitrack recordings or live shows so every part is heard clearly",
+     "Troubleshoot hum, feedback, dropouts and failed gear under time pressure",
+     "Maintain gear and keep patch lists, input lists and session files organized"
+    ],
+    "day_to_day": [
+     "Mic a drum kit with ten microphones and check each one for phase before the band arrives",
+     "Run Pro Tools during a vocal session and comp the best lines from eight takes",
+     "Load a touring sound system into an arena at 8 a.m. and run cables to 48 stage inputs",
+     "Fit a lead actor's wireless mic, tape it into their wig and swap the battery at intermission",
+     "Mix front of house for a two-hour concert, riding the vocal level every song",
+     "Chase a buzzing guitar amp to a bad cable five minutes before doors open"
+    ],
+    "weekly": [
+     "Multiple sessions or shows",
+     "Gear maintenance and repair",
+     "Load-ins and load-outs (live)",
+     "Revisions requested by artists or producers"
+    ],
+    "projects": [
+     "Recording and mixing an EP",
+     "A national theater tour",
+     "A festival stage",
+     "A live album recording",
+     "Installing a venue's sound system"
+    ],
+    "problems_solved": [
+     "Why does this sound muddy and how do I fix it?",
+     "How do we make every seat hear the vocals clearly?",
+     "What broke in the signal chain and how fast can I fix it?"
+    ],
+    "stakeholders": [
+     "Artists and performers",
+     "Producers",
+     "Production and tour managers",
+     "Stage crew and lighting techs",
+     "Venue staff"
+    ],
+    "collaboration": "Studio work is a small room with the artist and producer; live work is part of a crew (audio, lighting, video, stage) under a production manager, with tight teamwork at load-in and showtime.",
+    "environment": "Studios (dark rooms, long sessions) or venues and tours (physical load-ins, travel, nights and weekends); much of the work is freelance or per-contract, with union contracts on Broadway and many tours.",
+    "tools": [
+     "Avid Pro Tools",
+     "Logic Pro or Ableton Live",
+     "Analog and digital consoles (SSL, DiGiCo, Yamaha, Avid S6L)",
+     "Microphones (Shure, Neumann, DPA)",
+     "Wireless mic and in-ear systems",
+     "Smaart for system tuning",
+     "Dante audio networking",
+     "Plug-ins (Waves, FabFilter, UAD)"
+    ],
+    "kpis": [
+     "Sessions or shows completed without technical failure",
+     "Artist and client rebookings",
+     "Mix approvals and revision rounds",
+     "On-time load-in and changeover"
+    ],
+    "strategic_vs_exec": "Mostly execution with creative judgment: assistants and A2s set up and troubleshoot; engineers and A1s make the sound decisions. Senior people design systems and choose gear, crew and approach for a tour or album.",
+    "entry_vs_senior": "Assistants and A2s run cables, set mics, keep session notes and fix problems; senior mix engineers and heads of audio own the sound, deal directly with artists and producers, and hire the crew."
+   },
+   "skills": [
+    {
+     "id": "audio_production",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Record, edit and mix audio in Pro Tools; mic placement, gain staging, EQ and compression"
+    },
+    {
+     "id": "diagnostics",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Trace a hum, dropout or dead channel through the signal chain fast"
+    },
+    {
+     "id": "electronics",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Understand signal flow, cables, connectors and how to repair them"
+    },
+    {
+     "id": "active_listening",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Hear what is wrong in a mix and what the artist means by 'warmer'"
+    },
+    {
+     "id": "composure_under_pressure",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Fix a failed wireless mic during a live show without panicking"
+    },
+    {
+     "id": "physical_stamina",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Lift and run cable, cases and speakers during long load-ins"
+    },
+    {
+     "id": "teamwork",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Coordinate with stage, lighting and production crews"
+    },
+    {
+     "id": "attention_to_detail",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Keep input lists, patch sheets and session files exact"
+    },
+    {
+     "id": "relationship_building",
+     "importance": 2,
+     "essential": false,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Earn rebookings from artists, producers and tour managers"
+    },
+    {
+     "id": "entertainment_business",
+     "importance": 1,
+     "essential": false,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Understand freelance rates, union contracts and how studios and tours are budgeted"
+    }
+   ],
+   "differentiating_skills": [
+    "audio_production",
+    "electronics",
+    "diagnostics"
+   ],
+   "motivations": {
+    "primary": [
+     "mastery",
+     "creativity",
+     "tangible"
+    ],
+    "secondary": [
+     "adventure",
+     "variety"
+    ],
+    "why_rewarding": "You hear the result right away: a song you mixed on a playlist, or a room of thousands reacting to a show you made sound great.",
+    "drawn_to": "Music lovers who like gear and technical problem-solving, have a good ear, and are happy working nights behind the scenes.",
+    "not_for": "People who need regular hours, steady pay from day one, or who dislike physical work, travel and long nights."
+   },
+   "dims": {
+    "collab": 1,
+    "structure": 0,
+    "mode": 0,
+    "level": 1,
+    "pace": 1,
+    "variability": 1,
+    "audience": -1,
+    "autonomy": 0,
+    "breadth": -1,
+    "horizon": 1,
+    "stability": 1,
+    "competition": 0,
+    "schedule": -1,
+    "location": -2,
+    "physical": 2
+   },
+   "experience": {
+    "stressors": [
+     "Live shows with no second take",
+     "Long nights and tour travel",
+     "Uneven freelance income"
+    ],
+    "frustrations": [
+     "Low pay at the start (unpaid or cheap internships)",
+     "Little credit when everything works",
+     "Gear failures you did not cause"
+    ],
+    "burnout_risk": "high",
+    "hours": "Irregular: studio sessions run 10-14 hours; tours mean 6-day weeks, early load-ins and late load-outs",
+    "work_life": "Hard on routines and relationships while touring; studio and venue staff jobs are steadier.",
+    "loves": [
+     "Working with music every day",
+     "Hands-on technical problem solving",
+     "Crew camaraderie"
+    ],
+    "dislikes": [
+     "Nights and weekends",
+     "Physical strain",
+     "Gig-to-gig instability"
+    ]
+   },
+   "pay": {
+    "region": "US",
+    "currency": "USD",
+    "entry": {
+     "low": 37000,
+     "high": 50000
+    },
+    "mid": {
+     "low": 59000,
+     "high": 90000
+    },
+    "senior": {
+     "low": null,
+     "high": null
+    },
+    "median": 73130,
+    "median_basis": "O*NET, BLS 2025 wage data for SOC 27-4014 Sound engineering technicians (this exact occupation, wage-and-salary workers only; freelancers not included). The May 2023 BLS OEWS median was $59,430.",
+    "confidence": "estimated",
+    "source_ids": [
+     "au2",
+     "au3",
+     "au6",
+     "au7",
+     "au8"
+    ],
+    "structure": "Salary or hourly at venues and studios; freelance day rates for sessions; weekly union rates plus overtime and per diem on tours (e.g., A2 on a Broadway tour $2,400/week plus overtime; head audio on another tour from $1,600/week; a dance company touring engineer $1,650/week).",
+    "variability": "high",
+    "factors": [
+     "Freelance vs. staff",
+     "Union (IATSE) vs. non-union",
+     "Studio vs. touring",
+     "Reputation and credits",
+     "Metro (Los Angeles, Nashville, New York)"
+    ],
+    "geography": "Studio work clusters in Los Angeles, Nashville and New York; touring pay follows the tour contract wherever it goes; small-market venue jobs pay much less.",
+    "notes": "Entry band is estimated: the low end is the BLS 10th percentile for 27-4014 ($37,570 in O*NET's 2025 data); Careers in Music puts assistant engineers at about $46K-$90K (average $61,600), which seems high for true beginners. Mid band spans the BLS May 2023 median ($59,430) to the top of the Careers in Music assistant range. Weekly touring rates are real postings but only cover the weeks a tour runs. Studio interns are often unpaid. No sourced senior band."
+   },
+   "outlook": {
+    "demand": "stable",
+    "projection": {
+     "pct": 1,
+     "period": "2024-2034",
+     "basis": "BLS OOH, Broadcast, sound, and video technicians (combined group; no sound-engineer-only projection)",
+     "source_id": "au1"
+    },
+    "trends": [
+     "Home studios and cheap software shrinking traditional studio jobs",
+     "Live music and touring strong, keeping demand for live sound crews",
+     "Immersive audio (Dolby Atmos) mixing for music and streaming"
+    ],
+    "emerging": [
+     "Immersive / spatial audio mixing"
+    ],
+    "ai_exposure": "medium",
+    "ai_notes": "AI tools now clean up noise, separate stems and suggest mix and mastering settings, which cuts some editing and budget-mastering work. Live sound, mic placement and the artist relationship stay hands-on.",
+    "stability": "Low to medium: much of the work is freelance or per tour; venue, theater and broadcast staff jobs are steadier.",
+    "advancement": "Grows by reputation and credits rather than a formal ladder: assistant to engineer to sought-after mixer or head of audio.",
+    "future_specializations": [
+     "Dolby Atmos mixing",
+     "Audio networking and system engineering"
+    ]
+   },
+   "confidence": 0.6,
+   "missing": [
+    "pay.senior"
+   ],
+   "claims": [
+    {
+     "text": "BLS May 2023 median for sound engineering technicians was $59,430",
+     "source_id": "au2",
+     "kind": "verified"
+    },
+    {
+     "text": "O*NET, using BLS 2025 wage data, lists a $73,130 median for sound engineering technicians, with the 10th percentile at $37,570",
+     "source_id": "au3",
+     "kind": "verified"
+    },
+    {
+     "text": "BLS projects broadcast, sound and video technicians to grow 1% from 2024 to 2034 and says education ranges from a high school diploma to a college degree",
+     "source_id": "au1",
+     "kind": "verified"
+    },
+    {
+     "text": "The Wicked North American tour posted an A2 role at $2,400 per week plus overtime under the IATSE Pink Contract, requiring IATSE membership",
+     "source_id": "au7",
+     "kind": "verified"
+    },
+    {
+     "text": "Alvin Ailey posted a yellow-card IATSE touring sound engineer role at $1,650 per week",
+     "source_id": "au8",
+     "kind": "verified"
+    },
+    {
+     "text": "Careers in Music says audio professionals generally begin as studio interns and lists assistant engineer pay around $46K-$90K",
+     "source_id": "au6",
+     "kind": "common_pattern"
+    },
+    {
+     "text": "Berklee describes the studio assistant engineer as a common entry point into the record industry",
+     "source_id": "au4",
+     "kind": "common_pattern"
+    },
+    {
+     "text": "With experience many studio sound engineers go freelance, move into production or open their own studios (UK careers service; same pattern in the US)",
+     "source_id": "au11",
+     "kind": "common_pattern"
+    },
+    {
+     "text": "Dims reflect hands-on, in-person, irregular-hour work in studios and on tours",
+     "kind": "inference"
+    }
+   ],
+   "researched_at": "2026-12-06"
   }
  ],
  "clusters": [
@@ -2847,6 +3264,115 @@
      "pattern": "Picks the TV placement (q3b), contracts and splits (q4d) and the catalog pitch (q6a)"
     }
    ]
+  },
+  {
+   "id": "music.c4",
+   "name": "Making the sound vs. making the show or the news: audio engineer, broadcast producer, live event producer",
+   "members": [
+    "music.audio_engineering",
+    "journal.broadcast_audio",
+    "events.event_production",
+    "music.talent_buying"
+   ],
+   "common": "All work on shows, recordings or broadcasts and live by tight show times; 'audio' or 'sound' appears in many of their job posts.",
+   "differences": [
+    {
+     "id": "music.audio_engineering",
+     "distinct": "Runs the actual sound: mics, mixing desk and recording software, in a studio or at live shows",
+     "responsibilities": "Set up, record, mix, troubleshoot gear",
+     "skills": [
+      "audio_production",
+      "electronics"
+     ],
+     "motivations": [
+      "mastery",
+      "tangible"
+     ],
+     "preferences": "Hands-on, technical, nights and touring"
+    },
+    {
+     "id": "journal.broadcast_audio",
+     "distinct": "Produces news shows and podcasts: picks stories, writes scripts and books guests; editing audio is a tool, not the job",
+     "responsibilities": "Story selection, scripts, booking, editing to time",
+     "skills": [
+      "news_judgment",
+      "writing"
+     ],
+     "motivations": [
+      "curiosity"
+     ],
+     "preferences": "Newsroom deadlines, writing-heavy"
+    },
+    {
+     "id": "events.event_production",
+     "distinct": "Plans and runs the whole event: vendors, schedule, crew and budget; hires the sound team",
+     "responsibilities": "Run of show, vendors, logistics",
+     "skills": [
+      "event_planning",
+      "logistics"
+     ],
+     "motivations": [
+      "achievement"
+     ],
+     "preferences": "More coordination than technical work"
+    },
+    {
+     "id": "music.talent_buying",
+     "distinct": "Books which artists play a venue and at what price; the business side of the show",
+     "responsibilities": "Offers, pricing, show P&L",
+     "skills": [
+      "negotiation",
+      "entertainment_business"
+     ],
+     "motivations": [
+      "money",
+      "competition"
+     ],
+     "preferences": "Deal-making, phone-heavy"
+    }
+   ],
+   "question_ids": [
+    "music.q7"
+   ],
+   "fit_patterns": [
+    {
+     "id": "music.audio_engineering",
+     "pattern": "Picks being behind the mixing desk or fixing the gear"
+    },
+    {
+     "id": "journal.broadcast_audio",
+     "pattern": "Picks choosing stories and writing the script"
+    },
+    {
+     "id": "events.event_production",
+     "pattern": "Picks running the schedule and vendors"
+    },
+    {
+     "id": "music.talent_buying",
+     "pattern": "Picks booking the act and setting ticket prices"
+    }
+   ]
+  },
+  {
+   "id": "music.lx1",
+   "name": "Audio engineer vs. podcast / radio producer",
+   "kind": "lookalike",
+   "members": [
+    "music.audio_engineering",
+    "journal.broadcast_audio"
+   ],
+   "common": "Both spend hours editing audio and work toward hard air or show times.",
+   "differences": [
+    {
+     "id": "music.audio_engineering",
+     "distinct": "Technical sound craft: mic placement, mixing, recording gear and live sound for music and shows."
+    },
+    {
+     "id": "journal.broadcast_audio",
+     "distinct": "Journalism: choosing stories, writing scripts and booking guests for news, radio and podcasts."
+    }
+   ],
+   "question_ids": []
   }
  ],
  "questions": [
@@ -3086,6 +3612,17 @@
      "motivations": [
       "data"
      ]
+    },
+    {
+     "id": "f",
+     "label": "A song I recorded and mixed is all over the radio, and my name is in the credits",
+     "effects": {
+      "music.audio_engineering": 3,
+      "music.data_insights": -1
+     },
+     "motivations": [
+      "mastery"
+     ]
     }
    ],
    "differentiates": [
@@ -3093,7 +3630,8 @@
     "music.publishing_sync",
     "music.label_marketing",
     "music.talent_buying",
-    "music.data_insights"
+    "music.data_insights",
+    "music.audio_engineering"
    ],
    "dimensions": [
     "horizon",
@@ -3184,6 +3722,20 @@
      "motivations": [
       "helping"
      ]
+    },
+    {
+     "id": "f",
+     "label": "Long studio days at the mixing desk recording and mixing other people's songs",
+     "effects": {
+      "music.audio_engineering": 3,
+      "music.booking_agent": -1
+     },
+     "dims": {
+      "physical": 1
+     },
+     "motivations": [
+      "mastery"
+     ]
     }
    ],
    "differentiates": [
@@ -3192,7 +3744,8 @@
     "music.booking_agent",
     "music.data_insights",
     "music.publishing_sync",
-    "music.artist_management"
+    "music.artist_management",
+    "music.audio_engineering"
    ],
    "dimensions": [
     "schedule",
@@ -3363,6 +3916,72 @@
     "level"
    ],
    "why": "Separates creative sync pitching and licensing from label marketing and management on the same brand opportunity."
+  },
+  {
+   "id": "music.q7",
+   "stage": "refine",
+   "prompt": "A band you love is playing a 1,500-person venue tonight. Where do you want to be at 7 p.m.?",
+   "choices": [
+    {
+     "id": "a",
+     "label": "Behind the mixing desk in the crowd, doing the line check and getting the vocals to cut through",
+     "effects": {
+      "music.audio_engineering": 3,
+      "music.data_insights": -1,
+      "music.publishing_sync": -1
+     },
+     "dims": {
+      "physical": 2
+     },
+     "motivations": [
+      "mastery"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "In the venue office settling the night's ticket money with the tour manager",
+     "effects": {
+      "music.talent_buying": 3,
+      "music.audio_engineering": -1
+     },
+     "motivations": [
+      "money"
+     ]
+    },
+    {
+     "id": "c",
+     "label": "Side-stage keeping the artist calm and handling whatever they need",
+     "effects": {
+      "music.artist_management": 3,
+      "music.audio_engineering": -1
+     },
+     "motivations": [
+      "people"
+     ]
+    },
+    {
+     "id": "d",
+     "label": "In the crowd filming clips for the band's socials and checking what fans post",
+     "effects": {
+      "music.label_marketing": 3,
+      "music.audio_engineering": -1
+     },
+     "motivations": [
+      "creativity"
+     ]
+    }
+   ],
+   "differentiates": [
+    "music.audio_engineering",
+    "music.talent_buying",
+    "music.artist_management",
+    "music.label_marketing"
+   ],
+   "dimensions": [
+    "physical",
+    "level"
+   ],
+   "why": "Separates the hands-on technical sound role from the business, artist and marketing roles around the same show."
   }
  ],
  "new_skills": [
@@ -3749,6 +4368,116 @@
    "published": "2026-03",
    "scope": "US",
    "type": "association"
+  },
+  {
+   "id": "au1",
+   "title": "Broadcast, Sound, and Video Technicians (Occupational Outlook Handbook)",
+   "publisher": "U.S. Bureau of Labor Statistics",
+   "url": "https://www.bls.gov/ooh/media-and-communication/broadcast-and-sound-engineering-technicians.htm",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "US",
+   "type": "government"
+  },
+  {
+   "id": "au2",
+   "title": "Sound Engineering Technicians (OEWS May 2023, 27-4014)",
+   "publisher": "U.S. Bureau of Labor Statistics",
+   "url": "https://www.bls.gov/oes/2023/may/oes274014.htm",
+   "accessed": "2026-12-06",
+   "published": "2024-04",
+   "scope": "US",
+   "type": "government"
+  },
+  {
+   "id": "au3",
+   "title": "National Wages 27-4014.00 Sound Engineering Technicians",
+   "publisher": "O*NET OnLine",
+   "url": "https://www.onetonline.org/link/localwages/27-4014.00",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "government"
+  },
+  {
+   "id": "au4",
+   "title": "What does an Assistant Engineer (Studio) do?",
+   "publisher": "Berklee College of Music",
+   "url": "https://www.berklee.edu/careers/roles/assistant-engineer",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "US",
+   "type": "academic"
+  },
+  {
+   "id": "au5",
+   "title": "What does a Recording Engineer do?",
+   "publisher": "Berklee College of Music",
+   "url": "https://www.berklee.edu/careers/roles/recording-engineer",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "US",
+   "type": "academic"
+  },
+  {
+   "id": "au6",
+   "title": "Assistant Engineer (Music Career Finder)",
+   "publisher": "Careers in Music",
+   "url": "https://www.careersinmusic.com/assistant-engineer/",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "US",
+   "type": "publication"
+  },
+  {
+   "id": "au7",
+   "title": "WICKED Touring Assistant Sound (A2) posting",
+   "publisher": "Wicked the Musical",
+   "url": "https://wickedthemusical.com/wp-content/uploads/2024/12/WICKED-Touring-Assistant-Sound-A2.pdf",
+   "accessed": "2026-12-06",
+   "published": "2024-12",
+   "scope": "US",
+   "type": "employer_posting"
+  },
+  {
+   "id": "au8",
+   "title": "Sound Engineer (touring)",
+   "publisher": "Alvin Ailey American Dance Theater",
+   "url": "https://alvinailey.org/node/9642",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "US",
+   "type": "employer_posting"
+  },
+  {
+   "id": "au9",
+   "title": "Immediate Hire: Head Audio, The Great Gatsby National Tour",
+   "publisher": "Playbill",
+   "url": "https://playbill.com/job/immediate-hire-head-audio---the-great-gatsby-national-tour/1a3e0cc1-4b87-4a98-b1e4-bbc278a388fe",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "US",
+   "type": "employer_posting"
+  },
+  {
+   "id": "au10",
+   "title": "Audio Technician (A1), Rent For Event LLC",
+   "publisher": "Paylocity",
+   "url": "https://recruiting.paylocity.com/recruiting/jobs/Details/3082907/Rent-For-Event-LLC/Audio-Technician-A1",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "US",
+   "type": "employer_posting"
+  },
+  {
+   "id": "au11",
+   "title": "Studio sound engineer job profile",
+   "publisher": "National Careers Service (UK)",
+   "url": "https://nationalcareers.service.gov.uk/job-profiles/studio-sound-engineer",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "UK",
+   "type": "government"
   }
  ]
 }

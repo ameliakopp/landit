@@ -5,7 +5,7 @@
  "family": "Sports & fitness",
  "is_new_family": false,
  "researched_at": "2026-12-06",
- "researcher_notes": "Split sports business into seven kinds of work by who you serve and what you are judged on. Team operations (players and coaches' logistics), game presentation (the live in-arena show), team marketing and fan engagement (promotions and campaigns that fill seats) and community relations (appearances and the team foundation) are separate departments at pro teams with their own postings. Athlete representation and marketing (agency side, now including NIL) was kept as one profile because entry-level marketing and contract-support work happens on the same agency desks; certified contract agents are the senior end. College athletics was split into compliance/NIL administration (established rules office) and college roster management / GM (marked emerging: power-conference schools started hiring GMs after the June 2025 House settlement). Deliberately left to other fields to avoid duplicates: sponsorship sales, partnership activation and brand-side sponsorship strategy (partner field), ticket sales (sales.sports_ticket_sales), sports analytics (data.sports_analytics) and venue/arena event operations (events.venue_events); clusters and questions reference them. 'Game-day operations' was folded into game presentation (team side) because building operations is covered by events.venue_events. Pay: BLS OEWS May 2023 for SOC 13-1011 (May 2024 was not returned by search), BLS OOH for 11-2021 and 27-3031 where those broader SOCs are the closest, otherwise dated postings, university pay tables and Payscale/Salary.com/Zippia. Search budget meant mid and senior pay is mostly unsourced and college GM pay was not found.",
+ "researcher_notes": "Split sports business into seven kinds of work by who you serve and what you are judged on. Team operations (players and coaches' logistics), game presentation (the live in-arena show), team marketing and fan engagement (promotions and campaigns that fill seats) and community relations (appearances and the team foundation) are separate departments at pro teams with their own postings. Athlete representation and marketing (agency side, now including NIL) was kept as one profile because entry-level marketing and contract-support work happens on the same agency desks; certified contract agents are the senior end. College athletics was split into compliance/NIL administration (established rules office) and college roster management / GM (marked emerging: power-conference schools started hiring GMs after the June 2025 House settlement). Deliberately left to other fields to avoid duplicates: sponsorship sales, partnership activation and brand-side sponsorship strategy (partner field), ticket sales (sales.sports_ticket_sales), sports analytics (data.sports_analytics) and venue/arena event operations (events.venue_events); clusters and questions reference them. 'Game-day operations' was folded into game presentation (team side) because building operations is covered by events.venue_events. Pay: BLS OEWS May 2023 for SOC 13-1011 (May 2024 was not returned by search), BLS OOH for 11-2021 and 27-3031 where those broader SOCs are the closest, otherwise dated postings, university pay tables and Payscale/Salary.com/Zippia. Search budget meant mid and senior pay is mostly unsourced and college GM pay was not found. Sports agent (playing-contract representation) was added under media.talent and kept separate from athlete marketing (endorsements, NIL) and creator talent management; pay uses BLS 13-1011, a broader occupation, so it is labeled estimated.",
  "specializations": [
   {
    "id": "sports.team_operations",
@@ -2678,6 +2678,416 @@
     }
    ],
    "researched_at": "2026-12-06"
+  },
+  {
+   "id": "sports.athlete_representation",
+   "name": "Sports agent (athlete contract representation)",
+   "parent_field": "sports",
+   "function": "media.talent",
+   "industry_ids": [
+    "sports",
+    "media_ent"
+   ],
+   "subcategory": "Player agencies: negotiating playing contracts, recruiting clients and managing athletes' careers",
+   "status": "established",
+   "summary": "You represent pro (and now college) athletes: you recruit them as clients, negotiate their playing contracts with team front offices, and handle their careers, earning a small percentage of what they sign for.",
+   "titles": {
+    "entry": [
+     "Sports Agency Intern",
+     "Agent Assistant",
+     "Athlete Representation Coordinator"
+    ],
+    "common": [
+     "Sports Agent",
+     "Certified Player Agent",
+     "NFLPA Contract Advisor",
+     "Agent Associate"
+    ],
+    "alternative": [
+     "Player Representative",
+     "Baseball Agent",
+     "Football Agent",
+     "Basketball Agent",
+     "NIL Agent"
+    ]
+   },
+   "industries": [
+    "Sports agencies",
+    "Talent agencies with sports divisions",
+    "Boutique player-representation firms",
+    "Law firms with sports practices"
+   ],
+   "employers": [
+    "CAA Sports",
+    "WME Sports",
+    "Excel Sports Management",
+    "Wasserman",
+    "ENA Sports Group",
+    "Klutch Sports Group"
+   ],
+   "seniority": [
+    {
+     "level": "intern",
+     "title": "Sports Agency Intern (often unpaid or for credit)",
+     "years": "0"
+    },
+    {
+     "level": "entry",
+     "title": "Agent Assistant / Athlete Representation Coordinator",
+     "years": "0-3"
+    },
+    {
+     "level": "mid",
+     "title": "Agent / Associate Agent (certified, small client list)",
+     "years": "3-8"
+    },
+    {
+     "level": "senior",
+     "title": "Senior Agent with a full client list",
+     "years": "8+"
+    },
+    {
+     "level": "executive",
+     "title": "Head of a sport division / Agency co-founder",
+     "years": "12+"
+    }
+   ],
+   "progression": "Agency intern -> agent assistant or coordinator (scouting, research, client service) -> pass the players' association exam and become a certified agent recruiting your own clients -> senior agent or division head; many start their own small agency",
+   "related": [
+    "sports.athlete_marketing",
+    "creator.talent_management",
+    "music.booking_agent",
+    "music.artist_management",
+    "sports.college_roster_management",
+    "legal.transactional_attorney"
+   ],
+   "education": {
+    "typical": "A bachelor's degree is required for certification by the major players' associations, and the NFLPA requires a postgraduate degree (law degree or master's) or equivalent experience. Many agents are lawyers or have sports management or business degrees.",
+    "certifications": [
+     "NFLPA Contract Advisor certification (exam, $2,500 application fee)",
+     "NBPA Certified Agent (exam on the CBA and agent regulations)",
+     "MLBPA and NHLPA agent certification",
+     "State athlete-agent registration (required in many states to recruit college athletes)"
+    ],
+    "pathways": [
+     "Sports agency internship during college, then an assistant job",
+     "Law school, then a sports practice or agency",
+     "Entry-level training programs at large agencies (mailroom/assistant tracks)",
+     "College athletics or team operations work first, building relationships with players and coaches"
+    ]
+   },
+   "new_grad_access": "low",
+   "work": {
+    "description": "A sports agent's core job is the player's contract: knowing the league's collective bargaining agreement and salary cap, studying what similar players earned, and negotiating with general managers on salary, guarantees and bonuses before free agency or the draft. To have clients at all, agents spend huge amounts of time recruiting: scouting college players, building relationships with families and coaches, and pitching why their agency is the right one, against fierce competition. Once signed, they manage the athlete's career day to day: draft preparation, training and housing, crises, and coordinating with the marketing team, financial advisors and lawyers. Pay is a percentage of the contract (the NFL caps agent fees at 3% and the NBA at 4%), so income depends almost entirely on landing and keeping clients.",
+    "responsibilities": [
+     "Recruit athletes as clients and keep them from leaving for rival agencies",
+     "Negotiate playing contracts with team front offices within league salary-cap and CBA rules",
+     "Prepare clients for the draft, free agency and contract years with market research",
+     "Handle athletes' day-to-day needs and crises, and coordinate their marketing, financial and legal advisors",
+     "Stay certified and compliant with players' association and state agent rules"
+    ],
+    "day_to_day": [
+     "Build a spreadsheet comparing a client's stats and contract to ten similar players before free agency",
+     "Call a general manager to float numbers on a two-year deal with incentives",
+     "Drive to a college game to meet a draft prospect and his parents",
+     "Find a client a pre-draft training facility and housing for three months",
+     "Field a late-night call from a client after an injury and line up a second medical opinion",
+     "As an assistant: track league transactions and draft client correspondence for the agent"
+    ],
+    "weekly": [
+     "Client check-ins",
+     "Recruiting trips and calls",
+     "Calls with team executives",
+     "Coordination with the agency's marketing team"
+    ],
+    "projects": [
+     "Signing a draft class",
+     "A client's free-agency negotiation",
+     "A rookie contract and pre-draft plan",
+     "Building a new sport division"
+    ],
+    "problems_solved": [
+     "What is this player worth on the market right now?",
+     "How do I convince this athlete to sign with us?",
+     "How do we protect the client if he gets hurt?"
+    ],
+    "stakeholders": [
+     "Athletes and their families",
+     "Team general managers and capologists",
+     "Players' associations",
+     "Agency marketing teams",
+     "Financial advisors and lawyers",
+     "College coaches"
+    ],
+    "collaboration": "Agents work their own client lists inside an agency, with assistants, analysts and the agency's marketing group supporting them; recruiting is often competitive even inside the same firm.",
+    "environment": "Agency offices in big media cities plus constant travel to games, training sites and client homes; on call nights and weekends, especially around the draft and free agency.",
+    "tools": [
+     "League CBA and salary cap databases",
+     "Spotrac and other contract databases",
+     "Phone and text (constantly)",
+     "Excel",
+     "CRM / client tracking"
+    ],
+    "kpis": [
+     "Clients signed and retained",
+     "Total contract value negotiated",
+     "Commission revenue",
+     "Draft position of clients"
+    ],
+    "strategic_vs_exec": "Assistants execute: research, scheduling, client service. Agents set negotiation strategy and decide which athletes to recruit and how to position them.",
+    "entry_vs_senior": "Assistants and coordinators do research, travel logistics and client errands, often for modest pay. Certified agents own clients, negotiate deals and are paid by commission; most new agents struggle to sign their first clients."
+   },
+   "skills": [
+    {
+     "id": "negotiation",
+     "importance": 3,
+     "essential": true,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Negotiate contract terms, guarantees and incentives with team executives"
+    },
+    {
+     "id": "relationship_building",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Earn the trust of athletes, families and coaches over years"
+    },
+    {
+     "id": "prospecting",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Recruit athletes as clients against competing agencies"
+    },
+    {
+     "id": "talent_mgmt",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Manage a client's career, schedule and problems"
+    },
+    {
+     "id": "sports_business",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Know the collective bargaining agreement, salary cap and contract market"
+    },
+    {
+     "id": "player_evaluation",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Judge which prospects are worth recruiting"
+    },
+    {
+     "id": "contract_mgmt",
+     "importance": 2,
+     "essential": false,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Read and track contract clauses and deadlines"
+    },
+    {
+     "id": "data_analysis",
+     "importance": 1,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Build comparable-contract research for negotiations"
+    },
+    {
+     "id": "resilience",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Keep going after losing a client or a recruit"
+    },
+    {
+     "id": "networking",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Build contacts with front offices, coaches and other agents"
+    }
+   ],
+   "differentiating_skills": [
+    "negotiation",
+    "prospecting",
+    "sports_business"
+   ],
+   "motivations": {
+    "primary": [
+     "competition",
+     "money",
+     "people"
+    ],
+    "secondary": [
+     "status",
+     "entrepreneurship"
+    ],
+    "why_rewarding": "You change an athlete's life with one negotiation, and you are part of the inside story of the sport you love.",
+    "drawn_to": "Competitive, relationship-driven sports fans who love deals, can handle rejection and want to build their own business.",
+    "not_for": "People who need a steady salary early on, a 9-to-5 schedule, or who dislike constant recruiting and cutthroat competition."
+   },
+   "dims": {
+    "collab": 1,
+    "structure": 1,
+    "mode": 0,
+    "level": 0,
+    "pace": 1,
+    "variability": 1,
+    "audience": 2,
+    "autonomy": 1,
+    "breadth": 1,
+    "horizon": 1,
+    "stability": 2,
+    "competition": 2,
+    "schedule": 0,
+    "location": -1,
+    "physical": -1
+   },
+   "experience": {
+    "stressors": [
+     "Losing clients to rival agencies",
+     "Commission-only income until you have clients",
+     "Always on call for athletes"
+    ],
+    "frustrations": [
+     "Very few jobs and low assistant pay",
+     "Recruiting rules and certification costs",
+     "Clients' careers can end with one injury"
+    ],
+    "burnout_risk": "high",
+    "hours": "50-70; nights, weekends and travel, peaking around the draft and free agency",
+    "work_life": "Poor during the season and key windows; established agents get more control.",
+    "loves": [
+     "Being inside the sport",
+     "High-stakes negotiation",
+     "Building something of your own"
+    ],
+    "dislikes": [
+     "Ruthless competition",
+     "Unpredictable income",
+     "Constant availability"
+    ]
+   },
+   "pay": {
+    "region": "US",
+    "currency": "USD",
+    "entry": {
+     "low": 41600,
+     "high": 45760
+    },
+    "mid": {
+     "low": 84900,
+     "high": 129930
+    },
+    "senior": {
+     "low": null,
+     "high": null
+    },
+    "median": 84900,
+    "median_basis": "BLS OEWS May 2023 median for SOC 13-1011 Agents and business managers of artists, performers, and athletes (broader than sports agents; includes talent and music agents and business managers, salaried workers only).",
+    "confidence": "estimated",
+    "source_ids": [
+     "ag1",
+     "ag5",
+     "ag6",
+     "ag8",
+     "ag9"
+    ],
+    "structure": "Agents: commission on playing contracts (capped at 3% in the NFL and 4% in the NBA; MLB has no cap and agents typically take about 4-5%), plus roughly 10-20% of endorsement deals. Assistants: hourly or salary.",
+    "variability": "high",
+    "factors": [
+     "Number and quality of clients",
+     "Sport (league caps differ)",
+     "Agency size",
+     "Endorsement business"
+    ],
+    "geography": "Agency jobs cluster in Los Angeles, New York, Washington DC and other big sports and media cities; agent income depends on clients, not location.",
+    "notes": "Entry band is annualized from CAA sports assistant postings at $20-$22 per hour (2,080 hours), not a survey; many internships are unpaid or for credit and some coordinator roles are commission-based. Mid band is the BLS 13-1011 median to 75th percentile ($84,900-$129,930, May 2023), a broader occupation; it is not specific to sports agents. Individual agent income is private and commission-based, ranging from little or nothing to millions; no reliable sports-agent salary survey exists."
+   },
+   "outlook": {
+    "demand": "mixed",
+    "projection": null,
+    "trends": [
+     "College athletes earning NIL money and revenue-sharing pay has created a new market for representing college players",
+     "Big agencies consolidating sports, entertainment and marketing",
+     "More athlete-owned and boutique agencies"
+    ],
+    "emerging": [
+     "College / NIL representation"
+    ],
+    "ai_exposure": "low",
+    "ai_notes": "AI can speed up comparable-contract research and scouting reports, but recruiting clients, trust and negotiation are personal.",
+    "stability": "Low: income depends on signing and keeping clients; very few salaried agent jobs.",
+    "advancement": "No formal ladder; you advance by building a client list or joining a bigger agency.",
+    "future_specializations": [
+     "College athlete representation",
+     "Women's sports representation"
+    ]
+   },
+   "confidence": 0.6,
+   "missing": [
+    "pay.senior",
+    "outlook.projection"
+   ],
+   "claims": [
+    {
+     "text": "BLS May 2023 median for agents and business managers of artists, performers and athletes was $84,900, with the 75th percentile at $129,930",
+     "source_id": "ag1",
+     "kind": "verified"
+    },
+    {
+     "text": "The NFLPA certifies contract advisors through an exam covering the CBA, salary cap and agent regulations, with a $2,500 non-refundable application fee",
+     "source_id": "ag2",
+     "kind": "verified"
+    },
+    {
+     "text": "NFLPA regulations cap contract advisor fees at 3% of a player's negotiated compensation",
+     "source_id": "ag5",
+     "kind": "verified"
+    },
+    {
+     "text": "The NBPA agent exam covers its Regulations Governing Player Agents and the NBA-NBPA collective bargaining agreement",
+     "source_id": "ag4",
+     "kind": "verified"
+    },
+    {
+     "text": "Sports agent income is almost entirely commission-based and not publicly disclosed; endorsement commissions commonly run 10-20%",
+     "source_id": "ag6",
+     "kind": "common_pattern"
+    },
+    {
+     "text": "CAA sports assistant postings list $20-$22 per hour",
+     "source_id": "ag8",
+     "kind": "verified"
+    },
+    {
+     "text": "ENA Sports Group posted an athlete representation coordinator / agent associate role described as internship, entry-level or commission-based",
+     "source_id": "ag7",
+     "kind": "verified"
+    },
+    {
+     "text": "CAA's entry-level training program rotates through mailroom, reception and floating assistant roles as a path to assistant jobs",
+     "source_id": "ag10",
+     "kind": "common_pattern"
+    },
+    {
+     "text": "Dims reflect commission-based, competitive, people-facing, travel-heavy work",
+     "kind": "inference"
+    }
+   ],
+   "researched_at": "2026-12-06"
   }
  ],
  "clusters": [
@@ -2972,6 +3382,116 @@
      "pattern": "Picks players and coaches in q6 plus the budget decision in q2"
     }
    ]
+  },
+  {
+   "id": "sports.c4",
+   "name": "Representing talent: player agent vs. athlete marketing vs. creator and music reps",
+   "members": [
+    "sports.athlete_representation",
+    "sports.athlete_marketing",
+    "creator.talent_management",
+    "music.booking_agent"
+   ],
+   "common": "All represent people and earn money on the deals they make for them; many work at the same big agencies (CAA, WME, Wasserman).",
+   "differences": [
+    {
+     "id": "sports.athlete_representation",
+     "distinct": "Negotiates the athlete's playing contract with team front offices and recruits players as clients; needs players' association certification",
+     "responsibilities": "Contracts, recruiting clients, career management",
+     "skills": [
+      "negotiation",
+      "sports_business"
+     ],
+     "motivations": [
+      "competition",
+      "money"
+     ],
+     "preferences": "Most competitive and commission-driven"
+    },
+    {
+     "id": "sports.athlete_marketing",
+     "distinct": "Gets athletes paid by brands: endorsements, NIL deals and appearances, not the team contract",
+     "responsibilities": "Pitch brands, negotiate sponsorships, run activations",
+     "skills": [
+      "sponsorship_sales",
+      "brand_strategy"
+     ],
+     "motivations": [
+      "people",
+      "creativity"
+     ],
+     "preferences": "More marketing and brand work"
+    },
+    {
+     "id": "creator.talent_management",
+     "distinct": "Manages online creators: brand deals, content schedule and growing their channels",
+     "responsibilities": "Brand deals, content planning",
+     "skills": [
+      "influencer_mgmt",
+      "negotiation"
+     ],
+     "motivations": [
+      "entrepreneurship"
+     ],
+     "preferences": "Creator economy, social-media native"
+    },
+    {
+     "id": "music.booking_agent",
+     "distinct": "Books musicians' shows and tours with promoters and venues",
+     "responsibilities": "Offers, routing tours",
+     "skills": [
+      "negotiation",
+      "entertainment_business"
+     ],
+     "motivations": [
+      "money"
+     ],
+     "preferences": "Live music, phone-heavy"
+    }
+   ],
+   "question_ids": [
+    "sports.q2",
+    "sports.q7"
+   ],
+   "fit_patterns": [
+    {
+     "id": "sports.athlete_representation",
+     "pattern": "Picks negotiating the player's contract with the general manager"
+    },
+    {
+     "id": "sports.athlete_marketing",
+     "pattern": "Picks landing endorsements and NIL deals"
+    },
+    {
+     "id": "creator.talent_management",
+     "pattern": "Picks growing an online creator's brand deals"
+    },
+    {
+     "id": "music.booking_agent",
+     "pattern": "Picks booking tours"
+    }
+   ]
+  },
+  {
+   "id": "sports.lx1",
+   "name": "Sports agent vs. athlete marketing agent",
+   "kind": "lookalike",
+   "members": [
+    "sports.athlete_representation",
+    "sports.athlete_marketing"
+   ],
+   "common": "Both work for athletes at sports agencies and negotiate deals on their behalf.",
+   "differences": [
+    {
+     "id": "sports.athlete_representation",
+     "distinct": "The playing contract: salary, guarantees and the salary cap, negotiated with the team; requires players' association certification."
+    },
+    {
+     "id": "sports.athlete_marketing",
+     "distinct": "Off-field money: endorsements, NIL and appearances, negotiated with brands."
+    }
+   ],
+   "question_ids": []
   }
  ],
  "questions": [
@@ -3127,13 +3647,28 @@
      "motivations": [
       "creativity"
      ]
+    },
+    {
+     "id": "e",
+     "label": "Skip the car dealer: represent him for his first pro contract when he declares for the draft",
+     "effects": {
+      "sports.athlete_representation": 3,
+      "sports.college_compliance": -1
+     },
+     "dims": {
+      "competition": 1
+     },
+     "motivations": [
+      "competition"
+     ]
     }
    ],
    "differentiates": [
     "sports.athlete_marketing",
     "sports.college_compliance",
     "sports.college_roster_management",
-    "sports.fan_marketing"
+    "sports.fan_marketing",
+    "sports.athlete_representation"
    ],
    "dimensions": [
     "competition",
@@ -3306,6 +3841,17 @@
      "motivations": [
       "money"
      ]
+    },
+    {
+     "id": "f",
+     "label": "Negotiated $40 million in guaranteed money for my clients' playing contracts",
+     "effects": {
+      "sports.athlete_representation": 3,
+      "sports.community_relations": -1
+     },
+     "motivations": [
+      "money"
+     ]
     }
    ],
    "differentiates": [
@@ -3313,7 +3859,8 @@
     "sports.game_presentation",
     "sports.community_relations",
     "sports.college_roster_management",
-    "sports.athlete_marketing"
+    "sports.athlete_marketing",
+    "sports.athlete_representation"
    ],
    "dimensions": [
     "competition",
@@ -3425,7 +3972,8 @@
      "label": "Brand marketers, agents and lawyers going back and forth on a deal",
      "effects": {
       "sports.athlete_marketing": 3,
-      "sports.community_relations": -1
+      "sports.community_relations": -1,
+      "sports.athlete_representation": 1
      },
      "dims": {
       "competition": 2
@@ -3477,6 +4025,17 @@
      "motivations": [
       "creativity"
      ]
+    },
+    {
+     "id": "f",
+     "label": "General managers, players and their parents, all on the same contract negotiation",
+     "effects": {
+      "sports.athlete_representation": 3,
+      "sports.fan_marketing": -1
+     },
+     "motivations": [
+      "competition"
+     ]
     }
    ],
    "differentiates": [
@@ -3486,13 +4045,82 @@
     "sports.community_relations",
     "sports.college_compliance",
     "sports.fan_marketing",
-    "sports.game_presentation"
+    "sports.game_presentation",
+    "sports.athlete_representation"
    ],
    "dimensions": [
     "audience",
     "competition"
    ],
    "why": "The daily contacts are the clearest difference between these jobs and something students can picture."
+  },
+  {
+   "id": "sports.q7",
+   "stage": "refine",
+   "prompt": "A star college linebacker is about to enter the NFL draft. Which job is yours?",
+   "choices": [
+    {
+     "id": "a",
+     "label": "Convince him and his parents to sign with your agency, then negotiate his rookie contract with the team",
+     "effects": {
+      "sports.athlete_representation": 3,
+      "sports.athlete_marketing": -1,
+      "sports.community_relations": -1
+     },
+     "dims": {
+      "competition": 2
+     },
+     "motivations": [
+      "competition",
+      "money"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "Line up his first shoe and video-game endorsement deals",
+     "effects": {
+      "sports.athlete_marketing": 3,
+      "sports.athlete_representation": -1
+     },
+     "motivations": [
+      "people"
+     ]
+    },
+    {
+     "id": "c",
+     "label": "Rank him against 300 prospects for the team that might draft him",
+     "effects": {
+      "sports.college_roster_management": 2,
+      "sports.team_operations": 1,
+      "sports.athlete_representation": -1
+     },
+     "motivations": [
+      "data"
+     ]
+    },
+    {
+     "id": "d",
+     "label": "Make sure every payment he received in college followed the rules",
+     "effects": {
+      "sports.college_compliance": 3,
+      "sports.athlete_representation": -1
+     },
+     "motivations": [
+      "security"
+     ]
+    }
+   ],
+   "differentiates": [
+    "sports.athlete_representation",
+    "sports.athlete_marketing",
+    "sports.college_roster_management",
+    "sports.college_compliance"
+   ],
+   "dimensions": [
+    "competition",
+    "audience"
+   ],
+   "why": "Separates the contract agent from the marketing agent, the team-side evaluator and the compliance officer around the same athlete."
   }
  ],
  "new_skills": [
@@ -4038,6 +4666,126 @@
    "accessed": "2026-12-06",
    "scope": "US",
    "type": "government"
+  },
+  {
+   "id": "ag1",
+   "title": "Agents and Business Managers of Artists, Performers, and Athletes (OEWS May 2023, 13-1011)",
+   "publisher": "U.S. Bureau of Labor Statistics",
+   "url": "https://www.bls.gov/oes/2023/may/oes131011.htm",
+   "accessed": "2026-12-06",
+   "published": "2024-04",
+   "scope": "US",
+   "type": "government"
+  },
+  {
+   "id": "ag2",
+   "title": "Becoming an Agent",
+   "publisher": "NFL Players Association",
+   "url": "https://nflpa.com/agents/how-to-become-an-agent",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "US",
+   "type": "association"
+  },
+  {
+   "id": "ag3",
+   "title": "Agent Certification: Questions You May Have",
+   "publisher": "NFL Players Association",
+   "url": "https://nflpa.com/agents/faq",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "US",
+   "type": "association"
+  },
+  {
+   "id": "ag4",
+   "title": "Certified Agents: Frequently Asked Questions",
+   "publisher": "National Basketball Players Association",
+   "url": "https://nbpa.com/agents/faqs",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "association"
+  },
+  {
+   "id": "ag5",
+   "title": "Contract Advisors summary (Protecting and Promoting the Health of NFL Players, Ch. 12)",
+   "publisher": "Harvard Football Players Health Study",
+   "url": "https://footballplayershealth.harvard.edu/wp-content/uploads/2016/11/62_Ch12_Contract_Advisors_Summary.pdf",
+   "accessed": "2026-12-06",
+   "published": "2016-11",
+   "scope": "US",
+   "type": "academic"
+  },
+  {
+   "id": "ag6",
+   "title": "Sports Agent Salary",
+   "publisher": "University of Kansas Online Sport Management",
+   "url": "https://onlinesportmanagement.ku.edu/community/sports-agent-salary",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "US",
+   "type": "academic"
+  },
+  {
+   "id": "ag7",
+   "title": "Athlete Representation Coordinator / Agent Associate (ENA Sports Group)",
+   "publisher": "TeamWork Online",
+   "url": "https://www.teamworkonline.com/agency-jobs/ena-sports-group-careers-jobs/ena-sports-group-careers-jobs/athlete-representation-coordinator-agent-associate-2173303",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "US",
+   "type": "employer_posting"
+  },
+  {
+   "id": "ag8",
+   "title": "Sports Broadcasting Assistant (CAA)",
+   "publisher": "EntertainmentCareers.net",
+   "url": "https://www.entertainmentcareers.net/caa/sports-broadcasting-assistant/job/498836",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "US",
+   "type": "employer_posting"
+  },
+  {
+   "id": "ag9",
+   "title": "CAA Sports Property Sales Assistant, New York",
+   "publisher": "Showbizjobs",
+   "url": "https://www.showbizjobs.com/jobs/caa-sports-property-sales-assistant-in-new-york/jid-qkozx9",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "US",
+   "type": "employer_posting"
+  },
+  {
+   "id": "ag10",
+   "title": "Entry Level Training Program (CAA)",
+   "publisher": "Penn State Bellisario College of Communications job board",
+   "url": "https://bellisario.psu.edu/job-postings/entry-level-training-program",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "US",
+   "type": "employer_posting"
+  },
+  {
+   "id": "ag11",
+   "title": "Landing a Sports Agent Internship: A Guide",
+   "publisher": "University of Miami",
+   "url": "https://news.miami.edu/uonline/stories/2025/02/sports-agent-internships.html",
+   "accessed": "2026-12-06",
+   "published": "2025-02",
+   "scope": "US",
+   "type": "academic"
+  },
+  {
+   "id": "ag12",
+   "title": "Summer 2026 Intern (WME Basketball)",
+   "publisher": "TriNet Hire",
+   "url": "https://app.trinethire.com/companies/933697-wme-basketball-llc/jobs/116579-summer-2026-intern",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "US",
+   "type": "employer_posting"
   }
  ]
 }
