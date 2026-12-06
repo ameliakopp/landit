@@ -183,3 +183,42 @@ test("new career families join through their adjacent fields, starting behind", 
   const only = CE.start(I, [], null, { fields: ["a"] });
   assert.ok(!only.cands.includes("new-z.one"), "single-field exploration stays in that field");
 });
+
+test("a multi-field session opens with a field screen; a single field does not", () => {
+  const I = fixture();
+  const st = CE.start(I, [{ id: "a", pct: 90 }, { id: "b", pct: 88 }], CE.studentFromAnswers({}));
+  const q = CE.next(I, st);
+  assert.equal(q.id, CE.SCREEN_ID);
+  assert.deepEqual(q.ch.map(c => c.id), ["a", "b"]);
+  assert.deepEqual(q.ch.map(c => c.l), ["Alpha", "Beta"]);
+  assert.equal(CE.maxQ(I, st), CE.MAX_Q + 1, "the screen doesn't use up a field question");
+  const one = CE.start(I, [], null, { fields: ["a"] });
+  assert.notEqual(CE.next(I, one).id, CE.SCREEN_ID);
+  assert.equal(CE.maxQ(I, one), CE.MAX_Q);
+});
+
+test("picking a field on the screen lifts that whole field equally and is explained", () => {
+  const I = fixture();
+  const st = CE.start(I, [{ id: "a", pct: 90 }, { id: "b", pct: 88 }], CE.studentFromAnswers({}));
+  const before = Object.fromEntries(CE.rank(I, st).map(x => [x.id, x.total]));
+  CE.answer(st, CE.SCREEN_ID, "b");
+  const after = Object.fromEntries(CE.rank(I, st).map(x => [x.id, x.total]));
+  for (const id of Object.keys(before)) {
+    const lift = Math.round((after[id] - before[id]) * 1000) / 1000;
+    assert.equal(lift, id.startsWith("b.") ? 2 * CE.W.effect : 0, id);
+  }
+  assert.equal(CE.rank(I, st)[0].p.f, "b");
+  const e = CE.explain(I, st, "b.one");
+  assert.ok(e.why.some(w => w.includes("Beta")), "the reason names the field the student picked");
+  assert.notEqual(CE.next(I, st).id, CE.SCREEN_ID, "never asked twice");
+});
+
+test("skipping the field screen is safe", () => {
+  const I = fixture();
+  const st = CE.start(I, [{ id: "a", pct: 90 }, { id: "b", pct: 88 }], CE.studentFromAnswers({}));
+  CE.answer(st, CE.SCREEN_ID, null);
+  let q, n = 1;
+  while ((q = CE.next(I, st)) && n < 50) { assert.notEqual(q.id, CE.SCREEN_ID); CE.answer(st, q.id, null); n++; }
+  assert.ok(n <= CE.maxQ(I, st));
+  assert.ok(CE.result(I, st).primary);
+});

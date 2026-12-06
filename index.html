@@ -2135,7 +2135,7 @@ main.trx .trx-next{display:grid;grid-template-columns:1fr;gap:14px}main.trx .trx
 <body>
 <div id="app"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="career-engine.js?v=2"></script>
+<script src="career-engine.js?v=3"></script>
 <script src="job-engine.js?v=3"></script>
 <script>
 /* ================= Hirable ================= */
@@ -4212,15 +4212,15 @@ function specFieldsFor(){const rc=S.results.career;return rc&&rc.top?rc.top.map(
 function specNew(only){const a=S.answers.career||{},st=CE().start(CDB,specFieldsFor(),CE().studentFromAnswers(flatPairs(a)),only?{fields:[only]}:{});S.spec={st,only:only||null,v:CDB.v,at:new Date().toISOString().slice(0,10)};save();return S.spec}
 function specCur(only){let sp=S.spec;if(!sp||!sp.st||(only&&sp.only!==only)||(!only&&sp.only))sp=specNew(only);
   // drop answers to questions that no longer exist after a data update
-  const Q=new Set(CDB.questions.map(q=>q.id)),P=new Set(CDB.profiles.map(p=>p.id));if(sp.st.asked.some(q=>!Q.has(q))||sp.st.cands.some(c=>!P.has(c))){sp=specNew(sp.only)}return sp}
+  const Q=new Set(CDB.questions.map(q=>q.id)),P=new Set(CDB.profiles.map(p=>p.id));if(sp.st.asked.some(q=>!Q.has(q)&&q!==CE().SCREEN_ID)||sp.st.cands.some(c=>!P.has(c))){sp=specNew(sp.only)}return sp}
 const fTitle=f=>(CDB&&CDB.fields[f]&&CDB.fields[f].title)||((DIRS.find(d=>d.id===f)||{}).t)||f;
 function vSpec(only){if(!CE())return shell(`<main class="screen center"><h1>Something didn’t load</h1><p class="kick">Refresh the page to try again.</p></main>`);if(!CDB)return specWait();
   if(!only&&!S.results.career)return go("home"),"";
   const sp=specCur(only),st=sp.st;
   if(!st.cands.length)return shell(`<main class="screen anim-in spx"><a class="txt sp-back" href="#r-career">← Back</a><h1>We’re still researching ${esc(only?fTitle(only).toLowerCase():"your top fields")}</h1><p class="kick">Specializations for ${esc(only?fTitle(only).toLowerCase():"these fields")} aren’t in our research database yet. Check back soon.</p></main>`);
   const q=CE().next(CDB,st);if(!q){go(only?"spec-r-"+only:"spec-r");return ""}
-  const n=st.asked.length+1,tot=Math.max(n,Math.min(CE().MAX_Q,n+2)),pct=Math.round(st.asked.length/CE().MAX_Q*100);
-  return shell(`<div class="qprog"><span class="qp-n">Question ${n} of up to ${CE().MAX_Q}</span><span class="qp-bar"><i style="width:${Math.max(2,pct)}%"></i></span><b class="qp-pct">${pct}%</b></div>
+  const mq=CE().maxQ(CDB,st),n=st.asked.length+1,tot=Math.max(n,Math.min(mq,n+2)),pct=Math.round(st.asked.length/mq*100);
+  return shell(`<div class="qprog"><span class="qp-n">Question ${n} of up to ${mq}</span><span class="qp-bar"><i style="width:${Math.max(2,pct)}%"></i></span><b class="qp-pct">${pct}%</b></div>
     <main class="screen qz-body anim-in spq" data-q="${esc(q.id)}"><div class="qz-l"><p class="sp-sec">Narrowing down · ${esc(st.fields.map(fTitle).join(", "))}</p>
       <div class="qhead"><h1 class="qq">${esc(q.p)}</h1><p class="qsub">Pick the one you’d actually want. There’s no right answer.</p></div></div>
       <div class="qz-r"><p class="qz-pick">Choose your answer</p><div class="tiles one-col">${q.ch.map((c,i)=>`<button class="tile" data-act="spans" data-q="${esc(q.id)}" data-v="${esc(c.id)}"><span class="k">${String(i+1).padStart(2,"0")}</span><span>${esc(c.l)}</span></button>`).join("")}</div>

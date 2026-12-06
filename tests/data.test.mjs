@@ -85,10 +85,34 @@ test("a multi-field session (top 3 fields) works for many field combinations", (
     const fs3 = [F[i], F[(i + 7) % F.length], F[(i + 19) % F.length]].map((id, k) => ({ id, pct: 90 - k * 3 }));
     const st = CE.start(I, fs3, CE.studentFromAnswers({ t1: "people", t2: "numbers", qval: ["money"], qnot: ["code"] }));
     let q, n = 0;
-    while ((q = CE.next(I, st)) && n < 50) { CE.answer(st, q.id, q.ch[0].id); n++; }
+    while ((q = CE.next(I, st)) && n < 50) { if (!n) assert.equal(q.id, CE.SCREEN_ID, "a multi-field session opens with the field screen"); CE.answer(st, q.id, q.ch[0].id); n++; }
     const R = CE.result(I, st);
-    assert.ok(R.primary && n <= CE.MAX_Q);
+    assert.ok(R.primary && n <= CE.MAX_Q + 1, "the screen is the only extra question");
     const e = CE.explain(I, st, R.primary.id, R.ranked);
     assert.ok(Array.isArray(e.why) && Array.isArray(e.against));
   }
+});
+
+// Across fields: the student's career match ranks two fields almost level and their real fit is in the
+// second one. A student who always picks the choice best for that job (or skips) should still reach it.
+// Checks every field paired with the next one in the list, in both orders (a fixed sample: the full
+// all-pairs run takes minutes and is in research/PLAN.md).
+test("a specialization in the second-ranked field is reachable when two fields are nearly tied", () => {
+  const F = Object.keys(I.fields).filter(f => !f.startsWith("_") && !f.startsWith("new-"));
+  const misses = [];
+  let n = 0;
+  for (let i = 0; i < F.length; i++) for (const fs of [[F[i], F[(i + 1) % F.length]], [F[(i + 1) % F.length], F[i]]]) {
+    for (const p of I.profiles.filter(x => x.f === fs[1])) {
+      const st = CE.start(I, fs.map((id, k) => ({ id, pct: 90 - k * 2 })), null, {});
+      let q, k = 0;
+      while ((q = CE.next(I, st)) && k++ < 20) {
+        const best = q.ch.slice().sort((a, b) => (b.e[p.id] || 0) - (a.e[p.id] || 0))[0];
+        CE.answer(st, q.id, (best.e[p.id] || 0) > 0 ? best.id : null);
+      }
+      n++;
+      const got = CE.result(I, st).primary.id;
+      if (got !== p.id) misses.push(`${p.id} (with ${fs[0]} first) -> ${got}`);
+    }
+  }
+  assert.deepEqual(misses, [], `${misses.length} of ${n} missed`);
 });

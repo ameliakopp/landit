@@ -81,6 +81,19 @@
   /* ---------- 2. start a session ---------- */
   const byId = index => index._by || (Object.defineProperty(index, "_by", { value: Object.fromEntries(index.profiles.map(p => [p.id, p])), enumerable: false }), index._by);
   const qById = index => index._q || (Object.defineProperty(index, "_q", { value: Object.fromEntries(index.questions.map(q => [q.id, q])), enumerable: false }), index._q);
+  // Field screen: when more than one field is in play, one broad question lets the student say which field's
+  // work sounds closest. It is built from the field titles, so it needs no research data of its own. Each
+  // choice moves every profile in that field by the same amount, so it never reorders profiles inside a field.
+  const SCREEN_ID = "screen.fields", SCREEN_EFFECT = 2;
+  function screenQ(index, st) {
+    const fs = (st.fields || []).concat(st.adj || []).filter(f => index.fields[f]);
+    if (fs.length < 2) return null;
+    return { id: SCREEN_ID, f: null, stage: "screen", p: "Which of these sounds closest to the work you want?",
+      ch: fs.map(f => ({ id: f, l: index.fields[f].title, e: Object.fromEntries(st.cands.filter(id => id.split(".")[0] === f).map(id => [id, SCREEN_EFFECT])) })) };
+  }
+  const getQ = (index, st, qid) => qid === SCREEN_ID ? screenQ(index, st) : qById(index)[qid];
+  // The screen doesn't count toward the question limit, so a multi-field session gets as many field questions as a single-field one.
+  const maxQ = (index, st) => MAX_Q + (st.asked.includes(SCREEN_ID) || screenQ(index, st) ? 1 : 0);
 
   // fieldScores: [{id, pct}] from the existing career match (best first). Returns per-field prior in about -1..2.
   function fieldPrior(fieldScores) {
@@ -140,7 +153,7 @@
     st.asked.forEach(qid => {
       const c = st.answers[qid];
       if (c == null) return;
-      const q = qById(index)[qid];
+      const q = getQ(index, st, qid);
       const ch = q && q.ch.find(x => x.id === c);
       if (!ch) return;
       const e = ch.e[p.id];
@@ -177,7 +190,8 @@
   /* ---------- 4. adaptive question choice ---------- */
   function relevantQuestions(index, st) {
     const C = new Set(st.cands);
-    return index.questions.filter(q => !st.asked.includes(q.id) && q.ch.some(c => Object.keys(c.e).some(id => C.has(id))));
+    const sq = !st.asked.includes(SCREEN_ID) && screenQ(index, st);
+    return (sq ? [sq] : []).concat(index.questions.filter(q => !st.asked.includes(q.id) && q.ch.some(c => Object.keys(c.e).some(id => C.has(id)))));
   }
   // How strongly would this question separate the current leaders? Mean over choices of the spread of effects
   // among the top candidates, plus a bonus for separating #1 and #2.
@@ -204,8 +218,10 @@
   function pick(index, st) {
     const r = rank(index, st), top = r.slice(0, Math.min(TOP_K, r.length)).map(x => x.id);
     if (top.length < 2) return null;
-    const last = st.asked[st.asked.length - 1], lq = last && qById(index)[last], lc = last && st.answers[last];
+    const last = st.asked[st.asked.length - 1], lq = last && getQ(index, st, last), lc = last && st.answers[last];
     const fu = new Set(lq && lc && lq.fu && lq.fu[lc] ? lq.fu[lc] : []);
+    // With more than one field in play, open with the field screen: it settles the biggest question first.
+    if (!st.asked.length) { const sq = screenQ(index, st); if (sq) return sq; }
     let best = null, bi = -1;
     relevantQuestions(index, st).forEach(q => {
       let x = info(index, st, q, top);
@@ -222,9 +238,9 @@
   function undo(st) { const q = st.asked.pop(); if (q) delete st.answers[q]; return st; }
   function stop(index, st) {
     if (st.cands.length < 2) return true;
-    if (st.asked.length >= MAX_Q) return true;
+    if (st.asked.length >= maxQ(index, st)) return true;
     const r = rank(index, st);
-    const answered = st.asked.filter(q => st.answers[q] != null).length;
+    const answered = st.asked.filter(q => st.answers[q] != null && q !== SCREEN_ID).length;
     if (answered >= MIN_Q && r[0].total - r[1].total >= STOP_MARGIN) return true;
     return pick(index, st) == null;
   }
@@ -232,7 +248,7 @@
   /* ---------- 5. confidence + explanation ---------- */
   function confidence(index, st, r) {
     r = r || rank(index, st);
-    const answered = st.asked.filter(q => st.answers[q] != null).length, skipped = st.asked.length - answered;
+    const answered = st.asked.filter(q => st.answers[q] != null && q !== SCREEN_ID).length, skipped = st.asked.filter(q => q !== SCREEN_ID).length - answered;
     const margin = r.length > 1 ? r[0].total - r[1].total : 99;
     let level = margin >= 3 && answered >= 3 ? "high" : (margin >= 1.5 && answered >= 2) || answered >= 4 ? "medium" : "low";
     if (r[0] && r[0].p.conf < 0.5 && level === "high") level = "medium";
@@ -294,7 +310,7 @@
     return { ranked: r, primary, secondary, confidence: conf };
   }
 
-  const api = { DIMS, W, MAX_Q, MIN_Q, STOP_MARGIN, studentFromAnswers, fieldPrior, start, rank, next, answer, undo, stop, confidence, explain, result, dimWord };
+  const api = { DIMS, W, SCREEN_ID, MAX_Q, maxQ, MIN_Q, STOP_MARGIN, studentFromAnswers, fieldPrior, start, rank, next, answer, undo, stop, confidence, explain, result, dimWord };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.CareerEngine = api;
 })(typeof window !== "undefined" ? window : globalThis);
