@@ -9,14 +9,14 @@ Status ladder: discovered → researched (file exists) → structured (passes sc
 | id | field | status | specializations | pay sourced / estimated / insufficient | sources | avg confidence | questions |
 |---|---|---|---|---|---|---|---|
 | brand | Brand marketing | validated, integrated | 6 | 2 / 4 / 0 | 39 | 0.59 | 5 |
-| social | Social media & content | discovered | – | – | – | – | – |
-| partner | Partnerships | discovered | – | – | – | – | – |
-| pm | Product management | discovered | – | – | – | – | – |
-| ux | UX & product design | discovered | – | – | – | – | – |
-| data | Data analytics | discovered | – | – | – | – | – |
-| consult | Consulting | discovered | – | – | – | – | – |
-| finance | Investment banking & finance | discovered | – | – | – | – | – |
-| swe | Software engineering | discovered | – | – | – | – | – |
+| social | Social media & content | validated, integrated | 7 | 3 / 4 / 0 | 29 | 0.56 | 6 |
+| partner | Partnerships | validated, integrated | 7 | 7 / 0 / 0 | 51 | 0.59 | 6 |
+| pm | Product management | validated, integrated | 7 | 5 / 2 / 0 | 35 | 0.55 | 6 |
+| ux | UX & product design | validated, integrated | 8 | 6 / 2 / 0 | 36 | 0.59 | 6 |
+| data | Data analytics | validated, integrated | 8 | 4 / 4 / 0 | 31 | 0.54 | 6 |
+| consult | Consulting | validated, integrated | 8 | 7 / 1 / 0 | 33 | 0.58 | 6 |
+| finance | Investment banking & finance | validated, integrated | 8 | 6 / 2 / 0 | 32 | 0.57 | 6 |
+| swe | Software engineering | validated, integrated | 7 | 7 / 0 / 0 | 28 | 0.63 | 6 |
 | events | Event & experiential marketing | discovered | – | – | – | – | – |
 | comms | Communications & PR | discovered | – | – | – | – | – |
 | journal | Editorial & journalism | discovered | – | – | – | – | – |
@@ -33,8 +33,9 @@ Status ladder: discovered → researched (file exists) → structured (passes sc
 | recruit | Recruiting & talent | discovered | – | – | – | – | – |
 | creator | Creator & influencer marketing | discovered | – | – | – | – | – |
 
-Totals: 24 app fields; 1 research files; 6 specialization profiles; 5 questions; 3 clusters.
+Totals: 24 app fields; 9 research files; 66 specialization profiles; 53 questions; 26 clusters.
 
 ## Warnings
 
-None.
+- partner.json: partner.affiliate: related id creator.creator_partnerships not found (ok if that field is not researched yet)
+- partner.json: partner.affiliate related creator.creator_partnerships not found

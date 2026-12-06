@@ -1,0 +1,3761 @@
+{
+ "schema": 1,
+ "field_id": "pm",
+ "field_title": "Product management",
+ "family": "Technology & product",
+ "is_new_family": false,
+ "researched_at": "2026-12-06",
+ "researcher_notes": "Split product management into seven kinds of work students lump together: core consumer product management (feature PM for apps people use, incl. APM programs), B2B/enterprise PM (software sold to companies; sales and customer-driven), technical/platform PM (APIs, infrastructure and developer tools; customers are engineers), growth PM (owns a funnel metric and runs A/B tests), AI product management (emerging; evals and model-quality trade-offs), product operations (tools, feedback and planning processes for the product org) and technical program management (cross-team delivery; the 'how and when' rather than the 'what'). TPM is included because the app maps this field to project-management SOCs (13-1082, 15-1299.09) and students routinely confuse 'technical product' and 'technical program' roles. Merged: Product Owner into core/B2B PM (same work in Scrum terms); Technical Product Manager and Platform PM into one profile (the same developer-facing work); monetization/activation/retention PMs into growth PM; IT project manager and engineering program manager into TPM. Kept out: product marketing (covered by brand.product_marketing) and UX research/design (ux field). Hardware PM was considered but left out for lack of search budget to source it. Pay: BLS has no product-manager SOC, so medians use specialty salary databases (Levels.fyi, Salary.com, Payscale) with the BLS 11-3021 and 13-1082 figures given as context; Levels.fyi total compensation (includes stock) runs far above base-salary sources. B2B and AI PM pay are estimates. Projections for PM profiles use SOC 11-3021 as a stated proxy; TPM uses 13-1082 (2025-2035).",
+ "specializations": [
+  {
+   "id": "pm.core_product",
+   "name": "Core product management (consumer apps)",
+   "parent_field": "pm",
+   "subcategory": "Feature product management for apps and websites people use directly",
+   "status": "established",
+   "summary": "You decide what a team of engineers and designers builds next for an app people use, write down exactly what it should do, and are judged on whether users actually use it and stick around.",
+   "titles": {
+    "entry": [
+     "Associate Product Manager",
+     "Product Management Intern",
+     "Associate Product Manager Intern"
+    ],
+    "common": [
+     "Product Manager",
+     "Senior Product Manager"
+    ],
+    "alternative": [
+     "Product Owner",
+     "Rotational Product Manager",
+     "Feature PM"
+    ]
+   },
+   "industries": [
+    "Consumer tech and social apps",
+    "Marketplaces and e-commerce",
+    "Fintech apps",
+    "Media and streaming"
+   ],
+   "employers": [
+    "Google",
+    "Meta",
+    "Salesforce",
+    "Microsoft"
+   ],
+   "seniority": [
+    {
+     "level": "entry",
+     "title": "Associate Product Manager",
+     "years": "0-2"
+    },
+    {
+     "level": "mid",
+     "title": "Product Manager",
+     "years": "2-5"
+    },
+    {
+     "level": "senior",
+     "title": "Senior / Group Product Manager",
+     "years": "5-10"
+    },
+    {
+     "level": "executive",
+     "title": "Director / VP of Product, Chief Product Officer",
+     "years": "10+"
+    }
+   ],
+   "progression": "PM intern -> Associate Product Manager -> Product Manager -> Senior PM -> Group PM / Director of Product -> VP Product / CPO",
+   "related": [
+    "pm.growth_pm",
+    "pm.b2b_saas",
+    "pm.ai_product",
+    "brand.product_marketing"
+   ],
+   "education": {
+    "typical": "Bachelor's in any field; computer science, engineering, economics and cognitive science are common. Big-tech APM programs hire undergrads directly; many PMs move over from engineering, design or consulting.",
+    "certifications": [],
+    "pathways": [
+     "PM or APM internship that converts to a full-time APM offer",
+     "Rotational APM program at a large tech company",
+     "Start as an engineer, designer, analyst or in customer support, then move into PM internally",
+     "Founding or leading a student project with real users"
+    ]
+   },
+   "new_grad_access": "low",
+   "work": {
+    "description": "A core product manager owns one part of an app (say, search in a shopping app or the onboarding flow in a budgeting app) and decides what the team builds next. They talk to users, look at usage data, and write a spec (often called a PRD) that says what problem a feature solves, how it should behave and how success will be measured. They do not write the code or design the screens; they make the calls on scope and trade-offs when engineers and designers ask 'should it do X or Y?'. After launch they check the metrics and decide whether to improve it, expand it or kill it.",
+    "responsibilities": [
+     "Decide what the team builds each quarter and in what order (the roadmap)",
+     "Write specs / PRDs with user stories, edge cases and success metrics",
+     "Run or join user interviews and usability tests to find real problems",
+     "Make scope and trade-off decisions during the build so the team can ship",
+     "Define launch metrics and report on whether the feature worked"
+    ],
+    "day_to_day": [
+     "Lead the team's 15-minute standup and unblock a question like 'what happens if the user has no saved address?'",
+     "Rewrite a section of the PRD after an engineer points out the original idea would take six weeks instead of two",
+     "Watch three recorded usability sessions of a Figma prototype and list where people got stuck",
+     "Check a dashboard in Amplitude or Looker the morning after launch to see if the new feature is being used",
+     "Groom the Jira backlog with the engineering lead and move a bug fix above a new feature"
+    ],
+    "weekly": [
+     "Sprint planning or backlog grooming with engineering",
+     "Design review with the product designer",
+     "Short metrics update to your manager or the wider team"
+    ],
+    "projects": [
+     "Redesign the signup / onboarding flow and measure day-7 retention",
+     "Launch a new feature (e.g., saved searches) from user interviews to GA",
+     "Quarterly roadmap and prioritization doc",
+     "Kill or simplify a feature almost nobody uses"
+    ],
+    "problems_solved": [
+     "Why do people download the app and never come back?",
+     "Which of ten requested features is worth building first?",
+     "Is this feature worth two months of engineering time?"
+    ],
+    "stakeholders": [
+     "Software engineers and engineering manager",
+     "Product designer and UX researcher",
+     "Data analyst",
+     "Product marketing",
+     "Customer support",
+     "Legal / privacy"
+    ],
+    "collaboration": "Works inside a small 'pod' (often 4-10 engineers plus a designer and sometimes an analyst) every day. The PM has no authority over anyone, so decisions are made by explaining the reasoning and data, not by giving orders.",
+    "environment": "Hybrid or remote-friendly tech offices; one PM per product team, reporting to a group PM or director.",
+    "tools": [
+     "Jira or Linear",
+     "Figma (reviewing, not designing)",
+     "Notion, Confluence or Google Docs for PRDs",
+     "Amplitude or Mixpanel",
+     "Looker or Tableau dashboards",
+     "SQL (basic queries)",
+     "Slack",
+     "Dovetail or recorded user interviews"
+    ],
+    "kpis": [
+     "Feature adoption (share of users who use it)",
+     "Day-7 / day-30 retention",
+     "Task completion or conversion rate",
+     "Daily / monthly active users",
+     "Customer satisfaction or app-store rating",
+     "Shipping what was committed for the quarter"
+    ],
+    "strategic_vs_exec": "APMs spend most of their time on execution: specs, backlog, launch checklists, metric checks. By senior PM roughly half the job is strategy (which problems to work on this year) and half is coaching the team through execution.",
+    "entry_vs_senior": "APMs own one feature or one slice of a product and are coached closely on specs and decisions. Senior PMs own a whole product area, set its multi-quarter strategy, defend headcount and argue priorities with leadership."
+   },
+   "skills": [
+    {
+     "id": "product_sense",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Judge what will actually make the app better for users and what is just a nice idea"
+    },
+    {
+     "id": "product_requirements",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Write clear PRDs and user stories engineers can build from without guessing"
+    },
+    {
+     "id": "user_research",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Run interviews and usability tests to find the real problem before building"
+    },
+    {
+     "id": "prioritization",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Rank requests and bugs by impact and effort and say no to most of them"
+    },
+    {
+     "id": "stakeholder_mgmt",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Get engineering, design and leadership to agree on scope without authority"
+    },
+    {
+     "id": "data_analysis",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Read funnels and retention dashboards to see whether a feature worked"
+    },
+    {
+     "id": "roadmapping",
+     "importance": 2,
+     "essential": false,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Lay out the quarter's or year's bets in an order the team can deliver"
+    },
+    {
+     "id": "sql",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Pull simple usage numbers yourself instead of waiting on an analyst"
+    },
+    {
+     "id": "teamwork",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Work daily inside the engineering and design pod"
+    },
+    {
+     "id": "presentation_building",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Turn a launch review or roadmap into a short, clear deck or doc"
+    },
+    {
+     "id": "empathy",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Understand frustrated users and the engineers who have to build the fix"
+    },
+    {
+     "id": "critical_thinking",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Separate what users ask for from what they actually need"
+    }
+   ],
+   "differentiating_skills": [
+    "product_sense",
+    "user_research",
+    "product_requirements"
+   ],
+   "motivations": {
+    "primary": [
+     "building",
+     "understanding_people",
+     "influence"
+    ],
+    "secondary": [
+     "variety",
+     "innovation"
+    ],
+    "why_rewarding": "You see something you decided on in the hands of thousands or millions of people, and you learn a little bit of every function: engineering, design, data and business.",
+    "drawn_to": "People who like figuring out why users behave the way they do, enjoy running student projects end to end, and are comfortable making calls with incomplete information.",
+    "not_for": "People who want to build things with their own hands (code, designs), who dislike lots of meetings and Slack, or who want a clearly defined task list."
+   },
+   "dims": {
+    "collab": 2,
+    "structure": 1,
+    "mode": 0,
+    "level": -1,
+    "pace": 1,
+    "variability": 1,
+    "audience": 0,
+    "autonomy": 1,
+    "breadth": 2,
+    "horizon": 0,
+    "stability": 0,
+    "competition": 0,
+    "schedule": 1,
+    "location": 1,
+    "physical": -2
+   },
+   "experience": {
+    "stressors": [
+     "Being accountable for results without authority over the team",
+     "Launch deadlines and executive reviews",
+     "Constant interruptions from many people"
+    ],
+    "frustrations": [
+     "Saying no to almost every request",
+     "Priorities shifting when leadership changes",
+     "Credit goes to the team, blame often to the PM"
+    ],
+    "burnout_risk": "medium",
+    "hours": "45-55; spikes before launches and planning cycles",
+    "work_life": "Usually flexible hours and hybrid work, but meetings fill the day and launches can mean late nights.",
+    "loves": [
+     "Seeing users use something you shaped",
+     "Learning a bit of everything",
+     "High visibility to leadership"
+    ],
+    "dislikes": [
+     "Meeting-heavy calendars",
+     "Writing the same status update for different audiences",
+     "Ambiguity about who owns what"
+    ]
+   },
+   "pay": {
+    "region": "US",
+    "currency": "USD",
+    "entry": {
+     "low": 59000,
+     "high": 150000
+    },
+    "mid": {
+     "low": 165000,
+     "high": 320000
+    },
+    "senior": {
+     "low": 195000,
+     "high": null
+    },
+    "median": 225000,
+    "median_basis": "Levels.fyi US median total compensation for Product Manager, all levels (base + stock + bonus; 2026 snapshot). No BLS SOC covers product managers. BLS OOH: SOC 11-3021 Computer and information systems managers (the SOC the app maps to product management) had a May 2024 median of $171,200; it is a broader IT-management occupation, not product managers specifically.",
+    "confidence": "sourced",
+    "source_ids": [
+     "s3",
+     "s4",
+     "s5",
+     "s6",
+     "s7",
+     "s2",
+     "s24",
+     "s25",
+     "s26"
+    ],
+    "structure": "Base salary plus annual bonus; stock (RSUs) is a large share of pay at public tech companies and options at startups",
+    "variability": "medium",
+    "factors": [
+     "Big tech vs. startup vs. non-tech company",
+     "Stock grants",
+     "Metro area",
+     "Level (APM, PM, Senior PM)"
+    ],
+    "geography": "Highest in the San Francisco Bay Area, Seattle and New York; non-tech companies and lower-cost metros pay well below big-tech packages.",
+    "notes": "Entry = Payscale 2025 Associate Product Manager base range ($59k-$111k, average $81,608) up to Google's 2025-start APM posting base range ($102k-$150k plus bonus and equity). Mid = Levels.fyi US Product Manager 25th-75th percentile total compensation ($165k-$320k). Senior low = Levels.fyi Senior PM 25th percentile ($195k, median $260k, Dec 2025); senior high not found. Mind the Product, citing Levels.fyi, puts the 2025 US PM median at $234k, up from $220k in 2024. Base-only figures (Payscale) and total-comp figures (Levels.fyi) are not directly comparable. Internships: Payscale 2026 average about $23.99/hour; Levels.fyi summer 2025 Salesforce PM intern $54/hour (San Francisco) and $45/hour (Indianapolis), HP $34.50/hour (San Jose). A later Levels.fyi snapshot (Sept 2026) shows the US PM median at about $230,000; the $225k figure is from an earlier 2026 snapshot."
+   },
+   "outlook": {
+    "demand": "growing",
+    "projection": {
+     "pct": 15,
+     "period": "2024-2034",
+     "basis": "BLS SOC 11-3021 Computer and information systems managers (app-mapped SOC; BLS has no product-manager SOC, so this is a proxy)",
+     "source_id": "s2"
+    },
+    "trends": [
+     "Open PM roles have been rising since a 2023 low, per Lenny's Newsletter job-market tracking (May 2025)",
+     "Product/project manager postings rose 20.8% in Q2 2025 in Veritone's US posting analysis",
+     "Companies expect PMs to prototype and analyze with AI tools themselves",
+     "PM job postings worldwide reported up 12% in early 2026, the highest in three years (press release citing LinkedIn and Lenny's Newsletter)"
+    ],
+    "emerging": [
+     "PMs building working prototypes with AI coding tools before engineering starts",
+     "AI features added to almost every consumer product"
+    ],
+    "ai_exposure": "medium",
+    "ai_notes": "AI drafts PRDs, summarizes interviews and support tickets and builds quick prototypes. The judgment calls (what to build, what to cut, aligning the team) stay human, but teams may need fewer PMs per engineer. BLS has no separate product manager occupation; the projection shown is for SOC 11-3021, used as a proxy.",
+    "stability": "Product teams are often cut in tech layoffs, but demand recovered through 2025-2026.",
+    "advancement": "Clear ladder; strong PMs move to group PM, director, or found startups.",
+    "future_specializations": [
+     "AI-native product manager",
+     "Prototype-first / 'builder' PM"
+    ]
+   },
+   "confidence": 0.65,
+   "missing": [
+    "pay.senior.high"
+   ],
+   "claims": [
+    {
+     "text": "Google's 2025-start APM (university graduate) posting lists a US base range of $102,000-$150,000 plus bonus, equity and benefits",
+     "source_id": "s7",
+     "kind": "verified"
+    },
+    {
+     "text": "Payscale's average Associate Product Manager salary is $81,608 (2025), base range $59k-$111k",
+     "source_id": "s6",
+     "kind": "verified"
+    },
+    {
+     "text": "Levels.fyi US Product Manager median total compensation is about $225,000 (25th $165k, 75th $320k)",
+     "source_id": "s3",
+     "kind": "verified"
+    },
+    {
+     "text": "Mind the Product reports a 2025 US PM median of $234,000, up from $220,000 in 2024, citing Levels.fyi",
+     "source_id": "s5",
+     "kind": "verified"
+    },
+    {
+     "text": "Lenny's Newsletter (May 2025) reported open PM roles at tech companies increasing",
+     "source_id": "s21",
+     "kind": "verified"
+    },
+    {
+     "text": "Entry/mid-level roles made up over a third of open PM roles in Lenny's 2024 analysis, but their share fell the most since early 2023",
+     "source_id": "s23",
+     "kind": "verified"
+    },
+    {
+     "text": "A press release citing LinkedIn and Lenny's Newsletter data reported product manager job postings worldwide up 12% in early 2026, the highest in three years",
+     "source_id": "s35",
+     "kind": "verified"
+    },
+    {
+     "text": "Product managers define what gets built and why; they do not write the code or manage the engineers",
+     "source_id": "s30",
+     "kind": "common_pattern"
+    },
+    {
+     "text": "Dimension scores (collaborative, generalist, strategic-leaning) are inferred from APM job descriptions and practitioner accounts",
+     "kind": "inference"
+    }
+   ],
+   "researched_at": "2026-12-06"
+  },
+  {
+   "id": "pm.b2b_saas",
+   "name": "B2B / enterprise product management",
+   "parent_field": "pm",
+   "subcategory": "Software products sold to businesses (SaaS)",
+   "status": "established",
+   "summary": "You decide what goes into software that companies pay for (like payroll, sales or project-tracking tools), working closely with sales and big customers, and you are judged on whether customers buy, renew and expand.",
+   "titles": {
+    "entry": [
+     "Associate Product Manager",
+     "Product Management Intern"
+    ],
+    "common": [
+     "Product Manager",
+     "Senior Product Manager, Enterprise"
+    ],
+    "alternative": [
+     "Product Owner",
+     "Solutions Product Manager",
+     "Product Manager, Admin & Integrations"
+    ]
+   },
+   "industries": [
+    "B2B SaaS",
+    "HR and payroll software",
+    "Fintech infrastructure",
+    "Healthcare software",
+    "Developer and data tools sold to companies"
+   ],
+   "employers": [
+    "Salesforce",
+    "Microsoft",
+    "ServiceNow"
+   ],
+   "seniority": [
+    {
+     "level": "entry",
+     "title": "Associate Product Manager",
+     "years": "0-2"
+    },
+    {
+     "level": "mid",
+     "title": "Product Manager",
+     "years": "2-5"
+    },
+    {
+     "level": "senior",
+     "title": "Senior / Principal Product Manager",
+     "years": "5-10"
+    },
+    {
+     "level": "executive",
+     "title": "Director / VP of Product",
+     "years": "10+"
+    }
+   ],
+   "progression": "PM intern or customer-facing role (support, solutions, sales engineering) -> APM / PM -> Senior PM -> Group PM / Director -> VP Product",
+   "related": [
+    "pm.core_product",
+    "pm.technical_platform",
+    "brand.product_marketing"
+   ],
+   "education": {
+    "typical": "Bachelor's (business, CS, information systems, economics). Many B2B PMs come from customer success, solutions consulting, sales engineering or consulting rather than straight from school.",
+    "certifications": [],
+    "pathways": [
+     "PM internship at a SaaS company",
+     "Customer success or solutions role, then internal move to PM",
+     "Consulting or implementation role, then PM"
+    ]
+   },
+   "new_grad_access": "low",
+   "work": {
+    "description": "A B2B product manager works on software that businesses buy, such as a CRM, an HR system or an expense tool. The 'user' (an employee clicking buttons) and the 'buyer' (a manager signing a contract) are different people, so the PM balances what makes the product pleasant against what closes deals: permissions, admin settings, security reviews, integrations with other software and reporting. They spend real time on customer calls, read feature requests that sales logs in Salesforce, and decide which big customer's request is worth building for everyone. Success shows up in renewals, expansion revenue and fewer deals lost to a missing feature.",
+    "responsibilities": [
+     "Turn customer and sales feedback into a prioritized roadmap",
+     "Write specs for features like roles and permissions, SSO, audit logs and integrations",
+     "Join customer calls and sales deals to understand requirements",
+     "Plan releases with enterprise customers who need advance notice",
+     "Track adoption, renewals and deals lost because of product gaps"
+    ],
+    "day_to_day": [
+     "Join a call with a 2,000-employee customer's IT admin who needs single sign-on before they will renew",
+     "Read the week's feature requests that sales logged in Salesforce or Productboard and tag them by theme",
+     "Write the spec for a new 'export to Excel' permission so only admins can download payroll data",
+     "Answer a sales rep's question in Slack: 'can we promise this to the customer by Q3?'",
+     "Review a beta release with three design-partner customers"
+    ],
+    "weekly": [
+     "Sprint planning with engineering",
+     "Pipeline or 'product gaps' review with sales and customer success",
+     "Customer advisory or design-partner call"
+    ],
+    "projects": [
+     "Build an integration with Slack or Salesforce",
+     "Launch an admin console and permission system for large customers",
+     "Pricing-tier packaging (what goes in Pro vs. Enterprise) with product marketing",
+     "Close the top three feature gaps blocking deals"
+    ],
+    "problems_solved": [
+     "Why are we losing deals to a competitor?",
+     "Should we build a one-off feature one huge customer is demanding?",
+     "Why do customers sign up but only use 20% of what they pay for?"
+    ],
+    "stakeholders": [
+     "Engineering and design",
+     "Sales and sales engineers",
+     "Customer success and support",
+     "Product marketing",
+     "Large customers and design partners",
+     "Security and legal"
+    ],
+    "collaboration": "Splits time between the product team and the go-to-market teams. Sales wants commitments, engineering wants focus, so the PM negotiates constantly and explains 'why not yet' to customers directly.",
+    "environment": "Hybrid or remote; some travel to customer sites or user conferences.",
+    "tools": [
+     "Jira",
+     "Productboard or Aha!",
+     "Salesforce (reading deal and request data)",
+     "Gong call recordings",
+     "Pendo or Amplitude",
+     "Confluence or Notion",
+     "Figma",
+     "Zendesk"
+    ],
+    "kpis": [
+     "Net revenue retention / renewal rate",
+     "Deals won or lost due to product gaps",
+     "Feature adoption among paying accounts",
+     "Time to value for new customers",
+     "Support ticket volume"
+    ],
+    "strategic_vs_exec": "Juniors handle specs, release notes and request triage; seniors decide which market segment to go after and how products are packaged and priced.",
+    "entry_vs_senior": "Entry PMs own a smaller area (e.g., notifications or reporting) and support customer calls. Senior PMs own a product line, speak at customer events and set multi-year direction with sales leadership."
+   },
+   "skills": [
+    {
+     "id": "product_requirements",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Write specs for permissions, integrations and edge cases that big customers hit"
+    },
+    {
+     "id": "prioritization",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Weigh one big customer's request against what helps all customers"
+    },
+    {
+     "id": "stakeholder_mgmt",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Balance sales, customer success and engineering demands"
+    },
+    {
+     "id": "business_acumen",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Think in contracts, renewals, pricing tiers and deal size"
+    },
+    {
+     "id": "active_listening",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Hear the real problem behind a customer's feature request on a call"
+    },
+    {
+     "id": "user_research",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Interview admins and end users at customer companies"
+    },
+    {
+     "id": "roadmapping",
+     "importance": 2,
+     "essential": false,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Publish a roadmap customers and sales can plan around"
+    },
+    {
+     "id": "competitive_analysis",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Know which competitor features cost you deals"
+    },
+    {
+     "id": "systems_thinking",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Understand how your product connects to the customer's other software"
+    },
+    {
+     "id": "presentation_building",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Present roadmaps to customers and sales teams"
+    },
+    {
+     "id": "industry_knowledge",
+     "importance": 2,
+     "essential": false,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Understand the customer's industry (HR, finance, healthcare) well enough to spot real needs"
+    }
+   ],
+   "differentiating_skills": [
+    "business_acumen",
+    "active_listening",
+    "competitive_analysis"
+   ],
+   "motivations": {
+    "primary": [
+     "problem_solving",
+     "influence",
+     "building"
+    ],
+    "secondary": [
+     "people",
+     "achievement"
+    ],
+    "why_rewarding": "You hear directly from customers whose jobs get easier because of your product, and you see revenue move when you close a product gap.",
+    "drawn_to": "People who like talking to customers, understanding how businesses work, and solving practical, messy problems rather than chasing viral growth.",
+    "not_for": "People who want to build consumer apps their friends use, or who dislike sales pressure and customer escalations."
+   },
+   "dims": {
+    "collab": 2,
+    "structure": 1,
+    "mode": 0,
+    "level": -1,
+    "pace": 0,
+    "variability": 1,
+    "audience": 1,
+    "autonomy": 1,
+    "breadth": 1,
+    "horizon": -1,
+    "stability": -1,
+    "competition": 0,
+    "schedule": 1,
+    "location": 1,
+    "physical": -2
+   },
+   "experience": {
+    "stressors": [
+     "Sales promising features that do not exist yet",
+     "Escalations from large customers",
+     "Quarter-end deal pressure"
+    ],
+    "frustrations": [
+     "Building unglamorous features like permissions and exports",
+     "Long release cycles for enterprise customers",
+     "Being pulled into sales calls"
+    ],
+    "burnout_risk": "medium",
+    "hours": "45-55; spikes at quarter end and before big releases",
+    "work_life": "Generally steady, but customer escalations and time zones can intrude on evenings.",
+    "loves": [
+     "Direct customer contact",
+     "Clear business impact",
+     "Learning how industries work"
+    ],
+    "dislikes": [
+     "One-off customer demands",
+     "Sales pressure",
+     "Less visible 'cool factor' than consumer products"
+    ]
+   },
+   "pay": {
+    "region": "US",
+    "currency": "USD",
+    "entry": {
+     "low": 59000,
+     "high": 111000
+    },
+    "mid": {
+     "low": 165000,
+     "high": 320000
+    },
+    "senior": {
+     "low": 195000,
+     "high": null
+    },
+    "median": 225000,
+    "median_basis": "Estimated from Levels.fyi US median total compensation for all Product Managers (not B2B-specific). No BLS SOC covers product managers. BLS OOH: SOC 11-3021 Computer and information systems managers (the SOC the app maps to product management) had a May 2024 median of $171,200; it is a broader IT-management occupation, not product managers specifically.",
+    "confidence": "estimated",
+    "source_ids": [
+     "s3",
+     "s4",
+     "s6",
+     "s2"
+    ],
+    "structure": "Base plus bonus; stock at public SaaS companies, options at startups",
+    "variability": "medium",
+    "factors": [
+     "Company size and stage",
+     "Stock grants",
+     "Metro area",
+     "Industry (fintech and security often pay more)"
+    ],
+    "geography": "Highest in the Bay Area, Seattle and New York; many B2B SaaS companies hire remotely with location-adjusted pay.",
+    "notes": "No B2B-specific pay data was found in searches; ranges reuse general PM figures: entry = Payscale 2025 APM base range ($59k-$111k), mid = Levels.fyi US PM 25th-75th percentile total comp, senior low = Levels.fyi Senior PM 25th percentile. Treat as estimates."
+   },
+   "outlook": {
+    "demand": "growing",
+    "projection": {
+     "pct": 15,
+     "period": "2024-2034",
+     "basis": "BLS SOC 11-3021 Computer and information systems managers (app-mapped SOC; BLS has no product-manager SOC, so this is a proxy)",
+     "source_id": "s2"
+    },
+    "trends": [
+     "Open PM roles rising since 2023 per Lenny's Newsletter",
+     "SaaS companies adding AI assistants and agents to existing products",
+     "Pressure to show revenue impact per feature"
+    ],
+    "emerging": [
+     "PMs owning AI 'copilot' features inside business software",
+     "Usage-based pricing decisions"
+    ],
+    "ai_exposure": "medium",
+    "ai_notes": "AI summarizes customer calls (e.g., from Gong), clusters feature requests and drafts specs; deciding which customers to serve and negotiating trade-offs stays human. BLS has no separate product manager occupation; the projection shown is for SOC 11-3021, used as a proxy.",
+    "stability": "Tied to software budgets; SaaS companies cut during downturns but enterprise products have steady revenue.",
+    "advancement": "Same ladder as other PMs; deep industry knowledge makes senior B2B PMs hard to replace.",
+    "future_specializations": [
+     "AI agent product manager for business workflows"
+    ]
+   },
+   "confidence": 0.45,
+   "missing": [
+    "pay.entry (B2B-specific)",
+    "pay.mid (B2B-specific)",
+    "pay.senior.high"
+   ],
+   "claims": [
+    {
+     "text": "Levels.fyi US Product Manager median total compensation is about $225,000",
+     "source_id": "s3",
+     "kind": "verified"
+    },
+    {
+     "text": "Payscale's Associate Product Manager base range is $59k-$111k (2025)",
+     "source_id": "s6",
+     "kind": "verified"
+    },
+    {
+     "text": "B2B PMs work heavily with sales and customer success and treat buyer and user as different people",
+     "kind": "common_pattern"
+    },
+    {
+     "text": "More people-facing and longer-horizon dimension scores than consumer PM are inferred from enterprise PM job descriptions",
+     "kind": "inference"
+    }
+   ],
+   "researched_at": "2026-12-06"
+  },
+  {
+   "id": "pm.technical_platform",
+   "name": "Technical and platform product management",
+   "parent_field": "pm",
+   "subcategory": "APIs, infrastructure, developer tools and internal platforms",
+   "status": "established",
+   "summary": "Your 'customers' are mostly engineers: you decide what goes into the APIs, tools and behind-the-scenes systems that other teams or developers build on, so you need to understand how the software fits together.",
+   "titles": {
+    "entry": [
+     "Technical Product Intern",
+     "Associate Product Manager, Platform"
+    ],
+    "common": [
+     "Technical Product Manager",
+     "Platform Product Manager",
+     "Product Manager, API"
+    ],
+    "alternative": [
+     "Product Manager, Developer Experience",
+     "Product Manager, Infrastructure",
+     "Product Manager, Data Platform"
+    ]
+   },
+   "industries": [
+    "Cloud and infrastructure",
+    "Developer tools",
+    "Payments and fintech APIs",
+    "Large tech companies (internal platforms)"
+   ],
+   "employers": [
+    "Google",
+    "Microsoft",
+    "Salesforce"
+   ],
+   "seniority": [
+    {
+     "level": "entry",
+     "title": "Associate / Technical Product Manager",
+     "years": "0-3"
+    },
+    {
+     "level": "mid",
+     "title": "Technical / Platform Product Manager",
+     "years": "3-6"
+    },
+    {
+     "level": "senior",
+     "title": "Senior / Principal Platform PM",
+     "years": "6-10"
+    },
+    {
+     "level": "executive",
+     "title": "Director of Product, Platform",
+     "years": "10+"
+    }
+   ],
+   "progression": "Software engineer or technical PM intern -> Technical PM -> Senior Platform PM -> Principal PM / Director of Platform Product",
+   "related": [
+    "pm.core_product",
+    "pm.technical_program",
+    "pm.ai_product"
+   ],
+   "education": {
+    "typical": "Bachelor's in computer science, engineering or a technical field is usually expected; many came from software engineering.",
+    "certifications": [
+     "Cloud certifications (e.g., AWS) are sometimes listed as a plus"
+    ],
+    "pathways": [
+     "Software engineering for 2-4 years, then switch to PM",
+     "Technical product internship",
+     "Developer relations or solutions engineering, then PM"
+    ]
+   },
+   "new_grad_access": "low",
+   "work": {
+    "description": "A technical or platform PM owns a product whose users are developers: a public API (like a payments or maps API), an internal platform that hundreds of engineers deploy code through, or a data platform. They interview engineers about what slows them down, decide which capabilities the platform offers next, and write specs that include API behavior, limits and migration plans. Because changing an API can break everyone who depends on it, decisions are slower and long-term reliability matters as much as new features. Success is measured by adoption (how many teams or developers use it), reliability and how much faster other teams can ship.",
+    "responsibilities": [
+     "Define the platform or API roadmap based on what developer 'customers' need",
+     "Write technical specs: endpoints, rate limits, versioning and deprecation plans",
+     "Measure adoption, reliability and developer satisfaction",
+     "Negotiate priorities with the many product teams that depend on the platform",
+     "Plan migrations off old systems without breaking anyone"
+    ],
+    "day_to_day": [
+     "Interview three internal engineering teams about why deploying takes them two days",
+     "Review an API design doc with the tech lead and push back on a breaking change",
+     "Check API usage and error-rate dashboards in Datadog or Grafana",
+     "Write the deprecation plan and timeline for an old version of an API",
+     "Answer developer questions in a Slack channel or developer forum"
+    ],
+    "weekly": [
+     "Architecture or design review with engineering",
+     "Sync with partner product teams that depend on the platform",
+     "Reliability / incident review"
+    ],
+    "projects": [
+     "Launch v2 of a public API with a migration guide",
+     "Self-service tool that lets teams spin up a new service in minutes",
+     "Consolidate three internal logging systems into one",
+     "Developer documentation and onboarding overhaul"
+    ],
+    "problems_solved": [
+     "Why do other teams keep building their own version instead of using ours?",
+     "How do we change this API without breaking thousands of integrations?",
+     "Which platform investment speeds up the most teams?"
+    ],
+    "stakeholders": [
+     "Platform and infrastructure engineers",
+     "Internal product teams that use the platform",
+     "External developers and partners",
+     "Security and SRE / reliability teams",
+     "Developer relations"
+    ],
+    "collaboration": "Works closely with senior engineers and architects; the PM must follow technical discussions and translate them into priorities for many dependent teams.",
+    "environment": "Hybrid or remote tech companies; fewer customer calls, more design docs.",
+    "tools": [
+     "Jira",
+     "Confluence or Google Docs design docs",
+     "Datadog or Grafana",
+     "Postman and API docs (OpenAPI)",
+     "GitHub",
+     "SQL / BigQuery",
+     "AWS, GCP or Azure consoles"
+    ],
+    "kpis": [
+     "Platform or API adoption (teams, developers, calls)",
+     "Reliability / uptime and error rates",
+     "Developer satisfaction survey scores",
+     "Time to deploy or time to first API call",
+     "Migration completion"
+    ],
+    "strategic_vs_exec": "Heavy on long-term strategy and architecture trade-offs; execution is mostly specs and coordinating migrations.",
+    "entry_vs_senior": "Juniors own one API or tool and its docs and metrics; seniors set platform strategy across many teams and argue for multi-year investments."
+   },
+   "skills": [
+    {
+     "id": "systems_thinking",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "See how services, APIs and data flow together and what a change breaks"
+    },
+    {
+     "id": "software_dev",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Read code, API docs and design docs well enough to judge trade-offs (not necessarily ship code)"
+    },
+    {
+     "id": "product_requirements",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Specs that cover endpoints, limits, errors and versioning"
+    },
+    {
+     "id": "prioritization",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Choose which of many dependent teams' needs to serve first"
+    },
+    {
+     "id": "stakeholder_mgmt",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Align dozens of internal teams around a platform change"
+    },
+    {
+     "id": "cloud",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Understand cloud infrastructure basics behind the platform"
+    },
+    {
+     "id": "user_research",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Interview developers about friction in their workflow"
+    },
+    {
+     "id": "roadmapping",
+     "importance": 2,
+     "essential": false,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Plan multi-quarter platform investments and migrations"
+    },
+    {
+     "id": "sql",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Query usage and reliability data"
+    },
+    {
+     "id": "writing",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Clear design docs, migration guides and developer docs"
+    }
+   ],
+   "differentiating_skills": [
+    "systems_thinking",
+    "software_dev",
+    "cloud"
+   ],
+   "motivations": {
+    "primary": [
+     "building",
+     "problem_solving",
+     "mastery"
+    ],
+    "secondary": [
+     "curiosity",
+     "data"
+    ],
+    "why_rewarding": "You make hundreds of engineers faster at once and get to work on the deep technical guts of products.",
+    "drawn_to": "Students who enjoy CS classes and how systems work but would rather decide what to build than write code all day.",
+    "not_for": "People who want visible consumer features, quick wins or lots of non-technical customer contact."
+   },
+   "dims": {
+    "collab": 2,
+    "structure": 1,
+    "mode": 1,
+    "level": -1,
+    "pace": 0,
+    "variability": 0,
+    "audience": -1,
+    "autonomy": 1,
+    "breadth": 0,
+    "horizon": -1,
+    "stability": -1,
+    "competition": -1,
+    "schedule": 1,
+    "location": 1,
+    "physical": -2
+   },
+   "experience": {
+    "stressors": [
+     "Outages that break many teams at once",
+     "Migrations that drag on for quarters",
+     "Being outmatched in technical debates"
+    ],
+    "frustrations": [
+     "Work is invisible to end users",
+     "Hard to prove impact",
+     "Teams resisting migrations"
+    ],
+    "burnout_risk": "medium",
+    "hours": "40-50; occasional incident-driven spikes",
+    "work_life": "Fairly predictable; less launch drama than consumer PM, but incidents can pull you in.",
+    "loves": [
+     "Deep technical problems",
+     "Leverage across many teams",
+     "Respect from engineers"
+    ],
+    "dislikes": [
+     "Slow pace of change",
+     "Few user-facing wins",
+     "Long documents"
+    ]
+   },
+   "pay": {
+    "region": "US",
+    "currency": "USD",
+    "entry": {
+     "low": null,
+     "high": null
+    },
+    "mid": {
+     "low": 117164,
+     "high": 139650
+    },
+    "senior": {
+     "low": null,
+     "high": null
+    },
+    "median": 127997,
+    "median_basis": "Salary.com Technical Product Manager base salary (April 2025). Levels.fyi lists a much higher median total compensation of $259,341 for technical-focus PMs (includes stock and bonus). BLS OOH: SOC 11-3021 Computer and information systems managers (the SOC the app maps to product management) had a May 2024 median of $171,200; it is a broader IT-management occupation, not product managers specifically.",
+    "confidence": "sourced",
+    "source_ids": [
+     "s14",
+     "s13",
+     "s15",
+     "s2"
+    ],
+    "structure": "Base plus bonus; stock is a large share of total pay at big tech",
+    "variability": "medium",
+    "factors": [
+     "Big tech vs. other employers",
+     "Engineering background",
+     "Metro area"
+    ],
+    "geography": "Substantially higher in California and Washington state.",
+    "notes": "Mid = Salary.com 25th-75th percentile base range $117,164-$139,650 (April 2025); this is an all-levels base range, not a mid-career band, and total pay at big tech runs far higher. Payscale 2025 Technical Product & Program Manager average $125,541, base range about $83k-$166k (this Payscale title mixes product and program managers). Levels.fyi technical-focus PM median total compensation $259,341. No entry- or senior-specific numbers found."
+   },
+   "outlook": {
+    "demand": "growing",
+    "projection": {
+     "pct": 15,
+     "period": "2024-2034",
+     "basis": "BLS SOC 11-3021 Computer and information systems managers (app-mapped SOC; BLS has no product-manager SOC, so this is a proxy)",
+     "source_id": "s2"
+    },
+    "trends": [
+     "Companies building internal developer platforms and treating them as products",
+     "Growth of public APIs and developer tools"
+    ],
+    "emerging": [
+     "Platform PMs for AI model and data infrastructure"
+    ],
+    "ai_exposure": "medium",
+    "ai_notes": "AI coding tools change what developers need from platforms and help PMs read code and docs faster; the technical trade-off decisions remain human. BLS has no separate product manager occupation; the projection shown is for SOC 11-3021, used as a proxy.",
+    "stability": "Platform work is core infrastructure, often steadier than experimental product teams.",
+    "advancement": "Principal PM or director of platform; some move into engineering leadership or CTO-track roles at startups.",
+    "future_specializations": [
+     "AI infrastructure PM",
+     "Developer experience PM"
+    ]
+   },
+   "confidence": 0.6,
+   "missing": [
+    "pay.entry",
+    "pay.senior"
+   ],
+   "claims": [
+    {
+     "text": "Salary.com puts the average Technical Product Manager base salary at $127,997, with the 25th-75th percentile at $117,164-$139,650 (April 2025)",
+     "source_id": "s14",
+     "kind": "verified"
+    },
+    {
+     "text": "Levels.fyi reports a technical-focus product manager median total compensation of $259,341",
+     "source_id": "s15",
+     "kind": "verified"
+    },
+    {
+     "text": "Platform PMs build and improve internal platforms, tools and systems that other product teams rely on",
+     "source_id": "s28",
+     "kind": "common_pattern"
+    },
+    {
+     "text": "Platform PM duties include monitoring and managing key APIs and vendor integrations",
+     "source_id": "s29",
+     "kind": "common_pattern"
+    },
+    {
+     "text": "Iterating on a platform or API is slower than on a consumer product",
+     "source_id": "s27",
+     "kind": "common_pattern"
+    },
+    {
+     "text": "A technical product manager is a PM with deeper technical depth, not a program manager",
+     "kind": "common_pattern"
+    },
+    {
+     "text": "Behind-the-scenes, long-horizon and specialist dimension scores are inferred from platform PM descriptions",
+     "kind": "inference"
+    }
+   ],
+   "researched_at": "2026-12-06"
+  },
+  {
+   "id": "pm.growth_pm",
+   "name": "Growth product management",
+   "parent_field": "pm",
+   "subcategory": "Signup, activation, retention and monetization experiments",
+   "status": "established",
+   "summary": "You own a number, like how many new signups become weekly users, and run a steady stream of A/B tests on the product to push that number up.",
+   "titles": {
+    "entry": [
+     "Associate Product Manager, Growth",
+     "Growth Product Analyst"
+    ],
+    "common": [
+     "Growth Product Manager",
+     "Product Manager, Growth"
+    ],
+    "alternative": [
+     "Product Manager, Activation",
+     "Product Manager, Monetization",
+     "Product Manager, Retention"
+    ]
+   },
+   "industries": [
+    "Consumer apps and subscriptions",
+    "Product-led SaaS (free trial to paid)",
+    "Marketplaces",
+    "Fintech apps"
+   ],
+   "employers": [
+    "Meta",
+    "Google",
+    "Salesforce"
+   ],
+   "seniority": [
+    {
+     "level": "entry",
+     "title": "APM, Growth / Growth Analyst",
+     "years": "0-2"
+    },
+    {
+     "level": "mid",
+     "title": "Growth Product Manager",
+     "years": "2-5"
+    },
+    {
+     "level": "senior",
+     "title": "Senior Growth PM / Group PM, Growth",
+     "years": "5-10"
+    },
+    {
+     "level": "executive",
+     "title": "Head of Growth / VP Growth",
+     "years": "10+"
+    }
+   ],
+   "progression": "Data or growth analyst / APM -> Growth PM -> Senior Growth PM -> Head of Growth -> VP Growth or CPO",
+   "related": [
+    "pm.core_product",
+    "brand.product_marketing"
+   ],
+   "education": {
+    "typical": "Bachelor's in economics, statistics, CS, business or similar; strong comfort with data matters more than the major.",
+    "certifications": [],
+    "pathways": [
+     "Data analyst or growth marketing role, then growth PM",
+     "APM rotation onto a growth team",
+     "Running and measuring a student startup's signups"
+    ]
+   },
+   "new_grad_access": "low",
+   "work": {
+    "description": "A growth PM is a product manager whose job is tied to a funnel metric: how many visitors sign up, how many signups finish onboarding, how many come back in week two, or how many upgrade to paid. They pull funnel data to find the biggest drop-off, come up with ideas to fix it, and ship them as A/B tests (two versions of a screen shown to random halves of users). Most tests fail, so the work is about running many small, well-designed experiments and reading the results honestly. They work with engineers, designers, data scientists and marketing, and they report wins in percentage-point changes.",
+    "responsibilities": [
+     "Own one or more funnel metrics (activation, retention, conversion, monetization)",
+     "Find drop-off points with funnel and cohort analysis",
+     "Design and prioritize A/B tests and read the results",
+     "Work with marketing on the hand-off from ads and emails into the product",
+     "Maintain an experiment backlog and share learnings across teams"
+    ],
+    "day_to_day": [
+     "Pull last week's signup funnel in Amplitude and find that 40% of users quit on the phone-verification screen",
+     "Write an experiment brief: hypothesis, variant, success metric, sample size and how long it must run",
+     "Check an A/B test in Optimizely or Statsig and decide it is not yet statistically significant",
+     "Review a new onboarding checklist design with the designer",
+     "Write a SQL query to compare day-30 retention for users who did vs. did not invite a friend"
+    ],
+    "weekly": [
+     "Experiment review: ship, iterate or kill each test",
+     "Metrics review with the growth team",
+     "Sync with lifecycle / growth marketing"
+    ],
+    "projects": [
+     "Redesign onboarding to raise activation",
+     "Pricing or paywall test for a subscription",
+     "Referral program launch",
+     "Reduce churn with in-app nudges"
+    ],
+    "problems_solved": [
+     "Where in the funnel are we losing the most users?",
+     "Which upgrade prompt gets more people to pay without annoying them?",
+     "Did this change actually cause the lift, or was it noise?"
+    ],
+    "stakeholders": [
+     "Engineers and designers on the growth team",
+     "Data scientists / analysts",
+     "Growth and lifecycle marketing",
+     "Finance (for pricing tests)",
+     "Core product teams whose surfaces you test on"
+    ],
+    "collaboration": "Small, fast teams; growth PMs often run tests on screens other teams own, so they negotiate access and share results widely.",
+    "environment": "Hybrid or remote tech companies and startups; fast weekly cycles.",
+    "tools": [
+     "Amplitude, Mixpanel or Heap",
+     "SQL",
+     "Optimizely, Statsig or LaunchDarkly",
+     "Looker or Mode",
+     "Figma",
+     "Braze or Iterable (with marketing)",
+     "Jira"
+    ],
+    "kpis": [
+     "Activation rate",
+     "Day-7 / day-30 retention",
+     "Free-to-paid conversion",
+     "Customer acquisition cost and lifetime value",
+     "Experiment velocity and win rate",
+     "Revenue per user"
+    ],
+    "strategic_vs_exec": "Very executional and fast at the junior level (tests every week); seniors decide which part of the funnel and which growth loops the company bets on.",
+    "entry_vs_senior": "Juniors run individual experiments and analysis; seniors own the growth model, set targets and decide the experiment strategy across teams."
+   },
+   "skills": [
+    {
+     "id": "experimentation",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Design A/B tests with a hypothesis, sample size and clear success metric"
+    },
+    {
+     "id": "data_analysis",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Funnel and cohort analysis to find where users drop off"
+    },
+    {
+     "id": "sql",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Query event data yourself every day"
+    },
+    {
+     "id": "statistics",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Know when a result is significant and when it is noise"
+    },
+    {
+     "id": "product_sense",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Come up with changes that might actually move behavior"
+    },
+    {
+     "id": "prioritization",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Rank test ideas by expected impact and effort"
+    },
+    {
+     "id": "marketing_analytics",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Connect ad and email channels to in-product behavior"
+    },
+    {
+     "id": "business_acumen",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Understand CAC, LTV and how pricing affects revenue"
+    },
+    {
+     "id": "consumer_insight",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Understand why people sign up, stall or leave"
+    },
+    {
+     "id": "data_viz",
+     "importance": 1,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Clear charts for experiment readouts"
+    }
+   ],
+   "differentiating_skills": [
+    "experimentation",
+    "statistics",
+    "marketing_analytics"
+   ],
+   "motivations": {
+    "primary": [
+     "data",
+     "achievement",
+     "competition"
+    ],
+    "secondary": [
+     "problem_solving",
+     "understanding_people"
+    ],
+    "why_rewarding": "You see a clear number move because of something you shipped, often within a week or two.",
+    "drawn_to": "People who like puzzles with numbers, fast feedback and measurable wins.",
+    "not_for": "People who want to build big new features from scratch or who get discouraged when most ideas fail."
+   },
+   "dims": {
+    "collab": 1,
+    "structure": 0,
+    "mode": 2,
+    "level": 0,
+    "pace": 2,
+    "variability": 1,
+    "audience": -1,
+    "autonomy": 1,
+    "breadth": 0,
+    "horizon": 1,
+    "stability": 1,
+    "competition": 1,
+    "schedule": 1,
+    "location": 1,
+    "physical": -2
+   },
+   "experience": {
+    "stressors": [
+     "Most experiments fail",
+     "Targets tied to company revenue goals",
+     "Pressure to show wins every quarter"
+    ],
+    "frustrations": [
+     "Tests that take weeks to reach significance",
+     "Other teams blocking tests on their screens",
+     "Ethics debates about pushy design"
+    ],
+    "burnout_risk": "medium",
+    "hours": "45-55; steady weekly rhythm",
+    "work_life": "Hybrid and fairly flexible; pressure comes from targets more than from long hours.",
+    "loves": [
+     "Fast, measurable feedback",
+     "Data-driven debates",
+     "Clear scoreboard"
+    ],
+    "dislikes": [
+     "Small incremental changes",
+     "Noisy data",
+     "Being judged on one number"
+    ]
+   },
+   "pay": {
+    "region": "US",
+    "currency": "USD",
+    "entry": {
+     "low": null,
+     "high": null
+    },
+    "mid": {
+     "low": 138924,
+     "high": 233044
+    },
+    "senior": {
+     "low": null,
+     "high": null
+    },
+    "median": 178216,
+    "median_basis": "Glassdoor average total pay for Growth Product Manager ($178,216; an average of about 60 self-reported salaries, used as the midpoint; same page as the mid range). Salary.com lists a lower 2025 average base salary of $131,127 (base only). Levels.fyi average total compensation for growth PMs is about $225,000. BLS OOH: SOC 11-3021 Computer and information systems managers (the SOC the app maps to product management) had a May 2024 median of $171,200; it is a broader IT-management occupation, not product managers specifically.",
+    "confidence": "sourced",
+    "source_ids": [
+     "s10",
+     "s11",
+     "s12",
+     "s2"
+    ],
+    "structure": "Base plus bonus; stock at public tech companies",
+    "variability": "medium",
+    "factors": [
+     "Company size and stock",
+     "Metro area (Salary.com shows San Francisco at about $163,764)",
+     "Consumer vs. B2B"
+    ],
+    "geography": "Salary.com shows San Francisco about $163,764 and California about $144,633 (2025), while Minnesota is about $88,404.",
+    "notes": "Mid = Glassdoor total pay 25th-75th percentile for Growth Product Manager ($138,924-$233,044, average $178,216, based on about 60 submissions). Salary.com 2025 average base $131,127 (base only, so not comparable to Glassdoor total pay). Levels.fyi average total compensation about $225,000. No separate entry or senior numbers found."
+   },
+   "outlook": {
+    "demand": "growing",
+    "projection": {
+     "pct": 15,
+     "period": "2024-2034",
+     "basis": "BLS SOC 11-3021 Computer and information systems managers (app-mapped SOC; BLS has no product-manager SOC, so this is a proxy)",
+     "source_id": "s2"
+    },
+    "trends": [
+     "Product-led growth (free trial to paid) is standard in SaaS",
+     "Experimentation platforms becoming cheaper and common at smaller companies"
+    ],
+    "emerging": [
+     "AI-generated test variants and personalization"
+    ],
+    "ai_exposure": "medium",
+    "ai_notes": "AI can generate variants, write SQL and summarize results; picking the right problem and judging what results really mean stays human. BLS has no separate product manager occupation; the projection shown is for SOC 11-3021, used as a proxy.",
+    "stability": "Valued when companies focus on revenue, but growth teams can be merged into core teams.",
+    "advancement": "Head of Growth roles are common at startups; strong growth PMs often become general PM leaders.",
+    "future_specializations": [
+     "Monetization / pricing PM"
+    ]
+   },
+   "confidence": 0.6,
+   "missing": [
+    "pay.entry",
+    "pay.senior"
+   ],
+   "claims": [
+    {
+     "text": "Salary.com 2025 average for Product Manager, Growth is $131,127; San Francisco about $163,764",
+     "source_id": "s10",
+     "kind": "verified"
+    },
+    {
+     "text": "Glassdoor growth PM total pay averages $178,216, with the 25th-75th percentile at $138,924-$233,044 (about 60 submissions)",
+     "source_id": "s11",
+     "kind": "verified"
+    },
+    {
+     "text": "Levels.fyi average total compensation for a growth product manager is about $225,000",
+     "source_id": "s12",
+     "kind": "verified"
+    },
+    {
+     "text": "Growth PMs are responsible for moving acquisition, activation, conversion, retention and monetization metrics, mainly through experiments",
+     "source_id": "s32",
+     "kind": "common_pattern"
+    },
+    {
+     "text": "Growth PM guides name Mixpanel, Amplitude, Heap and SQL as core tools",
+     "source_id": "s33",
+     "kind": "common_pattern"
+    },
+    {
+     "text": "Analytical, fast-paced and short-horizon dimension scores are inferred from growth PM job descriptions",
+     "kind": "inference"
+    }
+   ],
+   "researched_at": "2026-12-06"
+  },
+  {
+   "id": "pm.ai_product",
+   "name": "AI product management",
+   "parent_field": "pm",
+   "subcategory": "Products built on AI models (chat assistants, copilots, AI features)",
+   "status": "emerging",
+   "summary": "You decide what an AI feature (like a chatbot or writing assistant) should do, figure out how to tell whether its answers are good enough, and balance quality, cost, speed and safety.",
+   "titles": {
+    "entry": [
+     "Associate Product Manager, AI",
+     "Product Management Intern, AI"
+    ],
+    "common": [
+     "AI Product Manager",
+     "Product Manager, AI/ML",
+     "Product Manager, Generative AI"
+    ],
+    "alternative": [
+     "Product Manager, Machine Learning",
+     "Product Manager, Agents",
+     "Product Manager, Model Quality"
+    ]
+   },
+   "industries": [
+    "AI labs and AI startups",
+    "Big tech",
+    "SaaS companies adding AI features",
+    "Fintech and healthcare tech"
+   ],
+   "employers": [
+    "Google",
+    "Microsoft",
+    "Salesforce",
+    "Meta"
+   ],
+   "seniority": [
+    {
+     "level": "entry",
+     "title": "APM / Product Manager, AI",
+     "years": "0-3"
+    },
+    {
+     "level": "mid",
+     "title": "AI Product Manager",
+     "years": "3-6"
+    },
+    {
+     "level": "senior",
+     "title": "Senior / Principal AI PM",
+     "years": "6-10"
+    },
+    {
+     "level": "executive",
+     "title": "Director / Head of AI Product",
+     "years": "10+"
+    }
+   ],
+   "progression": "PM, ML engineer or data scientist -> AI Product Manager -> Senior AI PM -> Head of AI Product",
+   "related": [
+    "pm.core_product",
+    "pm.technical_platform"
+   ],
+   "education": {
+    "typical": "Bachelor's in CS, data science, cognitive science or related; many AI PMs were PMs, ML engineers or data scientists first.",
+    "certifications": [],
+    "pathways": [
+     "Core PM who takes on AI features",
+     "Data scientist or ML engineer who moves into PM",
+     "Building and shipping an AI side project with real users"
+    ]
+   },
+   "new_grad_access": "low",
+   "work": {
+    "description": "An AI product manager owns a feature or product powered by an AI model, such as a support chatbot, a 'summarize this' button or an agent that books meetings. Unlike normal software, the same input can give different outputs, so a big part of the job is defining what 'good' looks like: building test sets of real examples, setting quality bars and reviewing failures with engineers. They also make trade-offs between answer quality, cost per request, speed and safety, and decide what happens when the model is wrong. Success is measured by both usage and quality metrics such as accuracy, resolution rate and harmful-output rate.",
+    "responsibilities": [
+     "Define what the AI feature should and should not do, including failure behavior",
+     "Build evaluation ('eval') sets and quality bars with engineers",
+     "Review model outputs and categorize failures",
+     "Balance quality against cost, latency and safety",
+     "Track adoption and quality after launch, and plan improvements"
+    ],
+    "day_to_day": [
+     "Read 50 conversations where the support bot failed and tag each as 'wrong answer', 'refused' or 'made something up'",
+     "Try a new prompt or model version in a playground and compare it against last week's eval scores",
+     "Decide with engineering whether a 30% cheaper model is good enough for launch",
+     "Write the spec for what the assistant says when it does not know the answer",
+     "Review a safety and privacy checklist with legal before a beta"
+    ],
+    "weekly": [
+     "Eval review with ML engineers",
+     "Usage and quality metrics review",
+     "Sync with trust and safety / legal"
+    ],
+    "projects": [
+     "Launch an AI assistant in an existing app",
+     "Build the eval set and quality dashboard for a chatbot",
+     "Switch to a new model while keeping quality steady",
+     "Add an 'agent' that completes a multi-step task for users"
+    ],
+    "problems_solved": [
+     "Is the AI good enough to ship to all users?",
+     "Why do users stop trusting the assistant after a few tries?",
+     "Which tasks should the AI do vs. hand to a human?"
+    ],
+    "stakeholders": [
+     "ML / AI engineers",
+     "Data scientists",
+     "Designers",
+     "Trust and safety, legal and privacy",
+     "Customer support",
+     "Finance (model costs)"
+    ],
+    "collaboration": "Very close to engineers on day-to-day quality work; lots of cross-team review because AI features raise legal and safety questions.",
+    "environment": "Hybrid or remote; startups and big-tech AI teams moving very fast.",
+    "tools": [
+     "Model playgrounds and APIs (e.g., OpenAI, Anthropic, Google)",
+     "Eval and tracing tools (e.g., LangSmith, Braintrust)",
+     "Spreadsheets for labeling outputs",
+     "SQL",
+     "Amplitude or Mixpanel",
+     "Jira or Linear",
+     "Notion or Google Docs"
+    ],
+    "kpis": [
+     "Eval scores / accuracy on test sets",
+     "Task success or resolution rate",
+     "Hallucination or harmful-output rate",
+     "Cost per request and latency",
+     "Adoption and retention of the AI feature"
+    ],
+    "strategic_vs_exec": "Lots of hands-on execution (reviewing outputs, running evals) even at senior levels because the technology changes monthly; strategy covers which use cases to bet on.",
+    "entry_vs_senior": "Juniors own evals and one feature's quality; seniors decide which AI use cases the company builds, which models to use and how to manage risk."
+   },
+   "skills": [
+    {
+     "id": "ai_evals",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Build test sets and scoring rules to decide if model output is good enough"
+    },
+    {
+     "id": "prompting_ai_tools",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Try prompts and model settings to see what is possible before engineering commits"
+    },
+    {
+     "id": "machine_learning",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Understand how models are trained and why they fail, well enough to talk with ML engineers"
+    },
+    {
+     "id": "product_sense",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Pick tasks where AI actually helps users rather than adding a chatbot for its own sake"
+    },
+    {
+     "id": "product_requirements",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Specs that define behavior, guardrails and what happens when the model is wrong"
+    },
+    {
+     "id": "data_analysis",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Analyze failure categories and quality trends"
+    },
+    {
+     "id": "risk_assessment",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Spot safety, privacy and misuse risks before launch"
+    },
+    {
+     "id": "critical_thinking",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Question impressive demos and look for failure cases"
+    },
+    {
+     "id": "stakeholder_mgmt",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Bring legal, safety and engineering to a launch decision"
+    },
+    {
+     "id": "curiosity_learning",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Keep up with new models and tools that change every few months"
+    }
+   ],
+   "differentiating_skills": [
+    "ai_evals",
+    "prompting_ai_tools",
+    "machine_learning"
+   ],
+   "motivations": {
+    "primary": [
+     "innovation",
+     "curiosity",
+     "building"
+    ],
+    "secondary": [
+     "problem_solving",
+     "status"
+    ],
+    "why_rewarding": "You work on the newest technology and help decide how it actually gets used by real people.",
+    "drawn_to": "People who already experiment with AI tools, enjoy figuring out why they fail, and are fine with constant change.",
+    "not_for": "People who want stable, predictable work or clear right answers."
+   },
+   "dims": {
+    "collab": 2,
+    "structure": 2,
+    "mode": 1,
+    "level": -1,
+    "pace": 2,
+    "variability": 1,
+    "audience": 0,
+    "autonomy": 1,
+    "breadth": 1,
+    "horizon": 0,
+    "stability": 1,
+    "competition": 0,
+    "schedule": 1,
+    "location": 1,
+    "physical": -2
+   },
+   "experience": {
+    "stressors": [
+     "Technology and competitors change monthly",
+     "Public embarrassment if the AI says something wrong",
+     "Hype-driven executive expectations"
+    ],
+    "frustrations": [
+     "Quality is hard to measure",
+     "Model costs and limits",
+     "Roadmaps rewritten when a new model launches"
+    ],
+    "burnout_risk": "high",
+    "hours": "45-60; fast-moving teams, frequent launches",
+    "work_life": "Intense at AI startups; more structured at large companies.",
+    "loves": [
+     "Working on what is new",
+     "Visible, high-impact launches",
+     "Constant learning"
+    ],
+    "dislikes": [
+     "Hype vs. reality gaps",
+     "Ambiguous quality bars",
+     "Fast churn of plans"
+    ]
+   },
+   "pay": {
+    "region": "US",
+    "currency": "USD",
+    "entry": {
+     "low": null,
+     "high": null
+    },
+    "mid": {
+     "low": null,
+     "high": null
+    },
+    "senior": {
+     "low": null,
+     "high": null
+    },
+    "median": 149000,
+    "median_basis": "Glassdoor analysis of job postings (2023 to July 2025): average advertised product manager salary for AI roles $149,000 vs. $129,000 for non-AI PM roles. It is an average of postings, the page sits on Glassdoor's Netherlands site and US scope is not confirmed. BLS OOH: SOC 11-3021 Computer and information systems managers (the SOC the app maps to product management) had a May 2024 median of $171,200; it is a broader IT-management occupation, not product managers specifically.",
+    "confidence": "estimated",
+    "source_ids": [
+     "s20",
+     "s34",
+     "s2"
+    ],
+    "structure": "Base plus bonus; stock or startup equity often a large share",
+    "variability": "high",
+    "factors": [
+     "AI lab vs. traditional company",
+     "Equity",
+     "Metro area (Bay Area premium)",
+     "ML background"
+    ],
+    "geography": "Concentrated in the San Francisco Bay Area, Seattle and New York.",
+    "notes": "No AI-PM-specific salary ranges by level were found. Glassdoor's posting analysis shows about a 15% premium for AI PM roles ($149k vs. $129k average). Veritone's Q2 2025 analysis put the median for AI roles overall (not just PMs) at $165,006 vs. $129,698 for non-AI IT roles. Fact-check note: the Glassdoor posting analysis (s20, hosted on a Glassdoor Netherlands blog domain) was not re-confirmed by an independent search, so treat the $149k figure as indicative only."
+   },
+   "outlook": {
+    "demand": "growing",
+    "projection": null,
+    "trends": [
+     "Lenny's Newsletter's May 2025 job-market report has a section titled 'AI roles are exploding'",
+     "AI-related job postings kept rising through Q2 2025 per Veritone",
+     "Most software companies adding AI features"
+    ],
+    "emerging": [
+     "Agent product managers",
+     "Model quality / eval PMs"
+    ],
+    "ai_exposure": "medium",
+    "ai_notes": "The job exists because of AI; AI tools also help AI PMs prototype and evaluate faster. The judgment on quality, risk and use case stays human.",
+    "stability": "High demand now, but tied to AI investment cycles and could consolidate if AI becomes a skill every PM is expected to have.",
+    "advancement": "Fast advancement for people with real shipped AI experience.",
+    "future_specializations": [
+     "Agent PM",
+     "AI safety / trust PM"
+    ]
+   },
+   "confidence": 0.4,
+   "missing": [
+    "pay.entry",
+    "pay.mid",
+    "pay.senior",
+    "outlook.projection"
+   ],
+   "claims": [
+    {
+     "text": "Glassdoor's posting analysis found product manager salaries averaging $149,000 for AI roles vs. $129,000 for non-AI roles (postings through July 2025)",
+     "source_id": "s20",
+     "kind": "verified"
+    },
+    {
+     "text": "Lenny's Newsletter's 2025 product job market report includes a section titled 'AI roles are exploding'",
+     "source_id": "s22",
+     "kind": "verified"
+    },
+    {
+     "text": "Veritone reported the Q2 2025 median for AI roles at $165,006 vs. $129,698 for non-AI IT roles",
+     "source_id": "s34",
+     "kind": "verified"
+    },
+    {
+     "text": "AI PMs spend much of their time defining and measuring output quality (evals) because model outputs vary",
+     "kind": "common_pattern"
+    },
+    {
+     "text": "Marked emerging: the title has grown quickly since 2023 and responsibilities are still settling",
+     "kind": "inference"
+    }
+   ],
+   "researched_at": "2026-12-06"
+  },
+  {
+   "id": "pm.product_ops",
+   "name": "Product operations",
+   "parent_field": "pm",
+   "subcategory": "Tools, data and processes that help product teams work",
+   "status": "established",
+   "summary": "You don't own a product feature; you build the systems product managers rely on, like the feedback pipeline, the roadmap tool, launch checklists and the metrics dashboards, so the whole product team runs smoothly.",
+   "titles": {
+    "entry": [
+     "Product Operations Associate",
+     "Product Operations Analyst"
+    ],
+    "common": [
+     "Product Operations Manager",
+     "Product Ops Lead"
+    ],
+    "alternative": [
+     "Product Ops Specialist",
+     "Product Excellence Manager"
+    ]
+   },
+   "industries": [
+    "B2B SaaS",
+    "Fintech",
+    "Larger tech companies with many product teams"
+   ],
+   "employers": [
+    "Salesforce",
+    "Microsoft"
+   ],
+   "seniority": [
+    {
+     "level": "entry",
+     "title": "Product Operations Associate / Analyst",
+     "years": "0-2"
+    },
+    {
+     "level": "mid",
+     "title": "Product Operations Manager",
+     "years": "2-6"
+    },
+    {
+     "level": "senior",
+     "title": "Senior Product Ops Manager / Head of Product Ops",
+     "years": "6-10"
+    },
+    {
+     "level": "executive",
+     "title": "Director / VP of Product Operations",
+     "years": "10+"
+    }
+   ],
+   "progression": "Product ops associate or business analyst -> Product Operations Manager -> Head / Director of Product Operations -> VP Product Operations (or move into a PM role)",
+   "related": [
+    "pm.technical_program",
+    "pm.b2b_saas",
+    "pm.core_product"
+   ],
+   "education": {
+    "typical": "Bachelor's in business, information systems, economics or similar; often a second role after analyst, support or operations jobs.",
+    "certifications": [],
+    "pathways": [
+     "Business or data analyst role, then product ops",
+     "Customer support or success operations, then product ops",
+     "Program coordinator role on a product team"
+    ]
+   },
+   "new_grad_access": "low",
+   "work": {
+    "description": "Product operations makes a company's product team work better as a system. Instead of owning one feature, product ops sets up and runs the shared machinery: where customer feedback flows in and gets tagged, how roadmaps are kept in one tool, what every launch must go through, and which dashboards PMs use to check their metrics. They interview PMs about what wastes their time, pick and configure tools like Productboard, Pendo or Jira, and run recurring rituals like quarterly planning and launch reviews. Success means PMs spend less time on admin and leaders get one trusted view of what is being built and how it is doing.",
+    "responsibilities": [
+     "Run the customer feedback pipeline from support, sales and surveys into the product team",
+     "Own product tools (roadmap, analytics, feedback) and keep data clean",
+     "Run quarterly planning and launch-readiness processes",
+     "Build shared product metrics dashboards and reports for leadership",
+     "Onboard new PMs into team processes"
+    ],
+    "day_to_day": [
+     "Clean up 300 untagged feature requests in Productboard so PMs can see which themes are growing",
+     "Update the launch checklist after a launch went out without support docs",
+     "Build a Looker dashboard showing adoption for every feature released last quarter",
+     "Interview four PMs about where planning season wastes their time",
+     "Send the weekly 'what shipped' release notes to sales and support"
+    ],
+    "weekly": [
+     "Product leadership sync to report on planning status",
+     "Launch readiness review",
+     "Office hours for PMs on tools and data"
+    ],
+    "projects": [
+     "Roll out a new roadmap tool across 15 product teams",
+     "Design the quarterly planning process and templates",
+     "Set up in-app analytics (e.g., Pendo) and tracking standards",
+     "Create a single voice-of-customer report"
+    ],
+    "problems_solved": [
+     "Why does every team track its roadmap differently?",
+     "Why did a launch go out without sales or support knowing?",
+     "Where is customer feedback getting lost?"
+    ],
+    "stakeholders": [
+     "Product managers and product leadership",
+     "Engineering program managers",
+     "Customer support and success",
+     "Sales and product marketing",
+     "Data / analytics team"
+    ],
+    "collaboration": "Serves many PMs at once; works through influence and good tooling rather than owning a single team.",
+    "environment": "Hybrid or remote at mid-size and large SaaS companies; usually a small team (1-5 people).",
+    "tools": [
+     "Productboard or Aha!",
+     "Jira and Confluence",
+     "Pendo or Amplitude",
+     "Looker, Tableau or Power BI",
+     "Salesforce and Zendesk (feedback sources)",
+     "Airtable or Google Sheets",
+     "Notion",
+     "Zapier"
+    ],
+    "kpis": [
+     "Share of feedback tagged and routed",
+     "PM time saved on admin",
+     "On-time planning and launch readiness",
+     "Adoption of shared tools and dashboards",
+     "Data quality of product metrics"
+    ],
+    "strategic_vs_exec": "Mostly executional and process-building at entry level; senior product ops leaders shape how the product organization plans and decides.",
+    "entry_vs_senior": "Associates maintain tools, clean data and run reports; senior leads design the operating model (planning cadence, metrics, governance) for the whole product org."
+   },
+   "skills": [
+    {
+     "id": "process_improvement",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Find and fix friction in how product teams plan, launch and collect feedback"
+    },
+    {
+     "id": "organization",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Keep tools, templates and calendars tidy across many teams"
+    },
+    {
+     "id": "data_analysis",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Build reports on adoption, feedback themes and delivery"
+    },
+    {
+     "id": "data_viz",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Dashboards leadership actually reads"
+    },
+    {
+     "id": "stakeholder_mgmt",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Get busy PMs to adopt a new process or tool"
+    },
+    {
+     "id": "project_mgmt",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Run planning cycles and tool rollouts on schedule"
+    },
+    {
+     "id": "spreadsheets",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Track requests, launches and data clean-up"
+    },
+    {
+     "id": "synthesis",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Turn hundreds of feedback items into a few clear themes"
+    },
+    {
+     "id": "attention_to_detail",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Keep data and launch checklists accurate"
+    },
+    {
+     "id": "writing",
+     "importance": 1,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Release notes and process docs"
+    }
+   ],
+   "differentiating_skills": [
+    "process_improvement",
+    "organization",
+    "synthesis"
+   ],
+   "motivations": {
+    "primary": [
+     "problem_solving",
+     "helping",
+     "data"
+    ],
+    "secondary": [
+     "tangible",
+     "security"
+    ],
+    "why_rewarding": "You make a whole team's work easier and see the system you built get used every day.",
+    "drawn_to": "Organized people who like fixing broken processes, setting up tools and making data trustworthy.",
+    "not_for": "People who want to own a product decision themselves or be the visible face of a launch."
+   },
+   "dims": {
+    "collab": 1,
+    "structure": -1,
+    "mode": 1,
+    "level": 1,
+    "pace": 0,
+    "variability": 0,
+    "audience": 0,
+    "autonomy": 0,
+    "breadth": 1,
+    "horizon": 0,
+    "stability": -1,
+    "competition": -1,
+    "schedule": 0,
+    "location": 1,
+    "physical": -2
+   },
+   "experience": {
+    "stressors": [
+     "Getting busy PMs to follow processes",
+     "Being seen as 'admin'",
+     "Unclear ownership"
+    ],
+    "frustrations": [
+     "Tool sprawl",
+     "Messy data",
+     "Value of the role questioned in budget cuts"
+    ],
+    "burnout_risk": "low",
+    "hours": "40-50; heavier during quarterly planning",
+    "work_life": "Fairly predictable compared to PM roles.",
+    "loves": [
+     "Making things orderly",
+     "Broad view of the product org",
+     "Tangible process wins"
+    ],
+    "dislikes": [
+     "Policing processes",
+     "Little direct product ownership",
+     "Role not well understood"
+    ]
+   },
+   "pay": {
+    "region": "US",
+    "currency": "USD",
+    "entry": {
+     "low": 85000,
+     "high": 105000
+    },
+    "mid": {
+     "low": 105000,
+     "high": 140000
+    },
+    "senior": {
+     "low": 140000,
+     "high": 180000
+    },
+    "median": 97000,
+    "median_basis": "Payscale median base salary for Product Operations Manager (2026). Salary.com lists an average of $101,256 (April 2025); Glassdoor an average of $133,403. No BLS SOC covers product operations.",
+    "confidence": "sourced",
+    "source_ids": [
+     "s17",
+     "s16",
+     "s18",
+     "s19"
+    ],
+    "structure": "Base plus small bonus; stock at public tech companies",
+    "variability": "low",
+    "factors": [
+     "Company size",
+     "Metro area",
+     "Whether the role is analyst-level or a manager of a team"
+    ],
+    "geography": "Higher in New York and the Bay Area (Salary.com has state pages; New York runs above the national average).",
+    "notes": "Level bands ($85k-$105k entry, $105k-$140k mid, $140k-$180k+ senior) come from LaunchNotes, a product-ops software vendor, so treat them as rough. Payscale 2026 average $96,845, median $97k. Salary.com's median fell from $99,310 (2023) to $96,119 (2025). Glassdoor's $133,403 average is much higher. Sources disagree by over $30k."
+   },
+   "outlook": {
+    "demand": "unknown",
+    "projection": null,
+    "trends": [
+     "Salary.com shows median pay flat to slightly down from 2023 to 2025",
+     "Product ops teams most common at mid-size and large SaaS companies"
+    ],
+    "emerging": [
+     "AI tools that auto-tag feedback and draft release notes"
+    ],
+    "ai_exposure": "high",
+    "ai_notes": "Much of the work (tagging feedback, compiling reports, writing release notes) is highly automatable with AI; the remaining value is designing the process and getting people to use it.",
+    "stability": "Small teams that are vulnerable in cost cuts; no independent growth data was found.",
+    "advancement": "Head of product ops, or a move into product management or chief-of-staff roles.",
+    "future_specializations": []
+   },
+   "confidence": 0.5,
+   "missing": [
+    "outlook.projection"
+   ],
+   "claims": [
+    {
+     "text": "Payscale 2026 Product Operations Manager average $96,845, median $97k",
+     "source_id": "s17",
+     "kind": "verified"
+    },
+    {
+     "text": "Salary.com Product Operations average $101,256 (April 2025); median fell from $99,310 in 2023 to $96,119 in 2025",
+     "source_id": "s16",
+     "kind": "verified"
+    },
+    {
+     "text": "Glassdoor Product Operations Manager average $133,403",
+     "source_id": "s18",
+     "kind": "verified"
+    },
+    {
+     "text": "LaunchNotes estimates bands of $85k-$105k (entry), $105k-$140k (mid), $140k-$180k+ (senior)",
+     "source_id": "s19",
+     "kind": "verified"
+    },
+    {
+     "text": "Product ops owns feedback pipelines, product tooling, planning rituals and shared metrics rather than a product area",
+     "kind": "common_pattern"
+    },
+    {
+     "text": "Executional, cooperative and low-burnout dimension scores are inferred from product ops job descriptions",
+     "kind": "inference"
+    }
+   ],
+   "researched_at": "2026-12-06"
+  },
+  {
+   "id": "pm.technical_program",
+   "name": "Technical program management",
+   "parent_field": "pm",
+   "subcategory": "Delivering large, multi-team technical projects on time",
+   "status": "established",
+   "summary": "Once the product people decide what to build, you make sure it actually ships: you map which engineering teams must do what, in what order, track risks, and keep everyone on schedule.",
+   "titles": {
+    "entry": [
+     "Associate Technical Program Manager",
+     "Technical Program Manager Intern",
+     "IT Project Coordinator"
+    ],
+    "common": [
+     "Technical Program Manager (TPM)",
+     "IT Project Manager"
+    ],
+    "alternative": [
+     "Engineering Program Manager",
+     "Technical Project Manager",
+     "Program Manager, Engineering"
+    ]
+   },
+   "industries": [
+    "Big tech",
+    "Cloud and infrastructure",
+    "Hardware and devices",
+    "Finance and insurance IT",
+    "Consulting and IT services"
+   ],
+   "employers": [
+    "Google",
+    "Meta",
+    "LinkedIn",
+    "Salesforce"
+   ],
+   "seniority": [
+    {
+     "level": "entry",
+     "title": "Associate TPM / IT Project Coordinator",
+     "years": "0-2"
+    },
+    {
+     "level": "mid",
+     "title": "Technical Program Manager",
+     "years": "2-6"
+    },
+    {
+     "level": "senior",
+     "title": "Senior / Staff TPM",
+     "years": "6-10"
+    },
+    {
+     "level": "executive",
+     "title": "Principal TPM / Director of Program Management",
+     "years": "10+"
+    }
+   ],
+   "progression": "Project coordinator or engineer -> TPM -> Senior TPM -> Staff / Principal TPM -> Director of TPM",
+   "related": [
+    "pm.technical_platform",
+    "pm.product_ops",
+    "pm.core_product"
+   ],
+   "education": {
+    "typical": "Bachelor's in CS, engineering or information systems; big-tech TPMs usually need real technical depth. IT project manager roles in non-tech companies are more open to business majors.",
+    "certifications": [
+     "PMP (Project Management Professional)",
+     "Certified ScrumMaster (CSM)",
+     "CAPM for entry level"
+    ],
+    "pathways": [
+     "Software engineer who moves into program management",
+     "IT project coordinator, then project manager",
+     "Engineering operations or consulting, then TPM"
+    ]
+   },
+   "new_grad_access": "medium",
+   "work": {
+    "description": "A technical program manager owns the 'how and when' of large technical projects that span many teams, such as launching a product in a new country, migrating a company to a new data center, or shipping a new device. Product managers define what should be built; the TPM breaks it into workstreams, finds dependencies (team B cannot start until team A's API is ready), builds the schedule, tracks risks, and runs the meetings and status reports that keep 5 to 20 teams moving together. When something slips, the TPM figures out the impact and the options and brings a decision to leaders. Success is shipping on time, to the quality bar, without surprises.",
+    "responsibilities": [
+     "Plan large cross-team programs: scope, milestones, dependencies and schedule",
+     "Track progress and risks and escalate early",
+     "Run status meetings, launch reviews and go/no-go decisions",
+     "Coordinate engineering, QA, security, legal and operations for launch",
+     "Run retrospectives and improve how teams deliver"
+    ],
+    "day_to_day": [
+     "Update the program plan after the payments team says their piece is two weeks late, and show which launch dates move",
+     "Run a 30-minute cross-team sync and leave with owners and dates for five open issues",
+     "Write the weekly status report: green / yellow / red per workstream, top risks, decisions needed",
+     "Chase the security review that is blocking a launch",
+     "Sit in an architecture review to understand which systems a change touches"
+    ],
+    "weekly": [
+     "Cross-team program sync",
+     "Status report to leadership",
+     "Risk review with engineering managers"
+    ],
+    "projects": [
+     "Launch a product in a new region (legal, payments, localization, infrastructure)",
+     "Migrate services from old infrastructure to the cloud",
+     "Coordinate a hardware or device launch across firmware, app and manufacturing",
+     "Company-wide compliance or security program"
+    ],
+    "problems_solved": [
+     "Can we still hit the launch date, and what has to give if not?",
+     "Which team is the real bottleneck?",
+     "How do 12 teams agree on one plan?"
+    ],
+    "stakeholders": [
+     "Engineering managers and tech leads",
+     "Product managers",
+     "QA and release engineering",
+     "Security, privacy and legal",
+     "Operations and support",
+     "Executives who own the launch"
+    ],
+    "collaboration": "Constant coordination across many teams; the TPM is often the only person who sees the whole plan.",
+    "environment": "Hybrid; big tech often more office-based for large programs; many meetings across time zones.",
+    "tools": [
+     "Jira and Jira Advanced Roadmaps",
+     "Smartsheet or Microsoft Project",
+     "Asana",
+     "Confluence or Google Docs",
+     "Google Sheets / Excel",
+     "Slack or Teams",
+     "Gantt charts and dependency maps"
+    ],
+    "kpis": [
+     "On-time delivery of milestones",
+     "Number and severity of launch issues",
+     "Risks found early vs. late",
+     "Cross-team dependency delays",
+     "Stakeholder satisfaction"
+    ],
+    "strategic_vs_exec": "Mostly execution-focused; senior TPMs shape technical strategy and how large organizations plan.",
+    "entry_vs_senior": "Juniors own one workstream's schedule, notes and tracking; senior TPMs run company-critical programs, influence architecture and lead other TPMs."
+   },
+   "skills": [
+    {
+     "id": "project_mgmt",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Break a big launch into milestones, owners and dates and keep it on track"
+    },
+    {
+     "id": "stakeholder_mgmt",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Keep 5-20 teams aligned and bring decisions to leaders"
+    },
+    {
+     "id": "systems_thinking",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Understand system dependencies well enough to see what a delay breaks"
+    },
+    {
+     "id": "risk_assessment",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Spot schedule and technical risks early and plan options"
+    },
+    {
+     "id": "organization",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Run trackers, meeting notes and action items across many teams"
+    },
+    {
+     "id": "software_dev",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Follow engineering discussions; big-tech TPM roles often expect a technical background"
+    },
+    {
+     "id": "composure_under_pressure",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Stay calm when a launch date is slipping"
+    },
+    {
+     "id": "writing",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Crisp status reports and decision docs"
+    },
+    {
+     "id": "conflict_resolution",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Settle priority clashes between teams"
+    },
+    {
+     "id": "process_improvement",
+     "importance": 2,
+     "essential": false,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Fix how teams plan and deliver after each program"
+    }
+   ],
+   "differentiating_skills": [
+    "project_mgmt",
+    "risk_assessment",
+    "organization"
+   ],
+   "motivations": {
+    "primary": [
+     "achievement",
+     "tangible",
+     "leadership"
+    ],
+    "secondary": [
+     "people",
+     "security"
+    ],
+    "why_rewarding": "You make huge, complicated launches actually happen and can point to the ship date as your win.",
+    "drawn_to": "Highly organized people who like being the one who knows how everything fits together and keeping a big group moving.",
+    "not_for": "People who want to decide what the product should be, or who dislike meetings, follow-ups and chasing people."
+   },
+   "dims": {
+    "collab": 2,
+    "structure": 0,
+    "mode": 1,
+    "level": 1,
+    "pace": 1,
+    "variability": 1,
+    "audience": 0,
+    "autonomy": 0,
+    "breadth": 1,
+    "horizon": 0,
+    "stability": -1,
+    "competition": -1,
+    "schedule": 0,
+    "location": 0,
+    "physical": -2
+   },
+   "experience": {
+    "stressors": [
+     "Being responsible for dates other teams control",
+     "Escalations when programs slip",
+     "Meetings across time zones"
+    ],
+    "frustrations": [
+     "Seen as 'note-taker' when the role is not respected",
+     "Constant follow-ups",
+     "Little say in what gets built"
+    ],
+    "burnout_risk": "medium",
+    "hours": "45-55; spikes before launches; some early or late calls with global teams",
+    "work_life": "Predictable most weeks, intense near launches.",
+    "loves": [
+     "Seeing big launches ship",
+     "Big-picture view",
+     "Clear, measurable outcomes"
+    ],
+    "dislikes": [
+     "Chasing updates",
+     "Meeting load",
+     "Blame when others slip"
+    ]
+   },
+   "pay": {
+    "region": "US",
+    "currency": "USD",
+    "entry": {
+     "low": null,
+     "high": null
+    },
+    "mid": {
+     "low": 180000,
+     "high": 310000
+    },
+    "senior": {
+     "low": null,
+     "high": null
+    },
+    "median": 240000,
+    "median_basis": "Levels.fyi US median total compensation for Technical Program Manager (base + stock + bonus, 2026 snapshot). For comparison, BLS OOH May 2025 median for the broader SOC 13-1082 Project management specialists is $102,320 (includes non-tech project managers). SOC 15-1299.09 IT project managers has no separate BLS wage in the results found.",
+    "confidence": "sourced",
+    "source_ids": [
+     "s1",
+     "s8",
+     "s9"
+    ],
+    "structure": "Base plus bonus; stock at big tech makes a large share of total pay",
+    "variability": "medium",
+    "factors": [
+     "Big tech vs. other industries",
+     "Technical background",
+     "Metro area (Bay Area median total comp about $318,000 on Levels.fyi)"
+    ],
+    "geography": "Levels.fyi shows the San Francisco Bay Area paying the most; BLS shows project management specialists in finance and insurance among the higher-paid industries.",
+    "notes": "Mid = Levels.fyi US TPM 25th-75th percentile total compensation ($180k-$310k). Payscale 2025 average TPM base salary $135,650. BLS May 2025 median for all project management specialists $102,320. Big-tech TPM pay and general project-manager pay differ a lot; the BLS figure is closer to non-tech IT project roles. No entry or senior-specific figures found. Later Levels.fyi snapshots show the US TPM median at about $250,000 (25th $189k, 75th $314k); the $240k figure is from an April 2026 snapshot."
+   },
+   "outlook": {
+    "demand": "growing",
+    "projection": {
+     "pct": 7,
+     "period": "2025-2035",
+     "basis": "BLS SOC 13-1082 Project management specialists (broader than TPM)",
+     "source_id": "s1"
+    },
+    "trends": [
+     "About 76,500 project management specialist openings projected each year (BLS)",
+     "Product/project manager postings rose 20.8% in Q2 2025 per Veritone"
+    ],
+    "emerging": [
+     "AI tools generating status reports and dependency maps"
+    ],
+    "ai_exposure": "medium",
+    "ai_notes": "AI can draft status reports, meeting notes and schedule updates; negotiating trade-offs between teams and owning launch decisions stays human.",
+    "stability": "Steady demand for project management overall; big-tech TPM teams can be cut in layoffs.",
+    "advancement": "Staff/principal TPM or director of program management; some move into engineering management or chief-of-staff roles.",
+    "future_specializations": [
+     "AI infrastructure program manager"
+    ]
+   },
+   "confidence": 0.65,
+   "missing": [
+    "pay.entry",
+    "pay.senior"
+   ],
+   "claims": [
+    {
+     "text": "BLS: project management specialists' median annual wage was $102,320 in May 2025",
+     "source_id": "s1",
+     "kind": "verified"
+    },
+    {
+     "text": "BLS projects 7% employment growth for project management specialists from 2025 to 2035, about 76,500 openings per year",
+     "source_id": "s1",
+     "kind": "verified"
+    },
+    {
+     "text": "Levels.fyi lists US TPM median total compensation of $240,000 (25th $180k, 75th $310k)",
+     "source_id": "s8",
+     "kind": "verified"
+    },
+    {
+     "text": "Payscale reports an average TPM base salary of $135,650 (2025)",
+     "source_id": "s9",
+     "kind": "verified"
+    },
+    {
+     "text": "PMs define product requirements; TPMs execute them and are responsible for delivering on time and to a quality bar",
+     "source_id": "s30",
+     "kind": "common_pattern"
+    },
+    {
+     "text": "Product and program titles vary by company; one company's product manager can be another's program manager",
+     "source_id": "s31",
+     "kind": "common_pattern"
+    },
+    {
+     "text": "Executional, collaborative dimension scores are inferred from TPM job descriptions",
+     "kind": "inference"
+    }
+   ],
+   "researched_at": "2026-12-06"
+  }
+ ],
+ "clusters": [
+  {
+   "id": "pm.c1",
+   "name": "Which kind of product manager: consumer, business, growth or AI",
+   "members": [
+    "pm.core_product",
+    "pm.b2b_saas",
+    "pm.growth_pm",
+    "pm.ai_product"
+   ],
+   "common": "All four decide what a product team builds, write specs, prioritize ruthlessly and work daily with engineers and designers without managing them.",
+   "differences": [
+    {
+     "id": "pm.core_product",
+     "distinct": "Owns a user-facing feature end to end, driven by user research and judgment about what people need",
+     "responsibilities": "Roadmap, PRDs, user interviews, launch metrics",
+     "skills": [
+      "product_sense",
+      "user_research",
+      "product_requirements"
+     ],
+     "motivations": [
+      "building",
+      "understanding_people"
+     ],
+     "preferences": "Most generalist (breadth +2); balanced creative/analytical"
+    },
+    {
+     "id": "pm.b2b_saas",
+     "distinct": "Builds for paying business customers; works closely with sales and big accounts",
+     "responsibilities": "Customer calls, feature gaps, permissions and integrations, packaging",
+     "skills": [
+      "business_acumen",
+      "active_listening",
+      "competitive_analysis"
+     ],
+     "motivations": [
+      "problem_solving",
+      "influence"
+     ],
+     "preferences": "More people-facing (audience +1), longer horizon, steadier pace"
+    },
+    {
+     "id": "pm.growth_pm",
+     "distinct": "Owns one funnel number and moves it with a steady stream of A/B tests",
+     "responsibilities": "Funnel analysis, experiment design, readouts",
+     "skills": [
+      "experimentation",
+      "statistics",
+      "sql"
+     ],
+     "motivations": [
+      "data",
+      "achievement",
+      "competition"
+     ],
+     "preferences": "Most analytical (mode +2), fastest pace, short horizon, competitive"
+    },
+    {
+     "id": "pm.ai_product",
+     "distinct": "Defines what an AI feature should do and how to measure whether its outputs are good enough",
+     "responsibilities": "Evals, failure review, quality/cost/safety trade-offs",
+     "skills": [
+      "ai_evals",
+      "prompting_ai_tools",
+      "machine_learning"
+     ],
+     "motivations": [
+      "innovation",
+      "curiosity"
+     ],
+     "preferences": "Most ambiguous (structure +2), fast-paced, startup-leaning"
+    }
+   ],
+   "question_ids": [
+    "pm.q1",
+    "pm.q2",
+    "pm.q4",
+    "pm.q5"
+   ],
+   "fit_patterns": [
+    {
+     "id": "pm.core_product",
+     "pattern": "Picks interviewing users and deciding what to build next; enjoys 'nobody knows if users want this' uncertainty"
+    },
+    {
+     "id": "pm.b2b_saas",
+     "pattern": "Picks customer calls, renewals and serving a few hundred business customers"
+    },
+    {
+     "id": "pm.growth_pm",
+     "pattern": "Picks funnels, A/B tests and pricing-page experiments; likes a clear scoreboard"
+    },
+    {
+     "id": "pm.ai_product",
+     "pattern": "Picks reviewing AI failures, building eval sets and living with unpredictable model behavior"
+    }
+   ]
+  },
+  {
+   "id": "pm.c2",
+   "name": "'Technical product' vs. 'technical program' vs. product ops",
+   "members": [
+    "pm.technical_platform",
+    "pm.technical_program",
+    "pm.product_ops"
+   ],
+   "common": "All three sit close to engineering, are judged on whether many teams can move faster, and work mostly behind the scenes rather than with end users.",
+   "differences": [
+    {
+     "id": "pm.technical_platform",
+     "distinct": "Decides WHAT a platform or API should do; its customers are developers",
+     "responsibilities": "Platform roadmap, API specs, adoption and reliability metrics",
+     "skills": [
+      "systems_thinking",
+      "software_dev",
+      "cloud"
+     ],
+     "motivations": [
+      "building",
+      "mastery"
+     ],
+     "preferences": "Strategic (level -1), long horizon, specialist"
+    },
+    {
+     "id": "pm.technical_program",
+     "distinct": "Owns HOW and WHEN a multi-team technical project ships, not what it is",
+     "responsibilities": "Schedules, dependencies, risks, status reports, launch go/no-go",
+     "skills": [
+      "project_mgmt",
+      "risk_assessment",
+      "organization"
+     ],
+     "motivations": [
+      "achievement",
+      "tangible",
+      "leadership"
+     ],
+     "preferences": "Executional (level +1), fast-paced, more in person"
+    },
+    {
+     "id": "pm.product_ops",
+     "distinct": "Builds the tools, data and processes the product team itself runs on",
+     "responsibilities": "Feedback pipeline, product tools, planning process, dashboards",
+     "skills": [
+      "process_improvement",
+      "organization",
+      "synthesis"
+     ],
+     "motivations": [
+      "problem_solving",
+      "helping"
+     ],
+     "preferences": "Executional, lower burnout, serves other PMs as customers"
+    }
+   ],
+   "question_ids": [
+    "pm.q1",
+    "pm.q3",
+    "pm.q4",
+    "pm.q6"
+   ],
+   "fit_patterns": [
+    {
+     "id": "pm.technical_platform",
+     "pattern": "Picks API design, system diagrams and engineers as customers"
+    },
+    {
+     "id": "pm.technical_program",
+     "pattern": "Picks building the cross-team schedule, chasing blockers and owning the launch date"
+    },
+    {
+     "id": "pm.product_ops",
+     "pattern": "Picks setting up tools and processes for other PMs and fixing why launches go wrong"
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "pm.q1",
+   "stage": "refine",
+   "prompt": "Your product team has two free weeks before planning closes. Which project do you grab?",
+   "choices": [
+    {
+     "id": "a",
+     "label": "Interview eight people who downloaded the app and quit in the first week, and write up why",
+     "effects": {
+      "pm.core_product": 3,
+      "pm.growth_pm": 1,
+      "pm.technical_program": -1
+     },
+     "dims": {
+      "audience": 1
+     },
+     "motivations": [
+      "understanding_people"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "Run an A/B test on the signup screen and report whether conversion actually moved",
+     "effects": {
+      "pm.growth_pm": 3,
+      "pm.product_ops": -1
+     },
+     "dims": {
+      "mode": 2,
+      "horizon": 1
+     },
+     "motivations": [
+      "data"
+     ]
+    },
+    {
+     "id": "c",
+     "label": "Map every team the next launch depends on and build the schedule that gets it out on time",
+     "effects": {
+      "pm.technical_program": 3,
+      "pm.core_product": -1
+     },
+     "dims": {
+      "level": 1
+     },
+     "motivations": [
+      "achievement"
+     ]
+    },
+    {
+     "id": "d",
+     "label": "Sit in on calls with three big business customers and figure out what would make them renew",
+     "effects": {
+      "pm.b2b_saas": 3,
+      "pm.technical_platform": -1
+     },
+     "dims": {
+      "audience": 2
+     },
+     "motivations": [
+      "people"
+     ]
+    },
+    {
+     "id": "e",
+     "label": "Decide what the next version of the payments API should look like and write its docs for other engineers",
+     "effects": {
+      "pm.technical_platform": 3,
+      "pm.growth_pm": -1
+     },
+     "dims": {
+      "audience": -1,
+      "horizon": -1
+     },
+     "motivations": [
+      "building"
+     ]
+    }
+   ],
+   "differentiates": [
+    "pm.core_product",
+    "pm.growth_pm",
+    "pm.technical_program",
+    "pm.b2b_saas",
+    "pm.technical_platform"
+   ],
+   "dimensions": [
+    "audience",
+    "mode",
+    "level"
+   ],
+   "follow_up": {
+    "c": [
+     "pm.q5"
+    ],
+    "e": [
+     "pm.q3"
+    ]
+   },
+   "why": "Each option is the signature project of a different specialization: user research, experiments, program delivery, customer calls, platform design."
+  },
+  {
+   "id": "pm.q2",
+   "stage": "refine",
+   "prompt": "A feature you helped launch last week is getting complaints. What do you do first?",
+   "choices": [
+    {
+     "id": "a",
+     "label": "Open the funnel dashboard to see exactly where usage dropped",
+     "effects": {
+      "pm.growth_pm": 2,
+      "pm.product_ops": 1
+     },
+     "dims": {
+      "mode": 1
+     },
+     "motivations": [
+      "data"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "Call the two biggest customers who complained and hear it from them",
+     "effects": {
+      "pm.b2b_saas": 3,
+      "pm.core_product": 1,
+      "pm.product_ops": -1
+     },
+     "dims": {
+      "audience": 2
+     },
+     "motivations": [
+      "people"
+     ]
+    },
+    {
+     "id": "c",
+     "label": "Pull 50 of the worst AI-generated answers and sort them into types of failure",
+     "effects": {
+      "pm.ai_product": 3,
+      "pm.technical_program": -1
+     },
+     "dims": {
+      "structure": 1
+     },
+     "motivations": [
+      "curiosity"
+     ]
+    },
+    {
+     "id": "d",
+     "label": "Find out whether the fix is blocked by another team and get a firm date from them",
+     "effects": {
+      "pm.technical_program": 2,
+      "pm.technical_platform": 1,
+      "pm.ai_product": -1
+     },
+     "dims": {
+      "level": 1
+     },
+     "motivations": [
+      "achievement"
+     ]
+    },
+    {
+     "id": "e",
+     "label": "Read the support tickets and rewrite the spec for what the fix should do",
+     "effects": {
+      "pm.core_product": 2,
+      "pm.b2b_saas": 1
+     },
+     "motivations": [
+      "problem_solving"
+     ]
+    }
+   ],
+   "differentiates": [
+    "pm.growth_pm",
+    "pm.b2b_saas",
+    "pm.ai_product",
+    "pm.technical_program",
+    "pm.core_product"
+   ],
+   "dimensions": [
+    "mode",
+    "audience",
+    "level"
+   ],
+   "why": "Separates data-first (growth), customer-first (B2B), model-quality-first (AI), delivery-first (TPM) and spec-first (core PM) instincts."
+  },
+  {
+   "id": "pm.q3",
+   "stage": "refine",
+   "prompt": "A year from now, which of these do you most want to be really good at?",
+   "choices": [
+    {
+     "id": "a",
+     "label": "Writing SQL and reading retention charts without asking an analyst",
+     "effects": {
+      "pm.growth_pm": 2,
+      "pm.product_ops": 1
+     },
+     "dims": {
+      "mode": 1
+     },
+     "motivations": [
+      "data",
+      "mastery"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "Running user interviews and turning them into a clear feature spec",
+     "effects": {
+      "pm.core_product": 3,
+      "pm.b2b_saas": 1
+     },
+     "dims": {
+      "mode": -1
+     },
+     "motivations": [
+      "understanding_people"
+     ]
+    },
+    {
+     "id": "c",
+     "label": "Reading API docs and system diagrams well enough to argue with senior engineers",
+     "effects": {
+      "pm.technical_platform": 3,
+      "pm.technical_program": 1,
+      "pm.product_ops": -1
+     },
+     "dims": {
+      "breadth": -1
+     },
+     "motivations": [
+      "mastery"
+     ]
+    },
+    {
+     "id": "d",
+     "label": "Building test sets to judge whether an AI model's answers are good enough",
+     "effects": {
+      "pm.ai_product": 3,
+      "pm.b2b_saas": -1
+     },
+     "motivations": [
+      "innovation"
+     ]
+    },
+    {
+     "id": "e",
+     "label": "Setting up tools and processes so 15 product teams plan and launch the same way",
+     "effects": {
+      "pm.product_ops": 3,
+      "pm.core_product": -1
+     },
+     "dims": {
+      "level": 1
+     },
+     "motivations": [
+      "helping"
+     ]
+    }
+   ],
+   "differentiates": [
+    "pm.growth_pm",
+    "pm.core_product",
+    "pm.technical_platform",
+    "pm.ai_product",
+    "pm.product_ops"
+   ],
+   "dimensions": [
+    "mode",
+    "breadth",
+    "level"
+   ],
+   "why": "Each skill is the one that most separates a specialization from its neighbours."
+  },
+  {
+   "id": "pm.q4",
+   "stage": "refine",
+   "prompt": "Who would you rather have as the main 'customer' you serve every week?",
+   "choices": [
+    {
+     "id": "a",
+     "label": "Millions of anonymous app users you mostly see through data",
+     "effects": {
+      "pm.growth_pm": 2,
+      "pm.core_product": 1,
+      "pm.b2b_saas": -1
+     },
+     "dims": {
+      "audience": -1
+     },
+     "motivations": [
+      "data"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "A few hundred companies whose admins email you with requests",
+     "effects": {
+      "pm.b2b_saas": 3,
+      "pm.growth_pm": -1
+     },
+     "dims": {
+      "audience": 1
+     },
+     "motivations": [
+      "problem_solving"
+     ]
+    },
+    {
+     "id": "c",
+     "label": "The engineers inside your own company who build on your tools",
+     "effects": {
+      "pm.technical_platform": 3,
+      "pm.core_product": -1
+     },
+     "dims": {
+      "audience": -1
+     },
+     "motivations": [
+      "building"
+     ]
+    },
+    {
+     "id": "d",
+     "label": "The other product managers on your team, whose work you make easier",
+     "effects": {
+      "pm.product_ops": 3,
+      "pm.ai_product": -1
+     },
+     "motivations": [
+      "helping"
+     ]
+    },
+    {
+     "id": "e",
+     "label": "An executive who is counting on a big launch happening on a specific date",
+     "effects": {
+      "pm.technical_program": 3,
+      "pm.product_ops": -1
+     },
+     "dims": {
+      "pace": 1
+     },
+     "motivations": [
+      "achievement"
+     ]
+    },
+    {
+     "id": "f",
+     "label": "People trying an AI assistant for the first time and deciding whether to trust it",
+     "effects": {
+      "pm.ai_product": 3,
+      "pm.technical_program": -1
+     },
+     "dims": {
+      "structure": 1
+     },
+     "motivations": [
+      "innovation"
+     ]
+    }
+   ],
+   "differentiates": [
+    "pm.growth_pm",
+    "pm.b2b_saas",
+    "pm.technical_platform",
+    "pm.product_ops",
+    "pm.technical_program",
+    "pm.ai_product"
+   ],
+   "dimensions": [
+    "audience"
+   ],
+   "why": "The 'customer' each role serves is one of the clearest real differences between PM specializations."
+  },
+  {
+   "id": "pm.q5",
+   "stage": "refine",
+   "prompt": "Every product job has uncertainty. Which kind sounds most fun to work with?",
+   "choices": [
+    {
+     "id": "a",
+     "label": "The AI gives a different answer every time, and you decide when it is good enough to ship",
+     "effects": {
+      "pm.ai_product": 3,
+      "pm.product_ops": -1,
+      "pm.technical_program": -1
+     },
+     "dims": {
+      "structure": 2
+     },
+     "motivations": [
+      "innovation"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "Nobody knows whether users even want this feature yet",
+     "effects": {
+      "pm.core_product": 3,
+      "pm.ai_product": 1
+     },
+     "dims": {
+      "structure": 1
+     },
+     "motivations": [
+      "building"
+     ]
+    },
+    {
+     "id": "c",
+     "label": "Five teams have to finish in the right order and one is already behind",
+     "effects": {
+      "pm.technical_program": 3,
+      "pm.ai_product": -1
+     },
+     "dims": {
+      "level": 1,
+      "pace": 1
+     },
+     "motivations": [
+      "achievement"
+     ]
+    },
+    {
+     "id": "d",
+     "label": "A small change to the pricing page could add 2% revenue or lose it",
+     "effects": {
+      "pm.growth_pm": 2,
+      "pm.b2b_saas": 1
+     },
+     "dims": {
+      "mode": 1
+     },
+     "motivations": [
+      "competition"
+     ]
+    },
+    {
+     "id": "e",
+     "label": "Ten teams track their work ten different ways and leadership cannot see what is shipping",
+     "effects": {
+      "pm.product_ops": 3,
+      "pm.growth_pm": -1
+     },
+     "dims": {
+      "structure": -1
+     },
+     "motivations": [
+      "problem_solving"
+     ]
+    }
+   ],
+   "differentiates": [
+    "pm.ai_product",
+    "pm.core_product",
+    "pm.technical_program",
+    "pm.growth_pm",
+    "pm.product_ops"
+   ],
+   "dimensions": [
+    "structure",
+    "level"
+   ],
+   "why": "Separates comfort with model unpredictability, user uncertainty, schedule risk, revenue risk and process chaos."
+  },
+  {
+   "id": "pm.q6",
+   "stage": "refine",
+   "prompt": "Your launch slipped by a week. Which part of the post-mortem do you want to write?",
+   "choices": [
+    {
+     "id": "a",
+     "label": "Why the timeline slipped and the new checklist so it never happens again",
+     "effects": {
+      "pm.product_ops": 2,
+      "pm.technical_program": 2,
+      "pm.growth_pm": -1
+     },
+     "dims": {
+      "level": 1
+     },
+     "motivations": [
+      "tangible"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "What we learned about users and what we should build next",
+     "effects": {
+      "pm.core_product": 2,
+      "pm.ai_product": 1,
+      "pm.technical_program": -1
+     },
+     "dims": {
+      "level": -1
+     },
+     "motivations": [
+      "ideas"
+     ]
+    },
+    {
+     "id": "c",
+     "label": "Which enterprise customers were affected and what we promised them",
+     "effects": {
+      "pm.b2b_saas": 3,
+      "pm.technical_platform": -1
+     },
+     "dims": {
+      "audience": 2
+     },
+     "motivations": [
+      "people"
+     ]
+    },
+    {
+     "id": "d",
+     "label": "Which system dependency caused it and how the API should change",
+     "effects": {
+      "pm.technical_platform": 3,
+      "pm.core_product": -1
+     },
+     "dims": {
+      "mode": 1,
+      "horizon": -1
+     },
+     "motivations": [
+      "problem_solving"
+     ]
+    },
+    {
+     "id": "e",
+     "label": "How many signups the delay cost and how to win them back",
+     "effects": {
+      "pm.growth_pm": 2,
+      "pm.product_ops": -1
+     },
+     "dims": {
+      "mode": 1
+     },
+     "motivations": [
+      "data"
+     ]
+    }
+   ],
+   "differentiates": [
+    "pm.product_ops",
+    "pm.technical_program",
+    "pm.core_product",
+    "pm.b2b_saas",
+    "pm.technical_platform",
+    "pm.growth_pm"
+   ],
+   "dimensions": [
+    "level",
+    "audience",
+    "mode"
+   ],
+   "why": "Each role writes a different post-mortem: process, user learning, customer impact, technical cause or metric impact."
+  }
+ ],
+ "new_skills": [
+  {
+   "id": "product_requirements",
+   "name": "Writing product requirements (PRDs)",
+   "category": "functional",
+   "definition": "Writing specs that define the problem, user stories, behavior, edge cases and success metrics clearly enough for engineers and designers to build from"
+  },
+  {
+   "id": "ai_evals",
+   "name": "AI evaluation design",
+   "category": "technical",
+   "definition": "Building test sets, rubrics and metrics to judge whether an AI model's outputs are accurate, safe and good enough to ship"
+  }
+ ],
+ "sources": [
+  {
+   "id": "s1",
+   "title": "Project Management Specialists (Occupational Outlook Handbook)",
+   "publisher": "U.S. Bureau of Labor Statistics",
+   "url": "https://www.bls.gov/ooh/business-and-financial/project-management-specialists.htm",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "government"
+  },
+  {
+   "id": "s2",
+   "title": "Computer and Information Systems Managers (Occupational Outlook Handbook)",
+   "publisher": "U.S. Bureau of Labor Statistics",
+   "url": "https://www.bls.gov/ooh/management/computer-and-information-systems-managers.htm",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "US",
+   "type": "government"
+  },
+  {
+   "id": "s3",
+   "title": "Product Manager Salary, United States",
+   "publisher": "Levels.fyi",
+   "url": "https://www.levels.fyi/t/product-manager/locations/united-states",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s4",
+   "title": "Senior Product Manager Salary, United States",
+   "publisher": "Levels.fyi",
+   "url": "https://www.levels.fyi/t/product-manager/levels/senior/locations/united-states",
+   "accessed": "2026-12-06",
+   "published": "2025-12",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s5",
+   "title": "How much were product managers paid in 2025?",
+   "publisher": "Mind the Product",
+   "url": "https://mindtheproduct.com/how-much-were-product-managers-paid-in-2025/",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "publication"
+  },
+  {
+   "id": "s6",
+   "title": "Average Associate Product Manager Salary",
+   "publisher": "Payscale",
+   "url": "https://www.payscale.com/research/US/Job=Associate_Product_Manager/Salary",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s7",
+   "title": "Google: Associate Product Manager, University Graduate, 2025 Start (job posting)",
+   "publisher": "The Muse (Google posting)",
+   "url": "https://themuse.com/jobs/google/associate-product-manager-university-graduate-2025-start",
+   "accessed": "2026-12-06",
+   "published": "2024",
+   "scope": "US",
+   "type": "employer_posting"
+  },
+  {
+   "id": "s8",
+   "title": "Technical Program Manager Salary, United States",
+   "publisher": "Levels.fyi",
+   "url": "https://www.levels.fyi/en-gb/t/technical-program-manager/locations/united-states",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s9",
+   "title": "Average Technical Program Manager (TPM) Salary",
+   "publisher": "Payscale",
+   "url": "https://www.payscale.com/research/US/Job=Technical_Program_Manager_(TPM)/Salary",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s10",
+   "title": "How Much Does a Product Manager, Growth make?",
+   "publisher": "Salary.com",
+   "url": "https://www.salary.com/research/salary/opening/product-manger-growth-salary",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s11",
+   "title": "Growth Product Manager Salaries",
+   "publisher": "Glassdoor",
+   "url": "https://www.glassdoor.com/Salaries/growth-product-manager-salary-SRCH_KO0,22.htm",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s12",
+   "title": "Product Manager Salary, Growth focus",
+   "publisher": "Levels.fyi",
+   "url": "https://levels.fyi/t/product-manager/focus/growth",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s13",
+   "title": "Average Technical Product & Program Manager Salary",
+   "publisher": "Payscale",
+   "url": "https://www.payscale.com/research/US/Job=Technical_Product_&_Program_Manager/Salary",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s14",
+   "title": "How much does a Technical Product Manager make?",
+   "publisher": "Salary.com",
+   "url": "https://salary.com/research/salary/posting/technical-product-manager-salary",
+   "accessed": "2026-12-06",
+   "published": "2025-04",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s15",
+   "title": "Product Manager Salary, Technical focus",
+   "publisher": "Levels.fyi",
+   "url": "https://www.levels.fyi/Salaries/Product-Manager/Technical/",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s16",
+   "title": "How Much Does a Product Operations Make?",
+   "publisher": "Salary.com",
+   "url": "https://www.salary.com/research/salary/position/product-operations-salary",
+   "accessed": "2026-12-06",
+   "published": "2025-04",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s17",
+   "title": "Average Product Operations Manager Salary",
+   "publisher": "Payscale",
+   "url": "https://www.payscale.com/research/US/Job=Product_Operations_Manager/Salary",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s18",
+   "title": "Product Operations Manager Salaries",
+   "publisher": "Glassdoor",
+   "url": "https://www.glassdoor.com/Salaries/product-operations-manager-salary-SRCH_KO0,26.htm",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s19",
+   "title": "Product Operations Manager Salary: A Comprehensive Guide for 2025",
+   "publisher": "LaunchNotes (vendor blog)",
+   "url": "https://www.launchnotes.com/blog/product-operations-manager-salary-a-comprehensive-guide-for-2025",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "US",
+   "type": "publication"
+  },
+  {
+   "id": "s20",
+   "title": "Conversation starter: are AI jobs booming or overhyped?",
+   "publisher": "Glassdoor",
+   "url": "https://clear.glassdoor.nl/blog/ai-jobs-booming-or-overhyped/",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "unclear (Glassdoor posting analysis; page on Glassdoor's Netherlands site)",
+   "type": "industry_research"
+  },
+  {
+   "id": "s21",
+   "title": "State of the product job market in 2025",
+   "publisher": "Lenny's Newsletter",
+   "url": "https://www.lennysnewsletter.com/p/state-of-the-product-job-market-in",
+   "accessed": "2026-12-06",
+   "published": "2025-05",
+   "scope": "Global (mostly US tech)",
+   "type": "industry_research"
+  },
+  {
+   "id": "s22",
+   "title": "State of the product job market in 2025: AI roles are exploding (section)",
+   "publisher": "Lenny's Newsletter",
+   "url": "https://www.lennysnewsletter.com/i/162496793/2-ai-roles-are-exploding",
+   "accessed": "2026-12-06",
+   "published": "2025-05",
+   "scope": "Global (mostly US tech)",
+   "type": "industry_research"
+  },
+  {
+   "id": "s23",
+   "title": "State of the product job market, part 2",
+   "publisher": "Lenny's Newsletter",
+   "url": "https://lennysnewsletter.com/p/state-of-the-product-job-market-part",
+   "accessed": "2026-12-06",
+   "published": "2024",
+   "scope": "Global (mostly US tech)",
+   "type": "industry_research"
+  },
+  {
+   "id": "s24",
+   "title": "Average Product Management Intern Hourly Pay",
+   "publisher": "Payscale",
+   "url": "https://www.payscale.com/research/US/Job=Product_Management_Intern/Hourly_Rate",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s25",
+   "title": "Salesforce Product Manager Intern salaries",
+   "publisher": "Levels.fyi",
+   "url": "https://www.levels.fyi/internships/Salesforce/Product-Manager-Intern",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s26",
+   "title": "Hewlett Packard Product Manager Intern salaries",
+   "publisher": "Levels.fyi",
+   "url": "https://www.levels.fyi/internships/Hewlett-Packard/Product-Manager-Intern",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s27",
+   "title": "The platform PM: Building an ecosystem, not just a product",
+   "publisher": "Mind the Product",
+   "url": "https://www.mindtheproduct.com/the-platform-pm-building-an-ecosystem-not-just-a-product/",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "US",
+   "type": "publication"
+  },
+  {
+   "id": "s28",
+   "title": "What does a platform product manager do?",
+   "publisher": "Platform Engineering",
+   "url": "https://platformengineering.org/blog/what-does-a-platform-product-manager-do",
+   "accessed": "2026-12-06",
+   "published": "2024",
+   "scope": "US",
+   "type": "publication"
+  },
+  {
+   "id": "s29",
+   "title": "What is a platform product manager?",
+   "publisher": "airfocus",
+   "url": "https://airfocus.com/glossary/what-is-a-platform-product-manager/",
+   "accessed": "2026-12-06",
+   "published": "2024",
+   "scope": "US",
+   "type": "publication"
+  },
+  {
+   "id": "s30",
+   "title": "PM vs TPM",
+   "publisher": "Exponent",
+   "url": "https://www.tryexponent.com/blog/pm-vs-tpm",
+   "accessed": "2026-12-06",
+   "published": "2024",
+   "scope": "US",
+   "type": "publication"
+  },
+  {
+   "id": "s31",
+   "title": "Program managers vs. product managers",
+   "publisher": "Product School",
+   "url": "https://productschool.com/blog/career-development/program-managers-vs-product-managers",
+   "accessed": "2026-12-06",
+   "published": "2024",
+   "scope": "US",
+   "type": "publication"
+  },
+  {
+   "id": "s32",
+   "title": "What is a growth product manager? Job description and skills",
+   "publisher": "LogRocket",
+   "url": "https://blog.logrocket.com/product-management/what-is-a-growth-product-manager-job-description-skills",
+   "accessed": "2026-12-06",
+   "published": "2024",
+   "scope": "US",
+   "type": "publication"
+  },
+  {
+   "id": "s33",
+   "title": "Growth product manager guide",
+   "publisher": "Contentsquare",
+   "url": "https://contentsquare.com/guides/growth-product-management/growth-product-manager/",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "US",
+   "type": "publication"
+  },
+  {
+   "id": "s34",
+   "title": "ATL labor market analysis Q2 2025",
+   "publisher": "Veritone",
+   "url": "https://www.veritone.com/blog/atl-labor-market-analysis-q2-2025/",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "US",
+   "type": "industry_research"
+  },
+  {
+   "id": "s35",
+   "title": "Product Manager Job Postings Are Up 12% Amid Concerns Over AI Threatening the Workforce",
+   "publisher": "National Law Review (press release)",
+   "url": "https://natlawreview.com/press-releases/product-manager-job-postings-are-12-amid-concerns-over-ai-threatening",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "Global",
+   "type": "publication"
+  }
+ ]
+}

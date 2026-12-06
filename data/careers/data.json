@@ -1,0 +1,4142 @@
+{
+  "schema": 1,
+  "field_id": "data",
+  "field_title": "Data analytics",
+  "family": "Data, analytics & technology",
+  "is_new_family": false,
+  "researched_at": "2026-12-06",
+  "researcher_notes": "Split 'data analytics' into eight kinds of work that differ in day-to-day tasks, stakeholders and math depth. Three analyst roles that share SQL/Excel but serve different decisions: business intelligence/reporting (dashboards and KPIs for business teams; merged in reporting analyst, healthcare data analyst and financial data analyst titles because the work is the same in different industries), product analytics (A/B tests and funnels with product teams; merged 'Data Scientist, Analytics' titles), and marketing analytics (attribution and campaign measurement). Analytics engineering is separate from BI because the deliverable is tested data models (dbt), not analysis. Data science is limited to predictive/ML modeling. Operations research (SOC 15-2031) and statistics/biostatistics (SOC 15-2041) are kept because the app maps those SOCs here and the work (optimization; study design and regulated inference) is distinct. Sports analytics is separate because team front-office work has different stakeholders, schedule and pay; business-side sports analytics (ticketing, fan marketing) is treated as marketing analytics. Not split out: healthcare analytics (BI in a health setting) and finance analytics (FP&A belongs to finance fields). Data engineering is not included as it is a software-engineering role. Search budget (14) limited specialty pay: OR and statistics have only the BLS median; sports pay is baseball-specific.",
+  "specializations": [
+    {
+      "id": "data.business_intelligence",
+      "name": "Business intelligence and reporting analytics",
+      "parent_field": "data",
+      "subcategory": "Dashboards, KPIs and recurring business reporting",
+      "status": "established",
+      "summary": "You turn a company's raw numbers (sales, orders, patients, costs) into dashboards and reports that managers check every week, and you answer 'why did this number change?' questions.",
+      "titles": {
+        "entry": [
+          "Data Analyst Intern",
+          "Business Intelligence Intern",
+          "Junior Data Analyst",
+          "Reporting Analyst"
+        ],
+        "common": [
+          "Data Analyst",
+          "Business Intelligence Analyst",
+          "BI Developer"
+        ],
+        "alternative": [
+          "Business Analyst (data)",
+          "Insights Analyst",
+          "Healthcare Data Analyst",
+          "Financial Data Analyst",
+          "Reporting and Analytics Specialist"
+        ]
+      },
+      "industries": [
+        "Retail and e-commerce",
+        "Banking and insurance",
+        "Hospitals and health insurers",
+        "Tech",
+        "Consulting",
+        "Government"
+      ],
+      "employers": [],
+      "seniority": [
+        {
+          "level": "entry",
+          "title": "Data Analyst / BI Analyst I",
+          "years": "0-2"
+        },
+        {
+          "level": "mid",
+          "title": "Senior Data Analyst / BI Developer",
+          "years": "2-5"
+        },
+        {
+          "level": "senior",
+          "title": "Lead Analyst / Analytics Manager",
+          "years": "5-9"
+        },
+        {
+          "level": "executive",
+          "title": "Director of Analytics / Head of BI",
+          "years": "9+"
+        }
+      ],
+      "progression": "Data/BI analyst intern -> Data Analyst -> Senior Analyst or BI Developer -> Analytics Manager -> Director of Analytics; common side-moves into analytics engineering, product analytics or finance (FP&A)",
+      "related": [
+        "data.analytics_engineering",
+        "data.product_analytics",
+        "data.marketing_analytics"
+      ],
+      "education": {
+        "typical": "Bachelor's in business, economics, information systems, statistics, math or any field plus strong SQL and Excel; the most open door into data for non-CS majors",
+        "certifications": [
+          "Microsoft Power BI Data Analyst (PL-300)",
+          "Tableau Desktop Specialist",
+          "Google Data Analytics Certificate"
+        ],
+        "pathways": [
+          "Data analyst or BI internship",
+          "Student-worker analyst role in a university office",
+          "Move over from operations, finance or customer support by owning a team's reporting"
+        ]
+      },
+      "new_grad_access": "high",
+      "work": {
+        "description": "A BI analyst makes sure the people running a business can see what is happening without asking. They write SQL against the company's data warehouse, build dashboards in Tableau, Power BI or Looker that show sales, costs or patient volumes by week, region and product, and keep those numbers correct. When a number moves (returns jumped 20% in the Northeast), they dig into the data to find out why and write a short explanation for the manager who asked. A lot of the job is agreeing on definitions: what counts as an 'active customer' or a 'readmission' so that every team reports the same number.",
+        "responsibilities": [
+          "Build and maintain dashboards and scheduled reports for sales, operations, finance or clinical teams",
+          "Write SQL to pull, join and clean data from the warehouse",
+          "Answer ad-hoc 'why did this change?' questions with a short written analysis",
+          "Define and document KPIs so every team uses the same definition",
+          "Check reports for broken data and fix or flag errors before leaders see them"
+        ],
+        "day_to_day": [
+          "Write a SQL query joining orders, returns and stores to find which region drove last week's spike in returns",
+          "Fix a Tableau dashboard that shows double-counted revenue after a new product category was added",
+          "Rebuild a weekly Excel report that a manager copies and pastes by hand into an auto-refreshing Power BI dashboard",
+          "Meet with the operations lead to agree on what 'on-time delivery' means before adding it to the KPI page",
+          "Answer a Slack question from a sales director asking for Q3 numbers by account size"
+        ],
+        "weekly": [
+          "Refresh and sanity-check the weekly KPI dashboard before the Monday leadership meeting",
+          "Work through the ticket queue of report requests",
+          "Short check-in with the business team you support"
+        ],
+        "projects": [
+          "Build a self-serve sales dashboard that replaces 12 separate spreadsheets",
+          "Migrate reports from Excel to Power BI or Tableau",
+          "Create a hospital readmissions dashboard for the quality team",
+          "Write the data dictionary for the company's top 30 metrics"
+        ],
+        "problems_solved": [
+          "Which stores, products or regions are behind plan this month?",
+          "Why did a number change, and is it real or a data error?",
+          "Different teams report different revenue numbers; which one is right?"
+        ],
+        "stakeholders": [
+          "Operations and sales managers",
+          "Finance (FP&A)",
+          "Department heads and executives",
+          "Data engineers and analytics engineers",
+          "IT"
+        ],
+        "collaboration": "Usually sits on a central data team or inside one department (finance, operations, a hospital's quality office). Takes requests from non-technical managers, then works mostly alone at the keyboard to build the answer; checks in when definitions are unclear.",
+        "environment": "Office or hybrid; often remote-friendly. Teams range from a solo analyst at a small company to 20+ analysts in a central BI group at a bank or health system.",
+        "tools": [
+          "SQL (Snowflake, BigQuery, SQL Server, Redshift)",
+          "Excel (pivot tables, XLOOKUP, Power Query)",
+          "Tableau",
+          "Power BI",
+          "Looker",
+          "Python or R (occasionally)",
+          "Jira or a ticket queue",
+          "Google Sheets"
+        ],
+        "kpis": [
+          "Dashboard accuracy (no wrong numbers reaching leaders)",
+          "Request turnaround time",
+          "Dashboard usage / active viewers",
+          "Number of manual reports automated",
+          "Stakeholder satisfaction"
+        ],
+        "strategic_vs_exec": "Mostly execution at entry level: build, fix, answer. Seniors decide which metrics the company tracks, run the BI roadmap and push the business to act on what the dashboards show.",
+        "entry_vs_senior": "Juniors pull data, build charts others designed and handle the request queue. Seniors design the metric system, own relationships with department heads, mentor analysts and choose the BI tools."
+      },
+      "skills": [
+        {
+          "id": "sql",
+          "importance": 3,
+          "essential": true,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Pull and join data from the warehouse for every report and question"
+        },
+        {
+          "id": "spreadsheets",
+          "importance": 3,
+          "essential": true,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Pivot tables, lookups and quick checks; many stakeholders still want Excel"
+        },
+        {
+          "id": "data_viz",
+          "importance": 3,
+          "essential": true,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Build Tableau/Power BI dashboards managers can read in 30 seconds"
+        },
+        {
+          "id": "data_analysis",
+          "importance": 3,
+          "essential": true,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Break a number down by region, product and time to find what moved"
+        },
+        {
+          "id": "attention_to_detail",
+          "importance": 3,
+          "essential": true,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Catch double-counting and broken joins before leaders see them"
+        },
+        {
+          "id": "business_acumen",
+          "importance": 2,
+          "essential": true,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Know which numbers actually matter to the team you support"
+        },
+        {
+          "id": "root_cause",
+          "importance": 2,
+          "essential": false,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Trace a strange number back to a real change or a data bug"
+        },
+        {
+          "id": "stakeholder_mgmt",
+          "importance": 2,
+          "essential": false,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Pin down vague requests and agree on metric definitions"
+        },
+        {
+          "id": "presentation_building",
+          "importance": 2,
+          "essential": false,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Turn findings into a short slide or written summary"
+        },
+        {
+          "id": "python",
+          "importance": 1,
+          "essential": false,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Automate a repetitive data-cleaning step"
+        },
+        {
+          "id": "health_systems",
+          "importance": 1,
+          "essential": false,
+          "level": "entry",
+          "trainable": true,
+          "usage": "In hospital and insurer roles, understand claims, encounters and quality measures"
+        }
+      ],
+      "differentiating_skills": [
+        "data_viz",
+        "spreadsheets",
+        "attention_to_detail"
+      ],
+      "motivations": {
+        "primary": [
+          "data",
+          "problem_solving",
+          "security"
+        ],
+        "secondary": [
+          "tangible",
+          "helping"
+        ],
+        "why_rewarding": "You build something people use every day, and you are often the person who finds the real reason a number moved.",
+        "drawn_to": "Students who like Excel and SQL puzzles, enjoy making messy information clean and clear, and want a reliable first job in data without needing a graduate degree.",
+        "not_for": "People who want to build predictive models, who get bored maintaining the same reports, or who dislike being on the receiving end of a request queue."
+      },
+      "dims": {
+        "collab": 1,
+        "structure": -1,
+        "mode": 1,
+        "level": 1,
+        "pace": 0,
+        "variability": -1,
+        "audience": 0,
+        "autonomy": -1,
+        "breadth": 0,
+        "horizon": 1,
+        "stability": -1,
+        "competition": -1,
+        "schedule": 0,
+        "location": 1,
+        "physical": -2
+      },
+      "experience": {
+        "stressors": [
+          "Executives presenting your numbers; one wrong figure is very visible",
+          "Many requests at once, all marked urgent",
+          "Upstream data breaking without warning"
+        ],
+        "frustrations": [
+          "Building dashboards nobody opens",
+          "Endless 'can you add one more column' requests",
+          "Different teams arguing over whose number is right"
+        ],
+        "burnout_risk": "medium",
+        "hours": "40-45; spikes at month-end, quarter-end and budget season",
+        "work_life": "Generally predictable hours and often hybrid or remote; crunch around reporting deadlines.",
+        "loves": [
+          "Seeing a dashboard you built used in a leadership meeting",
+          "Automating a report that used to take someone a full day",
+          "Solving 'why did this change?' mysteries"
+        ],
+        "dislikes": [
+          "Repetitive maintenance",
+          "Vague requests",
+          "Being treated as a report factory"
+        ]
+      },
+      "pay": {
+        "region": "US",
+        "currency": "USD",
+        "entry": {
+          "low": 61648,
+          "high": 86682
+        },
+        "mid": {
+          "low": 94966,
+          "high": 116168
+        },
+        "senior": {
+          "low": null,
+          "high": null
+        },
+        "median": 112590,
+        "median_basis": "BLS OOH May 2024 median for SOC 15-2051 Data scientists ($112,590). O*NET places business intelligence analysts under this SOC (15-2051.01), but BLS does not publish a BI-only figure and the SOC includes higher-paid modeling roles, so this median likely runs high for BI analysts.",
+        "confidence": "estimated",
+        "source_ids": [
+          "s1",
+          "s13",
+          "s14",
+          "s15",
+          "s29"
+        ],
+        "structure": "Mostly base salary; small annual bonus at banks and large companies",
+        "variability": "low",
+        "factors": [
+          "Industry (tech and finance pay more than hospitals, retail and government)",
+          "Metro area",
+          "Tool depth (Power BI/Tableau plus strong SQL)",
+          "Company size"
+        ],
+        "geography": "Higher in New York, San Francisco, Seattle and Boston; many roles are remote or hybrid, which narrows the gap.",
+        "notes": "Entry = Salary.com entry-level data analyst range ($61,648-$79,490, average $70,555, April 2025) up to the aijobs.net 2025 median for entry-level/junior data analysts ($86,682, 410 self-reported salaries). Mid = Indeed's average BI analyst base pay (about $95,000; Indeed's range roughly $62k-$146k) to Salary.com's BI analyst average ($116,168, January 2026); these are averages from different methods, not a percentile band. Senior pay not found specifically. Confidence is estimated because the median is a broader-SOC proxy and the entry/mid bands are stitched together from averages on different salary sites (Salary.com, aijobs.net, Indeed), not one source's percentile range."
+      },
+      "outlook": {
+        "demand": "growing",
+        "projection": {
+          "pct": 34,
+          "period": "2024-2034",
+          "basis": "BLS OOH SOC 15-2051 Data scientists (2024-34 edition); proxy, since BLS has no separate BI analyst occupation",
+          "source_id": "s1"
+        },
+        "trends": [
+          "Companies moving reporting from Excel to cloud BI tools (Power BI, Tableau, Looker)",
+          "Self-serve dashboards reducing one-off report requests",
+          "More reporting work in health care and insurance"
+        ],
+        "emerging": [
+          "AI assistants inside BI tools that answer plain-English questions about the data",
+          "Semantic layers / metric stores that define KPIs once for every tool"
+        ],
+        "ai_exposure": "high",
+        "ai_notes": "AI can already write routine SQL, draft charts and summarize dashboards, which squeezes pure report-building. Work that stays human: agreeing on definitions, judging whether a number is real, and explaining what it means to a manager. BLS has no BI-only occupation; the projection shown is for SOC 15-2051 Data scientists, used as a proxy.",
+        "stability": "Every mid-size and large organization needs reporting, so roles exist in every industry and region; this is one of the most stable entry points into data.",
+        "advancement": "Clear path to senior analyst and analytics manager; common jumping-off point to analytics engineering, product analytics or finance.",
+        "future_specializations": [
+          "Analytics engineering",
+          "AI-assisted self-serve analytics administration"
+        ]
+      },
+      "confidence": 0.55,
+      "missing": [
+        "pay.senior",
+        "employers"
+      ],
+      "claims": [
+        {
+          "text": "BLS reports a May 2024 median wage of $112,590 for data scientists (SOC 15-2051) and projects 34% employment growth 2024-34",
+          "source_id": "s1",
+          "kind": "verified"
+        },
+        {
+          "text": "Indeed reports an average business intelligence analyst base salary of about $95,000",
+          "source_id": "s13",
+          "kind": "verified"
+        },
+        {
+          "text": "Salary.com lists an average BI analyst salary of $116,168 (January 2026)",
+          "source_id": "s14",
+          "kind": "verified"
+        },
+        {
+          "text": "Salary.com reports an entry-level data analyst average of $70,555 with a range of $61,648-$79,490 (April 2025)",
+          "source_id": "s15",
+          "kind": "verified"
+        },
+        {
+          "text": "Analysts usually own the business question, interpretation and recommendation, while analytics engineers own the reusable data models behind them",
+          "source_id": "s23",
+          "kind": "common_pattern"
+        },
+        {
+          "text": "Dimension and motivation scores (structured, executional, low-variability) are inferred from data analyst and BI analyst job descriptions",
+          "kind": "inference"
+        }
+      ],
+      "researched_at": "2026-12-06"
+    },
+    {
+      "id": "data.product_analytics",
+      "name": "Product analytics",
+      "parent_field": "data",
+      "subcategory": "Analytics for apps and digital products: funnels, retention, A/B tests",
+      "status": "established",
+      "summary": "You work with the team building an app or website and use data on what users click, skip and abandon to tell them whether a new feature worked and what to fix next.",
+      "titles": {
+        "entry": [
+          "Product Analyst Intern",
+          "Data Analyst Intern (Product)",
+          "Associate Product Analyst"
+        ],
+        "common": [
+          "Product Analyst",
+          "Data Scientist, Product Analytics",
+          "Growth Analyst"
+        ],
+        "alternative": [
+          "Product Data Scientist",
+          "Data Scientist, Analytics",
+          "Experimentation Analyst",
+          "Data Science Intern (analytics track)"
+        ]
+      },
+      "industries": [
+        "Consumer apps and social media",
+        "E-commerce and marketplaces",
+        "Fintech",
+        "SaaS / B2B software",
+        "Streaming and gaming"
+      ],
+      "employers": [
+        "Google"
+      ],
+      "seniority": [
+        {
+          "level": "entry",
+          "title": "Product Analyst / Data Scientist, Analytics (new grad)",
+          "years": "0-2"
+        },
+        {
+          "level": "mid",
+          "title": "Senior Product Analyst",
+          "years": "2-5"
+        },
+        {
+          "level": "senior",
+          "title": "Staff / Lead Product Data Scientist",
+          "years": "5-9"
+        },
+        {
+          "level": "executive",
+          "title": "Head of Product Analytics / Director of Data Science",
+          "years": "9+"
+        }
+      ],
+      "progression": "Product analyst intern -> Product Analyst -> Senior Product Analyst -> Staff/Lead -> Analytics Manager or Head of Product Analytics; frequent moves into product management (especially growth PM)",
+      "related": [
+        "pm.growth_pm",
+        "data.data_science",
+        "data.business_intelligence",
+        "data.marketing_analytics"
+      ],
+      "education": {
+        "typical": "Bachelor's in statistics, economics, math, CS, data science or a quantitative social science; big tech 'Data Scientist, Analytics' roles often prefer a master's but hire strong undergrads",
+        "certifications": [],
+        "pathways": [
+          "Data or product analyst internship at a tech company",
+          "Analytics club or project analyzing a real app's or website's usage data",
+          "Move from BI analyst to a product team"
+        ]
+      },
+      "new_grad_access": "medium",
+      "work": {
+        "description": "A product analyst is embedded with a product team (a product manager, designers and engineers) and measures how people actually use the product. They define the metrics for a feature before it launches, design and read A/B tests (half of users see the new checkout, half see the old one), and build funnels that show where users drop off between signing up and paying. When a test ends, they decide whether the difference is real or noise and write a readout recommending ship, kill or iterate. Unlike a BI analyst, the main audience is the product team deciding what to build, not executives reading weekly KPIs.",
+        "responsibilities": [
+          "Define success metrics and guardrail metrics for new features",
+          "Design A/B tests and analyze their results",
+          "Build funnel, cohort and retention analyses",
+          "Write experiment readouts and recommend ship / don't ship",
+          "Find opportunities in usage data and pitch them to the product manager"
+        ],
+        "day_to_day": [
+          "Write SQL against event data to see what share of new users finish onboarding, broken down by device",
+          "Check an A/B test's sample sizes and flag that one variant is getting less traffic than it should",
+          "Build an Amplitude or Mixpanel funnel showing where users abandon the checkout flow",
+          "Sit in the product team's planning meeting and push back on a feature whose success can't be measured",
+          "Write a two-page experiment readout: the new paywall raised trial starts 4% but hurt day-30 retention"
+        ],
+        "weekly": [
+          "Product team standups and planning",
+          "Experiment review meeting with other analysts and PMs",
+          "Update the team's core metrics dashboard"
+        ],
+        "projects": [
+          "Retention deep-dive: what do users who stay past 30 days do in their first week?",
+          "Design and analyze a pricing-page A/B test",
+          "Build the metrics framework for a new product launch",
+          "Estimate how much a proposed feature could move revenue before it's built"
+        ],
+        "problems_solved": [
+          "Did this feature actually change user behavior, or is it noise?",
+          "Where in the funnel are we losing people?",
+          "Which user behaviors predict that someone becomes a paying customer?"
+        ],
+        "stakeholders": [
+          "Product managers",
+          "Designers and UX researchers",
+          "Software engineers",
+          "Growth and marketing teams",
+          "Product leadership"
+        ],
+        "collaboration": "Works inside a product squad day to day, so the job is much more collaborative than it looks: a lot of time goes to persuading PMs with data and helping them frame the right question.",
+        "environment": "Tech offices, hybrid or remote; usually one analyst per one or two product teams, reporting to an analytics or data science manager.",
+        "tools": [
+          "SQL (BigQuery, Snowflake, Presto)",
+          "Amplitude or Mixpanel",
+          "Looker or Tableau",
+          "Python (pandas) or R",
+          "Experimentation platforms (Statsig, Optimizely, in-house tools)",
+          "Jupyter notebooks",
+          "Google Sheets / Docs for readouts"
+        ],
+        "kpis": [
+          "Product metrics the team owns (activation, retention, conversion)",
+          "Number and quality of experiments analyzed",
+          "Decisions influenced by analyses",
+          "Accuracy of experiment conclusions"
+        ],
+        "strategic_vs_exec": "Entry analysts mostly execute: pull data, run test readouts, maintain dashboards. Senior analysts shape what the team builds by deciding which metrics matter and which bets the data supports.",
+        "entry_vs_senior": "Juniors analyze experiments others designed and answer PM questions. Seniors design the experimentation approach, set team metrics and act as a thinking partner to product leadership."
+      },
+      "skills": [
+        {
+          "id": "sql",
+          "importance": 3,
+          "essential": true,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Query raw event and user tables, often billions of rows"
+        },
+        {
+          "id": "experimentation",
+          "importance": 3,
+          "essential": true,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Design A/B tests and judge whether results are real"
+        },
+        {
+          "id": "statistics",
+          "importance": 3,
+          "essential": true,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Hypothesis tests, confidence intervals, sample size and power"
+        },
+        {
+          "id": "product_sense",
+          "importance": 3,
+          "essential": true,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Know which user behavior actually matters for the product"
+        },
+        {
+          "id": "data_analysis",
+          "importance": 3,
+          "essential": true,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Funnels, cohorts and segmentation of user behavior"
+        },
+        {
+          "id": "python",
+          "importance": 2,
+          "essential": false,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Notebook analysis and statistical tests beyond what SQL can do"
+        },
+        {
+          "id": "storytelling",
+          "importance": 2,
+          "essential": true,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Write a readout a PM can act on in five minutes"
+        },
+        {
+          "id": "stakeholder_mgmt",
+          "importance": 2,
+          "essential": false,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Push back when a PM wants to ship despite flat results"
+        },
+        {
+          "id": "data_viz",
+          "importance": 2,
+          "essential": false,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Funnel and retention charts"
+        },
+        {
+          "id": "critical_thinking",
+          "importance": 2,
+          "essential": true,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Spot misleading comparisons and confounders"
+        }
+      ],
+      "differentiating_skills": [
+        "experimentation",
+        "product_sense",
+        "statistics"
+      ],
+      "motivations": {
+        "primary": [
+          "data",
+          "understanding_people",
+          "influence"
+        ],
+        "secondary": [
+          "building",
+          "problem_solving"
+        ],
+        "why_rewarding": "Your analysis decides whether a feature used by millions ships, and you learn exactly how people behave in a product.",
+        "drawn_to": "Students who like stats and psychology, use apps critically ('why is this button here?') and want to influence product decisions without being the PM.",
+        "not_for": "People who want predictable reporting work, dislike arguing for a conclusion in meetings, or have no interest in consumer tech."
+      },
+      "dims": {
+        "collab": 1,
+        "structure": 1,
+        "mode": 2,
+        "level": 0,
+        "pace": 1,
+        "variability": 0,
+        "audience": 0,
+        "autonomy": 0,
+        "breadth": 0,
+        "horizon": 1,
+        "stability": 0,
+        "competition": 0,
+        "schedule": 1,
+        "location": 1,
+        "physical": -2
+      },
+      "experience": {
+        "stressors": [
+          "PMs hoping for a positive result",
+          "Fast release cycles that leave little time for careful analysis",
+          "Tech-industry layoffs"
+        ],
+        "frustrations": [
+          "Tests that end inconclusive",
+          "Being asked to 'just pull a number' instead of shaping the decision",
+          "Messy or missing event tracking"
+        ],
+        "burnout_risk": "medium",
+        "hours": "40-50; heavier around launches and planning cycles",
+        "work_life": "Flexible hours and hybrid/remote are common in tech, but launch weeks can be intense.",
+        "loves": [
+          "Seeing your recommendation change what ships",
+          "Clean experiment results",
+          "Close work with a product team"
+        ],
+        "dislikes": [
+          "Instrumentation bugs",
+          "Politics around unpopular results",
+          "Constant context switching"
+        ]
+      },
+      "pay": {
+        "region": "US",
+        "currency": "USD",
+        "entry": {
+          "low": 56000,
+          "high": 111700
+        },
+        "mid": {
+          "low": 99837,
+          "high": 129580
+        },
+        "senior": {
+          "low": null,
+          "high": null
+        },
+        "median": 112590,
+        "median_basis": "BLS OOH May 2024 median for SOC 15-2051 Data scientists ($112,590); BLS has no product-analyst occupation, so this broader SOC is a proxy. Title-specific sources: Salary.com product analyst average $113,556 (April 2025); Levels.fyi product analyst median total compensation $222,500 (self-reported, mostly large tech, includes stock).",
+        "confidence": "estimated",
+        "source_ids": [
+          "s1",
+          "s5",
+          "s6",
+          "s7",
+          "s8",
+          "s30"
+        ],
+        "structure": "Base salary plus bonus; at public tech companies stock (RSUs) is a large share of total pay",
+        "variability": "medium",
+        "factors": [
+          "Big tech vs. non-tech company",
+          "Stock grants",
+          "Metro area",
+          "Whether the title is 'Data Scientist, Analytics' (higher) or 'Product Analyst'"
+        ],
+        "geography": "Highest in the San Francisco Bay Area, Seattle and New York; remote roles common.",
+        "notes": "Entry = Zippia entry-level product analyst figure ($56,000, Dec 2025) to aijobs.net 2025 entry-level/junior median ($111,700, 30 self-reported salaries, tech-skewed). Mid = Salary.com typical range ($99,837-$129,580, April 2025). Indeed average base $106,219 (range $62,891-$179,398). Levels.fyi's $222,500 median is total compensation at mostly large tech firms and is not comparable to base-pay figures. Senior range not found. Confidence is estimated: the median is a broader-SOC proxy, and the entry band joins a single Zippia entry-level figure to an aijobs.net median from only 30 self-reported salaries. The Salary.com mid range ($99,837-$129,580, average $113,556) was re-confirmed."
+      },
+      "outlook": {
+        "demand": "growing",
+        "projection": {
+          "pct": 34,
+          "period": "2024-2034",
+          "basis": "BLS OOH SOC 15-2051 Data scientists (2024-34 edition); proxy, since BLS has no product analyst occupation",
+          "source_id": "s1"
+        },
+        "trends": [
+          "Experimentation platforms (Statsig, Optimizely) making A/B testing standard even at small companies",
+          "Product analysts expected to know statistics, not just dashboards"
+        ],
+        "emerging": [
+          "Measuring AI features (are the model's answers helping users?)",
+          "Analysts using AI coding assistants for SQL and notebooks"
+        ],
+        "ai_exposure": "medium",
+        "ai_notes": "AI speeds up SQL, charting and first-draft readouts. Judging test validity, choosing metrics and convincing a product team stay human. The projection shown is for SOC 15-2051 Data scientists, used as a proxy.",
+        "stability": "Tied to the tech job market: strong demand overall, but analytics teams are affected by tech layoffs.",
+        "advancement": "Clear analytics ladder; common path into product management or data science leadership.",
+        "future_specializations": [
+          "AI product evaluation analyst",
+          "Experimentation platform specialist"
+        ]
+      },
+      "confidence": 0.55,
+      "missing": [
+        "pay.senior"
+      ],
+      "claims": [
+        {
+          "text": "Product analyst postings commonly ask for designing and analyzing A/B tests, funnel/cohort/retention analysis, SQL and tools like Amplitude, Mixpanel and Looker",
+          "source_id": "s25",
+          "kind": "common_pattern"
+        },
+        {
+          "text": "Product analysts turn usage data into recommendations for product teams",
+          "source_id": "s26",
+          "kind": "common_pattern"
+        },
+        {
+          "text": "Levels.fyi lists a US product analyst median total compensation of $222,500 (self-reported, tech-heavy)",
+          "source_id": "s5",
+          "kind": "verified"
+        },
+        {
+          "text": "Indeed reports an average product analyst base salary of $106,219 (range $62,891-$179,398)",
+          "source_id": "s6",
+          "kind": "verified"
+        },
+        {
+          "text": "Salary.com reports a product analyst average of $113,556 with a typical range of $99,837-$129,580 (April 2025)",
+          "source_id": "s30",
+          "kind": "verified"
+        },
+        {
+          "text": "aijobs.net reports a 2025 US entry-level/junior product analyst median of $111,700 from 30 salaries",
+          "source_id": "s7",
+          "kind": "verified"
+        },
+        {
+          "text": "Zippia lists an average product analyst salary of $79,316 and an entry-level figure of $56,000 (Dec 2025)",
+          "source_id": "s8",
+          "kind": "verified"
+        },
+        {
+          "text": "Dimension scores (collaborative, analytical, fast-paced) are inferred from postings and practitioner guides",
+          "kind": "inference"
+        }
+      ],
+      "researched_at": "2026-12-06"
+    },
+    {
+      "id": "data.marketing_analytics",
+      "name": "Marketing analytics",
+      "parent_field": "data",
+      "subcategory": "Campaign measurement, attribution and customer segmentation",
+      "status": "established",
+      "summary": "You figure out which ads, emails and promotions actually brought in customers and money, so the marketing team knows where to spend next month's budget.",
+      "titles": {
+        "entry": [
+          "Marketing Analytics Intern",
+          "Marketing Analyst",
+          "Junior Marketing Data Analyst"
+        ],
+        "common": [
+          "Marketing Analyst",
+          "Marketing Data Analyst",
+          "Digital Analytics Analyst"
+        ],
+        "alternative": [
+          "Customer Analytics Analyst",
+          "CRM Analyst",
+          "Media Analyst",
+          "Consumer Insights Analyst (quantitative)",
+          "Marketing Science Analyst"
+        ]
+      },
+      "industries": [
+        "Retail and e-commerce",
+        "Consumer packaged goods",
+        "Media and advertising agencies",
+        "Banking and credit cards",
+        "Sports teams and leagues (ticketing and fan marketing)",
+        "Health care marketing"
+      ],
+      "employers": [],
+      "seniority": [
+        {
+          "level": "entry",
+          "title": "Marketing Analyst",
+          "years": "0-2"
+        },
+        {
+          "level": "mid",
+          "title": "Senior Marketing Analyst",
+          "years": "2-5"
+        },
+        {
+          "level": "senior",
+          "title": "Marketing Analytics Manager",
+          "years": "5-9"
+        },
+        {
+          "level": "executive",
+          "title": "Director of Marketing Analytics / Marketing Science",
+          "years": "9+"
+        }
+      ],
+      "progression": "Marketing analytics intern -> Marketing Analyst -> Senior Analyst -> Marketing Analytics Manager -> Director of Marketing Analytics or Marketing Science; side-moves into growth marketing, brand management or product analytics",
+      "related": [
+        "data.product_analytics",
+        "data.business_intelligence",
+        "pm.growth_pm"
+      ],
+      "education": {
+        "typical": "Bachelor's in marketing, business analytics, economics, statistics or communications with strong Excel/SQL",
+        "certifications": [
+          "Google Analytics certification",
+          "Google Ads certifications"
+        ],
+        "pathways": [
+          "Marketing or digital analytics internship",
+          "Agency analyst role",
+          "Running analytics for a student organization's social media or ticket sales"
+        ]
+      },
+      "new_grad_access": "high",
+      "work": {
+        "description": "A marketing analyst measures whether marketing spending works. They pull data from Google Analytics, ad platforms (Google Ads, Meta), the email tool and the company's sales records, then answer questions like: which channel brought in the cheapest new customers last quarter? did the holiday promotion bring new buyers or just discount people who would have bought anyway? They build campaign dashboards, split customers into segments for targeting, and set up holdout or A/B tests for emails and ads. Their recommendations move real budget between channels.",
+        "responsibilities": [
+          "Report campaign performance across paid search, social, email and other channels",
+          "Calculate customer acquisition cost, return on ad spend and customer lifetime value",
+          "Build customer segments for targeting and personalization",
+          "Design and read email and ad tests, including holdout tests",
+          "Recommend how to split next period's marketing budget"
+        ],
+        "day_to_day": [
+          "Pull last week's spend and conversions from Google Ads and Meta Ads Manager and reconcile them with actual orders in the database",
+          "Build a Looker Studio or Tableau dashboard comparing cost per new customer by channel",
+          "Set up a 10% holdout group for an email campaign so the team can measure its true lift",
+          "Answer the social media lead's question about whether TikTok ads bring buyers or just clicks",
+          "Segment customers by purchase frequency in SQL to build a win-back email audience"
+        ],
+        "weekly": [
+          "Weekly campaign performance report to the marketing team",
+          "Budget pacing check: are channels over or under plan?",
+          "Planning meeting for upcoming campaigns and tests"
+        ],
+        "projects": [
+          "Holiday campaign post-mortem",
+          "Customer lifetime value model by acquisition channel",
+          "Marketing mix or attribution analysis to guide next year's budget",
+          "Customer segmentation for a loyalty program launch"
+        ],
+        "problems_solved": [
+          "Which channel is actually worth the money?",
+          "Did this campaign create new sales or just take credit for sales that would have happened anyway?",
+          "Which customers are about to lapse, and what brings them back?"
+        ],
+        "stakeholders": [
+          "Marketing managers and channel leads (paid search, social, email)",
+          "Brand managers",
+          "Finance",
+          "Agencies and ad platform reps",
+          "Sales"
+        ],
+        "collaboration": "Works closely with marketers who are not data people; much of the job is translating numbers into budget decisions and explaining attribution limits.",
+        "environment": "Office or hybrid at brands and retailers; agency roles often juggle several client accounts. Teams range from one analyst inside a marketing department to large marketing-science groups.",
+        "tools": [
+          "Excel / Google Sheets",
+          "SQL",
+          "Google Analytics 4",
+          "Google Ads and Meta Ads Manager",
+          "Looker Studio, Tableau or Power BI",
+          "CRM / email platforms (Salesforce Marketing Cloud, Klaviyo, HubSpot)",
+          "Python or R (at larger companies)"
+        ],
+        "kpis": [
+          "Customer acquisition cost (CAC)",
+          "Return on ad spend (ROAS)",
+          "Conversion rate",
+          "Customer lifetime value",
+          "Campaign incremental lift",
+          "Budget recommendations adopted"
+        ],
+        "strategic_vs_exec": "Entry analysts mostly report and reconcile numbers. Seniors design measurement (attribution, mix models, test strategy) and sit in budget decisions.",
+        "entry_vs_senior": "Juniors build weekly reports and pull audiences. Seniors own the measurement approach, lead annual budget analysis and manage agency and vendor measurement."
+      },
+      "skills": [
+        {
+          "id": "marketing_analytics",
+          "importance": 3,
+          "essential": true,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Measure campaigns, channels and customer value"
+        },
+        {
+          "id": "spreadsheets",
+          "importance": 3,
+          "essential": true,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Most budget and campaign work still lands in Excel or Sheets"
+        },
+        {
+          "id": "sql",
+          "importance": 3,
+          "essential": true,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Join ad, web and sales data to see what really happened"
+        },
+        {
+          "id": "data_viz",
+          "importance": 2,
+          "essential": true,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Campaign and channel dashboards"
+        },
+        {
+          "id": "paid_media",
+          "importance": 2,
+          "essential": false,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Understand how Google and Meta ad platforms report spend and conversions"
+        },
+        {
+          "id": "experimentation",
+          "importance": 2,
+          "essential": false,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Holdout and A/B tests for emails and ads"
+        },
+        {
+          "id": "consumer_insight",
+          "importance": 2,
+          "essential": false,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Turn purchase patterns into customer segments marketers can use"
+        },
+        {
+          "id": "storytelling",
+          "importance": 2,
+          "essential": true,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Explain to marketers what the numbers mean for their budget"
+        },
+        {
+          "id": "business_acumen",
+          "importance": 2,
+          "essential": false,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Connect channel metrics to revenue and profit"
+        },
+        {
+          "id": "statistics",
+          "importance": 1,
+          "essential": false,
+          "level": "advanced",
+          "trainable": true,
+          "usage": "Attribution and marketing mix modeling at senior levels"
+        }
+      ],
+      "differentiating_skills": [
+        "marketing_analytics",
+        "paid_media",
+        "consumer_insight"
+      ],
+      "motivations": {
+        "primary": [
+          "data",
+          "influence",
+          "understanding_people"
+        ],
+        "secondary": [
+          "competition",
+          "variety"
+        ],
+        "why_rewarding": "Your numbers decide where real money goes, and you see quickly whether campaigns worked.",
+        "drawn_to": "Students who like both marketing and numbers, follow how brands advertise, and want fast feedback.",
+        "not_for": "People who want deep math or modeling work, or who dislike the uncertainty of attribution (you rarely know exactly which ad caused a sale)."
+      },
+      "dims": {
+        "collab": 1,
+        "structure": 0,
+        "mode": 1,
+        "level": 0,
+        "pace": 1,
+        "variability": 0,
+        "audience": 0,
+        "autonomy": 0,
+        "breadth": 1,
+        "horizon": 1,
+        "stability": 0,
+        "competition": 1,
+        "schedule": 0,
+        "location": 1,
+        "physical": -2
+      },
+      "experience": {
+        "stressors": [
+          "Campaign and holiday deadlines",
+          "Marketers wanting the numbers to say their campaign worked",
+          "Ad platforms and tracking changing constantly (privacy rules, cookies)"
+        ],
+        "frustrations": [
+          "Numbers that don't match across Google, Meta and the sales system",
+          "Attribution debates without a clear answer",
+          "Requests to 'just send the numbers' late on Friday"
+        ],
+        "burnout_risk": "medium",
+        "hours": "40-50; heavier around big campaigns and the holiday season",
+        "work_life": "Mostly regular hours and hybrid-friendly; agency roles and retail holiday seasons are busier.",
+        "loves": [
+          "Fast feedback on campaigns",
+          "Influencing budget decisions",
+          "Mix of marketing and analysis"
+        ],
+        "dislikes": [
+          "Data that never reconciles",
+          "Being asked to justify spend after the fact"
+        ]
+      },
+      "pay": {
+        "region": "US",
+        "currency": "USD",
+        "entry": {
+          "low": 43000,
+          "high": 75000
+        },
+        "mid": {
+          "low": 62722,
+          "high": 80099
+        },
+        "senior": {
+          "low": null,
+          "high": null
+        },
+        "median": 76950,
+        "median_basis": "BLS OOH May 2024 median for SOC 13-1161 Market research analysts and marketing specialists ($76,950); broader occupation than marketing analytics specifically.",
+        "confidence": "estimated",
+        "source_ids": [
+          "s4",
+          "s16",
+          "s17",
+          "s18"
+        ],
+        "structure": "Base salary; modest bonus at larger companies",
+        "variability": "low",
+        "factors": [
+          "Industry (tech and finance higher than agencies and retail)",
+          "Technical depth (SQL/Python marketing-science roles pay more)",
+          "Metro area"
+        ],
+        "geography": "Higher in New York, San Francisco and other large metros; agency hubs pay entry roles relatively low.",
+        "notes": "Entry = Payscale entry-level marketing analyst base range ($43k-$75k, average $57,963, 2026). Mid = Payscale all-levels average ($62,722, 2025) to Indeed average from postings ($80,099); these are averages from different methods. Salary.com reported an entry-level marketing analyst average of $45,396 (April 2026). Senior pay not found. Confidence is estimated: the BLS median covers the much broader market research analysts and marketing specialists occupation, and the mid band is two averages from different methods, not a level-specific range."
+      },
+      "outlook": {
+        "demand": "growing",
+        "projection": {
+          "pct": 7,
+          "period": "2024-2034",
+          "basis": "BLS OOH SOC 13-1161 Market research analysts and marketing specialists (broader than marketing analytics)",
+          "source_id": "s4"
+        },
+        "trends": [
+          "Privacy changes (cookie loss, app tracking limits) pushing teams to holdout tests and marketing mix models",
+          "Retail media networks creating new measurement work"
+        ],
+        "emerging": [
+          "AI-driven ad platforms (automated bidding and creative) that analysts must audit",
+          "Incrementality testing as a specialty"
+        ],
+        "ai_exposure": "high",
+        "ai_notes": "Routine reporting and dashboard commentary are increasingly automated by ad platforms and AI tools; designing tests and judging what actually caused results stay human.",
+        "stability": "Marketing budgets get cut in downturns, but measurement is needed whenever money is spent.",
+        "advancement": "Path to marketing analytics manager, marketing science, or growth/brand roles.",
+        "future_specializations": [
+          "Incrementality / measurement scientist",
+          "Retail media analyst"
+        ]
+      },
+      "confidence": 0.55,
+      "missing": [
+        "pay.senior",
+        "employers"
+      ],
+      "claims": [
+        {
+          "text": "BLS reports a May 2024 median wage of $76,950 for market research analysts and projects 7% growth 2024-34",
+          "source_id": "s4",
+          "kind": "verified"
+        },
+        {
+          "text": "Payscale lists an average entry-level marketing analyst salary of $57,963 with a $43k-$75k base range",
+          "source_id": "s16",
+          "kind": "verified"
+        },
+        {
+          "text": "Payscale reported a 2025 all-levels marketing analyst average of $62,722",
+          "source_id": "s17",
+          "kind": "verified"
+        },
+        {
+          "text": "Indeed reports an average marketing analyst salary of $80,099 from job postings",
+          "source_id": "s18",
+          "kind": "verified"
+        },
+        {
+          "text": "Marketing analysts commonly measure acquisition cost, return on ad spend and lifetime value across channels",
+          "kind": "common_pattern"
+        },
+        {
+          "text": "Dimension scores (fast-paced, mildly competitive, generalist) are inferred from marketing analyst job descriptions",
+          "kind": "inference"
+        }
+      ],
+      "researched_at": "2026-12-06"
+    },
+    {
+      "id": "data.data_science",
+      "name": "Data science and predictive modeling",
+      "parent_field": "data",
+      "subcategory": "Machine-learning and statistical models that predict outcomes",
+      "status": "established",
+      "summary": "You build models in Python that predict something useful (which customers will cancel, which transactions are fraud, how many orders arrive next week) and help put them into real use.",
+      "titles": {
+        "entry": [
+          "Data Science Intern",
+          "Junior Data Scientist",
+          "Associate Data Scientist"
+        ],
+        "common": [
+          "Data Scientist",
+          "Senior Data Scientist",
+          "Machine Learning Data Scientist"
+        ],
+        "alternative": [
+          "Applied Scientist",
+          "Data Scientist, Machine Learning",
+          "Decision Scientist",
+          "Quantitative Analyst (modeling)"
+        ]
+      },
+      "industries": [
+        "Tech",
+        "Banking, credit cards and insurance",
+        "Retail and e-commerce",
+        "Health care and health insurance",
+        "Sports teams and betting",
+        "Consulting"
+      ],
+      "employers": [
+        "Salesforce",
+        "Google"
+      ],
+      "seniority": [
+        {
+          "level": "entry",
+          "title": "Data Scientist I / Associate Data Scientist",
+          "years": "0-2"
+        },
+        {
+          "level": "mid",
+          "title": "Data Scientist II / Senior Data Scientist",
+          "years": "2-6"
+        },
+        {
+          "level": "senior",
+          "title": "Staff / Principal Data Scientist",
+          "years": "6-10"
+        },
+        {
+          "level": "executive",
+          "title": "Director / VP of Data Science",
+          "years": "10+"
+        }
+      ],
+      "progression": "Data science intern -> Data Scientist -> Senior -> Staff/Principal (technical) or Data Science Manager -> Director; side-moves into ML engineering",
+      "related": [
+        "data.statistics",
+        "data.product_analytics",
+        "data.operations_research"
+      ],
+      "education": {
+        "typical": "Bachelor's in statistics, CS, math, data science or a quantitative science; many data scientists hold a master's or PhD, and entry roles are competitive for bachelor's-only candidates",
+        "certifications": [],
+        "pathways": [
+          "Data science internship",
+          "Master's in data science, statistics or CS",
+          "Start as a data or product analyst and move into modeling",
+          "Research or Kaggle-style projects with real data"
+        ]
+      },
+      "new_grad_access": "low",
+      "work": {
+        "description": "A data scientist in this sense builds models that make predictions or decisions automatically. At a bank that could be a fraud model scoring every card swipe; at a subscription company, a churn model that flags customers likely to cancel so the retention team can call them; at a retailer, a demand forecast that sets how much stock each store orders. The work is cleaning data and creating features in Python, training and comparing models (logistic regression, gradient boosting, sometimes deep learning), checking they work on new data, and working with engineers to put them into production and monitor them. They also explain to business teams what the model can and cannot do.",
+        "responsibilities": [
+          "Frame a business problem as a prediction problem",
+          "Clean data and engineer features in Python or SQL",
+          "Train, tune and validate models",
+          "Work with engineers to deploy and monitor models",
+          "Explain model results, limits and trade-offs to business partners"
+        ],
+        "day_to_day": [
+          "Engineer features in pandas from 18 months of customer transactions for a churn model",
+          "Compare a logistic regression and an XGBoost model on held-out data and write up why the simpler one is good enough",
+          "Investigate why a fraud model's precision dropped after a holiday weekend",
+          "Meet with the retention team to set the score threshold that decides who gets a call",
+          "Review a teammate's notebook and pull request for data leakage"
+        ],
+        "weekly": [
+          "Model performance monitoring review",
+          "Team code reviews",
+          "Sync with the business team that uses the model"
+        ],
+        "projects": [
+          "Customer churn prediction model",
+          "Fraud or credit-risk scoring model",
+          "Store-level demand forecast",
+          "Recommendation or ranking model",
+          "Evaluate an LLM-based feature"
+        ],
+        "problems_solved": [
+          "Who is likely to cancel, default or commit fraud?",
+          "How much will we sell next week at each location?",
+          "Which item should we show this user first?"
+        ],
+        "stakeholders": [
+          "Machine-learning and software engineers",
+          "Product managers",
+          "Business teams using the model (risk, retention, supply chain)",
+          "Data engineers",
+          "Legal / model risk (in finance)"
+        ],
+        "collaboration": "Long stretches of independent coding and experimentation, punctuated by reviews with other data scientists and handoffs to engineers.",
+        "environment": "Hybrid or remote-friendly offices; data science teams range from 2-3 people at a startup to large central groups at banks and big tech.",
+        "tools": [
+          "Python (pandas, scikit-learn, XGBoost, PyTorch)",
+          "SQL",
+          "Jupyter notebooks",
+          "Git / GitHub",
+          "Cloud ML platforms (AWS SageMaker, Databricks, Vertex AI)",
+          "MLflow or similar experiment tracking",
+          "Tableau or Looker for results"
+        ],
+        "kpis": [
+          "Model accuracy metrics (AUC, precision/recall, forecast error)",
+          "Business impact (fraud dollars stopped, churn reduced)",
+          "Models shipped to production",
+          "Model stability over time"
+        ],
+        "strategic_vs_exec": "Juniors execute well-defined modeling tasks; seniors decide which problems are worth modeling and how models fit the business.",
+        "entry_vs_senior": "Juniors clean data, build features and train models under review. Seniors frame problems, choose methods, own production systems and mentor others."
+      },
+      "skills": [
+        {
+          "id": "python",
+          "importance": 3,
+          "essential": true,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Data cleaning, feature engineering and model training"
+        },
+        {
+          "id": "machine_learning",
+          "importance": 3,
+          "essential": true,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Choose, train, tune and validate predictive models"
+        },
+        {
+          "id": "statistics",
+          "importance": 3,
+          "essential": true,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Know when a result generalizes and when it's overfit"
+        },
+        {
+          "id": "sql",
+          "importance": 3,
+          "essential": true,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Assemble training data from the warehouse"
+        },
+        {
+          "id": "software_dev",
+          "importance": 2,
+          "essential": false,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Write clean, tested, version-controlled code engineers can deploy"
+        },
+        {
+          "id": "cloud",
+          "importance": 2,
+          "essential": false,
+          "level": "advanced",
+          "trainable": true,
+          "usage": "Train and serve models on AWS, GCP or Databricks"
+        },
+        {
+          "id": "quantitative_reasoning",
+          "importance": 3,
+          "essential": true,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Linear algebra, probability and calculus behind the models"
+        },
+        {
+          "id": "critical_thinking",
+          "importance": 2,
+          "essential": true,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Spot data leakage and misleading metrics"
+        },
+        {
+          "id": "teaching_explaining",
+          "importance": 2,
+          "essential": false,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Explain model limits to non-technical teams"
+        },
+        {
+          "id": "forecasting",
+          "importance": 2,
+          "essential": false,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Time-series forecasting for demand and volume"
+        }
+      ],
+      "differentiating_skills": [
+        "machine_learning",
+        "python",
+        "software_dev"
+      ],
+      "motivations": {
+        "primary": [
+          "problem_solving",
+          "building",
+          "curiosity"
+        ],
+        "secondary": [
+          "innovation",
+          "mastery",
+          "money"
+        ],
+        "why_rewarding": "You build something that makes thousands of decisions a day, and the technical problems keep getting deeper.",
+        "drawn_to": "Students who enjoy coding, statistics and machine-learning courses and like long, focused problem-solving.",
+        "not_for": "People who want quick, visible business wins, dislike coding, or don't want graduate school or a longer path to the title."
+      },
+      "dims": {
+        "collab": 0,
+        "structure": 1,
+        "mode": 2,
+        "level": -1,
+        "pace": 0,
+        "variability": 0,
+        "audience": -1,
+        "autonomy": 1,
+        "breadth": -1,
+        "horizon": -1,
+        "stability": 0,
+        "competition": 0,
+        "schedule": 1,
+        "location": 1,
+        "physical": -2
+      },
+      "experience": {
+        "stressors": [
+          "Models that look good in testing and fail in production",
+          "Unclear business value of projects",
+          "Competition for entry-level roles"
+        ],
+        "frustrations": [
+          "Most time spent cleaning data, not modeling",
+          "Projects that never get deployed",
+          "Hype-driven requests ('can we add AI to this?')"
+        ],
+        "burnout_risk": "medium",
+        "hours": "40-50; deadlines around launches and model reviews",
+        "work_life": "Flexible and often remote/hybrid; on-call for production models at some companies.",
+        "loves": [
+          "Hard technical problems",
+          "Seeing a model you built make real decisions",
+          "Constant learning"
+        ],
+        "dislikes": [
+          "Data cleaning",
+          "Explaining why a model can't be 100% accurate"
+        ]
+      },
+      "pay": {
+        "region": "US",
+        "currency": "USD",
+        "entry": {
+          "low": 95000,
+          "high": 165000
+        },
+        "mid": {
+          "low": null,
+          "high": null
+        },
+        "senior": {
+          "low": null,
+          "high": null
+        },
+        "median": 112590,
+        "median_basis": "BLS OOH May 2024 median for SOC 15-2051 Data scientists ($112,590), the matching SOC. The newer OOH edition reports a May 2025 median of $120,230.",
+        "confidence": "sourced",
+        "source_ids": [
+          "s1",
+          "s19"
+        ],
+        "structure": "Base salary plus bonus; stock is a large share at public tech companies",
+        "variability": "medium",
+        "factors": [
+          "Tech vs. non-tech employer",
+          "Graduate degree",
+          "Machine-learning specialization",
+          "Metro area"
+        ],
+        "geography": "Highest in California (Levels.fyi entry-level median $145,000) and lower in markets like Greater Dallas ($100,000).",
+        "notes": "Entry = Levels.fyi US entry-level data scientist total compensation 25th-75th percentile ($95K-$165K; median $124,000; 2026, self-reported, includes stock and bonus). BLS newer edition: lowest 10% under $67,240, highest 10% over $199,130 (May 2025). Mid and senior ranges not separately captured."
+      },
+      "outlook": {
+        "demand": "growing",
+        "projection": {
+          "pct": 34,
+          "period": "2024-2034",
+          "basis": "BLS OOH SOC 15-2051 Data scientists (2024-34 edition); the newer 2025-35 edition projects 35%",
+          "source_id": "s1"
+        },
+        "trends": [
+          "BLS projects data scientists as one of the fastest-growing occupations",
+          "Companies adding generative AI features need people to build and evaluate them"
+        ],
+        "emerging": [
+          "LLM evaluation and fine-tuning",
+          "Causal machine learning for decisions"
+        ],
+        "ai_exposure": "medium",
+        "ai_notes": "AI coding tools speed up feature engineering and model code; AutoML handles routine model tuning. Problem framing, judging validity and owning model risk remain human. The newer BLS edition projects 35% growth 2025-35.",
+        "stability": "Strong long-run demand, but the entry level is crowded and tech hiring is cyclical.",
+        "advancement": "Dual ladder: technical (staff/principal) or management.",
+        "future_specializations": [
+          "LLM / generative AI applied scientist",
+          "ML evaluation specialist"
+        ]
+      },
+      "confidence": 0.65,
+      "missing": [
+        "pay.mid",
+        "pay.senior",
+        "employers"
+      ],
+      "claims": [
+        {
+          "text": "BLS reports a May 2024 median of $112,590 for data scientists, 245,900 jobs in 2024, and projects 34% growth 2024-34 (about 23,400 openings a year)",
+          "source_id": "s1",
+          "kind": "verified"
+        },
+        {
+          "text": "Levels.fyi reports an entry-level US data scientist median total compensation of about $124,000 (25th $95K, 75th $165K)",
+          "source_id": "s19",
+          "kind": "verified"
+        },
+        {
+          "text": "Data scientists are distinguished from analytics engineers and data engineers by building predictive and statistical models",
+          "source_id": "s31",
+          "kind": "common_pattern"
+        },
+        {
+          "text": "Dimension scores (independent, analytical, long-horizon) are inferred from data scientist job descriptions",
+          "kind": "inference"
+        }
+      ],
+      "researched_at": "2026-12-06"
+    },
+    {
+      "id": "data.analytics_engineering",
+      "name": "Analytics engineering",
+      "parent_field": "data",
+      "subcategory": "Building the clean, tested data tables every analyst and dashboard uses",
+      "status": "established",
+      "summary": "You turn the messy raw data a company collects into clean, tested tables with clear definitions, so analysts and dashboards all get the same right answer.",
+      "titles": {
+        "entry": [
+          "Analytics Engineer Intern",
+          "Junior Analytics Engineer",
+          "Data Analyst (dbt/modeling focus)"
+        ],
+        "common": [
+          "Analytics Engineer",
+          "Senior Analytics Engineer"
+        ],
+        "alternative": [
+          "BI Engineer",
+          "Data Modeler",
+          "Data Engineer, Analytics"
+        ]
+      },
+      "industries": [
+        "Tech and SaaS",
+        "E-commerce",
+        "Fintech",
+        "Health tech",
+        "Media"
+      ],
+      "employers": [
+        "dbt Labs"
+      ],
+      "seniority": [
+        {
+          "level": "entry",
+          "title": "Analytics Engineer I",
+          "years": "0-2"
+        },
+        {
+          "level": "mid",
+          "title": "Analytics Engineer / Senior Analytics Engineer",
+          "years": "2-5"
+        },
+        {
+          "level": "senior",
+          "title": "Staff Analytics Engineer / Analytics Engineering Lead",
+          "years": "5-9"
+        },
+        {
+          "level": "executive",
+          "title": "Head of Data / Director of Analytics Engineering",
+          "years": "9+"
+        }
+      ],
+      "progression": "Data analyst or analytics engineering intern -> Analytics Engineer -> Senior -> Staff or Analytics Engineering Manager -> Head of Data; side-moves into data engineering",
+      "related": [
+        "data.business_intelligence",
+        "data.product_analytics",
+        "data.data_science"
+      ],
+      "education": {
+        "typical": "Bachelor's in information systems, CS, statistics, economics or any field plus strong SQL; many arrive after one or two years as a data analyst",
+        "certifications": [
+          "dbt Analytics Engineering Certification",
+          "Snowflake SnowPro Core"
+        ],
+        "pathways": [
+          "Data analyst role where you take over the team's SQL models",
+          "Internship on a data platform team",
+          "Personal project modeling public data with dbt and a free cloud warehouse"
+        ]
+      },
+      "new_grad_access": "medium",
+      "work": {
+        "description": "An analytics engineer sits between data engineers (who move raw data into the warehouse) and analysts (who answer business questions). They write SQL transformations, usually in dbt, that turn raw tables like app events, Stripe payments and Salesforce records into clean models such as 'one row per customer per month with revenue and plan'. They add tests (no duplicate customers, no negative revenue), write documentation, use version control and code review like software engineers, and define metrics once so every dashboard shows the same number. Their 'customers' are analysts, data scientists and business users.",
+        "responsibilities": [
+          "Build and maintain dbt models that transform raw data into clean, reusable tables",
+          "Write data tests and fix failures",
+          "Document tables and metric definitions",
+          "Review teammates' SQL in pull requests",
+          "Work with analysts to turn repeated ad-hoc queries into shared models"
+        ],
+        "day_to_day": [
+          "Write a dbt model that joins Stripe payments to Salesforce accounts to produce monthly recurring revenue per customer",
+          "Investigate a failed overnight dbt test showing duplicate order IDs and trace it to a source-system change",
+          "Review a pull request from an analyst and suggest a cleaner join",
+          "Update the documentation for the 'active user' metric after the product team changes its definition",
+          "Tune a slow model so the morning dashboard refresh finishes before 8am"
+        ],
+        "weekly": [
+          "Sprint planning with the data team",
+          "Code reviews",
+          "Office hours for analysts with modeling questions"
+        ],
+        "projects": [
+          "Build the company's core 'customers' and 'revenue' models from scratch",
+          "Migrate legacy SQL scripts into a tested dbt project",
+          "Set up a semantic layer so metric definitions live in one place",
+          "Cut warehouse costs by rewriting expensive models"
+        ],
+        "problems_solved": [
+          "Three dashboards show three different revenue numbers",
+          "Analysts spend most of their time cleaning data",
+          "Nobody knows which table to trust"
+        ],
+        "stakeholders": [
+          "Data analysts and BI developers",
+          "Data engineers",
+          "Data scientists",
+          "Finance and operations teams that rely on reported numbers"
+        ],
+        "collaboration": "Mostly heads-down building, with pull-request reviews and requests from analysts; works like a small software team using Git and tickets.",
+        "environment": "Very remote-friendly; common at tech companies and startups with a modern cloud data stack. Usually a small data team of 3-15.",
+        "tools": [
+          "SQL",
+          "dbt",
+          "Snowflake, BigQuery or Databricks",
+          "Git / GitHub",
+          "Airflow or Dagster (orchestration)",
+          "Fivetran or Airbyte (data loading)",
+          "Looker, Tableau or Power BI",
+          "Python (light)"
+        ],
+        "kpis": [
+          "Test coverage and pass rate",
+          "Data freshness (are tables updated on time?)",
+          "Number of analyst questions answerable from shared models",
+          "Warehouse cost",
+          "Incidents where wrong data reached a dashboard"
+        ],
+        "strategic_vs_exec": "Largely execution-focused building at entry level; seniors design the overall data model and set standards for the team.",
+        "entry_vs_senior": "Juniors build and test individual models from clear specs. Seniors design the company-wide data model, set coding standards and decide what the data platform needs next."
+      },
+      "skills": [
+        {
+          "id": "sql",
+          "importance": 3,
+          "essential": true,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Write and optimize all transformations"
+        },
+        {
+          "id": "data_modeling",
+          "importance": 3,
+          "essential": true,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Design clean fact and dimension tables others can reuse"
+        },
+        {
+          "id": "software_dev",
+          "importance": 2,
+          "essential": true,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Git, code review, testing and version control applied to SQL"
+        },
+        {
+          "id": "attention_to_detail",
+          "importance": 3,
+          "essential": true,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Catch duplicates, nulls and broken joins with tests"
+        },
+        {
+          "id": "systems_thinking",
+          "importance": 2,
+          "essential": true,
+          "level": "entry",
+          "trainable": true,
+          "usage": "See how one table change ripples into every dashboard"
+        },
+        {
+          "id": "cloud",
+          "importance": 2,
+          "essential": false,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Work in Snowflake, BigQuery or Databricks"
+        },
+        {
+          "id": "python",
+          "importance": 1,
+          "essential": false,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Small scripts and orchestration tasks"
+        },
+        {
+          "id": "data_analysis",
+          "importance": 2,
+          "essential": false,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Understand how analysts will query the data"
+        },
+        {
+          "id": "writing",
+          "importance": 1,
+          "essential": false,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Clear documentation of tables and metrics"
+        },
+        {
+          "id": "root_cause",
+          "importance": 2,
+          "essential": false,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Trace a broken number back to its source"
+        }
+      ],
+      "differentiating_skills": [
+        "data_modeling",
+        "software_dev",
+        "systems_thinking"
+      ],
+      "motivations": {
+        "primary": [
+          "building",
+          "problem_solving",
+          "mastery"
+        ],
+        "secondary": [
+          "data",
+          "autonomy"
+        ],
+        "why_rewarding": "You build the foundation everyone else depends on, and good work shows up as everything just working.",
+        "drawn_to": "Students who love writing SQL, like organizing things properly and enjoy software habits like testing, but don't want to build apps.",
+        "not_for": "People who want to present findings to executives, need visible credit, or dislike detailed, behind-the-scenes work."
+      },
+      "dims": {
+        "collab": 0,
+        "structure": -1,
+        "mode": 2,
+        "level": 1,
+        "pace": 0,
+        "variability": -1,
+        "audience": -1,
+        "autonomy": 0,
+        "breadth": -1,
+        "horizon": 0,
+        "stability": 0,
+        "competition": -1,
+        "schedule": 1,
+        "location": 2,
+        "physical": -2
+      },
+      "experience": {
+        "stressors": [
+          "Morning pipeline failures before a leadership meeting",
+          "Upstream systems changing without notice"
+        ],
+        "frustrations": [
+          "Invisible work: credit goes to whoever presents the dashboard",
+          "Requests to add 'just one more column' quickly without tests"
+        ],
+        "burnout_risk": "low",
+        "hours": "40-45; occasional early mornings to fix failed jobs",
+        "work_life": "Among the most remote-friendly data roles with relatively steady hours.",
+        "loves": [
+          "Clean, well-tested code",
+          "Solving tricky data puzzles",
+          "Making analysts' lives easier"
+        ],
+        "dislikes": [
+          "Firefighting broken sources",
+          "Undefined metrics"
+        ]
+      },
+      "pay": {
+        "region": "US",
+        "currency": "USD",
+        "entry": {
+          "low": 77000,
+          "high": null
+        },
+        "mid": {
+          "low": 109070,
+          "high": 145000
+        },
+        "senior": {
+          "low": null,
+          "high": 155000
+        },
+        "median": 134410,
+        "median_basis": "Salary.com median for analytics engineering, US, April 2025 ($134,410). BLS has no analytics engineer occupation (some sources map it to software developers, others to SOC 15-2051).",
+        "confidence": "sourced",
+        "source_ids": [
+          "s10",
+          "s11",
+          "s12",
+          "s9"
+        ],
+        "structure": "Base salary plus bonus; stock at tech companies",
+        "variability": "low",
+        "factors": [
+          "Tech vs. non-tech employer",
+          "Years of experience",
+          "Metro area / remote pay bands"
+        ],
+        "geography": "Highest in big tech metros; heavily remote, so many companies use national pay bands.",
+        "notes": "Entry low and senior high = Payscale's 2025 all-levels 10th and 90th percentile base pay ($77k and $155k; average $109,070, median $109k), used as rough bounds for entry and senior. Mid = Payscale average to the aijobs.net 2025 US median ($145,000, 414 self-reported salaries). dbt Labs' 2025 survey reports that over 80% of individual contributors in data roles earned over $100K. Exact entry-level ceiling not found."
+      },
+      "outlook": {
+        "demand": "growing",
+        "projection": {
+          "pct": 34,
+          "period": "2024-2034",
+          "basis": "BLS OOH SOC 15-2051 Data scientists (2024-34 edition); proxy, since BLS has no analytics engineer occupation",
+          "source_id": "s1"
+        },
+        "trends": [
+          "dbt and cloud warehouses becoming the standard data stack",
+          "Companies treating metric definitions as code (semantic layers)"
+        ],
+        "emerging": [
+          "AI assistants querying data through a semantic layer, which makes well-modeled data more valuable"
+        ],
+        "ai_exposure": "medium",
+        "ai_notes": "AI writes boilerplate SQL and documentation quickly; designing the data model, defining metrics and judging correctness stay human. Projection shown is for SOC 15-2051 Data scientists, a proxy.",
+        "stability": "A newer title (popularized around 2018-2020), now common at tech companies; less common at traditional employers, where the work may be called BI engineering.",
+        "advancement": "Into staff analytics engineer, data engineering or head of data.",
+        "future_specializations": [
+          "Semantic layer / metrics engineer"
+        ]
+      },
+      "confidence": 0.55,
+      "missing": [
+        "pay.entry.high",
+        "pay.senior.low"
+      ],
+      "claims": [
+        {
+          "text": "dbt describes analytics engineers as spending their time transforming, testing, deploying and documenting data, applying software engineering practices to analytics code",
+          "source_id": "s24",
+          "kind": "common_pattern"
+        },
+        {
+          "text": "Analysts own the question, interpretation and recommendation; analytics engineers own the reusable model behind repeated analysis",
+          "source_id": "s23",
+          "kind": "common_pattern"
+        },
+        {
+          "text": "Payscale reports a 2025 analytics engineer average of $109,070 with a range of $77k-$155k",
+          "source_id": "s10",
+          "kind": "verified"
+        },
+        {
+          "text": "Salary.com reports a median of $134,410 for analytics engineering (April 2025)",
+          "source_id": "s11",
+          "kind": "verified"
+        },
+        {
+          "text": "aijobs.net reports a 2025 US analytics engineer median of $145,000 from 414 self-reported salaries",
+          "source_id": "s12",
+          "kind": "verified"
+        },
+        {
+          "text": "dbt Labs' 2025 State of Analytics Engineering survey found over 80% of individual contributors in data roles earned over $100K",
+          "source_id": "s9",
+          "kind": "verified"
+        },
+        {
+          "text": "Responsibilities vary greatly from company to company",
+          "source_id": "s31",
+          "kind": "common_pattern"
+        }
+      ],
+      "researched_at": "2026-12-06"
+    },
+    {
+      "id": "data.operations_research",
+      "name": "Operations research and optimization",
+      "parent_field": "data",
+      "subcategory": "Math models that schedule, route and allocate resources",
+      "status": "established",
+      "summary": "You use math and simulation to find the best way to run something complicated: the cheapest delivery routes, the right number of nurses per shift, or how many planes to put on a route.",
+      "titles": {
+        "entry": [
+          "Operations Research Analyst",
+          "Supply Chain Analyst (modeling)",
+          "Decision Science Intern"
+        ],
+        "common": [
+          "Operations Research Analyst",
+          "Operations Research Scientist",
+          "Optimization Analyst"
+        ],
+        "alternative": [
+          "Decision Scientist",
+          "Supply Chain Data Scientist",
+          "Revenue Management Analyst",
+          "Industrial Engineer (analytics)"
+        ]
+      },
+      "industries": [
+        "Federal government and defense",
+        "Airlines",
+        "Logistics and delivery",
+        "Manufacturing",
+        "Hospitals",
+        "Consulting",
+        "Retail supply chain"
+      ],
+      "employers": [],
+      "seniority": [
+        {
+          "level": "entry",
+          "title": "Operations Research Analyst",
+          "years": "0-3"
+        },
+        {
+          "level": "mid",
+          "title": "Senior Operations Research Analyst / OR Scientist",
+          "years": "3-7"
+        },
+        {
+          "level": "senior",
+          "title": "Principal OR Scientist / Manager",
+          "years": "7-12"
+        },
+        {
+          "level": "executive",
+          "title": "Director of Operations Research / Decision Science",
+          "years": "12+"
+        }
+      ],
+      "progression": "OR or supply chain analytics intern -> OR Analyst -> Senior Analyst / OR Scientist -> Principal or Manager -> Director",
+      "related": [
+        "data.data_science",
+        "data.statistics"
+      ],
+      "education": {
+        "typical": "Bachelor's in industrial engineering, operations research, math or a related field is the minimum; many roles prefer a master's",
+        "certifications": [
+          "INFORMS Certified Analytics Professional (CAP)"
+        ],
+        "pathways": [
+          "Industrial engineering or OR major",
+          "Supply chain or logistics analytics internship",
+          "Federal/defense analyst programs",
+          "Master's in operations research"
+        ]
+      },
+      "new_grad_access": "medium",
+      "work": {
+        "description": "An operations research analyst turns a messy real-world decision into a math problem and solves it. An airline might ask how to assign crews to 2,000 daily flights while following rest rules; a delivery company, how to route trucks to cut miles; a hospital, how many beds and nurses each unit needs by hour. The analyst gathers data, writes an optimization or simulation model (linear and integer programming, queuing models, discrete-event simulation), tests scenarios, and explains the trade-offs to managers who make the final call. It is closer to engineering problem-solving than to dashboard reporting.",
+        "responsibilities": [
+          "Translate operational problems into optimization or simulation models",
+          "Collect and clean the data the model needs",
+          "Build and solve models in Python, Gurobi, CPLEX or simulation software",
+          "Run what-if scenarios and compare trade-offs",
+          "Present recommendations to operations leaders"
+        ],
+        "day_to_day": [
+          "Write constraints in Python/Pyomo so a staffing model never schedules a nurse for back-to-back night shifts",
+          "Run a simulation of a warehouse with two extra packing stations to see if order wait times drop",
+          "Clean a year of truck GPS data to estimate realistic driving times between stops",
+          "Explain to a distribution-center manager why the model's route looks strange but saves 6% of miles",
+          "Check why the solver took four hours last night and simplify the model"
+        ],
+        "weekly": [
+          "Model review with the analytics team",
+          "Check-in with the operations group using the model",
+          "Scenario runs for upcoming planning decisions"
+        ],
+        "projects": [
+          "Delivery route optimization",
+          "Hospital or call-center staffing model",
+          "Airline crew or aircraft scheduling",
+          "Warehouse network design (where to put the next facility)",
+          "Military logistics or readiness analysis"
+        ],
+        "problems_solved": [
+          "What's the cheapest schedule that follows every rule?",
+          "How many people or machines do we need at each hour?",
+          "Where should the next warehouse go?"
+        ],
+        "stakeholders": [
+          "Operations and supply chain managers",
+          "Planners and schedulers",
+          "Engineers",
+          "Finance",
+          "Military or government program officers (public sector)"
+        ],
+        "collaboration": "Long independent modeling stretches plus regular sessions with operations people who know the real-world rules the model must follow.",
+        "environment": "Offices, often hybrid; government and defense roles may require on-site work and security clearances. Occasional site visits to warehouses, hospitals or airports.",
+        "tools": [
+          "Python (Pyomo, PuLP, OR-Tools)",
+          "Gurobi or CPLEX solvers",
+          "Excel Solver",
+          "Simulation software (AnyLogic, Simio, Arena)",
+          "SQL",
+          "R or MATLAB"
+        ],
+        "kpis": [
+          "Cost savings from model recommendations",
+          "Service levels (on-time delivery, wait times)",
+          "Model adoption by operations teams",
+          "Solve time and model accuracy"
+        ],
+        "strategic_vs_exec": "Analytical execution at entry level; seniors decide which operational problems are worth modeling and shape planning decisions.",
+        "entry_vs_senior": "Juniors build model components and run scenarios. Seniors scope problems with leadership, choose methods and own major planning models."
+      },
+      "skills": [
+        {
+          "id": "optimization_modeling",
+          "importance": 3,
+          "essential": true,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Formulate and solve linear, integer and simulation models"
+        },
+        {
+          "id": "quantitative_reasoning",
+          "importance": 3,
+          "essential": true,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Linear algebra, probability and algorithmic thinking"
+        },
+        {
+          "id": "python",
+          "importance": 3,
+          "essential": true,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Build models and data pipelines"
+        },
+        {
+          "id": "sql",
+          "importance": 2,
+          "essential": false,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Pull operational data"
+        },
+        {
+          "id": "logistics",
+          "importance": 2,
+          "essential": false,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Understand how routes, warehouses and schedules actually work"
+        },
+        {
+          "id": "systems_thinking",
+          "importance": 2,
+          "essential": true,
+          "level": "entry",
+          "trainable": true,
+          "usage": "See how a change in one part of operations affects the rest"
+        },
+        {
+          "id": "statistics",
+          "importance": 2,
+          "essential": false,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Estimate demand and variability for the model"
+        },
+        {
+          "id": "teaching_explaining",
+          "importance": 2,
+          "essential": true,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Explain solver results to operations managers"
+        },
+        {
+          "id": "spreadsheets",
+          "importance": 1,
+          "essential": false,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Prototype small models in Excel Solver"
+        },
+        {
+          "id": "scheduling_dispatch",
+          "importance": 1,
+          "essential": false,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Know real staffing and shift rules"
+        }
+      ],
+      "differentiating_skills": [
+        "optimization_modeling",
+        "logistics",
+        "systems_thinking"
+      ],
+      "motivations": {
+        "primary": [
+          "problem_solving",
+          "building",
+          "tangible"
+        ],
+        "secondary": [
+          "mastery",
+          "security"
+        ],
+        "why_rewarding": "You solve hard puzzles whose answers turn into real trucks, schedules and savings.",
+        "drawn_to": "Students who like math, algorithms and engineering, and enjoy puzzles with rules (scheduling, routing).",
+        "not_for": "People who prefer storytelling with data, fast marketing cycles, or roles with lots of people contact."
+      },
+      "dims": {
+        "collab": 0,
+        "structure": 0,
+        "mode": 2,
+        "level": -1,
+        "pace": -1,
+        "variability": 0,
+        "audience": -1,
+        "autonomy": 0,
+        "breadth": -2,
+        "horizon": -1,
+        "stability": -1,
+        "competition": -1,
+        "schedule": 0,
+        "location": 0,
+        "physical": -2
+      },
+      "experience": {
+        "stressors": [
+          "Models that are mathematically right but rejected by people on the floor",
+          "Long solve times near planning deadlines"
+        ],
+        "frustrations": [
+          "Bad or missing operational data",
+          "Real-world rules nobody wrote down"
+        ],
+        "burnout_risk": "low",
+        "hours": "40-45; steady, with planning-season peaks",
+        "work_life": "Generally steady; government roles especially predictable.",
+        "loves": [
+          "Elegant solutions to hard problems",
+          "Measurable savings"
+        ],
+        "dislikes": [
+          "Political pushback on model results",
+          "Data cleanup"
+        ]
+      },
+      "pay": {
+        "region": "US",
+        "currency": "USD",
+        "entry": {
+          "low": null,
+          "high": null
+        },
+        "mid": {
+          "low": null,
+          "high": null
+        },
+        "senior": {
+          "low": null,
+          "high": null
+        },
+        "median": 91290,
+        "median_basis": "BLS OOH May 2024 median for SOC 15-2031 Operations research analysts ($91,290), the matching SOC.",
+        "confidence": "sourced",
+        "source_ids": [
+          "s2"
+        ],
+        "structure": "Base salary; bonuses modest; federal pay follows government scales",
+        "variability": "low",
+        "factors": [
+          "Industry (federal government is the top-paying industry per BLS May 2025 data)",
+          "Graduate degree",
+          "Metro area"
+        ],
+        "geography": "Concentrated around Washington DC (federal/defense), airline hubs and logistics centers.",
+        "notes": "Only the BLS median was found. BLS lists the federal government as the top-paying industry ($139,980 median, May 2025). Entry, mid and senior ranges were not found. The newer OOH edition reports a lower May 2025 median of $88,940."
+      },
+      "outlook": {
+        "demand": "growing",
+        "projection": {
+          "pct": 21,
+          "period": "2024-2034",
+          "basis": "BLS OOH SOC 15-2031 Operations research analysts",
+          "source_id": "s2"
+        },
+        "trends": [
+          "Supply-chain disruptions increased demand for optimization and simulation",
+          "About 9,600 openings projected per year"
+        ],
+        "emerging": [
+          "Combining machine-learning forecasts with optimization ('predict then optimize')"
+        ],
+        "ai_exposure": "low",
+        "ai_notes": "AI can help write model code, but formulating the right model and validating it against real operations remain specialized human work.",
+        "stability": "Stable demand across government, defense, airlines and logistics.",
+        "advancement": "Technical or management ladder; some move into supply chain leadership.",
+        "future_specializations": [
+          "Decision intelligence / prescriptive analytics"
+        ]
+      },
+      "confidence": 0.5,
+      "missing": [
+        "pay.entry",
+        "pay.mid",
+        "pay.senior",
+        "employers"
+      ],
+      "claims": [
+        {
+          "text": "BLS reports a May 2024 median of $91,290 for operations research analysts, about 112,100 jobs in 2024, and projects 21% growth 2024-34",
+          "source_id": "s2",
+          "kind": "verified"
+        },
+        {
+          "text": "BLS lists the federal government as the top-paying industry for operations research analysts at $139,980 (May 2025)",
+          "source_id": "s2",
+          "kind": "verified"
+        },
+        {
+          "text": "OR work centers on optimization and simulation models for scheduling, routing and resource allocation",
+          "kind": "common_pattern"
+        },
+        {
+          "text": "Dimension scores (specialist, deliberate, long-term) are inferred from OR analyst job descriptions",
+          "kind": "inference"
+        }
+      ],
+      "researched_at": "2026-12-06"
+    },
+    {
+      "id": "data.statistics",
+      "name": "Statistics and biostatistics",
+      "parent_field": "data",
+      "subcategory": "Study design and rigorous statistical analysis for health, science and government",
+      "status": "established",
+      "summary": "You design studies and run the careful statistical analysis that decides whether a drug works, a survey is accurate, or a policy made a difference.",
+      "titles": {
+        "entry": [
+          "Statistical Analyst",
+          "Statistical Programmer",
+          "Research Assistant (statistics)",
+          "Data Science Intern (biostatistics)"
+        ],
+        "common": [
+          "Statistician",
+          "Biostatistician",
+          "Statistical Programmer"
+        ],
+        "alternative": [
+          "Survey Statistician",
+          "Mathematical Statistician",
+          "Clinical Data Analyst",
+          "Epidemiologic Data Analyst"
+        ]
+      },
+      "industries": [
+        "Pharmaceutical and biotech",
+        "Hospitals and academic medical centers",
+        "Federal government (Census Bureau, health agencies)",
+        "Research and polling organizations",
+        "Insurance"
+      ],
+      "employers": [],
+      "seniority": [
+        {
+          "level": "entry",
+          "title": "Statistical Analyst / Statistical Programmer",
+          "years": "0-2"
+        },
+        {
+          "level": "mid",
+          "title": "Statistician / Biostatistician",
+          "years": "2-6"
+        },
+        {
+          "level": "senior",
+          "title": "Senior / Principal Biostatistician",
+          "years": "6-12"
+        },
+        {
+          "level": "executive",
+          "title": "Director of Biostatistics",
+          "years": "12+"
+        }
+      ],
+      "progression": "Statistics intern -> Statistical Analyst or Programmer -> (often master's) Statistician/Biostatistician -> Senior/Principal -> Director of Biostatistics",
+      "related": [
+        "data.data_science",
+        "data.operations_research"
+      ],
+      "education": {
+        "typical": "Most statistician jobs require a master's in statistics or biostatistics; bachelor's holders typically enter as statistical analysts or programmers",
+        "certifications": [
+          "SAS Certified Specialist",
+          "ASA Accredited Professional Statistician (PStat, later career)"
+        ],
+        "pathways": [
+          "Statistics or math major plus a master's in statistics/biostatistics",
+          "Statistical programmer at a pharma company or contract research organization",
+          "Federal student internships (e.g., Census Bureau)",
+          "Research assistant in a university lab"
+        ]
+      },
+      "new_grad_access": "low",
+      "work": {
+        "description": "A statistician makes sure conclusions drawn from data are actually true. In a drug company or hospital, a biostatistician helps design a clinical trial (how many patients, how to randomize, what counts as success) before it starts, writes the statistical analysis plan, and then analyzes the results in SAS or R so regulators can trust them. In government, statisticians design surveys and weight results so they represent the whole country. The work is slow and careful by design: the plan is fixed in advance and every table is double-checked.",
+        "responsibilities": [
+          "Help design studies and calculate needed sample sizes",
+          "Write statistical analysis plans",
+          "Program analyses and tables in SAS or R",
+          "Validate other statisticians' results",
+          "Explain what results do and do not show to scientists, doctors or policymakers"
+        ],
+        "day_to_day": [
+          "Calculate how many patients a trial needs to detect a 10% improvement with 90% power",
+          "Program survival curves in R for a cancer study and check them against a colleague's independent SAS output",
+          "Write the section of an analysis plan that says how missing data will be handled",
+          "Meet with physicians to explain why a subgroup result is probably noise",
+          "Adjust survey weights so results match the population by age and region"
+        ],
+        "weekly": [
+          "Study team meetings with scientists or clinicians",
+          "Peer review / validation of tables",
+          "Progress on analysis plans and reports"
+        ],
+        "projects": [
+          "Statistical analysis plan for a Phase II trial",
+          "Final analysis tables for a regulatory submission",
+          "Sampling and weighting design for a national survey",
+          "Analysis for a published research paper"
+        ],
+        "problems_solved": [
+          "Is the treatment effect real or chance?",
+          "How many participants do we need?",
+          "Does this survey represent the population?"
+        ],
+        "stakeholders": [
+          "Physicians and scientists",
+          "Clinical operations and data managers",
+          "Regulatory affairs",
+          "Policy researchers and government program staff",
+          "Journal reviewers"
+        ],
+        "collaboration": "Works on study teams but does most analysis independently; formal double-programming and review culture.",
+        "environment": "Offices and labs, often hybrid/remote in pharma; government roles may be on-site. Highly regulated, document-heavy.",
+        "tools": [
+          "SAS",
+          "R",
+          "Python (growing)",
+          "nQuery or PASS (sample size)",
+          "SQL",
+          "CDISC data standards (pharma)",
+          "LaTeX or Word for reports"
+        ],
+        "kpis": [
+          "Accuracy and reproducibility of results",
+          "Meeting study and submission timelines",
+          "Regulatory acceptance of analyses",
+          "Quality of study designs"
+        ],
+        "strategic_vs_exec": "Entry roles program pre-specified analyses; senior statisticians shape study designs and defend methods to regulators.",
+        "entry_vs_senior": "Juniors program tables, listings and figures and validate others' work. Seniors design studies, write analysis plans and represent statistics in regulatory meetings."
+      },
+      "skills": [
+        {
+          "id": "statistics",
+          "importance": 3,
+          "essential": true,
+          "level": "advanced",
+          "trainable": true,
+          "usage": "Design studies and choose correct methods (survival, mixed models, power)"
+        },
+        {
+          "id": "research_methods",
+          "importance": 3,
+          "essential": true,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Randomization, bias, study design"
+        },
+        {
+          "id": "attention_to_detail",
+          "importance": 3,
+          "essential": true,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Every number in a submission is double-checked"
+        },
+        {
+          "id": "quantitative_reasoning",
+          "importance": 3,
+          "essential": true,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Probability and mathematical statistics"
+        },
+        {
+          "id": "python",
+          "importance": 1,
+          "essential": false,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Increasingly used alongside SAS and R"
+        },
+        {
+          "id": "survey_design",
+          "importance": 2,
+          "essential": false,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Sampling and weighting in survey work"
+        },
+        {
+          "id": "science_domain",
+          "importance": 2,
+          "essential": false,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Understand the biology or medicine behind the study"
+        },
+        {
+          "id": "writing",
+          "importance": 2,
+          "essential": true,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Analysis plans and methods sections"
+        },
+        {
+          "id": "teaching_explaining",
+          "importance": 2,
+          "essential": false,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Explain uncertainty to doctors and policymakers"
+        },
+        {
+          "id": "health_systems",
+          "importance": 1,
+          "essential": false,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Clinical trial process and regulatory rules"
+        }
+      ],
+      "differentiating_skills": [
+        "research_methods",
+        "statistics",
+        "survey_design"
+      ],
+      "motivations": {
+        "primary": [
+          "curiosity",
+          "social_impact",
+          "mastery"
+        ],
+        "secondary": [
+          "security",
+          "data"
+        ],
+        "why_rewarding": "Your work decides whether treatments and policies are trusted, and rigor is valued rather than rushed.",
+        "drawn_to": "Students who love statistics classes for their own sake, care about health or science, and like careful, precise work.",
+        "not_for": "People who want fast turnaround, business influence, or to avoid graduate school."
+      },
+      "dims": {
+        "collab": -1,
+        "structure": -1,
+        "mode": 2,
+        "level": 0,
+        "pace": -2,
+        "variability": -1,
+        "audience": -1,
+        "autonomy": 0,
+        "breadth": -2,
+        "horizon": -2,
+        "stability": -2,
+        "competition": -1,
+        "schedule": 0,
+        "location": 0,
+        "physical": -2
+      },
+      "experience": {
+        "stressors": [
+          "Regulatory submission deadlines",
+          "Pressure from teams hoping for significant results"
+        ],
+        "frustrations": [
+          "Documentation-heavy processes",
+          "Little room for creative methods once a plan is locked"
+        ],
+        "burnout_risk": "low",
+        "hours": "40-45; heavier near trial readouts and submissions",
+        "work_life": "Generally steady and predictable; remote common in pharma.",
+        "loves": [
+          "Rigor",
+          "Contributing to health and science",
+          "Deep expertise"
+        ],
+        "dislikes": [
+          "Repetitive table programming",
+          "Slow processes"
+        ]
+      },
+      "pay": {
+        "region": "US",
+        "currency": "USD",
+        "entry": {
+          "low": null,
+          "high": null
+        },
+        "mid": {
+          "low": null,
+          "high": null
+        },
+        "senior": {
+          "low": null,
+          "high": null
+        },
+        "median": 103300,
+        "median_basis": "BLS OOH May 2024 median for SOC 15-2041 Statisticians ($103,300), the matching SOC.",
+        "confidence": "sourced",
+        "source_ids": [
+          "s3"
+        ],
+        "structure": "Base salary plus bonus in pharma; government pay scales in public roles",
+        "variability": "low",
+        "factors": [
+          "Master's or PhD",
+          "Pharma vs. government vs. academia",
+          "Metro area (Boston, New Jersey, San Francisco pharma hubs)"
+        ],
+        "geography": "Pharma and biotech hubs and Washington DC pay most.",
+        "notes": "Only the BLS median was found; no entry or level-specific ranges were found within the search budget. The combined mathematicians-and-statisticians median was $104,350 (May 2024)."
+      },
+      "outlook": {
+        "demand": "growing",
+        "projection": {
+          "pct": 8,
+          "period": "2024-2034",
+          "basis": "BLS OOH Mathematicians and statisticians combined (statisticians make up most of this group; ~32,200 statistician jobs in 2024)",
+          "source_id": "s3"
+        },
+        "trends": [
+          "Steady need for clinical trial statisticians",
+          "R gaining ground on SAS in pharma"
+        ],
+        "emerging": [
+          "Real-world evidence studies using health records and claims data",
+          "Statistical review of AI/ML medical devices"
+        ],
+        "ai_exposure": "low",
+        "ai_notes": "AI helps write code and documentation, but regulated analyses require human sign-off and accountability for methods.",
+        "stability": "Very stable: regulated industries and government must employ qualified statisticians.",
+        "advancement": "Advancement usually tied to graduate degrees; leads to principal statistician or director roles.",
+        "future_specializations": [
+          "Real-world evidence statistician",
+          "AI/ML model validation statistician"
+        ]
+      },
+      "confidence": 0.5,
+      "missing": [
+        "pay.entry",
+        "pay.mid",
+        "pay.senior",
+        "employers"
+      ],
+      "claims": [
+        {
+          "text": "BLS reports May 2024 medians of $103,300 for statisticians and $104,350 for mathematicians and statisticians combined",
+          "source_id": "s3",
+          "kind": "verified"
+        },
+        {
+          "text": "BLS projects 8% growth for mathematicians and statisticians combined, 2024-34; statisticians held about 32,200 jobs in 2024",
+          "source_id": "s3",
+          "kind": "verified"
+        },
+        {
+          "text": "Biostatisticians in pharma design trials, write analysis plans and program analyses in SAS or R",
+          "kind": "common_pattern"
+        },
+        {
+          "text": "Dimension scores (deliberate, long-term, stable) are inferred from statistician and biostatistician job descriptions",
+          "kind": "inference"
+        }
+      ],
+      "researched_at": "2026-12-06"
+    },
+    {
+      "id": "data.sports_analytics",
+      "name": "Sports analytics",
+      "parent_field": "data",
+      "subcategory": "Player evaluation, game strategy and tracking data for teams and leagues",
+      "status": "established",
+      "summary": "You work for a team or league turning player-tracking and game data into reports and models that help coaches and the front office decide who to draft, sign and play.",
+      "titles": {
+        "entry": [
+          "Baseball/Basketball Operations Intern",
+          "Sports Analytics Intern",
+          "Analyst, Research and Development"
+        ],
+        "common": [
+          "Baseball Operations Analyst",
+          "Basketball Analytics Analyst",
+          "Sports Data Analyst",
+          "Quantitative Analyst (team R&D)"
+        ],
+        "alternative": [
+          "Football Strategy Analyst",
+          "Performance Analyst",
+          "Sports Scientist (data)",
+          "Player Personnel Analyst"
+        ]
+      },
+      "industries": [
+        "Professional sports teams (MLB, NBA, NFL, NHL, MLS)",
+        "Leagues and league data platforms",
+        "College athletics",
+        "Sports data and tracking companies",
+        "Sports betting and media"
+      ],
+      "employers": [
+        "Major League Baseball"
+      ],
+      "seniority": [
+        {
+          "level": "entry",
+          "title": "Analytics Intern / Operations Analyst",
+          "years": "0-2"
+        },
+        {
+          "level": "mid",
+          "title": "Analyst / Senior Analyst, R&D",
+          "years": "2-5"
+        },
+        {
+          "level": "senior",
+          "title": "Director of Analytics / Research & Development",
+          "years": "5-10"
+        },
+        {
+          "level": "executive",
+          "title": "Assistant GM / VP of Strategy",
+          "years": "10+"
+        }
+      ],
+      "progression": "Seasonal intern -> Operations or R&D Analyst -> Senior Analyst -> Director of Analytics -> Assistant GM or front-office leadership; some move to sports betting, media or tech",
+      "related": [
+        "data.data_science",
+        "data.statistics",
+        "data.business_intelligence"
+      ],
+      "education": {
+        "typical": "Bachelor's in statistics, math, CS, economics or data science; some R&D groups hire master's and PhDs",
+        "certifications": [],
+        "pathways": [
+          "Seasonal team internship (often unpaid or low-paid historically, increasingly paid)",
+          "Public sports analytics projects and blog posts (FanGraphs-style research)",
+          "College athletics analytics roles",
+          "Sports analytics conferences and case competitions"
+        ]
+      },
+      "new_grad_access": "low",
+      "work": {
+        "description": "A sports analyst at a team turns tracking and game data into decisions about players and strategy. They query pitch-tracking, player-tracking or event data with SQL, Python or R, build models that rate players and project future performance for drafts, trades and contracts, and prepare reports on opponent tendencies for coaches. Results are presented to the general manager, scouts and coaching staff, who weigh them against what scouts see. Business-side sports analysts instead work on ticket pricing, fan marketing and sponsorship data (closer to marketing analytics).",
+        "responsibilities": [
+          "Build and maintain player evaluation and projection models",
+          "Clean and query tracking, event and scouting databases",
+          "Prepare opponent and matchup reports for coaches",
+          "Support draft, trade and free-agency decisions with analysis",
+          "Present findings to coaches and front-office leaders"
+        ],
+        "day_to_day": [
+          "Query pitch-tracking data to see how a pitcher's spin rate changed since his injury",
+          "Update draft-prospect projections after a college tournament",
+          "Build a one-page opponent report on a team's tendencies by down and distance for the coaching staff",
+          "Explain to a scout why the model likes a player the scouting report doesn't",
+          "Clean a new feed of player-tracking data that arrives at 25 frames per second"
+        ],
+        "weekly": [
+          "Game-prep reports during the season",
+          "Front-office meetings on roster moves",
+          "Research-project time in the off-season"
+        ],
+        "projects": [
+          "Draft model",
+          "Contract value / free agent projection",
+          "Defensive positioning analysis",
+          "Injury risk or workload study with sports science"
+        ],
+        "problems_solved": [
+          "Who should we draft?",
+          "Is this player worth this contract?",
+          "How should we play against this opponent?"
+        ],
+        "stakeholders": [
+          "General manager and front office",
+          "Coaches",
+          "Scouts",
+          "Sports science / medical staff",
+          "Player development staff"
+        ],
+        "collaboration": "Small R&D teams working closely with coaches and scouts who may be skeptical of analytics; persuasion matters.",
+        "environment": "On-site with the team more often than other data roles; travel and game-day work possible; very small teams (a few analysts per club).",
+        "tools": [
+          "SQL",
+          "Python or R",
+          "Tracking data (pitch-, player- and ball-tracking systems)",
+          "Tableau or custom internal apps",
+          "Video tools",
+          "Excel"
+        ],
+        "kpis": [
+          "Accuracy of player projections",
+          "Adoption of analysis in roster and game decisions",
+          "Team performance outcomes",
+          "Turnaround on game-prep requests"
+        ],
+        "strategic_vs_exec": "Entry analysts execute data pipelines and reports; senior analysts influence roster strategy directly.",
+        "entry_vs_senior": "Juniors clean data, maintain models and produce reports. Seniors design evaluation systems and advise the GM on major decisions."
+      },
+      "skills": [
+        {
+          "id": "sql",
+          "importance": 3,
+          "essential": true,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Query tracking and event databases"
+        },
+        {
+          "id": "python",
+          "importance": 3,
+          "essential": true,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Clean tracking data and build models (R also common)"
+        },
+        {
+          "id": "statistics",
+          "importance": 3,
+          "essential": true,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Separate skill from luck with small samples"
+        },
+        {
+          "id": "machine_learning",
+          "importance": 2,
+          "essential": false,
+          "level": "advanced",
+          "trainable": true,
+          "usage": "Player projection and rating models"
+        },
+        {
+          "id": "sports_business",
+          "importance": 2,
+          "essential": true,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Understand rosters, contracts, drafts and the game itself"
+        },
+        {
+          "id": "data_viz",
+          "importance": 2,
+          "essential": false,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Visuals coaches can read quickly"
+        },
+        {
+          "id": "persuasion",
+          "importance": 2,
+          "essential": true,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Convince skeptical scouts and coaches"
+        },
+        {
+          "id": "composure_under_pressure",
+          "importance": 2,
+          "essential": false,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Fast answers around trade deadlines and the draft"
+        },
+        {
+          "id": "data_analysis",
+          "importance": 3,
+          "essential": true,
+          "level": "entry",
+          "trainable": true,
+          "usage": "Turn raw tracking data into insights"
+        }
+      ],
+      "differentiating_skills": [
+        "sports_business",
+        "persuasion",
+        "composure_under_pressure"
+      ],
+      "motivations": {
+        "primary": [
+          "competition",
+          "data",
+          "problem_solving"
+        ],
+        "secondary": [
+          "recognition",
+          "status"
+        ],
+        "why_rewarding": "Your analysis directly affects who plays and whether your team wins.",
+        "drawn_to": "Students who love a sport, follow advanced stats and want to work inside a team.",
+        "not_for": "People who want high pay early, regular hours, or many employer options in many cities."
+      },
+      "dims": {
+        "collab": 1,
+        "structure": 0,
+        "mode": 2,
+        "level": 0,
+        "pace": 2,
+        "variability": 1,
+        "audience": 0,
+        "autonomy": -1,
+        "breadth": 0,
+        "horizon": 1,
+        "stability": 1,
+        "competition": 1,
+        "schedule": -2,
+        "location": -1,
+        "physical": -1
+      },
+      "experience": {
+        "stressors": [
+          "Trade deadline and draft crunch",
+          "Very few jobs and intense competition for them",
+          "Results judged by wins and losses"
+        ],
+        "frustrations": [
+          "Lower pay than other data jobs",
+          "Coaches ignoring analysis",
+          "Season-long schedules including nights and weekends"
+        ],
+        "burnout_risk": "high",
+        "hours": "50-60+ in season; nights and weekends around games, drafts and deadlines",
+        "work_life": "Demanding in season; more regular off-season.",
+        "loves": [
+          "Working in sports",
+          "Direct impact on wins",
+          "Rich data"
+        ],
+        "dislikes": [
+          "Long hours",
+          "Pay below tech",
+          "Few openings"
+        ]
+      },
+      "pay": {
+        "region": "US",
+        "currency": "USD",
+        "entry": {
+          "low": 58225,
+          "high": 73201
+        },
+        "mid": {
+          "low": 70000,
+          "high": 90000
+        },
+        "senior": {
+          "low": null,
+          "high": null
+        },
+        "median": null,
+        "median_basis": "No BLS figure for sports analysts. Salary.com baseball operations analyst middle range $58,225-$73,201 (2025); ZipRecruiter national average $70,210 (July 2026); an MLB Baseball Data Platform operations analyst posting lists $70K-$90K.",
+        "confidence": "estimated",
+        "source_ids": [
+          "s20",
+          "s21",
+          "s22"
+        ],
+        "structure": "Base salary; little bonus; some tickets/perks",
+        "variability": "low",
+        "factors": [
+          "Team vs. league vs. betting/tech company",
+          "Sport and team budget",
+          "Metro area"
+        ],
+        "geography": "Located in team cities; league offices mostly in New York.",
+        "notes": "Entry = Salary.com baseball operations analyst middle range (90th percentile $79,228). Mid = MLB job posting range ($70K-$90K, San Francisco). Baseball-specific titles were the only ones found; other sports and senior pay not found. Median not available. Confidence is estimated: all figures are baseball-only, and the mid band is a single San Francisco job posting rather than a mid-career range."
+      },
+      "outlook": {
+        "demand": "mixed",
+        "projection": null,
+        "trends": [
+          "Every major-league team now has an analytics or R&D group",
+          "Tracking data (pitch, player and ball) growing in all major sports",
+          "Sports betting creating data jobs outside teams"
+        ],
+        "emerging": [
+          "Biomechanics and wearable data",
+          "Computer vision on game video"
+        ],
+        "ai_exposure": "medium",
+        "ai_notes": "Computer vision and AI automate tagging and data collection; interpreting results for coaches and scouts remains human.",
+        "stability": "Few openings and turnover tied to management changes; sports-adjacent industries (betting, data vendors) add options.",
+        "advancement": "Some analysts move into GM or player personnel roles.",
+        "future_specializations": [
+          "Biomechanics analyst",
+          "Sports betting quantitative analyst"
+        ]
+      },
+      "confidence": 0.45,
+      "missing": [
+        "pay.median",
+        "pay.senior",
+        "outlook.projection"
+      ],
+      "claims": [
+        {
+          "text": "Team analysts develop player evaluation models (ratings and projections) and query tracking, event and scouting databases with SQL, Python or R",
+          "source_id": "s28",
+          "kind": "common_pattern"
+        },
+        {
+          "text": "Sports analytics roles cover player evaluation, game preparation and resource allocation, and business-side roles track fan and promotion data",
+          "source_id": "s27",
+          "kind": "common_pattern"
+        },
+        {
+          "text": "Salary.com reports a baseball operations analyst middle range of $58,225-$73,201 with a 90th percentile of $79,228",
+          "source_id": "s20",
+          "kind": "verified"
+        },
+        {
+          "text": "ZipRecruiter reports a national average of $70,210 for baseball operations analysts (July 2026)",
+          "source_id": "s21",
+          "kind": "verified"
+        },
+        {
+          "text": "An MLB Baseball Data Platform operations analyst posting (San Francisco) lists $70K-$90K",
+          "source_id": "s22",
+          "kind": "verified"
+        },
+        {
+          "text": "High burnout and in-season hours are inferred from practitioner accounts of game and draft schedules",
+          "kind": "inference"
+        }
+      ],
+      "researched_at": "2026-12-06"
+    }
+  ],
+  "clusters": [
+    {
+      "id": "data.c1",
+      "name": "Analyst jobs that look the same on a job board",
+      "members": [
+        "data.business_intelligence",
+        "data.product_analytics",
+        "data.marketing_analytics",
+        "data.sports_analytics"
+      ],
+      "common": "All four are 'analyst' roles that use SQL, spreadsheets and charts to answer questions; most are open to new grads with a bachelor's.",
+      "differences": [
+        {
+          "id": "data.business_intelligence",
+          "distinct": "Keeps the whole business's numbers visible and correct through dashboards and recurring reports",
+          "responsibilities": "Dashboards, KPI definitions, 'why did this change?' questions",
+          "skills": [
+            "data_viz",
+            "spreadsheets",
+            "attention_to_detail"
+          ],
+          "motivations": [
+            "data",
+            "security"
+          ],
+          "preferences": "Most structured and predictable; executional"
+        },
+        {
+          "id": "data.product_analytics",
+          "distinct": "Sits with a product team and decides whether features worked using A/B tests and funnels",
+          "responsibilities": "Experiments, funnels, retention, readouts",
+          "skills": [
+            "experimentation",
+            "product_sense",
+            "statistics"
+          ],
+          "motivations": [
+            "understanding_people",
+            "influence"
+          ],
+          "preferences": "More ambiguous and collaborative; tech industry"
+        },
+        {
+          "id": "data.marketing_analytics",
+          "distinct": "Measures which campaigns and channels earned their budget",
+          "responsibilities": "Attribution, CAC/ROAS, segmentation, campaign tests",
+          "skills": [
+            "marketing_analytics",
+            "paid_media",
+            "consumer_insight"
+          ],
+          "motivations": [
+            "influence",
+            "competition"
+          ],
+          "preferences": "Fast-paced, generalist, closer to creative teams"
+        },
+        {
+          "id": "data.sports_analytics",
+          "distinct": "Evaluates players and opponents for a team's front office and coaches",
+          "responsibilities": "Player models, opponent reports, draft and trade support",
+          "skills": [
+            "sports_business",
+            "persuasion",
+            "composure_under_pressure"
+          ],
+          "motivations": [
+            "competition",
+            "data"
+          ],
+          "preferences": "Fastest pace, fixed game-day schedule, on-site, competitive"
+        }
+      ],
+      "question_ids": [
+        "data.q1",
+        "data.q2",
+        "data.q3",
+        "data.q5",
+        "data.q6"
+      ],
+      "fit_patterns": [
+        {
+          "id": "data.business_intelligence",
+          "pattern": "Picks dashboards everyone uses, month-end correctness and slicing numbers to find a drop"
+        },
+        {
+          "id": "data.product_analytics",
+          "pattern": "Picks A/B tests, user behavior in apps and influencing product teams"
+        },
+        {
+          "id": "data.marketing_analytics",
+          "pattern": "Picks ad channels, budget decisions and Black Friday-style crunch"
+        },
+        {
+          "id": "data.sports_analytics",
+          "pattern": "Picks draft models, coaches as audience and game-day pressure"
+        }
+      ]
+    },
+    {
+      "id": "data.c2",
+      "name": "Build the data, analyze it, or model it",
+      "members": [
+        "data.analytics_engineering",
+        "data.business_intelligence",
+        "data.data_science"
+      ],
+      "common": "All three work with the same warehouse and SQL; students often can't tell where one ends and the next begins.",
+      "differences": [
+        {
+          "id": "data.analytics_engineering",
+          "distinct": "Builds and tests the clean tables everyone else queries",
+          "responsibilities": "dbt models, data tests, documentation, metric definitions",
+          "skills": [
+            "data_modeling",
+            "software_dev",
+            "systems_thinking"
+          ],
+          "motivations": [
+            "building",
+            "mastery"
+          ],
+          "preferences": "Behind the scenes, very remote-friendly, specialist"
+        },
+        {
+          "id": "data.business_intelligence",
+          "distinct": "Uses those tables to show and explain what happened",
+          "responsibilities": "Dashboards and analysis for business teams",
+          "skills": [
+            "data_viz",
+            "spreadsheets"
+          ],
+          "motivations": [
+            "data",
+            "problem_solving"
+          ],
+          "preferences": "More stakeholder contact, request-driven"
+        },
+        {
+          "id": "data.data_science",
+          "distinct": "Builds models that predict what will happen next",
+          "responsibilities": "Feature engineering, training, validation, deployment",
+          "skills": [
+            "machine_learning",
+            "python"
+          ],
+          "motivations": [
+            "curiosity",
+            "innovation"
+          ],
+          "preferences": "Long horizon, independent, often needs a graduate degree"
+        }
+      ],
+      "question_ids": [
+        "data.q1",
+        "data.q3",
+        "data.q4",
+        "data.q5"
+      ],
+      "fit_patterns": [
+        {
+          "id": "data.analytics_engineering",
+          "pattern": "Picks testing data trust, database courses and engineers as audience"
+        },
+        {
+          "id": "data.business_intelligence",
+          "pattern": "Picks dashboards and slicing numbers for business teams"
+        },
+        {
+          "id": "data.data_science",
+          "pattern": "Picks prediction models, machine learning courses and model reviews"
+        }
+      ]
+    },
+    {
+      "id": "data.c3",
+      "name": "Math-heavy paths: machine learning vs. optimization vs. statistics",
+      "members": [
+        "data.data_science",
+        "data.operations_research",
+        "data.statistics"
+      ],
+      "common": "All three need serious math and often a graduate degree, and all build formal models rather than reports.",
+      "differences": [
+        {
+          "id": "data.data_science",
+          "distinct": "Predicts outcomes from data with machine learning",
+          "responsibilities": "Prediction models in production",
+          "skills": [
+            "machine_learning",
+            "software_dev"
+          ],
+          "motivations": [
+            "innovation",
+            "building"
+          ],
+          "preferences": "Tech-oriented, faster cycles"
+        },
+        {
+          "id": "data.operations_research",
+          "distinct": "Finds the best decision under constraints (schedules, routes, capacity)",
+          "responsibilities": "Optimization and simulation models for operations",
+          "skills": [
+            "optimization_modeling",
+            "logistics"
+          ],
+          "motivations": [
+            "tangible",
+            "problem_solving"
+          ],
+          "preferences": "Engineering mindset; government, airlines, logistics"
+        },
+        {
+          "id": "data.statistics",
+          "distinct": "Decides whether a conclusion is trustworthy through study design and inference",
+          "responsibilities": "Trial and survey design, analysis plans, validated analyses",
+          "skills": [
+            "research_methods",
+            "survey_design"
+          ],
+          "motivations": [
+            "social_impact",
+            "curiosity"
+          ],
+          "preferences": "Most deliberate and long-term; regulated settings"
+        }
+      ],
+      "question_ids": [
+        "data.q2",
+        "data.q4",
+        "data.q6"
+      ],
+      "fit_patterns": [
+        {
+          "id": "data.data_science",
+          "pattern": "Picks machine learning and model launch reviews"
+        },
+        {
+          "id": "data.operations_research",
+          "pattern": "Picks scheduling/routing savings and operations managers as audience"
+        },
+        {
+          "id": "data.statistics",
+          "pattern": "Picks airtight analysis plans, trial design and slow careful work"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "data.q1",
+      "stage": "refine",
+      "prompt": "Your manager gives you a free week with no assignments. Which project do you pick?",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Replace the weekly sales spreadsheet managers copy-paste by hand with one auto-updating dashboard",
+          "effects": {
+            "data.business_intelligence": 3,
+            "data.analytics_engineering": 1,
+            "data.data_science": -1
+          },
+          "dims": {
+            "level": 1
+          },
+          "motivations": [
+            "tangible"
+          ]
+        },
+        {
+          "id": "b",
+          "label": "Find out why users who skip the app tutorial quit within a week, and propose a test to fix it",
+          "effects": {
+            "data.product_analytics": 3,
+            "data.marketing_analytics": 1,
+            "data.operations_research": -1
+          },
+          "dims": {
+            "audience": 1
+          },
+          "motivations": [
+            "understanding_people"
+          ]
+        },
+        {
+          "id": "c",
+          "label": "Work out which ad channel actually brought in last month's new customers",
+          "effects": {
+            "data.marketing_analytics": 3,
+            "data.product_analytics": 1,
+            "data.analytics_engineering": -1
+          },
+          "dims": {
+            "pace": 1
+          },
+          "motivations": [
+            "influence"
+          ]
+        },
+        {
+          "id": "d",
+          "label": "Build a model that predicts which customers will cancel next month",
+          "effects": {
+            "data.data_science": 3,
+            "data.statistics": 1,
+            "data.business_intelligence": -1
+          },
+          "dims": {
+            "horizon": -1
+          },
+          "motivations": [
+            "building"
+          ]
+        },
+        {
+          "id": "e",
+          "label": "Turn 40 copy-pasted SQL queries into one tested, documented table everyone can trust",
+          "effects": {
+            "data.analytics_engineering": 3,
+            "data.business_intelligence": 1,
+            "data.marketing_analytics": -1
+          },
+          "dims": {
+            "audience": -1
+          },
+          "motivations": [
+            "mastery"
+          ]
+        }
+      ],
+      "differentiates": [
+        "data.business_intelligence",
+        "data.product_analytics",
+        "data.marketing_analytics",
+        "data.data_science",
+        "data.analytics_engineering"
+      ],
+      "dimensions": [
+        "level",
+        "audience",
+        "horizon"
+      ],
+      "follow_up": {
+        "d": [
+          "data.q4"
+        ]
+      },
+      "why": "Each option is the signature project of a different analytics specialization: dashboards, product experiments, channel attribution, predictive models, data modeling."
+    },
+    {
+      "id": "data.q2",
+      "stage": "refine",
+      "prompt": "It's the end of your summer internship. Which result would make you proudest?",
+      "choices": [
+        {
+          "id": "a",
+          "label": "The front office used your projection model when deciding whom to draft",
+          "effects": {
+            "data.sports_analytics": 3,
+            "data.data_science": 1,
+            "data.marketing_analytics": -1
+          },
+          "dims": {
+            "competition": 1
+          },
+          "motivations": [
+            "competition"
+          ]
+        },
+        {
+          "id": "b",
+          "label": "A delivery schedule you optimized cut fuel costs by 8%",
+          "effects": {
+            "data.operations_research": 3,
+            "data.data_science": 1,
+            "data.product_analytics": -1
+          },
+          "dims": {
+            "horizon": -1
+          },
+          "motivations": [
+            "tangible"
+          ]
+        },
+        {
+          "id": "c",
+          "label": "A clinical study's conclusion held up because your analysis plan was airtight",
+          "effects": {
+            "data.statistics": 3,
+            "data.data_science": 1,
+            "data.business_intelligence": -1
+          },
+          "dims": {
+            "pace": -2
+          },
+          "motivations": [
+            "social_impact"
+          ]
+        },
+        {
+          "id": "d",
+          "label": "Every team in the company checks your dashboard on Monday morning",
+          "effects": {
+            "data.business_intelligence": 3,
+            "data.analytics_engineering": 1,
+            "data.statistics": -1
+          },
+          "motivations": [
+            "recognition"
+          ]
+        },
+        {
+          "id": "e",
+          "label": "The product team shipped a feature because your A/B test proved it worked",
+          "effects": {
+            "data.product_analytics": 3,
+            "data.statistics": 1,
+            "data.operations_research": -1
+          },
+          "dims": {
+            "pace": 1
+          },
+          "motivations": [
+            "influence"
+          ]
+        }
+      ],
+      "differentiates": [
+        "data.sports_analytics",
+        "data.operations_research",
+        "data.statistics",
+        "data.business_intelligence",
+        "data.product_analytics"
+      ],
+      "dimensions": [
+        "horizon",
+        "pace",
+        "competition"
+      ],
+      "why": "Separates the outcome students care about: winning, operational savings, scientific rigor, broad visibility, or product decisions."
+    },
+    {
+      "id": "data.q3",
+      "stage": "refine",
+      "prompt": "A vice president asks on Friday: 'Why did revenue drop 6% last month?' The answer is due Tuesday. What do you do first?",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Slice revenue by region, product and customer type in SQL until I find where the drop lives",
+          "effects": {
+            "data.business_intelligence": 2,
+            "data.product_analytics": 1,
+            "data.marketing_analytics": 1
+          },
+          "dims": {
+            "level": 1
+          },
+          "motivations": [
+            "problem_solving"
+          ]
+        },
+        {
+          "id": "b",
+          "label": "Check whether the drop is even real: did a data pipeline break or a definition change?",
+          "effects": {
+            "data.analytics_engineering": 3,
+            "data.statistics": 1,
+            "data.marketing_analytics": -1
+          },
+          "dims": {
+            "structure": -1
+          },
+          "motivations": [
+            "mastery"
+          ]
+        },
+        {
+          "id": "c",
+          "label": "Check whether a 6% move is outside normal month-to-month noise before explaining anything",
+          "effects": {
+            "data.statistics": 2,
+            "data.data_science": 1,
+            "data.business_intelligence": -1
+          },
+          "dims": {
+            "pace": -1
+          },
+          "motivations": [
+            "curiosity"
+          ]
+        },
+        {
+          "id": "d",
+          "label": "See if the drop lines up with a cut in ad spend or a promotion that ended",
+          "effects": {
+            "data.marketing_analytics": 3,
+            "data.analytics_engineering": -1
+          },
+          "dims": {
+            "pace": 1
+          },
+          "motivations": [
+            "influence"
+          ]
+        },
+        {
+          "id": "e",
+          "label": "Look at whether fewer new users finished signing up after the app update",
+          "effects": {
+            "data.product_analytics": 3,
+            "data.operations_research": -1
+          },
+          "motivations": [
+            "understanding_people"
+          ]
+        }
+      ],
+      "differentiates": [
+        "data.business_intelligence",
+        "data.analytics_engineering",
+        "data.statistics",
+        "data.marketing_analytics",
+        "data.product_analytics"
+      ],
+      "dimensions": [
+        "structure",
+        "pace"
+      ],
+      "why": "The instinctive first move reveals the specialization: decomposition (BI), data trust (analytics engineering), noise vs. signal (statistics), spend (marketing), user behavior (product)."
+    },
+    {
+      "id": "data.q4",
+      "stage": "refine",
+      "prompt": "You can take one more upper-level course next semester. Which one do you sign up for?",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Optimization: finding the cheapest way to staff 30 stores while following 50 scheduling rules",
+          "effects": {
+            "data.operations_research": 3,
+            "data.business_intelligence": -1
+          },
+          "dims": {
+            "breadth": -1
+          },
+          "motivations": [
+            "problem_solving"
+          ]
+        },
+        {
+          "id": "b",
+          "label": "Clinical trial design and survival analysis",
+          "effects": {
+            "data.statistics": 3,
+            "data.marketing_analytics": -1
+          },
+          "dims": {
+            "horizon": -2
+          },
+          "motivations": [
+            "social_impact"
+          ]
+        },
+        {
+          "id": "c",
+          "label": "Machine learning: training and tuning models on messy real-world data",
+          "effects": {
+            "data.data_science": 3,
+            "data.sports_analytics": 1,
+            "data.business_intelligence": -1
+          },
+          "motivations": [
+            "innovation"
+          ]
+        },
+        {
+          "id": "d",
+          "label": "Databases and data warehousing: designing schemas that stay fast and correct",
+          "effects": {
+            "data.analytics_engineering": 3,
+            "data.business_intelligence": 1,
+            "data.sports_analytics": -1
+          },
+          "dims": {
+            "audience": -1
+          },
+          "motivations": [
+            "building"
+          ]
+        },
+        {
+          "id": "e",
+          "label": "Consumer behavior and digital marketing, with one stats course on the side",
+          "effects": {
+            "data.marketing_analytics": 2,
+            "data.business_intelligence": 1,
+            "data.product_analytics": 1,
+            "data.data_science": -2,
+            "data.operations_research": -1
+          },
+          "dims": {
+            "mode": -1
+          },
+          "motivations": [
+            "understanding_people"
+          ]
+        },
+        {
+          "id": "f",
+          "label": "Sports analytics seminar using player-tracking data",
+          "effects": {
+            "data.sports_analytics": 3,
+            "data.statistics": -1
+          },
+          "dims": {
+            "competition": 1
+          },
+          "motivations": [
+            "competition"
+          ]
+        }
+      ],
+      "differentiates": [
+        "data.operations_research",
+        "data.statistics",
+        "data.data_science",
+        "data.analytics_engineering",
+        "data.marketing_analytics",
+        "data.sports_analytics"
+      ],
+      "dimensions": [
+        "breadth",
+        "mode",
+        "horizon"
+      ],
+      "why": "Coursework choices reveal how deep into math, engineering or business the student wants to go."
+    },
+    {
+      "id": "data.q5",
+      "stage": "refine",
+      "prompt": "Who do you most want reading your work and acting on it?",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Coaches and a general manager deciding next season's roster",
+          "effects": {
+            "data.sports_analytics": 3,
+            "data.business_intelligence": -1
+          },
+          "dims": {
+            "audience": 1
+          },
+          "motivations": [
+            "competition"
+          ]
+        },
+        {
+          "id": "b",
+          "label": "Other analysts and engineers who build on the tables you maintain",
+          "effects": {
+            "data.analytics_engineering": 3,
+            "data.marketing_analytics": -1
+          },
+          "dims": {
+            "audience": -2
+          },
+          "motivations": [
+            "building"
+          ]
+        },
+        {
+          "id": "c",
+          "label": "Product managers and designers deciding what to build next",
+          "effects": {
+            "data.product_analytics": 3,
+            "data.data_science": 1,
+            "data.operations_research": -1
+          },
+          "dims": {
+            "collab": 1
+          },
+          "motivations": [
+            "influence"
+          ]
+        },
+        {
+          "id": "d",
+          "label": "Marketing leads deciding where next quarter's ad budget goes",
+          "effects": {
+            "data.marketing_analytics": 3,
+            "data.statistics": -1
+          },
+          "dims": {
+            "pace": 1
+          },
+          "motivations": [
+            "influence"
+          ]
+        },
+        {
+          "id": "e",
+          "label": "Operations managers deciding how many trucks, nurses or planes to schedule",
+          "effects": {
+            "data.operations_research": 3,
+            "data.business_intelligence": 1,
+            "data.product_analytics": -1
+          },
+          "motivations": [
+            "tangible"
+          ]
+        },
+        {
+          "id": "f",
+          "label": "Doctors, scientists or regulators who need to trust the conclusion",
+          "effects": {
+            "data.statistics": 3,
+            "data.marketing_analytics": -1
+          },
+          "dims": {
+            "pace": -1
+          },
+          "motivations": [
+            "social_impact"
+          ]
+        }
+      ],
+      "differentiates": [
+        "data.sports_analytics",
+        "data.analytics_engineering",
+        "data.product_analytics",
+        "data.marketing_analytics",
+        "data.operations_research",
+        "data.statistics"
+      ],
+      "dimensions": [
+        "audience",
+        "collab"
+      ],
+      "why": "The stakeholder each specialization serves is one of its biggest day-to-day differences."
+    },
+    {
+      "id": "data.q6",
+      "stage": "refine",
+      "prompt": "Every job has a crunch week. Which one sounds least bad to you?",
+      "choices": [
+        {
+          "id": "a",
+          "label": "Draft night: re-running player projections every time a trade is announced, until midnight",
+          "effects": {
+            "data.sports_analytics": 3,
+            "data.statistics": -1,
+            "data.analytics_engineering": -1
+          },
+          "dims": {
+            "schedule": -2,
+            "pace": 2
+          },
+          "motivations": [
+            "adventure"
+          ]
+        },
+        {
+          "id": "b",
+          "label": "Black Friday week: refreshing campaign dashboards every hour and moving budget between channels",
+          "effects": {
+            "data.marketing_analytics": 3,
+            "data.business_intelligence": 1,
+            "data.statistics": -1
+          },
+          "dims": {
+            "pace": 2
+          },
+          "motivations": [
+            "competition"
+          ]
+        },
+        {
+          "id": "c",
+          "label": "Finishing a prediction model and writing up its accuracy before a review panel decides whether it goes live",
+          "effects": {
+            "data.data_science": 3,
+            "data.statistics": 1,
+            "data.sports_analytics": -1
+          },
+          "dims": {
+            "pace": 0
+          },
+          "motivations": [
+            "achievement"
+          ]
+        },
+        {
+          "id": "d",
+          "label": "Month-end close: every dashboard must be correct by 9 a.m. because executives present from it",
+          "effects": {
+            "data.business_intelligence": 2,
+            "data.analytics_engineering": 2
+          },
+          "dims": {
+            "structure": -1
+          },
+          "motivations": [
+            "security"
+          ]
+        },
+        {
+          "id": "e",
+          "label": "A long careful analysis for a report due in three months, with almost no daily fires",
+          "effects": {
+            "data.statistics": 2,
+            "data.operations_research": 2,
+            "data.marketing_analytics": -1,
+            "data.sports_analytics": -1
+          },
+          "dims": {
+            "pace": -2
+          },
+          "motivations": [
+            "mastery"
+          ]
+        }
+      ],
+      "differentiates": [
+        "data.sports_analytics",
+        "data.marketing_analytics",
+        "data.data_science",
+        "data.business_intelligence",
+        "data.analytics_engineering",
+        "data.statistics",
+        "data.operations_research"
+      ],
+      "dimensions": [
+        "pace",
+        "schedule"
+      ],
+      "why": "Separates tolerance for game-day and campaign speed from deliberate, long-cycle analytical work."
+    }
+  ],
+  "new_skills": [
+    {
+      "id": "data_modeling",
+      "name": "Data modeling and transformation",
+      "category": "technical",
+      "definition": "Designing clean, tested, reusable warehouse tables (facts, dimensions, metric definitions) from raw source data, typically with SQL and tools like dbt"
+    },
+    {
+      "id": "optimization_modeling",
+      "name": "Optimization and simulation modeling",
+      "category": "technical",
+      "definition": "Formulating real decisions as linear/integer programs or simulations and solving them to find the best schedule, route or allocation"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Data Scientists (Occupational Outlook Handbook)",
+      "publisher": "U.S. Bureau of Labor Statistics",
+      "url": "https://www.bls.gov/ooh/math/data-scientists.htm",
+      "accessed": "2026-12-06",
+      "published": "2025",
+      "scope": "US",
+      "type": "government"
+    },
+    {
+      "id": "s2",
+      "title": "Operations Research Analysts (Occupational Outlook Handbook)",
+      "publisher": "U.S. Bureau of Labor Statistics",
+      "url": "https://www.bls.gov/OOH/math/operations-research-analysts.htm",
+      "accessed": "2026-12-06",
+      "published": "2025",
+      "scope": "US",
+      "type": "government"
+    },
+    {
+      "id": "s3",
+      "title": "Mathematicians and Statisticians (Occupational Outlook Handbook)",
+      "publisher": "U.S. Bureau of Labor Statistics",
+      "url": "https://www.bls.gov/ooh/math/mathematicians-and-statisticians.htm",
+      "accessed": "2026-12-06",
+      "published": "2025",
+      "scope": "US",
+      "type": "government"
+    },
+    {
+      "id": "s4",
+      "title": "Market Research Analysts (Occupational Outlook Handbook)",
+      "publisher": "U.S. Bureau of Labor Statistics",
+      "url": "https://www.bls.gov/ooh/business-and-financial/market-research-analysts.htm",
+      "accessed": "2026-12-06",
+      "published": "2025",
+      "scope": "US",
+      "type": "government"
+    },
+    {
+      "id": "s5",
+      "title": "Product Analyst Salary",
+      "publisher": "Levels.fyi",
+      "url": "https://www.levels.fyi/t/data-analyst/title/product-analyst",
+      "accessed": "2026-12-06",
+      "published": "2026",
+      "scope": "US",
+      "type": "salary_database"
+    },
+    {
+      "id": "s6",
+      "title": "Product Analyst salaries in the United States",
+      "publisher": "Indeed",
+      "url": "https://www.indeed.com/salaries/product-analyst-Salaries",
+      "accessed": "2026-12-06",
+      "published": "2026",
+      "scope": "US",
+      "type": "salary_database"
+    },
+    {
+      "id": "s7",
+      "title": "Salary for Entry-level / Junior Product Analyst in United States during 2025",
+      "publisher": "aijobs.net",
+      "url": "https://aijobs.net/salaries/salary-for-entry-level-junior-product-analyst-in-united-states-during-2025",
+      "accessed": "2026-12-06",
+      "published": "2025",
+      "scope": "US",
+      "type": "salary_database"
+    },
+    {
+      "id": "s8",
+      "title": "Product Analyst Salary",
+      "publisher": "Zippia",
+      "url": "https://www.zippia.com/product-analyst-jobs/salary",
+      "accessed": "2026-12-06",
+      "published": "2025-12",
+      "scope": "US",
+      "type": "salary_database"
+    },
+    {
+      "id": "s9",
+      "title": "State of Analytics Engineering 2025",
+      "publisher": "dbt Labs",
+      "url": "https://getdbt.com/resources/reports/state-of-analytics-engineering-2025",
+      "accessed": "2026-12-06",
+      "published": "2025",
+      "scope": "US",
+      "type": "industry_research"
+    },
+    {
+      "id": "s10",
+      "title": "Average Analytics Engineer Salary",
+      "publisher": "Payscale",
+      "url": "https://payscale.com/research/US/Job=Analytics_Engineer/Salary",
+      "accessed": "2026-12-06",
+      "published": "2025",
+      "scope": "US",
+      "type": "salary_database"
+    },
+    {
+      "id": "s11",
+      "title": "Analytics Engineering Salary",
+      "publisher": "Salary.com",
+      "url": "https://www.salary.com/research/salary/offering/analytics-engineering-salary",
+      "accessed": "2026-12-06",
+      "published": "2025-04",
+      "scope": "US",
+      "type": "salary_database"
+    },
+    {
+      "id": "s12",
+      "title": "Analytics Engineer Salary in United States during 2025",
+      "publisher": "aijobs.net",
+      "url": "https://aijobs.net/salaries/analytics-engineer-salary-in-united-states-during-2025",
+      "accessed": "2026-12-06",
+      "published": "2025",
+      "scope": "US",
+      "type": "salary_database"
+    },
+    {
+      "id": "s13",
+      "title": "Business Intelligence Analyst salaries in the United States",
+      "publisher": "Indeed",
+      "url": "https://www.indeed.com/salaries/business-intelligence-analyst",
+      "accessed": "2026-12-06",
+      "published": "2026",
+      "scope": "US",
+      "type": "salary_database"
+    },
+    {
+      "id": "s14",
+      "title": "BI Analyst Salary in the United States",
+      "publisher": "Salary.com",
+      "url": "https://www.salary.com/research/salary/listing/bi-analyst-salary",
+      "accessed": "2026-12-06",
+      "published": "2026-01",
+      "scope": "US",
+      "type": "salary_database"
+    },
+    {
+      "id": "s15",
+      "title": "How Much Does an Entry Level Data Analyst Make?",
+      "publisher": "Salary.com",
+      "url": "https://www.salary.com/research/salary/position/entry-level-data-analyst-salary",
+      "accessed": "2026-12-06",
+      "published": "2025-04",
+      "scope": "US",
+      "type": "salary_database"
+    },
+    {
+      "id": "s16",
+      "title": "Average Entry-Level Marketing Analyst Salary",
+      "publisher": "Payscale",
+      "url": "https://www.payscale.com/research/US/Job=Marketing_Analyst/Salary/d2368b7b/Entry-Level",
+      "accessed": "2026-12-06",
+      "published": "2026",
+      "scope": "US",
+      "type": "salary_database"
+    },
+    {
+      "id": "s17",
+      "title": "Average Marketing Analyst Salary",
+      "publisher": "Payscale",
+      "url": "https://payscale.com/research/US/Job=Marketing_Analyst/Salary",
+      "accessed": "2026-12-06",
+      "published": "2025",
+      "scope": "US",
+      "type": "salary_database"
+    },
+    {
+      "id": "s18",
+      "title": "Marketing Analyst salaries in the United States",
+      "publisher": "Indeed",
+      "url": "https://www.indeed.com/salaries/marketing-analyst-Salaries",
+      "accessed": "2026-12-06",
+      "published": "2026",
+      "scope": "US",
+      "type": "salary_database"
+    },
+    {
+      "id": "s19",
+      "title": "Entry Level Data Scientist Salary, United States",
+      "publisher": "Levels.fyi",
+      "url": "https://www.levels.fyi/t/data-scientist/levels/entry-level/locations/united-states",
+      "accessed": "2026-12-06",
+      "published": "2026-07",
+      "scope": "US",
+      "type": "salary_database"
+    },
+    {
+      "id": "s20",
+      "title": "Baseball Operations Analyst Salary in the United States",
+      "publisher": "Salary.com",
+      "url": "https://www.salary.com/research/salary/position/baseball-operations-analyst-salary",
+      "accessed": "2026-12-06",
+      "published": "2025",
+      "scope": "US",
+      "type": "salary_database"
+    },
+    {
+      "id": "s21",
+      "title": "Baseball Operations Analyst Salary",
+      "publisher": "ZipRecruiter",
+      "url": "https://www.ziprecruiter.com/Salaries/Baseball-Operations-Analyst-Salary",
+      "accessed": "2026-12-06",
+      "published": "2026-07",
+      "scope": "US",
+      "type": "salary_database"
+    },
+    {
+      "id": "s22",
+      "title": "Operations Analyst, Baseball Data Platform (MLB job posting)",
+      "publisher": "Built In",
+      "url": "https://builtin.com/job/operations-analyst-baseball-data-platform/9265264",
+      "accessed": "2026-12-06",
+      "published": "2026",
+      "scope": "US",
+      "type": "employer_posting"
+    },
+    {
+      "id": "s23",
+      "title": "Analytics engineer vs. data analyst",
+      "publisher": "dbt Labs",
+      "url": "https://www.getdbt.com/blog/analytics-engineer-vs-data-analyst",
+      "accessed": "2026-12-06",
+      "published": "",
+      "scope": "US",
+      "type": "industry_research"
+    },
+    {
+      "id": "s24",
+      "title": "What is analytics engineering?",
+      "publisher": "dbt Labs",
+      "url": "https://getdbt.com/what-is-analytics-engineering/",
+      "accessed": "2026-12-06",
+      "published": "",
+      "scope": "US",
+      "type": "industry_research"
+    },
+    {
+      "id": "s25",
+      "title": "Product Analyst (career guide)",
+      "publisher": "DataTalks.Club",
+      "url": "https://datatalks.club/podwiki/guides/product-analyst/",
+      "accessed": "2026-12-06",
+      "published": "",
+      "scope": "US",
+      "type": "publication"
+    },
+    {
+      "id": "s26",
+      "title": "Product analyst (glossary)",
+      "publisher": "Statsig",
+      "url": "https://statsig.com/glossary/product-analyst",
+      "accessed": "2026-12-06",
+      "published": "",
+      "scope": "US",
+      "type": "industry_research"
+    },
+    {
+      "id": "s27",
+      "title": "Winning with data: professional sports analytics",
+      "publisher": "MIT Career Advising & Professional Development",
+      "url": "https://capd.mit.edu/resources/winning-with-data-professional-sports-analytics",
+      "accessed": "2026-12-06",
+      "published": "",
+      "scope": "US",
+      "type": "academic"
+    },
+    {
+      "id": "s28",
+      "title": "What Does a Sports Analyst Do?",
+      "publisher": "Coursera",
+      "url": "https://www.coursera.org/articles/sports-analyst",
+      "accessed": "2026-12-06",
+      "published": "",
+      "scope": "US",
+      "type": "publication"
+    },
+    {
+      "id": "s29",
+      "title": "Salary for Entry-level / Junior Data Analyst in United States during 2025",
+      "publisher": "aijobs.net",
+      "url": "https://aijobs.net/salaries/salary-for-entry-level-junior-data-analyst-in-united-states-during-2025",
+      "accessed": "2026-12-06",
+      "published": "2025",
+      "scope": "US",
+      "type": "salary_database"
+    },
+    {
+      "id": "s30",
+      "title": "Product Analyst Salary",
+      "publisher": "Salary.com",
+      "url": "https://salary.com/research/salary/listing/product-analyst-salary",
+      "accessed": "2026-12-06",
+      "published": "2025-04",
+      "scope": "US",
+      "type": "salary_database"
+    },
+    {
+      "id": "s31",
+      "title": "What's the Difference? Data Engineer vs Data Scientist vs Analytics Engineer?",
+      "publisher": "IBM",
+      "url": "https://www.ibm.com/think/topics/data-engineer-data-vs-data-scientist-vs-analytics-engineer",
+      "accessed": "2026-12-06",
+      "published": "",
+      "scope": "US",
+      "type": "industry_research"
+    }
+  ]
+}

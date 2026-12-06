@@ -1,0 +1,3756 @@
+{
+ "schema": 1,
+ "field_id": "swe",
+ "field_title": "Software engineering",
+ "family": "Technology & engineering",
+ "is_new_family": false,
+ "researched_at": "2026-12-06",
+ "researcher_notes": "Split by what you build and what you are judged on, which drives day-to-day work, tools, stakeholders and schedule: front-end web (UI in the browser), back-end/distributed systems (servers, APIs, data), full-stack product engineering (whole features, mostly at startups), mobile (iOS/Android apps), DevOps/SRE/platform (infrastructure, deploys, uptime, on-call), QA/test automation (SOC 15-1253, which the app maps here), and embedded/firmware (C/C++ on devices). Merged: 'Software Engineer', 'SDE' and language-titled developer jobs into back-end because generic SWE postings are mostly back-end work; DevOps, SRE, platform and cloud engineer into one profile because the tools and on-call responsibility are shared (platform engineering noted as an emerging direction); manual QA and SDET into one profile because the career path runs from one to the other; iOS, Android and cross-platform into mobile. Not included: machine learning / AI engineering (the app has a separate 'ai' field), security engineering ('cyber' field) and data engineering (covered as a variant title in back-end and by data.analytics_engineering). Pay: BLS figures are for SOC 15-1252/15-1253/15-1254; specialty ranges come from Built In, Payscale, Salary.com and ERI pages returned by search, plus Levels.fyi data as cited by Blind,, which disagree a lot because of self-reported vs HR data and base vs total compensation. BLS OOH now shows May 2025 wages and 2025-2035 projections (10% for software developers/QA/testers, 5% for web developers and digital designers); the earlier 2024-2034 cycle showed 15% for the software group. Employers left empty because searches did not return employer evidence within the budget.",
+ "specializations": [
+  {
+   "id": "swe.backend",
+   "name": "Back-end and distributed systems engineering",
+   "parent_field": "swe",
+   "subcategory": "Servers, APIs and databases behind an app",
+   "status": "established",
+   "summary": "You write the code that runs on servers: the APIs, databases and background jobs that store data, process payments and answer every tap in an app, so it stays fast and correct when millions of people use it.",
+   "titles": {
+    "entry": [
+     "Software Engineering Intern",
+     "Software Engineer I",
+     "Associate Software Engineer",
+     "New Grad Software Engineer"
+    ],
+    "common": [
+     "Software Engineer",
+     "Back-end Engineer",
+     "Back-end Developer"
+    ],
+    "alternative": [
+     "Server-side Engineer",
+     "API Engineer",
+     "Distributed Systems Engineer",
+     "Software Development Engineer (SDE)",
+     "Java/Go/Python Developer",
+     "Data Engineer (pipeline-heavy variant)"
+    ]
+   },
+   "industries": [
+    "Tech and SaaS",
+    "Banking, trading and fintech",
+    "E-commerce",
+    "Healthcare tech",
+    "Government and defense contractors",
+    "Startups"
+   ],
+   "employers": [],
+   "seniority": [
+    {
+     "level": "entry",
+     "title": "Software Engineer I / SDE I",
+     "years": "0-2"
+    },
+    {
+     "level": "mid",
+     "title": "Software Engineer II",
+     "years": "2-5"
+    },
+    {
+     "level": "senior",
+     "title": "Senior Software Engineer",
+     "years": "5-8"
+    },
+    {
+     "level": "lead",
+     "title": "Staff / Principal Engineer or Engineering Manager",
+     "years": "8+"
+    }
+   ],
+   "progression": "SWE intern -> Software Engineer I -> SWE II -> Senior -> Staff/Principal (technical track) or Engineering Manager -> Director (management track)",
+   "related": [
+    "swe.full_stack",
+    "swe.devops_sre",
+    "data.analytics_engineering",
+    "pm.technical_platform"
+   ],
+   "education": {
+    "typical": "Bachelor's in computer science, computer engineering or a related field; data structures, algorithms, databases and operating systems courses matter most",
+    "certifications": [
+     "AWS Certified Developer - Associate (optional, rarely required)"
+    ],
+    "pathways": [
+     "Software engineering internship (the main door)",
+     "Big-tech early programs for first/second-years",
+     "Open-source contributions or a deployed side project with a real database",
+     "Coding bootcamp plus a strong portfolio (harder in the current market)"
+    ]
+   },
+   "new_grad_access": "medium",
+   "work": {
+    "description": "Back-end engineers build and run the part of the product nobody sees. When you tap 'Pay' in an app, a back-end service checks your balance, writes a row to a database, calls a payment processor and returns an answer in under a second; back-end engineers write that code. Day to day you write code in a language like Java, Go, Python or C#, design the API other teams call, choose how data is stored in databases like PostgreSQL or DynamoDB, and write tests so a change does not break something else. A big part of the job is making systems handle scale and failure: what happens when traffic is 10 times higher on Black Friday, or when one server dies mid-request. New engineers mostly fix bugs and add small endpoints under code review; seniors design whole services and decide how systems fit together.",
+    "responsibilities": [
+     "Design, build and maintain APIs and services that apps and other teams call",
+     "Model data and write database queries and migrations",
+     "Write unit and integration tests and review teammates' code",
+     "Keep services fast and reliable: fix slow queries, add caching, handle failures",
+     "Take a turn on the team's on-call rotation for the services you own"
+    ],
+    "day_to_day": [
+     "Add a new REST or gRPC endpoint that returns a user's order history, with tests, and open a pull request",
+     "Review a teammate's pull request and ask why a database query runs inside a loop",
+     "Debug why an API call takes 3 seconds by reading logs and traces in Datadog, then add an index to fix it",
+     "Write a database migration that adds a column without locking a table that 5 million users read from",
+     "Join a 15-minute stand-up and a design discussion about splitting one service into two"
+    ],
+    "weekly": [
+     "Sprint planning or ticket grooming with the team and product manager",
+     "Deploy changes to production (often several times a week)",
+     "Read and comment on a design doc from another engineer",
+     "One-on-one with your manager or mentor"
+    ],
+    "projects": [
+     "Build the API for a new 'save for later' feature end to end on the server side",
+     "Move a slow nightly batch job to an event-driven queue (Kafka, SQS)",
+     "Add rate limiting so one bad client cannot take down the service",
+     "Split a large shared database table so two teams stop blocking each other"
+    ],
+    "problems_solved": [
+     "How do we store and serve this data correctly for millions of users?",
+     "Why is this request slow or failing, and how do we stop it happening again?",
+     "How do two services agree on the state of an order when one of them crashes halfway?"
+    ],
+    "stakeholders": [
+     "Your engineering team and tech lead",
+     "Product managers",
+     "Front-end and mobile engineers who call your APIs",
+     "SRE/platform teams",
+     "Security reviewers"
+    ],
+    "collaboration": "Mostly heads-down coding, broken up by code reviews, stand-ups and design discussions with 4-10 engineers on the same team. You agree API contracts with front-end and mobile engineers and get requirements from a product manager.",
+    "environment": "Office, hybrid or remote; agile teams of 4-10 engineers with a manager and product manager. Large companies have many teams each owning a few services; startups may have one back-end team for everything.",
+    "tools": [
+     "Java, Go, Python, C#, TypeScript (Node.js) or Kotlin",
+     "PostgreSQL, MySQL, DynamoDB, Redis",
+     "Git and GitHub/GitLab pull requests",
+     "Docker and Kubernetes",
+     "AWS, Google Cloud or Azure",
+     "Kafka or SQS queues",
+     "Datadog, Grafana or Splunk for logs and metrics",
+     "Jira or Linear",
+     "AI coding assistants (GitHub Copilot, Cursor, Claude Code)"
+    ],
+    "kpis": [
+     "Service latency (p50/p99 response times)",
+     "Error rate and uptime against the service-level objective",
+     "Features shipped per sprint",
+     "Bugs and incidents caused by your changes",
+     "Code review turnaround"
+    ],
+    "strategic_vs_exec": "Entry level is almost all execution: well-scoped tickets reviewed closely. By senior level, a large share of time goes to writing design docs, choosing technologies, reviewing others' designs and deciding how systems should evolve.",
+    "entry_vs_senior": "Juniors implement endpoints, fix bugs and write tests on an existing service with a mentor reviewing every change. Seniors own services, lead incident reviews, design new systems and mentor; staff engineers set direction across several teams."
+   },
+   "skills": [
+    {
+     "id": "software_dev",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Write, test and ship server code through code review every day"
+    },
+    {
+     "id": "data_structures_algorithms",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Pick the right data structure so lookups stay fast at scale; heavily tested in interviews"
+    },
+    {
+     "id": "sql",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Write and tune queries and schema migrations for the service's database"
+    },
+    {
+     "id": "version_control",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Branch, commit, rebase and open pull requests in Git"
+    },
+    {
+     "id": "diagnostics",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Use logs, traces and a debugger to find why a request fails"
+    },
+    {
+     "id": "system_design",
+     "importance": 2,
+     "essential": false,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Design services, APIs and data stores that survive 10x traffic and server failures"
+    },
+    {
+     "id": "cloud",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Deploy and run services on AWS, GCP or Azure"
+    },
+    {
+     "id": "python",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Common back-end and scripting language; Java, Go and C# are equally common"
+    },
+    {
+     "id": "systems_thinking",
+     "importance": 2,
+     "essential": false,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "See how a change in one service ripples through others"
+    },
+    {
+     "id": "teamwork",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Give and take code review and agree API contracts with other teams"
+    },
+    {
+     "id": "prompting_ai_tools",
+     "importance": 1,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Use AI assistants to draft code and tests, then check every line"
+    }
+   ],
+   "differentiating_skills": [
+    "system_design",
+    "sql",
+    "data_structures_algorithms"
+   ],
+   "motivations": {
+    "primary": [
+     "building",
+     "problem_solving",
+     "mastery"
+    ],
+    "secondary": [
+     "money",
+     "curiosity"
+    ],
+    "why_rewarding": "You build the engine that everything else depends on, and you get clear, measurable wins: a query that went from 3 seconds to 30 milliseconds, a service that stayed up on its busiest day.",
+    "drawn_to": "Students who liked data structures and systems classes, enjoy logic puzzles more than visual polish, and like making things correct and fast rather than pretty.",
+    "not_for": "People who want to see and show off visual results, who dislike reading other people's code, or who hate the idea of being paged when something breaks."
+   },
+   "dims": {
+    "collab": 0,
+    "structure": 0,
+    "mode": 2,
+    "level": 1,
+    "pace": 0,
+    "variability": 0,
+    "audience": -2,
+    "autonomy": 0,
+    "breadth": -1,
+    "horizon": -1,
+    "stability": 0,
+    "competition": -1,
+    "schedule": 1,
+    "location": 1,
+    "physical": -2
+   },
+   "experience": {
+    "stressors": [
+     "On-call weeks where a 2 a.m. alert means you must fix production",
+     "Outages and data bugs that affect real money or real users",
+     "Large, unfamiliar codebases when you start"
+    ],
+    "frustrations": [
+     "Waiting on code review or other teams' APIs",
+     "Legacy code nobody understands",
+     "Meetings that break up focus time"
+    ],
+    "burnout_risk": "medium",
+    "hours": "40-50; spikes before launches and during on-call weeks",
+    "work_life": "Usually flexible hours and often hybrid or remote; on-call rotations (commonly one week in every 4-8) are the main intrusion.",
+    "loves": [
+     "Long stretches of focused problem solving",
+     "Clear proof that something got faster or more reliable",
+     "Learning how large systems really work"
+    ],
+    "dislikes": [
+     "Pager duty",
+     "Ambiguous requirements that change mid-sprint",
+     "Little visible credit when things just work"
+    ]
+   },
+   "pay": {
+    "region": "US",
+    "currency": "USD",
+    "entry": {
+     "low": 105000,
+     "high": 180000
+    },
+    "mid": {
+     "low": 101631,
+     "high": 173388
+    },
+    "senior": {
+     "low": null,
+     "high": null
+    },
+    "median": 135980,
+    "median_basis": "BLS OOH May 2025 median for SOC 15-1252 Software developers ($135,980; May 2024 was $133,080). Back-end engineering is the core of this SOC, but BLS does not publish a back-end-only figure.",
+    "confidence": "sourced",
+    "source_ids": [
+     "s1",
+     "s4",
+     "s5",
+     "s6"
+    ],
+    "structure": "Base salary plus annual bonus; at large public tech companies, stock (RSUs) is a big share of total pay. Startups pay lower cash plus options.",
+    "variability": "high",
+    "factors": [
+     "Big Tech vs other employers (the biggest factor)",
+     "Metro area",
+     "Stock grants and their value",
+     "Level and interview performance"
+    ],
+    "geography": "Highest in the San Francisco Bay Area, Seattle and New York; lower in the Midwest and South, though remote roles narrow the gap.",
+    "notes": "Entry = Pragmatic Engineer analysis of Levels.fyi data cited by Blind: entry-level median total compensation about $105,000 at non-Big-Tech employers vs $180,000 at Big Tech. Mid = Payscale back-end developer average base ($101,631) to Built In's self-reported back-end average base ($173,388; Built In average total comp $223,712, likely skewed high). The 'mid' range is two all-experience averages from different sources, not a level-matched mid-career band; senior range not found."
+   },
+   "outlook": {
+    "demand": "mixed",
+    "projection": {
+     "pct": 10,
+     "period": "2025-2035",
+     "basis": "BLS OOH projection for the combined group SOC 15-1252 Software developers + 15-1253 Software quality assurance analysts and testers (not specialty-specific)",
+     "source_id": "s1"
+    },
+    "trends": [
+     "Long-run demand for software keeps growing (BLS 10% for 2025-2035)",
+     "Entry-level hiring has been tight since 2023; CS grads face above-average unemployment",
+     "More back-end work involves calling AI model APIs and handling their failures"
+    ],
+    "emerging": [
+     "Back-ends for AI features (vector databases, model-serving APIs)",
+     "Event-driven and serverless architectures"
+    ],
+    "ai_exposure": "high",
+    "ai_notes": "AI assistants now draft boilerplate endpoints, tests and queries, so juniors are expected to review and correct generated code and to understand system design sooner. Judgment about correctness, data integrity and failure handling remains human work.",
+    "stability": "Solid long-term demand, but layoffs at tech companies happen in cycles; finance, healthcare and government employers tend to be steadier.",
+    "advancement": "Clear leveling ladders at most tech companies; promotion to senior usually takes 3-6 years.",
+    "future_specializations": [
+     "AI infrastructure engineering",
+     "Platform engineering"
+    ]
+   },
+   "confidence": 0.75,
+   "missing": [
+    "pay.senior",
+    "employers"
+   ],
+   "claims": [
+    {
+     "text": "BLS: median pay for software developers was $135,980 in May 2025, and employment of software developers, QA analysts and testers is projected to grow 10% from 2025 to 2035, much faster than average.",
+     "source_id": "s1",
+     "kind": "verified"
+    },
+    {
+     "text": "Pragmatic Engineer analysis of Levels.fyi data puts entry-level SWE median total compensation at about $180,000 at Big Tech vs $105,000 at other employers.",
+     "source_id": "s4",
+     "kind": "verified"
+    },
+    {
+     "text": "New York Fed data (2024) put recent-graduate unemployment at 7.0% for computer science and 7.8% for computer engineering majors, among the highest of 73 majors, though underemployment for these majors is below 20%.",
+     "source_id": "s24",
+     "kind": "verified"
+    },
+    {
+     "text": "Back-end engineers commonly share an on-call rotation for the services they own.",
+     "source_id": "s26",
+     "kind": "common_pattern"
+    },
+    {
+     "text": "Dims (independent-ish focus work, analytical, behind the scenes, remote-friendly) are judgment from typical job postings and practitioner accounts.",
+     "kind": "inference"
+    },
+    {
+     "text": "New York Fed reports a median early-career salary of about $87,000 for computer science majors and $90,000 for computer engineering majors.",
+     "source_id": "s28",
+     "kind": "verified"
+    }
+   ],
+   "researched_at": "2026-12-06"
+  },
+  {
+   "id": "swe.frontend",
+   "name": "Front-end web engineering",
+   "parent_field": "swe",
+   "subcategory": "The part of a website or web app people see and click",
+   "status": "established",
+   "summary": "You build what people actually see and click in a website or web app, turning a designer's mockup into fast, working screens with JavaScript, React and CSS that work on every browser and screen size.",
+   "titles": {
+    "entry": [
+     "Front-end Engineering Intern",
+     "Web Developer Intern",
+     "Junior Front-end Developer",
+     "Software Engineer I (Front-end)"
+    ],
+    "common": [
+     "Front-end Engineer",
+     "Front-end Developer",
+     "Web Developer",
+     "UI Engineer"
+    ],
+    "alternative": [
+     "React Developer",
+     "JavaScript Engineer",
+     "UI Developer",
+     "Web Application Developer"
+    ]
+   },
+   "industries": [
+    "Tech and SaaS",
+    "E-commerce and retail",
+    "Media and publishing",
+    "Agencies and consultancies",
+    "Startups",
+    "Banking and fintech"
+   ],
+   "employers": [],
+   "seniority": [
+    {
+     "level": "entry",
+     "title": "Front-end Engineer I / Junior Web Developer",
+     "years": "0-2"
+    },
+    {
+     "level": "mid",
+     "title": "Front-end Engineer II",
+     "years": "2-5"
+    },
+    {
+     "level": "senior",
+     "title": "Senior Front-end Engineer",
+     "years": "5-8"
+    },
+    {
+     "level": "lead",
+     "title": "Staff Front-end / UI Platform Lead or Engineering Manager",
+     "years": "8+"
+    }
+   ],
+   "progression": "Front-end intern -> Front-end Engineer I -> II -> Senior -> Staff (design systems, web performance) or Engineering Manager; some move into full-stack or product design",
+   "related": [
+    "swe.full_stack",
+    "swe.mobile",
+    "ux.design_systems",
+    "ux.ui_visual_design"
+   ],
+   "education": {
+    "typical": "Bachelor's in computer science or related field is most common at tech companies; web developer roles at agencies and smaller firms are more open to bootcamp grads and self-taught developers with a strong portfolio",
+    "certifications": [],
+    "pathways": [
+     "Front-end or SWE internship",
+     "Portfolio of deployed sites or web apps",
+     "Freelance sites for campus groups or local businesses",
+     "Open-source contributions to UI libraries"
+    ]
+   },
+   "new_grad_access": "medium",
+   "work": {
+    "description": "Front-end engineers build the interface of web products: the checkout page, the dashboard, the search box. They take a design from Figma, build it as reusable components in a framework like React, Vue or Angular, connect it to back-end APIs, and make it work on Chrome, Safari, a phone and a screen reader. A lot of the craft is invisible until it is missing: pages that load in under a second, forms that handle errors gracefully, and buttons a blind user can reach with a keyboard. They work closely with product designers and use browser dev tools constantly to debug layout and performance. Juniors build and fix components; seniors design component libraries and decide how a large app is structured.",
+    "responsibilities": [
+     "Build user interfaces from design mockups as reusable components",
+     "Connect screens to back-end APIs and handle loading, empty and error states",
+     "Make pages fast, accessible (WCAG) and consistent across browsers and screen sizes",
+     "Write component and end-to-end tests",
+     "Work with designers to adjust designs that are hard or slow to build"
+    ],
+    "day_to_day": [
+     "Build a new settings page in React and TypeScript from a Figma file, matching spacing and states",
+     "Use Chrome DevTools to find why a product page shifts around while images load and fix it",
+     "Fix a bug where a form submits twice when a user double-clicks the button",
+     "Test a new modal with a keyboard and a screen reader and fix the focus order",
+     "Pair with a designer to agree how a table should collapse on a phone screen"
+    ],
+    "weekly": [
+     "Sprint planning and design reviews",
+     "Ship UI changes behind feature flags",
+     "Review teammates' pull requests",
+     "Check web performance dashboards (Core Web Vitals)"
+    ],
+    "projects": [
+     "Rebuild the checkout flow to cut load time and drop-off",
+     "Create a shared component library (buttons, inputs, modals) used across the company",
+     "Migrate an older jQuery or Angular app to React",
+     "Make the whole site meet accessibility standards before a legal deadline"
+    ],
+    "problems_solved": [
+     "How do we make this design work on every screen size and browser?",
+     "Why is the page slow or janky, and how do we fix it?",
+     "Can a person using a keyboard or screen reader complete this task?"
+    ],
+    "stakeholders": [
+     "Product designers",
+     "Product managers",
+     "Back-end engineers who build the APIs",
+     "QA engineers",
+     "Marketing teams (for marketing sites)"
+    ],
+    "collaboration": "Constant back-and-forth with product designers and a product manager, plus API contract discussions with back-end engineers; the building itself is focused solo coding with code review.",
+    "environment": "Office, hybrid or remote; part of a product team of 4-10 engineers with a designer and PM. At agencies you may switch client projects every few weeks.",
+    "tools": [
+     "JavaScript and TypeScript",
+     "React, Next.js, Vue or Angular",
+     "HTML and CSS (Tailwind, CSS modules)",
+     "Chrome DevTools and Lighthouse",
+     "Figma (reading designs)",
+     "Jest, Testing Library, Playwright or Cypress",
+     "Git and GitHub",
+     "Storybook",
+     "AI coding assistants"
+    ],
+    "kpis": [
+     "Page load and Core Web Vitals scores",
+     "UI bugs reported",
+     "Accessibility audit results",
+     "Conversion or task-completion rate on the screens you own",
+     "Features shipped"
+    ],
+    "strategic_vs_exec": "Mostly execution early on: building screens to spec. Seniors decide architecture (state management, rendering approach), own the design system and push back on designs that hurt performance or accessibility.",
+    "entry_vs_senior": "Juniors build components and fix UI bugs from tickets. Seniors own whole surfaces of the product, set front-end standards, and mentor; staff engineers own the platform other front-end engineers build on."
+   },
+   "skills": [
+    {
+     "id": "web_frontend",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Build interfaces in HTML, CSS, JavaScript/TypeScript and React every day"
+    },
+    {
+     "id": "software_dev",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Write tested, reviewed production code"
+    },
+    {
+     "id": "version_control",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Work in Git branches and pull requests"
+    },
+    {
+     "id": "interaction_design",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Understand states, flows and feedback so the UI behaves well, not just looks right"
+    },
+    {
+     "id": "accessibility_design",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Build keyboard- and screen-reader-friendly components to WCAG"
+    },
+    {
+     "id": "visual_taste",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Notice when spacing, alignment or motion is off from the design"
+    },
+    {
+     "id": "diagnostics",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Debug layout, state and performance issues in browser dev tools"
+    },
+    {
+     "id": "data_structures_algorithms",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Interview staple; also matters for rendering long lists efficiently"
+    },
+    {
+     "id": "test_automation",
+     "importance": 1,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Write component and end-to-end tests with Jest or Playwright"
+    },
+    {
+     "id": "teamwork",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Work daily with designers and back-end engineers"
+    }
+   ],
+   "differentiating_skills": [
+    "web_frontend",
+    "interaction_design",
+    "accessibility_design",
+    "visual_taste"
+   ],
+   "motivations": {
+    "primary": [
+     "building",
+     "creativity",
+     "tangible"
+    ],
+    "secondary": [
+     "understanding_people",
+     "mastery"
+    ],
+    "why_rewarding": "You can see and show what you built the same day, and small details you got right make the product feel good to millions of people.",
+    "drawn_to": "Students who like both code and design, who notice when an app feels clunky, and who want visible results.",
+    "not_for": "People who find CSS and browser quirks maddening, who dislike frequent design changes, or who prefer deep algorithmic or data problems."
+   },
+   "dims": {
+    "collab": 1,
+    "structure": 0,
+    "mode": 0,
+    "level": 1,
+    "pace": 1,
+    "variability": 0,
+    "audience": -1,
+    "autonomy": 0,
+    "breadth": -1,
+    "horizon": 1,
+    "stability": 0,
+    "competition": -1,
+    "schedule": 1,
+    "location": 1,
+    "physical": -2
+   },
+   "experience": {
+    "stressors": [
+     "Design changes late in the sprint",
+     "Bugs that only appear on one browser or device",
+     "Highly visible mistakes: everyone sees a broken page"
+    ],
+    "frustrations": [
+     "JavaScript framework churn",
+     "Being treated as 'just making it look like the mockup'",
+     "Fighting the CSS of old code"
+    ],
+    "burnout_risk": "medium",
+    "hours": "40-45; spikes before launches and marketing deadlines",
+    "work_life": "Generally flexible and remote-friendly; agency roles have more deadline crunch.",
+    "loves": [
+     "Seeing your work live immediately",
+     "Polishing interactions until they feel smooth",
+     "Working closely with designers"
+    ],
+    "dislikes": [
+     "Cross-browser bugs",
+     "Endless pixel tweaks",
+     "Constantly changing tooling"
+    ]
+   },
+   "pay": {
+    "region": "US",
+    "currency": "USD",
+    "entry": {
+     "low": null,
+     "high": null
+    },
+    "mid": {
+     "low": 110010,
+     "high": 121493
+    },
+    "senior": {
+     "low": 135476,
+     "high": null
+    },
+    "median": 92650,
+    "median_basis": "BLS OOH May 2025 median for SOC 15-1254 Web developers ($92,650; May 2024 was $90,930). Many front-end engineers at tech companies are counted under SOC 15-1252 Software developers instead (May 2025 median $135,980), so this median likely runs low for product-company front-end roles.",
+    "confidence": "sourced",
+    "source_ids": [
+     "s2",
+     "s7",
+     "s8",
+     "s1"
+    ],
+    "structure": "Base salary; tech companies add bonus and stock; agencies are mostly base.",
+    "variability": "medium",
+    "factors": [
+     "Product tech company vs agency or in-house web team",
+     "Metro area",
+     "TypeScript/React depth",
+     "Level"
+    ],
+    "geography": "Highest in the Bay Area, Seattle and New York; agency and in-house web developer roles elsewhere pay noticeably less.",
+    "notes": "Mid = Built In self-reported US front-end developer average base ($110,010) to average total cash ($121,493). Senior low = Built In average for 7+ years of experience ($135,476). No reliable entry-level front-end figure was found; Built In's most common reported band is $70K-$80K, which is likely skewed by agency and smaller-company roles. Built In's self-reported median for the same page is $101,000 (range $0K-$330K), so the average is pulled up by high outliers; the 'mid' range is an all-experience average, not level-matched."
+   },
+   "outlook": {
+    "demand": "mixed",
+    "projection": {
+     "pct": 5,
+     "period": "2025-2035",
+     "basis": "BLS OOH projection for Web developers and digital designers (SOC 15-1254 + 15-1255 combined; not front-end specific)",
+     "source_id": "s2"
+    },
+    "trends": [
+     "AI tools generate first drafts of UI code and simple sites quickly",
+     "Accessibility requirements raising demand for front-end skill",
+     "Consolidation on React/Next.js and TypeScript"
+    ],
+    "emerging": [
+     "Design engineering (part designer, part front-end engineer)",
+     "Front-ends for AI chat and agent products"
+    ],
+    "ai_exposure": "high",
+    "ai_notes": "Generating boilerplate components and simple pages is now fast with AI tools and design-to-code features, which pressures junior web-developer work. Performance, accessibility, complex state and judgment about user experience remain the valued skills.",
+    "stability": "Good at product companies; agency and simple-website work is the most exposed to AI and site builders.",
+    "advancement": "Same leveling ladder as other software engineers at tech companies.",
+    "future_specializations": [
+     "Design engineering",
+     "Web performance engineering"
+    ]
+   },
+   "confidence": 0.65,
+   "missing": [
+    "pay.entry",
+    "employers"
+   ],
+   "claims": [
+    {
+     "text": "BLS: median pay for web developers was $92,650 in May 2025; employment of web developers and digital designers is projected to grow 5% from 2025 to 2035.",
+     "source_id": "s2",
+     "kind": "verified"
+    },
+    {
+     "text": "Built In lists an average US front-end developer base salary of about $110,010 and about $121,493 with additional cash compensation.",
+     "source_id": "s7",
+     "kind": "verified"
+    },
+    {
+     "text": "Built In reports an average of about $135,476 for front-end developers with 7+ years of experience.",
+     "source_id": "s8",
+     "kind": "verified"
+    },
+    {
+     "text": "In the 2025 Stack Overflow Developer Survey about 84% of respondents use or plan to use AI tools, 50.6% of professional developers use them daily, and 46% say they do not trust the accuracy of AI output; 66% cite AI answers that are 'almost right, but not quite' as their top frustration.",
+     "source_id": "s22",
+     "kind": "verified"
+    },
+    {
+     "text": "Front-end engineers work most closely with product designers of any SWE specialization.",
+     "kind": "common_pattern"
+    }
+   ],
+   "researched_at": "2026-12-06"
+  },
+  {
+   "id": "swe.full_stack",
+   "name": "Full-stack product engineering",
+   "parent_field": "swe",
+   "subcategory": "Whole features, from database to button, usually at startups",
+   "status": "established",
+   "summary": "You build whole features yourself, from the database to the button on screen, usually at a startup or small team where you ship something new every few days and talk directly with users.",
+   "titles": {
+    "entry": [
+     "Full Stack Developer Intern",
+     "Junior Full Stack Developer",
+     "Software Engineer (Full Stack) I"
+    ],
+    "common": [
+     "Full Stack Engineer",
+     "Full Stack Developer",
+     "Product Engineer"
+    ],
+    "alternative": [
+     "Founding Engineer",
+     "Software Engineer, Product",
+     "Web Application Developer",
+     "Generalist Software Engineer"
+    ]
+   },
+   "industries": [
+    "Startups (seed to Series C)",
+    "SaaS",
+    "Internal-tools teams at larger companies",
+    "Agencies and consultancies",
+    "E-commerce"
+   ],
+   "employers": [],
+   "seniority": [
+    {
+     "level": "entry",
+     "title": "Full Stack Engineer I",
+     "years": "0-2"
+    },
+    {
+     "level": "mid",
+     "title": "Full Stack / Product Engineer",
+     "years": "2-5"
+    },
+    {
+     "level": "senior",
+     "title": "Senior Product Engineer",
+     "years": "5-8"
+    },
+    {
+     "level": "lead",
+     "title": "Tech Lead, Head of Engineering or CTO (at startups)",
+     "years": "6+"
+    }
+   ],
+   "progression": "Full stack intern -> Full Stack Engineer -> Senior -> Tech Lead -> Head of Engineering/CTO at a startup, or specialize into back-end or front-end at a larger company; some found companies",
+   "related": [
+    "swe.backend",
+    "swe.frontend",
+    "pm.core_product",
+    "swe.devops_sre"
+   ],
+   "education": {
+    "typical": "Bachelor's in CS or related field is common, but startups weigh shipped projects heavily; bootcamp and self-taught engineers most often enter through full-stack roles",
+    "certifications": [],
+    "pathways": [
+     "Startup internship",
+     "Building and launching a full web app with real users (hackathons, campus tools)",
+     "Freelance web apps for clients",
+     "Y Combinator-style startup job boards"
+    ]
+   },
+   "new_grad_access": "medium",
+   "work": {
+    "description": "Full-stack engineers own a feature from start to finish: they design the database table, write the API, build the screen in React, deploy it and check whether users actually use it. The work is most common at startups and small product teams where there are not enough people to split front-end and back-end. A typical stack is TypeScript with React/Next.js on the front and Node.js, Python (Django) or Ruby on Rails on the back, with PostgreSQL and a hosted platform like Vercel or AWS. Because the team is small, you also talk to users, answer support tickets about bugs and help decide what to build next. The trade-off is depth: you know a lot about many layers but are rarely the deepest expert in any one.",
+    "responsibilities": [
+     "Build complete features across database, API and user interface",
+     "Ship small changes frequently and watch how users respond",
+     "Fix bugs anywhere in the stack, often from customer reports",
+     "Set up and maintain simple deployment and monitoring",
+     "Help the founder or PM scope what is worth building"
+    ],
+    "day_to_day": [
+     "Add a 'team invites' feature: a new Postgres table, an API route, an email, and the React screen, shipped by Friday",
+     "Read a customer's bug report in Slack, reproduce it locally and push a fix the same afternoon",
+     "Hop on a call with a user to watch them get stuck on onboarding",
+     "Write a migration script to clean up bad data created by last week's bug",
+     "Review a pull request from the one other engineer on the team"
+    ],
+    "weekly": [
+     "Multiple production deploys",
+     "Planning with founders or PM on what to build next",
+     "Check product analytics (PostHog, Mixpanel) for the features you shipped",
+     "Rotate on customer bug triage"
+    ],
+    "projects": [
+     "Build the first version (MVP) of a new product in a few weeks",
+     "Add Stripe billing and subscription plans",
+     "Build an internal admin dashboard for the support team",
+     "Add an AI feature by calling a model API and designing its UI"
+    ],
+    "problems_solved": [
+     "What is the simplest version of this feature we can ship this week?",
+     "Where in the stack is this bug coming from?",
+     "Does anyone actually use what we built?"
+    ],
+    "stakeholders": [
+     "Founders or a product manager",
+     "Customers and users",
+     "Designer (if there is one)",
+     "Other engineers on a small team",
+     "Customer support"
+    ],
+    "collaboration": "Very close and informal: a handful of engineers, often a founder in the same channel, and direct contact with users. You decide many details yourself.",
+    "environment": "Startup offices, hybrid or fully remote; teams of 2-15 engineers. Expect fast pace and shifting priorities.",
+    "tools": [
+     "TypeScript and JavaScript",
+     "React or Next.js",
+     "Node.js, Python/Django or Ruby on Rails",
+     "PostgreSQL",
+     "Vercel, Render, Heroku or AWS",
+     "Stripe, Auth0/Clerk and other APIs",
+     "GitHub and GitHub Actions",
+     "PostHog, Mixpanel or Sentry",
+     "AI coding assistants"
+    ],
+    "kpis": [
+     "Features shipped and how quickly",
+     "User adoption of shipped features",
+     "Bugs and customer-reported issues",
+     "Uptime of a small product"
+    ],
+    "strategic_vs_exec": "Heavy execution, but with more say over what to build than at a big company, because teams are small. Seniors and founding engineers shape the product and the whole technical architecture.",
+    "entry_vs_senior": "Juniors ship well-defined features end to end with review. Seniors pick the architecture, decide what to build vs buy, hire, and keep the codebase healthy as it grows."
+   },
+   "skills": [
+    {
+     "id": "software_dev",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Ship working code across every layer of the product"
+    },
+    {
+     "id": "web_frontend",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Build the React screens for your features"
+    },
+    {
+     "id": "sql",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Design tables and write queries for the features you own"
+    },
+    {
+     "id": "version_control",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Ship many small pull requests a week"
+    },
+    {
+     "id": "product_sense",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Judge what users need and cut scope to ship faster"
+    },
+    {
+     "id": "adaptability",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Switch between database, UI and bug fixes in one day"
+    },
+    {
+     "id": "cloud",
+     "importance": 1,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Deploy to managed platforms and keep things running"
+    },
+    {
+     "id": "diagnostics",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Trace a bug across front-end, API and database"
+    },
+    {
+     "id": "initiative",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Notice problems and fix them without being assigned"
+    },
+    {
+     "id": "prompting_ai_tools",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Use AI assistants to move fast across unfamiliar parts of the stack"
+    }
+   ],
+   "differentiating_skills": [
+    "product_sense",
+    "adaptability",
+    "initiative"
+   ],
+   "motivations": {
+    "primary": [
+     "building",
+     "entrepreneurship",
+     "variety"
+    ],
+    "secondary": [
+     "autonomy",
+     "tangible",
+     "achievement"
+    ],
+    "why_rewarding": "You can take an idea to something real users touch in days, and you see the whole product, not one slice of it.",
+    "drawn_to": "Students who build side projects and hackathon apps, like owning things end to end, and want startup speed and responsibility.",
+    "not_for": "People who want to go very deep in one area, want structured mentorship and clear processes, or need job stability."
+   },
+   "dims": {
+    "collab": 1,
+    "structure": 1,
+    "mode": 1,
+    "level": 1,
+    "pace": 2,
+    "variability": 1,
+    "audience": -1,
+    "autonomy": 1,
+    "breadth": 2,
+    "horizon": 1,
+    "stability": 1,
+    "competition": 0,
+    "schedule": 1,
+    "location": 1,
+    "physical": -2
+   },
+   "experience": {
+    "stressors": [
+     "Startup runway and layoffs",
+     "Being the only person who knows a part of the system",
+     "Shipping fast and cleaning up the mess later"
+    ],
+    "frustrations": [
+     "Context switching all day",
+     "Priorities that change weekly",
+     "Little time to learn anything deeply"
+    ],
+    "burnout_risk": "high",
+    "hours": "45-55 at startups; spikes before launches and fundraising demos",
+    "work_life": "Flexible about when and where you work, but startups often expect more hours and responsiveness.",
+    "loves": [
+     "Owning whole features",
+     "Seeing users react to what you shipped",
+     "Learning every layer of the stack"
+    ],
+    "dislikes": [
+     "Constant interruptions",
+     "Job insecurity at early-stage startups",
+     "Being the default fixer for everything"
+    ]
+   },
+   "pay": {
+    "region": "US",
+    "currency": "USD",
+    "entry": {
+     "low": null,
+     "high": null
+    },
+    "mid": {
+     "low": 162772,
+     "high": 179533
+    },
+    "senior": {
+     "low": null,
+     "high": null
+    },
+    "median": 135980,
+    "median_basis": "BLS OOH May 2025 median for SOC 15-1252 Software developers ($135,980); BLS does not separate full-stack engineers.",
+    "confidence": "sourced",
+    "source_ids": [
+     "s1",
+     "s9"
+    ],
+    "structure": "Base salary plus startup stock options (often a meaningful but risky share); bonuses are rare at startups.",
+    "variability": "high",
+    "factors": [
+     "Startup stage and funding",
+     "Equity value",
+     "Metro area",
+     "Experience level"
+    ],
+    "geography": "Highest in the Bay Area and New York startup hubs; many full-stack roles are remote, with pay sometimes adjusted by location.",
+    "notes": "Mid = Built In self-reported US full-stack developer average base ($162,772) to average total compensation ($179,533); self-reported data likely skews high. No entry-level or senior full-stack specific figure was found; see swe.backend for general entry-level SWE pay. Startup equity is not reflected. Built In's page also lists a median of $170,000 and a reported range of $80K-$300K."
+   },
+   "outlook": {
+    "demand": "mixed",
+    "projection": {
+     "pct": 10,
+     "period": "2025-2035",
+     "basis": "BLS OOH projection for the combined group SOC 15-1252 Software developers + 15-1253 Software quality assurance analysts and testers (not specialty-specific)",
+     "source_id": "s1"
+    },
+    "trends": [
+     "Startups and small teams prefer engineers who can ship whole features",
+     "AI tools let one engineer cover more of the stack",
+     "Tight entry-level hiring market"
+    ],
+    "emerging": [
+     "AI product engineering (building features on top of model APIs)"
+    ],
+    "ai_exposure": "high",
+    "ai_notes": "AI coding tools make it faster to work in unfamiliar layers, which increases what one full-stack engineer is expected to ship; reviewing generated code and product judgment become more important.",
+    "stability": "Lower than at large companies because many roles are at startups; skills transfer well between companies.",
+    "advancement": "Fast scope growth at startups (tech lead in a few years is possible); titles are less standardized.",
+    "future_specializations": [
+     "AI product engineering",
+     "Founding engineer roles"
+    ]
+   },
+   "confidence": 0.55,
+   "missing": [
+    "pay.entry",
+    "pay.senior",
+    "employers"
+   ],
+   "claims": [
+    {
+     "text": "Built In reports an average US full-stack developer base salary of $162,772 and average total compensation of $179,533 (self-reported).",
+     "source_id": "s9",
+     "kind": "verified"
+    },
+    {
+     "text": "BLS: median pay for software developers was $135,980 in May 2025, and employment of software developers, QA analysts and testers is projected to grow 10% from 2025 to 2035, much faster than average.",
+     "source_id": "s1",
+     "kind": "verified"
+    },
+    {
+     "text": "In the 2025 Stack Overflow Developer Survey about 84% of respondents use or plan to use AI tools, 50.6% of professional developers use them daily, and 46% say they do not trust the accuracy of AI output; 66% cite AI answers that are 'almost right, but not quite' as their top frustration.",
+     "source_id": "s22",
+     "kind": "verified"
+    },
+    {
+     "text": "Full-stack roles are concentrated at startups and small product teams that cannot split front-end and back-end work.",
+     "kind": "common_pattern"
+    },
+    {
+     "text": "Burnout risk rated high because of startup pace and context switching; this is a judgment from practitioner accounts, not a measured figure.",
+     "kind": "inference"
+    },
+    {
+     "text": "Stack Overflow's 2025 survey found developers increasingly use AI tools while trust in AI output fell.",
+     "source_id": "s23",
+     "kind": "verified"
+    }
+   ],
+   "researched_at": "2026-12-06"
+  },
+  {
+   "id": "swe.mobile",
+   "name": "Mobile app engineering (iOS and Android)",
+   "parent_field": "swe",
+   "subcategory": "Native and cross-platform phone apps",
+   "status": "established",
+   "summary": "You build the apps on people's phones, writing Swift for iPhone or Kotlin for Android, and make them fast, smooth and reliable even on old phones with bad signal.",
+   "titles": {
+    "entry": [
+     "iOS Engineering Intern",
+     "Android Engineering Intern",
+     "Mobile Developer Intern",
+     "Software Engineer I (Mobile)"
+    ],
+    "common": [
+     "iOS Engineer",
+     "Android Engineer",
+     "Mobile Engineer",
+     "Mobile Developer"
+    ],
+    "alternative": [
+     "iOS Developer",
+     "Android Developer",
+     "React Native Developer",
+     "Flutter Developer",
+     "Mobile Software Engineer"
+    ]
+   },
+   "industries": [
+    "Consumer apps and social media",
+    "Fintech and banking",
+    "Retail and food delivery",
+    "Health and fitness apps",
+    "Media and streaming",
+    "Agencies"
+   ],
+   "employers": [],
+   "seniority": [
+    {
+     "level": "entry",
+     "title": "iOS/Android Engineer I",
+     "years": "0-2"
+    },
+    {
+     "level": "mid",
+     "title": "iOS/Android Engineer II",
+     "years": "2-5"
+    },
+    {
+     "level": "senior",
+     "title": "Senior Mobile Engineer",
+     "years": "5-8"
+    },
+    {
+     "level": "lead",
+     "title": "Mobile Tech Lead / Staff Mobile Engineer or Engineering Manager",
+     "years": "8+"
+    }
+   ],
+   "progression": "Mobile intern -> iOS/Android Engineer I -> II -> Senior -> Staff (mobile platform, performance, architecture) or Engineering Manager",
+   "related": [
+    "swe.frontend",
+    "swe.full_stack",
+    "ux.product_design"
+   ],
+   "education": {
+    "typical": "Bachelor's in computer science or related field; a published App Store or Google Play app is a strong signal",
+    "certifications": [],
+    "pathways": [
+     "Mobile or SWE internship",
+     "Publishing your own app to the App Store or Google Play",
+     "Campus app projects",
+     "Apple Swift Student Challenge or similar programs"
+    ]
+   },
+   "new_grad_access": "medium",
+   "work": {
+    "description": "Mobile engineers build the apps people use on their phones. iOS engineers write Swift with SwiftUI in Xcode; Android engineers write Kotlin with Jetpack Compose in Android Studio; some teams use cross-platform tools like React Native or Flutter. Phones add problems web developers rarely face: limited battery and memory, flaky networks, hundreds of device models, and app-store review, so a bug cannot be fixed instantly once a release ships. The work includes building screens, syncing data with back-end APIs, handling offline mode and push notifications, and watching crash reports after each release. Juniors build features and fix crashes; seniors design the app's architecture and release process.",
+    "responsibilities": [
+     "Build app screens and features in Swift/SwiftUI or Kotlin/Jetpack Compose",
+     "Connect the app to back-end APIs, caching data for offline use",
+     "Fix crashes and performance problems reported by crash tools",
+     "Ship releases through App Store and Google Play review, often behind feature flags",
+     "Write unit and UI tests and support older OS versions and devices"
+    ],
+    "day_to_day": [
+     "Build a new profile screen in SwiftUI and make it work on both the smallest iPhone and an iPad",
+     "Open Firebase Crashlytics, find the top crash from yesterday's release and fix the null case causing it",
+     "Make the feed load from a local cache when a user opens the app on the subway with no signal",
+     "Profile scrolling jank with Xcode Instruments or the Android Profiler",
+     "Agree with a back-end engineer on the JSON shape a new API should return"
+    ],
+    "weekly": [
+     "Release train: cut a build, run tests, submit to app stores",
+     "Design reviews with product designers",
+     "Watch crash-free rate and app-store ratings",
+     "Code review"
+    ],
+    "projects": [
+     "Add push notifications for order updates",
+     "Migrate an app from UIKit to SwiftUI or from XML views to Jetpack Compose",
+     "Cut app launch time in half",
+     "Build a widget or Apple Watch companion feature"
+    ],
+    "problems_solved": [
+     "Why does the app crash on certain phones?",
+     "How does the app behave with no network or low battery?",
+     "How do we ship safely when a bad release cannot be pulled back instantly?"
+    ],
+    "stakeholders": [
+     "Product designers",
+     "Product managers",
+     "Back-end engineers",
+     "QA testers",
+     "Customer support (app-store reviews)"
+    ],
+    "collaboration": "Works within a product team, often paired with an engineer on the other platform; frequent design reviews and API agreements with back-end engineers.",
+    "environment": "Office, hybrid or remote; mobile teams range from 1-2 engineers per platform at startups to dedicated iOS and Android teams of dozens at large consumer companies.",
+    "tools": [
+     "Swift, SwiftUI, Xcode",
+     "Kotlin, Jetpack Compose, Android Studio",
+     "React Native or Flutter (cross-platform teams)",
+     "Firebase Crashlytics",
+     "TestFlight and Google Play Console",
+     "Git and GitHub",
+     "Xcode Instruments / Android Profiler",
+     "Fastlane or Bitrise for release automation"
+    ],
+    "kpis": [
+     "Crash-free sessions rate",
+     "App launch time",
+     "App-store rating",
+     "Feature adoption",
+     "Release cadence"
+    ],
+    "strategic_vs_exec": "Mostly execution early on. Seniors set app architecture, decide native vs cross-platform, and own the release process.",
+    "entry_vs_senior": "Juniors build screens and fix crashes. Seniors design the app's architecture, data layer and performance budget, and mentor others."
+   },
+   "skills": [
+    {
+     "id": "mobile_development",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Build features in Swift/SwiftUI or Kotlin/Jetpack Compose"
+    },
+    {
+     "id": "software_dev",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Write tested production code"
+    },
+    {
+     "id": "version_control",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Work in Git branches and release branches"
+    },
+    {
+     "id": "interaction_design",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Follow platform conventions so gestures and navigation feel natural"
+    },
+    {
+     "id": "diagnostics",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Track down crashes on specific devices and OS versions"
+    },
+    {
+     "id": "data_structures_algorithms",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Interview staple; keeps scrolling and data handling efficient"
+    },
+    {
+     "id": "attention_to_detail",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Catch edge cases before a release ships to millions of phones"
+    },
+    {
+     "id": "test_automation",
+     "importance": 1,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Write UI tests with XCTest or Espresso"
+    },
+    {
+     "id": "teamwork",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Coordinate with the other platform team, designers and back-end engineers"
+    }
+   ],
+   "differentiating_skills": [
+    "mobile_development",
+    "interaction_design"
+   ],
+   "motivations": {
+    "primary": [
+     "building",
+     "tangible",
+     "mastery"
+    ],
+    "secondary": [
+     "creativity",
+     "recognition"
+    ],
+    "why_rewarding": "Your work lives in people's pockets; you can hand someone your phone and show them what you built.",
+    "drawn_to": "Students who already tinker with iPhone or Android apps, care how an app feels in the hand, and like a well-defined platform to master.",
+    "not_for": "People who want instant deploys, dislike platform rules set by Apple and Google, or want to work on large-scale data systems."
+   },
+   "dims": {
+    "collab": 1,
+    "structure": 0,
+    "mode": 0,
+    "level": 1,
+    "pace": 1,
+    "variability": 0,
+    "audience": -1,
+    "autonomy": 0,
+    "breadth": -1,
+    "horizon": 0,
+    "stability": 0,
+    "competition": -1,
+    "schedule": 1,
+    "location": 1,
+    "physical": -2
+   },
+   "experience": {
+    "stressors": [
+     "A bad release cannot be pulled back instantly",
+     "App-store rejections near a deadline",
+     "Crash spikes after an OS update"
+    ],
+    "frustrations": [
+     "Device fragmentation (especially Android)",
+     "Apple and Google changing rules and APIs every year",
+     "Slow build times"
+    ],
+    "burnout_risk": "medium",
+    "hours": "40-45; spikes around releases and annual OS launches",
+    "work_life": "Generally flexible and remote-friendly; release weeks are busier.",
+    "loves": [
+     "Seeing your app in the store",
+     "Polished, smooth interactions",
+     "Mastering a platform deeply"
+    ],
+    "dislikes": [
+     "App-store review delays",
+     "Supporting old OS versions",
+     "Debugging device-specific crashes"
+    ]
+   },
+   "pay": {
+    "region": "US",
+    "currency": "USD",
+    "entry": {
+     "low": null,
+     "high": null
+    },
+    "mid": {
+     "low": 117644,
+     "high": 129513
+    },
+    "senior": {
+     "low": null,
+     "high": null
+    },
+    "median": 135980,
+    "median_basis": "BLS OOH May 2025 median for SOC 15-1252 Software developers ($135,980); BLS does not separate mobile developers.",
+    "confidence": "sourced",
+    "source_ids": [
+     "s1",
+     "s10",
+     "s11"
+    ],
+    "structure": "Base salary plus bonus and stock at larger tech companies.",
+    "variability": "medium",
+    "factors": [
+     "Company type (consumer tech vs agency)",
+     "Metro area",
+     "Platform depth",
+     "Level"
+    ],
+    "geography": "Built In reports the iOS developer average at about $142,756 in San Francisco vs about $122,614 in Los Angeles.",
+    "notes": "Mid = Built In self-reported US iOS developer average base ($117,644) to average total cash ($129,513). Android-specific and entry-level mobile figures were not found in searches; Android pay is generally assumed similar but this is not sourced."
+   },
+   "outlook": {
+    "demand": "stable",
+    "projection": {
+     "pct": 10,
+     "period": "2025-2035",
+     "basis": "BLS OOH projection for the combined group SOC 15-1252 Software developers + 15-1253 Software quality assurance analysts and testers (not specialty-specific)",
+     "source_id": "s1"
+    },
+    "trends": [
+     "Shift to SwiftUI and Jetpack Compose",
+     "Cross-platform frameworks (React Native, Flutter) reduce the need for separate platform teams at some companies",
+     "On-device AI features"
+    ],
+    "emerging": [
+     "On-device machine learning features"
+    ],
+    "ai_exposure": "medium",
+    "ai_notes": "AI assistants speed up UI code, but device-specific debugging, performance tuning and platform rules keep much of the work hands-on.",
+    "stability": "Steady demand from companies whose main product is an app; cross-platform tools can shrink team sizes.",
+    "advancement": "Same leveling ladder as other software engineers; deep platform experts are valued.",
+    "future_specializations": [
+     "On-device AI",
+     "Wearables and AR/VR apps"
+    ]
+   },
+   "confidence": 0.55,
+   "missing": [
+    "pay.entry",
+    "pay.senior",
+    "employers"
+   ],
+   "claims": [
+    {
+     "text": "Built In lists an average US iOS developer base salary of about $117,644 and about $129,513 with additional cash compensation.",
+     "source_id": "s10",
+     "kind": "verified"
+    },
+    {
+     "text": "Built In reports an average iOS developer salary of about $142,756 in San Francisco.",
+     "source_id": "s11",
+     "kind": "verified"
+    },
+    {
+     "text": "BLS: median pay for software developers was $135,980 in May 2025, and employment of software developers, QA analysts and testers is projected to grow 10% from 2025 to 2035, much faster than average.",
+     "source_id": "s1",
+     "kind": "verified"
+    },
+    {
+     "text": "Mobile releases go through App Store and Google Play review, so fixes cannot ship instantly the way web fixes can.",
+     "kind": "common_pattern"
+    }
+   ],
+   "researched_at": "2026-12-06"
+  },
+  {
+   "id": "swe.devops_sre",
+   "name": "DevOps, site reliability and platform engineering",
+   "parent_field": "swe",
+   "subcategory": "Keeping software running: deployment pipelines, cloud infrastructure and uptime",
+   "status": "established",
+   "summary": "You build the systems that let other engineers ship code safely and keep the website up: automated deployment pipelines, cloud servers set up by code, monitoring and alerts, and the response when something breaks at 2 a.m.",
+   "titles": {
+    "entry": [
+     "DevOps Intern",
+     "Site Reliability Engineering Intern",
+     "Associate DevOps Engineer",
+     "Cloud Engineer I"
+    ],
+    "common": [
+     "DevOps Engineer",
+     "Site Reliability Engineer (SRE)",
+     "Platform Engineer",
+     "Cloud Engineer"
+    ],
+    "alternative": [
+     "Infrastructure Engineer",
+     "Production Engineer",
+     "Build and Release Engineer",
+     "Cloud Infrastructure Engineer",
+     "Systems Engineer (cloud)"
+    ]
+   },
+   "industries": [
+    "Tech and SaaS",
+    "Banking and fintech",
+    "E-commerce",
+    "Media and streaming",
+    "Cloud providers",
+    "Government and defense contractors"
+   ],
+   "employers": [],
+   "seniority": [
+    {
+     "level": "entry",
+     "title": "DevOps / Cloud Engineer I",
+     "years": "0-2"
+    },
+    {
+     "level": "mid",
+     "title": "DevOps Engineer / SRE",
+     "years": "2-5"
+    },
+    {
+     "level": "senior",
+     "title": "Senior SRE / Senior Platform Engineer",
+     "years": "5-8"
+    },
+    {
+     "level": "lead",
+     "title": "Staff SRE, Infrastructure Architect or SRE Manager",
+     "years": "8+"
+    }
+   ],
+   "progression": "DevOps/SRE intern or IT/sysadmin start -> DevOps or Cloud Engineer -> SRE / Platform Engineer -> Senior -> Staff or Infrastructure Architect, or SRE Manager -> Director of Infrastructure",
+   "related": [
+    "swe.backend",
+    "swe.qa_automation",
+    "pm.technical_platform"
+   ],
+   "education": {
+    "typical": "Bachelor's in CS, computer engineering or IT; Linux, networking and operating-systems knowledge matter more than in other SWE roles. Many enter after a first job in back-end engineering or IT operations.",
+    "certifications": [
+     "AWS Certified Solutions Architect - Associate",
+     "Certified Kubernetes Administrator (CKA)",
+     "HashiCorp Terraform Associate"
+    ],
+    "pathways": [
+     "DevOps/SRE or infrastructure internship",
+     "Start as back-end engineer and move over",
+     "IT help desk or sysadmin -> cloud engineer",
+     "Home lab: run your own Linux server, Docker and Kubernetes cluster"
+    ]
+   },
+   "new_grad_access": "low",
+   "work": {
+    "description": "DevOps and site reliability engineers make sure software can be shipped quickly and stays up. They write infrastructure as code (Terraform) to create cloud servers and databases on AWS or GCP, build CI/CD pipelines in GitHub Actions or Jenkins that test and deploy every code change, run containers on Kubernetes, and set up monitoring and alerts in tools like Prometheus, Grafana or Datadog. When the site goes down, they lead the response, then write a blameless postmortem and fix the root cause. Google's SRE model caps 'ops' work like tickets and on-call at 50% so the rest of the time goes to engineering that removes repetitive toil. Platform engineers focus on building internal tools so product engineers can deploy without needing infrastructure expertise.",
+    "responsibilities": [
+     "Build and maintain CI/CD pipelines that test and deploy code automatically",
+     "Create and change cloud infrastructure through code (Terraform, CloudFormation)",
+     "Run container platforms (Docker, Kubernetes) and keep them patched and secure",
+     "Set up monitoring, alerting and service-level objectives (SLOs)",
+     "Respond to incidents on-call and lead blameless postmortems",
+     "Automate repetitive operational work (toil)"
+    ],
+    "day_to_day": [
+     "Write a Terraform change that adds a new database replica and get it reviewed before applying",
+     "Fix a GitHub Actions pipeline that started failing after a dependency update",
+     "Tune an alert that pages the team every night for a problem that is not real",
+     "Get paged when error rates spike, roll back the bad deploy, and post updates in the incident channel",
+     "Write a script that replaces a 30-minute manual certificate renewal with an automatic one"
+    ],
+    "weekly": [
+     "On-call rotation (typically one week every several weeks)",
+     "Postmortem review for any incidents",
+     "Review cloud cost reports",
+     "Help product teams with deployment questions"
+    ],
+    "projects": [
+     "Move services from hand-built servers to Kubernetes",
+     "Build a 'golden path' template so any team can launch a new service in a day",
+     "Define SLOs and error budgets for the company's most important services",
+     "Cut the monthly cloud bill by 30% by right-sizing servers"
+    ],
+    "problems_solved": [
+     "Why did the site go down, and how do we make sure that cannot happen again?",
+     "How can 200 engineers deploy many times a day without breaking things?",
+     "How do we know about problems before customers do?"
+    ],
+    "stakeholders": [
+     "Product engineering teams",
+     "Security team",
+     "Engineering managers",
+     "Finance (cloud spend)",
+     "Customer support during incidents"
+    ],
+    "collaboration": "Serves many internal engineering teams as customers; incident response is intensely collaborative, while infrastructure building is focused solo or pair work.",
+    "environment": "Office, hybrid or remote; on-call rotations mean some nights and weekends. Teams range from one DevOps engineer at a startup to large SRE organizations.",
+    "tools": [
+     "Linux and Bash",
+     "AWS, Google Cloud or Azure",
+     "Terraform",
+     "Docker and Kubernetes",
+     "GitHub Actions, Jenkins or GitLab CI",
+     "Prometheus, Grafana, Datadog",
+     "PagerDuty or Opsgenie",
+     "Python or Go for automation",
+     "Argo CD or Helm"
+    ],
+    "kpis": [
+     "Uptime / availability against SLOs",
+     "Mean time to detect and recover from incidents",
+     "Deployment frequency and change failure rate",
+     "Pages per on-call shift (lower is better)",
+     "Cloud cost"
+    ],
+    "strategic_vs_exec": "Juniors execute: pipeline fixes, Terraform changes, alert tuning. Seniors design the platform, set reliability targets and decide build-vs-buy for infrastructure.",
+    "entry_vs_senior": "Juniors work tickets, shadow on-call and automate small tasks. Seniors lead major incidents, design infrastructure and set reliability policy across teams."
+   },
+   "skills": [
+    {
+     "id": "infrastructure_automation",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Build CI/CD pipelines and infrastructure as code with Terraform and Kubernetes"
+    },
+    {
+     "id": "cloud",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Run and secure services on AWS, GCP or Azure"
+    },
+    {
+     "id": "computer_networking",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Debug DNS, load balancers, TLS and network routing"
+    },
+    {
+     "id": "software_dev",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Write automation and tooling in Python, Go or Bash"
+    },
+    {
+     "id": "diagnostics",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Find what broke in production fast using metrics and logs"
+    },
+    {
+     "id": "root_cause",
+     "importance": 3,
+     "essential": true,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Lead postmortems that fix the underlying cause, not just the symptom"
+    },
+    {
+     "id": "composure_under_pressure",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Stay calm and methodical during an outage"
+    },
+    {
+     "id": "systems_thinking",
+     "importance": 2,
+     "essential": false,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "See how infrastructure changes affect every service"
+    },
+    {
+     "id": "version_control",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Manage infrastructure code through Git and review"
+    },
+    {
+     "id": "security_ops",
+     "importance": 1,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Patch, manage secrets and lock down access"
+    }
+   ],
+   "differentiating_skills": [
+    "infrastructure_automation",
+    "computer_networking",
+    "composure_under_pressure"
+   ],
+   "motivations": {
+    "primary": [
+     "problem_solving",
+     "building",
+     "security"
+    ],
+    "secondary": [
+     "mastery",
+     "achievement"
+    ],
+    "why_rewarding": "You make everyone else faster and keep the lights on; fixing an outage and then automating away the cause is deeply satisfying.",
+    "drawn_to": "Students who like Linux, running their own servers, automation and figuring out why systems fail, more than building user-facing features.",
+    "not_for": "People who want to build visible product features, dislike interruptions, or do not want to be on call."
+   },
+   "dims": {
+    "collab": 1,
+    "structure": 0,
+    "mode": 2,
+    "level": 2,
+    "pace": 1,
+    "variability": 1,
+    "audience": -1,
+    "autonomy": 0,
+    "breadth": 1,
+    "horizon": 0,
+    "stability": -1,
+    "competition": -1,
+    "schedule": -1,
+    "location": 1,
+    "physical": -2
+   },
+   "experience": {
+    "stressors": [
+     "Being paged at night or on weekends",
+     "High-pressure outages with customers and executives watching",
+     "Being blamed when infrastructure is the bottleneck"
+    ],
+    "frustrations": [
+     "Repetitive toil that never gets automated",
+     "Product teams treating ops as someone else's problem",
+     "Noisy alerts"
+    ],
+    "burnout_risk": "high",
+    "hours": "40-50; plus on-call weeks with possible night and weekend pages",
+    "work_life": "Remote-friendly, but on-call rotations make some weeks unpredictable; well-run teams limit pages and give time off after bad nights.",
+    "loves": [
+     "Fixing a major outage",
+     "Automating away manual work",
+     "Deep understanding of how everything fits together"
+    ],
+    "dislikes": [
+     "Pager fatigue",
+     "Being invisible when things work",
+     "Fire-fighting instead of building"
+    ]
+   },
+   "pay": {
+    "region": "US",
+    "currency": "USD",
+    "entry": {
+     "low": 80988,
+     "high": null
+    },
+    "mid": {
+     "low": 114014,
+     "high": 132614
+    },
+    "senior": {
+     "low": 131642,
+     "high": 160205
+    },
+    "median": 129000,
+    "median_basis": "Payscale 2025 median for Site Reliability Engineer (SRE) ($129K; average $128,619). Specialty figure, not BLS; BLS has no DevOps/SRE-specific occupation (closest is SOC 15-1252 Software developers, May 2025 median $135,980).",
+    "confidence": "sourced",
+    "source_ids": [
+     "s14",
+     "s15",
+     "s12",
+     "s16",
+     "s27"
+    ],
+    "structure": "Base salary plus bonus and stock at tech companies; some employers pay an on-call stipend.",
+    "variability": "medium",
+    "factors": [
+     "Cloud and Kubernetes depth",
+     "Company size and industry",
+     "Metro area",
+     "On-call load"
+    ],
+    "geography": "Highest in the Bay Area, Seattle and New York; many roles are remote.",
+    "notes": "Entry low = ERI data via EC-Council: entry-level DevOps average $80,988 (2026). Mid = ERI mid-level DevOps average ($114,014) to Built In average DevOps base ($132,614; Built In SRE average base $131,477). Senior = ERI senior DevOps average ($131,642) to Indeed's posting-based SRE average ($160,205). A Glassdoor SRE average of $173,000 was cited second-hand by Coursera and not used."
+   },
+   "outlook": {
+    "demand": "growing",
+    "projection": {
+     "pct": 10,
+     "period": "2025-2035",
+     "basis": "BLS OOH projection for the combined group SOC 15-1252 Software developers + 15-1253 Software quality assurance analysts and testers (not specialty-specific)",
+     "source_id": "s1"
+    },
+    "trends": [
+     "Platform engineering teams building internal developer platforms",
+     "Kubernetes and infrastructure as code are standard",
+     "Cloud cost control (FinOps) is a bigger part of the job",
+     "Running AI workloads on GPUs adds new infrastructure demand"
+    ],
+    "emerging": [
+     "Platform engineering",
+     "AI/ML infrastructure",
+     "FinOps"
+    ],
+    "ai_exposure": "medium",
+    "ai_notes": "AI helps write Terraform, scripts and incident summaries, and AIOps tools group alerts, but production judgment during incidents and responsibility for uptime stay with humans.",
+    "stability": "Strong; every company running software in the cloud needs this work.",
+    "advancement": "Good paths to staff/architect roles and infrastructure leadership; experience is highly portable.",
+    "future_specializations": [
+     "Platform engineering",
+     "AI infrastructure / MLOps",
+     "FinOps engineering"
+    ]
+   },
+   "confidence": 0.7,
+   "missing": [
+    "pay.entry.high",
+    "employers"
+   ],
+   "claims": [
+    {
+     "text": "Google's SRE book caps the aggregate 'ops' work (tickets, on-call, manual tasks) of SREs at 50% so the rest goes to engineering.",
+     "source_id": "s25",
+     "kind": "verified"
+    },
+    {
+     "text": "Google's SRE book describes on-call rotations and limits on time spent on-call.",
+     "source_id": "s26",
+     "kind": "verified"
+    },
+    {
+     "text": "Payscale reports a 2025 average SRE salary of $128,619 (median about $129K).",
+     "source_id": "s14",
+     "kind": "verified"
+    },
+    {
+     "text": "ERI data cited by EC-Council gives 2026 DevOps averages of $80,988 entry, $114,014 mid and $131,642 senior.",
+     "source_id": "s15",
+     "kind": "verified"
+    },
+    {
+     "text": "Built In lists an average DevOps engineer base salary of $132,614.",
+     "source_id": "s12",
+     "kind": "verified"
+    },
+    {
+     "text": "New grads more often reach DevOps/SRE after a first back-end or IT role than straight out of school.",
+     "kind": "common_pattern"
+    }
+   ],
+   "researched_at": "2026-12-06"
+  },
+  {
+   "id": "swe.qa_automation",
+   "name": "Quality assurance and test automation engineering",
+   "parent_field": "swe",
+   "subcategory": "Finding bugs before users do, mostly by writing code that tests code",
+   "status": "established",
+   "summary": "You figure out how software could break and write automated tests that catch those bugs before every release, so other engineers can ship with confidence.",
+   "titles": {
+    "entry": [
+     "QA Engineering Intern",
+     "Software Test Intern",
+     "Junior QA Analyst",
+     "Associate SDET"
+    ],
+    "common": [
+     "QA Engineer",
+     "Software Development Engineer in Test (SDET)",
+     "Test Automation Engineer",
+     "Software QA Analyst"
+    ],
+    "alternative": [
+     "Quality Engineer",
+     "Software Tester",
+     "QA Automation Engineer",
+     "Software Engineer in Test"
+    ]
+   },
+   "industries": [
+    "Tech and SaaS",
+    "Banking and insurance",
+    "Healthcare and medical software",
+    "Gaming",
+    "Automotive and aerospace software",
+    "IT services and consulting"
+   ],
+   "employers": [],
+   "seniority": [
+    {
+     "level": "entry",
+     "title": "QA Analyst / Associate SDET",
+     "years": "0-2"
+    },
+    {
+     "level": "mid",
+     "title": "SDET / QA Automation Engineer",
+     "years": "2-5"
+    },
+    {
+     "level": "senior",
+     "title": "Senior SDET / Lead QA Engineer",
+     "years": "5-8"
+    },
+    {
+     "level": "lead",
+     "title": "QA Manager or Quality Engineering Lead",
+     "years": "8+"
+    }
+   ],
+   "progression": "QA intern or manual tester -> QA Analyst -> SDET / Automation Engineer -> Senior/Lead SDET -> QA Manager or Head of Quality; many SDETs move into general software engineering or DevOps",
+   "related": [
+    "swe.devops_sre",
+    "swe.backend",
+    "swe.embedded"
+   ],
+   "education": {
+    "typical": "Bachelor's in CS, IT or related field; manual QA roles accept a wider range of majors and bootcamp grads, while SDET roles expect real programming skill",
+    "certifications": [
+     "ISTQB Certified Tester Foundation Level (common in QA job postings, optional)"
+    ],
+    "pathways": [
+     "QA or SDET internship",
+     "Game QA tester or manual tester -> automation",
+     "Contribute tests to open-source projects",
+     "Build a Playwright or Selenium test suite for your own web app"
+    ]
+   },
+   "new_grad_access": "high",
+   "work": {
+    "description": "QA and test automation engineers make sure software works before customers see it. Manual QA analysts write test plans and click through new features trying to break them; SDETs (software development engineers in test) write code that does this automatically: test suites in Playwright, Selenium, Cypress or pytest that run on every code change in the CI pipeline. They think about edge cases developers miss: a name with an apostrophe, two users editing at once, a slow network, a leap-year date. They file clear bug reports, track which areas break most and push for testing earlier. In regulated areas like medical, automotive or banking software, they also document testing for compliance. The role is shifting from manual clicking toward engineering, and manual-only QA jobs are shrinking.",
+    "responsibilities": [
+     "Write and maintain automated UI, API and integration tests",
+     "Plan what to test for each new feature, including edge cases",
+     "Run exploratory testing and file clear, reproducible bug reports",
+     "Keep test suites fast and reliable inside the CI/CD pipeline",
+     "Report on release quality and decide with the team whether a release is ready"
+    ],
+    "day_to_day": [
+     "Write a Playwright test that signs up a new user, adds an item to the cart and checks the receipt email",
+     "Investigate a 'flaky' test that fails one run in ten and find the race condition behind it",
+     "Try to break a new date picker with leap years, time zones and pasted text, and log three bugs in Jira",
+     "Write API tests in pytest or Postman that check every error code the endpoint can return",
+     "Sit in sprint planning and ask how the team will test a feature before it is built"
+    ],
+    "weekly": [
+     "Release readiness check before deploy",
+     "Review test failures from the nightly run",
+     "Bug triage with developers and PM",
+     "Add tests for last week's escaped bugs"
+    ],
+    "projects": [
+     "Replace a 2-day manual regression checklist with an automated suite that runs in 20 minutes",
+     "Set up load tests to see how many users the site handles before slowing down",
+     "Build a test-data generator so tests stop sharing (and breaking) the same accounts",
+     "Add accessibility checks to the automated test suite"
+    ],
+    "problems_solved": [
+     "Is this release safe to ship?",
+     "What edge cases did the developers not think about?",
+     "Why do our tests keep failing randomly, and can we trust them?"
+    ],
+    "stakeholders": [
+     "Software developers",
+     "Product managers",
+     "DevOps/release engineers",
+     "Customer support (bug reports)",
+     "Compliance teams in regulated industries"
+    ],
+    "collaboration": "Works alongside developers on a product team, constantly discussing bugs and how to test new features; a lot of independent time writing and debugging tests.",
+    "environment": "Office, hybrid or remote; some QA work is outsourced or offshore, and regulated industries may require on-site testing labs.",
+    "tools": [
+     "Playwright, Selenium or Cypress",
+     "pytest, JUnit or TestNG",
+     "Postman or REST Assured for API testing",
+     "Jira and TestRail",
+     "GitHub Actions or Jenkins",
+     "JMeter or k6 for load testing",
+     "Python, Java or TypeScript",
+     "BrowserStack for device and browser testing"
+    ],
+    "kpis": [
+     "Bugs that escape to production",
+     "Automated test coverage of key flows",
+     "Test suite run time and flakiness rate",
+     "Time from code change to tested build"
+    ],
+    "strategic_vs_exec": "Entry roles are mostly execution: writing tests and running test plans. Seniors design the overall test strategy and quality process for the engineering org.",
+    "entry_vs_senior": "Juniors run test plans, file bugs and automate well-defined cases. Seniors build test frameworks, decide what to automate, and push quality practices across teams."
+   },
+   "skills": [
+    {
+     "id": "test_automation",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Write UI and API test suites in Playwright, Selenium or pytest"
+    },
+    {
+     "id": "attention_to_detail",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Spot the edge case or the tiny mismatch nobody else noticed"
+    },
+    {
+     "id": "software_dev",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Write maintainable test code and tooling"
+    },
+    {
+     "id": "quality_control",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Define pass/fail standards and check every release against them"
+    },
+    {
+     "id": "root_cause",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Narrow a bug down to the exact steps and condition that trigger it"
+    },
+    {
+     "id": "writing",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Write bug reports a developer can reproduce in one try"
+    },
+    {
+     "id": "version_control",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Keep test code in Git next to the product code"
+    },
+    {
+     "id": "critical_thinking",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Think like a user (or attacker) who does unexpected things"
+    },
+    {
+     "id": "infrastructure_automation",
+     "importance": 1,
+     "essential": false,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Run tests inside CI/CD pipelines"
+    }
+   ],
+   "differentiating_skills": [
+    "test_automation",
+    "attention_to_detail",
+    "quality_control"
+   ],
+   "motivations": {
+    "primary": [
+     "problem_solving",
+     "mastery",
+     "security"
+    ],
+    "secondary": [
+     "tangible",
+     "helping"
+    ],
+    "why_rewarding": "You are the person who catches the bug that would have broken checkout for everyone, and you build safety nets that let the whole team move faster.",
+    "drawn_to": "Students who naturally poke at things to see how they break, enjoy careful, methodical work, and want a realistic entry door into software.",
+    "not_for": "People who want to design new features, dislike repetition, or want the highest-paid, most visible engineering roles."
+   },
+   "dims": {
+    "collab": 1,
+    "structure": -1,
+    "mode": 2,
+    "level": 2,
+    "pace": 0,
+    "variability": -1,
+    "audience": -2,
+    "autonomy": -1,
+    "breadth": 0,
+    "horizon": 1,
+    "stability": -1,
+    "competition": -1,
+    "schedule": 0,
+    "location": 1,
+    "physical": -2
+   },
+   "experience": {
+    "stressors": [
+     "Being blamed when a bug reaches production",
+     "Pressure to approve a release on a deadline",
+     "Getting features to test at the last minute"
+    ],
+    "frustrations": [
+     "Flaky tests",
+     "Being seen as less important than developers",
+     "Developers dismissing bug reports"
+    ],
+    "burnout_risk": "medium",
+    "hours": "40-45; spikes before releases",
+    "work_life": "Generally predictable hours and remote-friendly.",
+    "loves": [
+     "Finding the bug nobody else could",
+     "Automating a tedious manual checklist",
+     "Being trusted to say 'this is ready'"
+    ],
+    "dislikes": [
+     "Repetitive manual testing",
+     "Lower status and pay than other SWE roles at some companies",
+     "End-of-sprint crunch"
+    ]
+   },
+   "pay": {
+    "region": "US",
+    "currency": "USD",
+    "entry": {
+     "low": 58000,
+     "high": 100000
+    },
+    "mid": {
+     "low": null,
+     "high": null
+    },
+    "senior": {
+     "low": 87000,
+     "high": 146000
+    },
+    "median": 102610,
+    "median_basis": "BLS OOH median for SOC 15-1253 Software quality assurance analysts and testers, May 2024 ($102,610), from the previous (2024-2034) edition of the OOH page; the current page shows May 2025 data, but a May 2025 QA-specific figure was not re-found in searches.",
+    "confidence": "sourced",
+    "source_ids": [
+     "s1",
+     "s17",
+     "s18"
+    ],
+    "structure": "Mostly base salary; bonus and stock at larger tech companies.",
+    "variability": "low",
+    "factors": [
+     "Automation/coding skill (SDETs earn more than manual testers)",
+     "Industry",
+     "Metro area",
+     "Company size"
+    ],
+    "geography": "Higher in major tech metros; much QA work is remote or outsourced.",
+    "notes": "Entry = Payscale entry-level SDET base range ($58K-$100K, average $77,856, 2026 data). Senior = Payscale lead SDET range ($87K-$146K, average $112,452). Salary.com reports much lower SDET averages (about $48,615 overall), so figures vary widely by source. Mid-level range not found."
+   },
+   "outlook": {
+    "demand": "mixed",
+    "projection": {
+     "pct": 10,
+     "period": "2025-2035",
+     "basis": "BLS OOH projection for the combined group SOC 15-1252 Software developers + 15-1253 Software quality assurance analysts and testers (not specialty-specific)",
+     "source_id": "s1"
+    },
+    "trends": [
+     "Manual-only QA roles shrinking; automation and SDET roles holding up",
+     "Testing shifting earlier into development ('shift left')",
+     "AI tools generating test cases"
+    ],
+    "emerging": [
+     "Testing and evaluating AI features",
+     "Quality engineering embedded in DevOps"
+    ],
+    "ai_exposure": "high",
+    "ai_notes": "AI tools can generate test cases and scripts and maintain selectors, which cuts routine manual and scripted work. Designing what to test, judging risk and testing AI features themselves remain human work.",
+    "stability": "Moderate: manual QA is exposed to automation and outsourcing; SDETs with strong coding skills are more secure.",
+    "advancement": "Path to lead/manager roles in quality, or a common move into general SWE or DevOps.",
+    "future_specializations": [
+     "AI evaluation and testing",
+     "Performance and reliability testing"
+    ]
+   },
+   "confidence": 0.65,
+   "missing": [
+    "pay.mid",
+    "employers"
+   ],
+   "claims": [
+    {
+     "text": "BLS (previous OOH edition): median pay for software QA analysts and testers was $102,610 in May 2024; about 201,700 such jobs existed in 2024.",
+     "source_id": "s1",
+     "kind": "verified"
+    },
+    {
+     "text": "Payscale lists an entry-level SDET average base of about $77,856 with a range of roughly $58K-$100K (2026 data).",
+     "source_id": "s17",
+     "kind": "verified"
+    },
+    {
+     "text": "Payscale lists a lead SDET average of about $112,452 with a range of $87K-$146K.",
+     "source_id": "s18",
+     "kind": "verified"
+    },
+    {
+     "text": "In the 2025 Stack Overflow Developer Survey about 84% of respondents use or plan to use AI tools, 50.6% of professional developers use them daily, and 46% say they do not trust the accuracy of AI output; 66% cite AI answers that are 'almost right, but not quite' as their top frustration.",
+     "source_id": "s22",
+     "kind": "verified"
+    },
+    {
+     "text": "QA/SDET roles are a comparatively open entry door into software, and many SDETs later move into general SWE or DevOps.",
+     "kind": "common_pattern"
+    }
+   ],
+   "researched_at": "2026-12-06"
+  },
+  {
+   "id": "swe.embedded",
+   "name": "Embedded and firmware engineering",
+   "parent_field": "swe",
+   "subcategory": "Software that runs inside physical devices",
+   "status": "established",
+   "summary": "You write the code that runs inside physical things like cars, medical devices, drones, game controllers and smart thermostats, usually in C or C++, where memory is tiny and a bug can mean a device that does not work at all.",
+   "titles": {
+    "entry": [
+     "Embedded Software Intern",
+     "Firmware Engineering Intern",
+     "Embedded Software Engineer I"
+    ],
+    "common": [
+     "Embedded Software Engineer",
+     "Firmware Engineer",
+     "Embedded Systems Engineer"
+    ],
+    "alternative": [
+     "Embedded Developer",
+     "Software Engineer, Firmware",
+     "Real-time Software Engineer",
+     "Device Software Engineer"
+    ]
+   },
+   "industries": [
+    "Automotive and EVs",
+    "Aerospace and defense",
+    "Medical devices",
+    "Consumer electronics",
+    "Semiconductors",
+    "Robotics and industrial automation"
+   ],
+   "employers": [],
+   "seniority": [
+    {
+     "level": "entry",
+     "title": "Embedded Software Engineer I",
+     "years": "0-2"
+    },
+    {
+     "level": "mid",
+     "title": "Embedded Software Engineer II",
+     "years": "2-5"
+    },
+    {
+     "level": "senior",
+     "title": "Senior Firmware Engineer",
+     "years": "5-10"
+    },
+    {
+     "level": "lead",
+     "title": "Principal Embedded Engineer, Embedded Architect or Firmware Manager",
+     "years": "10+"
+    }
+   ],
+   "progression": "Embedded intern -> Embedded Software Engineer I -> II -> Senior -> Principal/Architect or Firmware Manager; adjacent moves into robotics, systems engineering or hardware",
+   "related": [
+    "swe.qa_automation",
+    "swe.mobile",
+    "swe.backend"
+   ],
+   "education": {
+    "typical": "Bachelor's in computer engineering, electrical engineering or computer science with operating-systems, computer-architecture and microcontroller coursework; defense roles often require US citizenship for a security clearance",
+    "certifications": [],
+    "pathways": [
+     "Embedded or firmware internship",
+     "Robotics, rocketry, Formula SAE or satellite student teams",
+     "Arduino, Raspberry Pi or STM32 projects",
+     "Co-op at an automotive, aerospace or medical-device company"
+    ]
+   },
+   "new_grad_access": "medium",
+   "work": {
+    "description": "Embedded engineers write software that runs directly on chips inside devices: the code in a car's brake controller, a pacemaker, a drone's flight controller or a smart lock. They usually write C or C++ for microcontrollers with very little memory, sometimes on a real-time operating system (FreeRTOS, Zephyr) where code must respond within microseconds. They read chip datasheets and schematics, write drivers that talk to sensors over protocols like I2C, SPI and CAN, and debug with oscilloscopes, logic analyzers and JTAG debuggers on a lab bench. Release cycles are slow and careful because updating a device in the field is hard, and in cars, aircraft and medical devices the code must meet safety standards (ISO 26262, DO-178C, IEC 62304) with heavy documentation and testing.",
+    "responsibilities": [
+     "Write firmware and device drivers in C/C++ for microcontrollers and processors",
+     "Bring up new circuit boards with hardware engineers and get sensors and chips talking",
+     "Debug timing, memory and hardware-interaction bugs on the lab bench",
+     "Meet power, memory and real-time constraints",
+     "Write tests and documentation for safety and regulatory standards"
+    ],
+    "day_to_day": [
+     "Write a driver that reads an accelerometer over SPI and check the signals on a logic analyzer",
+     "Step through code with a JTAG debugger to find why the device resets every few hours",
+     "Shave 4 KB off the firmware image so a new feature fits in flash memory",
+     "Meet with the electrical engineer about a pin that behaves differently on the new board revision",
+     "Write unit tests that run on a simulator, plus a hardware-in-the-loop test on the real board"
+    ],
+    "weekly": [
+     "Lab time with prototype hardware",
+     "Design and requirements reviews",
+     "Code reviews, often against a coding standard like MISRA C",
+     "Traceability updates linking requirements to tests (regulated industries)"
+    ],
+    "projects": [
+     "Bring up firmware on a brand-new circuit board",
+     "Build over-the-air update support for a fleet of devices",
+     "Cut power use so a sensor's battery lasts a year instead of three months",
+     "Port firmware to a new chip when the old one is discontinued"
+    ],
+    "problems_solved": [
+     "Why does the device freeze only when it is cold or the battery is low?",
+     "How do we fit this feature into 256 KB of memory and still respond in time?",
+     "How do we prove this code is safe enough for a car or medical device?"
+    ],
+    "stakeholders": [
+     "Electrical and hardware engineers",
+     "Systems engineers",
+     "Test and validation engineers",
+     "Regulatory and quality teams",
+     "Manufacturing"
+    ],
+    "collaboration": "Very close work with hardware engineers on shared prototypes; long stretches of solo debugging at the bench.",
+    "environment": "Mostly on-site or hybrid because you need lab hardware; defense roles are often fully on-site in secure facilities. Teams sit inside larger hardware product organizations.",
+    "tools": [
+     "C and C++",
+     "Microcontrollers (ARM Cortex-M, STM32, ESP32, Nordic)",
+     "FreeRTOS, Zephyr or embedded Linux",
+     "Oscilloscopes and logic analyzers",
+     "JTAG/SWD debuggers (Segger J-Link)",
+     "Git",
+     "Static analysis and MISRA C checkers",
+     "Python for test scripts",
+     "Hardware-in-the-loop test rigs"
+    ],
+    "kpis": [
+     "Defects found in validation vs in the field",
+     "Memory, CPU and power budgets met",
+     "Real-time deadlines met",
+     "Certification and compliance milestones",
+     "Firmware release schedule"
+    ],
+    "strategic_vs_exec": "Mostly execution and deep technical problem solving early on; seniors choose chips, operating systems and architecture with hardware leads.",
+    "entry_vs_senior": "Juniors write drivers and features and fix bugs on existing boards. Seniors architect firmware for new products, pick hardware with the EE team and own safety cases."
+   },
+   "skills": [
+    {
+     "id": "embedded_programming",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Write C/C++ for microcontrollers with tight memory and timing limits"
+    },
+    {
+     "id": "electronics",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Read schematics and datasheets; use oscilloscopes and logic analyzers"
+    },
+    {
+     "id": "software_dev",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Write tested, reviewed production firmware"
+    },
+    {
+     "id": "diagnostics",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Isolate whether a bug is in the code, the board or the timing"
+    },
+    {
+     "id": "attention_to_detail",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Get registers, timing and memory exactly right"
+    },
+    {
+     "id": "data_structures_algorithms",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Pick efficient structures that fit in tiny memory"
+    },
+    {
+     "id": "systems_thinking",
+     "importance": 2,
+     "essential": false,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Understand how hardware, firmware and the physical world interact"
+    },
+    {
+     "id": "version_control",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Manage firmware code and releases in Git"
+    },
+    {
+     "id": "test_automation",
+     "importance": 1,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Write unit and hardware-in-the-loop tests"
+    },
+    {
+     "id": "teamwork",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Debug side by side with hardware engineers"
+    }
+   ],
+   "differentiating_skills": [
+    "embedded_programming",
+    "electronics"
+   ],
+   "motivations": {
+    "primary": [
+     "building",
+     "tangible",
+     "problem_solving"
+    ],
+    "secondary": [
+     "mastery",
+     "security"
+    ],
+    "why_rewarding": "Your code makes physical things move, light up or keep someone alive, and you understand the machine all the way down to the electrical signals.",
+    "drawn_to": "Students on robotics, rocketry or Formula SAE teams, who like low-level C, computer architecture and having hardware on their desk.",
+    "not_for": "People who want fast weekly releases, fully remote work, or high-level web and app development."
+   },
+   "dims": {
+    "collab": 0,
+    "structure": -1,
+    "mode": 2,
+    "level": 1,
+    "pace": -1,
+    "variability": 0,
+    "audience": -2,
+    "autonomy": 0,
+    "breadth": -1,
+    "horizon": -2,
+    "stability": -2,
+    "competition": -1,
+    "schedule": -1,
+    "location": -1,
+    "physical": -1
+   },
+   "experience": {
+    "stressors": [
+     "Bugs that only appear on real hardware and are hard to reproduce",
+     "Hardware delays that squeeze software schedules",
+     "Safety-critical stakes in medical, automotive and aerospace"
+    ],
+    "frustrations": [
+     "Waiting for new board revisions",
+     "Heavy documentation in regulated industries",
+     "Older tools and languages than web developers use"
+    ],
+    "burnout_risk": "medium",
+    "hours": "40-45; crunch before hardware milestones and certification deadlines",
+    "work_life": "Steady hours at established manufacturers; less remote flexibility because of lab work.",
+    "loves": [
+     "Seeing a device you programmed work",
+     "Deep low-level debugging",
+     "Stable, long-lived products"
+    ],
+    "dislikes": [
+     "On-site requirement",
+     "Slow release cycles",
+     "Paperwork for compliance"
+    ]
+   },
+   "pay": {
+    "region": "US",
+    "currency": "USD",
+    "entry": {
+     "low": 62000,
+     "high": 114962
+    },
+    "mid": {
+     "low": null,
+     "high": null
+    },
+    "senior": {
+     "low": null,
+     "high": null
+    },
+    "median": 89783,
+    "median_basis": "Salary.com national median for Embedded Systems Engineer as of April 1, 2025 ($89,783). Specialty data source, not BLS; BLS has no embedded-specific occupation (closest is SOC 15-1252 Software developers, May 2025 median $135,980). Note this title-level median sits below Salary.com's entry-level embedded software engineer range, because Salary.com's figures vary a lot by exact job title.",
+    "confidence": "sourced",
+    "source_ids": [
+     "s19",
+     "s20",
+     "s21",
+     "s29"
+    ],
+    "structure": "Mostly base salary with modest bonus; stock at semiconductor and big tech hardware companies; defense roles may add clearance premiums.",
+    "variability": "low",
+    "factors": [
+     "Industry (semiconductor and big tech hardware pay more than industrial manufacturing)",
+     "Metro area (San Jose highest)",
+     "Security clearance",
+     "Safety-critical experience"
+    ],
+    "geography": "Salary.com lists San Jose, CA as the highest-paying US metro for entry-level embedded software engineers ($134,483).",
+    "notes": "Entry range spans two sources: Payscale entry-level embedded software engineer 10th-90th percentile ($62K-$98K, average $78,846, 2026 data) and Salary.com entry-level embedded software engineer range ($95,199-$114,962, average $106,623, April 2025). The sources disagree substantially. Mid and senior ranges not found. Salary.com's separate 'Embedded Software Engineer I' benchmark is much lower ($80,112 average, April 2025), closer to Payscale; treat the $95K-$115K Salary.com entry band as the high end."
+   },
+   "outlook": {
+    "demand": "stable",
+    "projection": {
+     "pct": 10,
+     "period": "2025-2035",
+     "basis": "BLS OOH projection for the combined group SOC 15-1252 Software developers + 15-1253 Software quality assurance analysts and testers (not specialty-specific)",
+     "source_id": "s1"
+    },
+    "trends": [
+     "More software in cars (software-defined vehicles) and EVs",
+     "Connected IoT devices needing security and over-the-air updates",
+     "Edge AI running models on small chips",
+     "Rust starting to appear in embedded work"
+    ],
+    "emerging": [
+     "Edge AI / TinyML",
+     "Embedded Rust",
+     "Embedded security"
+    ],
+    "ai_exposure": "medium",
+    "ai_notes": "AI tools help draft drivers and tests, but hardware-specific debugging, timing analysis and safety certification limit how much can be automated.",
+    "stability": "Steady demand from long-lived hardware industries; defense and automotive follow their own cycles.",
+    "advancement": "Slower title progression but deep expertise is valued and hard to replace.",
+    "future_specializations": [
+     "Edge AI engineering",
+     "Automotive software (software-defined vehicles)",
+     "Embedded security"
+    ]
+   },
+   "confidence": 0.55,
+   "missing": [
+    "pay.mid",
+    "pay.senior",
+    "employers"
+   ],
+   "claims": [
+    {
+     "text": "Salary.com reports an average entry-level embedded software engineer salary of $106,623 as of April 1, 2025 (range $95,199-$114,962), highest in San Jose at $134,483.",
+     "source_id": "s19",
+     "kind": "verified"
+    },
+    {
+     "text": "Payscale reports an average entry-level embedded software engineer salary of $78,846 (2026), with a 10th-90th percentile range of $62K-$98K.",
+     "source_id": "s20",
+     "kind": "verified"
+    },
+    {
+     "text": "Salary.com reports a national median of $89,783 for embedded systems engineers as of April 1, 2025.",
+     "source_id": "s21",
+     "kind": "verified"
+    },
+    {
+     "text": "New York Fed data (2024) put recent-graduate unemployment at 7.0% for computer science and 7.8% for computer engineering majors, among the highest of 73 majors, though underemployment for these majors is below 20%.",
+     "source_id": "s24",
+     "kind": "verified"
+    },
+    {
+     "text": "Embedded roles are less remote-friendly than other SWE roles because the work needs lab hardware.",
+     "kind": "common_pattern"
+    },
+    {
+     "text": "Salary.com reports an average of $80,112 for Embedded Software Engineer I in the US as of April 1, 2025.",
+     "source_id": "s29",
+     "kind": "verified"
+    }
+   ],
+   "researched_at": "2026-12-06"
+  }
+ ],
+ "clusters": [
+  {
+   "id": "swe.c1",
+   "name": "Which part of the product do you build?",
+   "members": [
+    "swe.frontend",
+    "swe.backend",
+    "swe.full_stack",
+    "swe.mobile"
+   ],
+   "common": "All four write product code in teams with a PM and designer, use Git and code review, and share the same leveling ladder; most students see them as 'software engineering' without knowing they differ.",
+   "differences": [
+    {
+     "id": "swe.frontend",
+     "distinct": "Builds what users see in a web browser; judged on how it looks, feels and performs",
+     "responsibilities": "UI components, accessibility, browser performance",
+     "skills": [
+      "web_frontend",
+      "interaction_design",
+      "accessibility_design"
+     ],
+     "motivations": [
+      "creativity",
+      "tangible"
+     ],
+     "preferences": "More creative (mode toward 0), short horizon, closest to designers"
+    },
+    {
+     "id": "swe.backend",
+     "distinct": "Builds the invisible servers, APIs and databases; judged on correctness, speed and uptime at scale",
+     "responsibilities": "APIs, data models, scaling, on-call",
+     "skills": [
+      "system_design",
+      "sql",
+      "data_structures_algorithms"
+     ],
+     "motivations": [
+      "problem_solving",
+      "mastery"
+     ],
+     "preferences": "Most analytical and behind-the-scenes; longer horizon"
+    },
+    {
+     "id": "swe.full_stack",
+     "distinct": "Builds whole features alone across every layer, usually at a startup",
+     "responsibilities": "End-to-end features, direct user contact, scoping",
+     "skills": [
+      "product_sense",
+      "adaptability",
+      "initiative"
+     ],
+     "motivations": [
+      "entrepreneurship",
+      "variety"
+     ],
+     "preferences": "Generalist, fast-paced, entrepreneurial"
+    },
+    {
+     "id": "swe.mobile",
+     "distinct": "Builds native phone apps under device limits and app-store release cycles",
+     "responsibilities": "iOS/Android features, crashes, offline mode, releases",
+     "skills": [
+      "mobile_development",
+      "interaction_design"
+     ],
+     "motivations": [
+      "tangible",
+      "mastery"
+     ],
+     "preferences": "Specialist on one platform; tangible, visible results"
+    }
+   ],
+   "question_ids": [
+    "swe.q1",
+    "swe.q3",
+    "swe.q4",
+    "swe.q6"
+   ],
+   "fit_patterns": [
+    {
+     "id": "swe.frontend",
+     "pattern": "Picks pixel-perfect screens, smooth interactions and browser performance; enjoys working with designers"
+    },
+    {
+     "id": "swe.backend",
+     "pattern": "Picks scale, data correctness and fixing slow systems; fine with no visible UI"
+    },
+    {
+     "id": "swe.full_stack",
+     "pattern": "Picks owning whole features, startups and shipping many small things fast"
+    },
+    {
+     "id": "swe.mobile",
+     "pattern": "Picks phone apps, offline/low-signal challenges and showing work on a device"
+    }
+   ]
+  },
+  {
+   "id": "swe.c2",
+   "name": "Keeping software working: reliability vs quality vs building",
+   "members": [
+    "swe.devops_sre",
+    "swe.qa_automation",
+    "swe.backend"
+   ],
+   "common": "All three care about software not breaking and use automation, CI pipelines and debugging heavily; students often think of DevOps and QA as 'support' roles without realizing both are engineering jobs.",
+   "differences": [
+    {
+     "id": "swe.devops_sre",
+     "distinct": "Owns the infrastructure and deploy pipeline and responds when production breaks",
+     "responsibilities": "CI/CD, infrastructure as code, monitoring, incidents",
+     "skills": [
+      "infrastructure_automation",
+      "computer_networking",
+      "composure_under_pressure"
+     ],
+     "motivations": [
+      "problem_solving",
+      "security"
+     ],
+     "preferences": "On-call (fixed schedule pole), executional, broad systems knowledge"
+    },
+    {
+     "id": "swe.qa_automation",
+     "distinct": "Finds bugs before release by designing and automating tests",
+     "responsibilities": "Test plans, automated test suites, release readiness",
+     "skills": [
+      "test_automation",
+      "attention_to_detail",
+      "quality_control"
+     ],
+     "motivations": [
+      "problem_solving",
+      "mastery"
+     ],
+     "preferences": "More structured and directed; predictable days"
+    },
+    {
+     "id": "swe.backend",
+     "distinct": "Builds the features and services that the other two keep reliable and tested",
+     "responsibilities": "APIs, data, services",
+     "skills": [
+      "system_design",
+      "sql"
+     ],
+     "motivations": [
+      "building"
+     ],
+     "preferences": "Building new things over safeguarding them"
+    }
+   ],
+   "question_ids": [
+    "swe.q2",
+    "swe.q5"
+   ],
+   "fit_patterns": [
+    {
+     "id": "swe.devops_sre",
+     "pattern": "Wants to be the one who restores the site, automates the environment and adds alerts"
+    },
+    {
+     "id": "swe.qa_automation",
+     "pattern": "Wants to break things on purpose and write the test that would have caught the bug"
+    },
+    {
+     "id": "swe.backend",
+     "pattern": "Wants to rewrite the slow service or query that caused the problem"
+    }
+   ]
+  },
+  {
+   "id": "swe.c3",
+   "name": "Software for devices: apps vs firmware",
+   "members": [
+    "swe.embedded",
+    "swe.mobile"
+   ],
+   "common": "Both build software that runs on a physical device with limited memory and battery, and both ship on slower release cycles than the web; students who 'like hardware' often confuse building phone apps with programming the device itself.",
+   "differences": [
+    {
+     "id": "swe.embedded",
+     "distinct": "Programs the chip inside the device in C/C++, often with no screen at all, debugging with lab equipment",
+     "responsibilities": "Drivers, real-time code, board bring-up, safety standards",
+     "skills": [
+      "embedded_programming",
+      "electronics"
+     ],
+     "motivations": [
+      "tangible",
+      "problem_solving"
+     ],
+     "preferences": "In person, long horizon, stable established employers"
+    },
+    {
+     "id": "swe.mobile",
+     "distinct": "Builds the user-facing app on top of iOS or Android",
+     "responsibilities": "Screens, data sync, app-store releases",
+     "skills": [
+      "mobile_development",
+      "interaction_design"
+     ],
+     "motivations": [
+      "tangible",
+      "creativity"
+     ],
+     "preferences": "Remote-friendly, user-facing results, faster cycles"
+    }
+   ],
+   "question_ids": [
+    "swe.q3",
+    "swe.q6"
+   ],
+   "fit_patterns": [
+    {
+     "id": "swe.embedded",
+     "pattern": "Excited by tiny memory budgets, sensors, motors and oscilloscopes"
+    },
+    {
+     "id": "swe.mobile",
+     "pattern": "Excited by app features, design polish and bad-network user experience"
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "swe.q1",
+   "stage": "refine",
+   "prompt": "Your internship team gives you one free week to build anything that helps the product. Which project do you pick?",
+   "choices": [
+    {
+     "id": "a",
+     "label": "Redesign how the app stores orders so it handles 10x the traffic without slowing down",
+     "effects": {
+      "swe.backend": 3,
+      "swe.devops_sre": 1,
+      "swe.frontend": -1
+     },
+     "dims": {
+      "mode": 1
+     },
+     "motivations": [
+      "problem_solving"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "Rebuild the checkout page so it loads in under a second and works with a screen reader",
+     "effects": {
+      "swe.frontend": 3,
+      "swe.embedded": -1
+     },
+     "dims": {
+      "mode": -1
+     },
+     "motivations": [
+      "creativity"
+     ]
+    },
+    {
+     "id": "c",
+     "label": "Build a small new feature by yourself, from the database table to the button, and demo it Friday",
+     "effects": {
+      "swe.full_stack": 3,
+      "swe.frontend": 1,
+      "swe.qa_automation": -1
+     },
+     "dims": {
+      "breadth": 2
+     },
+     "motivations": [
+      "entrepreneurship"
+     ]
+    },
+    {
+     "id": "d",
+     "label": "Write an automated test suite that catches checkout bugs before every release",
+     "effects": {
+      "swe.qa_automation": 3,
+      "swe.devops_sre": 1,
+      "swe.full_stack": -1
+     },
+     "dims": {
+      "structure": -1
+     },
+     "motivations": [
+      "mastery"
+     ]
+    },
+    {
+     "id": "e",
+     "label": "Get the company's new sensor board reading temperature 100 times a second and sending it over Bluetooth",
+     "effects": {
+      "swe.embedded": 3,
+      "swe.qa_automation": 1,
+      "swe.frontend": -1
+     },
+     "dims": {
+      "physical": 1
+     },
+     "motivations": [
+      "tangible"
+     ]
+    }
+   ],
+   "differentiates": [
+    "swe.backend",
+    "swe.frontend",
+    "swe.full_stack",
+    "swe.qa_automation",
+    "swe.embedded"
+   ],
+   "dimensions": [
+    "mode",
+    "breadth",
+    "physical"
+   ],
+   "follow_up": {
+    "e": [
+     "swe.q6"
+    ]
+   },
+   "why": "Each option is the signature project of a different specialization: scaling data systems, UI performance and accessibility, end-to-end ownership, test automation, firmware."
+  },
+  {
+   "id": "swe.q2",
+   "stage": "refine",
+   "prompt": "The app went down for 20 minutes last night. Your manager says you can own one part of the follow-up. Which do you take?",
+   "choices": [
+    {
+     "id": "a",
+     "label": "Dig through the logs and graphs to find exactly what failed, then add an alert so it is caught in 2 minutes next time",
+     "effects": {
+      "swe.devops_sre": 3,
+      "swe.backend": 1,
+      "swe.frontend": -1
+     },
+     "dims": {
+      "pace": 1
+     },
+     "motivations": [
+      "problem_solving"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "Write the automated test that would have caught the bad change and add it to the release pipeline",
+     "effects": {
+      "swe.qa_automation": 3,
+      "swe.devops_sre": 1
+     },
+     "dims": {
+      "structure": -1
+     },
+     "motivations": [
+      "mastery"
+     ]
+    },
+    {
+     "id": "c",
+     "label": "Rewrite the slow database query and service code that buckled under the load",
+     "effects": {
+      "swe.backend": 3,
+      "swe.full_stack": 1,
+      "swe.mobile": -1
+     },
+     "dims": {
+      "mode": 2
+     },
+     "motivations": [
+      "building"
+     ]
+    },
+    {
+     "id": "d",
+     "label": "Make the app show a helpful message and keep working from saved data instead of a blank screen",
+     "effects": {
+      "swe.mobile": 2,
+      "swe.frontend": 2,
+      "swe.devops_sre": -1
+     },
+     "dims": {
+      "audience": 1
+     },
+     "motivations": [
+      "understanding_people"
+     ]
+    }
+   ],
+   "differentiates": [
+    "swe.devops_sre",
+    "swe.qa_automation",
+    "swe.backend",
+    "swe.mobile",
+    "swe.frontend"
+   ],
+   "dimensions": [
+    "pace",
+    "mode",
+    "audience"
+   ],
+   "follow_up": {
+    "a": [
+     "swe.q5"
+    ],
+    "b": [
+     "swe.q5"
+    ]
+   },
+   "why": "Separates reliability (detect and recover), quality (prevent), back-end (fix the system) and client-side (protect the user experience) responses to the same incident."
+  },
+  {
+   "id": "swe.q3",
+   "stage": "refine",
+   "prompt": "It's Friday. Which result from your week would make you proudest?",
+   "choices": [
+    {
+     "id": "a",
+     "label": "A new feature you can pull up on your phone and show a friend",
+     "effects": {
+      "swe.mobile": 3,
+      "swe.frontend": 1,
+      "swe.devops_sre": -1
+     },
+     "motivations": [
+      "tangible",
+      "recognition"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "A graph showing the service's response time dropped 40% after your change",
+     "effects": {
+      "swe.backend": 2,
+      "swe.devops_sre": 2,
+      "swe.frontend": -1
+     },
+     "dims": {
+      "mode": 2
+     },
+     "motivations": [
+      "data",
+      "mastery"
+     ]
+    },
+    {
+     "id": "c",
+     "label": "A motor spinning or a light blinking on a circuit board because of code you wrote",
+     "effects": {
+      "swe.embedded": 3,
+      "swe.full_stack": -1
+     },
+     "dims": {
+      "physical": 1
+     },
+     "motivations": [
+      "tangible",
+      "building"
+     ]
+    },
+    {
+     "id": "d",
+     "label": "A screen that matches the designer's mockup exactly, with smooth animations",
+     "effects": {
+      "swe.frontend": 3,
+      "swe.mobile": 1,
+      "swe.backend": -1
+     },
+     "dims": {
+      "mode": -1
+     },
+     "motivations": [
+      "creativity"
+     ]
+    },
+    {
+     "id": "e",
+     "label": "Five small fixes and features shipped across the whole product, each one asked for by a customer",
+     "effects": {
+      "swe.full_stack": 3,
+      "swe.devops_sre": -1
+     },
+     "dims": {
+      "variability": 1
+     },
+     "motivations": [
+      "variety",
+      "helping"
+     ]
+    }
+   ],
+   "differentiates": [
+    "swe.mobile",
+    "swe.backend",
+    "swe.devops_sre",
+    "swe.embedded",
+    "swe.frontend",
+    "swe.full_stack"
+   ],
+   "dimensions": [
+    "mode",
+    "physical",
+    "variability"
+   ],
+   "why": "What counts as a win differs: a demo-able app, a measurable performance gain, a working device, visual polish, or many shipped customer requests."
+  },
+  {
+   "id": "swe.q4",
+   "stage": "refine",
+   "prompt": "You get four job offers with the same pay. Which team do you join?",
+   "choices": [
+    {
+     "id": "a",
+     "label": "A 12-person startup where you ship to customers every day and do a bit of everything",
+     "effects": {
+      "swe.full_stack": 3,
+      "swe.frontend": 1,
+      "swe.embedded": -1,
+      "swe.qa_automation": -1
+     },
+     "dims": {
+      "stability": 2,
+      "pace": 2
+     },
+     "motivations": [
+      "entrepreneurship",
+      "variety"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "A large tech company team that owns one critical service used by 100 million people",
+     "effects": {
+      "swe.backend": 2,
+      "swe.devops_sre": 2,
+      "swe.full_stack": -1
+     },
+     "dims": {
+      "breadth": -1,
+      "stability": -1
+     },
+     "motivations": [
+      "mastery",
+      "status"
+     ]
+    },
+    {
+     "id": "c",
+     "label": "A car or medical-device company where code ships once a year and must never fail",
+     "effects": {
+      "swe.embedded": 3,
+      "swe.qa_automation": 1,
+      "swe.full_stack": -2
+     },
+     "dims": {
+      "stability": -2,
+      "horizon": -2
+     },
+     "motivations": [
+      "security",
+      "social_impact"
+     ]
+    },
+    {
+     "id": "d",
+     "label": "A company whose main product is a phone app with millions of downloads",
+     "effects": {
+      "swe.mobile": 3,
+      "swe.frontend": 1
+     },
+     "dims": {
+      "audience": 1
+     },
+     "motivations": [
+      "tangible",
+      "recognition"
+     ]
+    }
+   ],
+   "differentiates": [
+    "swe.full_stack",
+    "swe.backend",
+    "swe.devops_sre",
+    "swe.embedded",
+    "swe.mobile"
+   ],
+   "dimensions": [
+    "stability",
+    "pace",
+    "horizon",
+    "breadth"
+   ],
+   "why": "Employer type is tightly linked to specialization: startups to full-stack, large-scale tech to back-end/SRE, regulated hardware to embedded, consumer apps to mobile."
+  },
+  {
+   "id": "swe.q5",
+   "stage": "refine",
+   "prompt": "A teammate's new feature 'works on my machine' but fails for others. You have one afternoon. What do you do?",
+   "choices": [
+    {
+     "id": "a",
+     "label": "Try to break it on purpose: weird inputs, slow network, two users at once, and write up exactly what fails",
+     "effects": {
+      "swe.qa_automation": 3,
+      "swe.embedded": 1,
+      "swe.full_stack": -1
+     },
+     "dims": {
+      "structure": -1
+     },
+     "motivations": [
+      "problem_solving"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "Package the app in a container so everyone runs the exact same setup and 'my machine' stops being an excuse",
+     "effects": {
+      "swe.devops_sre": 3,
+      "swe.backend": 1,
+      "swe.frontend": -1
+     },
+     "dims": {
+      "level": 1
+     },
+     "motivations": [
+      "building"
+     ]
+    },
+    {
+     "id": "c",
+     "label": "Sit with them, fix it together and get it shipped today",
+     "effects": {
+      "swe.full_stack": 3,
+      "swe.backend": 1,
+      "swe.qa_automation": -1
+     },
+     "dims": {
+      "collab": 1,
+      "pace": 1
+     },
+     "motivations": [
+      "people",
+      "achievement"
+     ]
+    },
+    {
+     "id": "d",
+     "label": "Check how it behaves on five browsers, phone sizes and old devices",
+     "effects": {
+      "swe.frontend": 2,
+      "swe.mobile": 2,
+      "swe.embedded": -1
+     },
+     "dims": {
+      "audience": 1
+     },
+     "motivations": [
+      "understanding_people"
+     ]
+    }
+   ],
+   "differentiates": [
+    "swe.qa_automation",
+    "swe.devops_sre",
+    "swe.full_stack",
+    "swe.frontend",
+    "swe.mobile"
+   ],
+   "dimensions": [
+    "structure",
+    "collab",
+    "pace"
+   ],
+   "why": "The instinctive response to an environment bug signals tester, platform/DevOps, ship-it generalist, or client-side engineer."
+  },
+  {
+   "id": "swe.q6",
+   "stage": "refine",
+   "prompt": "Which limit sounds most fun to engineer around?",
+   "choices": [
+    {
+     "id": "a",
+     "label": "Only 256 KB of memory, and the battery must last a full year",
+     "effects": {
+      "swe.embedded": 3,
+      "swe.mobile": 1,
+      "swe.frontend": -1
+     },
+     "dims": {
+      "horizon": -1
+     },
+     "motivations": [
+      "mastery"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "50,000 payments per second, and not a single one can be lost or doubled",
+     "effects": {
+      "swe.backend": 3,
+      "swe.devops_sre": 1,
+      "swe.mobile": -1
+     },
+     "dims": {
+      "mode": 2
+     },
+     "motivations": [
+      "problem_solving"
+     ]
+    },
+    {
+     "id": "c",
+     "label": "Users on old Android phones with spotty signal in a subway",
+     "effects": {
+      "swe.mobile": 3,
+      "swe.frontend": 1,
+      "swe.embedded": -1
+     },
+     "dims": {
+      "audience": 1
+     },
+     "motivations": [
+      "helping"
+     ]
+    },
+    {
+     "id": "d",
+     "label": "An interaction the designer wants to feel instant on every screen size",
+     "effects": {
+      "swe.frontend": 3,
+      "swe.mobile": 1,
+      "swe.backend": -1
+     },
+     "dims": {
+      "mode": -1
+     },
+     "motivations": [
+      "creativity"
+     ]
+    },
+    {
+     "id": "e",
+     "label": "The cloud bill has to drop 30% without anything getting slower",
+     "effects": {
+      "swe.devops_sre": 3,
+      "swe.backend": 1,
+      "swe.frontend": -1
+     },
+     "dims": {
+      "breadth": 1
+     },
+     "motivations": [
+      "achievement"
+     ]
+    }
+   ],
+   "differentiates": [
+    "swe.embedded",
+    "swe.backend",
+    "swe.mobile",
+    "swe.frontend",
+    "swe.devops_sre"
+   ],
+   "dimensions": [
+    "horizon",
+    "mode",
+    "audience"
+   ],
+   "why": "Each specialization is defined by a different constraint: hardware limits, correctness at scale, device and network conditions, perceived speed and polish, infrastructure cost."
+  }
+ ],
+ "new_skills": [
+  {
+   "id": "data_structures_algorithms",
+   "name": "Data structures and algorithms",
+   "category": "technical",
+   "definition": "Choosing and implementing arrays, hash maps, trees, graphs and algorithms with an understanding of time and memory cost (Big-O); the core of software engineering interviews"
+  },
+  {
+   "id": "version_control",
+   "name": "Version control (Git)",
+   "category": "technical",
+   "definition": "Tracking code changes with Git: branching, committing, merging, resolving conflicts and working through pull requests and code review"
+  },
+  {
+   "id": "system_design",
+   "name": "Software system design",
+   "category": "technical",
+   "definition": "Designing how services, APIs, databases, caches and queues fit together so a software system stays correct, fast and available as usage grows"
+  },
+  {
+   "id": "test_automation",
+   "name": "Test automation",
+   "category": "technical",
+   "definition": "Writing code that automatically tests software (unit, API, UI and end-to-end tests with tools like pytest, Playwright or Selenium) and running it in CI"
+  },
+  {
+   "id": "mobile_development",
+   "name": "Mobile app development",
+   "category": "technical",
+   "definition": "Building iOS or Android apps with Swift/SwiftUI, Kotlin/Jetpack Compose or cross-platform frameworks, including app-store release"
+  },
+  {
+   "id": "embedded_programming",
+   "name": "Embedded programming",
+   "category": "technical",
+   "definition": "Writing C/C++ firmware and drivers for microcontrollers under tight memory, power and real-time limits, often on an RTOS"
+  },
+  {
+   "id": "accessibility_design",
+   "name": "Accessible design",
+   "category": "technical",
+   "definition": "Designing products people with disabilities can use: WCAG contrast and sizing, keyboard and screen-reader behavior, captions"
+  },
+  {
+   "id": "infrastructure_automation",
+   "name": "Infrastructure automation (CI/CD and IaC)",
+   "category": "technical",
+   "definition": "Automating builds, tests, deployments and cloud infrastructure with CI/CD pipelines, infrastructure as code (Terraform) and containers (Docker, Kubernetes)"
+  }
+ ],
+ "sources": [
+  {
+   "id": "s1",
+   "title": "Software Developers, Quality Assurance Analysts, and Testers (Occupational Outlook Handbook)",
+   "publisher": "U.S. Bureau of Labor Statistics",
+   "url": "https://www.bls.gov/ooh/computer-and-information-technology/software-developers.htm",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "government"
+  },
+  {
+   "id": "s2",
+   "title": "Web Developers and Digital Designers (Occupational Outlook Handbook)",
+   "publisher": "U.S. Bureau of Labor Statistics",
+   "url": "https://www.bls.gov/ooh/computer-and-information-technology/web-developers.htm",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "government"
+  },
+  {
+   "id": "s4",
+   "title": "US Software Engineer Salary: Base Pay, Total Compensation and the Big Tech Gap",
+   "publisher": "Blind",
+   "url": "https://www.teamblind.com/news/us-software-engineer-salary-base-pay-total-compensation-and-the-big-tech-gap",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "US",
+   "type": "publication"
+  },
+  {
+   "id": "s5",
+   "title": "Back End Developer salary in US",
+   "publisher": "Built In",
+   "url": "https://builtin.com/salaries/us/back-end-developer",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s6",
+   "title": "Average Back End Developer/Engineer Salary",
+   "publisher": "Payscale",
+   "url": "https://www.payscale.com/research/US/Job=Back_End_Developer/_Engineer/Salary",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s7",
+   "title": "Front End Developer salary in US",
+   "publisher": "Built In",
+   "url": "https://builtin.com/salaries/engineering/front-end-developer",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s8",
+   "title": "Front End Developer salary in US",
+   "publisher": "Built In",
+   "url": "https://builtin.com/salaries/us/front-end-developer",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s9",
+   "title": "Full Stack Developer salary in US",
+   "publisher": "Built In",
+   "url": "https://builtin.com/salaries/us/full-stack-developer",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s10",
+   "title": "iOS Developer salary in US",
+   "publisher": "Built In",
+   "url": "https://builtin.com/salaries/engineering/ios-developer",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s11",
+   "title": "iOS Developer salary in San Francisco, CA",
+   "publisher": "Built In",
+   "url": "https://builtin.com/salaries/us/san-francisco-ca/ios-developer",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s12",
+   "title": "DevOps Engineer salary in US",
+   "publisher": "Built In",
+   "url": "https://builtin.com/salaries/us/devops-engineer",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s13",
+   "title": "Site Reliability Engineer salary (Coursera article)",
+   "publisher": "Coursera",
+   "url": "https://www.coursera.org/articles/site-reliability-engineer-salary",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "US",
+   "type": "publication"
+  },
+  {
+   "id": "s14",
+   "title": "Average Site Reliability Engineer (SRE) Salary",
+   "publisher": "Payscale",
+   "url": "https://www.payscale.com/research/US/Job=Site_Reliability_Engineer_(SRE)/Salary",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s15",
+   "title": "DevOps Engineer Salary 2026",
+   "publisher": "EC-Council (citing ERI data)",
+   "url": "https://www.eccouncil.org/cybersecurity-exchange/devsecops/devops-engineer-salary/",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "publication"
+  },
+  {
+   "id": "s16",
+   "title": "Site Reliability Engineer salary and career",
+   "publisher": "Indeed",
+   "url": "https://www.indeed.com/career/site-reliability-engineer",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s17",
+   "title": "Average Entry-Level Software Development Engineer, Test (SDET) Salary",
+   "publisher": "Payscale",
+   "url": "https://www.payscale.com/research/US/Job=Software_Development_Engineer%2C_Test_(SDET)/Salary/f67f874f/Entry-Level",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s18",
+   "title": "Average Lead Software Development Engineer, Test (SDET) Salary",
+   "publisher": "Payscale",
+   "url": "https://payscale.com/research/US/Job=Lead_Software_Development_Engineer%2C_Test_(SDET)/Salary",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s19",
+   "title": "How Much Does an Entry Level Embedded Software Engineer Make?",
+   "publisher": "Salary.com",
+   "url": "https://salary.com/research/salary/position/entry-level-embedded-software-engineer-salary",
+   "accessed": "2026-12-06",
+   "published": "2025-04",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s20",
+   "title": "Average Entry-Level Embedded Software Engineer Salary",
+   "publisher": "Payscale",
+   "url": "https://www.payscale.com/research/US/Job=Embedded_Software_Engineer/Salary/f4c5945a/Entry-Level",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s21",
+   "title": "How much does an Embedded Systems Engineer make?",
+   "publisher": "Salary.com",
+   "url": "https://salary.com/research/salary/posting/embedded-systems-engineer-salary",
+   "accessed": "2026-12-06",
+   "published": "2025-04",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s22",
+   "title": "Stack Overflow Developer Survey 2025: AI",
+   "publisher": "Stack Overflow",
+   "url": "https://survey.stackoverflow.co/2025/ai",
+   "accessed": "2026-12-06",
+   "published": "2025-07",
+   "scope": "US",
+   "type": "industry_research"
+  },
+  {
+   "id": "s23",
+   "title": "Developers remain willing but reluctant to use AI: the 2025 Developer Survey results are here",
+   "publisher": "Stack Overflow Blog",
+   "url": "https://stackoverflow.blog/2025/07/29/developers-remain-willing-but-reluctant-to-use-ai-the-2025-developer-survey-results-are-here",
+   "accessed": "2026-12-06",
+   "published": "2025-07",
+   "scope": "US",
+   "type": "industry_research"
+  },
+  {
+   "id": "s24",
+   "title": "US's computer science grads face 5th-highest unemployment rate (reporting New York Fed data)",
+   "publisher": "VnExpress International",
+   "url": "https://e.vnexpress.net/news/tech/tech-news/us-s-computer-science-grads-face-5th-highest-unemployment-rate-5048578.html",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "publication"
+  },
+  {
+   "id": "s25",
+   "title": "Site Reliability Engineering, Chapter 5: Eliminating Toil",
+   "publisher": "Google (sre.google)",
+   "url": "https://sre.google/sre-book/eliminating-toil/",
+   "accessed": "2026-12-06",
+   "published": "2016",
+   "scope": "US",
+   "type": "publication"
+  },
+  {
+   "id": "s26",
+   "title": "Site Reliability Engineering, Chapter 11: Being On-Call",
+   "publisher": "Google (sre.google)",
+   "url": "https://sre.google/sre-book/being-on-call/",
+   "accessed": "2026-12-06",
+   "published": "2016",
+   "scope": "US",
+   "type": "publication"
+  },
+  {
+   "id": "s27",
+   "title": "Site Reliability Engineer salary in US",
+   "publisher": "Built In",
+   "url": "https://builtin.com/salaries/us/site-reliability-engineer",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s28",
+   "title": "The Labor Market for Recent College Graduates",
+   "publisher": "Federal Reserve Bank of New York",
+   "url": "https://www.newyorkfed.org/research/college-labor-market",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "government"
+  },
+  {
+   "id": "s29",
+   "title": "Embedded Software Engineer I Salary in the United States",
+   "publisher": "Salary.com",
+   "url": "https://salary.com/research/salary/benchmark/embedded-software-engineer-i-salary",
+   "accessed": "2026-12-06",
+   "published": "2025-04",
+   "scope": "US",
+   "type": "salary_database"
+  }
+ ]
+}
