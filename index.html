@@ -377,7 +377,7 @@ body{line-height:1.55}
 a.door{text-decoration:none}
 .stq{max-width:760px;width:100%;margin:0 auto;padding-bottom:60px}
 .stq-back{align-self:flex-start;padding-left:0}
-.stq-h{text-align:left;margin:10px 0 clamp(36px,6vw,60px);max-width:none}
+.stq .stq-h{text-align:left;margin:clamp(44px,9vw,72px) 0 clamp(36px,6vw,60px)!important;max-width:none}
 .stq-g{display:grid;grid-template-columns:1fr 1fr;gap:16px;width:100%}
 .stq-c{display:flex;flex-direction:column;gap:12px;padding:0;border:0;background:none;text-align:left;cursor:pointer;font:inherit;color:var(--ink)}
 .stq-c img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;border-radius:6px;border:1.5px solid var(--line);transition:transform .15s}
@@ -3787,12 +3787,13 @@ function ring(val,label){const r=90,c=2*Math.PI*r,off=c*(1-val/100);
     <div class="num"><b>${val}<small>%</small></b><span>${label}</span></div></div>`}
 function topbar(right){const p=S.profile,me=p&&p.done;
   const bk=!/data-act="(qback|spback)"/.test(right||"")&&!["home",""].includes(route())?`<button class="circ tb-back" data-act="navback" aria-label="Back">←</button>`:"";
-  return `<header class="top"><span class="tb-l">${bk}${WORD}</span>${right!=null?right:me?`<a class="circ" href="#me" aria-label="Your dashboard">${p.avatar?`<img src="${esc(p.avatar)}" alt="">`:esc((p.first||"?").charAt(0).toUpperCase())}</a>`:AUTH.user?`<a class="chipc" href="#setup">Profile</a>`:`<a class="chipc" href="#join">Log in</a>`}</header>`}
+  return `<header class="top"><span class="tb-l">${bk}${WORD}</span>${right!=null?right:me?`<a class="circ" href="${location.hash==="#me"?"#setup":"#me"}" aria-label="${location.hash==="#me"?"Your profile":"Your dashboard"}">${p.avatar?`<img src="${esc(p.avatar)}" alt="">`:esc((p.first||"?").charAt(0).toUpperCase())}</a>`:AUTH.user?`<a class="chipc" href="#setup">Profile</a>`:`<a class="chipc" href="#join">Log in</a>`}</header>`}
 const TAB_I={me:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 1.8" stroke-linecap="round"/></svg>`,steps:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M5 7h14M5 12h10M5 17h6"/></svg>`,setup:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1.2-3.6 4-5 7-5s5.8 1.4 7 5" stroke-linecap="round"/></svg>`};
 function tabs(cur){const pl=S.answers.arch&&planFor(archR0()),n=pl?pl.all.length-pl.done:0;return `<nav class="tabs" aria-label="Main"><div class="in">${[["me","Dashboard"],["setup","Profile"]].map(([r,l])=>`<a href="#${r}" class="${cur===r?"on":""}">${TAB_I[r]}${l}${r==="steps"&&n?`<b class="badge">${n}</b>`:""}</a>`).join("")}</div></nav>`}
 /* in-app back: remembers the pages visited in this session */
 const NAV={stack:[],cur:location.hash,skip:false};addEventListener("hashchange",()=>{if(NAV.skip)NAV.skip=false;else if(NAV.cur!==location.hash)NAV.stack.push(NAV.cur||"#home");NAV.cur=location.hash;if(NAV.stack.length>50)NAV.stack.shift()});
-const shell=(inner,opt)=>{opt=opt||{};const t=opt.tabs&&S.results.arch;return `${amb}<div class="app${t?" has-tabs":""}">${opt.bare?"":topbar(opt.top)}${inner}${t?tabs(opt.tabs):""}</div>`};
+const shell=(inner,opt)=>{opt=opt||{};const t=false; // bottom tab bar removed: the avatar top right opens the profile
+return `${amb}<div class="app${t?" has-tabs":""}">${opt.bare?"":topbar(opt.top)}${inner}${t?tabs(opt.tabs):""}</div>`};
 const ICON_OK=`<i class="ok">✓</i>`,ICON_NO=`<i class="no">!</i>`;
 
 function vHome(){const ra=S.results.arch,rc=S.results.career;
