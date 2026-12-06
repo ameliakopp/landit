@@ -83,6 +83,7 @@ test("catches confidence the evidence does not support", () => {
 
 test("flags motivations that contradict the profile's own work style", () => {
   const D = fresh(); const { p } = prof(D, "ai.ai_training_data");
+  p.motivations.primary = ["autonomy", "curiosity"]; p.dims.autonomy = -1; // wants autonomy, but closely directed work
   const r = validateTaxonomy(D);
   assert.ok(r.warnings.some(w => w.startsWith("[motivation]") && w.includes(p.id)));
 });

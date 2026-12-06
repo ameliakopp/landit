@@ -16,8 +16,8 @@ Status ladder: discovered → researched (file exists) → structured (passes sc
 | data | Data analytics | validated, integrated | 9 | 4 / 5 / 0 | 42 | 0.54 | 8 |
 | consult | Consulting | validated, integrated | 8 | 7 / 1 / 0 | 33 | 0.58 | 6 |
 | finance | Investment banking & finance | validated, integrated | 8 | 6 / 2 / 0 | 32 | 0.57 | 6 |
-| swe | Software engineering | validated, integrated | 9 | 9 / 0 / 0 | 51 | 0.62 | 9 |
-| events | Event & experiential marketing | validated, integrated | 7 | 3 / 4 / 0 | 26 | 0.59 | 6 |
+| swe | Software engineering | validated, integrated | 9 | 9 / 0 / 0 | 52 | 0.62 | 9 |
+| events | Event & experiential marketing | validated, integrated | 7 | 3 / 4 / 0 | 29 | 0.59 | 6 |
 | comms | Communications & PR | validated, integrated | 6 | 3 / 3 / 0 | 41 | 0.58 | 6 |
 | journal | Editorial & journalism | validated, integrated | 7 | 7 / 0 / 0 | 38 | 0.60 | 6 |
 | people | People & HR | validated, integrated | 6 | 6 / 0 / 0 | 27 | 0.66 | 5 |
@@ -30,10 +30,10 @@ Status ladder: discovered → researched (file exists) → structured (passes sc
 | vc | Venture capital & startups | validated, integrated | 6 | 5 / 1 / 0 | 30 | 0.49 | 5 |
 | policy | Public policy research | validated, integrated | 6 | 3 / 2 / 1 | 45 | 0.58 | 9 |
 | visual | Graphic & visual design | validated, integrated | 7 | 7 / 0 / 0 | 32 | 0.64 | 6 |
-| recruit | Recruiting & talent | validated, integrated | 8 | 7 / 1 / 0 | 44 | 0.63 | 6 |
+| recruit | Recruiting & talent | validated, integrated | 8 | 7 / 1 / 0 | 45 | 0.63 | 6 |
 | creator | Creator & influencer marketing | validated, integrated | 6 | 4 / 2 / 0 | 34 | 0.54 | 6 |
 | accounting | Accounting & audit | validated, integrated | 7 | 6 / 1 / 0 | 19 | 0.64 | 6 |
-| supply | Supply chain & logistics | validated, integrated | 7 | 5 / 2 / 0 | 44 | 0.62 | 6 |
+| supply | Supply chain & logistics | validated, integrated | 7 | 6 / 1 / 0 | 49 | 0.62 | 6 |
 | health | Healthcare & public health | validated, integrated | 7 | 5 / 2 / 0 | 49 | 0.63 | 7 |
 | edu | Education & learning design | validated, integrated | 8 | 8 / 0 / 0 | 36 | 0.63 | 8 |
 | legal | Law & legal | validated, integrated | 9 | 8 / 1 / 0 | 47 | 0.67 | 9 |
@@ -58,7 +58,7 @@ Status ladder: discovered → researched (file exists) → structured (passes sc
 | teaching | Teaching | validated, integrated | 7 | 6 / 1 / 0 | 19 | 0.71 | 6 |
 | realestate | Real estate | validated, integrated | 7 | 6 / 1 / 0 | 33 | 0.64 | 6 |
 | arch | Architecture & interior design | validated, integrated | 7 | 5 / 2 / 0 | 35 | 0.54 | 6 |
-| cyber | Cybersecurity | validated, integrated | 7 | 5 / 2 / 0 | 38 | 0.58 | 6 |
+| cyber | Cybersecurity | validated, integrated | 7 | 5 / 2 / 0 | 39 | 0.58 | 6 |
 | labsci | Lab science & biotech | validated, integrated | 9 | 8 / 1 / 0 | 46 | 0.61 | 8 |
 | socwork | Social work & counseling | validated, integrated | 9 | 6 / 3 / 0 | 39 | 0.61 | 8 |
 | fundraise | Nonprofit fundraising | validated, integrated | 7 | 4 / 3 / 0 | 31 | 0.61 | 6 |
@@ -90,15 +90,6 @@ Totals: 77 app fields; 77 research files; 539 specialization profiles; 503 quest
 
 ## Warnings
 
-- taxonomy [motivation] ai.ai_training_data: primary motivation "autonomy" draws people who want autonomy, but the work is closely directed (autonomy=-1)
-- taxonomy [broad] civileng.environmental "Environmental engineering" is named like its whole function ("Civil & environmental engineering") and shares titles with 1 sibling specialization: a category, not a job?
-- taxonomy [pay] cyber.application_security: entry pay range sits above the mid range (mixed bases, e.g. total comp vs base?)
-- taxonomy [thin] events.venue_events: thin research (1 sourced claims)
-- taxonomy [pay] hosp.revenue_management: entry pay range sits above the mid range (mixed bases, e.g. total comp vs base?)
-- taxonomy [broad] medicine.physician "Physician (MD or DO)" is named like its whole function ("Physicians & physician assistants") and shares titles with 1 sibling specialization: a category, not a job?
-- taxonomy [thin] recruit.high_volume: thin research (1 sourced claims)
-- taxonomy [thin] supply.retail_buying: thin research (1 sourced claims)
-- taxonomy [pay] swe.backend: entry pay range sits above the mid range (mixed bases, e.g. total comp vs base?)
 - taxonomy [missing] coverage gap: "Business systems analyst" (biz.consulting) has no specialization yet (IT business / systems analysts (requirements, process maps, system configuration inside a company) are only partly covered by consult.technology and pm.product_ops.)
 - taxonomy [missing] coverage gap: "Illustrator" (design.graphic) has no specialization yet (Illustration as its own career (editorial, book, freelance) is not researched; graphic design profiles mention it only as a skill.)
 - taxonomy [missing] coverage gap: "Landscape architect" (design.architecture) has no specialization yet (Licensed landscape architecture (parks, campuses, site design) is not researched.)
@@ -117,4 +108,3 @@ Totals: 77 app fields; 77 research files; 539 specialization profiles; 503 quest
 - taxonomy [missing] coverage gap: "Massage therapist" (hosp.beauty) has no specialization yet (Massage therapy is not researched.)
 - taxonomy [missing] coverage gap: "Athlete agent" (media.talent) has no specialization yet (Sports agents are not researched separately; creator.talent_management and sports.athlete_marketing are the nearest.)
 - taxonomy [missing] coverage gap: "Mortgage loan officer" (fin.banking) has no specialization yet (Consumer and mortgage lending (loan officers at banks, credit unions and mortgage lenders) is not its own profile; bank profiles cover commercial lending.)
-- taxonomy [skills] firstresp.fire_prevention: shares none of its core skills with the other 2 safety.fire specializations (wrong function, or skills mis-tagged?)

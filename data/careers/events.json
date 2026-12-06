@@ -1870,7 +1870,9 @@
     "median_basis": "BLS OOH, May 2024 median for SOC 11-9072 Entertainment and recreation managers, except gambling (broader occupation; includes many manager types, not only venue event managers, and is above typical coordinator pay)",
     "confidence": "estimated",
     "source_ids": [
-     "s3"
+     "s3",
+     "s15",
+     "s16"
     ],
     "structure": "Salary for managers; hourly for many coordinators and event staff; overtime possible for hourly roles",
     "variability": "low",
@@ -1880,11 +1882,16 @@
      "Venue management company vs city-owned building"
     ],
     "geography": "Big-market arenas and convention centers pay more.",
-    "notes": "Only the broader BLS median for entertainment and recreation managers ($77,180, May 2024) was found; coordinator- and manager-level venue event pay ranges were not found within the search budget."
+    "notes": "Median is the broader BLS figure for entertainment and recreation managers ($77,180, May 2024), which is above typical coordinator pay. Coordinator-level anchors disagree: ZipRecruiter's arena coordinator average is $57,869 (June 2026), Salary.com's all-event-coordinator average is $63,588 (25th-75th $56,964-$69,989, Jan 2026), and Payscale's event coordinator average is about $49,000. Because none is venue-specific and they disagree by about $15,000, no entry range is set. These salary-site figures were read from search-result text on 2026-12-06; the pages could not be opened from the build environment."
    },
    "outlook": {
     "demand": "stable",
-    "projection": null,
+    "projection": {
+     "pct": 6,
+     "period": "2025-2035",
+     "basis": "BLS SOC 11-9072 Entertainment and recreation managers, except gambling (broader occupation; not specific to venue event managers)",
+     "source_id": "s3"
+    },
     "trends": [
      "New arenas and multi-use venues being built",
      "Venue management consolidated in large companies",
@@ -1906,8 +1913,7 @@
    "missing": [
     "pay.entry",
     "pay.mid",
-    "pay.senior",
-    "outlook.projection"
+    "pay.senior"
    ],
    "claims": [
     {
@@ -1926,6 +1932,26 @@
     {
      "text": "Coordinator pay is likely well below the 11-9072 median because that occupation is mostly managers.",
      "kind": "inference"
+    },
+    {
+     "text": "O*NET's core tasks for entertainment and recreation managers include planning programs or schedules of events, assigning tasks and work hours to staff, hiring and training event staff, calculating department expenses and revenue, and resolving customer complaints.",
+     "source_id": "s14",
+     "kind": "verified"
+    },
+    {
+     "text": "BLS projects employment of entertainment and recreation managers to grow 6% from 2025 to 2035 (faster than average), with about 5,100 openings a year on a base of about 43,900 jobs.",
+     "source_id": "s3",
+     "kind": "verified"
+    },
+    {
+     "text": "Salary.com reports a national average of $63,588 for event coordinators (25th-75th percentile $56,964-$69,989, January 2026); this is all event coordinators, not venue-only, and Payscale's event coordinator average is much lower (about $49,000).",
+     "source_id": "s15",
+     "kind": "verified"
+    },
+    {
+     "text": "ZipRecruiter reports an average of $57,869 a year for arena coordinators in the US (June 2026).",
+     "source_id": "s16",
+     "kind": "verified"
     }
    ],
    "researched_at": "2026-12-06"
@@ -3675,6 +3701,36 @@
    "published": "2025",
    "scope": "US",
    "type": "industry_research"
+  },
+  {
+   "id": "s14",
+   "accessed": "2026-12-06",
+   "scope": "US",
+   "title": "O*NET 31.0 Database: task statements (task_statements.csv in db_31_0_csv.zip)",
+   "publisher": "National Center for O*NET Development, for the U.S. Department of Labor",
+   "url": "https://www.onetcenter.org/database.html",
+   "published": "2026-08",
+   "type": "government"
+  },
+  {
+   "id": "s15",
+   "accessed": "2026-12-06",
+   "scope": "US",
+   "title": "Event Coordinator Salary in the United States",
+   "publisher": "Salary.com",
+   "url": "https://www.salary.com/research/salary/listing/event-coordinator-salary",
+   "published": "2026-01",
+   "type": "salary_database"
+  },
+  {
+   "id": "s16",
+   "accessed": "2026-12-06",
+   "scope": "US",
+   "title": "Arena Coordinator salary and jobs",
+   "publisher": "ZipRecruiter",
+   "url": "https://www.ziprecruiter.com/Jobs/Arena-Coordinator",
+   "published": "2026-06",
+   "type": "salary_database"
   }
  ]
 }
