@@ -74,7 +74,7 @@ test("each flow ends within the question limit for every field, with skips", () 
     const st = CE.start(I, [], null, { fields: [f] });
     let q, n = 0;
     while ((q = CE.next(I, st)) && n < 50) { CE.answer(st, q.id, n % 2 ? null : q.ch[n % q.ch.length].id); n++; }
-    assert.ok(n <= CE.MAX_Q, f);
+    assert.ok(n <= CE.maxQ(I, st), f);
     assert.ok(CE.result(I, st).primary, f);
   }
 });
@@ -87,7 +87,7 @@ test("a multi-field session (top 3 fields) works for many field combinations", (
     let q, n = 0;
     while ((q = CE.next(I, st)) && n < 50) { if (!n) assert.equal(q.id, CE.SCREEN_ID, "a multi-field session opens with the field screen"); CE.answer(st, q.id, q.ch[0].id); n++; }
     const R = CE.result(I, st);
-    assert.ok(R.primary && n <= CE.MAX_Q + 1, "the screen is the only extra question");
+    assert.ok(R.primary && n <= CE.maxQ(I, st), "only the field and kind-of-work screens are extra");
     const e = CE.explain(I, st, R.primary.id, R.ranked);
     assert.ok(Array.isArray(e.why) && Array.isArray(e.against));
   }

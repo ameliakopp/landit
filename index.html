@@ -4826,7 +4826,7 @@ function bestRole(){const sp=S.spec;if(!sp||!sp.quiz||!sp.st||!CE())return"";if(
 function specNew(only){const a=S.answers.career||{},st=CE().start(CDB,specFieldsFor(),CE().studentFromAnswers(flatPairs(a)),only?{fields:[only],noScreen:true}:{noScreen:true});S.spec={st,only:only||null,v:CDB.v,at:new Date().toISOString().slice(0,10)};save();return S.spec}
 function specCur(only){let sp=S.spec;if(!sp||!sp.st||(only&&sp.only!==only)||(!only&&sp.only))sp=specNew(only);
   // drop answers to questions that no longer exist after a data update
-  const Q=new Set(CDB.questions.map(q=>q.id)),P=new Set(CDB.profiles.map(p=>p.id));if(sp.st.asked.some(q=>!Q.has(q)&&q!==CE().SCREEN_ID)||sp.st.cands.some(c=>!P.has(c))){sp=specNew(sp.only)}return sp}
+  const Q=new Set(CDB.questions.map(q=>q.id)),P=new Set(CDB.profiles.map(p=>p.id));if(sp.st.asked.some(q=>!Q.has(q)&&!(CE().isDynamic?CE().isDynamic(q):q===CE().SCREEN_ID))||sp.st.cands.some(c=>!P.has(c))){sp=specNew(sp.only)}return sp}
 const fTitle=f=>(CDB&&CDB.fields[f]&&CDB.fields[f].title)||((DIRS.find(d=>d.id===f)||{}).t)||f;
 function vSpec(only){if(!CE())return shell(`<main class="screen center"><h1>Something didn’t load</h1><p class="kick">Refresh the page to try again.</p></main>`);if(!CDB)return specWait();
   if(!only&&!S.results.career)return go("home"),"";
