@@ -25,17 +25,22 @@ Status ladder: discovered → researched (file exists) → structured (passes sc
 | sales | Sales & business development | validated, integrated | 8 | 6 / 2 / 0 | 38 | 0.61 | 7 |
 | program | Program & community work | validated, integrated | 7 | 7 / 0 / 0 | 28 | 0.66 | 6 |
 | sustain | Sustainability | validated, integrated | 6 | 4 / 2 / 0 | 31 | 0.55 | 6 |
-| research | Research & strategy | discovered | – | – | – | – | – |
-| strategy | Business strategy | discovered | – | – | – | – | – |
-| vc | Venture capital & startups | discovered | – | – | – | – | – |
-| policy | Policy & government | discovered | – | – | – | – | – |
-| visual | Graphic & visual design | discovered | – | – | – | – | – |
-| recruit | Recruiting & talent | discovered | – | – | – | – | – |
-| creator | Creator & influencer marketing | discovered | – | – | – | – | – |
+| research | Research & strategy | validated, integrated | 6 | 3 / 3 / 0 | 42 | 0.63 | 6 |
+| strategy | Business strategy | validated, integrated | 7 | 6 / 1 / 0 | 38 | 0.60 | 6 |
+| vc | Venture capital & startups | validated, integrated | 6 | 5 / 1 / 0 | 30 | 0.49 | 5 |
+| policy | Public policy research | validated, integrated | 7 | 4 / 2 / 1 | 36 | 0.61 | 6 |
+| visual | Graphic & visual design | validated, integrated | 7 | 7 / 0 / 0 | 32 | 0.64 | 6 |
+| recruit | Recruiting & talent | validated, integrated | 8 | 7 / 1 / 0 | 44 | 0.63 | 6 |
+| creator | Creator & influencer marketing | validated, integrated | 6 | 4 / 2 / 0 | 34 | 0.54 | 6 |
 
-Totals: 24 app fields; 17 research files; 122 specialization profiles; 102 questions; 45 clusters.
+## New career families and cross-field files
+
+| id | title | status | specializations | pay sourced / estimated / insufficient | sources | avg confidence | questions |
+|---|---|---|---|---|---|---|---|
+| accounting | Accounting & audit | validated, integrated | 7 | 6 / 1 / 0 | 19 | 0.64 | 6 |
+
+Totals: 24 app fields; 25 research files; 176 specialization profiles; 149 questions; 66 clusters.
 
 ## Warnings
 
-- partner.json: partner.affiliate: related id creator.creator_partnerships not found (ok if that field is not researched yet)
-- partner.json: partner.affiliate related creator.creator_partnerships not found
+None.
