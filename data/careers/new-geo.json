@@ -1,0 +1,3570 @@
+{
+ "schema": 1,
+ "field_id": "new-geo",
+ "field_title": "Earth science & GIS",
+ "family": "Physical & geospatial sciences",
+ "is_new_family": true,
+ "adjacent_fields": [
+  "sustain",
+  "data",
+  "labsci",
+  "construct"
+ ],
+ "researched_at": "2026-12-06",
+ "researcher_notes": "Split into seven profiles by what the day actually looks like and which BLS occupation fits: GIS analysis (desk data management, closest SOC 17-1021), remote sensing/photogrammetry (imagery and lidar processing, also SOC 17-1021, kept separate because the work is computation on data collected from above rather than maintaining an organization's map database), environmental geology (consulting site investigation, SOC 19-2042), exploration/resource geology (mining and energy, SOC 19-2042, kept separate because rotations, commodity cycles and 3D resource modeling make it a different life), hydrology (streamgaging and water records, SOCs 19-2043 and 19-4044), meteorology (SOC 19-2021) and land surveying (SOCs 17-1022 and 17-3031). Cartographer and GIS technician were merged into GIS analysis; survey technician and licensed surveyor are one ladder; environmental field technician is the entry rung of environmental geology. Environmental engineering, geotechnical engineering and water-resources engineering design are left to new-civileng; corporate ESG/climate strategy stays in sustain. Geophysics and academic research geoscience were not given their own profiles (small entry-level markets). Search budget allowed BLS figures for each SOC plus salary-site ranges for GIS, staff geologist, remote sensing and exploration geologist; meteorology entry pay and most mid/senior ranges were not found.",
+ "specializations": [
+  {
+   "id": "new-geo.gis_analyst",
+   "name": "GIS analysis and mapping",
+   "parent_field": "new-geo",
+   "subcategory": "Geographic information systems",
+   "status": "established",
+   "summary": "You build and keep up the digital maps a city, utility or company runs on, like property lines, water pipes or flood zones, and turn them into maps and apps people use to make decisions.",
+   "titles": {
+    "entry": [
+     "GIS Technician",
+     "GIS Analyst I",
+     "GIS Specialist"
+    ],
+    "common": [
+     "GIS Analyst",
+     "Geospatial Analyst",
+     "GIS Coordinator"
+    ],
+    "alternative": [
+     "Cartographer",
+     "Mapping Technician",
+     "Geographic Information Systems Technologist",
+     "GIS Data Analyst"
+    ]
+   },
+   "industries": [
+    "Local and county government",
+    "Utilities",
+    "Engineering and environmental consulting",
+    "Federal agencies",
+    "Telecom",
+    "Real estate and insurance"
+   ],
+   "employers": [
+    "County and city GIS departments",
+    "Esri",
+    "State departments of transportation",
+    "Electric, gas and water utilities",
+    "Engineering consultancies such as AECOM and WSP"
+   ],
+   "seniority": [
+    {
+     "level": "entry",
+     "title": "GIS Technician / GIS Analyst I",
+     "years": "0-2"
+    },
+    {
+     "level": "mid",
+     "title": "GIS Analyst II / Senior GIS Analyst",
+     "years": "3-7"
+    },
+    {
+     "level": "senior",
+     "title": "GIS Coordinator / GIS Manager",
+     "years": "7+"
+    }
+   ],
+   "progression": "GIS Technician -> GIS Analyst -> Senior GIS Analyst or GIS Developer -> GIS Coordinator/Manager (or a pivot into geospatial data engineering)",
+   "related": [
+    "new-geo.remote_sensing",
+    "new-geo.land_surveying",
+    "data.business_intelligence",
+    "new-civileng.land_development"
+   ],
+   "education": {
+    "typical": "Bachelor's in geography, GIS, environmental science, geology or planning; a GIS certificate on top of a related degree is common",
+    "certifications": [
+     "GISP (GIS Certification Institute), mid-career",
+     "Esri technical certifications (optional)"
+    ],
+    "pathways": [
+     "County or city GIS internship",
+     "University GIS lab or campus mapping project",
+     "GIS certificate program",
+     "Utility or DOT co-op"
+    ]
+   },
+   "new_grad_access": "high",
+   "work": {
+    "description": "GIS analysts keep a geographic database accurate and make it useful. In a county office that means editing parcel boundaries from new subdivision plats in ArcGIS Pro's parcel fabric, keeping road centerlines and address points correct so 911 dispatch finds the right house, and publishing web maps and dashboards in ArcGIS Online. In a utility or consultancy it means mapping assets like pipes and poles, running spatial analysis (which homes are inside the new flood zone? which customers are within 500 feet of the project?) and making the figures that go into reports. The output is clean data plus maps, apps and answers that planners, engineers and the public rely on.",
+    "responsibilities": [
+     "Edit and quality-check spatial data (parcels, addresses, road centerlines, utilities, zoning) in an enterprise geodatabase",
+     "Build and maintain web maps, story maps and dashboards in ArcGIS Online / ArcGIS Enterprise",
+     "Run spatial analyses (buffers, overlays, network and proximity analysis) to answer planning and engineering questions",
+     "Produce print and digital map figures for reports, permits and public meetings",
+     "Document data, metadata and editing workflows; automate repetitive tasks with Python (ArcPy) or ModelBuilder"
+    ],
+    "day_to_day": [
+     "Digitize a newly recorded subdivision plat into the county parcel fabric and fix gaps and overlaps",
+     "Update address points and road centerlines so 911 dispatch maps stay current",
+     "Answer a planner's request: list every parcel within 300 feet of a rezoning for the notification mailing",
+     "Fix broken symbology or a slow-loading layer in a public web map",
+     "Write a short ArcPy script that re-runs a weekly data export instead of clicking through it by hand"
+    ],
+    "weekly": [
+     "QA/QC review of the week's data edits",
+     "Meet with planning, public works or engineering about upcoming map requests",
+     "Publish updates to public-facing web maps and dashboards"
+    ],
+    "projects": [
+     "Migrate a county's parcel layer from ArcMap to the ArcGIS Pro parcel fabric",
+     "Build a public dashboard of road construction projects",
+     "Map a utility's water mains and valves from old paper as-builts",
+     "Next Generation 911 address data cleanup"
+    ],
+    "problems_solved": [
+     "Data from different departments doesn't line up on the map",
+     "Emergency responders need exact, current addresses",
+     "Planners and engineers need a fast answer to 'what is near what'"
+    ],
+    "stakeholders": [
+     "Planners and zoning staff",
+     "Engineers and public works",
+     "Assessor's office",
+     "911 / emergency management",
+     "The public using online maps"
+    ],
+    "collaboration": "Mostly independent work at a screen, with frequent short requests from other departments; larger offices have a small GIS team with a coordinator who assigns work.",
+    "environment": "Office or hybrid; government roles often keep regular weekday hours. Occasional field data collection with a GPS unit or tablet (ArcGIS Field Maps).",
+    "tools": [
+     "ArcGIS Pro",
+     "ArcGIS Online / ArcGIS Enterprise",
+     "ArcGIS Field Maps",
+     "QGIS",
+     "Python (ArcPy)",
+     "SQL Server / PostgreSQL with PostGIS",
+     "AutoCAD (reading CAD plats)"
+    ],
+    "kpis": [
+     "Data accuracy and edit backlog",
+     "Turnaround time on map requests",
+     "Uptime and use of public web maps",
+     "Hours saved through automation"
+    ],
+    "strategic_vs_exec": "Mostly executional at entry (editing, map production); seniors decide data standards, platform choices and which systems to build.",
+    "entry_vs_senior": "Juniors edit data, make maps and answer requests; seniors design geodatabases, build applications, automate workflows and manage the GIS program and budget."
+   },
+   "skills": [
+    {
+     "id": "gis",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Edit, analyze and publish data in ArcGIS Pro and ArcGIS Online every day"
+    },
+    {
+     "id": "attention_to_detail",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "A parcel line off by a few feet or a wrong address point creates real problems downstream"
+    },
+    {
+     "id": "python",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "ArcPy scripts automate exports, geoprocessing and QA checks"
+    },
+    {
+     "id": "sql",
+     "importance": 2,
+     "essential": false,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Query and maintain enterprise geodatabases"
+    },
+    {
+     "id": "data_viz",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Design clear map figures and dashboards"
+    },
+    {
+     "id": "cad",
+     "importance": 1,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Read CAD subdivision plats and engineering drawings to bring them into GIS"
+    },
+    {
+     "id": "land_use_zoning",
+     "importance": 1,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Understand zoning layers and notification rules in planning requests"
+    },
+    {
+     "id": "teaching_explaining",
+     "importance": 1,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Explain to non-GIS staff what the map can and can't tell them"
+    },
+    {
+     "id": "organization",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Track many small requests from different departments"
+    }
+   ],
+   "differentiating_skills": [
+    "gis",
+    "sql",
+    "python"
+   ],
+   "motivations": {
+    "primary": [
+     "data",
+     "problem_solving"
+    ],
+    "secondary": [
+     "security",
+     "mastery"
+    ],
+    "why_rewarding": "Your maps are used constantly, by dispatchers, planners and the public, and you can see exactly what you fixed.",
+    "drawn_to": "People who liked making maps or puzzles, want a desk job tied to real places, and like tidy data.",
+    "not_for": "People who want to be outdoors most days or want fast-changing, high-stakes work; much of the job is careful, repetitive editing."
+   },
+   "dims": {
+    "collab": 0,
+    "structure": -1,
+    "mode": 1,
+    "level": 1,
+    "pace": 0,
+    "variability": -1,
+    "audience": -1,
+    "autonomy": 0,
+    "breadth": 0,
+    "horizon": 0,
+    "stability": -2,
+    "competition": -1,
+    "schedule": 0,
+    "location": 1,
+    "physical": -2
+   },
+   "experience": {
+    "stressors": [
+     "Rush map requests before public meetings",
+     "Data errors that surface after publication"
+    ],
+    "frustrations": [
+     "Repetitive editing",
+     "Being seen as 'the map person' instead of an analyst",
+     "Old data from paper records"
+    ],
+    "burnout_risk": "low",
+    "hours": "40 per week in government; occasional crunch before deadlines or after storms",
+    "work_life": "Generally good, especially in public-sector roles with regular hours",
+    "loves": [
+     "Seeing your maps used daily",
+     "Automating a tedious task",
+     "Steady, predictable work"
+    ],
+    "dislikes": [
+     "Long stretches of data cleanup",
+     "Pay that trails tech-industry data jobs"
+    ]
+   },
+   "pay": {
+    "region": "US",
+    "currency": "USD",
+    "entry": {
+     "low": 58401,
+     "high": 75101
+    },
+    "mid": {
+     "low": null,
+     "high": null
+    },
+    "senior": {
+     "low": null,
+     "high": null
+    },
+    "median": 81390,
+    "median_basis": "BLS OOH May 2025 median for SOC 17-1021 Cartographers and photogrammetrists ($81,390; May 2024 was $78,380), the closest BLS occupation with published pay and outlook; GIS analysts are not a separate OOH occupation and many GIS jobs are classified elsewhere, so this is not specific to GIS analysts. Entry range is Salary.com entry-level GIS analyst (April 2025).",
+    "confidence": "estimated",
+    "source_ids": [
+     "s6",
+     "s8",
+     "s9",
+     "s10"
+    ],
+    "structure": "Base salary; government roles add pension and benefits; little or no bonus",
+    "variability": "low",
+    "factors": [
+     "Public vs private sector",
+     "Metro area",
+     "Programming and database skills (Python, SQL)",
+     "GISP certification"
+    ],
+    "geography": "Higher in high-cost metros; Salary.com lists entry-level GIS analyst pay around $83,501 in San Francisco versus $74,601 in Boston.",
+    "notes": "Sources disagree. Salary.com entry-level GIS analyst average $66,901 (range $58,401-$75,101, April 2025). Payscale entry-level GIS analyst average $54,547 (base range $42k-$67k, 2026). Zippia average for all GIS analysts $63,718 (typical $47k-$85k, January 2025). No dated mid or senior figures specific to GIS analysts were found. Confidence is 'estimated' because the median is for a broader occupation (cartographers and photogrammetrists), not GIS analysts specifically."
+   },
+   "outlook": {
+    "demand": "growing",
+    "projection": {
+     "pct": 7,
+     "period": "2025-2035",
+     "basis": "BLS SOC 17-1021 Cartographers and photogrammetrists (closest occupation; GIS analyst jobs are also classified in other SOCs). The researcher's 6% for 2024-2034 could not be re-confirmed; the current OOH page shows 7% for 2025-2035.",
+     "source_id": "s6"
+    },
+    "trends": [
+     "Moves from desktop GIS to web maps, dashboards and cloud platforms",
+     "Next Generation 911 requires precise address and road data",
+     "More GIS work embedded in utilities, planning and engineering teams rather than standalone map shops"
+    ],
+    "emerging": [
+     "GeoAI tools that extract features from imagery automatically",
+     "Digital twins of cities and utility networks"
+    ],
+    "ai_exposure": "medium",
+    "ai_notes": "Routine map production and digitizing are being automated (AI feature extraction, scripted workflows); demand shifts toward people who manage data quality, build apps and automate with Python.",
+    "stability": "Stable: governments and utilities must maintain map data continuously.",
+    "advancement": "Toward senior analyst, GIS developer or GIS manager; a common pivot is geospatial data engineering.",
+    "future_specializations": [
+     "GIS developer / geospatial software engineer",
+     "Utility network GIS specialist"
+    ]
+   },
+   "confidence": 0.7,
+   "missing": [
+    "pay.mid",
+    "pay.senior"
+   ],
+   "claims": [
+    {
+     "text": "BLS: cartographers and photogrammetrists median pay $81,390 in May 2025 ($78,380 in May 2024); lowest 10% under $53,740, highest 10% over $126,950; employment projected to grow 7% 2025-2035 from about 14,700 jobs.",
+     "source_id": "s6",
+     "kind": "verified"
+    },
+    {
+     "text": "Salary.com: entry-level GIS analyst average $66,901, range $58,401-$75,101 (April 2025).",
+     "source_id": "s8",
+     "kind": "verified"
+    },
+    {
+     "text": "Payscale: entry-level GIS analyst average $54,547, base range $42k-$67k (2026).",
+     "source_id": "s9",
+     "kind": "verified"
+    },
+    {
+     "text": "Zippia: GIS analyst national average $63,718, typical $47k-$85k (January 2025).",
+     "source_id": "s10",
+     "kind": "verified"
+    },
+    {
+     "text": "County GIS postings describe maintaining the parcel base in Esri's parcel fabric with COGO and keeping cadastral data highly accurate.",
+     "source_id": "s22",
+     "kind": "common_pattern"
+    },
+    {
+     "text": "County GIS postings list updating parcels, road centerlines, address points, utilities and zoning in ArcGIS Pro and maintaining apps in ArcGIS Online and ArcGIS Enterprise.",
+     "source_id": "s23",
+     "kind": "common_pattern"
+    },
+    {
+     "text": "A Texas GIS analyst posting lists creating and maintaining web maps, story maps and dashboards, and asks for ArcGIS Pro, ArcGIS Online, ArcGIS Enterprise and SDE/SQL geodatabase experience.",
+     "source_id": "s24",
+     "kind": "common_pattern"
+    },
+    {
+     "text": "Regular weekday hours and low burnout are typical in public-sector GIS roles.",
+     "kind": "inference"
+    }
+   ],
+   "researched_at": "2026-12-06"
+  },
+  {
+   "id": "new-geo.remote_sensing",
+   "name": "Remote sensing, photogrammetry and imagery analysis",
+   "parent_field": "new-geo",
+   "subcategory": "Remote sensing and photogrammetry",
+   "status": "established",
+   "summary": "You turn satellite pictures, aerial photos, drone flights and laser (lidar) scans into measurements and maps, such as how far a wildfire spread or exactly how tall the ground is under a forest.",
+   "titles": {
+    "entry": [
+     "Remote Sensing Technician",
+     "Photogrammetric Technician",
+     "Lidar Technician",
+     "Imagery Analyst (entry)"
+    ],
+    "common": [
+     "Remote Sensing Analyst",
+     "Photogrammetrist",
+     "Geospatial Imagery Analyst",
+     "Lidar Analyst"
+    ],
+    "alternative": [
+     "Geospatial Intelligence (GEOINT) Analyst",
+     "Image Scientist",
+     "Earth Observation Analyst"
+    ]
+   },
+   "industries": [
+    "Defense and intelligence",
+    "Aerial mapping and surveying firms",
+    "Satellite imagery companies",
+    "Agriculture and forestry",
+    "Insurance and energy",
+    "Federal science agencies"
+   ],
+   "employers": [
+    "National Geospatial-Intelligence Agency (NGA)",
+    "U.S. Geological Survey",
+    "NOAA",
+    "Maxar",
+    "Planet",
+    "Aerial mapping and engineering firms",
+    "Defense contractors"
+   ],
+   "seniority": [
+    {
+     "level": "entry",
+     "title": "Remote Sensing / Photogrammetric Technician",
+     "years": "0-2"
+    },
+    {
+     "level": "mid",
+     "title": "Remote Sensing Analyst / Photogrammetrist",
+     "years": "3-7"
+    },
+    {
+     "level": "senior",
+     "title": "Senior Remote Sensing Scientist / Project Lead",
+     "years": "7+"
+    }
+   ],
+   "progression": "Technician (processing imagery and point clouds) -> Analyst -> Senior analyst or image scientist -> Program or product lead; some move into geospatial machine learning",
+   "related": [
+    "new-geo.gis_analyst",
+    "new-geo.land_surveying",
+    "data.data_science"
+   ],
+   "education": {
+    "typical": "Bachelor's in geography, GIS, geology, environmental science, forestry or engineering with remote sensing coursework; research-heavy roles often want a master's",
+    "certifications": [
+     "ASPRS Certified Photogrammetrist or Mapping Scientist (mid-career)",
+     "Security clearance for intelligence roles (sponsored by employer)"
+    ],
+    "pathways": [
+     "University remote sensing lab or drone program",
+     "NASA DEVELOP or federal internships",
+     "Army 35G geospatial intelligence imagery analyst",
+     "Aerial mapping firm technician job"
+    ]
+   },
+   "new_grad_access": "medium",
+   "work": {
+    "description": "Remote sensing specialists process and interpret data collected from above. A photogrammetric or lidar technician at an aerial mapping firm cleans a point cloud from a survey flight, classifies points as ground, buildings or vegetation, and builds an elevation model and orthophoto that engineers will design from. An analyst at an agency or imagery company runs change detection on Landsat or Sentinel scenes to map burned area, crop health or new construction. In intelligence roles, imagery analysts study satellite images to report what changed at a site. The deliverable is a measured product (elevation model, land-cover map, change report) whose accuracy someone will check.",
+    "responsibilities": [
+     "Process raw imagery and lidar: orthorectification, mosaicking, point-cloud classification",
+     "Classify land cover and detect change between image dates",
+     "Check accuracy against ground control and write accuracy reports",
+     "Write scripts to batch-process large imagery datasets",
+     "Brief or report findings to engineers, scientists or intelligence customers"
+    ],
+    "day_to_day": [
+     "Clean noise from a lidar point cloud and classify ground vs. vegetation in TerraScan or LAStools",
+     "Build a digital elevation model and contours for an engineering client",
+     "Run a supervised classification of Sentinel-2 imagery in Google Earth Engine to map crop types",
+     "Compare before-and-after satellite images to outline flood or fire extent",
+     "Write a Python script to tile and process 2 TB of drone imagery overnight"
+    ],
+    "weekly": [
+     "Accuracy checks against surveyed ground control points",
+     "Production status meeting on mapping deliverables",
+     "Reading new imagery collections or sensor documentation"
+    ],
+    "projects": [
+     "Statewide lidar elevation mapping (e.g., for the USGS 3D Elevation Program)",
+     "Post-hurricane damage mapping from aerial imagery",
+     "Forest canopy height mapping",
+     "Monitoring construction at a site of interest over months"
+    ],
+    "problems_solved": [
+     "Mapping places too big, dangerous or remote to visit",
+     "Measuring change over time objectively",
+     "Producing accurate elevation data for flood maps and engineering"
+    ],
+    "stakeholders": [
+     "Engineers and surveyors who use the elevation data",
+     "Scientists and land managers",
+     "Intelligence analysts and military customers",
+     "Insurance and agriculture clients"
+    ],
+    "collaboration": "Mostly independent production work at a workstation, inside a production team; intelligence roles add briefings to analysts and decision-makers.",
+    "environment": "Office or secure facility (classified work cannot be done from home); commercial roles are often hybrid. Some drone or ground-control field days.",
+    "tools": [
+     "ENVI",
+     "ERDAS IMAGINE",
+     "Google Earth Engine",
+     "ArcGIS Pro (Image Analyst)",
+     "TerraScan / LAStools",
+     "Agisoft Metashape / Pix4D",
+     "Python (rasterio, GDAL)",
+     "QGIS"
+    ],
+    "kpis": [
+     "Positional and vertical accuracy against standards",
+     "Classification accuracy",
+     "Production throughput (square miles or scenes processed)",
+     "On-time delivery"
+    ],
+    "strategic_vs_exec": "Mostly executional at entry (processing and quality control); seniors design collection plans, methods and products.",
+    "entry_vs_senior": "Juniors run processing pipelines and do cleanup; seniors choose sensors and methods, design ML classification approaches and lead projects."
+   },
+   "skills": [
+    {
+     "id": "remote_sensing_analysis",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Process and interpret satellite, aerial, drone and lidar data"
+    },
+    {
+     "id": "gis",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Bring imagery products into GIS and combine with other layers"
+    },
+    {
+     "id": "python",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Batch-process imagery and point clouds with GDAL/rasterio"
+    },
+    {
+     "id": "statistics",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Accuracy assessment and classification error matrices"
+    },
+    {
+     "id": "attention_to_detail",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Spotting misclassified points and small changes between images"
+    },
+    {
+     "id": "machine_learning",
+     "importance": 2,
+     "essential": false,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Train classifiers or deep-learning models to extract features from imagery"
+    },
+    {
+     "id": "computer_vision",
+     "importance": 1,
+     "essential": false,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Object detection in imagery for automated feature extraction"
+    },
+    {
+     "id": "writing",
+     "importance": 1,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Accuracy reports and short imagery analysis reports"
+    }
+   ],
+   "differentiating_skills": [
+    "remote_sensing_analysis",
+    "machine_learning",
+    "statistics"
+   ],
+   "motivations": {
+    "primary": [
+     "curiosity",
+     "data"
+    ],
+    "secondary": [
+     "innovation",
+     "mastery"
+    ],
+    "why_rewarding": "You see the whole planet change from above and produce measurements other people trust.",
+    "drawn_to": "People who like images, physics of light and measurement, coding, and big datasets.",
+    "not_for": "People who want lots of people contact or fieldwork; much of the work is solitary processing at a screen."
+   },
+   "dims": {
+    "collab": -1,
+    "structure": 0,
+    "mode": 2,
+    "level": 1,
+    "pace": 0,
+    "variability": 0,
+    "audience": -2,
+    "autonomy": 0,
+    "breadth": -1,
+    "horizon": 0,
+    "stability": -1,
+    "competition": -1,
+    "schedule": -1,
+    "location": -1,
+    "physical": -2
+   },
+   "experience": {
+    "stressors": [
+     "Production deadlines on large mapping contracts",
+     "Accuracy failures that force reprocessing"
+    ],
+    "frustrations": [
+     "Huge files and slow processing",
+     "Clearance waits for intelligence jobs",
+     "Repetitive cleanup work"
+    ],
+    "burnout_risk": "low",
+    "hours": "40-45; overtime near delivery deadlines or after disasters",
+    "work_life": "Good; secure-facility jobs have fixed on-site hours",
+    "loves": [
+     "Seeing places from above",
+     "Building pipelines that handle huge data",
+     "Clear accuracy targets"
+    ],
+    "dislikes": [
+     "Solitary screen time",
+     "Little say in collection plans early on"
+    ]
+   },
+   "pay": {
+    "region": "US",
+    "currency": "USD",
+    "entry": {
+     "low": 53740,
+     "high": null
+    },
+    "mid": {
+     "low": null,
+     "high": null
+    },
+    "senior": {
+     "low": 126950,
+     "high": null
+    },
+    "median": 81390,
+    "median_basis": "BLS OOH May 2025 median for SOC 17-1021 Cartographers and photogrammetrists ($81,390), which includes photogrammetrists but not remote sensing analysts as a separate group. Entry low is the BLS lowest-10% cutoff ($53,740) and senior low is the highest-10% cutoff ($126,950), used as rough bounds, not entry/senior averages.",
+    "confidence": "estimated",
+    "source_ids": [
+     "s6",
+     "s14",
+     "s27",
+     "s15",
+     "s16"
+    ],
+    "structure": "Base salary; defense contractor roles may pay clearance premiums; little bonus",
+    "variability": "low",
+    "factors": [
+     "Security clearance",
+     "Aerospace and defense vs. government vs. commercial",
+     "Programming and ML skills",
+     "Metro area"
+    ],
+    "geography": "Clusters around Washington DC/Northern Virginia (NGA), St. Louis (NGA West), Denver and Sioux Falls (USGS EROS); defense-industry roles pay the most per Salary.com.",
+    "notes": "Zippia: remote sensing analyst average $63,838 (10th-90th percentile $51k-$79k, October 2025). Salary.com remote sensing analyst range $53,069-$79,020. Payscale broader geospatial analyst title: $72,070 average (10th-90th $51k-$116k, 2025), experienced $83,907 (2025). No entry-specific average found for this specialty. Confidence is 'estimated': the median covers the broader cartographer/photogrammetrist occupation and the entry/senior bounds are percentile cutoffs, not level-specific pay."
+   },
+   "outlook": {
+    "demand": "growing",
+    "projection": {
+     "pct": 7,
+     "period": "2025-2035",
+     "basis": "BLS SOC 17-1021 Cartographers and photogrammetrists (current OOH page; replaces an unconfirmed 6% 2024-2034 figure)",
+     "source_id": "s6"
+    },
+    "trends": [
+     "Cheap daily satellite imagery and drones massively increase data volume",
+     "Lidar elevation mapping programs",
+     "Commercial imagery used for insurance, agriculture and climate risk"
+    ],
+    "emerging": [
+     "GeoAI / deep learning for automatic feature extraction",
+     "Hyperspectral and SAR (radar) analytics"
+    ],
+    "ai_exposure": "high",
+    "ai_notes": "Machine learning already classifies point clouds and detects objects in imagery; manual digitizing and cleanup shrink, while building, training and checking those models grows.",
+    "stability": "Fairly stable: federal mapping and defense demand is steady; commercial imagery startups are more volatile.",
+    "advancement": "Toward senior analyst, image scientist or geospatial ML engineer; clearance holders have strong mobility across contractors.",
+    "future_specializations": [
+     "Geospatial machine learning engineer",
+     "SAR (synthetic aperture radar) analyst"
+    ]
+   },
+   "confidence": 0.6,
+   "missing": [
+    "pay.entry.high",
+    "pay.mid",
+    "pay.senior.high"
+   ],
+   "claims": [
+    {
+     "text": "BLS: cartographers and photogrammetrists median $81,390 (May 2025), lowest 10% under $53,740, highest 10% over $126,950; 7% projected growth 2025-2035.",
+     "source_id": "s6",
+     "kind": "verified"
+    },
+    {
+     "text": "Zippia: remote sensing analyst average $63,838, 10th-90th percentile $51,000-$79,000 (October 2025).",
+     "source_id": "s14",
+     "kind": "verified"
+    },
+    {
+     "text": "Salary.com: remote sensing analyst range $53,069-$79,020 per year.",
+     "source_id": "s27",
+     "kind": "verified"
+    },
+    {
+     "text": "Payscale: geospatial analyst average $72,070 (range $51k-$116k) in 2025; experienced geospatial analyst $83,907.",
+     "source_id": "s15",
+     "kind": "verified"
+    },
+    {
+     "text": "Remote sensing production work is mostly solitary processing at a workstation; intelligence roles require on-site work in secure facilities.",
+     "kind": "inference"
+    }
+   ],
+   "researched_at": "2026-12-06"
+  },
+  {
+   "id": "new-geo.environmental_geology",
+   "name": "Environmental geology and site investigation",
+   "parent_field": "new-geo",
+   "subcategory": "Environmental consulting geoscience",
+   "status": "established",
+   "summary": "You figure out whether the soil and groundwater under a gas station, factory or old landfill is polluted, how far it has spread, and whether the cleanup is working.",
+   "titles": {
+    "entry": [
+     "Staff Geologist",
+     "Environmental Field Technician",
+     "Staff Environmental Scientist",
+     "Field Geologist"
+    ],
+    "common": [
+     "Project Geologist",
+     "Environmental Geologist",
+     "Environmental Scientist"
+    ],
+    "alternative": [
+     "Remediation Geologist",
+     "Hydrogeologist (consulting)",
+     "Environmental Consultant",
+     "Geologist-in-Training (GIT)"
+    ]
+   },
+   "industries": [
+    "Environmental and engineering consulting",
+    "State environmental agencies",
+    "Oil and gas (environmental compliance)",
+    "Real estate due diligence",
+    "Federal cleanup programs"
+   ],
+   "employers": [
+    "Geosyntec Consultants",
+    "AECOM",
+    "Tetra Tech",
+    "Jacobs",
+    "WSP",
+    "State environmental quality departments",
+    "U.S. EPA"
+   ],
+   "seniority": [
+    {
+     "level": "entry",
+     "title": "Staff Geologist / Field Technician",
+     "years": "0-3"
+    },
+    {
+     "level": "mid",
+     "title": "Project Geologist (PG)",
+     "years": "3-8"
+    },
+    {
+     "level": "senior",
+     "title": "Senior Geologist / Project Manager / Principal",
+     "years": "8+"
+    }
+   ],
+   "progression": "Field technician or staff geologist -> GIT -> Project geologist with PG license -> Project manager -> Senior/principal (sells and runs client programs)",
+   "related": [
+    "new-geo.hydrology",
+    "new-geo.resource_geology",
+    "new-civileng.environmental",
+    "new-civileng.geotechnical",
+    "sustain.programs"
+   ],
+   "education": {
+    "typical": "Bachelor's in geology, environmental science or hydrogeology; master's helps for hydrogeology",
+    "certifications": [
+     "OSHA 40-hour HAZWOPER (usually paid by employer)",
+     "ASBOG Fundamentals of Geology exam / Geologist-in-Training",
+     "Professional Geologist (PG) license after several years of experience (state-specific)"
+    ],
+    "pathways": [
+     "Field geology camp",
+     "Summer field technician job at an environmental consultancy",
+     "State environmental agency internship",
+     "Undergraduate hydrogeology research"
+    ]
+   },
+   "new_grad_access": "high",
+   "work": {
+    "description": "Environmental geologists investigate contamination in soil and groundwater, usually as consultants. A staff geologist spends many days in the field: overseeing a drill rig at an old dry cleaner, logging soil cores and describing them, installing monitoring wells, sampling groundwater with a pump and meter, and shipping samples to a lab under chain of custody. Back in the office they enter lab results, compare them to state cleanup standards, draw contour maps of the contamination plume, and write sections of Phase II site assessment or quarterly monitoring reports. The outcome is a decision: whether a property can be sold or redeveloped, how big the cleanup needs to be, or whether a regulator can close the site.",
+    "responsibilities": [
+     "Oversee drilling and log soil borings and cores",
+     "Install, develop and sample monitoring wells; collect soil, soil-vapor and water samples",
+     "Follow health and safety plans on contaminated sites",
+     "Tabulate lab data and compare to regulatory standards",
+     "Draft Phase I/II assessments, monitoring and remediation reports",
+     "Track field budgets and coordinate subcontractors (drillers, labs, surveyors)"
+    ],
+    "day_to_day": [
+     "Wake early, drive to a site, run the tailgate safety meeting with the drilling crew",
+     "Log each 5-foot soil core: color, grain size, moisture, odor, PID reading",
+     "Purge and sample a monitoring well, recording pH, conductivity and dissolved oxygen",
+     "Fill out chain-of-custody forms and ship coolers to the lab",
+     "Build data tables and a groundwater contour map for a quarterly report"
+    ],
+    "weekly": [
+     "Split between field days and office report writing",
+     "Project check-ins with the project manager on budget and schedule",
+     "Scheduling drillers, lab and equipment for next week"
+    ],
+    "projects": [
+     "Phase II assessment for a property sale",
+     "Groundwater monitoring program at a closed landfill",
+     "Remediation of a gasoline leak at a service station",
+     "Investigation of PFAS in groundwater near an industrial site"
+    ],
+    "problems_solved": [
+     "Is this property safe to buy or build on?",
+     "Where is the contamination and is it moving toward drinking-water wells?",
+     "Is the cleanup working well enough for the regulator to close the case?"
+    ],
+    "stakeholders": [
+     "Project managers",
+     "Drilling and lab subcontractors",
+     "Property owners and buyers",
+     "State regulators",
+     "Attorneys and lenders in property deals"
+    ],
+    "collaboration": "Field work alongside drillers and technicians; office work feeds a project manager who owns the client relationship.",
+    "environment": "Mixed field and office, heavy field time early in the career; travel to sites, sometimes overnight. Hard hat, steel toes, sometimes protective equipment.",
+    "tools": [
+     "Photoionization detector (PID)",
+     "Water-quality meters and bailers/pumps",
+     "gINT or similar boring-log software",
+     "ArcGIS / Surfer for contour maps",
+     "EQuIS or Excel for lab data",
+     "Field tablets"
+    ],
+    "kpis": [
+     "Billable utilization",
+     "Field data quality (no re-sampling)",
+     "Report deadlines met",
+     "Staying within project budget",
+     "Zero safety incidents"
+    ],
+    "strategic_vs_exec": "Very executional at entry; mid-level geologists design investigations and interpret results; seniors set strategy with regulators and sell work.",
+    "entry_vs_senior": "Juniors log, sample and draft; seniors decide where to drill, interpret the site, negotiate with regulators and manage clients and budgets."
+   },
+   "skills": [
+    {
+     "id": "field_geology",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Log soil borings and describe soils and rock consistently"
+    },
+    {
+     "id": "environmental_site_assessment",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Phase I/II assessments, well sampling and comparing results to cleanup standards"
+    },
+    {
+     "id": "safety_procedures",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "HAZWOPER, tailgate meetings and work around drill rigs and contaminants"
+    },
+    {
+     "id": "writing",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Draft technical report sections and field notes regulators will read"
+    },
+    {
+     "id": "data_analysis",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Tabulate and trend lab results"
+    },
+    {
+     "id": "gis",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Site maps and contamination plume figures"
+    },
+    {
+     "id": "compliance",
+     "importance": 2,
+     "essential": false,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Know the state cleanup rules a site must meet"
+    },
+    {
+     "id": "physical_stamina",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Long field days in heat or cold carrying equipment"
+    },
+    {
+     "id": "time_mgmt",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Balance field schedules, billable hours and report deadlines"
+    },
+    {
+     "id": "science_domain",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Groundwater flow and contaminant chemistry basics"
+    }
+   ],
+   "differentiating_skills": [
+    "environmental_site_assessment",
+    "field_geology",
+    "compliance"
+   ],
+   "motivations": {
+    "primary": [
+     "tangible",
+     "problem_solving",
+     "social_impact"
+    ],
+    "secondary": [
+     "variety",
+     "adventure"
+    ],
+    "why_rewarding": "You solve a real puzzle underground, and the result decides whether land gets cleaned up and reused.",
+    "drawn_to": "Geology and environmental science majors who want to be outside, like hands-on work, and want a clear job path after a bachelor's.",
+    "not_for": "People who hate early starts, dirty work, travel or tracking billable hours."
+   },
+   "dims": {
+    "collab": 1,
+    "structure": 0,
+    "mode": 1,
+    "level": 1,
+    "pace": 1,
+    "variability": 2,
+    "audience": 0,
+    "autonomy": 0,
+    "breadth": 1,
+    "horizon": 0,
+    "stability": -1,
+    "competition": 0,
+    "schedule": -1,
+    "location": -2,
+    "physical": 1
+   },
+   "experience": {
+    "stressors": [
+     "Last-minute field changes and weather",
+     "Billable-hour targets",
+     "Report deadlines tied to property closings"
+    ],
+    "frustrations": [
+     "Repetitive quarterly sampling",
+     "Long drives to sites",
+     "Report revisions"
+    ],
+    "burnout_risk": "medium",
+    "hours": "40-50; long field days and early starts, some overnight travel; overtime common in the field season",
+    "work_life": "Varies by firm and project load; field-heavy early years are tiring",
+    "loves": [
+     "Being outside and on real sites",
+     "Variety of projects",
+     "Clear path to PG license"
+    ],
+    "dislikes": [
+     "Billable-hour pressure",
+     "Field days in bad weather or protective gear"
+    ]
+   },
+   "pay": {
+    "region": "US",
+    "currency": "USD",
+    "entry": {
+     "low": 50400,
+     "high": 62000
+    },
+    "mid": {
+     "low": null,
+     "high": null
+    },
+    "senior": {
+     "low": null,
+     "high": null
+    },
+    "median": 99240,
+    "median_basis": "BLS OOH May 2024 median for SOC 19-2042 Geoscientists, except hydrologists and geographers ($99,240), across all sectors and experience levels (including higher-paying oil and gas); not specific to environmental consulting. Entry range is triangulated: Salary.com entry geologist minimum ($50,400) to Zippia entry-level staff geologist ($62,000); Payscale's Seattle early-career staff geologist average ($57,697, 2024) falls inside it.",
+    "confidence": "estimated",
+    "source_ids": [
+     "s1",
+     "s11",
+     "s12",
+     "s28"
+    ],
+    "structure": "Base salary or hourly; overtime pay for hourly field staff at some firms; small annual bonus",
+    "variability": "low",
+    "factors": [
+     "PG license",
+     "Metro area",
+     "Firm size",
+     "Hydrogeology or remediation expertise"
+    ],
+    "geography": "Higher in high-cost West Coast metros; demand follows industrial and redevelopment activity.",
+    "notes": "Entry range is a triangulation of three salary databases, not a single sourced range for environmental consulting. Zippia lists entry-level staff geologist pay at $62,000 (December 2025). Salary.com entry geologist (all sectors) $50,400-$61,300. Payscale Seattle staff geologist early-career (1-4 years) average total pay $57,697 (labelled 2024, 35 salaries). The researcher's Payscale 'environmental consulting, Seattle' range ($46k-$65k) could not be re-found and was dropped. No dated mid or senior figures specific to environmental consulting were found; the BLS median includes all geoscientists."
+   },
+   "outlook": {
+    "demand": "stable",
+    "projection": {
+     "pct": 3,
+     "period": "2024-2034",
+     "basis": "BLS SOC 19-2042 Geoscientists (all geoscientists, not only environmental)",
+     "source_id": "s1"
+    },
+    "trends": [
+     "PFAS investigations expand environmental consulting workloads",
+     "Brownfield redevelopment keeps due-diligence assessments steady",
+     "Federal infrastructure projects require environmental review"
+    ],
+    "emerging": [
+     "PFAS site characterization",
+     "High-resolution site characterization tools"
+    ],
+    "ai_exposure": "low",
+    "ai_notes": "Field logging and sampling stay hands-on; AI may speed up report drafting and data tabulation.",
+    "stability": "Fairly stable; tied to regulations and real estate activity rather than commodity prices.",
+    "advancement": "Clear license-based ladder (GIT -> PG) to project manager and principal; moves to agencies or industry compliance are common.",
+    "future_specializations": [
+     "PFAS specialist",
+     "Remediation design (with engineers)"
+    ]
+   },
+   "confidence": 0.6,
+   "missing": [
+    "pay.mid",
+    "pay.senior",
+    "pay.entry"
+   ],
+   "claims": [
+    {
+     "text": "BLS: geoscientists median pay $99,240 (May 2024); about 25,100 jobs in 2024; projected 3% growth 2024-2034; typically need a bachelor's degree, and BLS notes many need a state-issued license.",
+     "source_id": "s1",
+     "kind": "verified"
+    },
+    {
+     "text": "Payscale: early-career (1-4 years) staff geologist in Seattle averages $57,697 total pay (35 salaries, labelled 2024).",
+     "source_id": "s12",
+     "kind": "verified"
+    },
+    {
+     "text": "Zippia: entry-level staff geologist salary $62,000 (December 2025).",
+     "source_id": "s11",
+     "kind": "verified"
+    },
+    {
+     "text": "Salary.com: entry geologist salary $50,400 minimum to $61,300 maximum.",
+     "source_id": "s28",
+     "kind": "verified"
+    },
+    {
+     "text": "Consultancies hire staff environmental scientists or geologists into combined roles, with posting experience levels ranging from 0 to 5 years.",
+     "source_id": "s13",
+     "kind": "common_pattern"
+    },
+    {
+     "text": "Early-career consulting geologists spend much of their time in the field and are measured on billable utilization.",
+     "kind": "inference"
+    }
+   ],
+   "researched_at": "2026-12-06"
+  },
+  {
+   "id": "new-geo.resource_geology",
+   "name": "Exploration and resource geology (mining and energy)",
+   "parent_field": "new-geo",
+   "subcategory": "Mineral and energy geoscience",
+   "status": "established",
+   "summary": "You help find and map metals, critical minerals, oil, gas or geothermal heat underground by logging rock from drill holes and building 3D models of where the resource is.",
+   "titles": {
+    "entry": [
+     "Exploration Geologist (entry)",
+     "Core Logging Geologist",
+     "Mine Geologist I",
+     "Graduate Geologist"
+    ],
+    "common": [
+     "Exploration Geologist",
+     "Mine Geologist",
+     "Resource Geologist",
+     "Petroleum Geologist"
+    ],
+    "alternative": [
+     "Production Geologist",
+     "Geologic Modeler",
+     "Geothermal Geologist",
+     "Development Geologist"
+    ]
+   },
+   "industries": [
+    "Metal and critical-mineral mining",
+    "Oil and gas",
+    "Geothermal energy",
+    "Aggregates and industrial minerals",
+    "Exploration consulting"
+   ],
+   "employers": [
+    "Freeport-McMoRan",
+    "Newmont",
+    "Rio Tinto",
+    "ExxonMobil",
+    "Chevron",
+    "Junior exploration companies",
+    "Geological consulting firms"
+   ],
+   "seniority": [
+    {
+     "level": "entry",
+     "title": "Exploration / Mine Geologist I",
+     "years": "0-3"
+    },
+    {
+     "level": "mid",
+     "title": "Project Geologist / Resource Geologist",
+     "years": "3-8"
+    },
+    {
+     "level": "senior",
+     "title": "Chief Geologist / Exploration Manager",
+     "years": "8+"
+    }
+   ],
+   "progression": "Core logger / field geologist -> Mine or project geologist -> Resource geologist (Qualified Person for resource estimates) -> Chief geologist / exploration manager",
+   "related": [
+    "new-geo.environmental_geology",
+    "new-geo.remote_sensing",
+    "new-civileng.geotechnical"
+   ],
+   "education": {
+    "typical": "Bachelor's in geology; petroleum and research-heavy roles often expect a master's",
+    "certifications": [
+     "Professional Geologist (PG) license (state-specific)",
+     "MSHA miner safety training (employer-provided)",
+     "Qualified Person status for resource reporting (senior)"
+    ],
+    "pathways": [
+     "Field camp and mapping courses",
+     "Summer exploration field assistant job",
+     "Mine site co-op",
+     "Society of Economic Geologists student chapter"
+    ]
+   },
+   "new_grad_access": "medium",
+   "work": {
+    "description": "Resource geologists find and define deposits. In mining exploration, a new geologist spends field seasons mapping outcrops, collecting rock samples and, above all, logging drill core: describing rock type, alteration and mineralization meter by meter and marking intervals for assay. At an operating mine they map the pit or underground faces daily and tell the operators where ore ends and waste begins. Senior geologists build 3D models from hundreds of drill holes in Leapfrog or Vulcan to estimate how much metal is there and decide where to drill next. In oil, gas and geothermal, the same thinking happens more at a screen with seismic and well-log data.",
+    "responsibilities": [
+     "Log drill core and chips and select samples for assay",
+     "Map geology at surface, in pits or underground",
+     "Plan and supervise drill programs with contractors",
+     "Build and update 3D geologic and resource models",
+     "Reconcile predicted ore against what the mill actually receives"
+    ],
+    "day_to_day": [
+     "Log a drill core box by box under a lamp, recording rock type, veins and sulfides",
+     "Mark sample intervals and send them to the assay lab",
+     "Walk the active pit face and flag ore vs. waste with paint or markers for the shovel operator",
+     "Update the 3D model in Leapfrog with new drill holes",
+     "Check on a drill rig and adjust the hole plan with the driller"
+    ],
+    "weekly": [
+     "Drill program meeting with contractors",
+     "Review new assay results against the model",
+     "Safety meetings (MSHA sites)"
+    ],
+    "projects": [
+     "Summer exploration program on a copper or gold prospect",
+     "Resource estimate update for an annual report",
+     "Critical-mineral (lithium, rare earths) exploration",
+     "Grade control program at an operating mine"
+    ],
+    "problems_solved": [
+     "Where exactly is the ore, and is there enough to mine?",
+     "Which rock goes to the mill and which to the waste dump?",
+     "Where should the next drill hole go?"
+    ],
+    "stakeholders": [
+     "Drilling contractors",
+     "Mine engineers and operations crews",
+     "Assay labs",
+     "Exploration managers and investors"
+    ],
+    "collaboration": "Small geology team plus drillers and mine engineers; much core logging is solitary focused work.",
+    "environment": "Remote field camps and mine sites, often on rotation (for example two weeks on, two weeks off) or long field seasons; petroleum roles are mostly office-based in energy hubs.",
+    "tools": [
+     "Hand lens, rock hammer, Brunton compass",
+     "Core logging software and tablets",
+     "Leapfrog Geo",
+     "Vulcan / Datamine",
+     "Petrel (oil and gas)",
+     "ArcGIS / QGIS",
+     "Handheld XRF"
+    ],
+    "kpis": [
+     "Logging accuracy and throughput",
+     "Discovery and resource growth",
+     "Ore-grade reconciliation",
+     "Drill program on budget",
+     "Safety record"
+    ],
+    "strategic_vs_exec": "Executional at entry (logging, mapping); seniors make high-stakes calls on drill targets and resource estimates.",
+    "entry_vs_senior": "Juniors log core and map; seniors interpret the deposit, sign off on resource estimates and manage budgets and investors' expectations."
+   },
+   "skills": [
+    {
+     "id": "field_geology",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Core logging, mapping and rock and mineral identification"
+    },
+    {
+     "id": "geologic_modeling",
+     "importance": 3,
+     "essential": false,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "3D models of ore bodies or reservoirs from drill data"
+    },
+    {
+     "id": "science_domain",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Ore-deposit or petroleum geology"
+    },
+    {
+     "id": "physical_stamina",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Long field days, remote terrain and rotations"
+    },
+    {
+     "id": "safety_procedures",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "MSHA site safety around drills and heavy equipment"
+    },
+    {
+     "id": "gis",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Field maps and drill-hole plans"
+    },
+    {
+     "id": "statistics",
+     "importance": 1,
+     "essential": false,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Geostatistics for resource estimation"
+    },
+    {
+     "id": "attention_to_detail",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Consistent logging so the model is trustworthy"
+    },
+    {
+     "id": "adaptability",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Camp life, weather and changing drill plans"
+    }
+   ],
+   "differentiating_skills": [
+    "geologic_modeling",
+    "field_geology"
+   ],
+   "motivations": {
+    "primary": [
+     "adventure",
+     "curiosity",
+     "tangible"
+    ],
+    "secondary": [
+     "money",
+     "achievement"
+    ],
+    "why_rewarding": "You might be the person who finds a deposit, and you spend your days with real rocks in wild places.",
+    "drawn_to": "Geology majors who loved field camp and are fine living away from home for stretches.",
+    "not_for": "People who need a steady home routine, a city life, or a job immune to commodity price swings."
+   },
+   "dims": {
+    "collab": 0,
+    "structure": 1,
+    "mode": 1,
+    "level": 0,
+    "pace": 0,
+    "variability": 0,
+    "audience": -1,
+    "autonomy": 0,
+    "breadth": 0,
+    "horizon": -1,
+    "stability": 1,
+    "competition": 0,
+    "schedule": -2,
+    "location": -2,
+    "physical": 2
+   },
+   "experience": {
+    "stressors": [
+     "Layoffs when metal or oil prices fall",
+     "Isolation at remote camps"
+    ],
+    "frustrations": [
+     "Long rotations away from family",
+     "Exploration programs cancelled when funding dries up"
+    ],
+    "burnout_risk": "medium",
+    "hours": "Rotations of 10-12 hour days (e.g., 14 on/14 off) or long field seasons; office roles 40-50",
+    "work_life": "Hard during rotations, very free during time off",
+    "loves": [
+     "Remote landscapes",
+     "The puzzle of a deposit",
+     "Higher pay than most geoscience paths"
+    ],
+    "dislikes": [
+     "Boom-bust job security",
+     "Camp life"
+    ]
+   },
+   "pay": {
+    "region": "US",
+    "currency": "USD",
+    "entry": {
+     "low": 59000,
+     "high": 65000
+    },
+    "mid": {
+     "low": null,
+     "high": null
+    },
+    "senior": {
+     "low": null,
+     "high": null
+    },
+    "median": 99240,
+    "median_basis": "BLS OOH May 2024 median for SOC 19-2042 Geoscientists ($99,240), all sectors and levels; mining and oil and gas typically sit above the overall geoscientist median but BLS industry splits were not captured. Entry range spans two entry-level averages for exploration geologists (Payscale about $59k, Zippia about $65k).",
+    "confidence": "estimated",
+    "source_ids": [
+     "s1",
+     "s17",
+     "s18"
+    ],
+    "structure": "Base salary; field and rotation allowances, overtime or day rates, and bonuses common at mines and oil companies",
+    "variability": "medium",
+    "factors": [
+     "Commodity prices",
+     "Remote-site or rotation premiums",
+     "Oil and gas vs. mining",
+     "Graduate degree"
+    ],
+    "geography": "Mining jobs concentrate in Nevada, Arizona, Alaska, Utah and Minnesota; oil and gas in Texas, Oklahoma and Colorado.",
+    "notes": "Payscale entry-level exploration geologist about $59k (labelled 2026); Zippia entry-level about $65,000. Payscale's all-level exploration geologist average of $125,621 (2025) mostly reflects senior pay and was not used as a range. Canadian postings returned by search were excluded (not US). Confidence is 'estimated' because the median covers all geoscientists, not exploration or resource geologists, and the entry range spans two database averages rather than one sourced range."
+   },
+   "outlook": {
+    "demand": "mixed",
+    "projection": {
+     "pct": 3,
+     "period": "2024-2034",
+     "basis": "BLS SOC 19-2042 Geoscientists (all geoscientists)",
+     "source_id": "s1"
+    },
+    "trends": [
+     "Critical-mineral exploration (copper, lithium, rare earths) for electrification",
+     "Long-run shift away from oil and gas hiring",
+     "Geothermal energy growth"
+    ],
+    "emerging": [
+     "Critical-mineral exploration",
+     "Enhanced geothermal systems",
+     "Geologic carbon storage site characterization"
+    ],
+    "ai_exposure": "medium",
+    "ai_notes": "AI-assisted core imaging and exploration targeting are spreading; field mapping and core judgment remain human.",
+    "stability": "Cyclical: hiring rises and falls with metal and oil prices.",
+    "advancement": "Strong pay growth for those who become resource geologists or Qualified Persons; geologists move between mining, consulting and energy.",
+    "future_specializations": [
+     "Critical-minerals geologist",
+     "Carbon storage geologist",
+     "Geothermal geologist"
+    ]
+   },
+   "confidence": 0.55,
+   "missing": [
+    "pay.mid",
+    "pay.senior"
+   ],
+   "claims": [
+    {
+     "text": "BLS: geoscientists median $99,240 (May 2024); projected 3% growth 2024-2034, about 800 net new jobs.",
+     "source_id": "s1",
+     "kind": "verified"
+    },
+    {
+     "text": "Payscale: entry-level exploration geologist about $59k (2026).",
+     "source_id": "s17",
+     "kind": "verified"
+    },
+    {
+     "text": "Zippia: entry-level exploration geologist about $65,000 per year.",
+     "source_id": "s18",
+     "kind": "verified"
+    },
+    {
+     "text": "Entry-level exploration postings seen in searches commonly ask for a geology bachelor's, field mapping and rock identification, and logging of RC and core drilling.",
+     "kind": "inference"
+    },
+    {
+     "text": "Mining and exploration hiring is cyclical with commodity prices, and field roles often run on rotations.",
+     "kind": "inference"
+    }
+   ],
+   "researched_at": "2026-12-06"
+  },
+  {
+   "id": "new-geo.hydrology",
+   "name": "Hydrology and water-resources science",
+   "parent_field": "new-geo",
+   "subcategory": "Hydrologic science",
+   "status": "established",
+   "summary": "You measure how much water is flowing in rivers and sitting underground, keep the gauges that warn of floods running, and study water supply and quality over years.",
+   "titles": {
+    "entry": [
+     "Hydrologic Technician",
+     "Physical Scientist (entry)",
+     "Water Resources Technician"
+    ],
+    "common": [
+     "Hydrologist",
+     "Hydrogeologist",
+     "Water Resources Scientist"
+    ],
+    "alternative": [
+     "Groundwater Scientist",
+     "Surface Water Specialist",
+     "Hydrologic Technician (GS-1316)"
+    ]
+   },
+   "industries": [
+    "Federal science agencies",
+    "State water and natural-resource agencies",
+    "Water utilities and water districts",
+    "Environmental consulting"
+   ],
+   "employers": [
+    "U.S. Geological Survey (Water Science Centers)",
+    "U.S. Army Corps of Engineers",
+    "NOAA National Weather Service river forecast centers",
+    "State departments of water resources",
+    "Regional water districts"
+   ],
+   "seniority": [
+    {
+     "level": "entry",
+     "title": "Hydrologic Technician",
+     "years": "0-3"
+    },
+    {
+     "level": "mid",
+     "title": "Hydrologist",
+     "years": "3-8"
+    },
+    {
+     "level": "senior",
+     "title": "Supervisory Hydrologist / Program Chief",
+     "years": "8+"
+    }
+   ],
+   "progression": "Hydrologic technician (GS-1316) -> Hydrologist (often after a master's) -> Supervisory hydrologist / water program manager",
+   "related": [
+    "new-geo.environmental_geology",
+    "new-geo.meteorology",
+    "new-civileng.water_resources"
+   ],
+   "education": {
+    "typical": "Bachelor's in geology, hydrology, environmental science or engineering for technician roles; hydrologist roles often expect a master's",
+    "certifications": [
+     "PG license for hydrogeologists in many states",
+     "Professional Hydrologist (American Institute of Hydrology), optional"
+    ],
+    "pathways": [
+     "USGS student or Pathways internships",
+     "Field technician at a water district",
+     "Undergraduate stream or groundwater research",
+     "Seasonal hydrologic technician job"
+    ]
+   },
+   "new_grad_access": "medium",
+   "work": {
+    "description": "Hydrologists and hydrologic technicians collect and interpret water data. At a USGS Water Science Center a technician visits streamgages each month, measures river discharge by wading with a current meter or running an acoustic Doppler profiler (ADCP) from a boat or bridge, services sensors and telemetry, and measures water levels in wells. Back in the office they check and approve the data and keep the stage-discharge rating curve that converts river height into flow. During floods they go out to measure peak flows. Hydrologists use these long records to study drought, groundwater depletion, flood frequency and water quality, and write reports that water managers and flood forecasters depend on.",
+    "responsibilities": [
+     "Measure stream discharge with current meters and ADCPs, including during floods",
+     "Install, inspect and maintain gages, sensors and telemetry",
+     "Measure groundwater levels and collect water-quality samples",
+     "Review, compute and approve hydrologic records and rating curves",
+     "Analyze long-term data and write scientific or technical reports"
+    ],
+    "day_to_day": [
+     "Drive a government truck to three streamgages, check the sensors and download data",
+     "Wade a creek in waders taking velocity readings across the channel",
+     "Run an ADCP from a bridge during high water",
+     "Measure water levels in monitoring wells with an electric tape",
+     "Shift a rating curve after a storm changed the channel and approve the record"
+    ],
+    "weekly": [
+     "Field runs to a route of gages",
+     "Office days computing and reviewing records",
+     "Equipment calibration and repair"
+    ],
+    "projects": [
+     "Flood peak measurement campaign after a major storm",
+     "Groundwater-level network for a drought-stressed aquifer",
+     "Water-quality study of nutrients in a river basin",
+     "Installing a new real-time streamgage"
+    ],
+    "problems_solved": [
+     "How much water is in this river right now, and is a flood coming?",
+     "Is the aquifer running out?",
+     "Is water quality getting better or worse over decades?"
+    ],
+    "stakeholders": [
+     "Flood forecasters and emergency managers",
+     "Water managers and utilities",
+     "Engineers designing bridges and culverts",
+     "Scientists and the public using real-time data"
+    ],
+    "collaboration": "Small field teams (often pairs for safety) and an office team that reviews records; hydrologists collaborate with other scientists and cooperating agencies.",
+    "environment": "Split field and office; field work in cold, wet and fast-water conditions, from small boats and from bridges with traffic; government schedules with on-call during floods.",
+    "tools": [
+     "Acoustic Doppler current profilers (ADCP)",
+     "Mechanical and acoustic current meters",
+     "Data loggers and satellite telemetry",
+     "Electric water-level tapes and pressure transducers",
+     "Multi-parameter water-quality sondes",
+     "USGS data systems, Excel, R or Python",
+     "GIS"
+    ],
+    "kpis": [
+     "Measurement accuracy and record quality",
+     "Gage uptime",
+     "Timely record approval",
+     "Safety record"
+    ],
+    "strategic_vs_exec": "Technicians are executional and procedure-driven; hydrologists design studies and interpret long-term trends.",
+    "entry_vs_senior": "Technicians run field routes and compute records; senior hydrologists lead studies, publish reports and manage cooperative programs and budgets."
+   },
+   "skills": [
+    {
+     "id": "hydrologic_field_measurement",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Discharge measurements, gage maintenance and rating curves"
+    },
+    {
+     "id": "data_analysis",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Check, compute and trend hydrologic records"
+    },
+    {
+     "id": "safety_procedures",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Working in swift water, boats and on bridges with traffic"
+    },
+    {
+     "id": "physical_stamina",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Wading streams and hauling equipment in all weather"
+    },
+    {
+     "id": "electronics",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Install and troubleshoot sensors, loggers and telemetry"
+    },
+    {
+     "id": "science_domain",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Surface and groundwater hydrology"
+    },
+    {
+     "id": "hydraulic_modeling",
+     "importance": 1,
+     "essential": false,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Some hydrologists run runoff or groundwater models"
+    },
+    {
+     "id": "writing",
+     "importance": 2,
+     "essential": false,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Scientific reports for senior hydrologists"
+    },
+    {
+     "id": "python",
+     "importance": 1,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Scripting data checks and analysis (R or Python)"
+    }
+   ],
+   "differentiating_skills": [
+    "hydrologic_field_measurement",
+    "electronics"
+   ],
+   "motivations": {
+    "primary": [
+     "tangible",
+     "social_impact",
+     "security"
+    ],
+    "secondary": [
+     "curiosity",
+     "adventure"
+    ],
+    "why_rewarding": "The data you collect feeds real-time flood warnings and decades-long water records the whole country uses.",
+    "drawn_to": "People who like water, gear and outdoor routines and want a stable government science job.",
+    "not_for": "People who dislike cold, wet fieldwork, government pay scales, or slow promotion steps."
+   },
+   "dims": {
+    "collab": 0,
+    "structure": -1,
+    "mode": 2,
+    "level": 1,
+    "pace": -1,
+    "variability": 1,
+    "audience": -1,
+    "autonomy": 1,
+    "breadth": 0,
+    "horizon": -1,
+    "stability": -2,
+    "competition": -2,
+    "schedule": -1,
+    "location": -2,
+    "physical": 2
+   },
+   "experience": {
+    "stressors": [
+     "Dangerous high-water measurements",
+     "Being on call during floods"
+    ],
+    "frustrations": [
+     "Equipment failures in remote spots",
+     "Federal hiring freezes and budget uncertainty"
+    ],
+    "burnout_risk": "low",
+    "hours": "40 standard government week; extra and odd hours during floods",
+    "work_life": "Generally good; flood events are intense but short",
+    "loves": [
+     "Outdoor field routes",
+     "Data that matters for public safety",
+     "Government stability and benefits"
+    ],
+    "dislikes": [
+     "Cold-water fieldwork in winter",
+     "Slow federal processes"
+    ]
+   },
+   "pay": {
+    "region": "US",
+    "currency": "USD",
+    "entry": {
+     "low": 57150,
+     "high": 64790
+    },
+    "mid": {
+     "low": null,
+     "high": null
+    },
+    "senior": {
+     "low": null,
+     "high": null
+    },
+    "median": 92060,
+    "median_basis": "BLS OOH May 2024 median for SOC 19-2043 Hydrologists ($92,060; the May 2025 OEWS table lists $103,600). Entry range uses two BLS May 2025 medians for the technician occupation new grads usually enter: geological and hydrologic technicians overall ($57,150) and hydrologic technicians ($64,790); these are medians, not entry averages.",
+    "confidence": "sourced",
+    "source_ids": [
+     "s2",
+     "s7"
+    ],
+    "structure": "Base salary on federal (GS) or state scales; government pension and benefits; overtime during floods",
+    "variability": "low",
+    "factors": [
+     "Federal GS grade and locality",
+     "Master's degree",
+     "Consulting vs. government",
+     "PG license for hydrogeologists"
+    ],
+    "geography": "Federal pay follows GS locality tables; Water Science Centers exist in every state.",
+    "notes": "Researcher's May 2024 technician figures ($50,510 and $58,570) could not be re-confirmed and were replaced with the May 2025 figures BLS now shows. No dated GS-1316 salary range was captured from searches; mid and senior ranges not found."
+   },
+   "outlook": {
+    "demand": "stable",
+    "projection": {
+     "pct": 0,
+     "period": "2024-2034",
+     "basis": "BLS SOC 19-2043 Hydrologists",
+     "source_id": "s2"
+    },
+    "trends": [
+     "Drought and groundwater depletion drive water-supply studies",
+     "More real-time sensors and telemetry",
+     "Flood risk and extreme events increase demand for measurements"
+    ],
+    "emerging": [
+     "Non-contact streamflow measurement (radar, imagery)",
+     "Water-quality sensor networks"
+    ],
+    "ai_exposure": "low",
+    "ai_notes": "Automated data screening and non-contact sensors reduce some routine checking, but field measurement and judgment on records stay human.",
+    "stability": "Stable but small and budget-dependent; about 500 hydrologist openings a year come mostly from replacement.",
+    "advancement": "Technician to hydrologist often requires a master's; federal ladders are structured but slow.",
+    "future_specializations": [
+     "Hydroinformatics / water data science"
+    ]
+   },
+   "confidence": 0.7,
+   "missing": [
+    "pay.mid",
+    "pay.senior"
+   ],
+   "claims": [
+    {
+     "text": "BLS: hydrologists median $92,060 (May 2024); about 6,300 jobs; 0% projected change 2024-2034 with about 500 openings a year.",
+     "source_id": "s2",
+     "kind": "verified"
+    },
+    {
+     "text": "BLS: geological and hydrologic technicians median $57,150 (May 2025); hydrologic technicians $64,790 (May 2025); typical entry education an associate's degree.",
+     "source_id": "s7",
+     "kind": "verified"
+    },
+    {
+     "text": "USGS hydrologic technician postings list discharge measurements with conventional meters and ADCPs, developing stage-discharge ratings, maintaining sensing and telemetry equipment, and groundwater and water-quality work.",
+     "source_id": "s20",
+     "kind": "common_pattern"
+    },
+    {
+     "text": "USGS describes the GS-1316 hydrologic technician series as ranging from entry-level to journey and supervisory roles.",
+     "source_id": "s19",
+     "kind": "common_pattern"
+    },
+    {
+     "text": "A USGS hydro technician describes monthly gage inspections, streamflow measurements, field data processing and gage maintenance.",
+     "source_id": "s29",
+     "kind": "common_pattern"
+    }
+   ],
+   "researched_at": "2026-12-06"
+  },
+  {
+   "id": "new-geo.meteorology",
+   "name": "Meteorology and weather forecasting",
+   "parent_field": "new-geo",
+   "subcategory": "Atmospheric science",
+   "status": "established",
+   "summary": "You read radar, satellite images and computer weather models to forecast the weather and decide when to warn people about storms, floods or heat.",
+   "titles": {
+    "entry": [
+     "Meteorologist (GS-5/7/9)",
+     "Forecaster",
+     "Weather Analyst"
+    ],
+    "common": [
+     "Meteorologist",
+     "Forecaster",
+     "Operational Meteorologist"
+    ],
+    "alternative": [
+     "Broadcast Meteorologist",
+     "Atmospheric Scientist",
+     "Aviation Meteorologist",
+     "Energy Meteorologist"
+    ]
+   },
+   "industries": [
+    "Federal government (NWS)",
+    "Private weather companies",
+    "Broadcast media",
+    "Energy trading and utilities",
+    "Military weather",
+    "Aviation"
+   ],
+   "employers": [
+    "NOAA National Weather Service",
+    "U.S. Air Force weather",
+    "AccuWeather",
+    "DTN",
+    "The Weather Company",
+    "Local TV stations",
+    "Utilities and energy traders"
+   ],
+   "seniority": [
+    {
+     "level": "entry",
+     "title": "Meteorologist (GS-5/7/9, developmental)",
+     "years": "0-3"
+    },
+    {
+     "level": "mid",
+     "title": "Journey forecaster (GS-11/12)",
+     "years": "3-8"
+    },
+    {
+     "level": "senior",
+     "title": "Lead forecaster / Science and Operations Officer / Meteorologist in Charge",
+     "years": "8+"
+    }
+   ],
+   "progression": "NWS: entry meteorologist (GS-5/7/9, developmental) -> GS-12 forecaster -> lead forecaster -> science officer or meteorologist-in-charge. Private: forecaster -> senior forecaster -> product/operations lead",
+   "related": [
+    "new-geo.hydrology",
+    "data.data_science"
+   ],
+   "education": {
+    "typical": "Bachelor's in meteorology or atmospheric science meeting federal coursework requirements (calculus, physics, dynamic meteorology); research roles need a master's or PhD",
+    "certifications": [
+     "AMS Certified Broadcast Meteorologist (for TV)",
+     "AMS Certified Consulting Meteorologist (senior)"
+    ],
+    "pathways": [
+     "NWS student volunteer or Pathways internship",
+     "University forecasting competitions and storm-chasing classes",
+     "Campus TV weather",
+     "Air Force weather"
+    ]
+   },
+   "new_grad_access": "medium",
+   "work": {
+    "description": "Operational meteorologists turn observations and model output into forecasts and warnings. At a National Weather Service office, a forecaster on shift studies surface and upper-air maps, radar and satellite, compares models like the GFS, ECMWF and HRRR, and updates the gridded forecast for their region. When storms develop they watch radar and decide, in minutes, whether to issue a severe thunderstorm, tornado or flash flood warning, and they brief emergency managers. Private meteorologists forecast for specific customers: wind and temperature for energy traders, road ice for transportation departments, or the evening TV forecast. The work is judged on forecast accuracy and on warnings that give people time to act.",
+    "responsibilities": [
+     "Analyze observations, radar, satellite and model guidance",
+     "Produce and update public, aviation or customer forecasts",
+     "Issue watches and warnings during hazardous weather",
+     "Brief emergency managers, customers or viewers",
+     "Verify forecasts and learn from misses"
+    ],
+    "day_to_day": [
+     "Start a shift by reading the previous forecaster's discussion and the latest model runs",
+     "Update the 7-day gridded forecast and write the area forecast discussion",
+     "Watch radar during a storm line and issue a severe thunderstorm warning",
+     "Launch a weather balloon (at upper-air sites) and check the sounding",
+     "Call county emergency managers before a winter storm"
+    ],
+    "weekly": [
+     "Rotating day, evening and overnight shifts",
+     "Forecast verification and training sessions",
+     "Outreach talks, storm-spotter training or school visits"
+    ],
+    "projects": [
+     "Storm-spotter training program",
+     "Local study of a high-impact event",
+     "Decision-support briefings for a large outdoor event",
+     "Building a custom forecast product for an energy client"
+    ],
+    "problems_solved": [
+     "Will it be dangerous, where and when?",
+     "Do people have enough warning to get to safety?",
+     "How much power demand or renewable output will the weather drive?"
+    ],
+    "stakeholders": [
+     "The public",
+     "Emergency managers",
+     "Airlines and pilots",
+     "Utilities and energy traders",
+     "Broadcast viewers and producers"
+    ],
+    "collaboration": "Small shift teams that hand off continuously; high coordination with neighboring offices and partners during big events.",
+    "environment": "On-site forecast office or broadcast studio, 24/7 rotating shifts at the NWS; some private roles are remote.",
+    "tools": [
+     "AWIPS (NWS)",
+     "Radar and satellite viewers (GR2Analyst)",
+     "Model output (GFS, ECMWF, HRRR, NAM)",
+     "Python (MetPy)",
+     "Graphics systems for broadcast",
+     "Upper-air sounding equipment"
+    ],
+    "kpis": [
+     "Forecast accuracy and verification scores",
+     "Warning lead time and false-alarm rate",
+     "Customer or viewer satisfaction"
+    ],
+    "strategic_vs_exec": "Mostly executional forecasting during shifts, but each warning is a judgment call; seniors set office priorities, training and science programs.",
+    "entry_vs_senior": "Entry meteorologists train under supervision toward full forecasting duties; leads run shifts during severe weather and manage the office's science and staff."
+   },
+   "skills": [
+    {
+     "id": "meteorological_analysis",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Read observations, radar and models to forecast and warn"
+    },
+    {
+     "id": "forecasting",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Turn uncertain guidance into specific, verifiable forecasts"
+    },
+    {
+     "id": "quantitative_reasoning",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Calculus- and physics-based atmospheric reasoning"
+    },
+    {
+     "id": "composure_under_pressure",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Make warning decisions in minutes during dangerous storms"
+    },
+    {
+     "id": "public_speaking",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Briefings, outreach and broadcast"
+    },
+    {
+     "id": "python",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Plot and analyze model and observation data"
+    },
+    {
+     "id": "aviation_weather",
+     "importance": 1,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Aviation forecasts (TAFs) at NWS and airline offices"
+    },
+    {
+     "id": "teamwork",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Shift handoffs and coordination during events"
+    }
+   ],
+   "differentiating_skills": [
+    "meteorological_analysis",
+    "composure_under_pressure",
+    "forecasting"
+   ],
+   "motivations": {
+    "primary": [
+     "curiosity",
+     "social_impact",
+     "problem_solving"
+    ],
+    "secondary": [
+     "helping",
+     "mastery"
+    ],
+    "why_rewarding": "A good warning saves lives, and you get immediate feedback on whether your forecast was right.",
+    "drawn_to": "Weather enthusiasts who love storms, physics and quick decisions with real stakes.",
+    "not_for": "People who need a fixed daytime schedule or dislike being publicly wrong."
+   },
+   "dims": {
+    "collab": 0,
+    "structure": 0,
+    "mode": 2,
+    "level": 1,
+    "pace": 2,
+    "variability": 1,
+    "audience": 1,
+    "autonomy": 0,
+    "breadth": -1,
+    "horizon": 2,
+    "stability": -1,
+    "competition": 0,
+    "schedule": -2,
+    "location": -2,
+    "physical": -2
+   },
+   "experience": {
+    "stressors": [
+     "High-stakes warning decisions",
+     "Severe-weather events that run long",
+     "Public criticism of busted forecasts"
+    ],
+    "frustrations": [
+     "Rotating overnight and holiday shifts",
+     "Few openings and relocation for first job"
+    ],
+    "burnout_risk": "medium",
+    "hours": "40 per week on rotating shifts including nights, weekends and holidays; long shifts during major events",
+    "work_life": "Shift work is hard on sleep and social life; time off is predictable once schedules post",
+    "loves": [
+     "Watching weather unfold",
+     "Clear daily feedback",
+     "Public service"
+    ],
+    "dislikes": [
+     "Overnight shifts",
+     "Few job openings in desired locations"
+    ]
+   },
+   "pay": {
+    "region": "US",
+    "currency": "USD",
+    "entry": {
+     "low": null,
+     "high": null
+    },
+    "mid": {
+     "low": null,
+     "high": null
+    },
+    "senior": {
+     "low": null,
+     "high": null
+    },
+    "median": 99070,
+    "median_basis": "BLS OOH May 2025 median for SOC 19-2021 Atmospheric and space scientists ($99,070; May 2024 was $97,450), all sectors and levels including research roles.",
+    "confidence": "sourced",
+    "source_ids": [
+     "s3",
+     "s21"
+    ],
+    "structure": "Base salary; federal night, Sunday and holiday differentials; broadcast contracts vary widely",
+    "variability": "medium",
+    "factors": [
+     "Federal GS grade and locality",
+     "Broadcast market size",
+     "Private-sector specialty (energy pays more)",
+     "Graduate degree for research"
+    ],
+    "geography": "NWS offices are spread nationwide; new grads usually relocate to wherever an opening exists.",
+    "notes": "NWS hires entry meteorologists at GS-5/7/9 with promotion to GS-12 without reapplying, but no dated, URL-attributable GS pay range was captured from searches, so entry pay is left null. No private-sector or broadcast salary data was found."
+   },
+   "outlook": {
+    "demand": "stable",
+    "projection": {
+     "pct": 3,
+     "period": "2025-2035",
+     "basis": "BLS SOC 19-2021 Atmospheric and space scientists (current OOH page; replaces an unconfirmed 1% 2024-2034 figure)",
+     "source_id": "s3"
+    },
+    "trends": [
+     "Private weather companies and energy firms hire for customer-specific forecasts",
+     "Impact-based decision support for emergency managers",
+     "Federal staffing levels depend on budgets"
+    ],
+    "emerging": [
+     "AI weather models (machine-learned global forecasts)",
+     "Renewable-energy forecasting"
+    ],
+    "ai_exposure": "high",
+    "ai_notes": "Machine-learned weather models now rival traditional models on some forecasts; the human role shifts toward interpreting guidance, warning decisions and communicating risk.",
+    "stability": "Small field with few openings; most openings come from retirements and job changes.",
+    "advancement": "Federal ladder to GS-12 is built in; beyond that, lead and management posts are limited.",
+    "future_specializations": [
+     "Energy/renewables meteorologist",
+     "AI weather model evaluation"
+    ]
+   },
+   "confidence": 0.6,
+   "missing": [
+    "pay.entry",
+    "pay.mid",
+    "pay.senior"
+   ],
+   "claims": [
+    {
+     "text": "BLS: atmospheric scientists including meteorologists median $99,070 (May 2025; $97,450 in May 2024); about 10,700 jobs in 2025; projected 3% growth 2025-2035 with about 800 openings a year; typical entry is a bachelor's, research roles usually need a master's or PhD.",
+     "source_id": "s3",
+     "kind": "verified"
+    },
+    {
+     "text": "NWS no longer advertises 'Meteorologist Intern'; entry openings are advertised as 'Meteorologist' at GS-5/7/9 and can progress to GS-12 without reapplying.",
+     "source_id": "s21",
+     "kind": "verified"
+    },
+    {
+     "text": "Forecast offices run 24/7 rotating shifts including nights and holidays.",
+     "kind": "inference"
+    }
+   ],
+   "researched_at": "2026-12-06"
+  },
+  {
+   "id": "new-geo.land_surveying",
+   "name": "Land surveying",
+   "parent_field": "new-geo",
+   "subcategory": "Surveying and mapping",
+   "status": "established",
+   "summary": "You measure land precisely with GPS and laser instruments to mark property lines and map the ground before anything gets built, and once licensed you sign the legal survey.",
+   "titles": {
+    "entry": [
+     "Survey Technician",
+     "Instrument Operator",
+     "Survey Rodman / Chainman",
+     "Survey CAD Technician"
+    ],
+    "common": [
+     "Party Chief",
+     "Land Surveyor",
+     "Surveyor-in-Training (SIT/LSIT)"
+    ],
+    "alternative": [
+     "Professional Land Surveyor (PLS / PS)",
+     "Geodetic Surveyor",
+     "Construction Surveyor",
+     "Survey Crew Chief"
+    ]
+   },
+   "industries": [
+    "Civil engineering and surveying firms",
+    "State departments of transportation",
+    "Construction",
+    "Energy and utilities",
+    "Title and real estate",
+    "Federal mapping"
+   ],
+   "employers": [
+    "Civil engineering and surveying firms such as Bowman Consulting and Kimley-Horn",
+    "State DOTs",
+    "County surveyor offices",
+    "NOAA National Geodetic Survey",
+    "Pipeline and utility companies"
+   ],
+   "seniority": [
+    {
+     "level": "entry",
+     "title": "Survey Technician / Instrument Operator",
+     "years": "0-3"
+    },
+    {
+     "level": "mid",
+     "title": "Party Chief / Surveyor-in-Training",
+     "years": "3-6"
+    },
+    {
+     "level": "senior",
+     "title": "Professional Land Surveyor / Survey Manager",
+     "years": "6+"
+    }
+   ],
+   "progression": "Survey technician -> Instrument operator -> Party chief -> SIT/LSIT (passed FS exam) -> Professional Land Surveyor (passed PS and state exam) -> Survey manager or firm owner",
+   "related": [
+    "new-geo.gis_analyst",
+    "new-geo.remote_sensing",
+    "construct.field_engineering",
+    "new-civileng.civil_technician",
+    "new-civileng.land_development"
+   ],
+   "education": {
+    "typical": "Bachelor's in surveying, geomatics or civil engineering for the licensure path; many technicians start with a high school diploma or associate's degree",
+    "certifications": [
+     "NCEES Fundamentals of Surveying (FS) exam -> Surveyor-in-Training",
+     "NCEES Principles and Practice of Surveying (PS) exam",
+     "State-specific surveying law exam",
+     "Professional Land Surveyor license",
+     "FAA Part 107 drone license (useful)"
+    ],
+    "pathways": [
+     "Summer survey crew job",
+     "Geomatics or surveying degree program",
+     "Civil engineering firm internship",
+     "Construction layout crew"
+    ]
+   },
+   "new_grad_access": "high",
+   "work": {
+    "description": "Land surveyors measure and document the land. Entry-level survey technicians work on a two- or three-person crew: setting up a robotic total station or GNSS receiver, holding the rod or prism, finding old iron pins and monuments, and staking where a new road or building goes. Back in the office, they process the field data in Trimble Business Center or Civil 3D to draft topographic maps and plats. Licensed surveyors research deeds and old plats, reconcile conflicting records to decide where a boundary legally is, and sign and seal the survey that lenders, title companies, engineers and courts rely on.",
+    "responsibilities": [
+     "Run total station, GNSS and level equipment to collect measurements",
+     "Search for and set boundary monuments and control points",
+     "Stake out roads, utilities and buildings for construction",
+     "Process field data and draft topographic surveys and plats",
+     "Research deeds, plats and records; write legal descriptions (licensed surveyors)"
+    ],
+    "day_to_day": [
+     "Load the truck and drive to a new subdivision site at 7 a.m.",
+     "Set up a GNSS base station and collect topo shots across a field",
+     "Dig with a metal detector to find a buried iron pin at a property corner",
+     "Stake curb lines for a paving crew",
+     "Process the day's data in Trimble Business Center and draft it in Civil 3D"
+    ],
+    "weekly": [
+     "Mix of field days and office drafting",
+     "Crew scheduling with the survey manager",
+     "Equipment checks and calibration"
+    ],
+    "projects": [
+     "ALTA/NSPS land title survey for a commercial property sale",
+     "Topographic survey for a new school site",
+     "Construction staking for a highway project",
+     "Boundary dispute resolution between neighbors"
+    ],
+    "problems_solved": [
+     "Where exactly is the property line?",
+     "What does the ground look like before engineers design on it?",
+     "Is the building going in exactly where the plans say?"
+    ],
+    "stakeholders": [
+     "Civil engineers and contractors",
+     "Property owners and title companies",
+     "Attorneys and courts in disputes",
+     "County recorders and planning offices"
+    ],
+    "collaboration": "Tight field crews of 2-3 people; office drafting team; licensed surveyor reviews and signs.",
+    "environment": "Mostly outdoors early in career in all weather, then increasingly office-based; travel by truck to sites.",
+    "tools": [
+     "Robotic total stations (Trimble, Leica)",
+     "GNSS receivers and data collectors",
+     "Digital levels",
+     "Trimble Business Center",
+     "AutoCAD Civil 3D",
+     "Drones with photogrammetry or lidar",
+     "Metal detectors and hand tools"
+    ],
+    "kpis": [
+     "Measurement accuracy and closure",
+     "Crew productivity (jobs per week)",
+     "Rework avoided",
+     "Turnaround on survey deliverables"
+    ],
+    "strategic_vs_exec": "Highly executional early (field measurement, staking); licensed surveyors make the legal judgment calls and manage projects.",
+    "entry_vs_senior": "Technicians run instruments and draft; party chiefs run crews; licensed surveyors research records, decide boundaries, sign surveys and often own or run firms."
+   },
+   "skills": [
+    {
+     "id": "land_surveying",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Total station, GNSS and boundary survey methods"
+    },
+    {
+     "id": "construction_layout",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Stake roads, utilities and buildings from plans"
+    },
+    {
+     "id": "cad",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Draft surveys and plats in Civil 3D"
+    },
+    {
+     "id": "attention_to_detail",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Small measurement errors become legal and construction problems"
+    },
+    {
+     "id": "quantitative_reasoning",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Trigonometry and coordinate geometry for computations"
+    },
+    {
+     "id": "blueprint_reading",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Read engineering plans for staking"
+    },
+    {
+     "id": "physical_stamina",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "All-day field work in all weather"
+    },
+    {
+     "id": "legal_research",
+     "importance": 1,
+     "essential": false,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Deed and record research for boundary decisions"
+    },
+    {
+     "id": "teamwork",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Two- or three-person crews"
+    }
+   ],
+   "differentiating_skills": [
+    "land_surveying",
+    "construction_layout",
+    "legal_research"
+   ],
+   "motivations": {
+    "primary": [
+     "tangible",
+     "mastery",
+     "security"
+    ],
+    "secondary": [
+     "building",
+     "entrepreneurship"
+    ],
+    "why_rewarding": "You work outside, see projects get built on your marks, and a license gives you a career (or a firm) of your own.",
+    "drawn_to": "People who like math, gadgets and being outdoors, and want a clear license-based career path.",
+    "not_for": "People who dislike weather, early starts or precise, repetitive measurement work."
+   },
+   "dims": {
+    "collab": 1,
+    "structure": -2,
+    "mode": 1,
+    "level": 2,
+    "pace": 1,
+    "variability": 1,
+    "audience": 0,
+    "autonomy": -1,
+    "breadth": 0,
+    "horizon": 1,
+    "stability": 0,
+    "competition": 0,
+    "schedule": -1,
+    "location": -2,
+    "physical": 2
+   },
+   "experience": {
+    "stressors": [
+     "Construction deadlines",
+     "Liability for errors on signed surveys"
+    ],
+    "frustrations": [
+     "Weather delays",
+     "Missing or contradictory old records"
+    ],
+    "burnout_risk": "medium",
+    "hours": "40-50; seasonal peaks in construction season; early starts",
+    "work_life": "Predictable outside busy construction season",
+    "loves": [
+     "Outdoor work",
+     "Seeing projects built",
+     "Strong demand for licensed surveyors"
+    ],
+    "dislikes": [
+     "Extreme weather in the field",
+     "Low starting pay for technicians"
+    ]
+   },
+   "pay": {
+    "region": "US",
+    "currency": "USD",
+    "entry": {
+     "low": 54240,
+     "high": null
+    },
+    "mid": {
+     "low": null,
+     "high": null
+    },
+    "senior": {
+     "low": null,
+     "high": null
+    },
+    "median": 75440,
+    "median_basis": "BLS OOH May 2025 median for SOC 17-1022 Surveyors ($75,440; May 2024 was $72,740). Entry low is the BLS May 2025 median for SOC 17-3031 Surveying and mapping technicians ($54,240), the job most new grads start in.",
+    "confidence": "sourced",
+    "source_ids": [
+     "s4",
+     "s5"
+    ],
+    "structure": "Base salary or hourly; overtime common for field crews; firm owners earn profit share",
+    "variability": "low",
+    "factors": [
+     "PLS license",
+     "Metro area",
+     "Construction activity",
+     "Field vs. office role"
+    ],
+    "geography": "Demand follows construction and energy activity; strong in fast-growing Sun Belt metros.",
+    "notes": "No dated entry-level or senior ranges specific to licensed surveyors were found."
+   },
+   "outlook": {
+    "demand": "growing",
+    "projection": {
+     "pct": 6,
+     "period": "2025-2035",
+     "basis": "BLS SOC 17-1022 Surveyors (current OOH page, 2025-2035)",
+     "source_id": "s4"
+    },
+    "trends": [
+     "Infrastructure and construction spending sustain demand",
+     "Retirements of licensed surveyors create openings",
+     "Drones, scanning and GNSS make crews smaller and faster"
+    ],
+    "emerging": [
+     "Drone lidar surveying",
+     "Mobile mapping and 3D laser scanning"
+    ],
+    "ai_exposure": "low",
+    "ai_notes": "Automation speeds data processing and drafting, but boundary decisions and licensed sign-off stay human; field work remains hands-on.",
+    "stability": "Stable demand with cycles tied to construction.",
+    "advancement": "License is the big step; licensed surveyors are in demand and many own firms.",
+    "future_specializations": [
+     "Drone/lidar survey specialist",
+     "3D scanning and BIM survey"
+    ]
+   },
+   "confidence": 0.7,
+   "missing": [
+    "pay.entry.high",
+    "pay.mid",
+    "pay.senior"
+   ],
+   "claims": [
+    {
+     "text": "BLS: surveyors median $75,440 (May 2025), lowest 10% under $46,880, highest 10% over $125,590; projected 6% growth 2025-2035 from about 52,000 jobs, about 3,100 openings a year.",
+     "source_id": "s4",
+     "kind": "verified"
+    },
+    {
+     "text": "BLS: surveying and mapping technicians median $54,240 (May 2025); typical entry is a high school diploma with moderate-term on-the-job training.",
+     "source_id": "s5",
+     "kind": "verified"
+    },
+    {
+     "text": "The FS exam is generally the first step toward licensure; the PS exam follows after professional experience, and many states add a state-specific exam.",
+     "source_id": "s25",
+     "kind": "common_pattern"
+    },
+    {
+     "text": "Oklahoma requires an Oklahoma Law and Surveying exam as the final step to the P.S. license.",
+     "source_id": "s26",
+     "kind": "verified"
+    }
+   ],
+   "researched_at": "2026-12-06"
+  }
+ ],
+ "clusters": [
+  {
+   "id": "new-geo.c1",
+   "name": "Map on a screen, from the sky, or on the ground?",
+   "members": [
+    "new-geo.gis_analyst",
+    "new-geo.remote_sensing",
+    "new-geo.land_surveying"
+   ],
+   "common": "All three make maps and spatial data, often for the same engineering or government projects; students who like 'maps' often can't tell them apart.",
+   "differences": [
+    {
+     "id": "new-geo.gis_analyst",
+     "distinct": "Manages and analyzes map data that already exists so organizations can use it",
+     "responsibilities": "Edit geodatabases, run spatial analysis, publish web maps",
+     "skills": [
+      "gis",
+      "sql",
+      "python"
+     ],
+     "motivations": [
+      "data",
+      "problem_solving"
+     ],
+     "preferences": "Desk, regular hours, remote-friendly, moderate variety"
+    },
+    {
+     "id": "new-geo.remote_sensing",
+     "distinct": "Creates new measurements from imagery and lidar collected from above",
+     "responsibilities": "Process imagery and point clouds, classify land cover, detect change",
+     "skills": [
+      "remote_sensing_analysis",
+      "machine_learning",
+      "statistics"
+     ],
+     "motivations": [
+      "curiosity",
+      "innovation"
+     ],
+     "preferences": "Most analytical and solitary, heavy computing, behind the scenes"
+    },
+    {
+     "id": "new-geo.land_surveying",
+     "distinct": "Measures the ground in person and carries legal responsibility for boundaries",
+     "responsibilities": "Field measurement, staking, plats, legal descriptions",
+     "skills": [
+      "land_surveying",
+      "construction_layout",
+      "legal_research"
+     ],
+     "motivations": [
+      "tangible",
+      "mastery"
+     ],
+     "preferences": "Hands-on, outdoors, crew-based, license path"
+    }
+   ],
+   "question_ids": [
+    "new-geo.q1",
+    "new-geo.q2",
+    "new-geo.q3",
+    "new-geo.q6"
+   ],
+   "fit_patterns": [
+    {
+     "id": "new-geo.gis_analyst",
+     "pattern": "Picks publishing live web maps, regular desk hours and planners/utility crews as the audience"
+    },
+    {
+     "id": "new-geo.remote_sensing",
+     "pattern": "Picks classifying satellite or lidar data and scripting big-data processing; comfortable working alone"
+    },
+    {
+     "id": "new-geo.land_surveying",
+     "pattern": "Picks finding iron pins, standing behind a total station and having a signed plat relied on"
+    }
+   ]
+  },
+  {
+   "id": "new-geo.c2",
+   "name": "Which geologist job: contamination, resources, or water?",
+   "members": [
+    "new-geo.environmental_geology",
+    "new-geo.resource_geology",
+    "new-geo.hydrology"
+   ],
+   "common": "All three hire geology and environmental-science grads, mix field and office work and deal with what's underground.",
+   "differences": [
+    {
+     "id": "new-geo.environmental_geology",
+     "distinct": "Consulting work on pollution, driven by regulators, property deals and billable hours",
+     "responsibilities": "Drilling oversight, well sampling, Phase I/II reports",
+     "skills": [
+      "environmental_site_assessment",
+      "field_geology",
+      "compliance"
+     ],
+     "motivations": [
+      "problem_solving",
+      "social_impact"
+     ],
+     "preferences": "High variety, client deadlines, frequent travel to local sites"
+    },
+    {
+     "id": "new-geo.resource_geology",
+     "distinct": "Finding and modeling ore or energy deposits, often at remote sites on rotation",
+     "responsibilities": "Core logging, mapping, 3D resource models",
+     "skills": [
+      "geologic_modeling",
+      "field_geology"
+     ],
+     "motivations": [
+      "adventure",
+      "curiosity"
+     ],
+     "preferences": "Remote rotations, cyclical industry, most hands-on with rock"
+    },
+    {
+     "id": "new-geo.hydrology",
+     "distinct": "Long-term measurement of rivers and aquifers, usually for government",
+     "responsibilities": "Streamgaging, well levels, records and reports",
+     "skills": [
+      "hydrologic_field_measurement",
+      "electronics"
+     ],
+     "motivations": [
+      "security",
+      "social_impact"
+     ],
+     "preferences": "Stable public employer, deliberate pace, outdoors in water"
+    }
+   ],
+   "question_ids": [
+    "new-geo.q2",
+    "new-geo.q3",
+    "new-geo.q4",
+    "new-geo.q5"
+   ],
+   "fit_patterns": [
+    {
+     "id": "new-geo.environmental_geology",
+     "pattern": "Picks the drill rig at a gas station, the Phase I report and writing for a regulator"
+    },
+    {
+     "id": "new-geo.resource_geology",
+     "pattern": "Picks remote rotations, 3D ore-body models and long field seasons"
+    },
+    {
+     "id": "new-geo.hydrology",
+     "pattern": "Picks measuring a flood peak, fixing a rating curve and long-term monitoring"
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "new-geo.q1",
+   "stage": "refine",
+   "prompt": "A river town is hit by a major flood. Your team is asked to help. Which job do you take?",
+   "choices": [
+    {
+     "id": "a",
+     "label": "Go out at the flood peak and measure how much water the river is carrying from a bridge",
+     "effects": {
+      "new-geo.hydrology": 3,
+      "new-geo.land_surveying": 1,
+      "new-geo.meteorology": -1
+     },
+     "dims": {
+      "physical": 2
+     },
+     "motivations": [
+      "adventure"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "Build a live web map of flooded parcels and closed roads for emergency managers",
+     "effects": {
+      "new-geo.gis_analyst": 3,
+      "new-geo.remote_sensing": 1,
+      "new-geo.resource_geology": -1
+     },
+     "dims": {
+      "physical": -2
+     },
+     "motivations": [
+      "helping"
+     ]
+    },
+    {
+     "id": "c",
+     "label": "Compare before-and-after satellite images to outline exactly where the water spread",
+     "effects": {
+      "new-geo.remote_sensing": 3,
+      "new-geo.gis_analyst": 1,
+      "new-geo.land_surveying": -1
+     },
+     "dims": {
+      "audience": -2
+     },
+     "motivations": [
+      "data"
+     ]
+    },
+    {
+     "id": "d",
+     "label": "The day before, read radar and models and decide when to issue the flood warning",
+     "effects": {
+      "new-geo.meteorology": 3,
+      "new-geo.hydrology": 1,
+      "new-geo.resource_geology": -1
+     },
+     "dims": {
+      "pace": 2
+     },
+     "motivations": [
+      "social_impact"
+     ]
+    }
+   ],
+   "differentiates": [
+    "new-geo.hydrology",
+    "new-geo.gis_analyst",
+    "new-geo.remote_sensing",
+    "new-geo.meteorology"
+   ],
+   "dimensions": [
+    "physical",
+    "pace",
+    "audience"
+   ],
+   "follow_up": {
+    "a": [
+     "new-geo.q3"
+    ]
+   },
+   "why": "Same event, four different kinds of earth-science work: field measurement, mapping, imagery, forecasting."
+  },
+  {
+   "id": "new-geo.q2",
+   "stage": "refine",
+   "prompt": "It's 2 p.m. on a Tuesday in your first year. Where would you rather be?",
+   "choices": [
+    {
+     "id": "a",
+     "label": "On a drill rig in a gas station lot, logging soil cores in steel-toe boots",
+     "effects": {
+      "new-geo.environmental_geology": 3,
+      "new-geo.resource_geology": 1,
+      "new-geo.gis_analyst": -1
+     },
+     "dims": {
+      "physical": 2,
+      "variability": 1
+     },
+     "motivations": [
+      "tangible"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "At a remote exploration camp on a two-week rotation, logging rock core",
+     "effects": {
+      "new-geo.resource_geology": 3,
+      "new-geo.meteorology": -1,
+      "new-geo.gis_analyst": -1
+     },
+     "dims": {
+      "schedule": -2,
+      "location": -2
+     },
+     "motivations": [
+      "adventure"
+     ]
+    },
+    {
+     "id": "c",
+     "label": "Behind a total station on a new subdivision, staking where the roads go",
+     "effects": {
+      "new-geo.land_surveying": 3,
+      "new-geo.gis_analyst": -1,
+      "new-geo.remote_sensing": -1
+     },
+     "dims": {
+      "physical": 2,
+      "collab": 1
+     },
+     "motivations": [
+      "building"
+     ]
+    },
+    {
+     "id": "d",
+     "label": "At two monitors, cleaning up a county's property-line map",
+     "effects": {
+      "new-geo.gis_analyst": 2,
+      "new-geo.remote_sensing": 1,
+      "new-geo.resource_geology": -2
+     },
+     "dims": {
+      "physical": -2,
+      "location": 1
+     },
+     "motivations": [
+      "data"
+     ]
+    },
+    {
+     "id": "e",
+     "label": "At the forecast desk, updating tonight's storm forecast",
+     "effects": {
+      "new-geo.meteorology": 2,
+      "new-geo.land_surveying": -1
+     },
+     "dims": {
+      "pace": 2
+     },
+     "motivations": [
+      "curiosity"
+     ]
+    }
+   ],
+   "differentiates": [
+    "new-geo.environmental_geology",
+    "new-geo.resource_geology",
+    "new-geo.land_surveying",
+    "new-geo.gis_analyst",
+    "new-geo.meteorology"
+   ],
+   "dimensions": [
+    "physical",
+    "location",
+    "schedule"
+   ],
+   "follow_up": {
+    "a": [
+     "new-geo.q4"
+    ]
+   },
+   "why": "Separates field settings (urban site, remote camp, survey crew) from desk settings (GIS, forecasting)."
+  },
+  {
+   "id": "new-geo.q3",
+   "stage": "refine",
+   "prompt": "You inherit a messy project and have one week. Which fix do you take on?",
+   "choices": [
+    {
+     "id": "a",
+     "label": "Write a script that cleans 2 TB of lidar data and sorts ground from trees automatically",
+     "effects": {
+      "new-geo.remote_sensing": 3,
+      "new-geo.gis_analyst": 1,
+      "new-geo.land_surveying": -1
+     },
+     "dims": {
+      "mode": 2,
+      "collab": -1
+     },
+     "motivations": [
+      "innovation"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "Redo the river's height-to-flow rating curve after a storm reshaped the channel",
+     "effects": {
+      "new-geo.hydrology": 3,
+      "new-geo.meteorology": -1
+     },
+     "dims": {
+      "mode": 2,
+      "horizon": -1
+     },
+     "motivations": [
+      "mastery"
+     ]
+    },
+    {
+     "id": "c",
+     "label": "Untangle two old deeds that describe the same property line differently, then go find the pins",
+     "effects": {
+      "new-geo.land_surveying": 3,
+      "new-geo.gis_analyst": -1
+     },
+     "dims": {
+      "physical": 1
+     },
+     "motivations": [
+      "problem_solving"
+     ]
+    },
+    {
+     "id": "d",
+     "label": "Build a 3D model of an ore body from 200 drill holes and pick where to drill next",
+     "effects": {
+      "new-geo.resource_geology": 3,
+      "new-geo.environmental_geology": 1
+     },
+     "dims": {
+      "level": -1
+     },
+     "motivations": [
+      "curiosity"
+     ]
+    }
+   ],
+   "differentiates": [
+    "new-geo.remote_sensing",
+    "new-geo.hydrology",
+    "new-geo.land_surveying",
+    "new-geo.resource_geology"
+   ],
+   "dimensions": [
+    "mode",
+    "physical",
+    "level"
+   ],
+   "why": "Four technical puzzles that each map to the core craft of a different specialization."
+  },
+  {
+   "id": "new-geo.q4",
+   "stage": "refine",
+   "prompt": "A buyer is purchasing an old dry-cleaner property and closes in three weeks. Which piece do you want?",
+   "choices": [
+    {
+     "id": "a",
+     "label": "Research the site's history, walk it, and write the Phase I report on contamination risk",
+     "effects": {
+      "new-geo.environmental_geology": 3,
+      "new-geo.meteorology": -1
+     },
+     "dims": {
+      "audience": 1,
+      "pace": 1
+     },
+     "motivations": [
+      "problem_solving"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "Survey the boundary and easements for the title survey the lender requires",
+     "effects": {
+      "new-geo.land_surveying": 3,
+      "new-geo.remote_sensing": -1
+     },
+     "dims": {
+      "physical": 1
+     },
+     "motivations": [
+      "tangible"
+     ]
+    },
+    {
+     "id": "c",
+     "label": "Map nearby wells, flood zones and old industrial sites for the report figures",
+     "effects": {
+      "new-geo.gis_analyst": 2,
+      "new-geo.environmental_geology": 1,
+      "new-geo.hydrology": 1
+     },
+     "dims": {
+      "physical": -1
+     },
+     "motivations": [
+      "data"
+     ]
+    },
+    {
+     "id": "d",
+     "label": "Skip the deal deadline: I'd rather run a 10-year groundwater monitoring program",
+     "effects": {
+      "new-geo.hydrology": 2,
+      "new-geo.resource_geology": 1,
+      "new-geo.environmental_geology": -1
+     },
+     "dims": {
+      "pace": -2,
+      "horizon": -2
+     },
+     "motivations": [
+      "security"
+     ]
+    }
+   ],
+   "differentiates": [
+    "new-geo.environmental_geology",
+    "new-geo.land_surveying",
+    "new-geo.gis_analyst",
+    "new-geo.hydrology"
+   ],
+   "dimensions": [
+    "pace",
+    "horizon",
+    "physical"
+   ],
+   "why": "Tests comfort with client deadlines and regulatory consulting versus long-horizon monitoring."
+  },
+  {
+   "id": "new-geo.q5",
+   "stage": "refine",
+   "prompt": "Which schedule could you live with for your first three years?",
+   "choices": [
+    {
+     "id": "a",
+     "label": "Rotating day, evening and overnight shifts, including holidays, at a 24/7 office",
+     "effects": {
+      "new-geo.meteorology": 3,
+      "new-geo.gis_analyst": -1,
+      "new-geo.land_surveying": -1
+     },
+     "dims": {
+      "schedule": -2
+     },
+     "motivations": [
+      "helping"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "Long field seasons or 14 days on, 14 days off at a remote site",
+     "effects": {
+      "new-geo.resource_geology": 3,
+      "new-geo.hydrology": 1,
+      "new-geo.meteorology": -1
+     },
+     "dims": {
+      "schedule": -2,
+      "location": -2
+     },
+     "motivations": [
+      "adventure"
+     ]
+    },
+    {
+     "id": "c",
+     "label": "7 a.m. starts outdoors with a small crew, finishing when the job's done",
+     "effects": {
+      "new-geo.land_surveying": 2,
+      "new-geo.environmental_geology": 1,
+      "new-geo.hydrology": 1
+     },
+     "dims": {
+      "physical": 2
+     },
+     "motivations": [
+      "tangible"
+     ]
+    },
+    {
+     "id": "d",
+     "label": "Monday to Friday at a desk, with some days from home",
+     "effects": {
+      "new-geo.gis_analyst": 2,
+      "new-geo.remote_sensing": 2,
+      "new-geo.meteorology": -2
+     },
+     "dims": {
+      "schedule": 1,
+      "location": 2
+     },
+     "motivations": [
+      "security"
+     ]
+    }
+   ],
+   "differentiates": [
+    "new-geo.meteorology",
+    "new-geo.resource_geology",
+    "new-geo.land_surveying",
+    "new-geo.gis_analyst",
+    "new-geo.remote_sensing"
+   ],
+   "dimensions": [
+    "schedule",
+    "location",
+    "physical"
+   ],
+   "why": "Schedule is one of the biggest real differences: shift work (meteorology), rotations (resources), crew days (surveying/consulting), desk hours (GIS/remote sensing)."
+  },
+  {
+   "id": "new-geo.q6",
+   "stage": "refine",
+   "prompt": "Who do you most want relying on your finished work?",
+   "choices": [
+    {
+     "id": "a",
+     "label": "The public, seeing your warning on their phone or TV before a storm",
+     "effects": {
+      "new-geo.meteorology": 3,
+      "new-geo.remote_sensing": -1
+     },
+     "dims": {
+      "audience": 2
+     },
+     "motivations": [
+      "helping"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "A state regulator deciding whether a contaminated site is clean enough to close",
+     "effects": {
+      "new-geo.environmental_geology": 3,
+      "new-geo.hydrology": 1
+     },
+     "dims": {
+      "audience": 0
+     },
+     "motivations": [
+      "social_impact"
+     ]
+    },
+    {
+     "id": "c",
+     "label": "A title company or a judge trusting the property line you signed",
+     "effects": {
+      "new-geo.land_surveying": 3,
+      "new-geo.meteorology": -1
+     },
+     "dims": {
+      "level": 1
+     },
+     "motivations": [
+      "mastery"
+     ]
+    },
+    {
+     "id": "d",
+     "label": "An intelligence analyst or a crop insurer using what you measured from satellite images",
+     "effects": {
+      "new-geo.remote_sensing": 3,
+      "new-geo.environmental_geology": -1
+     },
+     "dims": {
+      "audience": -2
+     },
+     "motivations": [
+      "data"
+     ]
+    },
+    {
+     "id": "e",
+     "label": "City planners and utility crews who open your maps every day",
+     "effects": {
+      "new-geo.gis_analyst": 3,
+      "new-geo.resource_geology": -1
+     },
+     "dims": {
+      "audience": -1
+     },
+     "motivations": [
+      "problem_solving"
+     ]
+    }
+   ],
+   "differentiates": [
+    "new-geo.meteorology",
+    "new-geo.environmental_geology",
+    "new-geo.land_surveying",
+    "new-geo.remote_sensing",
+    "new-geo.gis_analyst"
+   ],
+   "dimensions": [
+    "audience",
+    "level"
+   ],
+   "why": "Separates by end user: public, regulators, legal system, intelligence/commercial clients, local government."
+  }
+ ],
+ "new_skills": [
+  {
+   "id": "field_geology",
+   "name": "Field geology (mapping, sampling and core/soil logging)",
+   "category": "technical",
+   "definition": "Identifying rocks, soils and structures in outcrops, drill core and soil borings; describing and logging them to a standard (e.g., Unified Soil Classification System); and collecting samples for the lab."
+  },
+  {
+   "id": "environmental_site_assessment",
+   "name": "Environmental site assessment and remediation investigation",
+   "category": "technical",
+   "definition": "Running Phase I and Phase II environmental site assessments (ASTM E1527/E1903), installing and sampling monitoring wells, and interpreting soil and groundwater results against state cleanup standards."
+  },
+  {
+   "id": "geologic_modeling",
+   "name": "3D geologic and resource modeling",
+   "category": "technical",
+   "definition": "Turning drill-hole, geophysical and mapping data into 3D models of rock units, ore bodies or reservoirs (e.g., Leapfrog, Vulcan, Petrel) to estimate resources and pick where to drill next."
+  },
+  {
+   "id": "remote_sensing_analysis",
+   "name": "Remote sensing and imagery analysis",
+   "category": "technical",
+   "definition": "Processing and interpreting satellite, aerial, drone and lidar data (e.g., ENVI, ERDAS IMAGINE, Google Earth Engine): orthorectification, image classification, change detection and point-cloud classification."
+  },
+  {
+   "id": "hydrologic_field_measurement",
+   "name": "Streamflow and groundwater measurement",
+   "category": "technical",
+   "definition": "Measuring stream stage and discharge (current meters, ADCPs), well water levels and field water quality, maintaining gages, and building and checking stage-discharge rating curves."
+  },
+  {
+   "id": "meteorological_analysis",
+   "name": "Weather analysis and forecasting",
+   "category": "technical",
+   "definition": "Reading surface and upper-air observations, radar and satellite, and numerical weather prediction models (GFS, HRRR, ECMWF) to forecast weather and decide when to issue watches and warnings. Broader than aviation weather briefing."
+  },
+  {
+   "id": "land_surveying",
+   "name": "Land and boundary surveying",
+   "category": "technical",
+   "definition": "Measuring and establishing property boundaries, control and topography with total stations and GNSS, researching deeds and plats, and computing and drafting legal descriptions and survey plats."
+  }
+ ],
+ "sources": [
+  {
+   "id": "s1",
+   "title": "Geoscientists: Occupational Outlook Handbook",
+   "publisher": "U.S. Bureau of Labor Statistics",
+   "url": "https://www.bls.gov/ooh/life-physical-and-social-science/geoscientists.htm",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "US",
+   "type": "government"
+  },
+  {
+   "id": "s2",
+   "title": "Hydrologists: Occupational Outlook Handbook",
+   "publisher": "U.S. Bureau of Labor Statistics",
+   "url": "https://www.bls.gov/ooh/life-physical-and-social-science/hydrologists.htm",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "US",
+   "type": "government"
+  },
+  {
+   "id": "s3",
+   "title": "Atmospheric Scientists, Including Meteorologists: Occupational Outlook Handbook",
+   "publisher": "U.S. Bureau of Labor Statistics",
+   "url": "https://www.bls.gov/ooh/life-physical-and-social-science/atmospheric-scientists-including-meteorologists.htm",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "government"
+  },
+  {
+   "id": "s4",
+   "title": "Surveyors: Occupational Outlook Handbook",
+   "publisher": "U.S. Bureau of Labor Statistics",
+   "url": "https://www.bls.gov/ooh/architecture-and-engineering/surveyors.htm",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "government"
+  },
+  {
+   "id": "s5",
+   "title": "Surveying and Mapping Technicians: Occupational Outlook Handbook",
+   "publisher": "U.S. Bureau of Labor Statistics",
+   "url": "https://www.bls.gov/ooh/architecture-and-engineering/surveying-and-mapping-technicians.htm",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "government"
+  },
+  {
+   "id": "s6",
+   "title": "Cartographers and Photogrammetrists: Occupational Outlook Handbook",
+   "publisher": "U.S. Bureau of Labor Statistics",
+   "url": "https://www.bls.gov/ooh/architecture-and-engineering/cartographers-and-photogrammetrists.htm",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "government"
+  },
+  {
+   "id": "s7",
+   "title": "Geological and Hydrologic Technicians: Occupational Outlook Handbook",
+   "publisher": "U.S. Bureau of Labor Statistics",
+   "url": "https://www.bls.gov/OOH/life-physical-and-social-science/geological-and-petroleum-technicians.htm",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "government"
+  },
+  {
+   "id": "s8",
+   "title": "Entry-Level Geographic Information Systems (GIS) Analyst Salary",
+   "publisher": "Salary.com",
+   "url": "https://salary.com/research/salary/alternate/entry-level-geographic-information-systems-gis-analyst-salary",
+   "accessed": "2026-12-06",
+   "published": "2025-04",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s9",
+   "title": "Average Entry-Level Geographic Information Systems (GIS) Analyst Salary",
+   "publisher": "Payscale",
+   "url": "https://www.payscale.com/research/US/Job=Geographic_Information_Systems_(GIS)_Analyst/Salary/758fe763/Entry-Level",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s10",
+   "title": "GIS Analyst salary",
+   "publisher": "Zippia",
+   "url": "https://zippia.com/gis-analyst-jobs/salary",
+   "accessed": "2026-12-06",
+   "published": "2025-01",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s11",
+   "title": "Staff geologist salary",
+   "publisher": "Zippia",
+   "url": "https://www.zippia.com/salaries/staff-geologist",
+   "accessed": "2026-12-06",
+   "published": "2025-12",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s12",
+   "title": "Staff Geologist Salary in Seattle, Washington",
+   "publisher": "Payscale",
+   "url": "https://www.payscale.com/research/US/Job=Staff_Geologist/Salary/4100c535/Seattle-WA",
+   "accessed": "2026-12-06",
+   "published": "2024",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s13",
+   "title": "Staff Environmental Scientist or Geologist (job posting)",
+   "publisher": "Geosyntec Consultants",
+   "url": "https://careers-geosyntec.icims.com/jobs/3164/staff-environmental-scientist-or-geologist/job",
+   "accessed": "2026-12-06",
+   "published": "",
+   "scope": "US",
+   "type": "employer_posting"
+  },
+  {
+   "id": "s14",
+   "title": "Remote sensing analyst salary",
+   "publisher": "Zippia",
+   "url": "https://www.zippia.com/salaries/remote-sensing-analyst",
+   "accessed": "2026-12-06",
+   "published": "2025-10",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s15",
+   "title": "Average Geospatial Analyst Salary",
+   "publisher": "Payscale",
+   "url": "https://www.payscale.com/research/US/Job=Geospatial_Analyst/Salary",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s16",
+   "title": "Average Experienced Geospatial Analyst Salary",
+   "publisher": "Payscale",
+   "url": "https://payscale.com/research/US/Job=Geospatial_Analyst/Salary/922238f4/Experienced",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s17",
+   "title": "Average Entry-Level Exploration Geologist Salary",
+   "publisher": "Payscale",
+   "url": "https://www.payscale.com/research/US/Job=Exploration_Geologist/Salary/4c4ab77a/Entry-Level",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s18",
+   "title": "Exploration geologist salary",
+   "publisher": "Zippia",
+   "url": "https://www.zippia.com/salaries/exploration-geologist",
+   "accessed": "2026-12-06",
+   "published": "",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s19",
+   "title": "Hydrologic Technician (GS-1316)",
+   "publisher": "U.S. Geological Survey",
+   "url": "https://www.usgs.gov/human-capital/hydrologic-technician-gs-1316",
+   "accessed": "2026-12-06",
+   "published": "",
+   "scope": "US",
+   "type": "government"
+  },
+  {
+   "id": "s20",
+   "title": "Hydrologic Technician, Texas Water Science Center (job posting)",
+   "publisher": "USAJOBS / U.S. Geological Survey",
+   "url": "https://www.usajobs.gov/job/514479600",
+   "accessed": "2026-12-06",
+   "published": "",
+   "scope": "US",
+   "type": "employer_posting"
+  },
+  {
+   "id": "s21",
+   "title": "Entry-level meteorologist vacancies now advertised at GS-5/7/9",
+   "publisher": "NOAA National Weather Service",
+   "url": "https://www.weather.gov/news/191006-GS-5-12",
+   "accessed": "2026-12-06",
+   "published": "",
+   "scope": "US",
+   "type": "government"
+  },
+  {
+   "id": "s22",
+   "title": "GIS specialist class specification",
+   "publisher": "Washoe County, Nevada",
+   "url": "https://www.washoecounty.gov/humanresources/files/hrfiles/60000720_1.pdf",
+   "accessed": "2026-12-06",
+   "published": "",
+   "scope": "US",
+   "type": "employer_posting"
+  },
+  {
+   "id": "s23",
+   "title": "Wisconsin Geospatial Jobs",
+   "publisher": "Wisconsin State Cartographer's Office",
+   "url": "https://www.sco.wisc.edu/?p=29886",
+   "accessed": "2026-12-06",
+   "published": "",
+   "scope": "US",
+   "type": "employer_posting"
+  },
+  {
+   "id": "s24",
+   "title": "GIS Analyst (job posting)",
+   "publisher": "American Planning Association, Texas Chapter job board",
+   "url": "https://texas.planning.org/jobs/ad/9334779",
+   "accessed": "2026-12-06",
+   "published": "",
+   "scope": "US",
+   "type": "employer_posting"
+  },
+  {
+   "id": "s25",
+   "title": "Land Surveyor Examinations",
+   "publisher": "Maryland Department of Labor",
+   "url": "https://labor.maryland.gov/License/ls/lsexam.shtml",
+   "accessed": "2026-12-06",
+   "published": "",
+   "scope": "US",
+   "type": "government"
+  },
+  {
+   "id": "s26",
+   "title": "Future Licensees: Surveyors",
+   "publisher": "Oklahoma State Board of Licensure for Professional Engineers and Land Surveyors",
+   "url": "https://oklahoma.gov/pes/future-licensees/surveyors.html",
+   "accessed": "2026-12-06",
+   "published": "",
+   "scope": "US",
+   "type": "government"
+  },
+  {
+   "id": "s27",
+   "title": "Remote Sensing Analyst salary",
+   "publisher": "Salary.com",
+   "url": "https://www.salary.com/research/salary/hiring/remote-sensing-analyst-salary",
+   "accessed": "2026-12-06",
+   "published": "",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s28",
+   "title": "Entry Geologist salary",
+   "publisher": "Salary.com",
+   "url": "https://www.salary.com/research/salary/alternate/entry-geologist-salary",
+   "accessed": "2026-12-06",
+   "published": "",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s29",
+   "title": "Day in the life of a USGS hydro technician (video)",
+   "publisher": "U.S. Geological Survey",
+   "url": "https://www.usgs.gov/media/videos/josh-latimore-day-life-a-usgs-hydro-technician?from=govloop",
+   "accessed": "2026-12-06",
+   "published": "",
+   "scope": "US",
+   "type": "government"
+  }
+ ]
+}

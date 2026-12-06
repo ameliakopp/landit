@@ -1,0 +1,3181 @@
+{
+ "schema": 1,
+ "field_id": "new-manufact",
+ "field_title": "Manufacturing & production technology",
+ "family": "Production / industrial engineering",
+ "is_new_family": true,
+ "adjacent_fields": [
+  "hardware",
+  "supply",
+  "ops",
+  "construct"
+ ],
+ "researched_at": "2026-12-06",
+ "researcher_notes": "Split by what you do on the plant floor: redesign the flow (industrial engineering), judge parts (quality), make parts (CNC machining), fix machines (maintenance/mechatronics), run chip tools in a cleanroom (semiconductor fab) and lead the crew (production supervision). Product-specific manufacturing/process engineering already lives in hardware.manufacturing and Lean/Six Sigma generalists in ops.process_improvement, so IE here is the plant flow, capacity and layout job (SOC 17-2112) and links to both. CNC machinist and CNC programmer (SOC 51-4041 and 51-9162) were merged because programming is the usual promotion from setup machining. Quality technician and quality inspector are one profile; quality engineer is listed as the next step because the engineer version overlaps hardware.manufacturing. Maintenance is the mechanical/multi-craft and mechatronics technician (SOC 49-9041); the electrician-led version stays in elec.industrial_maintenance. Battery cell technicians were folded into the semiconductor fab profile as an alternative title because the cleanroom, procedure-driven tool work is similar. Pay figures come from BLS OOH/OEWS for the closest SOC plus dated Payscale, Salary.com and posting data; the 14-search budget did not allow level-matched mid/senior bands or a projection for production supervisors.",
+ "specializations": [
+  {
+   "id": "new-manufact.industrial_engineering",
+   "name": "Industrial engineering (plant flow, capacity and cost)",
+   "parent_field": "new-manufact",
+   "subcategory": "Production engineering",
+   "status": "established",
+   "summary": "You figure out how a factory should be laid out and staffed so it makes more with the same people, machines and floor space: you time the work, find the bottleneck and redesign the flow.",
+   "titles": {
+    "entry": [
+     "Industrial Engineer I",
+     "Associate Industrial Engineer",
+     "Manufacturing Engineer I",
+     "Industrial Engineering Co-op"
+    ],
+    "common": [
+     "Industrial Engineer",
+     "Manufacturing Engineer",
+     "Continuous Improvement Engineer"
+    ],
+    "alternative": [
+     "Production Engineer",
+     "Lean Engineer",
+     "Methods Engineer",
+     "Operations Engineer (plant)",
+     "Capacity Planning Engineer"
+    ]
+   },
+   "industries": [
+    "Automotive and EV assembly",
+    "Aerospace and defense manufacturing",
+    "Food and consumer products plants",
+    "Heavy equipment",
+    "Medical device manufacturing",
+    "Distribution centers"
+   ],
+   "employers": [
+    "Toyota",
+    "General Motors",
+    "Caterpillar",
+    "Boeing",
+    "Procter & Gamble",
+    "Amazon"
+   ],
+   "seniority": [
+    {
+     "level": "entry",
+     "title": "Industrial Engineer I",
+     "years": "0-2"
+    },
+    {
+     "level": "mid",
+     "title": "Industrial Engineer / Senior IE",
+     "years": "3-7"
+    },
+    {
+     "level": "senior",
+     "title": "Engineering Manager or Continuous Improvement Manager",
+     "years": "7-12"
+    },
+    {
+     "level": "lead",
+     "title": "Plant Manager or Director of Operations Excellence",
+     "years": "12+"
+    }
+   ],
+   "progression": "IE co-op -> Industrial Engineer I -> Senior IE -> IE/CI Manager -> Operations Manager -> Plant Manager",
+   "related": [
+    "hardware.manufacturing",
+    "ops.process_improvement",
+    "supply.supply_planning",
+    "new-manufact.production_supervision"
+   ],
+   "education": {
+    "typical": "Bachelor's in industrial engineering (most common), or manufacturing or mechanical engineering",
+    "certifications": [
+     "Lean Six Sigma Green Belt",
+     "FE exam (optional; PE is rare in plant roles)"
+    ],
+    "pathways": [
+     "Summer co-op at a manufacturing plant",
+     "IISE student chapter case competitions",
+     "Senior design project with a local manufacturer"
+    ]
+   },
+   "new_grad_access": "high",
+   "work": {
+    "description": "Industrial engineers decide how work flows through a plant. You stand at stations with a stopwatch or video to measure how long each step takes, compare that to the takt time (how often the customer needs a finished unit), and rebalance tasks so no station is the bottleneck. You draw new floor layouts in AutoCAD, size how many machines, operators and forklifts a new product or second shift needs, and sometimes test the idea in a simulation before anyone moves equipment. You put a dollar figure on each change (labor hours saved, scrap avoided, square feet freed) so plant leaders can decide what to fund. The outcome is a plant that ships more units per labor hour at lower cost.",
+    "responsibilities": [
+     "Set labor standards through time studies and work sampling",
+     "Balance assembly lines to takt time and remove bottlenecks",
+     "Design plant and cell layouts and material flow",
+     "Build capacity and staffing models for new products, shifts and equipment",
+     "Write cost justifications for capital projects",
+     "Lead kaizen events and track savings"
+    ],
+    "day_to_day": [
+     "Time 20 cycles of an operator building a seat assembly and find that walking to a parts rack eats 18% of the cycle",
+     "Update an Excel capacity model after sales raises next quarter's forecast by 15%",
+     "Redraw a cell layout in AutoCAD so parts flow in a U-shape instead of crossing an aisle",
+     "Pull downtime and output data from the MES to show which station limits the line",
+     "Present a $250K conveyor proposal with payback math to the plant manager"
+    ],
+    "weekly": [
+     "Production meeting reviewing output vs. plan by line",
+     "Gemba walk with supervisors to spot waste",
+     "Kaizen or project status update to the operations manager"
+    ],
+    "projects": [
+     "Rebalance a final assembly line from 9 to 8 stations without missing output",
+     "Lay out the floor for a new product launch",
+     "Simulate whether a second shift or a new machine is cheaper",
+     "Cut changeover time on a stamping press from 45 to 20 minutes (SMED)"
+    ],
+    "problems_solved": [
+     "Lines that cannot hit their daily output",
+     "Overtime driven by unbalanced work",
+     "Wasted walking, waiting and material handling",
+     "Capital spent on equipment that was not the real bottleneck"
+    ],
+    "stakeholders": [
+     "Production supervisors and operators",
+     "Plant manager and finance",
+     "Manufacturing and quality engineers",
+     "Maintenance",
+     "Supply chain planners"
+    ],
+    "collaboration": "You need operators and supervisors to trust your numbers, so much of the job is on the floor asking why a step takes as long as it does. You hand off to maintenance and facilities to move equipment and to finance to approve spending.",
+    "environment": "On-site at a plant; a desk in the engineering office near the floor, with half or more of the day walking lines in safety glasses and steel-toe shoes. Usually a day-shift job with occasional off-shift visits.",
+    "tools": [
+     "Microsoft Excel",
+     "AutoCAD",
+     "Minitab",
+     "FlexSim, Simio or Arena simulation",
+     "Power BI or Tableau",
+     "SAP or Oracle ERP",
+     "Plant MES dashboards",
+     "Stopwatch and video time-study apps"
+    ],
+    "kpis": [
+     "Units per labor hour",
+     "Line balance efficiency and takt attainment",
+     "Overall equipment effectiveness (OEE)",
+     "Annualized cost savings delivered",
+     "Capital project payback"
+    ]
+   },
+   "skills": [
+    {
+     "id": "process_improvement",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Uses Lean tools (value stream maps, standard work, SMED) to remove waste from a line"
+    },
+    {
+     "id": "data_analysis",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Turns MES output, downtime and time-study data into a clear bottleneck story"
+    },
+    {
+     "id": "spreadsheets",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Builds capacity, staffing and cost-savings models in Excel"
+    },
+    {
+     "id": "optimization_modeling",
+     "importance": 2,
+     "essential": false,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Runs discrete-event simulations of a line before money is spent"
+    },
+    {
+     "id": "cad",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Draws floor and cell layouts in AutoCAD"
+    },
+    {
+     "id": "systems_thinking",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Sees how a change at one station shifts the bottleneck elsewhere"
+    },
+    {
+     "id": "business_acumen",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Puts every proposal in dollars and payback months"
+    },
+    {
+     "id": "stakeholder_mgmt",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Wins buy-in from supervisors and operators whose work is changing"
+    },
+    {
+     "id": "root_cause",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Separates the real cause of lost output from symptoms"
+    }
+   ],
+   "differentiating_skills": [
+    "optimization_modeling",
+    "process_improvement",
+    "spreadsheets"
+   ],
+   "motivations": {
+    "primary": [
+     "problem_solving",
+     "data",
+     "achievement"
+    ],
+    "secondary": [
+     "tangible",
+     "influence"
+    ],
+    "why_rewarding": "You can watch a change you designed show up as more units out the door the next week.",
+    "drawn_to": "Students who like puzzles about efficiency and want an engineering job that is half analysis, half floor walking.",
+    "not_for": "People who want to design products from scratch or who dislike asking skeptical operators to change how they work."
+   },
+   "dims": {
+    "collab": 1,
+    "structure": 1,
+    "mode": 2,
+    "level": -1,
+    "pace": 0,
+    "variability": 0,
+    "audience": 0,
+    "autonomy": 0,
+    "breadth": 1,
+    "horizon": 0,
+    "stability": -1,
+    "competition": -1,
+    "schedule": -1,
+    "location": -1,
+    "physical": -1
+   },
+   "experience": {
+    "stressors": [
+     "Launch deadlines when a new line must hit rate",
+     "Pushback from crews who see time studies as a speed-up"
+    ],
+    "frustrations": [
+     "Good proposals waiting months for capital approval",
+     "Data in the MES that does not match what happens on the floor"
+    ],
+    "burnout_risk": "medium",
+    "hours": "45-50; spikes during product launches and shutdown weeks",
+    "work_life": "Mostly day shift with predictable hours; some off-shift or weekend visits during launches.",
+    "loves": [
+     "Seeing your layout built",
+     "Clear numbers that show the impact"
+    ],
+    "dislikes": [
+     "Politics over whose budget pays",
+     "Repeating the same time study after every small change"
+    ]
+   },
+   "pay": {
+    "region": "US",
+    "currency": "USD",
+    "entry": {
+     "low": 55000,
+     "high": 82000
+    },
+    "mid": {
+     "low": null,
+     "high": null
+    },
+    "senior": {
+     "low": null,
+     "high": null
+    },
+    "median": 102440,
+    "median_basis": "BLS OOH, May 2025 median for SOC 17-2112 Industrial engineers (all experience levels; includes IEs outside manufacturing)",
+    "confidence": "sourced",
+    "source_ids": [
+     "s1",
+     "s3",
+     "s2"
+    ],
+    "structure": "Salary plus annual bonus or profit sharing at many manufacturers; overtime rare for salaried engineers.",
+    "variability": "low",
+    "factors": [
+     "Industry (aerospace, semiconductors and EV pay more than food or textiles)",
+     "Plant location",
+     "Lean/Six Sigma belt",
+     "Simulation skills"
+    ],
+    "geography": "Plants cluster in the Midwest and South, where pay is lower in dollars but goes further; aerospace and tech hubs pay more.",
+    "notes": "Entry = Payscale 2026 entry-level Industrial Engineer range ($55K-$82K base, average about $67,773). BLS TED 2026 lists a May 2024 median of $101,140. Level-matched mid and senior bands were not found."
+   },
+   "outlook": {
+    "demand": "growing",
+    "projection": {
+     "pct": 12,
+     "period": "2025-2035",
+     "basis": "BLS OOH SOC 17-2112 Industrial engineers (the prior 2024-2034 cycle showed 11%)",
+     "source_id": "s1"
+    },
+    "trends": [
+     "Reshoring and new EV, battery and chip plants need line design",
+     "More simulation and digital-twin work before lines are built",
+     "Warehouse and distribution networks hire IEs too"
+    ],
+    "emerging": [
+     "Digital twin engineer",
+     "Automation and robotics integration planning"
+    ],
+    "ai_exposure": "medium",
+    "ai_notes": "Computer vision can time cycles automatically and AI tools speed up data pulls and simulation setup, but deciding what to change and getting the floor to adopt it stays human.",
+    "stability": "Steady; IEs are needed in good and bad years because cost cutting is their job.",
+    "advancement": "One of the most common paths to plant manager and operations leadership.",
+    "future_specializations": [
+     "Digital twin and simulation engineer",
+     "Automation planning engineer"
+    ]
+   },
+   "confidence": 0.75,
+   "missing": [
+    "pay.mid",
+    "pay.senior"
+   ],
+   "claims": [
+    {
+     "text": "BLS: industrial engineers' median annual wage was $102,440 in May 2025; employment projected to grow 12% from 2025 to 2035, much faster than average.",
+     "kind": "verified",
+     "source_id": "s1"
+    },
+    {
+     "text": "BLS: about 365,100 industrial engineer jobs in 2025; typical entry-level education is a bachelor's degree.",
+     "kind": "verified",
+     "source_id": "s1"
+    },
+    {
+     "text": "BLS TED (2026) lists a May 2024 industrial engineer median of $101,140.",
+     "kind": "verified",
+     "source_id": "s2"
+    },
+    {
+     "text": "Payscale (2026): entry-level industrial engineer average base about $67,773; range roughly $55K-$82K.",
+     "kind": "verified",
+     "source_id": "s3"
+    },
+    {
+     "text": "Plant IE work centers on time study, line balancing, layout and capacity modeling, split between desk analysis and the production floor.",
+     "kind": "common_pattern"
+    },
+    {
+     "text": "Dims and motivations inferred from typical plant IE postings and the time-study/layout workflow; not from a single source.",
+     "kind": "inference"
+    }
+   ],
+   "researched_at": "2026-12-06"
+  },
+  {
+   "id": "new-manufact.quality",
+   "name": "Quality technician and inspection",
+   "parent_field": "new-manufact",
+   "subcategory": "Quality assurance",
+   "status": "established",
+   "summary": "You measure parts with gauges and a CMM to prove they match the drawing, catch defects before they ship, and track down why bad parts happened.",
+   "titles": {
+    "entry": [
+     "Quality Technician I",
+     "Quality Inspector",
+     "CMM Operator",
+     "Quality Control Technician"
+    ],
+    "common": [
+     "Quality Technician",
+     "Quality Inspector",
+     "CMM Programmer"
+    ],
+    "alternative": [
+     "QC Inspector",
+     "Metrology Technician",
+     "Receiving Inspector",
+     "First Article Inspector",
+     "Quality Engineer (next step)"
+    ]
+   },
+   "industries": [
+    "Aerospace and defense suppliers",
+    "Automotive parts",
+    "Medical devices",
+    "Precision machining",
+    "Electronics assembly"
+   ],
+   "employers": [
+    "GE Aerospace",
+    "Lockheed Martin",
+    "Honeywell",
+    "Medtronic",
+    "Tier-1 auto suppliers such as Magna"
+   ],
+   "seniority": [
+    {
+     "level": "entry",
+     "title": "Quality Inspector / Quality Technician I",
+     "years": "0-2"
+    },
+    {
+     "level": "mid",
+     "title": "Quality Technician II / CMM Programmer",
+     "years": "2-6"
+    },
+    {
+     "level": "senior",
+     "title": "Senior Quality Technician or Quality Engineer",
+     "years": "6-10"
+    },
+    {
+     "level": "lead",
+     "title": "Quality Supervisor or Quality Manager",
+     "years": "10+"
+    }
+   ],
+   "progression": "Inspector -> Quality Technician -> CMM Programmer or Senior Tech -> Quality Engineer (often with a degree or ASQ CQE) -> Quality Manager",
+   "related": [
+    "hardware.manufacturing",
+    "hardware.test_reliability",
+    "labsci.quality_control",
+    "new-manufact.cnc_machining"
+   ],
+   "education": {
+    "typical": "High school plus on-the-job training is the BLS norm; a two-year machining, quality or engineering technology degree helps. Engineering grads usually enter as quality engineers instead.",
+    "certifications": [
+     "ASQ Certified Quality Inspector (CQI)",
+     "ASQ Certified Quality Technician (CQT)",
+     "ASQ Certified Quality Engineer (CQE) later",
+     "CMM software training (PC-DMIS, Calypso)"
+    ],
+    "pathways": [
+     "Community college machining or quality technology program",
+     "Start as an inspector and learn CMM programming",
+     "Co-op in a supplier quality or receiving inspection lab"
+    ]
+   },
+   "new_grad_access": "high",
+   "work": {
+    "description": "Quality technicians are the plant's referees. You take parts off the line on a schedule, measure the critical dimensions with calipers, micrometers, height gauges or a coordinate measuring machine (CMM), and record the numbers on control charts so you can see a process drifting before it makes scrap. You run first-article inspections when a new part or machine starts, check incoming material from suppliers, and tag and quarantine anything that fails. When a defect gets through, you help sort the suspect parts, collect data for the root cause, and document the fix in a nonconformance report or 8D. In aerospace and medical, every measurement is part of a traceable record auditors can pull years later.",
+    "responsibilities": [
+     "Inspect in-process and finished parts against drawings and GD&T callouts",
+     "Program and run CMM inspections",
+     "Maintain SPC charts and flag out-of-control trends",
+     "Run first-article and receiving inspections",
+     "Write nonconformance reports and support corrective actions",
+     "Keep gauges calibrated and run gage R&R studies"
+    ],
+    "day_to_day": [
+     "Measure the bore diameter on five housings every hour and plot them on an X-bar chart",
+     "Write a CMM program in PC-DMIS for a new bracket and compare results to the CAD model",
+     "Quarantine a pallet of parts after one fails a thread gauge and tell the supervisor to stop the machine",
+     "Fill out a first-article inspection report (AS9102 in aerospace) with 120 measured features",
+     "Walk an auditor through the calibration records for every gauge on the line"
+    ],
+    "weekly": [
+     "Material review board meeting to decide whether rejected parts are scrapped, reworked or used as-is",
+     "Review SPC trends with the quality engineer",
+     "Supplier receiving inspection for incoming lots"
+    ],
+    "projects": [
+     "Build the inspection plan for a new part launch",
+     "Run a gage R&R study to prove a new gauge is accurate enough",
+     "Support a customer complaint investigation with measurement data"
+    ],
+    "problems_solved": [
+     "Bad parts reaching customers",
+     "Processes drifting out of tolerance unnoticed",
+     "Gauges that cannot tell good parts from bad",
+     "Missing records that fail an audit"
+    ],
+    "stakeholders": [
+     "Machine operators and machinists",
+     "Production supervisors",
+     "Quality engineers",
+     "Suppliers",
+     "Customer and regulatory auditors (FAA, FDA, IATF)"
+    ],
+    "collaboration": "You often have to tell a supervisor to stop a line they are under pressure to run, so you need to be calm and backed by data. Day to day you work closely with machinists and the quality engineer who owns corrective actions.",
+    "environment": "On-site; a temperature-controlled inspection lab with the CMM plus time at stations on the floor. Shift work is common; many plants run quality techs on every shift.",
+    "tools": [
+     "Calipers, micrometers and height gauges",
+     "Coordinate measuring machine (Zeiss, Hexagon) with PC-DMIS or Calypso",
+     "Optical comparator and surface roughness tester",
+     "Go/no-go and thread gauges",
+     "Minitab or SPC software",
+     "ERP nonconformance and calibration modules"
+    ],
+    "kpis": [
+     "Defects escaping to customers (ppm)",
+     "Inspections completed on time",
+     "Scrap and rework rates",
+     "Audit findings",
+     "Measurement accuracy (gage R&R %)"
+    ]
+   },
+   "skills": [
+    {
+     "id": "precision_metrology",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Measures parts to thousandths of an inch and knows when a reading can be trusted"
+    },
+    {
+     "id": "quality_control",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Follows inspection plans and decides pass, fail or hold"
+    },
+    {
+     "id": "blueprint_reading",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Reads engineering drawings, tolerances and GD&T symbols"
+    },
+    {
+     "id": "attention_to_detail",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Records every feature and catches the one out of 120 that is off"
+    },
+    {
+     "id": "statistics",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Reads control charts and capability (Cpk) numbers"
+    },
+    {
+     "id": "gdt_tolerance_analysis",
+     "importance": 2,
+     "essential": false,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Interprets datum schemes and position tolerances when programming the CMM"
+    },
+    {
+     "id": "root_cause",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Collects the data that points to why a defect happened"
+    },
+    {
+     "id": "compliance",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Keeps records that satisfy ISO 9001, AS9100 or FDA auditors"
+    },
+    {
+     "id": "integrity",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Holds a bad lot even when production wants it shipped"
+    }
+   ],
+   "differentiating_skills": [
+    "precision_metrology",
+    "quality_control",
+    "attention_to_detail"
+   ],
+   "motivations": {
+    "primary": [
+     "mastery",
+     "data",
+     "security"
+    ],
+    "secondary": [
+     "problem_solving"
+    ],
+    "why_rewarding": "You are the reason a jet engine part or a medical implant is actually right, and you can prove it with numbers.",
+    "drawn_to": "Careful, detail-loving people who like precise instruments and clear rules.",
+    "not_for": "People who get bored with repetition or hate being the one who says no."
+   },
+   "dims": {
+    "collab": 0,
+    "structure": -2,
+    "mode": 1,
+    "level": 1,
+    "pace": 0,
+    "variability": -1,
+    "audience": -1,
+    "autonomy": -1,
+    "breadth": -1,
+    "horizon": 1,
+    "stability": -1,
+    "competition": -1,
+    "schedule": -2,
+    "location": -2,
+    "physical": 1
+   },
+   "experience": {
+    "stressors": [
+     "Pressure to release parts at end of month",
+     "A customer escape traced back to your shift"
+    ],
+    "frustrations": [
+     "Repeating the same measurements all day",
+     "Being seen as the bottleneck"
+    ],
+    "burnout_risk": "low",
+    "hours": "40-50; set shifts (days, nights or 12-hour rotations), overtime during launches and audits",
+    "work_life": "Predictable shift hours; work does not come home with you.",
+    "loves": [
+     "Precise instruments and clear answers",
+     "Catching a problem before it becomes a recall"
+    ],
+    "dislikes": [
+     "Paperwork volume",
+     "Conflict with production over holds"
+    ]
+   },
+   "pay": {
+    "region": "US",
+    "currency": "USD",
+    "entry": {
+     "low": 34000,
+     "high": 52000
+    },
+    "mid": {
+     "low": null,
+     "high": null
+    },
+    "senior": {
+     "low": null,
+     "high": null
+    },
+    "median": 48570,
+    "median_basis": "BLS OOH, May 2025 median for SOC 51-9061 Inspectors, testers, sorters, samplers, and weighers (all industries; includes simple visual inspectors, so skilled CMM techs often earn more)",
+    "confidence": "sourced",
+    "source_ids": [
+     "s4",
+     "s5",
+     "s6",
+     "s7"
+    ],
+    "structure": "Hourly with overtime and shift differentials; some salaried senior techs.",
+    "variability": "low",
+    "factors": [
+     "Industry (aerospace and medical pay more)",
+     "CMM programming skill",
+     "ASQ certifications",
+     "Shift"
+    ],
+    "geography": "Highest in aerospace and defense clusters; lower in general manufacturing regions.",
+    "notes": "Entry = Payscale 2026 entry-level QC Technician with precision measurement skills, total pay $34K-$52K (average $18.96/hour). Salary.com lists entry-level CMM operator at about $54,031; Payscale (2025) CMM operator and programmer average base $65,863, a rough mid-career signal but not a range."
+   },
+   "outlook": {
+    "demand": "stable",
+    "projection": {
+     "pct": 3,
+     "period": "2025-2035",
+     "basis": "BLS OOH SOC 51-9061 Quality control inspectors",
+     "source_id": "s4"
+    },
+    "trends": [
+     "Automated vision and in-line gauging replace some manual checks",
+     "Demand for CMM programmers and techs who understand data",
+     "Aerospace and medical growth keeps traceability work strong"
+    ],
+    "emerging": [
+     "Automated optical and 3D-scan inspection",
+     "In-line metrology data analytics"
+    ],
+    "ai_exposure": "medium",
+    "ai_notes": "Machine vision and AI defect detection take over repetitive visual checks; techs shift toward programming inspection systems, investigating failures and owning measurement accuracy.",
+    "stability": "Stable; about 66,700 openings a year projected, mostly replacing workers who leave.",
+    "advancement": "Clear path to quality engineer, especially with ASQ certification or a degree.",
+    "future_specializations": [
+     "Inspection automation technician",
+     "Metrology data specialist"
+    ]
+   },
+   "confidence": 0.7,
+   "missing": [
+    "pay.mid",
+    "pay.senior"
+   ],
+   "claims": [
+    {
+     "text": "BLS: quality control inspectors' median annual wage was $48,570 in May 2025; employment projected to grow 3% from 2025 to 2035 with about 66,700 openings a year.",
+     "kind": "verified",
+     "source_id": "s4"
+    },
+    {
+     "text": "BLS: typical entry is a high school diploma plus on-the-job training.",
+     "kind": "verified",
+     "source_id": "s4"
+    },
+    {
+     "text": "Payscale (2026): entry-level QC technician with precision measurement skills averages $18.96/hour; total pay $34K-$52K.",
+     "kind": "verified",
+     "source_id": "s5"
+    },
+    {
+     "text": "Salary.com: entry-level CMM operator about $54,031.",
+     "kind": "verified",
+     "source_id": "s6"
+    },
+    {
+     "text": "Payscale (2025): CMM operator and programmer average base about $65,863.",
+     "kind": "verified",
+     "source_id": "s7"
+    },
+    {
+     "text": "Inspection work combines gauges, CMM programming, SPC charts and nonconformance paperwork, with authority to hold product.",
+     "kind": "common_pattern"
+    }
+   ],
+   "researched_at": "2026-12-06"
+  },
+  {
+   "id": "new-manufact.cnc_machining",
+   "name": "CNC machining and programming",
+   "parent_field": "new-manufact",
+   "subcategory": "Machining",
+   "status": "established",
+   "summary": "You set up and run computer-controlled mills and lathes that cut metal into precise parts, and with experience you write the programs that tell the machines how to cut.",
+   "titles": {
+    "entry": [
+     "CNC Machinist Apprentice",
+     "CNC Operator",
+     "Machinist Trainee",
+     "CNC Machine Operator"
+    ],
+    "common": [
+     "CNC Machinist",
+     "CNC Setup Machinist",
+     "CNC Programmer"
+    ],
+    "alternative": [
+     "Machinist",
+     "CNC Lathe Machinist",
+     "CNC Mill Machinist",
+     "CAM Programmer",
+     "Tool and Die Maker",
+     "Swiss Machinist"
+    ]
+   },
+   "industries": [
+    "Job shops and contract machining",
+    "Aerospace and defense",
+    "Medical device components",
+    "Oil and gas equipment",
+    "Heavy equipment and agriculture"
+   ],
+   "employers": [
+    "Local job shops (most machinists work in small shops)",
+    "Pratt & Whitney",
+    "GE Aerospace",
+    "SpaceX",
+    "John Deere"
+   ],
+   "seniority": [
+    {
+     "level": "entry",
+     "title": "CNC Operator / Apprentice",
+     "years": "0-2"
+    },
+    {
+     "level": "mid",
+     "title": "CNC Setup Machinist",
+     "years": "2-6"
+    },
+    {
+     "level": "senior",
+     "title": "CNC Programmer / Lead Machinist",
+     "years": "6-12"
+    },
+    {
+     "level": "lead",
+     "title": "Shop Supervisor, Manufacturing Engineer or shop owner",
+     "years": "12+"
+    }
+   ],
+   "progression": "Operator -> Setup Machinist -> Multi-axis Machinist -> CNC/CAM Programmer -> Lead or Shop Supervisor (or start your own shop)",
+   "related": [
+    "construct.fabrication_welding",
+    "hardware.mechanical_design",
+    "new-manufact.quality",
+    "hardware.manufacturing"
+   ],
+   "education": {
+    "typical": "High school plus on-the-job training is the BLS norm; many machinists complete a 1-2 year community college machining program or a formal apprenticeship.",
+    "certifications": [
+     "NIMS machining credentials",
+     "Mastercam or Fusion 360 CAM certification",
+     "Registered apprenticeship journeyworker card"
+    ],
+    "pathways": [
+     "High school or community college machine shop program",
+     "Registered apprenticeship",
+     "University makerspace or Formula SAE/rocketry team machining"
+    ]
+   },
+   "new_grad_access": "high",
+   "work": {
+    "description": "A CNC machinist turns a block of aluminum, steel or titanium into a finished part that matches a drawing to within thousandths of an inch. You read the drawing, pick and clamp the right fixture, load cutting tools, set tool and work offsets, and run a first part slowly while watching for crashes. You measure that part, tweak offsets until every dimension is in tolerance, then run the batch and keep checking as tools wear. Programmers sit upstream: they build toolpaths in CAM software from the 3D model, choose speeds and feeds, and hand the shop a proven program. In a job shop every few days brings a new part; in a production plant you may run the same part for months and focus on speed and tool life.",
+    "responsibilities": [
+     "Set up mills and lathes with fixtures, tools and offsets",
+     "Prove out new programs and edit G-code at the control",
+     "Inspect parts during the run and adjust for tool wear",
+     "Write CAM toolpaths and choose speeds and feeds (programmers)",
+     "Keep machines clean, lubricated and safe",
+     "Document setups so the next shift can repeat them"
+    ],
+    "day_to_day": [
+     "Indicate a vise square on a Haas mill and touch off eight tools before the first part",
+     "Single-block through a new program to make sure the tool will not hit the clamp",
+     "Mic a shaft diameter, see it is 0.0008 in. oversize and adjust the wear offset",
+     "Swap a dull carbide insert after the finish gets rough",
+     "Build a 3-axis toolpath in Mastercam for a bracket due Friday"
+    ],
+    "weekly": [
+     "Review the job schedule with the shop lead",
+     "Tool crib inventory and reorders",
+     "First-article sign-off with quality on new parts"
+    ],
+    "projects": [
+     "Cut cycle time on a production part by changing tooling and toolpaths",
+     "Make a one-off titanium fixture for an engineering prototype",
+     "Program and prove out a new 5-axis part"
+    ],
+    "problems_solved": [
+     "Parts that must exist physically and to tight tolerances",
+     "Prototypes engineers need this week",
+     "Cycle times that make a part too expensive"
+    ],
+    "stakeholders": [
+     "Shop lead or supervisor",
+     "Quality inspectors",
+     "Manufacturing and design engineers",
+     "Other machinists on your shift"
+    ],
+    "collaboration": "Much of the time it is you and your machine; you coordinate with quality for inspections, with engineers when a drawing cannot be made as drawn, and with the next shift at handoff.",
+    "environment": "On-site in a machine shop: standing most of the day, noise, coolant and metal chips; safety glasses and hearing protection. Day, second and third shifts are common.",
+    "tools": [
+     "Haas, Mazak, Okuma or DMG Mori CNC mills and lathes",
+     "Fanuc and Haas controls (G-code and M-code)",
+     "Mastercam, Fusion 360 CAM or Esprit",
+     "Calipers, micrometers, bore gauges and indicators",
+     "Tool presetters and carbide tooling"
+    ],
+    "kpis": [
+     "Parts made to print on the first try",
+     "Scrap rate",
+     "Setup time",
+     "Spindle uptime and cycle time",
+     "On-time job completion"
+    ]
+   },
+   "skills": [
+    {
+     "id": "cnc_machining",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Sets up, runs and edits programs on CNC mills and lathes"
+    },
+    {
+     "id": "blueprint_reading",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Reads part drawings, tolerances and GD&T to plan the setup"
+    },
+    {
+     "id": "precision_metrology",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Measures parts mid-run and adjusts offsets"
+    },
+    {
+     "id": "manual_dexterity",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Handles fixtures, tools and delicate parts precisely"
+    },
+    {
+     "id": "attention_to_detail",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Catches a wrong tool or offset before it crashes the machine"
+    },
+    {
+     "id": "quantitative_reasoning",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Uses shop trig and math for coordinates, speeds and feeds"
+    },
+    {
+     "id": "cad",
+     "importance": 2,
+     "essential": false,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Works from 3D models in CAM software as a programmer"
+    },
+    {
+     "id": "safety_procedures",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Works safely around spinning tools, chips and heavy fixtures"
+    },
+    {
+     "id": "mechanical_systems",
+     "importance": 1,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Understands machine axes, spindles and workholding"
+    }
+   ],
+   "differentiating_skills": [
+    "cnc_machining",
+    "manual_dexterity",
+    "precision_metrology"
+   ],
+   "motivations": {
+    "primary": [
+     "mastery",
+     "tangible",
+     "building"
+    ],
+    "secondary": [
+     "autonomy",
+     "security"
+    ],
+    "why_rewarding": "At the end of the shift you are holding a precise metal part that did not exist that morning.",
+    "drawn_to": "Hands-on people who like machines, numbers and craftsmanship, and who want a skill they can carry to any shop.",
+    "not_for": "People who want lots of social interaction or who dislike noise, standing and repetitive production runs."
+   },
+   "dims": {
+    "collab": -1,
+    "structure": -1,
+    "mode": 1,
+    "level": 2,
+    "pace": 0,
+    "variability": -1,
+    "audience": -2,
+    "autonomy": 0,
+    "breadth": -2,
+    "horizon": 2,
+    "stability": -1,
+    "competition": -1,
+    "schedule": -2,
+    "location": -2,
+    "physical": 2
+   },
+   "experience": {
+    "stressors": [
+     "Crashing an expensive machine",
+     "Tight tolerances on a rush job"
+    ],
+    "frustrations": [
+     "Drawings that cannot be made as drawn",
+     "Long production runs of the same part"
+    ],
+    "burnout_risk": "low",
+    "hours": "40-50 on fixed shifts; overtime common when shops are busy",
+    "work_life": "Fixed shift hours; overtime pay can be significant.",
+    "loves": [
+     "Making real parts",
+     "Getting faster and more skilled every year"
+    ],
+    "dislikes": [
+     "Standing all day in noise and coolant",
+     "Pay that starts modest"
+    ]
+   },
+   "pay": {
+    "region": "US",
+    "currency": "USD",
+    "entry": {
+     "low": null,
+     "high": null
+    },
+    "mid": {
+     "low": 45980,
+     "high": 94880
+    },
+    "senior": {
+     "low": null,
+     "high": null
+    },
+    "median": 56150,
+    "median_basis": "BLS OOH, May 2024 median for SOC 51-4041 Machinists (the combined machinists and tool and die makers group was $57,700)",
+    "confidence": "sourced",
+    "source_ids": [
+     "s8",
+     "s9",
+     "s10"
+    ],
+    "structure": "Hourly with overtime and shift differentials; programmers are often salaried.",
+    "variability": "medium",
+    "factors": [
+     "Multi-axis and programming skill",
+     "Industry (aerospace and medical pay more)",
+     "Shift and overtime",
+     "Union vs. non-union shop"
+    ],
+    "geography": "Large machining clusters in the Midwest, Texas, California and New England; pay tracks local cost of living and aerospace presence.",
+    "notes": "Machinists 10th-90th percentile (BLS 2024 data via O*NET): $38,100-$78,760. Mid = BLS OEWS May 2023 10th-90th percentile for SOC 51-9162 CNC tool programmers ($45,980-$94,880; median $63,440; BLS 2024 data via My Next Move show a $65,670 median), the usual mid-career step. No level-matched entry range was found. The current OOH page (2026 update) also lists a May 2025 machinist median of $58,750; the May 2024 figure is kept here to match the 2024-2034 projection."
+   },
+   "outlook": {
+    "demand": "mixed",
+    "projection": {
+     "pct": -2,
+     "period": "2024-2034",
+     "basis": "BLS OOH, machinists and tool and die makers combined",
+     "source_id": "s8"
+    },
+    "trends": [
+     "About 34,200 openings a year from retirements despite flat employment",
+     "CNC and CAM skills replace manual machining",
+     "Automation (bar feeders, robot loading) means one machinist tends several machines"
+    ],
+    "emerging": [
+     "5-axis and mill-turn programming",
+     "Hybrid additive/subtractive machining"
+    ],
+    "ai_exposure": "low",
+    "ai_notes": "CAM software increasingly suggests toolpaths automatically, which shifts value from button-pushing to setup skill, programming judgment and problem solving; the physical setup and proving out of parts stays hands-on.",
+    "stability": "Openings stay steady because many machinists are retiring, even though total jobs are flat.",
+    "advancement": "Programmer, lead, supervisor, manufacturing engineer (with a degree) or shop owner.",
+    "future_specializations": [
+     "Multi-axis CAM programmer",
+     "Automated cell technician"
+    ]
+   },
+   "confidence": 0.7,
+   "missing": [
+    "pay.entry",
+    "pay.senior"
+   ],
+   "claims": [
+    {
+     "text": "BLS: median annual wage for machinists was $56,150 in May 2024; combined machinists and tool and die makers median $57,700.",
+     "kind": "verified",
+     "source_id": "s8"
+    },
+    {
+     "text": "BLS: machinist and tool and die maker employment projected to fall about 2% from 2024 to 2034, with about 34,200 openings a year.",
+     "kind": "verified",
+     "source_id": "s8"
+    },
+    {
+     "text": "BLS: machinists typically need a high school diploma and are trained on the job; workers must be comfortable with CAD/CAM, CNC machine tools and computerized measuring machines.",
+     "kind": "verified",
+     "source_id": "s8"
+    },
+    {
+     "text": "Machinists 10th-90th percentile pay $38,100-$78,760 (BLS 2024 data).",
+     "kind": "verified",
+     "source_id": "s9"
+    },
+    {
+     "text": "BLS OEWS May 2023: CNC tool programmers median $63,440, 10th-90th percentile $45,980-$94,880.",
+     "kind": "verified",
+     "source_id": "s10"
+    },
+    {
+     "text": "Setup machinists in job shops change jobs every few days, while production machinists repeat one part for long runs.",
+     "kind": "common_pattern"
+    }
+   ],
+   "researched_at": "2026-12-06"
+  },
+  {
+   "id": "new-manufact.maintenance",
+   "name": "Industrial maintenance and mechatronics technician",
+   "parent_field": "new-manufact",
+   "subcategory": "Plant maintenance",
+   "status": "established",
+   "summary": "You keep a factory's machines, conveyors and robots running: when something breaks you find out why and fix it fast, and between breakdowns you service machines so they do not break.",
+   "titles": {
+    "entry": [
+     "Maintenance Technician I",
+     "Mechatronics Technician",
+     "Maintenance Apprentice",
+     "Millwright Apprentice"
+    ],
+    "common": [
+     "Maintenance Technician",
+     "Industrial Maintenance Mechanic",
+     "Millwright"
+    ],
+    "alternative": [
+     "Multi-craft Maintenance Technician",
+     "Reliability Technician",
+     "Automation Technician",
+     "Equipment Technician",
+     "Industrial Machinery Mechanic"
+    ]
+   },
+   "industries": [
+    "Automotive and EV plants",
+    "Food and beverage plants",
+    "Steel, paper and packaging mills",
+    "Distribution centers",
+    "Pharmaceutical and consumer goods"
+   ],
+   "employers": [
+    "Tesla",
+    "Ford",
+    "PepsiCo",
+    "Nucor",
+    "International Paper",
+    "Amazon"
+   ],
+   "seniority": [
+    {
+     "level": "entry",
+     "title": "Maintenance Technician I / Apprentice",
+     "years": "0-2"
+    },
+    {
+     "level": "mid",
+     "title": "Maintenance Technician II / Millwright",
+     "years": "2-6"
+    },
+    {
+     "level": "senior",
+     "title": "Lead Maintenance Technician / Controls Technician",
+     "years": "6-12"
+    },
+    {
+     "level": "lead",
+     "title": "Maintenance Supervisor or Reliability Manager",
+     "years": "12+"
+    }
+   ],
+   "progression": "Apprentice -> Maintenance Tech I/II -> Multi-craft or Controls Tech -> Lead -> Maintenance Supervisor -> Maintenance/Reliability Manager",
+   "related": [
+    "elec.industrial_maintenance",
+    "hvac.facilities",
+    "hardware.robotics_mechatronics",
+    "new-manufact.semiconductor_fab"
+   ],
+   "education": {
+    "typical": "High school plus more than a year of on-the-job training is the BLS norm; two-year mechatronics or industrial maintenance degrees and 4-year millwright apprenticeships are common routes.",
+    "certifications": [
+     "SMRP Certified Maintenance & Reliability Technician (CMRT)",
+     "Siemens Mechatronic Systems Certification",
+     "OSHA 10/30",
+     "Vibration analysis Category I"
+    ],
+    "pathways": [
+     "Community college mechatronics or industrial maintenance AAS",
+     "Company apprenticeship (often paid tuition)",
+     "Military mechanic experience"
+    ]
+   },
+   "new_grad_access": "high",
+   "work": {
+    "description": "Maintenance technicians are the plant's pit crew. When a conveyor stops or a robot faults at 2 a.m., you lock out the machine, figure out whether the problem is mechanical (a seized bearing, a broken chain, a leaking hydraulic cylinder), pneumatic or electrical, and get it running again while the supervisor watches the clock. Between breakdowns you work through preventive maintenance orders: greasing, changing filters, checking belt tension, taking vibration readings and laser-aligning motors to pumps. You also install and rebuild equipment during shutdowns. Unlike a plant electrician, a multi-craft or mechatronics tech covers the mechanical, fluid power and basic electrical/PLC side of the same machine.",
+    "responsibilities": [
+     "Troubleshoot and repair breakdowns on production equipment",
+     "Complete preventive maintenance work orders on schedule",
+     "Rebuild gearboxes, pumps, hydraulic and pneumatic components",
+     "Align, level and install machinery",
+     "Read PLC ladder logic to find faulted inputs and outputs",
+     "Log repairs and parts in the CMMS"
+    ],
+    "day_to_day": [
+     "Replace a failed bearing on a palletizer and get it running before the shift's output target slips",
+     "Trace a hydraulic press that lost pressure to a leaking seal",
+     "Connect a laptop to an Allen-Bradley PLC to see which photo-eye is blocking a conveyor",
+     "Laser-align a motor and pump after a rebuild",
+     "Close out five PM work orders in Maximo with the readings you took"
+    ],
+    "weekly": [
+     "Maintenance planning meeting to schedule repairs during downtime",
+     "Review top downtime causes with production",
+     "Spare-parts check in the storeroom"
+    ],
+    "projects": [
+     "Rebuild a press during the annual shutdown",
+     "Install and commission a new robot cell",
+     "Convert reactive repairs to a predictive vibration-monitoring route"
+    ],
+    "problems_solved": [
+     "Unplanned downtime that costs thousands per minute",
+     "Repeat failures nobody has fixed at the root",
+     "Unsafe or worn-out equipment"
+    ],
+    "stakeholders": [
+     "Production supervisors and operators",
+     "Maintenance planner and supervisor",
+     "Plant electricians and controls engineers",
+     "Equipment vendors"
+    ],
+    "collaboration": "You are called by production constantly and often work in pairs on big repairs; plant electricians, controls engineers and vendors join when a problem is outside your craft.",
+    "environment": "On-site and on your feet across the whole plant: climbing, crawling under machines, lifting, heat and noise. Rotating shifts, nights and weekend shutdowns are normal; on-call is common.",
+    "tools": [
+     "Hand and power tools",
+     "Multimeter",
+     "Allen-Bradley Studio 5000/RSLogix",
+     "Laser shaft alignment tools",
+     "Vibration analyzer and thermal camera",
+     "CMMS (Maximo, eMaint, Fiix)",
+     "Hydraulic and pneumatic schematics",
+     "Lockout/tagout kits"
+    ],
+    "kpis": [
+     "Equipment downtime and mean time to repair",
+     "Mean time between failures",
+     "PM completion rate",
+     "Safety incidents",
+     "Repeat breakdowns"
+    ]
+   },
+   "skills": [
+    {
+     "id": "mechanical_systems",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Understands gearboxes, bearings, pumps, hydraulics and pneumatics and how they fail"
+    },
+    {
+     "id": "diagnostics",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Isolates the failed component quickly under pressure"
+    },
+    {
+     "id": "industrial_controls_plc",
+     "importance": 2,
+     "essential": true,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Reads ladder logic and sensor status to find faults"
+    },
+    {
+     "id": "hand_tools",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Disassembles and rebuilds machinery"
+    },
+    {
+     "id": "safety_procedures",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Locks out energy sources before every repair"
+    },
+    {
+     "id": "electrical_systems",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Tests motors, sensors and control circuits with a meter"
+    },
+    {
+     "id": "blueprint_reading",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Reads mechanical, hydraulic and electrical schematics"
+    },
+    {
+     "id": "composure_under_pressure",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Works calmly while the line is down and everyone is waiting"
+    },
+    {
+     "id": "physical_stamina",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Climbs, kneels and lifts through a 12-hour shift"
+    }
+   ],
+   "differentiating_skills": [
+    "mechanical_systems",
+    "diagnostics",
+    "industrial_controls_plc"
+   ],
+   "motivations": {
+    "primary": [
+     "problem_solving",
+     "tangible",
+     "variety"
+    ],
+    "secondary": [
+     "security",
+     "mastery"
+    ],
+    "why_rewarding": "You are the person who gets a stopped plant moving again, and everyone knows it.",
+    "drawn_to": "People who took things apart as kids, like a different problem every hour, and want an in-demand trade.",
+    "not_for": "People who want a clean, quiet, predictable desk job or who dislike nights and on-call."
+   },
+   "dims": {
+    "collab": 0,
+    "structure": 1,
+    "mode": 1,
+    "level": 2,
+    "pace": 1,
+    "variability": 2,
+    "audience": -1,
+    "autonomy": 1,
+    "breadth": 1,
+    "horizon": 2,
+    "stability": -1,
+    "competition": -1,
+    "schedule": -2,
+    "location": -2,
+    "physical": 2
+   },
+   "experience": {
+    "stressors": [
+     "Every minute of downtime is visible",
+     "Night and weekend call-ins"
+    ],
+    "frustrations": [
+     "No time for preventive work when breakdowns pile up",
+     "Missing spare parts"
+    ],
+    "burnout_risk": "medium",
+    "hours": "40-55; rotating or 12-hour shifts, shutdown weeks with long days, on-call rotation",
+    "work_life": "Overtime pays well but can eat weekends; depends heavily on plant staffing.",
+    "loves": [
+     "Variety and puzzles",
+     "Clear wins when the line restarts"
+    ],
+    "dislikes": [
+     "Dirty, hot conditions",
+     "Being blamed for downtime"
+    ]
+   },
+   "pay": {
+    "region": "US",
+    "currency": "USD",
+    "entry": {
+     "low": null,
+     "high": null
+    },
+    "mid": {
+     "low": 43160,
+     "high": 82700
+    },
+    "senior": {
+     "low": null,
+     "high": null
+    },
+    "median": 63510,
+    "median_basis": "BLS OOH, May 2024 median for industrial machinery mechanics, machinery maintenance workers and millwrights (SOC 49-9041/49-9043/49-9044 combined)",
+    "confidence": "sourced",
+    "source_ids": [
+     "s11",
+     "s12"
+    ],
+    "structure": "Hourly with overtime, shift differentials and on-call pay.",
+    "variability": "medium",
+    "factors": [
+     "Controls/PLC skills",
+     "Industry (auto, steel and chemicals pay more)",
+     "Overtime volume",
+     "Union membership"
+    ],
+    "geography": "Strong demand across manufacturing states in the Midwest and South; higher pay in auto, steel and coastal metros.",
+    "notes": "Mid = BLS OEWS May 2023 10th-90th percentile for SOC 49-9044 Millwrights ($43,160-$82,700; median $62,980), a sibling occupation in the same OOH group, used as a rough all-levels band. No level-matched entry or senior range was found."
+   },
+   "outlook": {
+    "demand": "growing",
+    "projection": {
+     "pct": 13,
+     "period": "2024-2034",
+     "basis": "BLS OOH, industrial machinery mechanics, machinery maintenance workers and millwrights",
+     "source_id": "s11"
+    },
+    "trends": [
+     "More automation and robots means more to maintain",
+     "Shift from reactive repair to predictive maintenance with sensors",
+     "About 54,200 openings a year"
+    ],
+    "emerging": [
+     "Predictive maintenance and condition monitoring technician",
+     "Robotics and automation technician"
+    ],
+    "ai_exposure": "low",
+    "ai_notes": "Sensors and AI flag failing equipment earlier and suggest likely causes, but the hands-on diagnosis, repair and safety lockout stay with the technician.",
+    "stability": "Very stable; every automated plant needs maintenance around the clock.",
+    "advancement": "Lead tech, controls tech, maintenance planner, supervisor or reliability engineer (with more schooling).",
+    "future_specializations": [
+     "Condition monitoring specialist",
+     "Robot cell technician"
+    ]
+   },
+   "confidence": 0.72,
+   "missing": [
+    "pay.entry",
+    "pay.senior"
+   ],
+   "claims": [
+    {
+     "text": "BLS: median pay for industrial machinery mechanics, machinery maintenance workers and millwrights was $63,510 in 2024.",
+     "kind": "verified",
+     "source_id": "s11"
+    },
+    {
+     "text": "BLS: employment projected to grow 13% from 2024 to 2034 (much faster than average), about 54,200 openings a year.",
+     "kind": "verified",
+     "source_id": "s11"
+    },
+    {
+     "text": "BLS: mechanics and maintenance workers typically receive more than a year of on-the-job training; most millwrights complete an apprenticeship of about 4 years.",
+     "kind": "verified",
+     "source_id": "s11"
+    },
+    {
+     "text": "BLS OEWS May 2023: millwrights median $62,980, 10th-90th percentile $43,160-$82,700.",
+     "kind": "verified",
+     "source_id": "s12"
+    },
+    {
+     "text": "Multi-craft maintenance techs cover mechanical, fluid power and basic electrical/PLC troubleshooting on the same machine, often on rotating shifts with on-call duty.",
+     "kind": "common_pattern"
+    }
+   ],
+   "researched_at": "2026-12-06"
+  },
+  {
+   "id": "new-manufact.semiconductor_fab",
+   "name": "Semiconductor fab technician",
+   "parent_field": "new-manufact",
+   "subcategory": "Semiconductor and advanced manufacturing",
+   "status": "established",
+   "summary": "You work in a chip factory's cleanroom, in a full-body suit, running and repairing the multimillion-dollar machines that build computer chips layer by layer on silicon wafers.",
+   "titles": {
+    "entry": [
+     "Manufacturing Technician",
+     "Fab Technician",
+     "Process Technician I",
+     "Equipment Technician I"
+    ],
+    "common": [
+     "Process Technician",
+     "Equipment Technician",
+     "Manufacturing Equipment Technician"
+    ],
+    "alternative": [
+     "Semiconductor Processing Technician",
+     "Wafer Fab Operator",
+     "Cleanroom Technician",
+     "Substrate Manufacturing Technician",
+     "Battery Cell Manufacturing Technician"
+    ]
+   },
+   "industries": [
+    "Semiconductor wafer fabs",
+    "Chip packaging and substrates",
+    "Semiconductor equipment makers",
+    "Battery cell manufacturing"
+   ],
+   "employers": [
+    "Intel",
+    "TSMC Arizona",
+    "Samsung Austin Semiconductor",
+    "Micron",
+    "GlobalFoundries",
+    "Texas Instruments"
+   ],
+   "seniority": [
+    {
+     "level": "entry",
+     "title": "Manufacturing / Process Technician I",
+     "years": "0-2"
+    },
+    {
+     "level": "mid",
+     "title": "Equipment Technician",
+     "years": "2-6"
+    },
+    {
+     "level": "senior",
+     "title": "Senior Equipment Technician / Module Lead",
+     "years": "6-10"
+    },
+    {
+     "level": "lead",
+     "title": "Shift Manager or Equipment Engineer (often with a degree)",
+     "years": "10+"
+    }
+   ],
+   "progression": "Manufacturing tech -> Process or Equipment Tech -> Senior Tech / module lead -> Shift Manager, or Equipment/Process Engineer with a degree",
+   "related": [
+    "labsci.biomanufacturing",
+    "hardware.electrical_hardware",
+    "new-manufact.maintenance",
+    "new-manufact.quality"
+   ],
+   "education": {
+    "typical": "BLS lists a high school diploma as the minimum; many hires complete a semiconductor technician certificate or associate degree, and equipment techs often have electronics or military training.",
+    "certifications": [
+     "Community college semiconductor technician certificate",
+     "Electronics or mechatronics AAS"
+    ],
+    "pathways": [
+     "Community college semiconductor programs run with chipmakers",
+     "Military electronics technician experience",
+     "Fab internship or apprenticeship"
+    ]
+   },
+   "new_grad_access": "high",
+   "work": {
+    "description": "A chip is built in hundreds of steps: coating wafers, exposing patterns with lithography, etching, depositing thin films and polishing, each on a different tool that costs millions of dollars. Process and manufacturing technicians load wafer lots, start recipes, watch the tool's data and SPC charts, and stop a lot the moment a measurement drifts. Equipment technicians keep those tools alive: they run preventive maintenance, swap parts inside vacuum chambers, chase alarms, and qualify the tool before it goes back into production. All of it happens in a cleanroom where you wear a full-body suit, goggles and a mask, often standing through 12-hour shifts that include nights. The outcome is yield: the share of chips on each wafer that work.",
+    "responsibilities": [
+     "Run wafer lots through process tools following strict procedures",
+     "Monitor tool data and SPC charts and hold lots that go out of control",
+     "Perform preventive maintenance and repairs on fab equipment",
+     "Qualify tools after maintenance with test wafers",
+     "Follow cleanroom, chemical and gas safety protocols",
+     "Document every action in the manufacturing execution system"
+    ],
+    "day_to_day": [
+     "Gown up, then load a lot of 25 wafers into an etch tool and start the recipe",
+     "See a film-thickness reading trending toward the limit and put the next lot on hold",
+     "Swap a worn part inside a deposition chamber, pump it down and run a helium leak check",
+     "Run particle-check wafers to prove a tool is clean enough to release",
+     "Hand off open tool issues to the next 12-hour shift"
+    ],
+    "weekly": [
+     "Tool performance review with the equipment engineer",
+     "Scheduled preventive maintenance on a set of tools",
+     "Safety and cleanroom protocol refreshers"
+    ],
+    "projects": [
+     "Bring a newly installed tool up to production",
+     "Reduce a tool's unscheduled downtime",
+     "Help ramp a new fab in its first year"
+    ],
+    "problems_solved": [
+     "Low wafer yield and scrapped lots",
+     "Tool downtime in a factory that runs 24/7",
+     "Contamination in the cleanroom"
+    ],
+    "stakeholders": [
+     "Process and equipment engineers",
+     "Shift managers",
+     "Other technicians on your module",
+     "Tool vendor field service engineers"
+    ],
+    "collaboration": "You work in a module team (litho, etch, thin films) on your shift, escalate to engineers when a problem is beyond the procedure, and pass work to the next shift through detailed handoffs.",
+    "environment": "On-site in a cleanroom: full-body suit, goggles and mask, standing most of the shift. Many fabs run 12-hour day or night shifts on a 2-2-3 or 3-4 rotation, with weekends built in.",
+    "tools": [
+     "Fab process tools (lithography, etch, deposition, CMP) from makers such as Applied Materials, Lam Research, ASML and Tokyo Electron",
+     "Fab MES and SPC charts",
+     "Vacuum pumps and helium leak detectors",
+     "Particle counters and metrology tools",
+     "Multimeter and electronics test gear"
+    ],
+    "kpis": [
+     "Tool uptime and availability",
+     "Wafer yield and scrap",
+     "PM completion and quality",
+     "Safety and contamination incidents",
+     "Lots moved per shift"
+    ]
+   },
+   "skills": [
+    {
+     "id": "semiconductor_process_equipment",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Runs and maintains wafer processing tools under cleanroom rules"
+    },
+    {
+     "id": "attention_to_detail",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Follows long procedures exactly; one skipped step can scrap a lot"
+    },
+    {
+     "id": "diagnostics",
+     "importance": 3,
+     "essential": true,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Traces tool alarms through vacuum, gas, RF and robotics subsystems"
+    },
+    {
+     "id": "safety_procedures",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Handles toxic gases and chemicals safely"
+    },
+    {
+     "id": "electronics",
+     "importance": 2,
+     "essential": false,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Troubleshoots boards, sensors and power supplies inside tools"
+    },
+    {
+     "id": "statistics",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Reads SPC charts and spots drift"
+    },
+    {
+     "id": "mechanical_systems",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Rebuilds pumps, valves and wafer-handling robots"
+    },
+    {
+     "id": "self_discipline",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Stays sharp through long night shifts in a gown"
+    },
+    {
+     "id": "teamwork",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Coordinates with the module team and clean shift handoffs"
+    }
+   ],
+   "differentiating_skills": [
+    "semiconductor_process_equipment",
+    "electronics",
+    "attention_to_detail"
+   ],
+   "motivations": {
+    "primary": [
+     "tangible",
+     "mastery",
+     "innovation"
+    ],
+    "secondary": [
+     "security",
+     "money"
+    ],
+    "why_rewarding": "You are hands-on with some of the most advanced machines on earth, building the chips inside every phone and AI server.",
+    "drawn_to": "Technical people who want high-tech work without a four-year degree, and who are fine with strict rules and shift schedules.",
+    "not_for": "People who hate gowning, standing, night shifts or following procedures to the letter."
+   },
+   "dims": {
+    "collab": 0,
+    "structure": -2,
+    "mode": 1,
+    "level": 2,
+    "pace": 0,
+    "variability": -1,
+    "audience": -2,
+    "autonomy": -1,
+    "breadth": -1,
+    "horizon": 1,
+    "stability": -1,
+    "competition": -1,
+    "schedule": -2,
+    "location": -2,
+    "physical": 1
+   },
+   "experience": {
+    "stressors": [
+     "A mistake can scrap wafers worth a lot of money",
+     "Night shifts and rotating schedules"
+    ],
+    "frustrations": [
+     "Gowning and cleanroom restrictions",
+     "Repetitive procedures"
+    ],
+    "burnout_risk": "medium",
+    "hours": "36-48 per week on 12-hour shifts (3-4 days on), including nights and weekends",
+    "work_life": "Compressed schedules give 3-4 days off a week, but night rotations are hard on sleep.",
+    "loves": [
+     "Cutting-edge technology",
+     "Strong pay and benefits for a non-degree role"
+    ],
+    "dislikes": [
+     "Bunny suit discomfort",
+     "Night shifts"
+    ]
+   },
+   "pay": {
+    "region": "US",
+    "currency": "USD",
+    "entry": {
+     "low": null,
+     "high": null
+    },
+    "mid": {
+     "low": null,
+     "high": null
+    },
+    "senior": {
+     "low": null,
+     "high": null
+    },
+    "median": 51180,
+    "median_basis": "BLS OOH, May 2024 median for SOC 51-9141 Semiconductor processing technicians (process/manufacturing techs; equipment techs often classify elsewhere and earn more)",
+    "confidence": "sourced",
+    "source_ids": [
+     "s13",
+     "s14",
+     "s16"
+    ],
+    "structure": "Hourly with shift differentials and overtime; large chipmakers add bonuses and stock programs.",
+    "variability": "medium",
+    "factors": [
+     "Process vs. equipment technician",
+     "Employer (large chipmakers pay more)",
+     "Night-shift differential",
+     "Electronics or military background"
+    ],
+    "geography": "Concentrated in Arizona, Oregon, Texas, New York, Idaho and Ohio around fab sites.",
+    "notes": "O*NET (BLS 2025 wage data): median $51,430, 10th-90th percentile $37,690-$82,540. One Phoenix-area Manufacturing Equipment Technician posting listed $70,670-$99,770 and ZipRecruiter reports Tempe, AZ process technicians averaging $23.63/hour (May 2026); a single posting is not a market range, so no level-matched entry, mid or senior band is given."
+   },
+   "outlook": {
+    "demand": "growing",
+    "projection": {
+     "pct": 11,
+     "period": "2024-2034",
+     "basis": "BLS OOH SOC 51-9141 Semiconductor processing technicians",
+     "source_id": "s13"
+    },
+    "trends": [
+     "New US fabs funded alongside the CHIPS Act need thousands of technicians",
+     "Community colleges are launching fab technician programs with chipmakers",
+     "Battery and advanced packaging plants recruit the same skill set"
+    ],
+    "emerging": [
+     "Advanced packaging technician",
+     "Battery cell manufacturing technician"
+    ],
+    "ai_exposure": "medium",
+    "ai_notes": "Fabs are highly automated (robots move wafers, software flags excursions), so routine lot moving shrinks while equipment repair and troubleshooting grow.",
+    "stability": "Chipmaking is cyclical: hiring booms during fab ramps and can freeze in downturns.",
+    "advancement": "Senior equipment tech, shift manager, or equipment/process engineer with a degree (employers often pay tuition).",
+    "future_specializations": [
+     "Advanced packaging technician",
+     "Fab automation technician"
+    ]
+   },
+   "confidence": 0.6,
+   "missing": [
+    "pay.mid",
+    "pay.entry",
+    "pay.senior"
+   ],
+   "claims": [
+    {
+     "text": "BLS: semiconductor processing technicians' median annual wage was $51,180 in May 2024; employment projected to grow 11% from 2024 to 2034 with about 3,900 openings a year.",
+     "kind": "verified",
+     "source_id": "s13"
+    },
+    {
+     "text": "BLS: a high school diploma is the typical minimum; some workers complete a certificate or associate degree, then train on the job.",
+     "kind": "verified",
+     "source_id": "s13"
+    },
+    {
+     "text": "O*NET (BLS 2025 wage data): semiconductor processing technician median $51,430; 10th-90th percentile $37,690-$82,540.",
+     "kind": "verified",
+     "source_id": "s14"
+    },
+    {
+     "text": "A Phoenix-area Manufacturing Equipment Technician posting listed $70,670-$99,770 per year.",
+     "kind": "verified",
+     "source_id": "s15"
+    },
+    {
+     "text": "ZipRecruiter: process technicians in Tempe, AZ averaged $23.63/hour as of May 2026.",
+     "kind": "verified",
+     "source_id": "s16"
+    },
+    {
+     "text": "Fab technicians wear full-body suits, goggles and masks, usually stand through the shift, and at some companies work 12-hour shifts including nights.",
+     "kind": "verified",
+     "source_id": "s17"
+    },
+    {
+     "text": "Research groups describe a technician workforce gap as new US fabs come online.",
+     "kind": "common_pattern",
+     "source_id": "s18"
+    },
+    {
+     "text": "McKinsey analyzes an expanding US semiconductor talent gap and labor strategies to close it.",
+     "kind": "common_pattern",
+     "source_id": "s19"
+    }
+   ],
+   "researched_at": "2026-12-06"
+  },
+  {
+   "id": "new-manufact.production_supervision",
+   "name": "Production supervision (first-line plant leadership)",
+   "parent_field": "new-manufact",
+   "subcategory": "Plant operations",
+   "status": "established",
+   "summary": "You run a shift on a factory floor: you lead a crew of 15-50 operators, make sure the line hits its safety, quality and output targets, and fix whatever goes wrong during your shift.",
+   "titles": {
+    "entry": [
+     "Production Supervisor Trainee",
+     "Production Supervisor",
+     "Operations Leadership Development Program associate",
+     "Area Team Leader"
+    ],
+    "common": [
+     "Production Supervisor",
+     "Manufacturing Supervisor",
+     "Shift Supervisor"
+    ],
+    "alternative": [
+     "Production Team Lead",
+     "Group Leader",
+     "Area Manager (manufacturing)",
+     "Production Manager (later)"
+    ]
+   },
+   "industries": [
+    "Automotive and EV assembly",
+    "Food and beverage",
+    "Consumer packaged goods",
+    "Steel and metals",
+    "Aerospace assembly"
+   ],
+   "employers": [
+    "Toyota",
+    "Ford",
+    "Procter & Gamble",
+    "Tyson Foods",
+    "Nucor",
+    "PepsiCo"
+   ],
+   "seniority": [
+    {
+     "level": "entry",
+     "title": "Production Supervisor (trainee or first assignment)",
+     "years": "0-3"
+    },
+    {
+     "level": "mid",
+     "title": "Senior Supervisor / Area Manager",
+     "years": "3-7"
+    },
+    {
+     "level": "senior",
+     "title": "Production or Operations Manager",
+     "years": "7-12"
+    },
+    {
+     "level": "lead",
+     "title": "Plant Manager",
+     "years": "12+"
+    }
+   ],
+   "progression": "Supervisor trainee -> Production Supervisor -> Area/Department Manager -> Operations Manager -> Plant Manager",
+   "related": [
+    "ops.frontline_ops",
+    "new-manufact.industrial_engineering",
+    "supply.supply_planning",
+    "people.hr_generalist"
+   ],
+   "education": {
+    "typical": "Either promoted from the floor, or hired out of college (business, industrial engineering, operations or engineering technology) into a supervisor role or leadership rotation",
+    "certifications": [
+     "OSHA 30-hour",
+     "Lean or Six Sigma Green Belt"
+    ],
+    "pathways": [
+     "Manufacturing leadership development or rotational programs",
+     "Operations internship at a plant",
+     "Promotion from operator or team lead"
+    ]
+   },
+   "new_grad_access": "medium",
+   "work": {
+    "description": "A production supervisor owns one area of the plant for one shift. You start with a pre-shift huddle covering safety, yesterday's numbers and today's plan, then assign people to stations, cover call-offs and keep the line moving. During the shift you watch the output board hour by hour, call maintenance when a machine goes down, decide with quality whether to hold suspect parts, and handle the people side: training new hires, coaching attendance problems, settling conflicts and writing up safety violations. At the end of the shift you hand off to the next supervisor and report what happened. It is the most people-heavy job in the plant and a common first step toward plant management.",
+    "responsibilities": [
+     "Lead pre-shift safety and production huddles",
+     "Assign operators to stations and cover absences",
+     "Hit hourly output, quality and safety targets",
+     "Coach, train, discipline and evaluate hourly employees",
+     "Escalate breakdowns and quality problems and decide on workarounds",
+     "Track labor hours, scrap and downtime and report results"
+    ],
+    "day_to_day": [
+     "Run a 6 a.m. huddle with 30 operators and announce that two people called off",
+     "Move a cross-trained operator to cover the bottleneck station",
+     "Call maintenance when the filler jams and decide whether to run overtime to catch up",
+     "Investigate a near-miss with a forklift and write the safety report",
+     "Have a hard conversation with an employee about a third late arrival"
+    ],
+    "weekly": [
+     "Production planning meeting with scheduling and the operations manager",
+     "Safety walk and 5S audit of your area",
+     "One-on-ones and training sign-offs for new hires"
+    ],
+    "projects": [
+     "Cross-train the crew so any absence can be covered",
+     "Cut scrap in your area by 20%",
+     "Launch a new product on your shift"
+    ],
+    "problems_solved": [
+     "Missed daily output",
+     "Injuries and unsafe habits",
+     "Turnover and attendance problems",
+     "Poor handoffs between shifts"
+    ],
+    "stakeholders": [
+     "Hourly operators and team leads",
+     "Operations manager",
+     "Maintenance and quality",
+     "Production scheduling",
+     "Human resources"
+    ],
+    "collaboration": "Almost everything happens through people: your crew, the maintenance techs you need fast, quality inspectors who can hold your parts, and HR when discipline is involved.",
+    "environment": "On-site and on your feet on the plant floor for most of the shift; new supervisors usually start on second or third shift. Expect long days and occasional weekend overtime.",
+    "tools": [
+     "Production boards and MES dashboards",
+     "SAP or other ERP",
+     "Microsoft Excel",
+     "Timekeeping systems such as UKG/Kronos",
+     "Safety and incident reporting software",
+     "Radio"
+    ],
+    "kpis": [
+     "Safety incidents (recordables)",
+     "Output vs. plan",
+     "Scrap and first-pass yield",
+     "Labor hours per unit and overtime",
+     "Attendance and turnover"
+    ]
+   },
+   "skills": [
+    {
+     "id": "team_leadership",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Directs and is accountable for a shift crew of hourly workers"
+    },
+    {
+     "id": "scheduling_dispatch",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Assigns people to stations and reshuffles when someone is out"
+    },
+    {
+     "id": "safety_procedures",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Enforces PPE, lockout and safe work habits"
+    },
+    {
+     "id": "conflict_resolution",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Settles disputes between crew members and with other departments"
+    },
+    {
+     "id": "coaching_mentoring",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Trains new hires and coaches performance"
+    },
+    {
+     "id": "composure_under_pressure",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Makes calls quickly when the line is down"
+    },
+    {
+     "id": "process_improvement",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Uses Lean tools (5S, standard work) to fix chronic problems"
+    },
+    {
+     "id": "prioritization",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Decides what to fix first when everything breaks at once"
+    },
+    {
+     "id": "hr_policy",
+     "importance": 1,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Applies attendance, discipline and labor rules correctly"
+    }
+   ],
+   "differentiating_skills": [
+    "team_leadership",
+    "scheduling_dispatch",
+    "conflict_resolution"
+   ],
+   "motivations": {
+    "primary": [
+     "leadership",
+     "achievement",
+     "people"
+    ],
+    "secondary": [
+     "status",
+     "variety"
+    ],
+    "why_rewarding": "You get real responsibility for people and results early, and every shift has a clear scoreboard.",
+    "drawn_to": "Students who like leading teams (sports captains, shift leads) and want a fast track to running a plant.",
+    "not_for": "People who want to work alone, avoid conflict, or need regular daytime hours."
+   },
+   "dims": {
+    "collab": 2,
+    "structure": 0,
+    "mode": 0,
+    "level": 1,
+    "pace": 2,
+    "variability": 1,
+    "audience": 2,
+    "autonomy": 0,
+    "breadth": 2,
+    "horizon": 2,
+    "stability": -1,
+    "competition": 0,
+    "schedule": -2,
+    "location": -2,
+    "physical": 1
+   },
+   "experience": {
+    "stressors": [
+     "Pressure from above to hit numbers and from the crew below",
+     "Disciplining people you work with every day",
+     "Injuries on your shift"
+    ],
+    "frustrations": [
+     "Short staffing",
+     "Being on call for problems after you leave"
+    ],
+    "burnout_risk": "high",
+    "hours": "50-60; 10-12-hour shifts common, frequent overtime and weekend coverage",
+    "work_life": "Demanding; new supervisors often work off-shifts and get called when things go wrong.",
+    "loves": [
+     "Leading a team",
+     "Fast promotion for strong performers"
+    ],
+    "dislikes": [
+     "Long hours",
+     "Constant firefighting"
+    ]
+   },
+   "pay": {
+    "region": "US",
+    "currency": "USD",
+    "entry": {
+     "low": 40000,
+     "high": 77000
+    },
+    "mid": {
+     "low": null,
+     "high": null
+    },
+    "senior": {
+     "low": null,
+     "high": null
+    },
+    "median": 74450,
+    "median_basis": "BLS 2025 wage data for SOC 51-1011 First-line supervisors of production and operating workers, via O*NET (all experience levels; includes supervisors promoted from the floor)",
+    "confidence": "sourced",
+    "source_ids": [
+     "s21",
+     "s20",
+     "s22",
+     "s23"
+    ],
+    "structure": "Salary (sometimes hourly with overtime) plus annual bonus tied to plant results; shift premiums at some plants.",
+    "variability": "medium",
+    "factors": [
+     "Industry",
+     "Shift",
+     "Crew size",
+     "College-hire leadership program vs. promotion from the floor"
+    ],
+    "geography": "Plants in lower-cost Midwest and Southern areas pay less in dollars; auto, aerospace and chemical plants pay more.",
+    "notes": "Median = O*NET's BLS 2025 figure for SOC 51-1011 ($74,450; 10th-90th percentile $47,130-$108,750). BLS OEWS May 2023: median $65,930, mean $71,730. Entry = Payscale 2026 entry-level Production Supervisor, Manufacturing 10th-90th percentile ($40K-$77K, average $56,484; not re-confirmed in fact-check). Payscale entry-level Manufacturing Supervisor average $61,574. Mid and senior bands not found."
+   },
+   "outlook": {
+    "demand": "stable",
+    "projection": null,
+    "trends": [
+     "New EV, battery and chip plants need first-line leaders",
+     "Supervisors increasingly read live MES dashboards",
+     "Retirements open roles in older plants"
+    ],
+    "emerging": [
+     "Supervisors of highly automated cells"
+    ],
+    "ai_exposure": "low",
+    "ai_notes": "Software can build shift schedules and flag problems, but leading people, handling safety and making calls on the floor remain human work.",
+    "stability": "Steady demand wherever plants run; layoffs track manufacturing cycles.",
+    "advancement": "Classic path to operations manager and plant manager.",
+    "future_specializations": [
+     "Automated cell supervisor"
+    ]
+   },
+   "confidence": 0.6,
+   "missing": [
+    "pay.mid",
+    "pay.senior",
+    "outlook.projection"
+   ],
+   "claims": [
+    {
+     "text": "BLS OEWS: first-line supervisors of production and operating workers had a median annual wage of $65,930 in May 2023 (mean $71,730).",
+     "kind": "verified",
+     "source_id": "s20"
+    },
+    {
+     "text": "O*NET reports a median of $74,450 (10th-90th percentile $47,130-$108,750) for SOC 51-1011 based on BLS 2025 wage data.",
+     "kind": "verified",
+     "source_id": "s21"
+    },
+    {
+     "text": "Payscale (2026): entry-level Production Supervisor, Manufacturing averages $56,484 base, 10th-90th percentile $40K-$77K.",
+     "kind": "verified",
+     "source_id": "s22"
+    },
+    {
+     "text": "Payscale (2026): entry-level Manufacturing Supervisor average about $61,574.",
+     "kind": "verified",
+     "source_id": "s23"
+    },
+    {
+     "text": "New supervisors commonly start on second or third shift and lead pre-shift huddles, staffing, safety and output tracking.",
+     "kind": "common_pattern"
+    },
+    {
+     "text": "Burnout rating inferred from long shifts, people pressure and on-call expectations typical of plant supervisor postings.",
+     "kind": "inference"
+    }
+   ],
+   "researched_at": "2026-12-06"
+  }
+ ],
+ "clusters": [
+  {
+   "id": "new-manufact.c1",
+   "name": "Hands-on plant technician roles",
+   "members": [
+    "new-manufact.quality",
+    "new-manufact.cnc_machining",
+    "new-manufact.maintenance",
+    "new-manufact.semiconductor_fab"
+   ],
+   "common": "All four are skilled, hands-on technician jobs inside a factory that you can enter without a four-year degree, on fixed shifts with steady demand.",
+   "differences": [
+    {
+     "id": "new-manufact.quality",
+     "distinct": "Measures and judges parts; does not make or fix them",
+     "responsibilities": "Inspection, CMM programming, SPC and nonconformance records",
+     "skills": [
+      "precision_metrology",
+      "quality_control"
+     ],
+     "motivations": [
+      "mastery",
+      "data"
+     ],
+     "preferences": "Most structured and least physical; comfortable saying no"
+    },
+    {
+     "id": "new-manufact.cnc_machining",
+     "distinct": "Makes the parts: sets up and programs machines that cut metal",
+     "responsibilities": "Setups, offsets, prove-outs and CAM programming",
+     "skills": [
+      "cnc_machining",
+      "manual_dexterity"
+     ],
+     "motivations": [
+      "building",
+      "tangible"
+     ],
+     "preferences": "Most independent and specialized; one machine, deep craft"
+    },
+    {
+     "id": "new-manufact.maintenance",
+     "distinct": "Fixes whatever breaks anywhere in the plant",
+     "responsibilities": "Breakdowns, preventive maintenance, rebuilds, PLC troubleshooting",
+     "skills": [
+      "mechanical_systems",
+      "diagnostics",
+      "industrial_controls_plc"
+     ],
+     "motivations": [
+      "problem_solving",
+      "variety"
+     ],
+     "preferences": "Highest variability and physical demand; on-call"
+    },
+    {
+     "id": "new-manufact.semiconductor_fab",
+     "distinct": "Runs and maintains chipmaking tools in a cleanroom",
+     "responsibilities": "Lot processing, SPC monitoring, tool PMs and qualifications",
+     "skills": [
+      "semiconductor_process_equipment",
+      "electronics"
+     ],
+     "motivations": [
+      "innovation",
+      "tangible"
+     ],
+     "preferences": "Most rule-bound environment; 12-hour shifts in a gown"
+    }
+   ],
+   "question_ids": [
+    "new-manufact.q2",
+    "new-manufact.q3",
+    "new-manufact.q4",
+    "new-manufact.q5"
+   ],
+   "fit_patterns": [
+    {
+     "id": "new-manufact.quality",
+     "pattern": "Picks measuring and charting the bad parts; reaches for data first"
+    },
+    {
+     "id": "new-manufact.cnc_machining",
+     "pattern": "Proudest of a part they made; wants a machine shop with their own toolbox"
+    },
+    {
+     "id": "new-manufact.maintenance",
+     "pattern": "Wants to tear into the broken machine; reaches for the schematic and meter"
+    },
+    {
+     "id": "new-manufact.semiconductor_fab",
+     "pattern": "Chooses the cleanroom and the wafer tool; likes high-tech and strict procedure"
+    }
+   ]
+  },
+  {
+   "id": "new-manufact.c2",
+   "name": "Improve the plant vs. run the plant",
+   "members": [
+    "new-manufact.industrial_engineering",
+    "new-manufact.production_supervision",
+    "hardware.manufacturing",
+    "ops.process_improvement"
+   ],
+   "common": "All are degree-friendly plant jobs aimed at output, cost and quality, and new grads often apply to all of them at the same manufacturer.",
+   "differences": [
+    {
+     "id": "new-manufact.industrial_engineering",
+     "distinct": "Redesigns how the work flows, from the data and the layout",
+     "responsibilities": "Time studies, line balancing, layouts, capacity models",
+     "skills": [
+      "optimization_modeling",
+      "process_improvement",
+      "spreadsheets"
+     ],
+     "motivations": [
+      "problem_solving",
+      "data"
+     ],
+     "preferences": "Analytical, mostly day shift, influence without authority"
+    },
+    {
+     "id": "new-manufact.production_supervision",
+     "distinct": "Leads the people who do the work, shift by shift",
+     "responsibilities": "Huddles, staffing, safety, discipline, hourly output",
+     "skills": [
+      "team_leadership",
+      "scheduling_dispatch",
+      "conflict_resolution"
+     ],
+     "motivations": [
+      "leadership",
+      "people"
+     ],
+     "preferences": "Highly collaborative, fast-paced, off-shifts and long hours"
+    },
+    {
+     "id": "hardware.manufacturing",
+     "distinct": "Engineers how a specific product is built: fixtures, process steps, DFM feedback",
+     "responsibilities": "Process design, fixtures, NPI pilot builds",
+     "skills": [
+      "design_for_manufacturing"
+     ],
+     "motivations": [
+      "building"
+     ],
+     "preferences": "Product-focused engineering"
+    },
+    {
+     "id": "ops.process_improvement",
+     "distinct": "Lean/Six Sigma improvement in any operation, not only factories",
+     "responsibilities": "DMAIC projects across offices, hospitals and plants",
+     "skills": [
+      "process_improvement"
+     ],
+     "motivations": [
+      "problem_solving"
+     ],
+     "preferences": "Project-based, cross-industry"
+    }
+   ],
+   "question_ids": [
+    "new-manufact.q1",
+    "new-manufact.q6"
+   ],
+   "fit_patterns": [
+    {
+     "id": "new-manufact.industrial_engineering",
+     "pattern": "Wants to time the stations, model staffing and redraw the layout"
+    },
+    {
+     "id": "new-manufact.production_supervision",
+     "pattern": "Wants to talk to the crew, cover absences and lead the new shift"
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "new-manufact.q1",
+   "stage": "refine",
+   "prompt": "Line 3 has missed its daily output target three days in a row. You get to tackle it first. What do you do?",
+   "choices": [
+    {
+     "id": "a",
+     "label": "Stand at each station with a stopwatch, find the slowest step and rebalance the work",
+     "effects": {
+      "new-manufact.industrial_engineering": 3,
+      "new-manufact.production_supervision": 1,
+      "new-manufact.cnc_machining": -1
+     },
+     "dims": {
+      "mode": 1
+     },
+     "motivations": [
+      "problem_solving",
+      "data"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "Pull the rejected parts, measure them and chart which dimension keeps drifting",
+     "effects": {
+      "new-manufact.quality": 3,
+      "new-manufact.cnc_machining": 1,
+      "new-manufact.production_supervision": -1
+     },
+     "dims": {
+      "structure": -1
+     },
+     "motivations": [
+      "data"
+     ]
+    },
+    {
+     "id": "c",
+     "label": "Check the downtime log, then open up the conveyor gearbox that keeps jamming",
+     "effects": {
+      "new-manufact.maintenance": 3,
+      "new-manufact.industrial_engineering": -1
+     },
+     "dims": {
+      "physical": 2
+     },
+     "motivations": [
+      "tangible"
+     ]
+    },
+    {
+     "id": "d",
+     "label": "Talk to the crew at shift start, move two people around and cover the operator who keeps calling off",
+     "effects": {
+      "new-manufact.production_supervision": 3,
+      "new-manufact.industrial_engineering": 1,
+      "new-manufact.quality": -1
+     },
+     "dims": {
+      "collab": 2,
+      "audience": 2
+     },
+     "motivations": [
+      "leadership",
+      "people"
+     ]
+    }
+   ],
+   "differentiates": [
+    "new-manufact.industrial_engineering",
+    "new-manufact.quality",
+    "new-manufact.maintenance",
+    "new-manufact.production_supervision"
+   ],
+   "dimensions": [
+    "mode",
+    "physical",
+    "audience"
+   ],
+   "follow_up": {
+    "b": [
+     "new-manufact.q4"
+    ]
+   },
+   "why": "Same plant problem, four different lenses: flow, quality, equipment or people."
+  },
+  {
+   "id": "new-manufact.q2",
+   "stage": "refine",
+   "prompt": "It's Friday afternoon. Which result from your week would you most want to show someone?",
+   "choices": [
+    {
+     "id": "a",
+     "label": "A titanium bracket you set up and cut that measured within half a thousandth of an inch",
+     "effects": {
+      "new-manufact.cnc_machining": 3,
+      "new-manufact.quality": 1,
+      "new-manufact.production_supervision": -1
+     },
+     "dims": {
+      "breadth": -1,
+      "physical": 1
+     },
+     "motivations": [
+      "mastery",
+      "building"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "A model showing a new layout frees up two forklifts and saves $300K a year",
+     "effects": {
+      "new-manufact.industrial_engineering": 3,
+      "new-manufact.cnc_machining": -2
+     },
+     "dims": {
+      "mode": 2,
+      "physical": -1
+     },
+     "motivations": [
+      "data",
+      "achievement"
+     ]
+    },
+    {
+     "id": "c",
+     "label": "A week of chip wafers that came through your etch tools with zero problems",
+     "effects": {
+      "new-manufact.semiconductor_fab": 3,
+      "new-manufact.quality": 1,
+      "new-manufact.industrial_engineering": -1
+     },
+     "dims": {
+      "structure": -1
+     },
+     "motivations": [
+      "innovation",
+      "tangible"
+     ]
+    },
+    {
+     "id": "d",
+     "label": "A week with zero injuries and every shift hitting its number",
+     "effects": {
+      "new-manufact.production_supervision": 3,
+      "new-manufact.maintenance": 1
+     },
+     "dims": {
+      "collab": 2
+     },
+     "motivations": [
+      "leadership",
+      "achievement"
+     ]
+    }
+   ],
+   "differentiates": [
+    "new-manufact.cnc_machining",
+    "new-manufact.industrial_engineering",
+    "new-manufact.semiconductor_fab",
+    "new-manufact.production_supervision"
+   ],
+   "dimensions": [
+    "mode",
+    "physical",
+    "collab"
+   ],
+   "why": "Separates craft output, analytical savings, high-tech process results and team results."
+  },
+  {
+   "id": "new-manufact.q3",
+   "stage": "refine",
+   "prompt": "You get four job offers at the same pay. Which daily setup do you take for the next two years?",
+   "choices": [
+    {
+     "id": "a",
+     "label": "Gowned head to toe in a cleanroom, 12-hour shifts, three or four days a week",
+     "effects": {
+      "new-manufact.semiconductor_fab": 3,
+      "new-manufact.production_supervision": -1
+     },
+     "dims": {
+      "schedule": -2,
+      "structure": -2
+     },
+     "motivations": [
+      "innovation"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "A machine shop where you run your own mill and lathe on a steady day shift",
+     "effects": {
+      "new-manufact.cnc_machining": 3,
+      "new-manufact.semiconductor_fab": -1
+     },
+     "dims": {
+      "collab": -1,
+      "breadth": -2
+     },
+     "motivations": [
+      "mastery"
+     ]
+    },
+    {
+     "id": "c",
+     "label": "Walking the whole plant with a radio, called to whatever just broke",
+     "effects": {
+      "new-manufact.maintenance": 2,
+      "new-manufact.production_supervision": 2,
+      "new-manufact.cnc_machining": -1,
+      "new-manufact.quality": -1
+     },
+     "dims": {
+      "variability": 2,
+      "pace": 1
+     },
+     "motivations": [
+      "variety"
+     ]
+    },
+    {
+     "id": "d",
+     "label": "A desk next to the floor: half the day on a laptop, half walking the lines",
+     "effects": {
+      "new-manufact.industrial_engineering": 3,
+      "new-manufact.quality": 1,
+      "new-manufact.maintenance": -1
+     },
+     "dims": {
+      "physical": -1
+     },
+     "motivations": [
+      "problem_solving"
+     ]
+    }
+   ],
+   "differentiates": [
+    "new-manufact.semiconductor_fab",
+    "new-manufact.cnc_machining",
+    "new-manufact.maintenance",
+    "new-manufact.production_supervision",
+    "new-manufact.industrial_engineering"
+   ],
+   "dimensions": [
+    "schedule",
+    "variability",
+    "physical",
+    "breadth"
+   ],
+   "follow_up": {
+    "a": [
+     "new-manufact.q5"
+    ]
+   },
+   "why": "The work setting differs a lot across this family, and many students rule jobs in or out on it."
+  },
+  {
+   "id": "new-manufact.q4",
+   "stage": "refine",
+   "prompt": "A customer says 1 in 200 of your parts won't fit their assembly. Which piece of the fix do you want?",
+   "choices": [
+    {
+     "id": "a",
+     "label": "Measure 50 parts, run a capability study and write up the root cause report",
+     "effects": {
+      "new-manufact.quality": 3,
+      "new-manufact.industrial_engineering": 1
+     },
+     "dims": {
+      "mode": 2
+     },
+     "motivations": [
+      "data"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "Change the CNC program's tool offsets and set a schedule for swapping worn tools",
+     "effects": {
+      "new-manufact.cnc_machining": 3,
+      "new-manufact.maintenance": 1
+     },
+     "dims": {
+      "physical": 1
+     },
+     "motivations": [
+      "mastery"
+     ]
+    },
+    {
+     "id": "c",
+     "label": "Brief the crew, sort every suspect part on the floor and keep orders shipping",
+     "effects": {
+      "new-manufact.production_supervision": 2,
+      "new-manufact.quality": 1,
+      "new-manufact.industrial_engineering": -1
+     },
+     "dims": {
+      "audience": 1,
+      "pace": 2
+     },
+     "motivations": [
+      "leadership"
+     ]
+    },
+    {
+     "id": "d",
+     "label": "Replace the worn spindle bearing and realign the fixture that's causing the drift",
+     "effects": {
+      "new-manufact.maintenance": 3,
+      "new-manufact.cnc_machining": 1,
+      "new-manufact.industrial_engineering": -2
+     },
+     "dims": {
+      "physical": 2
+     },
+     "motivations": [
+      "tangible"
+     ]
+    }
+   ],
+   "differentiates": [
+    "new-manufact.quality",
+    "new-manufact.cnc_machining",
+    "new-manufact.production_supervision",
+    "new-manufact.maintenance"
+   ],
+   "dimensions": [
+    "mode",
+    "physical",
+    "pace"
+   ],
+   "why": "A quality escape pulls in inspection, machining, maintenance and supervision in different ways."
+  },
+  {
+   "id": "new-manufact.q5",
+   "stage": "refine",
+   "prompt": "You're stuck on a problem that has beaten the last shift too. What do you reach for first?",
+   "choices": [
+    {
+     "id": "a",
+     "label": "The data: control charts and the machine's alarm and sensor logs",
+     "effects": {
+      "new-manufact.semiconductor_fab": 3,
+      "new-manufact.quality": 2,
+      "new-manufact.maintenance": -1
+     },
+     "dims": {
+      "mode": 1
+     },
+     "motivations": [
+      "data"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "The wiring schematic and a multimeter",
+     "effects": {
+      "new-manufact.maintenance": 3,
+      "new-manufact.production_supervision": -1
+     },
+     "dims": {
+      "physical": 1,
+      "collab": -1
+     },
+     "motivations": [
+      "problem_solving"
+     ]
+    },
+    {
+     "id": "c",
+     "label": "The operator who has run that line for 20 years",
+     "effects": {
+      "new-manufact.production_supervision": 3,
+      "new-manufact.semiconductor_fab": -1
+     },
+     "dims": {
+      "collab": 2,
+      "audience": 1
+     },
+     "motivations": [
+      "people"
+     ]
+    },
+    {
+     "id": "d",
+     "label": "A spreadsheet or simulation to test fixes before touching anything",
+     "effects": {
+      "new-manufact.industrial_engineering": 3,
+      "new-manufact.cnc_machining": -1
+     },
+     "dims": {
+      "mode": 2,
+      "physical": -2
+     },
+     "motivations": [
+      "ideas"
+     ]
+    }
+   ],
+   "differentiates": [
+    "new-manufact.semiconductor_fab",
+    "new-manufact.quality",
+    "new-manufact.maintenance",
+    "new-manufact.production_supervision",
+    "new-manufact.industrial_engineering"
+   ],
+   "dimensions": [
+    "mode",
+    "collab",
+    "physical"
+   ],
+   "why": "How someone attacks an unknown problem (data, hardware, people or models) maps to different plant roles."
+  },
+  {
+   "id": "new-manufact.q6",
+   "stage": "refine",
+   "prompt": "Your plant is adding a second shift next quarter. Which part of the launch do you own?",
+   "choices": [
+    {
+     "id": "a",
+     "label": "Hire, train and lead the new 25-person crew",
+     "effects": {
+      "new-manufact.production_supervision": 3,
+      "new-manufact.industrial_engineering": -1,
+      "new-manufact.cnc_machining": -2
+     },
+     "dims": {
+      "collab": 2,
+      "audience": 2
+     },
+     "motivations": [
+      "leadership"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "Calculate how many people, machines and square feet the new shift needs",
+     "effects": {
+      "new-manufact.industrial_engineering": 3,
+      "new-manufact.production_supervision": 1
+     },
+     "dims": {
+      "mode": 2,
+      "level": -1
+     },
+     "motivations": [
+      "problem_solving"
+     ]
+    },
+    {
+     "id": "c",
+     "label": "Write the maintenance plan so machines survive running 16 hours a day",
+     "effects": {
+      "new-manufact.maintenance": 3
+     },
+     "dims": {
+      "horizon": -1
+     },
+     "motivations": [
+      "security"
+     ]
+    },
+    {
+     "id": "d",
+     "label": "Prove out the part programs on the second set of machines",
+     "effects": {
+      "new-manufact.cnc_machining": 3,
+      "new-manufact.quality": 1
+     },
+     "dims": {
+      "breadth": -2
+     },
+     "motivations": [
+      "mastery"
+     ]
+    },
+    {
+     "id": "e",
+     "label": "Qualify the new deposition chamber so its film thickness matches the first one",
+     "effects": {
+      "new-manufact.semiconductor_fab": 3,
+      "new-manufact.maintenance": 1
+     },
+     "dims": {
+      "structure": -1
+     },
+     "motivations": [
+      "innovation"
+     ]
+    }
+   ],
+   "differentiates": [
+    "new-manufact.production_supervision",
+    "new-manufact.industrial_engineering",
+    "new-manufact.maintenance",
+    "new-manufact.cnc_machining",
+    "new-manufact.semiconductor_fab"
+   ],
+   "dimensions": [
+    "collab",
+    "mode",
+    "breadth"
+   ],
+   "why": "One expansion project, five distinct jobs; tests whether the pull is people, planning, equipment, parts or chip tools."
+  }
+ ],
+ "new_skills": [
+  {
+   "id": "cnc_machining",
+   "name": "CNC machining and programming",
+   "category": "technical",
+   "definition": "Setting up and running CNC mills and lathes (workholding, tool and work offsets, feeds and speeds) and writing or editing the G-code or CAM toolpaths (e.g., Mastercam, Fusion 360) that cut metal and plastic parts to drawing tolerances."
+  },
+  {
+   "id": "precision_metrology",
+   "name": "Precision measurement and inspection (metrology)",
+   "category": "technical",
+   "definition": "Measuring manufactured parts against a drawing with calipers, micrometers, height gauges, optical comparators and coordinate measuring machines (CMM), reading GD&T callouts, and judging whether the gauge itself is accurate enough (gage R&R, calibration)."
+  },
+  {
+   "id": "semiconductor_process_equipment",
+   "name": "Semiconductor fab process equipment",
+   "category": "technical",
+   "definition": "Running, monitoring and maintaining wafer fab tools (lithography, etch, deposition, CMP, ion implant) under cleanroom protocol: loading lots, reading tool alarms and SPC charts, and repairing vacuum, gas, RF and robotic wafer-handling subsystems."
+  }
+ ],
+ "sources": [
+  {
+   "id": "s1",
+   "title": "Industrial Engineers (Occupational Outlook Handbook)",
+   "publisher": "U.S. Bureau of Labor Statistics",
+   "url": "https://www.bls.gov/ooh/architecture-and-engineering/industrial-engineers.htm",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "government"
+  },
+  {
+   "id": "s2",
+   "title": "Force, mass, mechanisms, and vectors: employment projections and wages in engineering (The Economics Daily)",
+   "publisher": "U.S. Bureau of Labor Statistics",
+   "url": "https://www.bls.gov/opub/ted/2026/force-mass-mechanisms-and-vectors-employment-projections-and-wages-in-engineering.htm",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "government"
+  },
+  {
+   "id": "s3",
+   "title": "Average Entry-Level Industrial Engineer Salary",
+   "publisher": "Payscale",
+   "url": "https://www.payscale.com/research/US/Job=Industrial_Engineer/Salary/e73e6477/Entry-Level",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s4",
+   "title": "Quality Control Inspectors (Occupational Outlook Handbook)",
+   "publisher": "U.S. Bureau of Labor Statistics",
+   "url": "https://www.bls.gov/ooh/production/quality-control-inspectors.htm",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "government"
+  },
+  {
+   "id": "s5",
+   "title": "Average Entry-Level Quality Control (QC) Technician with Precision Measurement Skills Hourly Pay",
+   "publisher": "Payscale",
+   "url": "https://www.payscale.com/research/US/Job=Quality_Control_(QC)_Technician/Hourly_Rate/7e2d52ad/Entry-Level-Precision-Measurement",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s6",
+   "title": "How much does a Coordinate Measuring Machine (CMM) Operator make?",
+   "publisher": "Salary.com",
+   "url": "https://salary.com/research/salary/benchmark/coordinate-measuring-machine-cmm-operator-salary",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s7",
+   "title": "Average Coordinate Measuring Machine (CMM) Operator and Programmer with Quality Control (QC) Skills Salary",
+   "publisher": "Payscale",
+   "url": "https://www.payscale.com/research/US/Job=Coordinate_Measuring_Machine_(CMM)_Operator_and_Programmer/Salary/0366f005/Quality-Control-QC",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s8",
+   "title": "Machinists and Tool and Die Makers (Occupational Outlook Handbook)",
+   "publisher": "U.S. Bureau of Labor Statistics",
+   "url": "https://www.bls.gov/ooh/production/machinists-and-tool-and-die-makers.htm",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "US",
+   "type": "government"
+  },
+  {
+   "id": "s9",
+   "title": "National Wages 51-4041.00 - Machinists",
+   "publisher": "O*NET OnLine (BLS wage data)",
+   "url": "https://www.onetonline.org/link/localwages/51-4041.00",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "US",
+   "type": "government"
+  },
+  {
+   "id": "s10",
+   "title": "Occupational Employment and Wages: 51-9162 Computer Numerically Controlled Tool Programmers",
+   "publisher": "U.S. Bureau of Labor Statistics",
+   "url": "https://www.bls.gov/oes/CURRENT/oes519162.htm",
+   "accessed": "2026-12-06",
+   "published": "2024",
+   "scope": "US",
+   "type": "government"
+  },
+  {
+   "id": "s11",
+   "title": "Industrial Machinery Mechanics, Machinery Maintenance Workers, and Millwrights (Occupational Outlook Handbook)",
+   "publisher": "U.S. Bureau of Labor Statistics",
+   "url": "https://www.bls.gov/ooh/installation-maintenance-and-repair/industrial-machinery-mechanics-and-maintenance-workers-and-millwrights.htm",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "US",
+   "type": "government"
+  },
+  {
+   "id": "s12",
+   "title": "Occupational Employment and Wages, May 2023: 49-9044 Millwrights",
+   "publisher": "U.S. Bureau of Labor Statistics",
+   "url": "https://www.bls.gov/oes/2023/May/oes499044.htm",
+   "accessed": "2026-12-06",
+   "published": "2024-04",
+   "scope": "US",
+   "type": "government"
+  },
+  {
+   "id": "s13",
+   "title": "Semiconductor Processing Technicians (Occupational Outlook Handbook)",
+   "publisher": "U.S. Bureau of Labor Statistics",
+   "url": "https://www.bls.gov/ooh/production/semiconductor-processing-technicians.htm",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "US",
+   "type": "government"
+  },
+  {
+   "id": "s14",
+   "title": "National Wages 51-9141.00 - Semiconductor Processing Technicians",
+   "publisher": "O*NET OnLine (BLS wage data)",
+   "url": "https://www.onetonline.org/link/localwages/51-9141.00",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "government"
+  },
+  {
+   "id": "s15",
+   "title": "Manufacturing Equipment Technician (MTE), Phoenix, AZ (job posting)",
+   "publisher": "Monster",
+   "url": "https://www.monster.com/job-openings/manufacturing-equipment-technician-mte-phoenix-az--70e63b07-9325-47b7-8ee4-2ef3da0fdfac",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "employer_posting"
+  },
+  {
+   "id": "s16",
+   "title": "Process Technician jobs in Tempe, AZ",
+   "publisher": "ZipRecruiter",
+   "url": "https://www.ziprecruiter.com/Jobs/Process-Technician/-in-Tempe,AZ",
+   "accessed": "2026-12-06",
+   "published": "2026-05",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s17",
+   "title": "Semiconductor fab technician work and training (MIT Generation of Opportunity)",
+   "publisher": "MIT",
+   "url": "https://gof.mit.edu/?p=827",
+   "accessed": "2026-12-06",
+   "published": "",
+   "scope": "US",
+   "type": "academic"
+  },
+  {
+   "id": "s18",
+   "title": "Strengthening the U.S. Semiconductor Manufacturing Workforce (Executive Summary)",
+   "publisher": "Center for Security and Emerging Technology (Georgetown)",
+   "url": "https://cset.georgetown.edu/publication/strengthening-the-u-s-semiconductor-manufacturing-workforce/",
+   "accessed": "2026-12-06",
+   "published": "",
+   "scope": "US",
+   "type": "industry_research"
+  },
+  {
+   "id": "s19",
+   "title": "Reimagining labor to close the expanding US semiconductor talent gap",
+   "publisher": "McKinsey & Company",
+   "url": "https://www.mckinsey.com/industries/semiconductors/our-insights/reimagining-labor-to-close-the-expanding-us-semiconductor-talent-gap?cid=eml-web",
+   "accessed": "2026-12-06",
+   "published": "",
+   "scope": "US",
+   "type": "industry_research"
+  },
+  {
+   "id": "s20",
+   "title": "Occupational Employment and Wages, May 2023: 51-1011 First-Line Supervisors of Production and Operating Workers",
+   "publisher": "U.S. Bureau of Labor Statistics",
+   "url": "https://www.bls.gov/oes/2023/may/oes511011.htm",
+   "accessed": "2026-12-06",
+   "published": "2024-04",
+   "scope": "US",
+   "type": "government"
+  },
+  {
+   "id": "s21",
+   "title": "National Wages 51-1011.00 - First-Line Supervisors of Production and Operating Workers",
+   "publisher": "O*NET OnLine (BLS wage data)",
+   "url": "https://www.onetonline.org/link/localwages/51-1011.00",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "government"
+  },
+  {
+   "id": "s22",
+   "title": "Average Entry-Level Production Supervisor, Manufacturing Salary",
+   "publisher": "Payscale",
+   "url": "https://www.payscale.com/research/US/Job=Production_Supervisor%2C_Manufacturing/Salary/c3fab042/Entry-Level",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s23",
+   "title": "Average Entry-Level Manufacturing Supervisor Salary",
+   "publisher": "Payscale",
+   "url": "https://www.payscale.com/research/US/Job=Manufacturing_Supervisor/Salary/f383fd13/Entry-Level",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "salary_database"
+  }
+ ]
+}

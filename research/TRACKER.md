@@ -76,10 +76,17 @@ Status ladder: discovered → researched (file exists) → structured (passes sc
 
 | id | title | status | specializations | pay sourced / estimated / insufficient | sources | avg confidence | questions |
 |---|---|---|---|---|---|---|---|
+| new-agri | Agriculture & food science | validated, integrated | 8 | 6 / 2 / 0 | 32 | 0.60 | 6 |
 | new-civileng | Civil & environmental engineering | validated, integrated | 7 | 4 / 3 / 0 | 32 | 0.57 | 7 |
+| new-geo | Earth science & GIS | validated, integrated | 7 | 3 / 4 / 0 | 29 | 0.64 | 6 |
 | new-itsupport | IT support & cloud infrastructure | validated, integrated | 6 | 5 / 1 / 0 | 29 | 0.65 | 6 |
+| new-manufact | Manufacturing & production technology | validated, integrated | 6 | 6 / 0 / 0 | 23 | 0.68 | 6 |
+| new-museum | Libraries, museums & archives | validated, integrated | 7 | 6 / 1 / 0 | 32 | 0.65 | 6 |
+| new-planning | Urban & regional planning | validated, integrated | 6 | 5 / 1 / 0 | 32 | 0.58 | 6 |
+| new-translate | Translation & interpreting | validated, integrated | 7 | 4 / 3 / 0 | 34 | 0.53 | 6 |
+| new-vet | Veterinary medicine & animal care | validated, integrated | 7 | 4 / 3 / 0 | 21 | 0.63 | 6 |
 
-Totals: 63 app fields; 65 research files; 445 specialization profiles; 388 questions; 171 clusters.
+Totals: 63 app fields; 72 research files; 493 specialization profiles; 430 questions; 187 clusters.
 
 ## Warnings
 
