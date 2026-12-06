@@ -1,0 +1,3241 @@
+{
+ "schema": 1,
+ "field_id": "new-itsupport",
+ "field_title": "IT support & cloud infrastructure",
+ "family": "Computer & information technology",
+ "is_new_family": true,
+ "adjacent_fields": [
+  "cyber",
+  "swe",
+  "ops",
+  "ai"
+ ],
+ "researched_at": "2026-12-06",
+ "researcher_notes": "Split by the actual work and setting rather than by title. Help desk (remote/phone ticket queue) and desktop/field support (on-site hardware, imaging, refresh projects) share SOC 15-1232 but differ in day-to-day, physical demands and location, so they are separate. NOC monitoring (SOC 15-1231) is separate because it is shift-based detect-and-escalate work on systems, not people. Systems administration and network administration share SOC 15-1244 but use different skills (servers/identity/M365 vs routing/switching/firewalls) and certification ladders (Server+/Linux+/M365 vs CCNA/CCNP). Cloud support & operations is its own profile (AWS/Azure case work and cloud admin) and is kept distinct from swe.devops_sre, which builds CI/CD and infrastructure-as-code for software teams; security monitoring stays in cyber.soc_analysis and security engineering in cyber.security_engineering. MSP technician was not split out because it is an employer type spanning help desk and sysadmin work; it is listed under industries. Data center technician (hands-on racking and hardware at hyperscale sites) is a plausible further profile but was not added because no clean pay data was found within the search budget. Pay for help desk, desktop, NOC, sysadmin and network comes from BLS OOH (May 2024) plus dated Salary.com/Payscale/Indeed/Zippia figures; salary sites disagree widely. Cloud pay is estimated because BLS has no cloud-specific occupation.",
+ "specializations": [
+  {
+   "id": "new-itsupport.service_desk",
+   "name": "Help desk & service desk support",
+   "parent_field": "new-itsupport",
+   "subcategory": "End-user support (Tier 1-2)",
+   "status": "established",
+   "summary": "You are the person employees or customers call, chat or ticket when their computer, password, email or app stops working, and your job is to get them back to work fast, mostly over the phone and remote-control tools.",
+   "titles": {
+    "entry": [
+     "Help Desk Technician",
+     "IT Support Specialist",
+     "Service Desk Analyst I",
+     "IT Support Intern"
+    ],
+    "common": [
+     "Service Desk Analyst",
+     "Technical Support Specialist",
+     "Help Desk Analyst Tier 2"
+    ],
+    "alternative": [
+     "IT Support Technician",
+     "User Support Specialist",
+     "Technical Support Representative",
+     "IT Help Desk Associate"
+    ]
+   },
+   "industries": [
+    "Managed service providers (MSPs)",
+    "Corporate IT departments",
+    "Universities and school districts",
+    "Hospitals and health systems",
+    "State and local government",
+    "Software companies (customer technical support)"
+   ],
+   "employers": [
+    "CDW",
+    "Insight Enterprises",
+    "TEKsystems",
+    "Kaiser Permanente",
+    "State and county governments",
+    "University IT offices"
+   ],
+   "seniority": [
+    {
+     "level": "entry",
+     "title": "Help Desk Technician (Tier 1)",
+     "years": "0-2"
+    },
+    {
+     "level": "mid",
+     "title": "Service Desk Analyst Tier 2 / Senior Help Desk",
+     "years": "2-4"
+    },
+    {
+     "level": "senior",
+     "title": "Service Desk Lead / IT Support Supervisor",
+     "years": "4-7"
+    },
+    {
+     "level": "lead",
+     "title": "Service Desk Manager / IT Support Manager",
+     "years": "7+"
+    }
+   ],
+   "progression": "Tier 1 Help Desk -> Tier 2 / Desktop Support -> Junior Sysadmin or Network Admin (technical ladder) OR Service Desk Lead -> Service Desk Manager (people ladder)",
+   "related": [
+    "new-itsupport.desktop_field",
+    "new-itsupport.sysadmin",
+    "cyber.soc_analysis",
+    "ops.workplace_facilities"
+   ],
+   "education": {
+    "typical": "No single required degree; many hires have an associate's or bachelor's in IT or any major plus a certification. Community college and bootcamp routes are common.",
+    "certifications": [
+     "CompTIA A+",
+     "CompTIA Network+",
+     "ITIL 4 Foundation",
+     "Microsoft 365 Fundamentals (MS-900)",
+     "Google IT Support Professional Certificate"
+    ],
+    "pathways": [
+     "Campus IT help desk student job",
+     "CompTIA A+ then a Tier 1 role at an MSP or staffing firm",
+     "IT internship in a hospital or school district"
+    ]
+   },
+   "new_grad_access": "high",
+   "work": {
+    "description": "You work a queue of tickets, calls and chats from people whose tech is blocking them: locked accounts, MFA not prompting, Outlook not syncing, VPN won't connect, a shared drive that disappeared. You ask questions to narrow down the cause, fix it yourself (often by remoting into their computer), or escalate it with clear notes to Tier 2 or the sysadmins. You are judged on how fast tickets get resolved, how many you fix on first contact, and whether users were satisfied. Good help desk people also write knowledge-base articles so the same problem gets fixed faster next time.",
+    "responsibilities": [
+     "Answer calls, chats and tickets and log every issue in the ticketing system",
+     "Reset passwords, unlock accounts and re-enroll MFA in Active Directory / Entra ID",
+     "Troubleshoot Windows, macOS, Microsoft 365, printers, VPN and common business apps",
+     "Escalate issues you can't fix to Tier 2, sysadmins or network team with clear notes",
+     "Set up accounts and access for new hires and remove access for people leaving",
+     "Write and update knowledge-base articles and how-to guides"
+    ],
+    "day_to_day": [
+     "Pick up the next ticket in ServiceNow: 'Can't log in after password change' and walk the user through re-registering MFA on their phone",
+     "Remote into a laptop with TeamViewer or Quick Assist to fix an Outlook profile that won't sync",
+     "Calm down a frustrated manager whose Teams audio fails five minutes before a client call",
+     "Escalate a ticket to the network team after spotting that ten people on the same floor lost Wi-Fi",
+     "Update the ticket notes so the next shift knows exactly what was tried"
+    ],
+    "weekly": [
+     "Review your open-ticket backlog and chase users who haven't replied",
+     "Process new-hire and termination account requests",
+     "Team huddle on recurring issues and SLA misses"
+    ],
+    "projects": [
+     "Write a self-service guide that cuts password-reset calls",
+     "Help roll out a new MFA app to all staff",
+     "Clean up stale tickets and recategorize the queue for better reporting"
+    ],
+    "problems_solved": [
+     "People locked out of their work",
+     "Software and email not working",
+     "Access requests that block new hires on day one",
+     "Repeated issues that should become self-service"
+    ],
+    "stakeholders": [
+     "Employees or customers calling in",
+     "Tier 2 / desktop support",
+     "Sysadmins and network team",
+     "Service desk lead",
+     "HR (onboarding/offboarding)"
+    ],
+    "collaboration": "Mostly one-on-one with users all day; hand-offs to Tier 2 and sysadmins through the ticket; short team huddles.",
+    "environment": "Office or remote; many service desks are fully remote or hybrid. Larger desks and MSPs run extended or 24/7 coverage, so evening/weekend shifts are common early on.",
+    "tools": [
+     "ServiceNow",
+     "Jira Service Management",
+     "Zendesk",
+     "ConnectWise",
+     "Active Directory / Microsoft Entra ID",
+     "Microsoft 365 admin center",
+     "TeamViewer / Quick Assist / BeyondTrust remote support",
+     "Okta"
+    ],
+    "kpis": [
+     "First-contact resolution rate",
+     "Average time to resolve",
+     "SLA compliance",
+     "Customer satisfaction (CSAT) score",
+     "Tickets closed per shift",
+     "Ticket reopen rate"
+    ],
+    "strategic_vs_exec": "Almost all execution at entry level; leads and managers set SLAs, staffing and self-service strategy.",
+    "entry_vs_senior": "Tier 1 follows scripts and escalates; Tier 2 fixes deeper problems and builds knowledge articles; leads manage the queue, schedules and metrics."
+   },
+   "skills": [
+    {
+     "id": "it_service_management",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Logging, prioritizing and escalating every call in ServiceNow or similar"
+    },
+    {
+     "id": "diagnostics",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Asking the right questions to narrow 'my computer is broken' to the actual cause"
+    },
+    {
+     "id": "active_listening",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Hearing what the user actually needs while they're stressed"
+    },
+    {
+     "id": "de_escalation",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Calming angry or panicked callers"
+    },
+    {
+     "id": "windows_m365_admin",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Resetting accounts, fixing mailboxes and licenses"
+    },
+    {
+     "id": "identity_access_mgmt",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Password resets, MFA re-enrollment and access requests"
+    },
+    {
+     "id": "teaching_explaining",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Walking non-technical people through fixes"
+    },
+    {
+     "id": "writing",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Clear ticket notes and knowledge-base articles"
+    },
+    {
+     "id": "composure_under_pressure",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Staying patient during a call surge"
+    },
+    {
+     "id": "computer_networking",
+     "importance": 1,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Recognizing when it's a network problem, not a user problem"
+    }
+   ],
+   "differentiating_skills": [
+    "it_service_management",
+    "active_listening",
+    "de_escalation",
+    "teaching_explaining"
+   ],
+   "motivations": {
+    "primary": [
+     "helping",
+     "problem_solving"
+    ],
+    "secondary": [
+     "people",
+     "security"
+    ],
+    "why_rewarding": "Dozens of small wins a day: someone was stuck, you got them working again, and they thank you.",
+    "drawn_to": "People who like fixing tech AND talking to people, and who want a fast, low-barrier way into IT.",
+    "not_for": "People who hate phones, repetition or being interrupted, or who want long stretches of deep solo work."
+   },
+   "dims": {
+    "collab": 1,
+    "structure": -1,
+    "mode": 1,
+    "level": 2,
+    "pace": 2,
+    "variability": 0,
+    "audience": 2,
+    "autonomy": -1,
+    "breadth": 1,
+    "horizon": 2,
+    "stability": -1,
+    "competition": -1,
+    "schedule": -1,
+    "location": 1,
+    "physical": -2
+   },
+   "experience": {
+    "stressors": [
+     "Call surges after an outage",
+     "Frustrated users",
+     "Metrics on every ticket"
+    ],
+    "frustrations": [
+     "The same password reset 30 times a day",
+     "Problems you can't fix and must escalate",
+     "Being blamed for issues outside your control"
+    ],
+    "burnout_risk": "high",
+    "hours": "40; shift-based, often including evenings or weekends on 24/7 desks",
+    "work_life": "Predictable when the shift ends, but rigid schedules and queue pressure.",
+    "loves": [
+     "Instant gratification of a fix",
+     "Learning a little of everything",
+     "Clear entry door into IT"
+    ],
+    "dislikes": [
+     "Repetition",
+     "Being tethered to the queue",
+     "Angry callers"
+    ]
+   },
+   "pay": {
+    "region": "US",
+    "currency": "USD",
+    "entry": {
+     "low": 45443,
+     "high": 56812
+    },
+    "mid": {
+     "low": 56812,
+     "high": null
+    },
+    "senior": {
+     "low": null,
+     "high": null
+    },
+    "median": 60340,
+    "median_basis": "BLS OEWS May 2024 median for user support specialists (SOC 15-1232), as reported in the BLS OOH computer support specialists page",
+    "confidence": "sourced",
+    "source_ids": [
+     "s1",
+     "s4",
+     "s5",
+     "s6"
+    ],
+    "structure": "Hourly or salary; overtime and shift differentials on 24/7 desks; little or no bonus",
+    "variability": "low",
+    "factors": [
+     "Tier (1 vs 2)",
+     "Employer type (MSP vs corporate vs government)",
+     "Certifications",
+     "Metro area"
+    ],
+    "geography": "Highest in big-metro areas (Bay Area, Seattle, New York, DC/Northern Virginia, Boston); lower in rural areas and in school/local-government jobs. Salary sites disagree by $10k+ for the same title, so treat ranges as directional.",
+    "notes": "Entry range: Salary.com average for Helpdesk Tech ($45,443, Mar 2025) to Salary.com average for Help Desk Technician Tier 2 ($56,812, Apr 2025). Indeed job-posting average is $23.42/hour. CompTIA cites roughly $50,000 average. Senior/supervisor pay not found. Fact-check 2026-12-06: the BLS median and projection were re-confirmed; the Salary.com Tier 2 figure ($56,812) was not, and Salary.com help desk pages for similar titles currently show averages of about $46k-$56k, so treat the entry range as approximate."
+   },
+   "outlook": {
+    "demand": "declining",
+    "projection": {
+     "pct": -3,
+     "period": "2024-2034",
+     "basis": "BLS OOH, Computer support specialists (SOC 15-1230: user support 15-1232 + network support 15-1231); about 24,200 fewer jobs from 882,300",
+     "source_id": "s1"
+    },
+    "trends": [
+     "Self-service portals and password-reset automation take the simplest tickets",
+     "Remote and outsourced service desks via MSPs"
+    ],
+    "emerging": [
+     "AI chat agents handling Tier 1 requests, with humans on Tier 2"
+    ],
+    "ai_exposure": "high",
+    "ai_notes": "Chatbots and AI ticket triage can already answer how-to questions, suggest fixes and route tickets, so pure Tier 1 work shrinks; people who can do Tier 2 troubleshooting and own the knowledge base are more durable.",
+    "stability": "Steady demand from almost every organization, but BLS projects a small decline in total jobs.",
+    "advancement": "Usually a 1-3 year stepping stone into desktop support, sysadmin, networking, cloud or security.",
+    "future_specializations": [
+     "AI service desk / knowledge-base management",
+     "Service desk automation"
+    ]
+   },
+   "confidence": 0.7,
+   "missing": [
+    "pay.mid.high",
+    "pay.senior"
+   ],
+   "claims": [
+    {
+     "text": "Help desk technicians are the first line of support for end users, and CompTIA A+ is often a requirement for entry-level IT jobs",
+     "source_id": "s24",
+     "kind": "verified"
+    },
+    {
+     "text": "BLS reports a May 2024 median of $60,340 for user support specialists",
+     "source_id": "s1",
+     "kind": "verified"
+    },
+    {
+     "text": "BLS projects computer support specialist employment to fall about 3% from 2024 to 2034",
+     "source_id": "s1",
+     "kind": "verified"
+    },
+    {
+     "text": "Help desk is commonly the first rung toward sysadmin, network admin or network engineer roles after experience and certifications",
+     "source_id": "s24",
+     "kind": "common_pattern"
+    },
+    {
+     "text": "Queue metrics, shift coverage and repetitive tickets make burnout risk high in Tier 1 roles",
+     "kind": "inference"
+    }
+   ],
+   "researched_at": "2026-12-06"
+  },
+  {
+   "id": "new-itsupport.desktop_field",
+   "name": "Desktop, field & deployment support",
+   "parent_field": "new-itsupport",
+   "subcategory": "On-site end-user computing",
+   "status": "established",
+   "summary": "You are the IT person who shows up in person: you set up, image and repair laptops, desktops, printers and conference rooms, and roll out new computers to whole offices, schools or hospital floors.",
+   "titles": {
+    "entry": [
+     "Desktop Support Technician",
+     "Field Technician",
+     "IT Technician",
+     "PC Deployment Technician"
+    ],
+    "common": [
+     "Desktop Support Analyst",
+     "End User Computing Technician",
+     "Field Services Technician"
+    ],
+    "alternative": [
+     "Deskside Support Technician",
+     "Onsite IT Support",
+     "PC Refresh/Build Technician",
+     "Endpoint Technician",
+     "Campus IT Technician"
+    ]
+   },
+   "industries": [
+    "Hospitals and health systems",
+    "School districts and universities",
+    "Corporate offices",
+    "Managed service providers",
+    "IT staffing and contract deployment firms",
+    "Retail and restaurant chains (field tech)"
+   ],
+   "employers": [
+    "School districts",
+    "Hospital systems",
+    "Insight Global (contract placements)",
+    "CDW",
+    "Corporate headquarters IT teams"
+   ],
+   "seniority": [
+    {
+     "level": "entry",
+     "title": "Desktop Support Technician I",
+     "years": "0-2"
+    },
+    {
+     "level": "mid",
+     "title": "Desktop Support Technician II / Desktop Engineer",
+     "years": "2-5"
+    },
+    {
+     "level": "senior",
+     "title": "End User Computing (EUC) Engineer / Endpoint Engineer",
+     "years": "5+"
+    },
+    {
+     "level": "lead",
+     "title": "Desktop Support Manager",
+     "years": "7+"
+    }
+   ],
+   "progression": "Desktop Support I -> Desktop Support II -> Desktop/EUC Engineer (Intune, SCCM) -> Endpoint Architect or Sysadmin; or Desktop Support Supervisor -> IT Manager",
+   "related": [
+    "new-itsupport.service_desk",
+    "new-itsupport.sysadmin",
+    "ops.workplace_facilities"
+   ],
+   "education": {
+    "typical": "Associate's or bachelor's in IT, or any degree plus CompTIA A+; hands-on hardware experience counts a lot.",
+    "certifications": [
+     "CompTIA A+",
+     "Microsoft Endpoint Administrator (MD-102)",
+     "Apple Certified Support Professional",
+     "Jamf Certified Associate"
+    ],
+    "pathways": [
+     "Campus IT or school district summer laptop-refresh job",
+     "Contract deployment project through a staffing firm",
+     "Help desk to deskside promotion"
+    ]
+   },
+   "new_grad_access": "high",
+   "work": {
+    "description": "You handle the tech problems that need hands: a dead laptop, a broken docking station, a printer jam, a conference room screen that won't connect, a nurse's workstation that froze. You also prepare new machines, imaging them with Intune/Autopilot or SCCM, applying BitLocker encryption, installing software, and swapping hundreds of devices during refresh projects. Much of your day is walking between floors or buildings with a cart, so you see users face to face. Success is people having working devices with minimal downtime and a clean asset inventory.",
+    "responsibilities": [
+     "Install, troubleshoot and repair laptops, desktops, printers, phones and peripherals",
+     "Image and provision new devices with Intune/Autopilot, SCCM or PXE",
+     "Deploy and swap devices during hardware refresh projects",
+     "Set up and support conference room and classroom AV",
+     "Track hardware assets and handle warranty repairs",
+     "Take escalations from the help desk that need someone on site"
+    ],
+    "day_to_day": [
+     "Image 20 new laptops for Monday's new hires using Autopilot and confirm BitLocker is on",
+     "Walk to the third floor to replace a cracked laptop screen and move the user's files",
+     "Fix a classroom projector and laptop connection 10 minutes before class starts",
+     "Swap a failed docking station and log the warranty claim with Dell",
+     "Update asset tags and the inventory sheet after moving 15 machines"
+    ],
+    "weekly": [
+     "Work through the hardware-deployment queue",
+     "Restock spare parts and loaner laptops",
+     "Coordinate with the help desk on escalated tickets"
+    ],
+    "projects": [
+     "Summer laptop refresh for an entire school district",
+     "Windows 11 upgrade across 500 desktops",
+     "Conference room AV upgrade"
+    ],
+    "problems_solved": [
+     "Broken or slow hardware",
+     "New hires without working equipment",
+     "Outdated or unencrypted devices",
+     "Meeting and classroom tech failures"
+    ],
+    "stakeholders": [
+     "Employees, teachers, clinicians",
+     "Help desk",
+     "Facilities",
+     "Procurement",
+     "Hardware vendors"
+    ],
+    "collaboration": "Face-to-face with users all day; coordinates with help desk and facilities.",
+    "environment": "On site; mostly on your feet moving between desks, floors or campuses; some roles drive between sites. Many postings are 100% on-site Monday-Friday.",
+    "tools": [
+     "Microsoft Intune / Autopilot",
+     "SCCM / MECM",
+     "Jamf (Macs)",
+     "Active Directory",
+     "ServiceNow",
+     "Dell/HP/Lenovo diagnostic tools",
+     "Screwdrivers, cable testers, label makers"
+    ],
+    "kpis": [
+     "Tickets resolved",
+     "Time to deploy new hire equipment",
+     "Device refresh completion on schedule",
+     "Asset inventory accuracy",
+     "User satisfaction"
+    ],
+    "strategic_vs_exec": "Mostly hands-on execution; senior EUC engineers design device standards and imaging policies.",
+    "entry_vs_senior": "Juniors fix and deploy devices; seniors build the Intune/SCCM images, policies and automation that the juniors deploy."
+   },
+   "skills": [
+    {
+     "id": "endpoint_management",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Imaging and provisioning laptops with Intune/Autopilot or SCCM"
+    },
+    {
+     "id": "diagnostics",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Figuring out if it's the laptop, dock, cable or software"
+    },
+    {
+     "id": "manual_dexterity",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Swapping drives, screens, RAM and cables"
+    },
+    {
+     "id": "hand_tools",
+     "importance": 1,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Basic hardware repair kit"
+    },
+    {
+     "id": "physical_stamina",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "On your feet, carrying equipment between floors"
+    },
+    {
+     "id": "windows_m365_admin",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Joining devices to the domain and fixing user profiles"
+    },
+    {
+     "id": "organization",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Tracking hundreds of devices and asset tags"
+    },
+    {
+     "id": "active_listening",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Understanding the problem from users in person"
+    },
+    {
+     "id": "it_service_management",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Working deployment and repair tickets"
+    },
+    {
+     "id": "low_voltage_cabling",
+     "importance": 1,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Patching cables and running short runs in offices"
+    }
+   ],
+   "differentiating_skills": [
+    "endpoint_management",
+    "manual_dexterity",
+    "physical_stamina",
+    "organization"
+   ],
+   "motivations": {
+    "primary": [
+     "tangible",
+     "helping"
+    ],
+    "secondary": [
+     "problem_solving",
+     "variety"
+    ],
+    "why_rewarding": "You physically fix things and see the person's relief in front of you.",
+    "drawn_to": "People who like hardware, moving around, and in-person help more than sitting on a phone queue.",
+    "not_for": "People who want remote work or to sit at a desk; anyone who dislikes lifting or walking all day."
+   },
+   "dims": {
+    "collab": 1,
+    "structure": -1,
+    "mode": 1,
+    "level": 2,
+    "pace": 1,
+    "variability": 1,
+    "audience": 2,
+    "autonomy": 0,
+    "breadth": 1,
+    "horizon": 2,
+    "stability": -1,
+    "competition": -1,
+    "schedule": -1,
+    "location": -2,
+    "physical": 1
+   },
+   "experience": {
+    "stressors": [
+     "Big refresh deadlines (e.g. before school starts)",
+     "Urgent fixes in hospitals or classrooms",
+     "Many interruptions"
+    ],
+    "frustrations": [
+     "Lifting and carrying equipment",
+     "Being pulled off one task for another",
+     "Repetitive imaging"
+    ],
+    "burnout_risk": "medium",
+    "hours": "40; mostly daytime; overtime during refresh projects and summer breaks in schools",
+    "work_life": "Regular hours, but you must be on site.",
+    "loves": [
+     "Hands-on fixes",
+     "Seeing people in person",
+     "Visible results"
+    ],
+    "dislikes": [
+     "Physical wear",
+     "Little remote flexibility",
+     "Lower pay than infrastructure roles"
+    ]
+   },
+   "pay": {
+    "region": "US",
+    "currency": "USD",
+    "entry": {
+     "low": 42937,
+     "high": 51164
+    },
+    "mid": {
+     "low": 51164,
+     "high": 62660
+    },
+    "senior": {
+     "low": null,
+     "high": null
+    },
+    "median": 60340,
+    "median_basis": "BLS OEWS May 2024 median for user support specialists (SOC 15-1232), as reported in the BLS OOH computer support specialists page",
+    "confidence": "sourced",
+    "source_ids": [
+     "s1",
+     "s7",
+     "s8"
+    ],
+    "structure": "Hourly or salary; overtime during deployments; mileage for field roles",
+    "variability": "low",
+    "factors": [
+     "Employer type",
+     "Contract vs full-time",
+     "Endpoint tooling skills (Intune/SCCM)",
+     "Metro area"
+    ],
+    "geography": "Highest in big-metro areas (Bay Area, Seattle, New York, DC/Northern Virginia, Boston); lower in rural areas and in school/local-government jobs. Salary sites disagree by $10k+ for the same title, so treat ranges as directional.",
+    "notes": "Salary.com Desktop Support Tech (Apr 2025): average $51,164, 10th-90th percentile $42,937-$62,660. Payscale (2025): $21.72/hour median, $16.28-$29.31 10th-90th (about $45k at 2,080 hours). Entry = 10th percentile to average; mid = average to 90th percentile. Senior EUC engineer pay not found. Fact-check 2026-12-06: Salary.com $51,164 (Apr 2025) and the BLS median were re-confirmed; the Payscale hourly figure was not re-checked."
+   },
+   "outlook": {
+    "demand": "declining",
+    "projection": {
+     "pct": -3,
+     "period": "2024-2034",
+     "basis": "BLS OOH, Computer support specialists (SOC 15-1230: user support 15-1232 + network support 15-1231); about 24,200 fewer jobs from 882,300",
+     "source_id": "s1"
+    },
+    "trends": [
+     "Zero-touch provisioning (Autopilot, Apple Business Manager) reduces manual imaging",
+     "Contract deployment projects for refresh cycles"
+    ],
+    "emerging": [
+     "Endpoint engineering focused on Intune and device compliance"
+    ],
+    "ai_exposure": "low",
+    "ai_notes": "AI can suggest fixes and automate imaging, but someone still has to physically replace, carry and set up devices, so the hands-on core is less exposed.",
+    "stability": "Every on-site organization needs it; projects can be contract-based.",
+    "advancement": "Desktop engineer / EUC engineer, sysadmin, or IT supervisor.",
+    "future_specializations": [
+     "Endpoint/EUC engineering",
+     "Modern device management (Intune, Jamf)"
+    ]
+   },
+   "confidence": 0.65,
+   "missing": [
+    "pay.senior"
+   ],
+   "claims": [
+    {
+     "text": "Desktop support postings list provisioning laptops with SCCM and managing mobile devices with Intune",
+     "source_id": "s26",
+     "kind": "common_pattern"
+    },
+    {
+     "text": "Device imaging and configuration is posted as its own desktop-support role",
+     "source_id": "s27",
+     "kind": "common_pattern"
+    },
+    {
+     "text": "Schools hire desktop support technicians directly",
+     "source_id": "s28",
+     "kind": "verified"
+    },
+    {
+     "text": "Salary.com reports an April 2025 average of $51,164 for Desktop Support Tech, 10th-90th percentile $42,937-$62,660",
+     "source_id": "s8",
+     "kind": "verified"
+    },
+    {
+     "text": "Payscale reports a 2025 median of $21.72/hour for desktop support technicians",
+     "source_id": "s7",
+     "kind": "verified"
+    },
+    {
+     "text": "Physical, on-site device work is less exposed to AI than ticket-only support",
+     "kind": "inference"
+    }
+   ],
+   "researched_at": "2026-12-06"
+  },
+  {
+   "id": "new-itsupport.noc",
+   "name": "Network operations center (NOC) monitoring",
+   "parent_field": "new-itsupport",
+   "subcategory": "Infrastructure monitoring & incident triage",
+   "status": "established",
+   "summary": "You sit in a 24/7 operations center watching dashboards for a company's or carrier's networks and servers, spot outages the moment they happen, and get the right engineer working on them fast.",
+   "titles": {
+    "entry": [
+     "NOC Technician",
+     "NOC Analyst I",
+     "Network Operations Technician"
+    ],
+    "common": [
+     "NOC Engineer",
+     "Network Operations Center Analyst",
+     "Operations Center Technician"
+    ],
+    "alternative": [
+     "Network Support Specialist",
+     "Monitoring Analyst",
+     "Data Center/NOC Technician",
+     "Network Monitoring Technician"
+    ]
+   },
+   "industries": [
+    "Telecom and internet providers",
+    "Managed service providers",
+    "Data center and colocation companies",
+    "Utilities",
+    "Large enterprises and hospitals",
+    "Government and defense contractors"
+   ],
+   "employers": [
+    "Comcast",
+    "Verizon",
+    "AT&T",
+    "Lumen Technologies",
+    "Managed service providers",
+    "Federal contractors"
+   ],
+   "seniority": [
+    {
+     "level": "entry",
+     "title": "NOC Technician (Tier 1)",
+     "years": "0-2"
+    },
+    {
+     "level": "mid",
+     "title": "NOC Engineer (Tier 2)",
+     "years": "2-4"
+    },
+    {
+     "level": "senior",
+     "title": "Senior NOC Engineer / NOC Shift Lead",
+     "years": "4-7"
+    },
+    {
+     "level": "lead",
+     "title": "NOC Manager",
+     "years": "7+"
+    }
+   ],
+   "progression": "NOC Technician -> NOC Engineer -> Network Administrator/Engineer or Site Reliability/Ops Engineer; or Shift Lead -> NOC Manager",
+   "related": [
+    "new-itsupport.network_admin",
+    "cyber.soc_analysis",
+    "swe.devops_sre"
+   ],
+   "education": {
+    "typical": "Associate's or bachelor's in IT/networking, or certifications plus help desk experience.",
+    "certifications": [
+     "CompTIA Network+",
+     "Cisco CCNA",
+     "ITIL 4 Foundation"
+    ],
+    "pathways": [
+     "Help desk to NOC",
+     "Network+ then overnight NOC shift",
+     "Military IT/communications background"
+    ]
+   },
+   "new_grad_access": "high",
+   "work": {
+    "description": "You watch monitoring tools that show the health of routers, circuits, servers and apps across many sites. When an alarm fires you decide whether it's real and how bad it is, run first-level checks (ping, traceroute, reboot a device, call the carrier), open an incident ticket, and escalate to the on-call network or systems engineer with a clear summary. You keep the incident log, update customers or internal teams, and hand off open issues to the next shift. Success is catching outages before customers notice and getting them to the right person in minutes.",
+    "responsibilities": [
+     "Monitor network, server and application health dashboards",
+     "Triage alerts by impact and urgency and open incident tickets",
+     "Do first-level troubleshooting and follow runbooks",
+     "Escalate to on-call engineers and carriers; track until resolved",
+     "Communicate status updates during outages",
+     "Hand off open incidents at shift change"
+    ],
+    "day_to_day": [
+     "Spot a red circuit on the SolarWinds map, confirm with a traceroute that a branch office is down, and open a P2 ticket",
+     "Call the ISP to open a trouble ticket for a fiber cut and log the carrier's ticket number",
+     "Page the on-call network engineer with a two-line summary and the affected sites",
+     "Silence a known false alarm and note it so it can be tuned",
+     "Run the shift-change handoff covering every open incident"
+    ],
+    "weekly": [
+     "Review recurring alerts and suggest threshold changes",
+     "Update runbooks after new incidents",
+     "Participate in maintenance-window monitoring"
+    ],
+    "projects": [
+     "Write runbooks for the top 20 alert types",
+     "Reduce alert noise by tuning thresholds",
+     "Help onboard a new customer's devices into monitoring"
+    ],
+    "problems_solved": [
+     "Outages noticed late",
+     "Alerts lost in noise",
+     "Slow escalation to the right engineer"
+    ],
+    "stakeholders": [
+     "On-call network and systems engineers",
+     "Carriers and vendors",
+     "Customers (at MSPs/ISPs)",
+     "NOC shift lead"
+    ],
+    "collaboration": "Small shift team in the same room or virtual bridge; hand-offs to engineers during incidents.",
+    "environment": "Operations center or remote; 24/7 rotating shifts including nights, weekends and holidays; long quiet stretches broken by intense outages.",
+    "tools": [
+     "SolarWinds",
+     "PRTG",
+     "Zabbix",
+     "Datadog",
+     "LogicMonitor",
+     "ServiceNow / Remedy",
+     "PagerDuty",
+     "ping/traceroute/SSH"
+    ],
+    "kpis": [
+     "Time to detect",
+     "Time to acknowledge and escalate",
+     "Incident ticket quality",
+     "SLA compliance",
+     "Alert noise reduction"
+    ],
+    "strategic_vs_exec": "Highly executional and runbook-driven; seniors tune monitoring and own incident process.",
+    "entry_vs_senior": "Technicians watch, triage and escalate; NOC engineers do deeper troubleshooting and change monitoring; leads run shifts and the incident process."
+   },
+   "skills": [
+    {
+     "id": "network_monitoring",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Reading dashboards, telling real outages from noise"
+    },
+    {
+     "id": "computer_networking",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Understanding routing, circuits and what a down link means"
+    },
+    {
+     "id": "it_service_management",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Incident tickets, priority levels and escalation"
+    },
+    {
+     "id": "composure_under_pressure",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Staying calm and accurate during a major outage"
+    },
+    {
+     "id": "attention_to_detail",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Catching the one alert that matters"
+    },
+    {
+     "id": "diagnostics",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "First-level ping/traceroute checks"
+    },
+    {
+     "id": "writing",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Crisp incident summaries and handoff notes"
+    },
+    {
+     "id": "linux_admin",
+     "importance": 1,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Basic SSH and log reading on devices"
+    },
+    {
+     "id": "self_discipline",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Staying sharp on overnight shifts"
+    }
+   ],
+   "differentiating_skills": [
+    "network_monitoring",
+    "composure_under_pressure",
+    "attention_to_detail"
+   ],
+   "motivations": {
+    "primary": [
+     "problem_solving",
+     "security"
+    ],
+    "secondary": [
+     "mastery",
+     "achievement"
+    ],
+    "why_rewarding": "You are the early-warning system: when something breaks, you are first to know and you set the response in motion.",
+    "drawn_to": "People who like calm routine punctuated by adrenaline, and want to learn networking while getting paid.",
+    "not_for": "People who need normal daytime hours, or who get bored with monitoring screens."
+   },
+   "dims": {
+    "collab": 0,
+    "structure": -2,
+    "mode": 1,
+    "level": 2,
+    "pace": 0,
+    "variability": -1,
+    "audience": -1,
+    "autonomy": -2,
+    "breadth": 0,
+    "horizon": 2,
+    "stability": -1,
+    "competition": -1,
+    "schedule": -2,
+    "location": -1,
+    "physical": -2
+   },
+   "experience": {
+    "stressors": [
+     "Major outages with many people waiting on you",
+     "Night shifts",
+     "Alarm fatigue"
+    ],
+    "frustrations": [
+     "Long quiet stretches",
+     "Following runbooks you didn't write",
+     "Escalating instead of fixing"
+    ],
+    "burnout_risk": "medium",
+    "hours": "40 on rotating shifts (often 8- or 12-hour, including overnights and weekends)",
+    "work_life": "Off-hours shifts disrupt sleep and social life, but work stays at work; seniority usually gets better shifts.",
+    "loves": [
+     "Exposure to real networks",
+     "Downtime to study for certifications",
+     "Clear end to each shift"
+    ],
+    "dislikes": [
+     "Overnight schedule",
+     "Monotony",
+     "Low authority to fix things"
+    ]
+   },
+   "pay": {
+    "region": "US",
+    "currency": "USD",
+    "entry": {
+     "low": 57700,
+     "high": 70624
+    },
+    "mid": {
+     "low": 70624,
+     "high": 82900
+    },
+    "senior": {
+     "low": null,
+     "high": null
+    },
+    "median": 73340,
+    "median_basis": "BLS OEWS May 2024 median for computer network support specialists (SOC 15-1231), as reported in the BLS OOH computer support specialists page",
+    "confidence": "sourced",
+    "source_ids": [
+     "s1",
+     "s9",
+     "s10"
+    ],
+    "structure": "Hourly or salary; shift differentials for nights/weekends; overtime",
+    "variability": "low",
+    "factors": [
+     "Shift (overnight pays more)",
+     "Employer (carrier vs MSP)",
+     "Certifications such as CCNA",
+     "Metro area"
+    ],
+    "geography": "Highest in big-metro areas (Bay Area, Seattle, New York, DC/Northern Virginia, Boston); lower in rural areas and in school/local-government jobs. Salary sites disagree by $10k+ for the same title, so treat ranges as directional.",
+    "notes": "Salary.com NOC Technician (Apr 2025): average $70,624, 10th-90th $57,700-$82,900. Payscale (2026) averages around $57,000-$61,000 by subgroup, and Salary.com's 'Noc Tech' title averages $55,669, so the true entry range may sit lower than shown. Entry = 10th percentile to average; mid = average to 90th. Senior pay not found. Fact-check 2026-12-06: Salary.com $70,624 (Apr 2025) and the BLS $73,340 median were re-confirmed."
+   },
+   "outlook": {
+    "demand": "declining",
+    "projection": {
+     "pct": -3,
+     "period": "2024-2034",
+     "basis": "BLS OOH, Computer support specialists (SOC 15-1230: user support 15-1232 + network support 15-1231); about 24,200 fewer jobs from 882,300",
+     "source_id": "s1"
+    },
+    "trends": [
+     "AIOps and automated alert correlation",
+     "Consolidation of NOCs into MSP and cloud provider operations centers"
+    ],
+    "emerging": [
+     "Combined NOC/SOC teams that watch both performance and security"
+    ],
+    "ai_exposure": "high",
+    "ai_notes": "Alert correlation and auto-remediation increasingly handle routine alarms, so the role is shifting toward handling the complex, non-routine incidents and tuning the automation.",
+    "stability": "Steady at carriers and MSPs; automation is cutting the number of pure-monitoring seats.",
+    "advancement": "Common bridge into network administration/engineering or SRE.",
+    "future_specializations": [
+     "AIOps / observability operations",
+     "Combined NOC/SOC analyst"
+    ]
+   },
+   "confidence": 0.6,
+   "missing": [
+    "pay.senior"
+   ],
+   "claims": [
+    {
+     "text": "NOC work is around-the-clock shift work, often including nights and weekends, and seniority brings more choice of shifts",
+     "source_id": "s11",
+     "kind": "verified"
+    },
+    {
+     "text": "NOC postings center on monitoring alarms, triaging tickets by impact and urgency, and escalating unresolved incidents to higher tiers",
+     "source_id": "s29",
+     "kind": "common_pattern"
+    },
+    {
+     "text": "NOC postings commonly list SolarWinds, Zabbix, PRTG or Datadog plus ServiceNow or Remedy",
+     "kind": "common_pattern"
+    },
+    {
+     "text": "Salary.com reports an April 2025 average of $70,624 for NOC Technicians, 10th-90th $57,700-$82,900",
+     "source_id": "s9",
+     "kind": "verified"
+    },
+    {
+     "text": "BLS May 2024 median for network support specialists was $73,340",
+     "source_id": "s1",
+     "kind": "verified"
+    },
+    {
+     "text": "Automation is shifting NOC work toward complex, non-routine incidents",
+     "source_id": "s11",
+     "kind": "common_pattern"
+    }
+   ],
+   "researched_at": "2026-12-06"
+  },
+  {
+   "id": "new-itsupport.sysadmin",
+   "name": "Systems administration",
+   "parent_field": "new-itsupport",
+   "subcategory": "Servers, identity & Microsoft 365 / Linux",
+   "status": "established",
+   "summary": "You keep the company's servers, user accounts, email and backups running: patching, fixing what breaks, and automating chores so a few hundred or a few thousand people can work without thinking about IT.",
+   "titles": {
+    "entry": [
+     "Junior Systems Administrator",
+     "IT Systems Administrator I",
+     "Systems Support Analyst"
+    ],
+    "common": [
+     "Systems Administrator",
+     "Windows Systems Administrator",
+     "Linux Systems Administrator",
+     "Microsoft 365 Administrator"
+    ],
+    "alternative": [
+     "Server Administrator",
+     "IT Administrator",
+     "Systems Engineer (MSP)",
+     "Infrastructure Administrator"
+    ]
+   },
+   "industries": [
+    "Corporate IT",
+    "Managed service providers",
+    "Hospitals",
+    "Universities and K-12 districts",
+    "Banks and insurers",
+    "Federal, state and local government"
+   ],
+   "employers": [
+    "Managed service providers",
+    "Hospital systems",
+    "Universities",
+    "State agencies",
+    "Federal contractors",
+    "Banks"
+   ],
+   "seniority": [
+    {
+     "level": "entry",
+     "title": "Junior Systems Administrator",
+     "years": "0-2"
+    },
+    {
+     "level": "mid",
+     "title": "Systems Administrator",
+     "years": "2-5"
+    },
+    {
+     "level": "senior",
+     "title": "Senior Systems Administrator / Systems Engineer",
+     "years": "5-8"
+    },
+    {
+     "level": "lead",
+     "title": "Infrastructure Manager / IT Manager",
+     "years": "8+"
+    }
+   ],
+   "progression": "Help desk or desktop support -> Junior Sysadmin -> Sysadmin -> Senior Sysadmin / Systems Engineer -> Cloud Engineer, Infrastructure Architect or IT Manager",
+   "related": [
+    "new-itsupport.cloud_ops",
+    "new-itsupport.network_admin",
+    "swe.devops_sre",
+    "cyber.security_engineering"
+   ],
+   "education": {
+    "typical": "Bachelor's in IT/CS/information systems is common; many get in via help desk experience plus certifications.",
+    "certifications": [
+     "CompTIA Server+",
+     "CompTIA Linux+",
+     "Microsoft 365 Administrator Expert",
+     "Red Hat Certified System Administrator (RHCSA)",
+     "CompTIA Security+"
+    ],
+    "pathways": [
+     "Help desk promotion after 1-2 years",
+     "IT internship with server work",
+     "Home lab with Windows Server/Active Directory"
+    ]
+   },
+   "new_grad_access": "medium",
+   "work": {
+    "description": "You run the systems behind everyone's work: Windows and Linux servers, Active Directory and Entra ID, Microsoft 365 or Google Workspace, file shares, virtualization (VMware or Hyper-V) and backups. Each month you patch servers in a maintenance window, check that backups actually restore, add or change accounts and permissions, and fix escalated problems the help desk couldn't. Good sysadmins script repetitive tasks in PowerShell or Bash. Success is high uptime, clean security audits, and nobody noticing you because nothing broke.",
+    "responsibilities": [
+     "Build, patch and maintain Windows and Linux servers",
+     "Manage Active Directory / Entra ID users, groups and Group Policy",
+     "Administer Microsoft 365 or Google Workspace",
+     "Run and test backups and disaster recovery",
+     "Handle escalated tickets from the help desk",
+     "Automate routine work with scripts and document systems"
+    ],
+    "day_to_day": [
+     "Approve and push this month's Windows patches to 80 servers in WSUS/Intune, then check which failed",
+     "Write a PowerShell script to disable accounts of everyone who left last month",
+     "Restore a deleted folder from Veeam backups for the finance team",
+     "Investigate why a file server is running out of disk and expand the virtual disk in VMware",
+     "Take an escalated ticket: a shared mailbox permission that the help desk couldn't fix"
+    ],
+    "weekly": [
+     "Review backup reports and monitoring alerts",
+     "Maintenance window for patches and reboots",
+     "Change-approval meeting for planned work"
+    ],
+    "projects": [
+     "Migrate file shares to SharePoint/OneDrive",
+     "Upgrade servers to a new Windows Server version",
+     "Roll out MFA and conditional access policies",
+     "Retire an old on-prem Exchange server"
+    ],
+    "problems_solved": [
+     "Servers going down or running out of space",
+     "Security patches not applied",
+     "Users with wrong access",
+     "Data loss without working backups"
+    ],
+    "stakeholders": [
+     "Help desk",
+     "Network and security teams",
+     "Department managers",
+     "Vendors and auditors",
+     "IT manager"
+    ],
+    "collaboration": "Mostly independent work on systems, with change reviews and escalations from the help desk; works closely with network and security teams on projects.",
+    "environment": "Office or hybrid; after-hours maintenance windows and an on-call rotation are common. At small companies or MSPs one sysadmin covers everything.",
+    "tools": [
+     "Windows Server",
+     "Active Directory / Entra ID",
+     "Microsoft 365 admin centers",
+     "PowerShell",
+     "Linux (RHEL, Ubuntu) and Bash",
+     "VMware vSphere / Hyper-V",
+     "Veeam",
+     "Intune / WSUS",
+     "Ansible"
+    ],
+    "kpis": [
+     "System uptime",
+     "Patch compliance percentage",
+     "Backup success and restore tests",
+     "Escalated ticket resolution time",
+     "Audit findings closed"
+    ],
+    "strategic_vs_exec": "Mostly execution and maintenance early; seniors design the environment, plan migrations and set standards.",
+    "entry_vs_senior": "Juniors handle accounts, patching and escalations under supervision; seniors design infrastructure, lead migrations and own on-call escalations."
+   },
+   "skills": [
+    {
+     "id": "windows_m365_admin",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Active Directory, Group Policy, Microsoft 365 administration"
+    },
+    {
+     "id": "linux_admin",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Managing Linux servers, services and logs from the command line"
+    },
+    {
+     "id": "admin_scripting",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "PowerShell/Bash automation of account and server tasks"
+    },
+    {
+     "id": "root_cause",
+     "importance": 3,
+     "essential": true,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Finding why a server keeps failing, not just rebooting it"
+    },
+    {
+     "id": "identity_access_mgmt",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "MFA, conditional access, permissions"
+    },
+    {
+     "id": "systems_thinking",
+     "importance": 2,
+     "essential": false,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Knowing how a change in one system ripples into others"
+    },
+    {
+     "id": "computer_networking",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "DNS, DHCP and firewall basics"
+    },
+    {
+     "id": "cloud",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Hybrid environments with Azure or AWS"
+    },
+    {
+     "id": "attention_to_detail",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Changes that can take down a whole company if wrong"
+    },
+    {
+     "id": "writing",
+     "importance": 1,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Documentation and change requests"
+    }
+   ],
+   "differentiating_skills": [
+    "windows_m365_admin",
+    "linux_admin",
+    "admin_scripting",
+    "root_cause"
+   ],
+   "motivations": {
+    "primary": [
+     "problem_solving",
+     "mastery"
+    ],
+    "secondary": [
+     "autonomy",
+     "security"
+    ],
+    "why_rewarding": "You own real systems and get deep, technical problems instead of password resets.",
+    "drawn_to": "People who like tinkering with servers and scripts, and enjoy being the person who knows how everything fits together.",
+    "not_for": "People who want constant people interaction or hate after-hours maintenance and on-call."
+   },
+   "dims": {
+    "collab": 0,
+    "structure": 0,
+    "mode": 2,
+    "level": 1,
+    "pace": 0,
+    "variability": 1,
+    "audience": -1,
+    "autonomy": 1,
+    "breadth": 1,
+    "horizon": 0,
+    "stability": -1,
+    "competition": -1,
+    "schedule": 0,
+    "location": 0,
+    "physical": -1
+   },
+   "experience": {
+    "stressors": [
+     "Outages during business hours",
+     "Maintenance windows at night",
+     "Being the single point of failure at small orgs"
+    ],
+    "frustrations": [
+     "Legacy systems nobody documented",
+     "Interrupts from escalations",
+     "Budget limits"
+    ],
+    "burnout_risk": "medium",
+    "hours": "40-45; after-hours maintenance windows and on-call rotations",
+    "work_life": "Generally good, with periodic late nights for patches and outages.",
+    "loves": [
+     "Ownership of systems",
+     "Automation wins",
+     "Steady demand across industries"
+    ],
+    "dislikes": [
+     "On-call",
+     "Thankless when things work",
+     "Legacy tech"
+    ]
+   },
+   "pay": {
+    "region": "US",
+    "currency": "USD",
+    "entry": {
+     "low": 47932,
+     "high": 69681
+    },
+    "mid": {
+     "low": null,
+     "high": null
+    },
+    "senior": {
+     "low": 96800,
+     "high": 150320
+    },
+    "median": 96800,
+    "median_basis": "BLS OEWS May 2024 median for network and computer systems administrators (SOC 15-1244), which covers both sysadmins and network admins",
+    "confidence": "sourced",
+    "source_ids": [
+     "s2",
+     "s12",
+     "s13",
+     "s14"
+    ],
+    "structure": "Salary; on-call pay or comp time at some employers; small bonuses",
+    "variability": "medium",
+    "factors": [
+     "Company size and industry",
+     "Linux/cloud skills",
+     "Security clearance (government)",
+     "Metro area"
+    ],
+    "geography": "Highest in big-metro areas (Bay Area, Seattle, New York, DC/Northern Virginia, Boston); lower in rural areas and in school/local-government jobs. Salary sites disagree by $10k+ for the same title, so treat ranges as directional.",
+    "notes": "Entry: junior sysadmin averages range from Payscale $47,932 (25th-75th $42k-$58k) to Indeed $69,681; Zippia reports $62,225 (Oct 2025). BLS 15-1244: lowest 10% under $60,320, median $96,800, top 10% over $150,320 (May 2024); senior range shown is median to 90th percentile. Mid range not separately sourced. Fact-check 2026-12-06: the BLS median, 10th and 90th percentiles and the -4% projection were re-confirmed; the 14,300 annual openings figure matches O*NET's 2024-2034 projection for 15-1244. The Payscale, Indeed and Zippia junior figures were not re-checked."
+   },
+   "outlook": {
+    "demand": "declining",
+    "projection": {
+     "pct": -4,
+     "period": "2024-2034",
+     "basis": "BLS OOH, Network and computer systems administrators (SOC 15-1244); about 13,800 fewer jobs but about 14,300 openings a year from replacement",
+     "source_id": "s2"
+    },
+    "trends": [
+     "On-prem servers moving to Microsoft 365, Azure and AWS",
+     "More automation with PowerShell, Ansible and infrastructure as code"
+    ],
+    "emerging": [
+     "Hybrid cloud administration",
+     "Identity-focused admin (Entra ID, Okta)"
+    ],
+    "ai_exposure": "medium",
+    "ai_notes": "AI assistants write scripts and summarize logs quickly, which speeds up the job; judgment about changes, security and architecture remains human-led.",
+    "stability": "Jobs slowly declining as servers move to the cloud, but about 14,300 openings a year remain.",
+    "advancement": "Systems engineer, cloud engineer, security engineer or IT manager.",
+    "future_specializations": [
+     "Cloud administration",
+     "Identity administration"
+    ]
+   },
+   "confidence": 0.7,
+   "missing": [
+    "pay.mid"
+   ],
+   "claims": [
+    {
+     "text": "BLS reports a May 2024 median of $96,800 for network and computer systems administrators, with the lowest 10% under $60,320 and the top 10% over $150,320",
+     "source_id": "s2",
+     "kind": "verified"
+    },
+    {
+     "text": "BLS projects a 4% decline for this occupation from 2024 to 2034 but about 14,300 openings each year",
+     "source_id": "s2",
+     "kind": "verified"
+    },
+    {
+     "text": "CompTIA describes moving from help desk to systems administrator after experience and advanced certifications; Linux+ and Server+ target sysadmin roles",
+     "source_id": "s24",
+     "kind": "common_pattern"
+    },
+    {
+     "text": "Payscale reports a junior systems administrator average base of $47,932",
+     "source_id": "s12",
+     "kind": "verified"
+    },
+    {
+     "text": "Indeed reports a junior systems administrator average of $69,681 from job postings",
+     "source_id": "s13",
+     "kind": "verified"
+    }
+   ],
+   "researched_at": "2026-12-06"
+  },
+  {
+   "id": "new-itsupport.network_admin",
+   "name": "Network administration & engineering",
+   "parent_field": "new-itsupport",
+   "subcategory": "LAN, WAN, Wi-Fi and firewalls",
+   "status": "established",
+   "summary": "You build and run the network itself: the switches, routers, Wi-Fi and firewalls that connect every computer, phone and camera in a building or across dozens of offices.",
+   "titles": {
+    "entry": [
+     "Network Administrator I",
+     "Junior Network Engineer",
+     "Network Technician",
+     "Network Support Specialist"
+    ],
+    "common": [
+     "Network Administrator",
+     "Network Engineer",
+     "Wireless Network Engineer"
+    ],
+    "alternative": [
+     "LAN/WAN Administrator",
+     "Network Analyst",
+     "Infrastructure Engineer (Network)"
+    ]
+   },
+   "industries": [
+    "Corporate IT",
+    "Telecom and internet providers",
+    "Hospitals",
+    "Universities and school districts",
+    "Government and defense",
+    "Managed service providers"
+   ],
+   "employers": [
+    "Verizon",
+    "AT&T",
+    "Lumen Technologies",
+    "Hospital systems",
+    "Universities",
+    "Federal agencies and contractors"
+   ],
+   "seniority": [
+    {
+     "level": "entry",
+     "title": "Network Technician / Network Administrator I",
+     "years": "0-2"
+    },
+    {
+     "level": "mid",
+     "title": "Network Engineer",
+     "years": "2-5"
+    },
+    {
+     "level": "senior",
+     "title": "Senior Network Engineer",
+     "years": "5-10"
+    },
+    {
+     "level": "lead",
+     "title": "Network Architect",
+     "years": "10+"
+    }
+   ],
+   "progression": "Help desk or NOC -> Network Technician/Admin -> Network Engineer (CCNP) -> Senior Network Engineer -> Network Architect",
+   "related": [
+    "new-itsupport.noc",
+    "new-itsupport.sysadmin",
+    "cyber.security_engineering"
+   ],
+   "education": {
+    "typical": "Bachelor's or associate's in networking/IT or computer engineering; certifications weigh heavily.",
+    "certifications": [
+     "CompTIA Network+",
+     "Cisco CCNA",
+     "Cisco CCNP Enterprise",
+     "Juniper JNCIA",
+     "Palo Alto PCNSA"
+    ],
+    "pathways": [
+     "NOC technician then network admin",
+     "Home lab with used Cisco gear plus CCNA",
+     "Military communications roles"
+    ]
+   },
+   "new_grad_access": "medium",
+   "work": {
+    "description": "You configure and maintain switches, routers, firewalls and wireless access points so traffic gets where it needs to go quickly and securely. Day to day that means adding VLANs for a new department, opening or closing firewall rules, fixing Wi-Fi dead zones, replacing a failed switch, and reading logs to find why a site is slow. You plan changes and run them in after-hours maintenance windows because a mistake can take a whole office offline. Success is uptime, speed, and a network diagram that matches reality.",
+    "responsibilities": [
+     "Configure and maintain switches, routers, firewalls and wireless access points",
+     "Troubleshoot connectivity, speed and Wi-Fi problems",
+     "Manage VLANs, IP addressing, DNS/DHCP and VPNs",
+     "Plan and execute network changes in maintenance windows",
+     "Keep network documentation and diagrams current",
+     "Work with carriers on circuits and outages"
+    ],
+    "day_to_day": [
+     "SSH into a Cisco switch to add a VLAN and trunk it to the new marketing floor",
+     "Add a firewall rule in a Palo Alto or Fortinet console so a vendor app can reach a server, after a change approval",
+     "Use Wireshark to figure out why video calls drop at one branch",
+     "Walk a building with a Wi-Fi survey tool to fix a dead zone in a conference room",
+     "Swap a failed switch in a network closet and restore its config from backup"
+    ],
+    "weekly": [
+     "Review bandwidth and error reports",
+     "Change-advisory meeting",
+     "Firmware and security patch planning"
+    ],
+    "projects": [
+     "Replace aging switches across 20 schools",
+     "Roll out SD-WAN to branch offices",
+     "Upgrade Wi-Fi to a new standard",
+     "Segment the network to separate guest, staff and medical devices"
+    ],
+    "problems_solved": [
+     "Slow or dropped connections",
+     "Insecure or flat networks",
+     "Sites going offline",
+     "New offices needing connectivity"
+    ],
+    "stakeholders": [
+     "Sysadmins",
+     "Security team",
+     "Carriers and vendors",
+     "Facilities (closets, cabling)",
+     "NOC"
+    ],
+    "collaboration": "Works closely with sysadmins and security on changes; coordinates with carriers and facilities.",
+    "environment": "Office plus time in network closets and data centers; some travel between sites; after-hours maintenance windows and on-call.",
+    "tools": [
+     "Cisco IOS / Meraki",
+     "Juniper",
+     "Palo Alto Networks / Fortinet firewalls",
+     "Aruba wireless",
+     "Wireshark",
+     "SolarWinds",
+     "Ekahau Wi-Fi survey"
+    ],
+    "kpis": [
+     "Network uptime",
+     "Mean time to repair",
+     "Change success rate (no unplanned outages)",
+     "Bandwidth and latency targets",
+     "Documentation accuracy"
+    ],
+    "strategic_vs_exec": "Mostly execution early; senior engineers and architects design topology, choose vendors and plan capacity.",
+    "entry_vs_senior": "Juniors make configured changes, swap hardware and troubleshoot; seniors design networks, lead migrations and own the firewall and routing architecture."
+   },
+   "skills": [
+    {
+     "id": "computer_networking",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Routing, switching, VLANs, subnets and protocols"
+    },
+    {
+     "id": "diagnostics",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Isolating where on the path traffic fails"
+    },
+    {
+     "id": "root_cause",
+     "importance": 2,
+     "essential": true,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Finding the misconfiguration behind intermittent problems"
+    },
+    {
+     "id": "attention_to_detail",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "One wrong command can take down a site"
+    },
+    {
+     "id": "network_monitoring",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Watching bandwidth, errors and uptime"
+    },
+    {
+     "id": "systems_thinking",
+     "importance": 2,
+     "essential": false,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "How changes ripple across many sites"
+    },
+    {
+     "id": "low_voltage_cabling",
+     "importance": 1,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Patching and testing cables in closets"
+    },
+    {
+     "id": "admin_scripting",
+     "importance": 1,
+     "essential": false,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Automating config backups and changes (Python/Ansible)"
+    },
+    {
+     "id": "security_ops",
+     "importance": 1,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Firewall rules and segmentation with the security team"
+    }
+   ],
+   "differentiating_skills": [
+    "computer_networking",
+    "diagnostics",
+    "attention_to_detail"
+   ],
+   "motivations": {
+    "primary": [
+     "problem_solving",
+     "mastery"
+    ],
+    "secondary": [
+     "tangible",
+     "security"
+    ],
+    "why_rewarding": "You understand how the invisible plumbing works and can make a whole building connect.",
+    "drawn_to": "People who like deep technical puzzles, certifications and hands-on gear.",
+    "not_for": "People who dislike memorizing protocols, late maintenance windows, or high-stakes changes."
+   },
+   "dims": {
+    "collab": 0,
+    "structure": 0,
+    "mode": 2,
+    "level": 1,
+    "pace": 0,
+    "variability": 0,
+    "audience": -1,
+    "autonomy": 1,
+    "breadth": -1,
+    "horizon": 0,
+    "stability": -1,
+    "competition": -1,
+    "schedule": -1,
+    "location": -1,
+    "physical": 0
+   },
+   "experience": {
+    "stressors": [
+     "Changes that can break everything",
+     "Outages affecting whole sites",
+     "On-call"
+    ],
+    "frustrations": [
+     "Late-night maintenance windows",
+     "Undocumented legacy networks",
+     "Vendor support delays"
+    ],
+    "burnout_risk": "medium",
+    "hours": "40-45; after-hours changes and on-call rotations",
+    "work_life": "Generally reasonable with periodic nights.",
+    "loves": [
+     "Deep expertise",
+     "Clear certification ladder",
+     "High pay ceiling as an architect"
+    ],
+    "dislikes": [
+     "Pressure of high-impact changes",
+     "Night work",
+     "Constant re-certification"
+    ]
+   },
+   "pay": {
+    "region": "US",
+    "currency": "USD",
+    "entry": {
+     "low": 55135,
+     "high": 73392
+    },
+    "mid": {
+     "low": 67415,
+     "high": 90566
+    },
+    "senior": {
+     "low": 130390,
+     "high": 198030
+    },
+    "median": 96800,
+    "median_basis": "BLS OEWS May 2024 median for network and computer systems administrators (SOC 15-1244); senior range uses BLS computer network architects (SOC 15-1241)",
+    "confidence": "sourced",
+    "source_ids": [
+     "s2",
+     "s3",
+     "s15",
+     "s16",
+     "s17",
+     "s18"
+    ],
+    "structure": "Salary; on-call pay at some employers; small bonuses",
+    "variability": "medium",
+    "factors": [
+     "Certifications (CCNA, CCNP)",
+     "Employer type (carrier vs enterprise)",
+     "Security clearance",
+     "Metro area"
+    ],
+    "geography": "Highest in big-metro areas (Bay Area, Seattle, New York, DC/Northern Virginia, Boston); lower in rural areas and in school/local-government jobs. Salary sites disagree by $10k+ for the same title, so treat ranges as directional.",
+    "notes": "Entry: Payscale entry-level network admin with network management skills median $55,135 (10th-90th $40k-$71k) to Salary.com junior network admin average $73,392 (Nov 2025). Mid: Payscale all network administrators average $67,415 to the top of Infosec Institute's 2025 CCNA salary range ($90,566). Senior: BLS network architects May 2024 median $130,390 to 90th percentile $198,030. Fact-check 2026-12-06: Infosec's CCNA article now gives a range of $64,432-$90,566 (rough average $78,175), so the earlier $75,319-$87,000 figures were replaced. Payscale's all-network-administrator average ($67,415; 10th-90th $49k-$93k) and Salary.com's junior figure ($73,392, Nov 2025) were re-confirmed; the Payscale entry-level subgroup median ($55,135) was not re-confirmed."
+   },
+   "outlook": {
+    "demand": "mixed",
+    "projection": {
+     "pct": -4,
+     "period": "2024-2034",
+     "basis": "BLS OOH, Network and computer systems administrators (SOC 15-1244); about 13,800 fewer jobs but about 14,300 openings a year from replacement",
+     "source_id": "s2"
+    },
+    "trends": [
+     "SD-WAN and cloud-managed networking (Meraki)",
+     "Network automation with Python and Ansible",
+     "Zero-trust network segmentation"
+    ],
+    "emerging": [
+     "Network automation engineering",
+     "Cloud networking"
+    ],
+    "ai_exposure": "medium",
+    "ai_notes": "AI tools help write configs and analyze logs, but physical hardware and high-stakes change judgment remain human work.",
+    "stability": "BLS projects admin jobs to decline 4% while network architect jobs grow 12% (2024-2034), so the ladder rewards moving up.",
+    "advancement": "Network engineer to network architect or security/cloud networking.",
+    "future_specializations": [
+     "Network automation",
+     "Cloud networking",
+     "Zero-trust networking"
+    ]
+   },
+   "confidence": 0.7,
+   "missing": [],
+   "claims": [
+    {
+     "text": "BLS projects computer network architect employment to grow 12% from 2024 to 2034, with a May 2024 median of $130,390",
+     "source_id": "s3",
+     "kind": "verified"
+    },
+    {
+     "text": "BLS projects network and computer systems administrator employment to decline 4% from 2024 to 2034",
+     "source_id": "s2",
+     "kind": "verified"
+    },
+    {
+     "text": "Infosec Institute puts the 2025 US CCNA salary range at $64,432 to $90,566, with a rough average of about $78,175",
+     "source_id": "s17",
+     "kind": "verified"
+    },
+    {
+     "text": "Payscale reports an entry-level network administrator median of $55,135 for those with network management skills",
+     "source_id": "s15",
+     "kind": "verified"
+    },
+    {
+     "text": "CompTIA lists network administrator and network engineer as roles reached after help desk experience and advanced certifications",
+     "source_id": "s24",
+     "kind": "common_pattern"
+    }
+   ],
+   "researched_at": "2026-12-06"
+  },
+  {
+   "id": "new-itsupport.cloud_ops",
+   "name": "Cloud support & cloud operations",
+   "parent_field": "new-itsupport",
+   "subcategory": "AWS / Azure / Google Cloud administration and support",
+   "status": "established",
+   "summary": "You help companies run their systems on AWS, Azure or Google Cloud: either troubleshooting customers' cloud problems at a cloud provider, or managing a company's own cloud accounts, virtual machines, storage and access.",
+   "titles": {
+    "entry": [
+     "Cloud Support Associate",
+     "Cloud Support Engineer I",
+     "Junior Cloud Administrator",
+     "Cloud Operations Associate"
+    ],
+    "common": [
+     "Cloud Support Engineer",
+     "Cloud Administrator",
+     "Cloud Operations Engineer",
+     "Azure Administrator"
+    ],
+    "alternative": [
+     "Cloud SysOps Administrator",
+     "Cloud Engineer (operations)",
+     "Technical Support Engineer, Cloud"
+    ]
+   },
+   "industries": [
+    "Cloud providers",
+    "Managed service providers and cloud consultancies",
+    "SaaS companies",
+    "Large enterprises moving to the cloud",
+    "Government contractors"
+   ],
+   "employers": [
+    "Amazon Web Services",
+    "Microsoft",
+    "Google Cloud",
+    "Rackspace Technology",
+    "Accenture",
+    "Managed service providers"
+   ],
+   "seniority": [
+    {
+     "level": "entry",
+     "title": "Cloud Support Associate / Engineer I",
+     "years": "0-2"
+    },
+    {
+     "level": "mid",
+     "title": "Cloud Support Engineer / Cloud Administrator",
+     "years": "2-5"
+    },
+    {
+     "level": "senior",
+     "title": "Senior Cloud Engineer / Cloud Operations Lead",
+     "years": "5-8"
+    },
+    {
+     "level": "lead",
+     "title": "Cloud Architect",
+     "years": "8+"
+    }
+   ],
+   "progression": "Help desk or sysadmin -> Cloud Support Associate / Junior Cloud Admin -> Cloud Engineer -> Senior Cloud Engineer -> Cloud Architect (or move to DevOps/SRE)",
+   "related": [
+    "new-itsupport.sysadmin",
+    "swe.devops_sre",
+    "ai.ml_infrastructure",
+    "cyber.security_engineering"
+   ],
+   "education": {
+    "typical": "Bachelor's in CS/IT/engineering is common at cloud providers; MSP and enterprise roles also hire from sysadmin experience plus cloud certifications.",
+    "certifications": [
+     "AWS Certified Cloud Practitioner",
+     "AWS Certified Solutions Architect - Associate",
+     "AWS Certified SysOps Administrator - Associate",
+     "Microsoft Azure Administrator (AZ-104)",
+     "CompTIA Cloud+"
+    ],
+    "pathways": [
+     "Cloud provider new-grad support program",
+     "AWS/Azure certifications plus a home-lab project",
+     "Sysadmin moving into hybrid cloud work"
+    ]
+   },
+   "new_grad_access": "medium",
+   "work": {
+    "description": "At a cloud provider you take support cases from customers by phone, email and chat: an EC2 instance that won't boot, an S3 permission error, a database that got slow, a VPN between their office and the cloud that dropped. You reproduce the problem, read logs and metrics, and explain the fix, partnering with internal service teams on hard cases. At an MSP or enterprise you are the admin of the company's own cloud: creating accounts and IAM roles, sizing virtual machines, setting up backups and monitoring, and watching the monthly bill. Success is solved cases, uptime, secure access, and controlled cost.",
+    "responsibilities": [
+     "Troubleshoot cloud compute, storage, networking and database issues",
+     "Manage cloud accounts, IAM users/roles and permissions",
+     "Set up monitoring, alerts and backups in the cloud",
+     "Track and reduce cloud spend",
+     "Document fixes and write how-to articles",
+     "Escalate to and partner with service or engineering teams"
+    ],
+    "day_to_day": [
+     "Work a customer case: their EC2 instance fails status checks after a resize; read the system log and walk them through recovery on a call",
+     "Fix an S3 'Access Denied' by reading the bucket policy and IAM role together",
+     "Set a CloudWatch or Azure Monitor alert for disk usage on production VMs",
+     "Review the monthly AWS bill and shut down forgotten test servers",
+     "Write a knowledge-center article for a common networking error"
+    ],
+    "weekly": [
+     "Case reviews and knowledge-sharing with teammates",
+     "Cost and security review of cloud accounts",
+     "Study for the next certification"
+    ],
+    "projects": [
+     "Migrate on-prem servers to Azure or AWS",
+     "Set up landing-zone accounts and guardrails",
+     "Build backup and disaster-recovery in the cloud"
+    ],
+    "problems_solved": [
+     "Cloud resources not working as expected",
+     "Misconfigured permissions and security risks",
+     "Runaway cloud bills",
+     "Lack of monitoring"
+    ],
+    "stakeholders": [
+     "Customers (at cloud providers/MSPs)",
+     "Internal engineering and service teams",
+     "Sysadmins and DevOps engineers",
+     "Security team",
+     "Finance (cloud costs)"
+    ],
+    "collaboration": "Customer-facing case work at providers; at enterprises, close work with sysadmins, developers and security.",
+    "environment": "Often remote or hybrid; cloud provider support teams commonly work day and night shifts to cover 24/7 customers.",
+    "tools": [
+     "AWS Console & CLI (EC2, S3, IAM, VPC, CloudWatch)",
+     "Azure Portal, Azure CLI, Azure Monitor",
+     "Google Cloud Console",
+     "Terraform (reading/editing)",
+     "Linux and Windows on VMs",
+     "PowerShell / Bash / Python"
+    ],
+    "kpis": [
+     "Cases resolved and time to resolve",
+     "Customer satisfaction",
+     "Uptime of cloud workloads",
+     "Cloud cost savings",
+     "Security findings closed"
+    ],
+    "strategic_vs_exec": "Execution-heavy at entry level; senior cloud engineers and architects design account structures, networking and cost strategy.",
+    "entry_vs_senior": "Juniors solve cases or run day-to-day admin; seniors design architectures, lead migrations and mentor."
+   },
+   "skills": [
+    {
+     "id": "cloud",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Running and troubleshooting AWS, Azure or Google Cloud services"
+    },
+    {
+     "id": "linux_admin",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Fixing the OS inside cloud VMs"
+    },
+    {
+     "id": "computer_networking",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "VPCs, subnets, security groups, VPNs"
+    },
+    {
+     "id": "identity_access_mgmt",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "IAM roles and policies"
+    },
+    {
+     "id": "diagnostics",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Reproducing and isolating customer problems"
+    },
+    {
+     "id": "admin_scripting",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "CLI and scripts to inspect and change resources"
+    },
+    {
+     "id": "teaching_explaining",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Explaining fixes to customers on calls and in articles"
+    },
+    {
+     "id": "infrastructure_automation",
+     "importance": 1,
+     "essential": false,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Reading and editing Terraform/CloudFormation"
+    },
+    {
+     "id": "curiosity_learning",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Cloud services change constantly"
+    }
+   ],
+   "differentiating_skills": [
+    "cloud",
+    "identity_access_mgmt",
+    "teaching_explaining"
+   ],
+   "motivations": {
+    "primary": [
+     "problem_solving",
+     "mastery"
+    ],
+    "secondary": [
+     "money",
+     "curiosity"
+    ],
+    "why_rewarding": "You work on modern infrastructure, learn fast, and the pay ceiling is high.",
+    "drawn_to": "People who like troubleshooting and learning new services, and want a modern, remote-friendly IT path.",
+    "not_for": "People who dislike constant learning or customer-facing pressure, or who want to build software features."
+   },
+   "dims": {
+    "collab": 0,
+    "structure": 1,
+    "mode": 2,
+    "level": 1,
+    "pace": 1,
+    "variability": 1,
+    "audience": 0,
+    "autonomy": 0,
+    "breadth": 0,
+    "horizon": 1,
+    "stability": -1,
+    "competition": 0,
+    "schedule": -1,
+    "location": 2,
+    "physical": -2
+   },
+   "experience": {
+    "stressors": [
+     "Customers with production down",
+     "Huge range of services to know",
+     "Certification treadmill"
+    ],
+    "frustrations": [
+     "Cases that depend on other teams",
+     "Shift work at providers"
+    ],
+    "burnout_risk": "medium",
+    "hours": "40-45; shift-based at cloud providers; on-call at enterprises",
+    "work_life": "Remote-friendly, but production incidents can run late.",
+    "loves": [
+     "Modern tech",
+     "Fast skill growth",
+     "Strong pay"
+    ],
+    "dislikes": [
+     "Pressure of customer outages",
+     "Always more to learn"
+    ]
+   },
+   "pay": {
+    "region": "US",
+    "currency": "USD",
+    "entry": {
+     "low": 76225,
+     "high": 90246
+    },
+    "mid": {
+     "low": null,
+     "high": 106004
+    },
+    "senior": {
+     "low": null,
+     "high": null
+    },
+    "median": 96800,
+    "median_basis": "BLS OEWS May 2024 median for network and computer systems administrators (SOC 15-1244) as the closest SOC; BLS has no separate cloud occupation",
+    "confidence": "estimated",
+    "source_ids": [
+     "s2",
+     "s19",
+     "s20",
+     "s21"
+    ],
+    "structure": "Salary; at large cloud providers often base + stock (RSUs) + sign-on bonus",
+    "variability": "medium",
+    "factors": [
+     "Employer (cloud provider vs MSP vs enterprise)",
+     "Certifications",
+     "Metro area",
+     "Equity at big tech"
+    ],
+    "geography": "Highest in big-metro areas (Bay Area, Seattle, New York, DC/Northern Virginia, Boston); lower in rural areas and in school/local-government jobs. Salary sites disagree by $10k+ for the same title, so treat ranges as directional.",
+    "notes": "Entry: Coursera (June 2025 data) entry-level cloud role averages of $76,225 and $90,246; Salary.com reports $80,960 for cloud system administrators with under a year of experience and $106,004 average overall. Levels.fyi lists an average total compensation of $171,916 for Amazon Cloud Support Engineer L5, which is big-tech equity-heavy pay, not typical. Marked estimated because no BLS SOC matches cloud work specifically. Fact-check 2026-12-06: the Coursera, Salary.com and Levels.fyi figures were not re-checked."
+   },
+   "outlook": {
+    "demand": "growing",
+    "projection": null,
+    "trends": [
+     "Continued migration from on-prem servers to AWS/Azure/GCP",
+     "FinOps (cloud cost management)",
+     "More automation with infrastructure as code"
+    ],
+    "emerging": [
+     "Cloud operations for AI/GPU workloads",
+     "FinOps analyst roles"
+    ],
+    "ai_exposure": "medium",
+    "ai_notes": "AI assistants can answer common cloud questions and draft configs, so simple support cases shrink, but complex multi-service troubleshooting and secure design still need people.",
+    "stability": "Strong demand tied to cloud adoption; big-provider support teams can be affected by company-wide layoffs.",
+    "advancement": "Cloud engineer, DevOps/SRE, cloud security or cloud architect.",
+    "future_specializations": [
+     "FinOps",
+     "Cloud security operations",
+     "AI infrastructure operations"
+    ]
+   },
+   "confidence": 0.55,
+   "missing": [
+    "pay.senior",
+    "outlook.projection"
+   ],
+   "claims": [
+    {
+     "text": "AWS Cloud Support Engineer postings center on solving customer cases via phone, email and web/live chat and partnering with internal teams to reproduce issues",
+     "source_id": "s22",
+     "kind": "verified"
+    },
+    {
+     "text": "AWS cloud support engineers typically work day or night shifts because services run continuously",
+     "source_id": "s23",
+     "kind": "common_pattern"
+    },
+    {
+     "text": "Salary.com reports $80,960 for cloud system administrators with less than a year of experience",
+     "source_id": "s20",
+     "kind": "verified"
+    },
+    {
+     "text": "CompTIA's Cloud+ certification lists cloud engineer as a target job",
+     "source_id": "s25",
+     "kind": "common_pattern"
+    },
+    {
+     "text": "Cloud demand is growing as organizations move servers to AWS/Azure/GCP; BLS has no cloud-specific projection",
+     "kind": "inference"
+    }
+   ],
+   "researched_at": "2026-12-06"
+  }
+ ],
+ "clusters": [
+  {
+   "id": "new-itsupport.c1",
+   "name": "Front-line IT: which kind of support?",
+   "members": [
+    "new-itsupport.service_desk",
+    "new-itsupport.desktop_field",
+    "new-itsupport.noc"
+   ],
+   "common": "All three are common first jobs in IT, need CompTIA-level knowledge, work from tickets, and escalate hard problems to engineers. Students often see them all as 'help desk'.",
+   "differences": [
+    {
+     "id": "new-itsupport.service_desk",
+     "distinct": "Fixes people's problems over phone, chat and remote tools all day",
+     "responsibilities": "Ticket queue, account resets, software fixes, knowledge articles",
+     "skills": [
+      "it_service_management",
+      "active_listening",
+      "de_escalation"
+     ],
+     "motivations": [
+      "helping",
+      "people"
+     ],
+     "preferences": "Most people-facing; often remote; fast pace"
+    },
+    {
+     "id": "new-itsupport.desktop_field",
+     "distinct": "Fixes and deploys physical devices in person",
+     "responsibilities": "Imaging, hardware repair, refresh projects, AV",
+     "skills": [
+      "endpoint_management",
+      "manual_dexterity",
+      "organization"
+     ],
+     "motivations": [
+      "tangible",
+      "helping"
+     ],
+     "preferences": "On site, on your feet (physical +1, location -2)"
+    },
+    {
+     "id": "new-itsupport.noc",
+     "distinct": "Watches systems, not people: detects outages and escalates",
+     "responsibilities": "Monitoring, alert triage, incident tickets, shift handoffs",
+     "skills": [
+      "network_monitoring",
+      "composure_under_pressure",
+      "attention_to_detail"
+     ],
+     "motivations": [
+      "problem_solving",
+      "security"
+     ],
+     "preferences": "Behind the scenes, highly structured, fixed rotating shifts including nights"
+    }
+   ],
+   "question_ids": [
+    "new-itsupport.q1",
+    "new-itsupport.q2",
+    "new-itsupport.q6"
+   ],
+   "fit_patterns": [
+    {
+     "id": "new-itsupport.service_desk",
+     "pattern": "Picks the panicking caller, remote work, and explaining things in plain English"
+    },
+    {
+     "id": "new-itsupport.desktop_field",
+     "pattern": "Picks unboxing laptops, walking a campus, and fixing the cable in person"
+    },
+    {
+     "id": "new-itsupport.noc",
+     "pattern": "Picks overnight shifts with study time and being first to spot the outage"
+    }
+   ]
+  },
+  {
+   "id": "new-itsupport.c2",
+   "name": "Running infrastructure: servers, network or cloud?",
+   "members": [
+    "new-itsupport.sysadmin",
+    "new-itsupport.network_admin",
+    "new-itsupport.cloud_ops",
+    "swe.devops_sre"
+   ],
+   "common": "All keep the systems behind everyone's work running, involve on-call and maintenance, and grow out of help desk or NOC experience. DevOps/SRE (in the swe field) overlaps but writes code and pipelines for software teams.",
+   "differences": [
+    {
+     "id": "new-itsupport.sysadmin",
+     "distinct": "Owns servers, accounts, email and backups for an organization",
+     "responsibilities": "Patching, Active Directory/M365, backups, escalations, scripting",
+     "skills": [
+      "windows_m365_admin",
+      "linux_admin",
+      "admin_scripting"
+     ],
+     "motivations": [
+      "problem_solving",
+      "mastery"
+     ],
+     "preferences": "Generalist breadth; some people contact"
+    },
+    {
+     "id": "new-itsupport.network_admin",
+     "distinct": "Owns the switches, routers, firewalls and Wi-Fi that connect everything",
+     "responsibilities": "VLANs, firewall rules, Wi-Fi, circuits, maintenance windows",
+     "skills": [
+      "computer_networking",
+      "diagnostics",
+      "attention_to_detail"
+     ],
+     "motivations": [
+      "mastery",
+      "tangible"
+     ],
+     "preferences": "Most specialist; some hands-on closet work"
+    },
+    {
+     "id": "new-itsupport.cloud_ops",
+     "distinct": "Runs or supports systems on AWS/Azure/GCP instead of on-prem hardware",
+     "responsibilities": "Cloud cases, IAM, VMs, monitoring, cost",
+     "skills": [
+      "cloud",
+      "identity_access_mgmt",
+      "teaching_explaining"
+     ],
+     "motivations": [
+      "problem_solving",
+      "curiosity"
+     ],
+     "preferences": "Most remote-friendly; constant learning"
+    },
+    {
+     "id": "swe.devops_sre",
+     "distinct": "Writes code and pipelines so developers can ship safely",
+     "responsibilities": "CI/CD, infrastructure as code, reliability engineering",
+     "skills": [
+      "infrastructure_automation",
+      "software_dev"
+     ],
+     "motivations": [
+      "building"
+     ],
+     "preferences": "More coding; software-engineering ladder"
+    }
+   ],
+   "question_ids": [
+    "new-itsupport.q3",
+    "new-itsupport.q4",
+    "new-itsupport.q5"
+   ],
+   "fit_patterns": [
+    {
+     "id": "new-itsupport.sysadmin",
+     "pattern": "Picks the Windows Server/PowerShell lab and fixing the server at 2 a.m."
+    },
+    {
+     "id": "new-itsupport.network_admin",
+     "pattern": "Picks the Cisco home lab, tracing routes, and zero network outages"
+    },
+    {
+     "id": "new-itsupport.cloud_ops",
+     "pattern": "Picks the AWS account, remote customer cases and cloud migration results"
+    },
+    {
+     "id": "swe.devops_sre",
+     "pattern": "Wants to write code and automation more than administer existing systems"
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "new-itsupport.q1",
+   "stage": "refine",
+   "prompt": "It's 9 a.m. Monday at a 300-person company and four problems land at once. Which one do you grab?",
+   "choices": [
+    {
+     "id": "a",
+     "label": "A sales manager on the phone, panicking because Outlook won't open before a client call",
+     "effects": {
+      "new-itsupport.service_desk": 3,
+      "new-itsupport.desktop_field": 1,
+      "new-itsupport.noc": -1,
+      "new-itsupport.cloud_ops": -1
+     },
+     "dims": {
+      "audience": 2
+     },
+     "motivations": [
+      "helping"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "Twelve new hires start tomorrow and their laptops are still in boxes",
+     "effects": {
+      "new-itsupport.desktop_field": 3,
+      "new-itsupport.service_desk": 1,
+      "new-itsupport.network_admin": -1
+     },
+     "dims": {
+      "physical": 1
+     },
+     "motivations": [
+      "tangible"
+     ]
+    },
+    {
+     "id": "c",
+     "label": "The file server is at 95% full and last night's backup failed",
+     "effects": {
+      "new-itsupport.sysadmin": 3,
+      "new-itsupport.cloud_ops": 1,
+      "new-itsupport.service_desk": -1
+     },
+     "dims": {
+      "audience": -1
+     },
+     "motivations": [
+      "problem_solving"
+     ]
+    },
+    {
+     "id": "d",
+     "label": "Wi-Fi on the second floor keeps dropping and the switch logs show errors",
+     "effects": {
+      "new-itsupport.network_admin": 3,
+      "new-itsupport.noc": 1,
+      "new-itsupport.service_desk": -1
+     },
+     "dims": {
+      "mode": 1
+     },
+     "motivations": [
+      "mastery"
+     ]
+    }
+   ],
+   "differentiates": [
+    "new-itsupport.service_desk",
+    "new-itsupport.desktop_field",
+    "new-itsupport.sysadmin",
+    "new-itsupport.network_admin"
+   ],
+   "dimensions": [
+    "audience",
+    "physical"
+   ],
+   "why": "Separates people-first support from hardware deployment, server and network work."
+  },
+  {
+   "id": "new-itsupport.q2",
+   "stage": "refine",
+   "prompt": "Two offers pay about the same. Which schedule and setting would you actually take?",
+   "choices": [
+    {
+     "id": "a",
+     "label": "Three 12-hour overnight shifts a week watching dashboards, with quiet hours to study for a cert",
+     "effects": {
+      "new-itsupport.noc": 3,
+      "new-itsupport.cloud_ops": 1,
+      "new-itsupport.desktop_field": -1
+     },
+     "dims": {
+      "schedule": -2
+     },
+     "motivations": [
+      "security"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "Monday-Friday 8-5 walking a hospital campus fixing workstations and printers",
+     "effects": {
+      "new-itsupport.desktop_field": 3,
+      "new-itsupport.service_desk": 1,
+      "new-itsupport.noc": -1,
+      "new-itsupport.cloud_ops": -1
+     },
+     "dims": {
+      "physical": 2,
+      "location": -2
+     },
+     "motivations": [
+      "tangible"
+     ]
+    },
+    {
+     "id": "c",
+     "label": "Hybrid office job with one on-call week a month for server or network outages",
+     "effects": {
+      "new-itsupport.sysadmin": 2,
+      "new-itsupport.network_admin": 2,
+      "new-itsupport.service_desk": -1
+     },
+     "dims": {
+      "autonomy": 1
+     }
+    },
+    {
+     "id": "d",
+     "label": "Fully remote, solving technical cases from customers by chat and phone",
+     "effects": {
+      "new-itsupport.cloud_ops": 3,
+      "new-itsupport.service_desk": 1,
+      "new-itsupport.desktop_field": -2
+     },
+     "dims": {
+      "location": 2
+     }
+    }
+   ],
+   "differentiates": [
+    "new-itsupport.noc",
+    "new-itsupport.desktop_field",
+    "new-itsupport.sysadmin",
+    "new-itsupport.network_admin",
+    "new-itsupport.cloud_ops",
+    "new-itsupport.service_desk"
+   ],
+   "dimensions": [
+    "schedule",
+    "location",
+    "physical"
+   ],
+   "why": "Schedule and location are the sharpest real differences in this family: NOC is shift work, desktop support is on site, cloud and service desk are often remote."
+  },
+  {
+   "id": "new-itsupport.q3",
+   "stage": "refine",
+   "prompt": "You have $100 and a free month to build IT skills. What do you spend it on?",
+   "choices": [
+    {
+     "id": "a",
+     "label": "Used Cisco switches off eBay to build a home lab with VLANs, aiming for the CCNA",
+     "effects": {
+      "new-itsupport.network_admin": 3,
+      "new-itsupport.noc": 1
+     },
+     "motivations": [
+      "mastery"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "An AWS account: host a site on a cloud server, break it on purpose, fix it, and study for an AWS cert",
+     "effects": {
+      "new-itsupport.cloud_ops": 3,
+      "new-itsupport.sysadmin": 1
+     },
+     "motivations": [
+      "curiosity"
+     ]
+    },
+    {
+     "id": "c",
+     "label": "An old mini PC running Windows Server and Active Directory, plus a PowerShell script that creates 50 users",
+     "effects": {
+      "new-itsupport.sysadmin": 3,
+      "new-itsupport.desktop_field": 1
+     },
+     "motivations": [
+      "problem_solving"
+     ]
+    },
+    {
+     "id": "d",
+     "label": "A CompTIA A+ voucher, and volunteering at the library's tech help night",
+     "effects": {
+      "new-itsupport.service_desk": 2,
+      "new-itsupport.desktop_field": 2,
+      "new-itsupport.cloud_ops": -1
+     },
+     "dims": {
+      "audience": 1
+     },
+     "motivations": [
+      "helping"
+     ]
+    }
+   ],
+   "differentiates": [
+    "new-itsupport.network_admin",
+    "new-itsupport.cloud_ops",
+    "new-itsupport.sysadmin",
+    "new-itsupport.service_desk",
+    "new-itsupport.desktop_field"
+   ],
+   "dimensions": [
+    "mode",
+    "audience"
+   ],
+   "why": "Which technical layer someone wants to go deep in (network, cloud, servers, or people support)."
+  },
+  {
+   "id": "new-itsupport.q4",
+   "stage": "refine",
+   "prompt": "At 2 a.m. an alert fires: the company website is down. What role do you want in that moment?",
+   "choices": [
+    {
+     "id": "a",
+     "label": "First to see it: confirm it's real, open the incident ticket and page the right engineer within five minutes",
+     "effects": {
+      "new-itsupport.noc": 3,
+      "new-itsupport.service_desk": 1
+     },
+     "dims": {
+      "structure": -1
+     },
+     "motivations": [
+      "security"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "The one logged into the server reading logs until you find what crashed",
+     "effects": {
+      "new-itsupport.sysadmin": 2,
+      "new-itsupport.cloud_ops": 2,
+      "new-itsupport.noc": -1
+     },
+     "dims": {
+      "mode": 2
+     },
+     "motivations": [
+      "problem_solving"
+     ]
+    },
+    {
+     "id": "c",
+     "label": "Tracing the traffic hop by hop to find the bad route or firewall rule",
+     "effects": {
+      "new-itsupport.network_admin": 3
+     },
+     "dims": {
+      "mode": 2
+     },
+     "motivations": [
+      "mastery"
+     ]
+    },
+    {
+     "id": "d",
+     "label": "Asleep. You'd rather handle the flood of calls at 8 a.m. and explain to everyone what happened in plain English",
+     "effects": {
+      "new-itsupport.service_desk": 3,
+      "new-itsupport.desktop_field": 1,
+      "new-itsupport.noc": -1,
+      "new-itsupport.sysadmin": -1
+     },
+     "dims": {
+      "audience": 2,
+      "schedule": -1
+     },
+     "motivations": [
+      "helping"
+     ]
+    }
+   ],
+   "differentiates": [
+    "new-itsupport.noc",
+    "new-itsupport.sysadmin",
+    "new-itsupport.cloud_ops",
+    "new-itsupport.network_admin",
+    "new-itsupport.service_desk"
+   ],
+   "dimensions": [
+    "schedule",
+    "mode",
+    "audience"
+   ],
+   "why": "Separates detect-and-escalate (NOC), fix-the-system (sysadmin/cloud), network tracing, and user communication."
+  },
+  {
+   "id": "new-itsupport.q5",
+   "stage": "refine",
+   "prompt": "At your six-month review, which result would you most want to point to?",
+   "choices": [
+    {
+     "id": "a",
+     "label": "94% satisfaction across 1,800 tickets and the lowest reopen rate on the team",
+     "effects": {
+      "new-itsupport.service_desk": 3,
+      "new-itsupport.network_admin": -1
+     },
+     "motivations": [
+      "helping"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "Refreshed 400 laptops over summer break with zero lost files",
+     "effects": {
+      "new-itsupport.desktop_field": 3,
+      "new-itsupport.cloud_ops": -1
+     },
+     "motivations": [
+      "tangible"
+     ]
+    },
+    {
+     "id": "c",
+     "label": "Moved the company's file shares and servers to the cloud and cut the server bill by 30%",
+     "effects": {
+      "new-itsupport.cloud_ops": 2,
+      "new-itsupport.sysadmin": 2,
+      "new-itsupport.desktop_field": -1
+     },
+     "motivations": [
+      "achievement"
+     ]
+    },
+    {
+     "id": "d",
+     "label": "Zero unplanned network outages and a redesigned guest Wi-Fi",
+     "effects": {
+      "new-itsupport.network_admin": 3,
+      "new-itsupport.noc": 1
+     },
+     "motivations": [
+      "mastery"
+     ]
+    },
+    {
+     "id": "e",
+     "label": "Caught three outages before customers noticed and wrote runbooks that halved alert-handling time",
+     "effects": {
+      "new-itsupport.noc": 3,
+      "new-itsupport.sysadmin": 1,
+      "new-itsupport.service_desk": -1
+     },
+     "motivations": [
+      "achievement"
+     ]
+    }
+   ],
+   "differentiates": [
+    "new-itsupport.service_desk",
+    "new-itsupport.desktop_field",
+    "new-itsupport.noc",
+    "new-itsupport.sysadmin",
+    "new-itsupport.network_admin",
+    "new-itsupport.cloud_ops"
+   ],
+   "dimensions": [
+    "audience",
+    "horizon"
+   ],
+   "why": "Each answer matches the KPI that defines one specialization."
+  },
+  {
+   "id": "new-itsupport.q6",
+   "stage": "refine",
+   "prompt": "A teacher says the projector, laptop and printer 'all stopped working' ten minutes before class. What do you do?",
+   "choices": [
+    {
+     "id": "a",
+     "label": "Walk over, reseat the cable, swap the adapter and have them running in five minutes",
+     "effects": {
+      "new-itsupport.desktop_field": 3,
+      "new-itsupport.service_desk": 1,
+      "new-itsupport.cloud_ops": -1
+     },
+     "dims": {
+      "physical": 2,
+      "location": -2
+     },
+     "motivations": [
+      "tangible"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "Fix it remotely while talking them through it, then write a how-to so other teachers can fix it themselves",
+     "effects": {
+      "new-itsupport.service_desk": 3,
+      "new-itsupport.desktop_field": -1
+     },
+     "dims": {
+      "audience": 1
+     },
+     "motivations": [
+      "helping"
+     ]
+    },
+    {
+     "id": "c",
+     "label": "Notice 15 similar tickets this week, trace them to a bad driver update, and push a fix to every machine",
+     "effects": {
+      "new-itsupport.sysadmin": 3,
+      "new-itsupport.desktop_field": 1,
+      "new-itsupport.service_desk": -1
+     },
+     "dims": {
+      "breadth": -1
+     },
+     "motivations": [
+      "problem_solving"
+     ]
+    },
+    {
+     "id": "d",
+     "label": "Check whether the classroom's network port or Wi-Fi access point is the common cause",
+     "effects": {
+      "new-itsupport.network_admin": 2,
+      "new-itsupport.noc": 1,
+      "new-itsupport.cloud_ops": 1
+     },
+     "motivations": [
+      "mastery"
+     ]
+    }
+   ],
+   "differentiates": [
+    "new-itsupport.desktop_field",
+    "new-itsupport.service_desk",
+    "new-itsupport.sysadmin",
+    "new-itsupport.network_admin"
+   ],
+   "dimensions": [
+    "physical",
+    "audience"
+   ],
+   "why": "Separates hands-on fixing, coaching users, fixing root causes at scale, and network-level thinking."
+  }
+ ],
+ "new_skills": [
+  {
+   "id": "it_service_management",
+   "name": "IT service management (ticketing & ITIL)",
+   "category": "operational",
+   "definition": "Working tickets through a service desk system (ServiceNow, Jira Service Management, Zendesk, ConnectWise): logging, prioritizing by impact and urgency, meeting SLAs, escalating, and writing knowledge-base articles, usually following ITIL-style incident, request and change processes."
+  },
+  {
+   "id": "endpoint_management",
+   "name": "Endpoint management & imaging",
+   "category": "technical",
+   "definition": "Building, imaging and managing fleets of laptops, desktops and phones with tools such as Microsoft Intune/Autopilot, SCCM/MECM, Jamf or PXE imaging: pushing software and patches, enforcing encryption (BitLocker/FileVault) and tracking hardware assets."
+  },
+  {
+   "id": "windows_m365_admin",
+   "name": "Windows Server & Microsoft 365 administration",
+   "category": "technical",
+   "definition": "Running a Microsoft environment: Active Directory users and groups, Group Policy, DNS/DHCP on Windows Server, file shares, and the Microsoft 365 admin centers (Exchange Online mailboxes, Teams, SharePoint, licensing)."
+  },
+  {
+   "id": "network_monitoring",
+   "name": "Network & infrastructure monitoring",
+   "category": "technical",
+   "definition": "Watching uptime and performance dashboards (SolarWinds, PRTG, Zabbix, Datadog, LogicMonitor), telling a real outage from noise, triaging alerts by impact, and following runbooks to escalate to the right on-call engineer."
+  },
+  {
+   "id": "admin_scripting",
+   "name": "Admin scripting (PowerShell/Bash)",
+   "category": "technical",
+   "definition": "Writing short PowerShell or Bash scripts to automate repetitive admin work: bulk-creating accounts, pulling reports, cleaning up disks, restarting services, or checking hundreds of machines at once."
+  }
+ ],
+ "sources": [
+  {
+   "id": "s1",
+   "title": "Computer Support Specialists (Occupational Outlook Handbook)",
+   "publisher": "U.S. Bureau of Labor Statistics",
+   "url": "https://www.bls.gov/ooh/computer-and-information-technology/computer-support-specialists.htm",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "US",
+   "type": "government"
+  },
+  {
+   "id": "s2",
+   "title": "Network and Computer Systems Administrators (Occupational Outlook Handbook)",
+   "publisher": "U.S. Bureau of Labor Statistics",
+   "url": "https://www.bls.gov/ooh/computer-and-information-technology/network-and-computer-systems-administrators.htm",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "US",
+   "type": "government"
+  },
+  {
+   "id": "s3",
+   "title": "Computer Network Architects (Occupational Outlook Handbook)",
+   "publisher": "U.S. Bureau of Labor Statistics",
+   "url": "https://www.bls.gov/OOH/computer-and-information-technology/computer-network-architects.htm",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "US",
+   "type": "government"
+  },
+  {
+   "id": "s4",
+   "title": "How Much Does a Helpdesk Tech Make?",
+   "publisher": "Salary.com",
+   "url": "https://www.salary.com/research/salary/position/helpdesk-tech-salary",
+   "accessed": "2026-12-06",
+   "published": "2025-03",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s5",
+   "title": "Help Desk Technician Tier 2 salary",
+   "publisher": "Salary.com",
+   "url": "https://salary.com/research/salary/posting/help-desk-technician-tier-2-salary",
+   "accessed": "2026-12-06",
+   "published": "2025-04",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s6",
+   "title": "Helpdesk technician salaries",
+   "publisher": "Indeed",
+   "url": "https://www.indeed.com/salaries/helpdesk-technician-Salaries",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s7",
+   "title": "Desktop Support Technician with Help Desk / Desktop Support skills hourly pay",
+   "publisher": "Payscale",
+   "url": "https://payscale.com/research/US/Job=Desktop_Support_Technician/Hourly_Rate/9442b035/Help-Desk-Desktop-Support",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s8",
+   "title": "Desktop Support Tech Salary",
+   "publisher": "Salary.com",
+   "url": "https://www.salary.com/research/salary/offering/desktop-support-tech-salary",
+   "accessed": "2026-12-06",
+   "published": "2025-04",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s9",
+   "title": "How much does an NOC Technician make?",
+   "publisher": "Salary.com",
+   "url": "https://salary.com/research/salary/posting/noc-technician-salary",
+   "accessed": "2026-12-06",
+   "published": "2025-04",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s10",
+   "title": "Network Operations Center (NOC) Technician hourly pay",
+   "publisher": "Payscale",
+   "url": "https://www.payscale.com/research/US/Job=Network_Operations_Center_(NOC)_Technician/Hourly_Rate",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s11",
+   "title": "Life as a NOC technician: what to expect in your role",
+   "publisher": "CBT Nuggets",
+   "url": "https://cbtnuggets.com/blog/career/career-progression/life-as-a-noc-technician-what-to-expect-in-your-role",
+   "accessed": "2026-12-06",
+   "published": "",
+   "scope": "US",
+   "type": "publication"
+  },
+  {
+   "id": "s12",
+   "title": "Average Junior Systems Administrator Salary",
+   "publisher": "Payscale",
+   "url": "https://www.payscale.com/research/US/Job=Junior_Systems_Administrator/Salary",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s13",
+   "title": "Junior systems administrator salaries",
+   "publisher": "Indeed",
+   "url": "https://www.indeed.com/salaries/junior-systems-administrator-Salaries",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s14",
+   "title": "Junior systems administrator salary",
+   "publisher": "Zippia",
+   "url": "https://www.zippia.com/salaries/junior-systems-administrator",
+   "accessed": "2026-12-06",
+   "published": "2025-10",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s15",
+   "title": "Average Entry-Level Network Administrator with Network Management / Administration Skills Salary",
+   "publisher": "Payscale",
+   "url": "https://www.payscale.com/research/US/Job=Network_Administrator/Salary/4ae78e18/Entry-Level-Network-Management-Administration",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s16",
+   "title": "Average Network Administrator Salary",
+   "publisher": "Payscale",
+   "url": "https://www.payscale.com/research/US/Job=Network_Administrator/Salary",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s17",
+   "title": "CCNA salary deep dive: What to expect in 2025",
+   "publisher": "Infosec Institute",
+   "url": "https://infosecinstitute.com/resources/ccna/average-ccna-salary/",
+   "accessed": "2026-12-06",
+   "published": "2025-10",
+   "scope": "US",
+   "type": "publication"
+  },
+  {
+   "id": "s18",
+   "title": "Network Administrator, Junior Salary in the United States",
+   "publisher": "Salary.com",
+   "url": "https://www.salary.com/research/salary/listing/network-administrator-junior-salary",
+   "accessed": "2026-12-06",
+   "published": "2025-11",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s19",
+   "title": "Cloud computing salary",
+   "publisher": "Coursera",
+   "url": "https://www.coursera.org/articles/cloud-computing-salary",
+   "accessed": "2026-12-06",
+   "published": "2025-06",
+   "scope": "US",
+   "type": "publication"
+  },
+  {
+   "id": "s20",
+   "title": "Cloud System Administrator Salary in the United States",
+   "publisher": "Salary.com",
+   "url": "https://www.salary.com/research/salary/position/cloud-system-administrator-salary",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s21",
+   "title": "Amazon Cloud Support Engineer salaries by level (L5)",
+   "publisher": "Levels.fyi",
+   "url": "https://www.levels.fyi/companies/amazon/salaries/cloud-support-engineer/levels/l5",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s22",
+   "title": "Cloud Support Engineer (job posting)",
+   "publisher": "Amazon",
+   "url": "https://amazon.jobs/en/jobs/2851657/cloud-support-engineer",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "US",
+   "type": "employer_posting"
+  },
+  {
+   "id": "s23",
+   "title": "What does an AWS Cloud Support Engineer do?",
+   "publisher": "Udacity",
+   "url": "https://www.udacity.com/blog/what-does-an-aws-cloud-support-engineer-do/",
+   "accessed": "2026-12-06",
+   "published": "2024-10",
+   "scope": "US",
+   "type": "publication"
+  },
+  {
+   "id": "s24",
+   "title": "CompTIA A+: the essential certification for tech beginners",
+   "publisher": "CompTIA",
+   "url": "https://www.comptia.org/en-us/blog/comptia-a-the-essential-certification-for-tech-beginners/",
+   "accessed": "2026-12-06",
+   "published": "",
+   "scope": "US",
+   "type": "association"
+  },
+  {
+   "id": "s25",
+   "title": "CompTIA Career Pathway",
+   "publisher": "CompTIA",
+   "url": "https://comptia.org/certifications/which-certification",
+   "accessed": "2026-12-06",
+   "published": "",
+   "scope": "US",
+   "type": "association"
+  },
+  {
+   "id": "s26",
+   "title": "Desktop Support (MS Endpoint Configuration Manager) job posting",
+   "publisher": "Dice",
+   "url": "https://www.dice.com/job-detail/5ba1e75c-919e-4d72-83f7-451916eda7f2",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "US",
+   "type": "employer_posting"
+  },
+  {
+   "id": "s27",
+   "title": "Device Imaging & Configuration job posting",
+   "publisher": "Dice",
+   "url": "https://www.dice.com/job-detail/660ec267-d0d1-43ac-9960-07e4d84a209b",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "US",
+   "type": "employer_posting"
+  },
+  {
+   "id": "s28",
+   "title": "Desktop Support Technician job opening (school)",
+   "publisher": "Episcopal School of Baton Rouge",
+   "url": "https://www.careers-page.com/episcopal-school-of-baton-rouge/job/L55V843R",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "US",
+   "type": "employer_posting"
+  },
+  {
+   "id": "s29",
+   "title": "Network Operations Center Technicians: the job",
+   "publisher": "Vault",
+   "url": "https://legacy.vault.com/industries-professions/professions/n/network-operations-center-technicians/the-job",
+   "accessed": "2026-12-06",
+   "published": "",
+   "scope": "US",
+   "type": "publication"
+  }
+ ]
+}

@@ -22,7 +22,13 @@ const factcheck = fs.existsSync(P("research/factcheck.json")) ? readJ(P("researc
 
 // The app's 63 fields, read from index.html so the tracker always matches the live app.
 const html = fs.readFileSync(P("index.html"), "utf8");
-const dirsSrc = html.slice(html.indexOf("const DIRS=["), html.indexOf("];", html.indexOf("const DIRS=[")));
+// DIRS starts with one array and later blocks add more with DIRS.push(...), so read every block.
+const dirBlocks = [];
+for (const start of ["const DIRS=[", "DIRS.push("]) {
+  let i = -1;
+  while ((i = html.indexOf(start, i + 1)) !== -1) dirBlocks.push(html.slice(i, html.indexOf(start === "DIRS.push(" ? ");" : "];", i)));
+}
+const dirsSrc = dirBlocks.join("\n");
 const APP_FIELDS = [...dirsSrc.matchAll(/\{id:"([a-z]+)",t:"([^"]+)"/g)].map(m => ({ id: m[1], title: m[2] }));
 
 const dir = P("data/careers");
