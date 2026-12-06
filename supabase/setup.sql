@@ -60,3 +60,78 @@ alter table public.feedback enable row level security;
 grant insert on public.feedback to anon, authenticated;
 drop policy if exists "Anyone can send feedback" on public.feedback;
 create policy "Anyone can send feedback" on public.feedback for insert to anon, authenticated with check (true);
+
+-- Invite links: one code per student. The app only reaches these through the functions below.
+create table if not exists public.invites (
+  code       text primary key check (code ~ '^[a-z0-9]{6,16}$'),
+  user_id    uuid references auth.users(id) on delete set null,
+  first_name text,
+  created_at timestamptz not null default now()
+);
+create table if not exists public.invite_events (
+  id         bigint generated always as identity primary key,
+  code       text not null references public.invites(code) on delete cascade,
+  kind       text not null check (kind in ('open','start','finish')),
+  visitor    text,
+  user_id    uuid,
+  created_at timestamptz not null default now(),
+  unique (code, kind, visitor)
+);
+alter table public.invites enable row level security;
+alter table public.invite_events enable row level security;
+revoke all on public.invites, public.invite_events from anon, authenticated;
+
+-- Save a code (or claim it once the student signs in). A signed-in student's code can't be taken by anyone else.
+create or replace function public.invite_save(p_code text, p_first text)
+returns void language plpgsql security definer set search_path = public as $$
+begin
+  insert into public.invites (code, user_id, first_name)
+  values (lower(p_code), auth.uid(), nullif(left(trim(p_first), 40), ''))
+  on conflict (code) do update
+    set user_id    = coalesce(public.invites.user_id, excluded.user_id),
+        first_name = case when public.invites.user_id is null or public.invites.user_id = auth.uid()
+                          then coalesce(excluded.first_name, public.invites.first_name)
+                          else public.invites.first_name end;
+end $$;
+
+-- The invite page shows only the sender's first name.
+create or replace function public.invite_name(p_code text)
+returns text language sql stable security definer set search_path = public as $$
+  select first_name from public.invites where code = lower(p_code);
+$$;
+
+-- Someone opened, started or finished from a link. Counted once per browser.
+create or replace function public.invite_log(p_code text, p_kind text, p_visitor text)
+returns void language plpgsql security definer set search_path = public as $$
+begin
+  if not exists (select 1 from public.invites where code = lower(p_code)) then return; end if;
+  insert into public.invite_events (code, kind, visitor, user_id)
+  values (lower(p_code), p_kind, left(p_visitor, 32), auth.uid())
+  on conflict do nothing;
+end $$;
+
+-- How many friends opened / started / finished from a link (shown to the sender).
+create or replace function public.invite_stats(p_code text)
+returns table (opened bigint, started bigint, finished bigint)
+language sql stable security definer set search_path = public as $$
+  select count(distinct visitor) filter (where kind = 'open'),
+         count(distinct visitor) filter (where kind = 'start'),
+         count(distinct visitor) filter (where kind = 'finish')
+  from public.invite_events where code = lower(p_code);
+$$;
+
+revoke all on function public.invite_save(text, text), public.invite_name(text),
+  public.invite_log(text, text, text), public.invite_stats(text) from public;
+grant execute on function public.invite_save(text, text), public.invite_name(text),
+  public.invite_log(text, text, text), public.invite_stats(text) to anon, authenticated;
+
+-- Referrals per student, for you in the Table Editor / SQL editor (not readable from the app).
+create or replace view public.invite_counts as
+  select i.code, i.user_id, i.first_name,
+         count(distinct e.visitor) filter (where e.kind = 'open')   as opened,
+         count(distinct e.visitor) filter (where e.kind = 'start')  as started,
+         count(distinct e.visitor) filter (where e.kind = 'finish') as finished
+  from public.invites i
+  left join public.invite_events e on e.code = i.code
+  group by i.code, i.user_id, i.first_name;
+revoke all on public.invite_counts from anon, authenticated;

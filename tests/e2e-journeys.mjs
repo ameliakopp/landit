@@ -10,6 +10,9 @@
 //   - type C's hirable quiz is exactly the 3 short questions
 //   - nothing is asked twice: no answer id, and no two questions about the same thing (location, network, resume...)
 //   - the role from the checkpoints carries into the hirable quiz (B, C), and type A's checkpoints are about their role
+//   - the Share button: both card sizes, colors, hiding stats, download, copy link; then the invite link opened
+//     in a second browser shows "<name> found their career fit", lets them start, and is credited to the sender
+//     (Supabase is replaced by a small fake that runs the same invite functions as supabase/setup.sql)
 import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
@@ -18,7 +21,19 @@ try { ({ chromium } = await import("playwright")); } catch { ({ chromium } = awa
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".json": "application/json", ".css": "text/css", ".png": "image/png", ".jpg": "image/jpeg", ".webmanifest": "application/manifest+json", ".svg": "image/svg+xml" };
+// fake Supabase: the invite functions from supabase/setup.sql, kept in memory
+const DB = { invites: {}, events: [] };
+const RPC = {
+  invite_save: ({ p_code, p_first }) => { const c = DB.invites[p_code] || (DB.invites[p_code] = { first: null }); if (p_first) c.first = p_first; return null; },
+  invite_name: ({ p_code }) => (DB.invites[p_code] || {}).first || null,
+  invite_log: ({ p_code, p_kind, p_visitor }) => { if (DB.invites[p_code] && !DB.events.some(e => e.code === p_code && e.kind === p_kind && e.visitor === p_visitor)) DB.events.push({ code: p_code, kind: p_kind, visitor: p_visitor }); return null; },
+  invite_stats: ({ p_code }) => { const n = k => new Set(DB.events.filter(e => e.code === p_code && e.kind === k).map(e => e.visitor)).size; return [{ opened: n("open"), started: n("start"), finished: n("finish") }]; },
+};
+const SB_STUB = `window.supabase={createClient:()=>{const q=()=>{const p=Promise.resolve({data:null,error:null});return new Proxy(()=>{},{get:(t,k)=>k==="then"?p.then.bind(p):k==="catch"?p.catch.bind(p):q,apply:()=>q()})};
+  return {auth:{getSession:()=>Promise.resolve({data:{session:null}}),onAuthStateChange:()=>({data:{subscription:{unsubscribe(){}}}}),signOut:()=>Promise.resolve({})},from:q,
+    rpc:(n,a)=>fetch("/__rpc/"+n,{method:"POST",body:JSON.stringify(a)}).then(r=>r.json()).then(data=>({data,error:null}))}}};`;
 const srv = http.createServer((req, res) => {
+  if (req.url.startsWith("/__rpc/")) { let b = ""; req.on("data", d => b += d); req.on("end", () => { const f = RPC[req.url.slice(7)]; res.writeHead(f ? 200 : 404, { "content-type": "application/json" }); res.end(JSON.stringify(f ? f(JSON.parse(b || "{}")) : null)); }); return; }
   const u = decodeURIComponent(new URL(req.url, "http://x").pathname);
   const f = path.join(root, u === "/" ? "index.html" : u);
   if (!f.startsWith(root) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); return res.end(); }
@@ -71,7 +86,7 @@ async function run(type, width) {
   const pg = await browser.newPage({ viewport: { width, height: 900 } });
   const errs = [];
   pg.on("pageerror", e => errs.push(e.message));
-  await pg.route("**/supabase.min.js", r => r.abort());
+  await pg.route("**/supabase.min.js", r => r.fulfill({ contentType: "text/javascript", body: SB_STUB }));
   await pg.route("**/sw.js", r => r.abort());
   await pg.goto(`http://localhost:${port}/#start`);
   await pg.locator(".stq-c").first().waitFor({ timeout: 8000 });
@@ -175,10 +190,79 @@ async function run(type, width) {
     check(st.pick === "brand", `${tag}: their target field carried into the career diagnostic (${st.pick})`);
     check(/consumer insights|fits/i.test(heads.k_cp2 || ""), `${tag}: checkpoint 3 is built around their role ("${heads.k_cp2}")`);
   }
-  // results stay locked if the journey isn't finished: open a fresh journey, leave after checkpoint 1, try the dashboard
   if (width === 1280) await pg.screenshot({ path: path.join(root, `tests/out/journey-${type}-results.png`), fullPage: false });
+  if (width === 390) await share(pg, type, errs);
   check(!errs.length, `${tag}: no page errors${errs.length ? " (" + errs.slice(0, 3).join(" | ") + ")" : ""}`);
   await pg.close();
+}
+
+// the Share button on the results, the share sheet, and the invite link opened by a friend in another browser
+async function share(pg, type, errs) {
+  const tag = `${type} share`;
+  await pg.evaluate(() => { S.profile = S.profile || {}; S.profile.first = "Maya"; save(); render(); });
+  const btn = pg.locator('[data-act="share"]').first();
+  if (await btn.count()) { await btn.scrollIntoViewIfNeeded(); await pg.screenshot({ path: path.join(root, `tests/out/share-${type}-button.png`) }); }
+  check(await btn.count() > 0, `${tag}: Share button on the results`);
+  if (!await btn.count()) return;
+  await btn.click();
+  const shown = await pg.waitForFunction(() => document.querySelectorAll(".shr [data-shimg]").length === 3 && UI.share && UI.share.blob, null, { timeout: 15000 }).then(() => true, () => false);
+  check(shown, `${tag}: cards appear in the sheet without tapping anything`);
+  const st = await pg.evaluate(() => { const s = UI.share, size = u => new Promise(ok => { const i = new Image(); i.onload = () => ok([i.naturalWidth, i.naturalHeight]); i.src = u; });
+    return Promise.all([size(s.img.story), size(s.img.square)]).then(([a, b]) => ({ story: a, square: b, role: s.d.role, stats: s.d.stats.map(x => x.l + " " + x.v), qr: !!s.qr, blob: !!s.blob, name: s.name, txt: document.querySelector(".shr").textContent })); });
+  check(st.story.join("x") === "1080x1920" && st.square.join("x") === "1080x1080", `${tag}: preview in both sizes (${st.story.join("x")}, ${st.square.join("x")})`);
+  check(!!st.role && st.stats.length >= 2 && st.qr, `${tag}: card shows the role, 2-3 stats and a QR code ("${st.role}" · ${st.stats.join(" · ")})`);
+  check(st.name === false && !/@/.test(st.txt), `${tag}: no name or email on the card unless they add it`);
+  await pg.waitForTimeout(500);
+  await pg.screenshot({ path: path.join(root, `tests/out/share-${type}-sheet.png`) });
+  const save = async (fmt, th) => { const u = await pg.evaluate(() => UI.share.img[UI.share.fmt]); fs.writeFileSync(path.join(root, `tests/out/share-${type}-${fmt}-${th}.png`), Buffer.from(u.split(",")[1], "base64")); };
+  await save("story", 0);
+  // swipe-free color change, hide a stat, add the first name, switch to square
+  await pg.locator('.shr-nav.r').click(); await pg.waitForTimeout(150);
+  const th = await pg.evaluate(() => UI.share.th);
+  check(th === 1, `${tag}: arrows change the color (${th})`);
+  await pg.locator('.shr-tog [data-k="hire"]').click(); await pg.waitForTimeout(150);
+  check(await pg.evaluate(() => UI.share.on.hire === false && !!UI.share.img.story), `${tag}: a stat can be hidden`);
+  await pg.locator('.shr-tog [data-k="name"]').click(); await pg.waitForTimeout(150);
+  check(await pg.evaluate(() => UI.share.name === true), `${tag}: first name can be added`);
+  await save("story", 1);
+  await pg.locator('.shr-fmt [data-f="square"]').click();
+  await pg.waitForFunction(() => UI.share.fmt === "square" && UI.share.blob, null, { timeout: 5000 }).catch(() => {});
+  await save("square", 1);
+  await pg.locator('.shr-dots button').nth(2).click(); await pg.waitForTimeout(200); await save("square", 2);
+  const [dl] = await Promise.all([pg.waitForEvent("download", { timeout: 5000 }).catch(() => null), pg.locator('[data-act="shdl"]').click()]);
+  check(!!dl && /hirable-square\.png/.test(dl.suggestedFilename()), `${tag}: Download image (${dl && dl.suggestedFilename()})`);
+  await pg.context().grantPermissions(["clipboard-read", "clipboard-write"]).catch(() => {});
+  await pg.locator('[data-act="shcopy"]').click(); await pg.waitForTimeout(300);
+  const url = await pg.evaluate(() => inviteUrl()), clip = await pg.evaluate(() => navigator.clipboard.readText().catch(() => ""));
+  check(clip === url && /\?i=[a-z0-9]{8}$/.test(url), `${tag}: Copy invite link (${clip})`);
+  // Share: the phone's share sheet gets the image file
+  await pg.evaluate(() => { window.__shared = null; navigator.canShare = () => true; navigator.share = d => { window.__shared = { files: (d.files || []).map(f => f.name + ":" + f.type), text: d.text }; return Promise.resolve(); }; });
+  await pg.locator('[data-act="shshare"]').click(); await pg.waitForTimeout(200);
+  const sh = await pg.evaluate(() => window.__shared);
+  check(sh && sh.files[0] === "hirable-square.png:image/png" && sh.text.includes(url), `${tag}: Share sends the image to the share sheet (${JSON.stringify(sh)})`);
+  await pg.locator('[data-act="shclose"]').click();
+  check(await pg.locator(".shr").count() === 0, `${tag}: sheet closes`);
+  // a friend opens the link in another browser
+  const code = url.split("?i=")[1];
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 860 } }), fr = await ctx.newPage(), ferr = [];
+  fr.on("pageerror", e => ferr.push(e.message));
+  await fr.route("**/supabase.min.js", r => r.fulfill({ contentType: "text/javascript", body: SB_STUB }));
+  await fr.route("**/sw.js", r => r.abort());
+  await fr.goto(url.replace(/^https?:\/\/[^/]+/, `http://localhost:${port}`));
+  await fr.waitForFunction(() => /found their career fit/.test(document.body.textContent) && /Maya/.test(document.body.textContent), null, { timeout: 8000 }).catch(() => {});
+  const land = (await fr.locator("main").textContent()).replace(/\s+/g, " ").trim();
+  check(/^Maya found their career fit\. ?Find yours\./.test(land) && await fr.evaluate(() => location.hash) === "#invite", `${tag}: invite page ("${land.slice(0, 60)}")`);
+  if (type === "C") await fr.screenshot({ path: path.join(root, "tests/out/share-invite.png") });
+  await fr.locator(".inv-go").click();
+  await fr.locator(".stq-c").first().waitFor({ timeout: 5000 }).catch(() => {});
+  await fr.locator('.stq-c[data-t="C"]').click();
+  await fr.locator(".qz-body").waitFor({ timeout: 8000 }).catch(() => {});
+  check(await fr.evaluate(() => location.hash) === "#q-career", `${tag}: friend can start the quiz`);
+  await fr.waitForTimeout(300);
+  const credit = RPC.invite_stats({ p_code: code })[0];
+  check(credit.opened === 1 && credit.started === 1 && DB.invites[code] && DB.invites[code].first === "Maya", `${tag}: invite credited to the sender (code ${code}: ${JSON.stringify(credit)})`);
+  check(!ferr.length, `${tag}: no page errors on the friend's side${ferr.length ? " (" + ferr.slice(0, 2).join(" | ") + ")" : ""}`);
+  await ctx.close();
 }
 
 async function locked() {

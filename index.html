@@ -30,7 +30,7 @@
 <meta name="twitter:image" content="https://ameliakopp.github.io/landit/img/og.jpg?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap">
 <style>
 :root{
   --bg:#FFFFFF;--ink:#EDF0FE;--mute:rgba(13,14,20,.55);--faint:rgba(13,14,20,.32);
@@ -395,6 +395,41 @@ a.door{text-decoration:none}
 .jres-in{max-width:520px;width:100%;text-align:left}.jres-in .t1{margin:18px 0 8px}.jres-in .stack{margin-top:26px}
 .qp-n b{font-weight:700;color:var(--ink)}
 button.door{font:inherit;cursor:pointer}
+/* share card sheet + invite page */
+.shr{position:fixed;inset:0;z-index:90;background:rgba(13,14,20,.55);display:flex;align-items:flex-end;justify-content:center}.shr.in{animation:fade .25s both}
+.shr-in{background:#fff;color:#0D0E14;width:100%;max-width:560px;max-height:100dvh;display:flex;flex-direction:column;border-radius:12px 12px 0 0;padding:16px 16px calc(14px + env(safe-area-inset-bottom))}
+.shr-body{overflow:auto;flex:1;min-height:0;margin:0 -16px;padding:0 16px}
+@media(min-width:700px){.shr{align-items:center}.shr-in{border-radius:12px;max-height:94vh}}
+.shr-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.shr-top b{font-size:18px;font-weight:700}
+.shr-fmt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.shr-fmt button{display:flex;align-items:center;gap:10px;padding:8px 10px;border:2px solid rgba(13,14,20,.12);border-radius:6px;background:#fff;font:inherit;cursor:pointer;text-align:left;color:#0D0E14}
+.shr-fmt button[aria-selected="true"]{border-color:#0D0E14;box-shadow:3px 3px 0 var(--blue)}
+.shr-fmt b{font-size:15px;font-weight:700}.shr-fmt small{margin-left:auto;color:rgba(13,14,20,.55);font-size:13px}
+.shr-th{display:block;flex:none;height:44px;border-radius:5px;overflow:hidden;background:rgba(13,14,20,.06)}.shr-th.story{width:25px}.shr-th.square{width:44px}.shr-th img{width:100%;height:100%;object-fit:cover;display:block}
+.shr-stage{position:relative;display:flex;justify-content:center;align-items:center;min-height:min(48vh,520px);touch-action:pan-y}
+.shr-stage img{display:block;border-radius:6px;border:2px solid #0D0E14;box-shadow:5px 5px 0 #0D0E14;max-width:100%}
+.shr-stage.story img{height:min(48vh,520px);width:auto}.shr-stage.square img{width:min(100%,48vh,400px);height:auto}
+.shr-nav{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.92);box-shadow:0 2px 10px rgba(13,14,20,.18);font-size:24px;line-height:1;cursor:pointer;color:#0D0E14}
+.shr-nav.l{left:4px}.shr-nav.r{right:4px}
+.shr-dots{display:flex;justify-content:center;gap:10px;margin:14px 0 4px}
+.shr-dots button{width:26px;height:26px;border-radius:50%;border:2px solid rgba(13,14,20,.14);cursor:pointer;padding:0}
+.shr-dots button[aria-pressed="true"]{outline:2.5px solid #0D0E14;outline-offset:2px}
+.shr-k{margin:12px 0 6px;font-size:13.5px;font-weight:600;color:rgba(13,14,20,.55)}
+.shr-tog{display:flex;flex-wrap:wrap;gap:8px}
+.shr-tog button{display:flex;align-items:center;gap:7px;padding:8px 12px;border-radius:999px;border:1.5px solid rgba(13,14,20,.14);background:#fff;font:inherit;font-size:14px;cursor:pointer;color:#0D0E14}
+.shr-tog button i{font-style:normal;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:11px;border:1.5px solid rgba(13,14,20,.3)}
+.shr-tog button[aria-pressed="true"]{border-color:#0D0E14}.shr-tog button[aria-pressed="true"] i{background:#0D0E14;color:#fff;border-color:#0D0E14}
+.shr-tog button[aria-pressed="false"]{color:rgba(13,14,20,.5)}
+.shr-act{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-top:14px;border-top:1px solid rgba(13,14,20,.08);margin-top:8px}.shr-act .btn{margin:0!important;width:100%!important;justify-content:center;padding:13px 10px!important}.shr-act .btn:first-child{grid-column:1/-1}
+.shr-link{margin:12px 0 0;text-align:center;font-size:13px;color:rgba(13,14,20,.55);word-break:break-all}
+.hb-share{width:100%!important;justify-content:center;margin-top:16px!important}
+.hb-share i,.shr-act .btn i,.t2share i{font-style:normal}
+.t2share{margin-top:10px}
+.inv{max-width:760px;margin:0 auto;display:grid;gap:26px;align-items:center}
+@media(min-width:760px){.inv{grid-template-columns:1fr 1fr}}
+.inv-fig{margin:0}.inv-fig img{width:100%;max-width:360px;display:block;border-radius:8px;border:1.5px solid var(--line)}
+.inv-t .t1{margin:0 0 12px;text-wrap:balance}.inv-t .t1 b{font-weight:700}.inv-go{margin-top:20px;display:inline-flex}
+
 .door.main em{color:rgba(255,255,255,.62)}
 .door.main i{background:#FFFFFF;color:var(--ink)}
 .nw{white-space:nowrap}.hook{text-wrap:balance}
@@ -2401,7 +2436,7 @@ const SUPABASE_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSI
 const sb=(window.supabase&&window.supabase.createClient)?window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY):null;
 const AUTH={user:null};
 function cloudSave(){if(DEV_PREVIEW||!sb||!AUTH.user)return;clearTimeout(cloudSave.t);cloudSave.t=setTimeout(async()=>{
-  const p=S.profile||{},row={id:AUTH.user.id,first_name:p.first||null,company:(p.experience&&p.experience[0]&&p.experience[0].company)||null,state:S,updated_at:new Date().toISOString()};
+  if(typeof inviteSync==="function")inviteSync();const p=S.profile||{},row={id:AUTH.user.id,first_name:p.first||null,company:(p.experience&&p.experience[0]&&p.experience[0].company)||null,state:S,updated_at:new Date().toISOString()};
   const {error}=await sb.from("students").upsert(row);if(error)console.warn("Cloud save failed:",error.message)},700)}
 async function cloudLoad(){if(DEV_PREVIEW)return;let data,error;try{({data,error}=await sb.from("students").select("state").eq("id",AUTH.user.id).maybeSingle())}catch(e){error=e}
   if(error){console.warn("Cloud load failed:",error.message);return}
@@ -3425,6 +3460,7 @@ function qBack(k){const d=S.draft[k];if(!d.stack.length){const c=S.answers.caree
 function finishQuiz(k){const a=S.draft[k].a;S.answers[k]=a;const J=a._j&&S.journey&&S.journey.t===a._j?S.journey:null;
   if(J){J.done=J.done||{};if(k==="arch")J.done.hire=1;else if(!isTrack(a)){J.done.field=1;J.done.role=1}}
   if(J&&isTrack(a))S.journey=null; // med, law, fellowships and grad school keep their own path
+  if(J&&jDone())inviteLog("finish");
   {const p=S.profile||(S.profile={});if(isTrack(a)){p.track=a.c_track;p.sub=trackSub(a)}else if(!isTrack(a)&&k==="arch"){p.track=null;p.sub=null}}
   if(k==="arch"){const p=S.profile||(S.profile={});if(a.c_resfile==="none"){p.noResume=true}if(a.c_covfile==="none"){delete p.cover;delete p.coverText}if(p.name)p.first=p.name.split(" ")[0];p.done=true;const R=readiness(a);S.results.arch={score:R.score,stage:R.stage,dims:R.dims,at:new Date().toISOString().slice(0,10)};S.stepsDone={};
     // type A did the hirable quiz first: on to the career diagnostic
@@ -4045,6 +4081,7 @@ function vResArch(){const R=archR0();if(!R)return go("home"),"";const a=S.answer
     <h1 class="gap-top">${H}</h1>
     ${self!=null?`<div class="gap"><div><span>You think</span><b>${self}<small>%</small></b></div><div class="gap-mid">→</div><div class="real"><span>Reality</span><b>${R.score}<small>%</small></b></div></div>`:`${ring(R.score,"hirable")}`}
     <a class="btn t2btn" href="#why">See why →</a>
+    ${shareReady()?`<button class="btn glass t2share" data-act="share">Share my era <i>↗</i></button>`:""}
   </main>
   <p class="rd-note t2-note">${READY_NOTE}</p>`)}
 const VCOL={y:"#0D0E14",a:"#0D0E14",n:"#0D0E14",x:"#0D0E14"};
@@ -4205,10 +4242,11 @@ function board(name,all,areas,demo,plan,bud){const now=demo?new Date("2026-11-24
   if(!demo)return `${S.path&&PATHS[S.path]?`<a class="ppl-a pth-sug pth-dash" href="#path-${S.path}"><span class="ppl-i">${PATHS[S.path].em}</span><b>Your ${PATHS[S.path].t.toLowerCase()} plan</b><i>→</i></a>`:""}
     <section class="hb"><div class="hb-top"><div class="hb-l"><h1 class="hb-h">Hi ${esc(((S.profile||{}).first||(S.profile||{}).name||"there").split(" ")[0])}</h1><p class="ns-you">${YOU_ARE[readyBand(all)]}</p></div>
       <div class="hb-rc">${roleTag()}<div class="hb-r"><b class="hb-n">${all}<small>%</small></b><span>hirable</span></div></div></div>
-      <div class="hb-bar" role="progressbar" aria-valuenow="${all}" aria-valuemin="0" aria-valuemax="100" aria-label="Hirable score"><i style="width:${all}%"></i></div></section>
+      <div class="hb-bar" role="progressbar" aria-valuenow="${all}" aria-valuemin="0" aria-valuemax="100" aria-label="Hirable score"><i style="width:${all}%"></i></div>
+      ${shareReady()?`<button class="btn hb-share" data-act="share"><span>Share my era</span><i>↗</i></button>`:""}</section>
     ${areaSys(areas)}
     ${reportTabs()}
-    <button class="txt rpt-retake" data-act="begin" data-k="arch">Retake the diagnostic</button>`;
+    <button class="txt rpt-retake" data-act="${S.journey?"jretake":"begin"}" data-k="arch">Retake the diagnostic</button>`;
   return `<div class="ns-left"><p class="ns-d"><b>${day}</b><span>${date}</span></p>
     <div class="ns-scorerow"><div class="ns-big">${all}<small>%</small></div>${bud||""}</div>
     <p class="ns-l">${name?esc(name)+"’s":"Your"} hirable score</p>${bud?bud.replace('class="buddy','class="buddy bud-m'):""}</div>
@@ -4577,6 +4615,7 @@ function render0(){const r=route();let html;
   else if(r==="auth")html=shell(`<main class="screen center"><div class="orb busy"></div><span class="loadpill"><i></i>Logging you in</span></main>`,{bare:true});
   else if(r==="join")html=vJoin();else if(r==="setup")html=vSetup();
   else if(r==="q-arch"||r==="q-career")html=vQuiz(r.slice(2));
+  else if(r==="invite")html=vInvite();
   else if(jNext()&&["me","why","steps","next","breakdown","r-arch","r-career"].includes(r))html=vJResume();
   else if(r==="dev-careers")html=vDevCareers();else if(r==="spec")html=vSpec();else if(r==="spec-r")html=vSpecR();else if(r.startsWith("spec-r-"))html=vSpecR(r.slice(7));else if(r.startsWith("spec-"))html=vSpec(r.slice(5));else if(r.startsWith("sp-"))html=vSpecP(r.slice(3));else if(r==="r-arch")html=vResArch();else if(r==="r-career")html=vCareerHub();else if(r==="r-career2")html=vResCareer2();else if(r==="r-career3")html=vResCareer3();
   else if(r==="next")html=vNext();else if(r==="paths")html=vPaths();else if(r==="compare")html=vCompare();else if(r.startsWith("path-"))html=vPath(r.slice(5));else if(r==="me")html=vMe();else if(r==="why")html=vWhy();else if(r==="steps")html=vSteps();else if(r==="about")html=vAbout();else if(r==="breakdown")html=vBreak();else if(r.startsWith("area-"))html=vArea(r.slice(5));else if(r==="start")html=vStart();else html=vHome();
@@ -4584,7 +4623,7 @@ function render0(){const r=route();let html;
   const same=UI.lastView===vk&&document.body.classList.contains("still"),y0=window.scrollY;
   const ae=document.activeElement,keep=ae&&ae.id&&/^(pf-|qz-text|au-|help-|paste)/.test(ae.id)?[ae.id,ae.selectionStart]:null;
   const oldImgs=same?[...document.querySelectorAll("#app main figure img")]:[];
-  $("#app").innerHTML=html+devSkipBtn(r)+((r==="home"&&!UI.loading)||UI.help?helpUI():"")+(UI.toast?`<div class="toast" role="status">${esc(UI.toast)}</div>`:"");
+  $("#app").innerHTML=html+(UI.share&&!UI.bridge&&!UI.loading?vShare():"")+devSkipBtn(r)+((r==="home"&&!UI.loading)||UI.help?helpUI():"")+(UI.toast?`<div class="toast" role="status">${esc(UI.toast)}</div>`:"");
   fitHook();
   if(oldImgs.length)document.querySelectorAll("#app main figure img").forEach(n=>{const o=oldImgs.find(x=>x.getAttribute("src")===n.getAttribute("src"));if(o){oldImgs.splice(oldImgs.indexOf(o),1);n.replaceWith(o)}});
   if(same&&window.scrollY!==y0)window.scrollTo(0,y0);
@@ -4606,6 +4645,15 @@ const ACT={
   jarea:el=>{UI.stq=null;jStart("B",el.dataset.f)},
   stqback:()=>{UI.stq=null;render()},
   jgo:()=>jGo(),
+  share:()=>{shareOpen();inviteStats()},
+  shclose:()=>{UI.share=null;render()},
+  shfmt:el=>{UI.share.fmt=el.dataset.f;render();shareDraw()},
+  shth:el=>{const s=UI.share,n=SH_THEMES.length;s.th=el.dataset.i!=null?+el.dataset.i:(s.th+(+el.dataset.d)+n)%n;render();shareDraw()},
+  shtog:el=>{const s=UI.share,k=el.dataset.k;if(k==="name")s.name=!s.name;else{const on=Object.values(s.on).filter(Boolean).length;if(s.on[k]&&on<=1)return fxPill("Keep at least one");s.on[k]=!s.on[k]}render();shareDraw()},
+  shshare:()=>shareSend(),
+  shdl:()=>shareDl(),
+  shcopy:()=>shareCopy(),
+  jretake:()=>{UI.stq=null;go("start")},
   toquizzes:(el,e)=>{if(route()==="home"){e.preventDefault();const q=$("#quizzes");if(q)q.scrollIntoView({behavior:"smooth"})}else{e.preventDefault();go("home");setTimeout(()=>{const q=$("#quizzes");if(q)q.scrollIntoView()},50)}},
   authmode:()=>{UI.mode=UI.mode==="signup"?"login":"signup";UI.msg="";render()},
   guest:()=>{S.guest=true;const n=S.pending||"q-arch";S.pending=null;save();startQuiz(n.slice(2))},
@@ -4662,6 +4710,8 @@ const ACT={
   helptype:el=>{UI.help.type=el.dataset.v;UI.help.msg=($("#help-msg")||{}).value||"";render()},helpsend:()=>helpSend(),
 };
 document.addEventListener("toggle",e=>{const d=e.target;if(d.classList&&d.classList.contains("tpl"))UI.tplOpen=d.open?d.dataset.k:null},true);
+{let sx=null;document.addEventListener("touchstart",e=>{sx=e.target.closest("[data-swipe=theme]")?e.touches[0].clientX:null},{passive:true});
+  document.addEventListener("touchend",e=>{if(sx==null||!UI.share)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)<40)return;const s=UI.share,n=SH_THEMES.length;s.th=(s.th+(dx<0?1:-1)+n)%n;render();shareDraw()},{passive:true})}
 document.addEventListener("click",e=>{const el=e.target.closest("[data-act]");if(!el)return;
   if(el.dataset.v!=null&&/^(one|many|pair|rate)/.test(el.dataset.act))UI.shine=`[data-act="${el.dataset.act}"]${el.dataset.pid?`[data-pid="${CSS.escape(el.dataset.pid)}"]`:""}${el.dataset.t?`[data-t="${CSS.escape(el.dataset.t)}"]`:""}${el.dataset.p?`[data-p="${CSS.escape(el.dataset.p)}"]`:""}[data-v="${CSS.escape(el.dataset.v)}"]`;const f=ACT[el.dataset.act];if(f){if(el.tagName==="A"&&el.dataset.act!=="toquizzes")e.preventDefault();f(el,e)}});
 document.addEventListener("submit",e=>{if(e.target.matches("[data-auth]")){e.preventDefault();emailAuth(e.target)}});
@@ -4885,7 +4935,7 @@ const jDone=()=>!!(S.journey&&J_ORD[S.journey.t]&&!jNext());
 function jFirst(k,a){const qs=QUIZ[k].qs;let i=0;while(i<qs.length&&qs[i].when&&!qs[i].when(a))i++;return i}
 const famOf=id=>(CDB&&CDB.families||[]).find(f=>f.id===id)||null;
 const famFields=id=>CDB?Object.keys(CDB.fields).filter(f=>(CDB.fields[f].fams||[]).includes(id)&&DIRS.some(d=>d.id===f)):[];
-function jStart(t,fam){const F=famOf(fam);S.journey={t,area:F?F.id:null,at:TODAY,done:{}};
+function jStart(t,fam){inviteLog("start");const F=famOf(fam);S.journey={t,area:F?F.id:null,at:TODAY,done:{}};
   const p=S.profile||(S.profile={});p.target=null;
   if(typeof cdbLoad==="function")cdbLoad().catch(()=>{});if(t==="A")cmatchLoad();
   const ca={_j:t};if(t!=="C")ca.c_track="job";if(F){ca._area=F.id;ca._areaF=famFields(F.id);ca._areaN=F.name}
@@ -5032,6 +5082,146 @@ Object.assign(ACT,{
 /* "Skip to results" button on quiz screens, dev mode only */
 function devSkipBtn(r){if(!DEV_ON||!r.startsWith("q-"))return"";const k=r.slice(2);return `<a class="devskip" href="${location.pathname}?skipQuiz=true&quiz=${k}&result=1#r-${k}">Skip to results ⏭</a>`}
 devSkipQuiz();
+/* ---------- share card: a bold card of the result to post, with the student's own invite link ----------
+   Only the role and the stats they leave on. No name unless they add it. Story (9:16) and square (1:1). */
+const SH_THEMES=[ // the brand: blue, white, black
+  {id:"white",n:"White",bg:"#FFFFFF",fg:"#0D0E14",mu:"rgba(13,14,20,.58)",ac:"#2E4AF0",mk:"#2E4AF0",ln:"rgba(13,14,20,.12)"},
+  {id:"blue",n:"Blue",bg:"#2E4AF0",fg:"#FFFFFF",mu:"rgba(255,255,255,.72)",ac:"#0D0E14",mk:"#FFFFFF",ln:"rgba(255,255,255,.24)"},
+  {id:"black",n:"Black",bg:"#0D0E14",fg:"#FFFFFF",mu:"rgba(255,255,255,.62)",ac:"#2E4AF0",mk:"#2E4AF0",ln:"rgba(255,255,255,.16)"}];
+/* how hirable, as something you'd actually post: every score gets a flex */
+const hireTier=n=>n>=85?"It’s giving hired":n>=70?"Locked in":n>=55?"Let me cook":n>=40?"Glow-up loading":"Underdog arc";
+const titleCase=t=>String(t||"").replace(/\b([a-z])([a-z’']*)/g,(m,a,b)=>["and","of","or","the","in","at","for","to","a"].includes(m)?m:a.toUpperCase()+b).replace(/^./,c=>c.toUpperCase());
+/* superpower: how they work on a team, from the this-or-that answers */
+const SUPER={tr2:{ideas:"Big ideas",execute:"Getting it done"},tr1:{lead:"Leading",support:"Team glue"},tr3:{bigpic:"Big picture",detail:"Details"}};
+function shareData(){const ra=S.results.arch,rc=S.results.career||{},ha=S.answers.arch||{},ca=S.answers.career||{};if(!ra)return null;
+  let pr=null;try{pr=specPick()}catch(e){}
+  let role=pr?pr.p.name:"";
+  // type A who kept the role they came in with: their own title
+  if(S.journey&&S.journey.t==="A"&&!ca.k_role&&!ca.k_field){if(jobOf(ha))role=jobRole(ha);else if(lineRole(ha))role=lineRole(ha)}
+  if(!role){const d=targetDir(ha)||DIRS.find(x=>x.id===rc.pick);role=d?d.t:""}
+  if(!role)return null;
+  let fit=null;try{fit=specPickPct()}catch(e){}if(fit==null&&rc.top&&rc.top[0])fit=rc.top[0].pct;
+  const p3=Object.assign({},ca.pairs3||{}),sp=["tr2","tr1","tr3"].map(k=>SUPER[k][p3[k]]).find(Boolean);
+  const stats=[];if(fit!=null)stats.push({k:"fit",v:fit+"%",l:"Career fit"});stats.push({k:"hire",v:ra.score+"%",l:"Hirable",n:ra.score,tier:hireTier(ra.score)});if(sp)stats.push({k:"super",v:sp,l:"Superpower",txt:true});
+  return {role:titleCase(role.replace(/\s*\(.*\)\s*$/,"").replace(/\b(summer\s+)?intern(ship)?\b/ig,"").replace(/\s+/g," ").trim()||role),stats,first:((S.profile||{}).first||(S.profile||{}).name||"").split(" ")[0]}}
+const shareReady=()=>!!(S.results.arch&&S.results.career&&(jDone()||!S.journey)&&shareData());
+
+/* ---------- invite link: one code per student, saved to the account; opens, starts and finishes are logged per code ---------- */
+function inviteCode(){if(!S.invite||!S.invite.code){const A="abcdefghjkmnpqrstuvwxyz23456789";let c="";const r=new Uint32Array(8);crypto.getRandomValues(r);r.forEach(x=>c+=A[x%A.length]);S.invite={code:c,at:TODAY};save()}
+  inviteSync();return S.invite.code}
+const inviteUrl=()=>location.origin+location.pathname+"?i="+inviteCode();
+function inviteSync(){if(!sb||DEV_PREVIEW||!S.invite)return;const who=(AUTH.user&&AUTH.user.id)||"guest",key=S.invite.code+"|"+who+"|"+((S.profile||{}).first||"");if(S.invite.synced===key)return;
+  sb.rpc("invite_save",{p_code:S.invite.code,p_first:(S.profile||{}).first||""}).then(({error})=>{if(!error){S.invite.synced=key;save()}},()=>{})}
+function visitorId(){if(!S.vid){S.vid=Math.random().toString(36).slice(2,12);save()}return S.vid}
+function inviteLog(kind){const r=S.ref;if(!r||!r.code||(r.logged||{})[kind]||!sb||DEV_PREVIEW)return;
+  sb.rpc("invite_log",{p_code:r.code,p_kind:kind,p_visitor:visitorId()}).then(({error})=>{if(!error){(r.logged=r.logged||{})[kind]=1;save()}},()=>{})}
+/* someone opened a friend's link: remember who sent it, then show the invite page */
+(function inviteOpen(){const c=(DEV_Q.get("i")||"").toLowerCase().replace(/[^a-z0-9]/g,"");if(!c)return;
+  if(S.invite&&S.invite.code===c)return; // your own link
+  if(!S.ref||S.ref.code!==c)S.ref={code:c,at:TODAY};save();inviteLog("open");
+  try{history.replaceState(null,"",location.pathname+"#invite")}catch(e){location.hash="invite"}})();
+function vInvite(){const r=S.ref;if(!r)return go("home"),"";
+  if(UI.invName===undefined){UI.invName=null;if(sb)sb.rpc("invite_name",{p_code:r.code}).then(({data})=>{UI.invName=data||"";if(route()==="invite")render()},()=>{UI.invName=""})}
+  const nm=UI.invName?esc(UI.invName):"Your friend";
+  return shell(`<main class="screen anim-in inv">
+    <figure class="inv-fig"><img src="img/q/dream-job.jpg" alt="A phone screen: Dream Job is calling you"></figure>
+    <div class="inv-t"><h1 class="t1"><b>${nm}</b> found their career fit.<br>Find yours.</h1>
+      <p class="t2">A free 5-minute quiz. Your best-fit role and how hirable you are for it.</p>
+      <a class="btn inv-go" href="#start">Find my fit <i>→</i></a></div></main>`)}
+
+/* ---------- drawing the card ---------- */
+let QR_P=null;
+function qrLoad(){return QR_P||(QR_P=new Promise((ok,no)=>{if(window.qrcode)return ok(window.qrcode);const s=document.createElement("script");s.src="qrcode.js";s.onload=()=>ok(window.qrcode);s.onerror=()=>{QR_P=null;no()};document.head.appendChild(s)}))}
+function wrapLines(c,t,w){const out=[];let line="";for(const word of String(t).split(/\s+/)){const x=line?line+" "+word:word;if(c.measureText(x).width<=w||!line)line=x;else{out.push(line);line=word}}if(line)out.push(line);return out}
+function rrect(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+function drawShare(cv,o){const story=o.fmt==="story",W=1080,H=story?1920:1080,T=SH_THEMES[o.th]||SH_THEMES[0],D=o.d,
+    P=story?96:72,TP=story?200:72,BP=story?230:72,mw=W-P*2,F=(w,z)=>`${w} ${z}px Inter, system-ui, sans-serif`; // story keeps clear of Instagram's top and bottom bars
+  cv.width=W;cv.height=H;const c=cv.getContext("2d");c.textBaseline="alphabetic";
+  const fitTo=(t,w,max,min,wt)=>{let z=max;c.font=F(wt,z);while(c.measureText(t).width>w&&z>min){z-=2;c.font=F(wt,z)}return z};
+  c.fillStyle=T.bg;c.fillRect(0,0,W,H);
+  // shapes in the corner
+  const badge=!story&&D.stats.some(x=>x.k==="hire"&&o.on.hire);
+  // logo: the tilted blue block + hirable
+  const lr=story?26:21;c.save();c.translate(P+lr,TP+lr);c.rotate(-6*Math.PI/180);c.fillStyle=T.mk;rrect(c,-lr,-lr,lr*2,lr*2,story?5:4);c.fill();c.restore();
+  c.fillStyle=T.fg;c.font=F(800,story?52:42);if("letterSpacing" in c)c.letterSpacing=(story?-2:-1.6)+"px";c.fillText("hirable",P+lr*2+(story?20:16),TP+lr+(story?18:15));if("letterSpacing" in c)c.letterSpacing="0px";
+  // footer: the line, the link and the QR code
+  const qs=story?220:150,qx=W-P-qs,qy=H-BP-qs,tw=qx-16-P-28;
+  c.fillStyle="#FFFFFF";rrect(c,qx-16,qy-16,qs+32,qs+32,story?28:22);c.fill();
+  if(o.qr){const n=o.qr.getModuleCount(),m=qs/n;c.fillStyle="#0D0E14";for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(o.qr.isDark(r,k))c.fillRect(qx+k*m,qy+r*m,Math.ceil(m),Math.ceil(m))}
+  const cta="Find your career era →",cb=qy+qs*.42;c.fillStyle=T.fg;fitTo(cta,tw,story?58:42,24,800);c.fillText(cta,P,cb);
+  c.fillStyle=T.mu;c.font=F(600,story?32:24);const lk=o.url.replace(/^https?:\/\//,""),ll=c.measureText(lk).width<=tw?[lk]:[lk.split("?")[0],"?"+lk.split("?")[1]];
+  ll.forEach((l,i)=>c.fillText(l,P,cb+(story?54:40)+i*(story?42:32)));
+  // how hirable: a ring with the score and its flex
+  const hire=D.stats.find(x=>x.k==="hire"&&o.on.hire),rest=D.stats.filter(x=>x.k!=="hire"&&o.on[x.k]);
+  const ringBlock=(x,y,w,R,lw)=>{const cx=x+R+lw/2,cy=y+R+lw/2;c.lineCap="round";c.lineWidth=lw;c.strokeStyle=T.ln;c.beginPath();c.arc(cx,cy,R,0,Math.PI*2);c.stroke();
+      c.strokeStyle=T.ac;c.beginPath();c.arc(cx,cy,R,-Math.PI/2,-Math.PI/2+Math.PI*2*Math.max(.03,Math.min(1,hire.n/100)));c.stroke();
+      c.textAlign="center";c.fillStyle=T.fg;const vs=fitTo(hire.v,(R-lw/2)*1.55,story?84:46,20,800);c.fillText(hire.v,cx,cy+vs*.34);c.textAlign="left";
+      const tx=x+R*2+lw+(story?40:22),tww=x+w-tx;c.fillStyle=T.mu;c.font=F(600,story?36:24);
+      c.font=F(800,story?74:40);let ts=story?74:40,tl=wrapLines(c,hire.tier,tww);while((tl.length>2||tl.some(l=>c.measureText(l).width>tww))&&ts>22){ts-=2;c.font=F(800,ts);tl=wrapLines(c,hire.tier,tww)}
+      const th=(tl.length-1)*ts*1.02+ts*.74,lh2=story?36:24,gap=story?16:10,y0=cy-(lh2+gap+th)/2;
+      c.fillStyle=T.mu;c.font=F(600,lh2);c.fillText("Hirable",tx,y0+lh2*.74);
+      c.fillStyle=T.fg;c.font=F(800,ts);tl.forEach((l,i)=>c.fillText(l,tx,y0+lh2+gap+ts*.74+i*ts*1.02))};
+  const col=(x0,rt,w,rowB,s)=>{c.fillStyle=T.mu;c.font=F(600,story?36:27);c.fillText(s.l,x0,rt+(story?36:27));
+      c.fillStyle=T.fg;fitTo(s.v,w,s.txt?(story?72:52):(story?104:80),22,800);c.fillText(s.v,x0,rowB)};
+  let yb=qy-16-(story?84:48);
+  if(story){
+    if(rest.length){const rowH=150,rt=yb-rowH,cw=mw/rest.length,g=36;c.fillStyle=T.ln;c.fillRect(P,rt-36,mw,3);
+      rest.forEach((x,i)=>{if(i){c.fillStyle=T.ln;c.fillRect(P+i*cw,rt,3,rowH)}col(P+i*cw+(i?g:0),rt,cw-(i?g:0)-g/2,yb,x)});yb=rt-36}
+    if(hire){const R=104,lw=30,bh=R*2+lw,top=yb-(rest.length?44:0)-bh;ringBlock(P,top,mw,R,lw);yb=top}
+    yb-=hire||rest.length?70:40}
+  else{
+    // square: how hirable is a badge in the top corner, the other stats in a row
+    if(hire){const R=64,lw=20,dr=R+lw/2,cx=W-P-dr,cy=TP+dr-8;
+      c.lineCap="round";c.lineWidth=lw;c.strokeStyle=T.ln;c.beginPath();c.arc(cx,cy,R,0,Math.PI*2);c.stroke();
+      c.strokeStyle=T.ac;c.beginPath();c.arc(cx,cy,R,-Math.PI/2,-Math.PI/2+Math.PI*2*Math.max(.03,Math.min(1,hire.n/100)));c.stroke();
+      c.textAlign="center";c.fillStyle=T.fg;const vs=fitTo(hire.v,(R-lw/2)*1.55,44,20,800);c.fillText(hire.v,cx,cy+vs*.34);
+      c.textAlign="right";const tx=cx-dr-24;c.fillStyle=T.mu;c.font=F(600,26);c.fillText("Hirable",tx,cy-14);
+      c.fillStyle=T.fg;fitTo(hire.tier,tx-(P+260),46,26,800);c.fillText(hire.tier,tx,cy+34);c.textAlign="left"}
+    if(rest.length){const rowH=118,rt=yb-rowH,cw=mw/rest.length,g=30;c.fillStyle=T.ln;c.fillRect(P,rt-28,mw,3);
+      rest.forEach((x,i)=>{if(i){c.fillStyle=T.ln;c.fillRect(P+i*cw,rt,3,rowH)}col(P+i*cw+(i?g:0),rt,cw-(i?g:0)-g/2,yb,x)});yb=rt-28}
+    yb-=rest.length?48:24}
+  // the headline: "In my ___ era", the role biggest on the card
+  const kick=o.name&&D.first?`${D.first}’s in ${/^[aeiou]/i.test(D.role)?"an":"a"}`:"In my",txt=D.role+" era",roleTop=story?TP+lr*2+150:badge?TP+190+70:TP+lr*2+96;
+  let fs=story?168:124,lines,lh;
+  for(;;){c.font=F(800,fs);lines=wrapLines(c,txt,mw);lh=fs*.98;
+    if((lines.length<=3&&lines.every(l=>c.measureText(l).width<=mw)&&(lines.length-1)*lh+fs*.74<=yb-roleTop)||fs<=52)break;fs-=4}
+  lines.forEach((l,i)=>{const y=yb-(lines.length-1-i)*lh;c.font=F(800,fs);
+    if(i<lines.length-1||!/ era$|^era$/.test(l)){c.fillStyle=T.fg;c.fillText(l,P-3,y);return}
+    const pre=l.replace(/era$/,""),px=P-3+c.measureText(pre).width;c.fillStyle=T.fg;c.fillText(pre,P-3,y);
+    c.fillStyle=T.ac;c.fillText("era",px,y)});
+  const k1=yb-(lines.length-1)*lh-fs*.74-(story?44:28);c.fillStyle=T.fg;c.font=F(700,story?64:40);c.fillText(kick,P,k1);
+  return cv}
+
+/* ---------- the share sheet ---------- */
+function shareOpen(){const d=shareData();if(!d)return;UI.share={fmt:"story",th:0,name:false,on:Object.fromEntries(d.stats.map(s=>[s.k,true])),d};inviteCode();render();
+  Promise.all([qrLoad().catch(()=>null),document.fonts?document.fonts.load("800 100px Inter").catch(()=>{}):null]).then(([q])=>{if(q&&UI.share){const x=q(0,"M");x.addData(inviteUrl());x.make();UI.share.qr=x}shareDraw()})}
+function shareDraw(){const s=UI.share;if(!s)return;const url=inviteUrl();s.img={};
+  ["story","square"].forEach(f=>{const cv=drawShare(document.createElement("canvas"),{fmt:f,th:s.th,d:s.d,on:s.on,name:s.name,qr:s.qr,url});s.img[f]=cv.toDataURL("image/png");
+    // the file to share is made now, so tapping Share opens the share sheet straight away (phones need that)
+    if(f===s.fmt){s.blob=null;cv.toBlob(b=>{if(UI.share===s)s.blob=b},"image/png")}});
+  const el=$(".shr"),ims=el?el.querySelectorAll("[data-shimg]"):[];if(ims.length===3)ims.forEach(im=>{im.src=s.img[im.dataset.shimg]});else render()}
+function vShare(){const s=UI.share,T=SH_THEMES;if(!s)return"";const img=s.img||{};
+  const first=!s.shown;s.shown=true;
+  return `<div class="shr${first?" in":""}" role="dialog" aria-modal="true" aria-label="Share your result"><div class="shr-in">
+    <div class="shr-top"><b>Share your era</b><button class="circ" data-act="shclose" aria-label="Close">×</button></div>
+    <div class="shr-body"><div class="shr-fmt" role="tablist">${[["story","Story","9:16"],["square","Square","1:1"]].map(([f,l,r])=>`<button role="tab" aria-selected="${s.fmt===f}" data-act="shfmt" data-f="${f}"><span class="shr-th ${f}">${img[f]?`<img data-shimg="${f}" src="${img[f]}" alt="">`:""}</span><b>${l}</b><small>${r}</small></button>`).join("")}</div>
+    <div class="shr-stage ${s.fmt}" data-swipe="theme">${img[s.fmt]?`<img data-shimg="${s.fmt}" src="${img[s.fmt]}" alt="Your share card: ${esc(s.d.role)}">`:`<span class="loadpill"><i></i>Making your card</span>`}
+      <button class="shr-nav l" data-act="shth" data-d="-1" aria-label="Previous color">‹</button><button class="shr-nav r" data-act="shth" data-d="1" aria-label="Next color">›</button></div>
+    <div class="shr-dots" aria-label="Colors">${T.map((t,i)=>`<button data-act="shth" data-i="${i}" aria-pressed="${s.th===i}" aria-label="${t.n}" style="background:${t.bg}"></button>`).join("")}</div>
+    <p class="shr-k">On the card</p>
+    <div class="shr-tog">${s.d.stats.map(x=>`<button data-act="shtog" data-k="${x.k}" aria-pressed="${!!s.on[x.k]}"><i>${s.on[x.k]?"✓":""}</i>${esc(x.l)}: ${esc(x.v)}</button>`).join("")}
+      ${s.d.first?`<button data-act="shtog" data-k="name" aria-pressed="${s.name}"><i>${s.name?"✓":""}</i>My first name</button>`:""}</div></div>
+    <div class="shr-act"><button class="btn" data-act="shshare">Share <i>↗</i></button><button class="btn glass" data-act="shdl">Download image</button><button class="btn glass" data-act="shcopy">Copy invite link</button></div>
+    <p class="shr-link">${esc(inviteUrl().replace(/^https?:\/\//,""))}${UI.invStats?` · ${UI.invStats}`:""}</p>
+  </div></div>`}
+function shareSend(){const s=UI.share;if(!s)return;if(!s.blob)return fxPill("One sec…");const url=inviteUrl(),f=new File([s.blob],`hirable-${s.fmt}.png`,{type:"image/png"});
+  if(navigator.canShare&&navigator.canShare({files:[f]}))return navigator.share({files:[f],text:"Find your career era → "+url}).catch(e=>{if(!e||e.name!=="AbortError")shareDl()});
+  if(navigator.share)return navigator.share({title:"Find your career fit",text:"Find your career fit →",url}).catch(()=>{});
+  shareDl();toast("Image saved. Post it from your photos.")}
+function shareDl(){const s=UI.share;if(!s||!s.blob)return fxPill("One sec…");const u=URL.createObjectURL(s.blob),a=document.createElement("a");a.href=u;a.download=`hirable-${s.fmt}.png`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
+async function shareCopy(){const url=inviteUrl();try{await navigator.clipboard.writeText(url);fxPill("✓ Link copied")}catch(e){const t=document.createElement("textarea");t.value=url;document.body.appendChild(t);t.select();try{document.execCommand("copy");fxPill("✓ Link copied")}catch(e2){prompt("Copy your link",url)}t.remove()}}
+function inviteStats(){if(!sb||!S.invite)return;sb.rpc("invite_stats",{p_code:S.invite.code}).then(({data})=>{const r=Array.isArray(data)?data[0]:data;if(!r)return;const n=+r.started||0,o=+r.opened||0;UI.invStats=n?`${n} friend${n>1?"s":""} started`:o?`${o} opened your link`:"";if(UI.share){const el=$(".shr-link");if(el)el.textContent=inviteUrl().replace(/^https?:\/\//,"")+(UI.invStats?" · "+UI.invStats:"")}},()=>{})}
+
 render();
 </script>
 </body>
