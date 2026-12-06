@@ -398,6 +398,30 @@ a.door{text-decoration:none}
 .jres-in{max-width:520px;width:100%;text-align:left}.jres-in .t1{margin:18px 0 8px}.jres-in .stack{margin-top:26px}
 .qp-n b{font-weight:700;color:var(--ink)}
 button.door{font:inherit;cursor:pointer}
+/* careers explorer */
+.ex{max-width:1080px;margin:0 auto}.ex-h{margin:clamp(20px,5vw,40px) 0 8px!important;text-align:left!important}.ex-sub{color:var(--mute);margin:0 0 20px;font-size:16px}
+.ex-back{padding-left:0!important;margin-top:8px;display:inline-block}
+.ex-s{display:flex;align-items:center;gap:10px;border:1.5px solid rgba(13,14,20,.18);border-radius:14px;padding:4px 14px;margin:0 0 22px;background:#fff}.ex-s span{font-size:20px;color:var(--mute)}
+.ex-s input{flex:1;border:0;outline:0;font:inherit;font-size:16.5px;padding:10px 0;background:none;min-width:0}
+.ex-fams{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}.ex-fams.hide{display:none}
+.ex-f{display:flex;flex-direction:column;gap:6px;padding:16px 18px;border:1.5px solid var(--line);border-radius:16px;background:#fff;color:inherit;text-decoration:none;transition:border-color .15s}
+.ex-f:hover,.ex-c:hover{border-color:var(--ink)}.ex-f b{font-size:17px;font-weight:700}.ex-f span{font-size:14px;color:var(--mute);line-height:1.4}.ex-f small{font-size:13px;color:var(--blue);font-weight:600;margin-top:auto}
+.ex-ind{display:flex;gap:10px;align-items:center;margin:0 0 14px}.ex-ind>span{font-size:13.5px;font-weight:600;color:var(--mute)}
+.ex-ind select{flex:1;min-width:0;font:inherit;font-size:15px;padding:9px 34px 9px 12px;border:1.5px solid rgba(13,14,20,.18);border-radius:12px;background:#fff;color:var(--ink);max-width:100%;appearance:auto}
+.ex-jump{display:flex;gap:8px;overflow-x:auto;margin:0 -16px 26px;padding:2px 16px 6px;scrollbar-width:none}.ex-jump::-webkit-scrollbar{display:none}
+.ex-jump a{flex:none;padding:8px 14px;border-radius:999px;background:rgba(13,14,20,.05);color:var(--ink);font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap}
+.ex-fn{scroll-margin-top:16px}
+@media(max-width:560px){.ex-fams{grid-template-columns:1fr 1fr;gap:10px}.ex-f{padding:14px}.ex-f span{display:none}.ex-f b{font-size:15.5px;line-height:1.25}}
+.ex-fn{margin:0 0 30px}.ex-fn h2{font-size:21px;font-weight:700;margin:0 0 4px;letter-spacing:-.02em}.ex-fn h2 span{font-size:14px;color:var(--mute);font-weight:500}.ex-fn>p{margin:0 0 12px;color:var(--mute);font-size:14.5px;line-height:1.45}
+.ex-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.ex-c{position:relative;display:flex;flex-direction:column;gap:5px;padding:14px 36px 14px 16px;border:1.5px solid var(--line);border-radius:14px;background:#fff;color:inherit;text-decoration:none;transition:border-color .15s}
+.ex-c b{font-size:15.5px;font-weight:700;line-height:1.25}.ex-c>span{font-size:14px;line-height:1.4;color:var(--ink-soft,#3a3b44)}.ex-c>i{position:absolute;right:14px;top:14px;font-style:normal;color:var(--mute)}
+.ex-lk{font-size:12.5px;color:var(--mute)}.ex-lk u{text-decoration:none;font-weight:600;color:var(--ink)}.ex-path{font-size:12px;color:var(--blue);font-weight:600}
+.ex-new{position:absolute;right:34px;top:14px;font-style:normal;font-size:11px;font-weight:700;color:var(--blue)}
+.ex-vs .ex-vsr{padding:10px 0;border-top:1px solid rgba(13,14,20,.08)}.ex-vs .ex-vsr:first-of-type{border-top:0}.ex-vs p{margin:0 0 6px;font-size:15px;line-height:1.45}.ex-vs a{color:var(--blue);text-decoration:none}
+.kick a{color:inherit}
+.ex-none,.ex-cnt{color:var(--mute);font-size:14.5px;margin:0 0 10px}
+
 /* role pill: one short line, never wraps */
 .hb-rc .ns-tag{display:inline-flex!important;align-items:center;gap:6px;max-width:100%;padding:6px 12px!important;font-size:13px!important;line-height:1.2!important;white-space:nowrap;border-radius:999px!important}
 .hb-rc .ns-tag .ns-tt{overflow:hidden;text-overflow:ellipsis;min-width:0}.hb-rc .ns-tag b{flex:none;font-size:12px!important}
@@ -4320,6 +4344,7 @@ function board(name,all,areas,demo,plan,bud){const now=demo?new Date("2026-11-24
       <div class="hb-bar" role="progressbar" aria-valuenow="${all}" aria-valuemin="0" aria-valuemax="100" aria-label="Hirable score"><i style="width:${all}%"></i></div></section>
     ${areaSys(areas)}
     ${reportTabs()}
+    <a class="ppl-a pth-sug ex-link" href="#careers"><span class="ppl-i">⌕</span><b>Explore all careers</b><i>→</i></a>
     <button class="txt rpt-retake" data-act="${S.journey?"jretake":"begin"}" data-k="arch">Retake the diagnostic</button>
     ${shareReady()?`<button class="btn hb-share hb-share-end" data-act="sendf"><span>Send the quiz to a friend</span><i>↗</i></button>`:""}`;
   return `<div class="ns-left"><p class="ns-d"><b>${day}</b><span>${date}</span></p>
@@ -4694,6 +4719,7 @@ function render0(){const r=route();let html;
   else if(r==="q-arch"||r==="q-career")html=vQuiz(r.slice(2));
   else if(r==="invite")html=vInvite();
   else if(jNext()&&["me","why","steps","next","breakdown","r-arch","r-career"].includes(r))html=vJResume();
+  else if(r==="careers")html=vCareers();else if(r.startsWith("careers-"))html=vCareers(r.slice(8));
   else if(r==="dev-careers")html=vDevCareers();else if(r==="spec")html=vSpec();else if(r==="spec-r")html=vSpecR();else if(r.startsWith("spec-r-"))html=vSpecR(r.slice(7));else if(r.startsWith("spec-"))html=vSpec(r.slice(5));else if(r.startsWith("sp-"))html=vSpecP(r.slice(3));else if(r==="r-arch")html=vResArch();else if(r==="r-career")html=vCareerHub();else if(r==="r-career2")html=vResCareer2();else if(r==="r-career3")html=vResCareer3();
   else if(r==="next")html=vNext();else if(r==="paths")html=vPaths();else if(r==="compare")html=vCompare();else if(r.startsWith("path-"))html=vPath(r.slice(5));else if(r==="me")html=vMe();else if(r==="why")html=vWhy();else if(r==="steps")html=vSteps();else if(r==="about")html=vAbout();else if(r==="breakdown")html=vBreak();else if(r.startsWith("area-"))html=vArea(r.slice(5));else if(r==="start")html=vStart();else html=vHome();
   const vk=UI.loading?"load":r+(r.startsWith("q-")&&S.draft[r.slice(2)]?":"+S.draft[r.slice(2)].i:"");document.body.classList.toggle("still",UI.lastView===vk);UI.lastView=vk;
@@ -4785,6 +4811,7 @@ const ACT={
   edit2:()=>{UI.edit=!UI.edit;render()},
   tick:el=>{const d=S.stepsDone||(S.stepsDone={}),k=el.dataset.k,ak=k.split(":")[0];d[k]=!d[k];if(d[k]){(S.dayLog||(S.dayLog={}))[TODAY]=1;UI.hop=1;UI.justTicked=k}UI.openArea=ak;save();planSwap()},
   plcx:el=>{const k=el.dataset.k,o=UI.plOpen||(UI.plOpen={});o[k]=!o[k];const c=el.closest(".plc");c.classList.toggle("open",o[k]);el.setAttribute("aria-expanded",o[k])},
+  exind:el=>{UI.exind={f:el.dataset.f,v:el.dataset.v||null};const st=window.scrollY;render();window.scrollTo(0,st)},
   recal:el=>{const k=el.dataset.k,o=S.answers.arch||{},a=JSON.parse(JSON.stringify(o));delete a._j;REC[k].forEach(x=>delete a[x]);a._recal=k;
     const qs=QUIZ.arch.qs;let i=0;while(i<qs.length&&qs[i].when&&!qs[i].when(a))i++;if(i>=qs.length)return toast("Nothing to re-ask here yet.");S.draft.arch={i,a,stack:[],seen:{}};save();go("q-arch")},
   aqsel:el=>{UI.openArea=el.dataset.k;planSwap();if(el.classList.contains("aq-next")){const q=$(".aq");if(q)q.scrollIntoView({block:"start",behavior:"smooth"})}},
@@ -5130,6 +5157,37 @@ function vSpecR(only){if(!CE())return go("home"),"";if(!CDB)return specWait();co
       <p class="sp-mute">Each option starts from your career match, then gains or loses points from how you like to work, what you want, and each answer here. Higher is a better fit.</p><ol class="sp-rank">${rows}</ol></div></details>
     <div class="sp-more"><p class="sp-mute">Curious about a different field?</p><div class="sp-chips">${specFieldsFor().slice(0,6).filter(f=>CDB.fields[f.id]&&f.id!==only).map(f=>`<a class="sk-chip" href="#spec-${esc(f.id)}">${esc(fTitle(f.id))}</a>`).join("")}</div></div>
   </main>`,{tabs:"me"})}
+/* ---------- careers explorer: area (family) → kind of work (function) → role. Same taxonomy as the quiz and the posting reader. ---------- */
+const famOfP=p=>(CDB.functions[p.fn]||{}).fam;
+const exNorm=t=>String(t||"").toLowerCase().normalize("NFKD").replace(/[^a-z0-9 ]+/g," ");
+function exLook(id){const out=[];(CDB.clusters||[]).forEach(c=>{if(c.kind==="lookalike"&&c.dx&&c.dx[id])c.members.filter(m=>m!==id&&c.dx[m]).forEach(m=>{const q=CDB.profiles.find(x=>x.id===m);if(q&&!out.some(o=>o.p===q))out.push({p:q,me:c.dx[id],them:c.dx[m]})})});return out}
+function exCard(p,full){const lk=full?exLook(p.id):[];
+  return `<a class="ex-c" href="#sp-${esc(p.id)}"><b>${esc(p.name)}</b><span>${esc(p.dx||shortSum(p.sum))}</span>${p.status==="emerging"?`<em class="ex-new">emerging</em>`:""}
+    ${lk.length?`<small class="ex-lk">Not the same as ${lk.slice(0,2).map(x=>`<u>${esc(x.p.name)}</u>`).join(" or ")}</small>`:""}<i>→</i></a>`}
+function exSearch(q){q=exNorm(q).trim();if(q.length<2)return"";const W=q.split(/\s+/);
+  // match on what the role is called and where it sits; the long summary only counts as an exact phrase
+  const hit=CDB.profiles.map(p=>{const name=exNorm(p.name),fn=exNorm((CDB.functions[p.fn]||{}).name),fam=exNorm((CDB.families.find(f=>f.id===famOfP(p))||{}).name),core=[name,exNorm(p.title),exNorm(p.do),fn,fam,exNorm(fTitle(p.f))].join(" "),sum=exNorm(p.sum);
+    const all=W.every(w=>core.includes(w)),ph=core.includes(q)||sum.includes(" "+q);if(!all&&!ph)return null;
+    return {p,s:(name.startsWith(q)?8:0)+(name.includes(q)?5:0)+(fn.includes(q)?4:0)+(exNorm(p.title).includes(q)?3:0)+(all?2:0)+(ph?1:0)}}).filter(Boolean).sort((a,b)=>b.s-a.s||a.p.name.localeCompare(b.p.name)).slice(0,30);
+  if(!hit.length)return `<p class="ex-none">No careers match “${esc(q)}”. Try a simpler word, like “marketing” or “nurse”.</p>`;
+  return `<p class="ex-cnt">${hit.length===30?"Top 30":hit.length} match${hit.length===1?"":"es"}</p><div class="ex-g">${hit.map(({p})=>`<a class="ex-c" href="#sp-${esc(p.id)}"><small class="ex-path">${esc((CDB.families.find(f=>f.id===famOfP(p))||{}).name||"")} › ${esc((CDB.functions[p.fn]||{}).name||"")}</small><b>${esc(p.name)}</b><span>${esc(p.dx||shortSum(p.sum))}</span><i>→</i></a>`).join("")}</div>`}
+function vCareers(fam){if(!CDB)return specWait("Loading careers");
+  const P=CDB.profiles,cnt={};P.forEach(p=>{const f=famOfP(p);cnt[f]=(cnt[f]||0)+1});
+  const box=`<label class="ex-s"><span aria-hidden="true">⌕</span><input id="ex-q" type="search" placeholder="Search ${P.length} careers, like “product marketing”" autocomplete="off" value="${esc(UI.exq||"")}"></label><div id="ex-r">${exSearch(UI.exq||"")}</div>`;
+  if(!fam||!CDB.families.find(f=>f.id===fam)){
+    return shell(`<main class="screen anim-in ex"><h1 class="t1 ex-h">Explore careers</h1><p class="ex-sub">${CDB.families.length} areas, ${Object.keys(CDB.functions).length} kinds of work, ${P.length} specific roles. Pick an area, or search.</p>${box}
+      <div class="ex-fams${UI.exq&&UI.exq.length>1?" hide":""}">${CDB.families.map(f=>`<a class="ex-f" href="#careers-${esc(f.id)}"><b>${esc(f.name)}</b><span>${esc(f.desc)}</span><small>${cnt[f.id]||0} roles</small></a>`).join("")}</div></main>`)}
+  const F=CDB.families.find(f=>f.id===fam),fns=Object.entries(CDB.functions).filter(([,v])=>v.fam===fam),ind=UI.exind&&UI.exind.f===fam?UI.exind.v:null;
+  const inds=[...new Set(P.filter(p=>famOfP(p)===fam).flatMap(p=>p.ind||[]))].filter(i=>CDB.industries[i]).sort((a,b)=>CDB.industries[a].localeCompare(CDB.industries[b]));
+  const sec=([k,v])=>{const L=P.filter(p=>p.fn===k&&(!ind||(p.ind||[]).includes(ind))).sort((a,b)=>a.name.localeCompare(b.name));if(!L.length)return"";
+    return `<section class="ex-fn" id="fn-${esc(k)}"><h2>${esc(v.name)} <span>${L.length}</span></h2><p>${esc(v.desc||"")}</p><div class="ex-g">${L.map(p=>exCard(p,1)).join("")}</div></section>`};
+  return shell(`<main class="screen anim-in ex"><a class="txt ex-back" href="#careers">← All areas</a><h1 class="t1 ex-h">${esc(F.name)}</h1><p class="ex-sub">${esc(F.desc)} ${fns.length} kinds of work, ${cnt[fam]||0} roles.</p>
+    ${inds.length>1?`<label class="ex-ind"><span>Industry</span><select id="ex-ind" data-f="${esc(fam)}"><option value="">Any industry</option>${inds.map(i=>`<option value="${esc(i)}"${ind===i?" selected":""}>${esc(CDB.industries[i])}</option>`).join("")}</select></label>`:""}
+    ${fns.length>1?`<nav class="ex-jump" aria-label="Kinds of work">${fns.map(([k,v])=>`<a href="#careers-${esc(fam)}" data-jump="fn-${esc(k)}">${esc(v.name)}</a>`).join("")}</nav>`:""}
+    <div id="ex-list">${fns.map(sec).join("")||`<p class="ex-none">No roles in this industry yet.</p>`}</div></main>`)}
+document.addEventListener("change",e=>{if(e.target.id!=="ex-ind")return;UI.exind={f:e.target.dataset.f,v:e.target.value||null};const st=window.scrollY;render();window.scrollTo(0,st)});
+document.addEventListener("click",e=>{const a=e.target.closest("[data-jump]");if(!a)return;e.preventDefault();const t=document.getElementById(a.dataset.jump);if(t)t.scrollIntoView({behavior:"smooth",block:"start"})});
+document.addEventListener("input",e=>{if(e.target.id!=="ex-q")return;UI.exq=e.target.value;const r=document.getElementById("ex-r"),f=document.querySelector(".ex-fams");if(r)r.innerHTML=exSearch(UI.exq);if(f)f.classList.toggle("hide",UI.exq.trim().length>1)});
 function vSpecP(id){if(!CDB)return specWait();const p=CDB.profiles.find(x=>x.id===id);if(!p)return go("spec-r"),"";const F=CFILE[p.f];
   if(!F){cfileLoad(p.f).then(render,()=>{toast("Couldn’t load this profile. Check your connection.");render()});return shell(`<main class="screen center"><div class="orb busy"></div><span class="loadpill"><i></i>Loading ${esc(p.name)}</span></main>`)}
   const P=F.specializations.find(x=>x.id===id);if(!P)return go("spec-r"),"";const W=P.work||{},E=P.experience||{},Y=P.pay||{},O=P.outlook||{},M=P.motivations||{},T=P.titles||{},src=Object.fromEntries((F.sources||[]).map(s=>[s.id,s]));
@@ -5141,8 +5199,9 @@ function vSpecP(id){if(!CDB)return specWait();const p=CDB.profiles.find(x=>x.id=
   const back=S.spec?(S.spec.only?"#spec-r-"+S.spec.only:"#spec-r"):"#r-career";
   return shell(`<main class="screen anim-in spx spp">
     <a class="txt sp-back" href="${back}">← Back</a>
-    <p class="kick">${esc(F.field_title)}${P.subcategory?` · ${esc(P.subcategory)}`:""}${P.status==="emerging"?` · <em>emerging</em>`:""}</p>
+    ${(()=>{const ix=CDB.profiles.find(x=>x.id===id)||{},fn=CDB.functions[ix.fn],fm=fn&&CDB.families.find(f=>f.id===fn.fam);return `<p class="kick">${fm?`<a href="#careers-${esc(fm.id)}">${esc(fm.name)}</a> › ${esc(fn.name)}`:esc(F.field_title)}${P.status==="emerging"?` · <em>emerging</em>`:""}</p>`})()}
     <h1 class="sp-h">${esc(P.name)}</h1><p class="sp-sum">${esc(P.summary)}</p>
+    ${(()=>{const L=exLook(id);return L.length?`<section class="sp-box ex-vs"><h2>Not the same as</h2>${L.slice(0,3).map(x=>`<div class="ex-vsr"><p><b>This role:</b> ${esc(x.me)}</p><p><a href="#sp-${esc(x.p.id)}"><b>${esc(x.p.name)}:</b></a> ${esc(x.them)}</p></div>`).join("")}</section>`:""})()}
     ${DW.length?`<div class="sp-chips">${DW.map(w=>`<span class="sp-tag">${esc(w)}</span>`).join("")}</div>`:""}
     <section class="sp-box"><h2>What you’d actually do</h2><p>${esc(W.description)}</p>${W.day_to_day&&W.day_to_day.length?`<h3>A normal day</h3>${L(W.day_to_day)}`:""}${W.weekly&&W.weekly.length?`<h3>Every week</h3>${L(W.weekly)}`:""}${W.projects&&W.projects.length?`<h3>Projects you’d own</h3>${L(W.projects)}`:""}</section>
     <section class="sp-box"><h2>How you’re judged</h2>${L(W.kpis)}${W.entry_vs_senior?`<p class="sp-mute">${esc(W.entry_vs_senior)}</p>`:""}</section>
