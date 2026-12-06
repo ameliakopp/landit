@@ -7,6 +7,12 @@
   - readiness, careers explorer and live jobs
 - **Jobs database:** the collector is built and tested on saved sample data, but **0 jobs are collected**. This container's network blocks every job board (Greenhouse, Lever and Ashby all fail to resolve). Opening them needs a network change only you can approve.
 - **Branch:** all work is on `claude/overnight-jobs`. Nothing was pushed to `main` or deployed.
+- **Pay helper merged into this branch:**
+  - 0 profiles with missing pay (was 4); 421 sourced, 118 estimated.
+  - All 10 flagged data issues fixed. The validator now shows only the 10 known coverage gaps.
+  - The new pay figures came from web search summaries, not the BLS or salary pages, because those sites are blocked here. Each pay note says so.
+  - One merge conflict in `data/careers/sports.json`: both sides had added sources, so I kept both.
+  - The helper also added `www.bls.gov` and `api.bls.gov` to the `landit` environment's allowed hosts; it says it did this itself. Worth a check, since environment changes normally ask you first.
 
 ## Fixed
 - No failing tests to fix.

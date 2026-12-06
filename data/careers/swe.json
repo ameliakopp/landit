@@ -311,8 +311,8 @@
     "region": "US",
     "currency": "USD",
     "entry": {
-     "low": 105000,
-     "high": 180000
+     "low": 82460,
+     "high": 105210
     },
     "mid": {
      "low": 101631,
@@ -329,7 +329,8 @@
      "s1",
      "s4",
      "s5",
-     "s6"
+     "s6",
+     "s3"
     ],
     "structure": "Base salary plus annual bonus; at large public tech companies, stock (RSUs) is a big share of total pay. Startups pay lower cash plus options.",
     "variability": "high",
@@ -340,7 +341,7 @@
      "Level and interview performance"
     ],
     "geography": "Highest in the San Francisco Bay Area, Seattle and New York; lower in the Midwest and South, though remote roles narrow the gap.",
-    "notes": "Entry = Pragmatic Engineer analysis of Levels.fyi data cited by Blind: entry-level median total compensation about $105,000 at non-Big-Tech employers vs $180,000 at Big Tech. Mid = Payscale back-end developer average base ($101,631) to Built In's self-reported back-end average base ($173,388; Built In average total comp $223,712, likely skewed high). The 'mid' range is two all-experience averages from different sources, not a level-matched mid-career band; senior range not found."
+    "notes": "All ranges are base salary (no stock or bonus). Entry = BLS OEWS May 2025 10th-25th percentile annual wage for SOC 15-1252 ($82,460-$105,210), via O*NET OnLine's national wage table; OEWS wages exclude bonuses and equity, and percentiles cover all experience levels, so this is a proxy for early-career base pay, not a new-grad survey. Mid = Payscale back-end developer average base ($101,631) to Built In's self-reported back-end average base ($173,388; Built In average total comp $223,712, likely skewed high); these are two all-experience averages, not a level-matched mid-career band. Senior range not found. Total compensation is much higher at Big Tech: the Pragmatic Engineer analysis of Levels.fyi data cited by Blind puts entry-level median total compensation at about $105,000 at non-Big-Tech employers vs $180,000 at Big Tech (2025); that figure is total pay and is kept out of the ranges so all of them share one basis. The OEWS percentile figures were read from search-result text of the cited page on 2026-12-06; the page itself could not be opened from the build environment."
    },
    "outlook": {
     "demand": "mixed",
@@ -401,6 +402,11 @@
     {
      "text": "New York Fed reports a median early-career salary of about $87,000 for computer science majors and $90,000 for computer engineering majors.",
      "source_id": "s28",
+     "kind": "verified"
+    },
+    {
+     "text": "BLS OEWS May 2025 national annual wages for software developers (SOC 15-1252): 10th percentile $82,460, 25th $105,210, median $135,980, 75th $171,980, 90th $214,670 (base wages; excludes bonuses and stock).",
+     "source_id": "s3",
      "kind": "verified"
     }
    ],
@@ -5313,6 +5319,16 @@
    "published": "",
    "scope": "Global",
    "type": "industry_research"
+  },
+  {
+   "id": "s3",
+   "accessed": "2026-12-06",
+   "scope": "US",
+   "title": "National Wages 15-1252.00 Software Developers (BLS OEWS May 2025 percentiles)",
+   "publisher": "O*NET OnLine (U.S. Department of Labor), from BLS Occupational Employment and Wage Statistics",
+   "url": "https://www.onetonline.org/link/localwages/15-1252.00",
+   "published": "2026",
+   "type": "government"
   }
  ]
 }

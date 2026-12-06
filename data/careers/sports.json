@@ -2206,21 +2206,25 @@
     "region": "US",
     "currency": "USD",
     "entry": {
-     "low": null,
-     "high": null
+     "low": 53000,
+     "high": 65000
     },
     "mid": {
-     "low": null,
-     "high": null
+     "low": 66560,
+     "high": 110000
     },
     "senior": {
      "low": null,
      "high": null
     },
     "median": null,
-    "median_basis": "No source found: no BLS SOC fits and no salary data for college GM or player personnel roles was returned by searches",
-    "confidence": "insufficient",
-    "source_ids": [],
+    "median_basis": "No median: no BLS occupation fits and no salary survey covers college player personnel. Ranges are stated base pay from university job postings.",
+    "confidence": "sourced",
+    "source_ids": [
+     "s59",
+     "s60",
+     "s61"
+    ],
     "structure": "University salary; senior GMs may have contracts with incentives (not sourced)",
     "variability": "high",
     "factors": [
@@ -2229,7 +2233,7 @@
      "Pro front-office background"
     ],
     "geography": "Concentrated at power-conference schools.",
-    "notes": "Pay is unknown from sources. Entry roles are often graduate assistantships or student jobs."
+    "notes": "All figures are posted annual base salary at universities. Entry = full-time coordinator and assistant-director postings: University of Missouri Assistant Director of Player Personnel, Football ($53,000-$63,000 anticipated hiring range) and San Jose State Coordinator of Football Player Personnel ($56,000-$65,000). Mid = Stanford Coordinator, Football Operations and Player Development ($66,560-$110,000, one posting at a high-cost school). Smaller programs pay less (a 2022 Northern Arizona director posting listed $36,018-$45,023). Many first jobs are graduate assistantships or student roles paid as stipends, which are not in these ranges. Senior pay for power-conference general managers (often on contracts) was not found in any source. Posting figures were read from search-result text of the cited pages on 2026-12-06; the pages could not be opened from the build environment."
    },
    "outlook": {
     "demand": "growing",
@@ -2254,8 +2258,6 @@
    },
    "confidence": 0.45,
    "missing": [
-    "pay.entry",
-    "pay.mid",
     "pay.senior",
     "pay.median",
     "outlook.projection"
@@ -2294,6 +2296,21 @@
     {
      "text": "Day-to-day tasks are inferred from recruiting and player personnel staff work and reporting on new GM roles.",
      "kind": "inference"
+    },
+    {
+     "text": "The University of Missouri listed an anticipated hiring range of $53,000-$63,000 for an Assistant Director of Player Personnel, Football.",
+     "source_id": "s60",
+     "kind": "verified"
+    },
+    {
+     "text": "San Jose State posted its Coordinator of Football Player Personnel at $56,000-$65,000, reporting directly to the head football coach.",
+     "source_id": "s59",
+     "kind": "verified"
+    },
+    {
+     "text": "Stanford posted a Coordinator, Football Operations and Player Development at $66,560-$110,000.",
+     "source_id": "s61",
+     "kind": "verified"
     }
    ],
    "researched_at": "2026-12-06"
@@ -4785,6 +4802,36 @@
    "accessed": "2026-12-06",
    "published": "2025",
    "scope": "US",
+   "type": "employer_posting"
+  },
+  {
+   "id": "s59",
+   "accessed": "2026-12-06",
+   "scope": "US",
+   "title": "Coordinator of Football Player Personnel (San Jose State University job posting)",
+   "publisher": "Inside Higher Ed Careers",
+   "url": "https://careers.insidehighered.com/job/1807635/coordinator-of-football-player-personnel/",
+   "published": "2025",
+   "type": "employer_posting"
+  },
+  {
+   "id": "s60",
+   "accessed": "2026-12-06",
+   "scope": "US",
+   "title": "Assistant Director of Player Personnel, Football (University of Missouri job posting)",
+   "publisher": "AcademicJobs.com",
+   "url": "https://www.academicjobs.com/university-jobs/assistant-director-of-player-personnel-football-missouri/510074",
+   "published": "2025",
+   "type": "employer_posting"
+  },
+  {
+   "id": "s61",
+   "accessed": "2026-12-06",
+   "scope": "US",
+   "title": "Coordinator, Football Operations and Player Development (job posting)",
+   "publisher": "Stanford University",
+   "url": "https://careersearch.stanford.edu/jobs/coordinator-football-operations-and-player-development-25180",
+   "published": "2025",
    "type": "employer_posting"
   }
  ]

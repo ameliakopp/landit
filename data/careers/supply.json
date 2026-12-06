@@ -1467,14 +1467,18 @@
      "high": null
     },
     "senior": {
-     "low": null,
-     "high": null
+     "low": 63000,
+     "high": 122000
     },
-    "median": 75650,
-    "median_basis": "BLS OOH, May 2024 median for buyers and purchasing agents (broader group that includes wholesale and retail buyers along with purchasing agents; not retail-specific)",
-    "confidence": "estimated",
+    "median": 61000,
+    "median_basis": "Payscale 2026 median base salary for Retail Buyer (about $61,000; average $60,873). The BLS figure for the broader buyers and purchasing agents group (13-1020, which includes purchasing agents outside retail) is higher: median $77,710.",
+    "confidence": "sourced",
     "source_ids": [
-     "s2"
+     "s2",
+     "s46",
+     "s47",
+     "s48",
+     "s49"
     ],
     "structure": "Base + annual bonus tied to category sales and margin",
     "variability": "medium",
@@ -1484,7 +1488,7 @@
      "Metro (headquarters locations)"
     ],
     "geography": "Retail buying jobs cluster at headquarters cities (e.g. Minneapolis, Bentonville, Seattle); regional pay not sourced.",
-    "notes": "Only the broad BLS buyers-and-purchasing-agents median was found; no retail-buyer-specific salary data was searched within budget. Entry, mid and senior ranges are unknown."
+    "notes": "All figures are base salary. Median is Payscale's Retail Buyer page (2026); its 10th-90th percentile spread ($40k-$97k) covers all experience levels, so it is not used as a level range. Senior range is Payscale's Senior Buyer, Retail base range ($63k-$122k, average about $88k). No reliable entry range: Payscale's Associate Buyer, Retail average is about $59,800, and its Assistant Buyer, Retail page rests on one profile. BLS OEWS for the broader 13-1020 group: 10th percentile $48,380, 25th $60,800, median $77,710, 75th $100,820, 90th $128,870. Payscale and O*NET OnLine figures were read from search-result text on 2026-12-06; the pages could not be opened from the build environment."
    },
    "outlook": {
     "demand": "stable",
@@ -1511,8 +1515,7 @@
    "confidence": 0.45,
    "missing": [
     "pay.entry",
-    "pay.mid",
-    "pay.senior"
+    "pay.mid"
    ],
    "claims": [
     {
@@ -1531,6 +1534,31 @@
     {
      "text": "Non-fashion retail buying is split from industrial procurement because the buyer chooses what customers see and is judged on sales, not on input cost.",
      "kind": "inference"
+    },
+    {
+     "text": "O*NET's core tasks for wholesale and retail buyers include buying merchandise for resale, negotiating prices and terms with suppliers, recommending mark-ups and mark-downs, analyzing sales records and trends to anticipate demand and inventory needs, and consulting store or merchandise managers about budgets.",
+     "source_id": "s45",
+     "kind": "verified"
+    },
+    {
+     "text": "Payscale: Retail Buyer average base salary $60,873 (median about $61,000; 10th-90th percentile about $40,000-$97,000), 2026.",
+     "source_id": "s46",
+     "kind": "verified"
+    },
+    {
+     "text": "Payscale: Senior Buyer, Retail average about $88,000 (base range about $63,000-$122,000), 2026; Associate Buyer, Retail averages about $59,800.",
+     "source_id": "s47",
+     "kind": "verified"
+    },
+    {
+     "text": "O*NET OnLine national wages for 13-1022 (BLS OEWS, reported for the broader buyers and purchasing agents group 13-1020): median $77,710, 10th percentile $48,380, 90th $128,870.",
+     "source_id": "s49",
+     "kind": "verified"
+    },
+    {
+     "text": "BLS projects 5% employment growth for purchasing managers, buyers and purchasing agents from 2024 to 2034.",
+     "source_id": "s2",
+     "kind": "verified"
     }
    ],
    "researched_at": "2026-12-06"
@@ -3798,6 +3826,56 @@
    "published": "2025",
    "scope": "US",
    "type": "publication"
+  },
+  {
+   "id": "s45",
+   "accessed": "2026-12-06",
+   "scope": "US",
+   "title": "O*NET 31.0 Database: task statements (task_statements.csv in db_31_0_csv.zip)",
+   "publisher": "National Center for O*NET Development, for the U.S. Department of Labor",
+   "url": "https://www.onetcenter.org/database.html",
+   "published": "2026-08",
+   "type": "government"
+  },
+  {
+   "id": "s46",
+   "accessed": "2026-12-06",
+   "scope": "US",
+   "title": "Average Retail Buyer Salary",
+   "publisher": "Payscale",
+   "url": "https://www.payscale.com/research/US/Job=Retail_Buyer/Salary",
+   "published": "2026",
+   "type": "salary_database"
+  },
+  {
+   "id": "s47",
+   "accessed": "2026-12-06",
+   "scope": "US",
+   "title": "Average Senior Buyer, Retail Salary",
+   "publisher": "Payscale",
+   "url": "https://www.payscale.com/research/US/Job=Senior_Buyer%2C_Retail/Salary",
+   "published": "2026",
+   "type": "salary_database"
+  },
+  {
+   "id": "s48",
+   "accessed": "2026-12-06",
+   "scope": "US",
+   "title": "Average Associate Buyer, Retail Salary",
+   "publisher": "Payscale",
+   "url": "https://www.payscale.com/research/US/Job=Associate_Buyer%2C_Retail/Salary",
+   "published": "2026",
+   "type": "salary_database"
+  },
+  {
+   "id": "s49",
+   "accessed": "2026-12-06",
+   "scope": "US",
+   "title": "National Wages 13-1022.00 Wholesale and Retail Buyers, Except Farm Products",
+   "publisher": "O*NET OnLine (U.S. Department of Labor), from BLS Occupational Employment and Wage Statistics",
+   "url": "https://www.onetonline.org/link/localwages/13-1022.00",
+   "published": "2026",
+   "type": "government"
   }
  ]
 }
