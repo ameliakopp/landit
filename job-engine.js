@@ -84,9 +84,9 @@
 
   /* ---------- 1. parse a posting ---------- */
   const HEAD = [
-    ["resp", /^(what you('| wi)ll (do|be doing|work on|own)|responsibilities|key responsibilities|your role|the role|in this role|about the role|role overview|day[- ]to[- ]day|job duties|duties|you will\b|your impact|what the job involves|the opportunity|job description)/i],
+    ["resp", /^(what you('| wi)ll (do|be doing|work on|own)|what you do|responsibilities|key responsibilities|essential (duties|functions)|your role|the role|in this role|about the role|role overview|day[- ]to[- ]day|a day in the life|job duties|duties|you will\b|your impact|what the job involves|the opportunity|job description|how you('| wi)ll (help|contribute)|[\w ]{2,30}\b(will|you('| wi)ll)\s*:?\s*$)/i],
     ["pref", /^(preferred|nice[- ]to[- ]have|bonus|pluses|it('s| is) a plus|additional qualifications)/i],
-    ["req", /^(qualifications|minimum qualifications|basic qualifications|requirements|what you('| wi)ll need|what we('| a)re looking for|who you are|you have\b|you('| wi)ll bring|what you bring|must[- ]haves?|about you|skills|ideal candidate)/i],
+    ["req", /^(qualifications|minimum qualifications|basic qualifications|required qualifications|requirements|what you('| wi)ll need|what you need|what we('| a)re looking for|what we need|who you are|who should apply|who we('| a)re looking for|you have\b|you should have|you('| wi)ll bring|what you bring|must[- ]haves?|about you|skills|ideal candidate|eligibility)/i],
     ["pay", /^(compensation|salary|pay( range)?|base pay|benefits|perks|what we offer)/i],
     ["team", /^(about the team|the team|meet the team|team (overview|description)|who you('| wi)ll work with|where you('| wi)ll sit|reporting (line|structure|to))/i],
     ["about", /^(about (us|the team|the company|[A-Z][\w&.' -]{1,30})|who we are|our mission|company overview)/i],
@@ -212,9 +212,10 @@
   const LEVEL_W = /\b(intern(ship)?|co-?op|summer|fall|spring|winter|20\d\d|sr|senior|junior|jr|lead|principal|staff|associate|assistant|entry|level|i{1,3}|iv|head|chief|vp|director|manager|specialist|coordinator|representative|analyst|trainee|apprentice|fellow|program|student|undergraduate|graduate|new|grad|remote|hybrid|part|full|time|contract|temporary)\b/gi;
   const titleCore = t => norm(t).toLowerCase().replace(/\(.*?\)/g, " ").replace(/(,|\||:|\s[–—-]\s).*$/, "").replace(LEVEL_W, " ").replace(/[^a-z& ]/g, " ").replace(/\s+/g, " ").trim();
   const jacc = (a, b) => { const A = new Set(a.split(" ").filter(Boolean)), B = new Set(b.split(" ").filter(Boolean)); if (!A.size || !B.size) return 0; let n = 0; A.forEach(x => B.has(x) && n++); return n / (A.size + B.size - n); };
+  const PAY_LINE = /\$\s?\d[\d,.]*\s*[kK]?\s*(-|–|—|to|\/|per|an hour|a year)|\b(salary|compensation|pay range|hourly rate|per hour|benefits|equal opportunity)\b/i;
   const OUT_RE = /\b(increase|grow|growth|drive|reduce|improve|boost|lift|achieve|deliver|kpis?|metrics?|revenue|conversion|retention|roi|pipeline|quota|targets?|outcomes?|results|measur\w*|success)\b|%|\$/i;
   const W = { r: 3, c: 1.7, o: 1.2, t: 0.8, title: 0.9 };
-  const TITLE_SHARE = 0.1;
+  const TITLE_SHARE = 0.1, IND_SHARE = 0.04;
   const FLOOR = { r: 1.2, c: 0.8, o: 0.4, t: 0.3 };
   const tfOf = s => { const tf = {}; grams(s).forEach(g => tf[g] = (tf[g] || 0) + 1); return tf; };
   // sqrt on the profile weights: several shared terms beat one heavily repeated phrase
@@ -258,7 +259,7 @@
     const tfs = {
       r: tfOf((respT || sc([job.intro, job.about].join(" "))) + "\n" + (thin ? job.title : "")),
       c: tfOf(reqT),
-      o: tfOf(sc(job.resp.filter(l => OUT_RE.test(l)).join("\n"))),
+      o: tfOf(sc(job.resp.filter(l => OUT_RE.test(l) && !PAY_LINE.test(l)).join("\n"))),
       t: tfOf(sc((job.team || []).join("\n"))),
     };
     const cands = [], researched = new Set();
@@ -280,7 +281,11 @@
       for (const [id, f] of Object.entries(FNS)) if (f.sig && job.title && reOf("\\b(" + f.sig + ")").test(job.title)) fnTitle[id] = 1;
       const rows = prof.map((p, i) => {
         const ev = {}; let evid = 0;
-        for (const k of ["r", "c", "o", "t"]) { ev[k] = max[k] ? raw[k][i] / max[k] : 0; evid += W[k] * ev[k]; }
+        for (const k of ["r", "c", "o", "t"]) ev[k] = max[k] ? raw[k][i] / max[k] : 0;
+        // outcomes and team only corroborate: they count in full once the duties point the same way
+        const cor = Math.min(1, ev.r / 0.3);
+        ev.o *= cor; ev.t *= cor;
+        for (const k of ["r", "c", "o", "t"]) evid += W[k] * ev[k];
         const own = Math.max(0, ...p.titles.map((c, j) => (c && tCore ? (c === tCore ? 1 : (c.includes(" ") && tCore.includes(c)) || (tCore.includes(" ") && c.includes(tCore)) ? 0.8 : jacc(c, tCore)) : 0) * (p.tw ? p.tw[j] : 1)));
         return { p, ev, evid, ts: Math.max(own, fnTitle[p.fn] ? 0.6 : 0) };
       });
@@ -288,9 +293,13 @@
       // evidence score, so it can never outweigh a clear lead from responsibilities and skills. A thin posting
       // (title and a line or two) leans on the title more, and is marked low confidence.
       const topEvid = Math.max(0, ...rows.map(x => x.evid));
+      // Industry is the weakest evidence: it only nudges near-ties between careers tied to different industries
+      // (social media at a credit union is not political digital comms). It never changes the industry-free ranking much.
+      const indP = industryOf(job, match), indSet = indP ? [indP.id, ...(indP.also || [])] : [];
       rows.forEach(({ p, ev, evid, ts }) => {
         researched.add(p.f);
-        const tb = thin ? W.title * ts : TITLE_SHARE * topEvid * ts;
+        const inInd = indSet.length && (p.ind || []).length ? ((p.ind || []).includes(indSet[0]) ? 1 : (p.ind || []).some(x => indSet.includes(x)) ? 0.5 : -1) : 0;
+        const tb = (thin ? W.title * ts : TITLE_SHARE * topEvid * ts) + IND_SHARE * topEvid * inInd;
         const why = Object.keys(p.r || {}).filter(t => tfs.r[t] && t.includes(" ")).slice(0, 4);
         cands.push({ id: p.id, field: p.f, fn: p.fn, name: p.name, score: evid + tb, evid, title: ts, ev, why });
       });

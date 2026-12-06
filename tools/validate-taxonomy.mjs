@@ -98,8 +98,12 @@ export function validateTaxonomy({ docs, tax }, opts = {}) {
   // --- taxonomy files themselves
   tax.functions.forEach(f => { if (!FAM.has(f.family)) E("structure", `function ${f.id} has unknown family ${f.family}`); if (!f.desc || f.desc.length < 25) E("structure", `function ${f.id} needs a plain description of the work`); try { new RegExp(f.title_signals, "i"); } catch (e) { E("structure", `function ${f.id} title_signals is not a valid regex`); } });
   tax.industries.forEach(i => { try { new RegExp(i.match, "i"); } catch (e) { E("structure", `industry ${i.id} match is not a valid regex`); } });
-  const famNames = new Set(tax.families.map(f => f.name.toLowerCase())), indNames = tax.industries.map(i => i.name.toLowerCase());
-  tax.functions.forEach(f => { if (indNames.includes(f.name.toLowerCase())) E("broad", `function ${f.id} is named like an industry (${f.name})`); });
+  const famNames = new Set(tax.families.map(f => f.name.toLowerCase())), indNames = [...new Set(tax.industries.flatMap(i => {
+    // "Fashion & beauty" also covers a career called just "Fashion" or "Beauty"
+    const n = i.name.toLowerCase(); return [n, ...n.split(/\s*(?:&|,|\band\b)\s*/).map(x => x.trim()).filter(x => x.length > 2)];
+  }))];
+  const indFull = tax.industries.map(i => i.name.toLowerCase());
+  tax.functions.forEach(f => { if (indFull.includes(f.name.toLowerCase())) E("broad", `function ${f.id} is named like an industry (${f.name})`); });
   Object.entries(alias).forEach(([old, a]) => {
     if (P.has(old)) E("duplicate", `${old} is listed in aliases.json but still exists as a profile`);
     (a.to || []).forEach(t => { if (!P.has(t)) E("structure", `alias ${old} points to missing profile ${t}`); });

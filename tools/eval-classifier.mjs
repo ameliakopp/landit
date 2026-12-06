@@ -7,14 +7,16 @@ const require = createRequire(import.meta.url);
 const JE = require("../job-engine.js");
 const P = p => new URL("../" + p, import.meta.url).pathname;
 
-export function evaluate(match) {
+export function evaluate(match, set) {
+  set = set || POSTINGS;
   match = match || JSON.parse(fs.readFileSync(P("data/careers-match.json"), "utf8"));
   const fnOf = Object.fromEntries(match.profiles.map(p => [p.id, p.fn]));
-  const rows = POSTINGS.map(c => {
+  const rows = set.map(c => {
     const J = JE.parse(c.text), r = JE.classify(J, match, []);
     const okFns = new Set([...(c.fn || []), ...(c.spec || []).map(s => fnOf[s])]);
-    const specOk = c.spec ? c.spec.includes(r.spec) : null;
-    const fnOk = okFns.has(r.fn);
+    const specOk = c.spec && c.spec.length ? c.spec.includes(r.spec) : null;
+    // a mixed or vague posting is read right when an acceptable function is among the alternatives it shows
+    const fnOk = okFns.has(r.fn) || (!!c.ambiguous && r.alts.some(a => okFns.has(a.fn)));
     const wrong = (c.not || []).includes(r.spec);
     // ambiguous postings must say so: not "high", or more than one function on the table
     const honest = c.ambiguous ? r.conf !== "high" || r.alts.length > 1 : true;
@@ -35,7 +37,9 @@ export function evaluate(match) {
 }
 
 if (process.argv[1] && process.argv[1].endsWith("eval-classifier.mjs")) {
-  const { rows, sum } = evaluate();
+  const i = process.argv.indexOf("--set");
+  const set = i > 0 ? Object.values(await import(new URL(process.argv[i + 1], "file://" + process.cwd() + "/").href))[0] : undefined;
+  const { rows, sum } = evaluate(undefined, set);
   for (const r of rows) {
     const mark = r.specOk === false || !r.fnOk || r.wrong || !r.honest ? "✗" : "✓";
     console.log(`${mark} ${r.id.padEnd(20)} ${String(r.got).padEnd(34)} ${String(r.fn).padEnd(20)} ${r.conf.padEnd(6)} ${r.alts.join(" ")}`);
