@@ -2,7 +2,7 @@
  "schema": 1,
  "field_id": "fitness",
  "field_title": "Fitness & coaching",
- "family": "Sports, events & entertainment",
+ "family": "Sports & fitness",
  "is_new_family": false,
  "researched_at": "2026-12-06",
  "researcher_notes": "Split by who you train and what the outcome is. Personal trainer, fitness instructor (one-on-one) and fitness coach are one profile (personal training); cycling, HIIT, yoga, Pilates and barre instructors are merged into group fitness because the day-to-day (designing and leading a class, paid per class) is the same even though certifications differ. Assistant coach is split into sport coaching (skills, tactics, recruiting; SOC 27-2022) and strength and conditioning (physical prep, CSCS) because they have different credentials, pay data and daily work. Athletic training (SOC 29-9091) and clinical exercise physiology (SOC 29-1128) are included because exercise science students confuse them with training and coaching, but they are health care jobs with licenses or clinical certification. Fitness club management covers the business path most trainers can move into. Online/hybrid coaching is marked emerging: industry surveys (ABC Trainerize 2026, PTDC 2021) show it is now common, but it has no separate occupation code or pay data. Yoga and Pilates were not split out because no separate pay data was searched and the work pattern matches group fitness. Sports performance 'sport scientist' roles are noted as a future specialization of S&C, not a profile, because evidence is limited to one survey category.",
@@ -11,6 +11,14 @@
    "id": "fitness.personal_training",
    "name": "Personal training",
    "parent_field": "fitness",
+   "function": "sports.fitness",
+   "industry_ids": [
+    "sports",
+    "fashion_beauty",
+    "media_ent",
+    "nonprofit",
+    "education"
+   ],
    "subcategory": "One-on-one and small-group training in gyms, studios and clients' homes",
    "status": "established",
    "summary": "You coach one person at a time through workouts you designed for them, and you get paid when people keep buying sessions with you.",
@@ -393,6 +401,14 @@
    "id": "fitness.group_fitness",
    "name": "Group fitness instruction",
    "parent_field": "fitness",
+   "function": "sports.fitness",
+   "industry_ids": [
+    "sports",
+    "media_ent",
+    "nonprofit",
+    "education",
+    "hospitality"
+   ],
    "subcategory": "Group classes: cycling, HIIT, bootcamp, dance fitness, yoga, Pilates, barre",
    "status": "established",
    "summary": "You lead a room of 10-40 people through a class you built, part coach and part performer, usually paid per class.",
@@ -754,6 +770,12 @@
    "id": "fitness.strength_conditioning",
    "name": "Strength and conditioning coaching",
    "parent_field": "fitness",
+   "function": "sports.coaching",
+   "industry_ids": [
+    "education",
+    "sports",
+    "defense"
+   ],
    "subcategory": "Athletic performance coaching for high school, college and pro teams and private performance centers",
    "status": "established",
    "summary": "You run the weight room and speed work for a team, building athletes who are faster, stronger and get hurt less often.",
@@ -1104,6 +1126,12 @@
    "id": "fitness.sport_coaching",
    "name": "Sport coaching",
    "parent_field": "fitness",
+   "function": "sports.coaching",
+   "industry_ids": [
+    "sports",
+    "education",
+    "environment"
+   ],
    "subcategory": "Coaching a sport's skills and tactics at youth club, high school and college level",
    "status": "established",
    "summary": "You teach a team how to play a sport and win: practice plans, game strategy, recruiting and keeping a roster of young athletes together.",
@@ -1459,6 +1487,14 @@
    "id": "fitness.athletic_training",
    "name": "Athletic training (sports medicine)",
    "parent_field": "fitness",
+   "function": "health.rehab",
+   "industry_ids": [
+    "education",
+    "sports",
+    "healthcare",
+    "defense",
+    "manufacturing"
+   ],
    "subcategory": "Licensed health care for athletes: injury prevention, emergency care and rehab",
    "status": "established",
    "summary": "You are the health care provider on the sideline: you tape ankles, handle injuries the moment they happen and rehab athletes back to play.",
@@ -1516,7 +1552,7 @@
     "fitness.strength_conditioning",
     "fitness.clinical_exercise_physiology",
     "nursing.physical_therapy",
-    "nursing.ems",
+    "firstresp.ems_field",
     "fitness.sport_coaching"
    ],
    "education": {
@@ -1809,6 +1845,11 @@
    "id": "fitness.clinical_exercise_physiology",
    "name": "Clinical exercise physiology",
    "parent_field": "fitness",
+   "function": "health.rehab",
+   "industry_ids": [
+    "healthcare",
+    "sports"
+   ],
    "subcategory": "Exercise as treatment: cardiac and pulmonary rehab, stress testing, chronic disease programs",
    "status": "established",
    "summary": "You use exercise as medicine in a hospital: you test heart and lung patients and coach them back to strength while watching their vital signs.",
@@ -2155,6 +2196,14 @@
    "id": "fitness.fitness_management",
    "name": "Fitness club management",
    "parent_field": "fitness",
+   "function": "hosp.management",
+   "industry_ids": [
+    "sports",
+    "fashion_beauty",
+    "media_ent",
+    "nonprofit",
+    "education"
+   ],
    "subcategory": "Running a gym, club or studio: memberships, staff, revenue and operations",
    "status": "established",
    "summary": "You run the business side of a gym: hiring and scheduling trainers, selling memberships, hitting revenue targets and keeping the place clean and safe.",
@@ -2500,6 +2549,12 @@
    "id": "fitness.online_coaching",
    "name": "Online and hybrid fitness coaching",
    "parent_field": "fitness",
+   "function": "sports.fitness",
+   "industry_ids": [
+    "tech",
+    "personal_services",
+    "sports"
+   ],
    "subcategory": "Remote coaching through apps, video check-ins and social media, often as your own business",
    "status": "emerging",
    "summary": "You coach clients through an app instead of in person: you write their plans, check their form videos and messages, and find clients online.",

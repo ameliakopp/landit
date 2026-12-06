@@ -2,7 +2,7 @@
  "schema": 1,
  "field_id": "consult",
  "field_title": "Consulting",
- "family": "Business, strategy & consulting",
+ "family": "Strategy, consulting & operations",
  "is_new_family": false,
  "researched_at": "2026-12-06",
  "researcher_notes": "Split consulting by the kind of work, not by firm brand: generalist strategy (MBB-style; Business Analyst, Associate Consultant and BCG's pre-MBA Associate are the same job), operations and supply chain (on-site process and procurement work with implementation), technology and digital transformation (system and AI implementations; AI consulting was folded in here because the evidence shows it as a growing service line inside tech consulting rather than a separate entry-level job, and it has no separately sourced pay), transaction/restructuring financial advisory (quality of earnings and 13-week cash flow), economic and litigation consulting (econometrics behind expert witnesses; distinct firms and day-to-day), and three industry-specialist tracks the app's industries point to: life sciences commercial analytics (ZS-style forecasting and sales-force work), healthcare provider consulting (hospital revenue cycle and staffing; split from life sciences because the clients, data and on-site work differ) and sustainability/climate. Considered but left out: HR/human capital consulting (likely covered by an HR field), public-sector consulting (a client sector, not a different kind of work; Booz Allen/Guidehouse appear under technology and healthcare). Pay: BLS has no consulting-specialty SOCs, so medians use the app-mapped SOC 13-1111 Management analysts (May 2024 $101,190; 9% 2024-34), or 15-2031 Operations research analysts for pharma analytics, and are labeled as broader proxies; specialty entry ranges come from dated postings and salary databases. Operations entry pay is an estimate. Several figures came from search-result summaries in which the specific page was not always named; the most likely returned page is cited, and job-board ranges are posted bands, not confirmed offers. Undergraduate intern pay is thin (single self-reported Levels.fyi points). Fact-check 2026-12-06: re-confirmed BLS 13-1111 figures (May 2024 $101,190, 9% 2024-34; May 2025 $101,860, 10% 2025-35), the MBB pre-MBA bases, the Cornerstone $112,500 base, the ZS $85K-$118K band, the Huron $80,000-$89,600 band and Payscale's $56,755 entry sustainability average. Replaced an unconfirmable Levels.fyi Accenture analyst figure with a Payscale page, removed an unreturned ZS posting URL whose range was mislabeled as junior, and repointed the Huron range to the listing where it was found.",
@@ -11,6 +11,11 @@
    "id": "consult.strategy",
    "name": "Strategy / management consulting (generalist)",
    "parent_field": "consult",
+   "function": "biz.consulting",
+   "industry_ids": [
+    "consulting",
+    "finance"
+   ],
    "subcategory": "CEO-level strategy questions at firms like McKinsey, BCG and Bain",
    "status": "established",
    "summary": "You join a small team that spends 6-12 weeks answering one big question for a company's leadership, like 'should we enter this market?' or 'why are profits falling?', using spreadsheets, interviews and slide decks.",
@@ -413,6 +418,14 @@
    "id": "consult.operations",
    "name": "Operations & supply chain consulting",
    "parent_field": "consult",
+   "function": "biz.consulting",
+   "industry_ids": [
+    "consulting",
+    "manufacturing",
+    "consumer_goods",
+    "retail",
+    "transport"
+   ],
    "subcategory": "Making factories, warehouses, purchasing and supply chains cheaper and faster",
    "status": "established",
    "summary": "You go into a company's factories, warehouses or purchasing team, measure where time and money are wasted, and help them actually fix it, not just recommend it.",
@@ -793,6 +806,14 @@
    "id": "consult.technology",
    "name": "Technology & digital transformation consulting",
    "parent_field": "consult",
+   "function": "biz.consulting",
+   "industry_ids": [
+    "consulting",
+    "finance",
+    "healthcare",
+    "government",
+    "retail"
+   ],
    "subcategory": "Helping companies choose, install and adopt big software systems, including AI",
    "status": "established",
    "summary": "You help a company switch to new software (like SAP, Salesforce or a new AI tool): figuring out what it needs, configuring and testing the system, and training people so the launch actually works.",
@@ -1184,6 +1205,11 @@
    "id": "consult.financial_advisory",
    "name": "Transaction, restructuring & financial advisory",
    "parent_field": "consult",
+   "function": "biz.consulting",
+   "industry_ids": [
+    "consulting",
+    "finance"
+   ],
    "subcategory": "Numbers-heavy consulting around deals, bankruptcies and turnarounds",
    "status": "established",
    "summary": "You dig into a company's financial statements when it is being bought, sold or is in trouble, checking whether the profits are real and building cash forecasts that decide what happens next.",
@@ -1551,6 +1577,14 @@
    "id": "consult.economic",
    "name": "Economic & litigation consulting",
    "parent_field": "consult",
+   "function": "biz.consulting",
+   "industry_ids": [
+    "consulting",
+    "law",
+    "finance",
+    "healthcare",
+    "life_sciences"
+   ],
    "subcategory": "Data and economics behind lawsuits, antitrust cases and regulation",
    "status": "established",
    "summary": "You analyze data for big lawsuits and mergers, like calculating how much a price-fixing scheme cost buyers, so that a professor or expert can testify about it in court.",
@@ -1915,6 +1949,12 @@
    "id": "consult.life_sciences",
    "name": "Life sciences & pharma commercial consulting",
    "parent_field": "consult",
+   "function": "biz.consulting",
+   "industry_ids": [
+    "life_sciences",
+    "consulting",
+    "healthcare"
+   ],
    "subcategory": "Analytics and strategy for drug and medical-device companies",
    "status": "established",
    "summary": "You use data to help drug and medical-device companies decide things like how many patients a new medicine will reach, how many sales reps they need, and where to send them.",
@@ -2274,6 +2314,13 @@
    "id": "consult.health_provider",
    "name": "Healthcare provider consulting (hospitals and health systems)",
    "parent_field": "consult",
+   "function": "biz.consulting",
+   "industry_ids": [
+    "healthcare",
+    "consulting",
+    "education",
+    "government"
+   ],
    "subcategory": "Fixing finances and operations inside hospitals and health systems",
    "status": "established",
    "summary": "You work with hospitals to fix things like denied insurance claims, nurse staffing and patient wait times, so they lose less money and run more smoothly.",
@@ -2637,6 +2684,14 @@
    "id": "consult.sustainability",
    "name": "Sustainability & climate consulting",
    "parent_field": "consult",
+   "function": "biz.consulting",
+   "industry_ids": [
+    "consulting",
+    "environment",
+    "energy",
+    "consumer_goods",
+    "finance"
+   ],
    "subcategory": "Helping companies measure, cut and report their emissions and climate risks",
    "status": "established",
    "summary": "You help companies count their carbon emissions, set goals to cut them, and report on climate risks to regulators and investors.",

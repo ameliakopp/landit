@@ -5,12 +5,16 @@
  "family": "Media & entertainment",
  "is_new_family": false,
  "researched_at": "2026-12-06",
- "researcher_notes": "Split by department, because each one is a different daily job with its own ladder: production office (crew, vendors, budget), AD department (schedule and running the set), development (reading and shaping scripts), picture editorial, post-production supervision (schedules, vendors, deliverables), camera/grip/electric crew, and unscripted/documentary producing (casting, field producing, story producing). The app's 'Production Assistant' title is the entry job for two different ladders (office PA -> production management; set PA -> assistant directing), so those are separate profiles. 'Post-Production Intern' feeds both editorial and post supervision; they are split because assistant editors cut and manage media while post coordinators manage calendars, vendors and delivery specs. Commercial/branded production was folded into production management, camera and editorial (same jobs, different client) rather than made its own profile. Grip and electric were merged with camera because students enter them the same way and the work is the same kind of on-set technical crew. Virtual production (LED volume / Unreal Engine operators) is included as emerging, backed by postings and studio case studies, but pay and demand could not be sourced. Pay for most profiles comes from title-specific salary sites (HollyList, Payscale, Glassdoor, Salary.com) plus DGA rate cards; medians fall back to BLS SOC 27-2012, 27-4031 or 27-4032 (May 2024) where no specialty median was found. Most crew work is freelance, so annual pay depends on weeks worked.",
+ "researcher_notes": "Split by department, because each one is a different daily job with its own ladder: production office (crew, vendors, budget), AD department (schedule and running the set), development (reading and shaping scripts), picture editorial, post-production supervision (schedules, vendors, deliverables), camera/grip/electric crew, and unscripted/documentary producing (casting, field producing, story producing). The app's 'Production Assistant' title is the entry job for two different ladders (office PA -> production management; set PA -> assistant directing), so those are separate profiles. 'Post-Production Intern' feeds both editorial and post supervision; they are split because assistant editors cut and manage media while post coordinators manage calendars, vendors and delivery specs. Commercial/branded production was folded into production management, camera and editorial (same jobs, different client) rather than made its own profile. Grip and electric were merged with camera because students enter them the same way and the work is the same kind of on-set technical crew. Virtual production (LED volume / Unreal Engine operators) is included as emerging, backed by postings and studio case studies, but pay and demand could not be sourced. Pay for most profiles comes from title-specific salary sites (HollyList, Payscale, Glassdoor, Salary.com) plus DGA rate cards; medians fall back to BLS SOC 27-2012, 27-4031 or 27-4032 (May 2024) where no specialty median was found. Most crew work is freelance, so annual pay depends on weeks worked. | 2026-12 supplement: added film.animation_vfx. Adds one profile, film.animation_vfx, for 3D animators, compositors and other VFX artists who create shots in post-production. It is separate from visual.motion_design (2D motion graphics for ads and social, fast and multi-version), from film.virtual_production (real-time LED worlds run live on set) and from film.editorial (cutting footage, not making it). Animators and compositors share one profile because they enter the same way (demo reel, junior roles at VFX and animation studios), sit in the same shot pipeline and dailies, and share the same BLS SOC (27-1014); the specialty is captured in titles and in the separate animation_3d and vfx_compositing skills. Game-studio 3D art is covered by games.game_art (new games area). Pay uses the BLS 27-1014 May 2025 median plus Salary.com, ZipRecruiter and Payscale title pages; senior pay by level was not found. The 2025 Technicolor (MPC, The Mill, Mikros Animation) and Jellyfish Pictures shutdowns are recorded in outlook, so new-grad access is marked low.",
  "specializations": [
   {
    "id": "film.production_management",
    "name": "Production management and coordination",
    "parent_field": "film",
+   "function": "media.film",
+   "industry_ids": [
+    "media_ent"
+   ],
    "subcategory": "Production office (scripted film, TV and commercials)",
    "status": "established",
    "summary": "You run the business side of a shoot: hiring crew, booking locations, renting gear, tracking the budget and making sure everyone has the paperwork and schedule they need.",
@@ -390,6 +394,10 @@
    "id": "film.assistant_directing",
    "name": "Assistant directing (running the set)",
    "parent_field": "film",
+   "function": "media.film",
+   "industry_ids": [
+    "media_ent"
+   ],
    "subcategory": "AD department (scripted film and TV)",
    "status": "established",
    "summary": "You turn the script into a shooting schedule and then run the set: calling cast in, keeping the day on time and making sure everyone is safe.",
@@ -754,6 +762,10 @@
    "id": "film.development",
    "name": "Development (finding and shaping stories)",
    "parent_field": "film",
+   "function": "media.film",
+   "industry_ids": [
+    "media_ent"
+   ],
    "subcategory": "Creative development at studios, networks and production companies",
    "status": "established",
    "summary": "You read scripts and books, decide which stories are worth making, and give writers notes to make them better before anything is filmed.",
@@ -1123,6 +1135,10 @@
    "id": "film.editorial",
    "name": "Editing (picture editorial)",
    "parent_field": "film",
+   "function": "media.post",
+   "industry_ids": [
+    "media_ent"
+   ],
    "subcategory": "Post-production editorial",
    "status": "established",
    "summary": "You turn hours of raw footage into the finished episode or film, starting as an assistant editor who organizes the footage and prepares it for the editor.",
@@ -1484,6 +1500,11 @@
    "id": "film.post_supervision",
    "name": "Post-production supervision and coordination",
    "parent_field": "film",
+   "function": "media.post",
+   "industry_ids": [
+    "media_ent",
+    "tech"
+   ],
    "subcategory": "Post-production management",
    "status": "established",
    "summary": "You manage everything that happens to a show after filming, from the edit schedule to sound mixing and color, until the final file is delivered to the network or streamer.",
@@ -1825,6 +1846,10 @@
    "id": "film.camera_lighting",
    "name": "Camera and lighting crew",
    "parent_field": "film",
+   "function": "media.film",
+   "industry_ids": [
+    "media_ent"
+   ],
    "subcategory": "Camera, grip and electric departments",
    "status": "established",
    "summary": "You work hands-on with the cameras, lenses and lights that capture every shot, starting as an assistant who preps gear and keeps the picture in focus.",
@@ -2193,6 +2218,10 @@
    "id": "film.unscripted_producing",
    "name": "Unscripted and documentary producing",
    "parent_field": "film",
+   "function": "media.film",
+   "industry_ids": [
+    "media_ent"
+   ],
    "subcategory": "Reality TV, docuseries and documentary",
    "status": "established",
    "summary": "You find real people and real stories, film them in the field, and shape hours of footage into episodes for reality shows and documentaries.",
@@ -2554,6 +2583,10 @@
    "id": "film.virtual_production",
    "name": "Virtual production (LED volume)",
    "parent_field": "film",
+   "function": "media.film",
+   "industry_ids": [
+    "media_ent"
+   ],
    "subcategory": "Real-time and LED-stage production",
    "status": "emerging",
    "summary": "You run the giant LED screens and game-engine backgrounds that let shows film realistic worlds on a stage instead of on location.",
@@ -2857,6 +2890,451 @@
     }
    ],
    "researched_at": "2026-12-06"
+  },
+  {
+   "id": "film.animation_vfx",
+   "name": "3D animation and visual effects (VFX)",
+   "parent_field": "film",
+   "function": "design.motion",
+   "industry_ids": [
+    "media_ent",
+    "advertising",
+    "gaming"
+   ],
+   "subcategory": "VFX vendors and animation studios working on film, series and commercials (shot-based 3D and compositing work)",
+   "status": "established",
+   "summary": "You create the shots a camera could never film: you animate CG characters and creatures, or blend computer-made effects into real footage so nobody can tell they were added.",
+   "titles": {
+    "entry": [
+     "Roto/Paint Artist",
+     "Junior Compositor",
+     "Matchmove Artist",
+     "Junior Animator"
+    ],
+    "common": [
+     "Compositor",
+     "3D Animator",
+     "VFX Artist",
+     "FX Artist",
+     "Lighting Artist"
+    ],
+    "alternative": [
+     "Nuke Compositor",
+     "Character Animator",
+     "CG Generalist",
+     "Digital Artist",
+     "Layout Artist"
+    ]
+   },
+   "industries": [
+    "Feature film",
+    "Streaming and TV series",
+    "Commercials and advertising",
+    "Animated feature studios",
+    "Video game cinematics and animation"
+   ],
+   "employers": [
+    "Industrial Light & Magic",
+    "Framestore",
+    "Wētā FX",
+    "DNEG",
+    "Sony Pictures Imageworks",
+    "Pixar",
+    "DreamWorks Animation",
+    "Walt Disney Animation Studios"
+   ],
+   "seniority": [
+    {
+     "level": "entry",
+     "title": "Roto/Paint, Matchmove or Junior Compositor / Animator",
+     "years": "0-2"
+    },
+    {
+     "level": "mid",
+     "title": "Compositor / Animator / FX Artist",
+     "years": "2-6"
+    },
+    {
+     "level": "senior",
+     "title": "Senior or Lead Compositor / Animator",
+     "years": "6-10"
+    },
+    {
+     "level": "executive",
+     "title": "Compositing or Animation Supervisor, then VFX Supervisor",
+     "years": "10+"
+    }
+   ],
+   "progression": "Roto/paint or matchmove artist -> Junior compositor (or junior animator) -> Compositor / animator -> Senior -> Lead -> Comp, CG or animation supervisor -> VFX supervisor",
+   "related": [
+    "visual.motion_design",
+    "film.virtual_production",
+    "film.editorial",
+    "film.post_supervision",
+    "arch.visualization",
+    "games.game_art"
+   ],
+   "education": {
+    "typical": "BFA or bachelor's in animation, visual effects or computer graphics, or a specialized VFX/animation school; studios hire on a demo reel of finished shots, not the degree.",
+    "certifications": [],
+    "pathways": [
+     "A 1-2 minute demo reel of finished shots in one specialty",
+     "Roto/paint or matchmove job at a VFX vendor",
+     "Studio internship and apprentice programs",
+     "Student films and short-film collaborations"
+    ]
+   },
+   "new_grad_access": "low",
+   "work": {
+    "description": "VFX and animation artists build film and series shots that cameras could not capture. Animators pose and time CG characters and creatures in Maya key by key so a five-second shot feels alive and heavy; compositors in Nuke layer CG renders over the live-action plate, rotoscope actors, paint out wires and rigs, track camera motion and match lighting, grain and lens blur so the effect looks photographed. Other specialties feed them: matchmove artists rebuild the real camera in 3D, FX artists simulate fire, water and destruction in Houdini, and lighters light CG to match the set. Work is assigned shot by shot, reviewed every day by a supervisor in dailies, and revised until the client's VFX supervisor approves it. Unlike 2D motion design, the goal is usually photoreal or character performance inside a story, delivered through a large studio pipeline.",
+    "responsibilities": [
+     "Complete assigned shots to the supervisor's and client's notes",
+     "Animate characters or creatures, or composite CG into live-action plates",
+     "Match lighting, color, grain and lens of the original footage",
+     "Publish versions through the studio pipeline for daily review",
+     "Hit the bid (days allowed per shot) and delivery dates"
+    ],
+    "day_to_day": [
+     "Rotoscope an actor's hair frame by frame so a CG background can go behind them",
+     "Composite a CG spaceship into a live-action sky plate and match its grain and lens blur",
+     "Block out a creature's landing in Maya with key poses, then refine its weight and timing",
+     "Show a new version in dailies and get three notes from the comp supervisor",
+     "Paint out a stunt wire across 120 frames in Nuke",
+     "Fix a flicker in the render that only shows up on the cinema-size screen"
+    ],
+    "weekly": [
+     "Dailies reviews several times a week",
+     "Shot assignments and bid updates with production",
+     "Client review sessions near delivery"
+    ],
+    "projects": [
+     "A sequence of 40 shots for a streaming series",
+     "A hero creature's performance in a feature film",
+     "A car commercial with a CG car in real streets",
+     "Cleanup and beauty work across a whole show"
+    ],
+    "problems_solved": [
+     "CG that looks fake next to real footage",
+     "Animation that feels floaty or weightless",
+     "Rigs, wires and crew visible in shots",
+     "Notes that change late in the schedule"
+    ],
+    "stakeholders": [
+     "Comp, CG or animation supervisor",
+     "VFX producer and coordinators",
+     "Client-side VFX supervisor",
+     "Lighting, FX and matchmove artists",
+     "Editorial"
+    ],
+    "collaboration": "Each artist owns shots alone at their desk, but every version goes through dailies with a supervisor; compositors depend on lighting and FX renders, and animators on rigs and layout.",
+    "environment": "VFX or animation studio office or remote/hybrid on studio systems; teams of dozens to hundreds per show; project-based contracts are common.",
+    "tools": [
+     "Nuke",
+     "Maya",
+     "Houdini",
+     "Blender",
+     "Mocha Pro",
+     "3DEqualizer or SynthEyes (matchmove)",
+     "Autodesk Flow Production Tracking (ShotGrid)",
+     "Photoshop"
+    ],
+    "kpis": [
+     "Shots finaled vs bid days",
+     "Versions needed to approval",
+     "Delivery dates met",
+     "Seconds of animation per week (animators)"
+    ],
+    "strategic_vs_exec": "Almost all execution and craft; supervisors and VFX supervisors decide the look and approach.",
+    "entry_vs_senior": "Juniors do roto, paint and matchmove or simple shots; mid-level artists own full shots; seniors take hero shots and look development; supervisors run teams and talk to the client."
+   },
+   "skills": [
+    {
+     "id": "animation_3d",
+     "importance": 3,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Essential for animators: key poses, timing, weight and acting"
+    },
+    {
+     "id": "vfx_compositing",
+     "importance": 3,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Essential for compositors: roto, keying, paint, tracking and integration in Nuke"
+    },
+    {
+     "id": "visual_taste",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Seeing why a shot looks fake and fixing it"
+    },
+    {
+     "id": "attention_to_detail",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Frame-by-frame cleanup and matching grain and edges"
+    },
+    {
+     "id": "design_software",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Photoshop and Adobe tools for paint and reference"
+    },
+    {
+     "id": "storytelling",
+     "importance": 1,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Animators act a character's intent within the scene"
+    },
+    {
+     "id": "python",
+     "importance": 1,
+     "essential": false,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Pipeline scripting and Nuke/Maya tools for senior artists"
+    },
+    {
+     "id": "self_discipline",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Working steadily through repetitive frames to a deadline"
+    },
+    {
+     "id": "teamwork",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Taking daily notes and handing work between departments"
+    },
+    {
+     "id": "composure_under_pressure",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Late notes and delivery crunches"
+    }
+   ],
+   "differentiating_skills": [
+    "animation_3d",
+    "vfx_compositing",
+    "visual_taste"
+   ],
+   "motivations": {
+    "primary": [
+     "mastery",
+     "creativity",
+     "tangible"
+    ],
+    "secondary": [
+     "recognition",
+     "innovation"
+    ],
+    "why_rewarding": "Seeing your shot on a giant screen and knowing the audience never guessed it was made on a computer.",
+    "drawn_to": "Detail-obsessed artists who love films, 3D software and getting a single shot perfect.",
+    "not_for": "People who want stable jobs or creative control; it is project-to-project, deadline-driven work on someone else's vision."
+   },
+   "dims": {
+    "collab": 0,
+    "structure": -1,
+    "mode": -1,
+    "level": 2,
+    "pace": 1,
+    "variability": -1,
+    "audience": -2,
+    "autonomy": -1,
+    "breadth": -2,
+    "horizon": 0,
+    "stability": 1,
+    "competition": 0,
+    "schedule": -1,
+    "location": 0,
+    "physical": -2
+   },
+   "experience": {
+    "stressors": [
+     "Crunch before delivery",
+     "Layoffs when a show wraps",
+     "Studio closures"
+    ],
+    "frustrations": [
+     "Client changes after approval",
+     "Repetitive roto and paint early on"
+    ],
+    "burnout_risk": "high",
+    "hours": "45-50 typical; 55-60+ in the weeks before delivery",
+    "work_life": "Steady between deliveries, intense near them; contracts can leave gaps between shows.",
+    "loves": [
+     "Craft and visible results",
+     "Working on famous films and shows"
+    ],
+    "dislikes": [
+     "Job insecurity",
+     "Long overtime"
+    ]
+   },
+   "pay": {
+    "region": "US",
+    "currency": "USD",
+    "entry": {
+     "low": 47778,
+     "high": 56992
+    },
+    "mid": {
+     "low": 67482,
+     "high": 87926
+    },
+    "senior": {
+     "low": null,
+     "high": null
+    },
+    "median": 102030,
+    "median_basis": "BLS OOH May 2025 median for SOC 27-1014 Special effects artists and animators ($102,030); this SOC matches the role closely but also includes game and motion animators, and covers all experience levels, so it sits above the junior salary-site figures.",
+    "confidence": "sourced",
+    "source_ids": [
+     "x1",
+     "x2",
+     "x3",
+     "x4",
+     "x5",
+     "x6",
+     "x7",
+     "x8"
+    ],
+    "structure": "Salary or hourly contracts per show; overtime near delivery; Animation Guild union scale at many animation studios",
+    "variability": "high",
+    "factors": [
+     "Specialty (animation, comp, FX)",
+     "Studio and project",
+     "Union animation studio vs non-union VFX vendor",
+     "Los Angeles vs elsewhere",
+     "Weeks worked per year"
+    ],
+    "geography": "Concentrated in Los Angeles and the Bay Area, with some studios in New York and Atlanta; much entry roto and paint work is sent to studios outside the US.",
+    "notes": "Hourly figures converted at 2080 hours. Entry: ZipRecruiter entry-level compositing artist $22.97/hour (May 2026) = $47,778 to entry-level Nuke compositing $27.40/hour = $56,992. Mid: Salary.com VFX compositor average ($67,482, March 2025) to Salary.com mid-level 3D animator median ($87,926, April 2025). Senior pay not found by level; ZipRecruiter puts Nuke compositor pay at $50,000-$120,000 depending on experience. Other figures: Payscale VFX artist with Nuke $75,000 (2026); ZipRecruiter Nuke VFX average $54,605 (September 2026)."
+   },
+   "outlook": {
+    "demand": "mixed",
+    "projection": {
+     "pct": 0,
+     "period": "2025-2035",
+     "basis": "BLS OOH, SOC 27-1014 Special effects artists and animators: little or no change in employment (51,900 jobs in 2025), about 4,200 openings a year. Replaces the earlier 2024-2034 figure of +2%.",
+     "source_id": "x1"
+    },
+    "trends": [
+     "Technicolor Group, owner of MPC, The Mill and Mikros Animation, began shutting down in February 2025; reports put about 10,000 workers affected worldwide",
+     "Jellyfish Pictures also closed in 2025; analysts describe a long-running squeeze on VFX studio economics",
+     "Some laid-off artists formed new studios (about 100 former Mill U.S. staff launched Arc Creative with Dream Machine FX)",
+     "The Animation Guild (Local 839) ratified a 2024-2027 contract covering many US animation studios"
+    ],
+    "emerging": [
+     "Real-time and virtual production VFX",
+     "Machine-learning tools for roto and cleanup"
+    ],
+    "ai_exposure": "high",
+    "ai_notes": "Roto, paint-out and cleanup, the usual entry jobs, are the tasks AI tools automate first; hero animation and final integration still need artists. Axios called VFX one of the industries most vulnerable to AI.",
+    "stability": "Low: project-based work, studio closures in 2025 and global competition for shots.",
+    "advancement": "Senior artist, lead, supervisor, then VFX or animation supervisor; some move into games or real-time production.",
+    "future_specializations": [
+     "Real-time VFX for virtual production and games",
+     "ML-assisted compositing"
+    ]
+   },
+   "confidence": 0.6,
+   "missing": [
+    "pay.senior"
+   ],
+   "claims": [
+    {
+     "text": "BLS: special effects artists and animators earned a May 2025 median of $102,030; employment is projected to show little or no change 2025-2035, with about 4,200 openings a year",
+     "kind": "verified",
+     "source_id": "x1"
+    },
+    {
+     "text": "Salary.com: mid-level 3D animator 50th percentile $87,926 as of April 2025",
+     "kind": "verified",
+     "source_id": "x2"
+    },
+    {
+     "text": "Salary.com: VFX compositor average $67,482 as of March 2025",
+     "kind": "verified",
+     "source_id": "x3"
+    },
+    {
+     "text": "ZipRecruiter: most entry-level Nuke compositing pay falls around $26.44-$27.40 per hour",
+     "kind": "verified",
+     "source_id": "x4"
+    },
+    {
+     "text": "ZipRecruiter: entry-level compositing artist average $22.97 per hour as of May 2026",
+     "kind": "verified",
+     "source_id": "x5"
+    },
+    {
+     "text": "ZipRecruiter: Nuke compositor pay ranges from about $50,000 to $120,000 depending on experience",
+     "kind": "verified",
+     "source_id": "x8"
+    },
+    {
+     "text": "Framestore advertised Nuke compositor roles in 2025",
+     "kind": "verified",
+     "source_id": "x9"
+    },
+    {
+     "text": "Technicolor Group began shutting down operations in February 2025",
+     "kind": "verified",
+     "source_id": "x11"
+    },
+    {
+     "text": "Technicolor, MPC and The Mill faced a full shutdown in early 2025",
+     "kind": "verified",
+     "source_id": "x10"
+    },
+    {
+     "text": "Technicolor's shutdown affected about 10,000 workers worldwide",
+     "kind": "verified",
+     "source_id": "x12"
+    },
+    {
+     "text": "Technicolor and Jellyfish Pictures shut down within weeks of each other in 2025",
+     "kind": "verified",
+     "source_id": "x13"
+    },
+    {
+     "text": "About 100 former Mill U.S. employees joined Dream Machine FX to launch Arc Creative",
+     "kind": "verified",
+     "source_id": "x14"
+    },
+    {
+     "text": "Axios: the Technicolor shutdown threatens to disrupt a VFX industry already among the most vulnerable to AI",
+     "kind": "verified",
+     "source_id": "x15"
+    },
+    {
+     "text": "Animation Guild Local 839 members work under a 2024-2027 master agreement with scheduled wage increases",
+     "kind": "common_pattern",
+     "source_id": "x16"
+    },
+    {
+     "text": "Entry-level VFX work is mostly roto, paint and matchmove, reviewed in dailies",
+     "kind": "common_pattern"
+    }
+   ],
+   "researched_at": "2026-12-06"
   }
  ],
  "clusters": [
@@ -3059,6 +3537,94 @@
     {
      "id": "film.virtual_production",
      "pattern": "Picks LED wall and engine problems"
+    }
+   ]
+  },
+  {
+   "id": "film.cx1",
+   "name": "Making images that were never filmed",
+   "members": [
+    "film.animation_vfx",
+    "visual.motion_design",
+    "film.virtual_production",
+    "arch.visualization"
+   ],
+   "common": "All use 3D or animation software to create moving images, so students who like animation often cannot tell them apart.",
+   "differences": [
+    {
+     "id": "film.animation_vfx",
+     "distinct": "Builds photoreal effects or character performances for film and series shots, one shot at a time through a studio pipeline",
+     "responsibilities": "Animating, compositing, roto and FX on assigned shots",
+     "skills": [
+      "animation_3d",
+      "vfx_compositing",
+      "visual_taste"
+     ],
+     "motivations": [
+      "mastery",
+      "creativity"
+     ],
+     "preferences": "Deep specialist (breadth -2), long review cycles, project-based"
+    },
+    {
+     "id": "visual.motion_design",
+     "distinct": "Animates 2D graphics, logos and type for ads and social videos, fast and in many versions",
+     "responsibilities": "Short animated ads, logo stings, explainers",
+     "skills": [
+      "motion_graphics",
+      "visual_design"
+     ],
+     "motivations": [
+      "variety"
+     ],
+     "preferences": "Faster turnaround, more generalist, more in-house and freelance options"
+    },
+    {
+     "id": "film.virtual_production",
+     "distinct": "Runs real-time game-engine worlds on LED walls live on set",
+     "responsibilities": "Unreal scenes, camera tracking, live changes",
+     "skills": [
+      "realtime_engines",
+      "diagnostics"
+     ],
+     "motivations": [
+      "innovation"
+     ],
+     "preferences": "On set, live, more hands-on"
+    },
+    {
+     "id": "arch.visualization",
+     "distinct": "Renders buildings and interiors before they are built, for architects and developers",
+     "responsibilities": "Stills, animations and walkthroughs of planned buildings",
+     "skills": [
+      "architectural_rendering"
+     ],
+     "motivations": [
+      "tangible"
+     ],
+     "preferences": "Steadier client work in architecture and real estate"
+    }
+   ],
+   "question_ids": [
+    "film.qx1",
+    "film.qx2"
+   ],
+   "fit_patterns": [
+    {
+     "id": "film.animation_vfx",
+     "pattern": "Picks frame-by-frame creature animation or compositing and accepts daily critique"
+    },
+    {
+     "id": "visual.motion_design",
+     "pattern": "Picks fast social ads and logo animation"
+    },
+    {
+     "id": "film.virtual_production",
+     "pattern": "Picks live LED-stage work"
+    },
+    {
+     "id": "arch.visualization",
+     "pattern": "Picks building walkthroughs"
     }
    ]
   }
@@ -3552,6 +4118,167 @@
     "level"
    ],
    "why": "Separates schedule, money, story and tech approaches to the same constraint."
+  },
+  {
+   "id": "film.qx1",
+   "stage": "refine",
+   "prompt": "A film needs a dragon to land in a castle courtyard that was shot on location. Which job on that shot do you want?",
+   "choices": [
+    {
+     "id": "a",
+     "label": "Animate the dragon's landing frame by frame, or blend it into the footage so its shadow and dust match",
+     "effects": {
+      "film.animation_vfx": 3,
+      "film.camera_lighting": -1
+     },
+     "dims": {
+      "physical": -2,
+      "breadth": -2
+     },
+     "motivations": [
+      "mastery"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "Pick the takes and cut the scene so the dragon reveal lands",
+     "effects": {
+      "film.editorial": 3,
+      "film.animation_vfx": -1
+     },
+     "motivations": [
+      "creativity"
+     ]
+    },
+    {
+     "id": "c",
+     "label": "Track 120 VFX shots across two vendors and make sure every one is delivered on time",
+     "effects": {
+      "film.post_supervision": 3,
+      "film.animation_vfx": -1
+     },
+     "dims": {
+      "breadth": 2
+     },
+     "motivations": [
+      "achievement"
+     ]
+    },
+    {
+     "id": "d",
+     "label": "Put the castle on an LED wall so actors can see the dragon's world live on set",
+     "effects": {
+      "film.virtual_production": 3,
+      "film.animation_vfx": 1
+     },
+     "dims": {
+      "audience": 1
+     },
+     "motivations": [
+      "innovation"
+     ]
+    },
+    {
+     "id": "e",
+     "label": "Light and shoot the empty courtyard on location so the dragon can be added later",
+     "effects": {
+      "film.camera_lighting": 3
+     },
+     "dims": {
+      "physical": 2
+     },
+     "motivations": [
+      "adventure"
+     ]
+    }
+   ],
+   "differentiates": [
+    "film.animation_vfx",
+    "film.editorial",
+    "film.post_supervision",
+    "film.virtual_production",
+    "film.camera_lighting"
+   ],
+   "dimensions": [
+    "physical",
+    "breadth",
+    "audience"
+   ],
+   "follow_up": {
+    "a": [
+     "film.qx2"
+    ]
+   },
+   "why": "Separates building the effect itself from cutting it, managing it, staging it live or shooting the plate."
+  },
+  {
+   "id": "film.qx2",
+   "stage": "refine",
+   "prompt": "Which six-week animation job would you rather have?",
+   "choices": [
+    {
+     "id": "a",
+     "label": "Eight seconds of a CG creature acting in a feature film, reviewed frame by frame in dailies",
+     "effects": {
+      "film.animation_vfx": 3,
+      "visual.motion_design": -1
+     },
+     "dims": {
+      "pace": -1,
+      "breadth": -2
+     },
+     "motivations": [
+      "mastery"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "A 15-second animated logo and text ad for TikTok, delivered in five sizes",
+     "effects": {
+      "visual.motion_design": 3,
+      "film.animation_vfx": -1
+     },
+     "dims": {
+      "pace": 2
+     },
+     "motivations": [
+      "variety"
+     ]
+    },
+    {
+     "id": "c",
+     "label": "A walkthrough animation of a planned apartment tower for the developer's sales team",
+     "effects": {
+      "arch.visualization": 3,
+      "film.animation_vfx": -1
+     },
+     "motivations": [
+      "tangible"
+     ]
+    },
+    {
+     "id": "d",
+     "label": "A 3D world that plays live on an LED stage during the shoot",
+     "effects": {
+      "film.virtual_production": 3,
+      "film.animation_vfx": 1
+     },
+     "motivations": [
+      "innovation"
+     ]
+    }
+   ],
+   "differentiates": [
+    "film.animation_vfx",
+    "visual.motion_design",
+    "arch.visualization",
+    "film.virtual_production"
+   ],
+   "dimensions": [
+    "pace",
+    "breadth"
+   ],
+   "why": "Separates shot-based film animation and VFX from 2D motion graphics, architectural visualization and real-time LED work."
   }
  ],
  "new_skills": [
@@ -3578,6 +4305,18 @@
    "name": "Real-time 3D engines",
    "category": "technical",
    "definition": "Building, optimizing and running 3D scenes live in a game engine such as Unreal Engine, including camera tracking and playback on LED walls"
+  },
+  {
+   "id": "animation_3d",
+   "name": "3D character and creature animation",
+   "category": "creative",
+   "definition": "Posing and timing rigged 3D characters, creatures and vehicles key by key (or cleaning up motion capture) in Maya or Blender so they move with believable weight, mechanics and acting, using the graph editor and frame-by-frame review"
+  },
+  {
+   "id": "vfx_compositing",
+   "name": "VFX compositing",
+   "category": "technical",
+   "definition": "Combining CG renders and elements with live-action footage in Nuke or similar: rotoscoping, keying green screens, paint-out of rigs and wires, camera tracking, and matching light, color, grain and lens effects so the shot looks photographed"
   }
  ],
  "sources": [
@@ -3910,6 +4649,166 @@
    "published": "2025",
    "scope": "US",
    "type": "publication"
+  },
+  {
+   "id": "x1",
+   "title": "Special Effects Artists and Animators (Occupational Outlook Handbook)",
+   "publisher": "U.S. Bureau of Labor Statistics",
+   "url": "https://www.bls.gov/ooh/arts-and-design/multimedia-artists-and-animators.htm",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "government"
+  },
+  {
+   "id": "x2",
+   "title": "3D Animator - Mid Level Salary",
+   "publisher": "Salary.com",
+   "url": "https://www.salary.com/research/salary/offering/3d-animator-mid-level-salary",
+   "accessed": "2026-12-06",
+   "published": "2025-04",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "x3",
+   "title": "VFX Compositor salary",
+   "publisher": "Salary.com",
+   "url": "https://www.salary.com/research/salary/hiring/vfx-compositor-salary",
+   "accessed": "2026-12-06",
+   "published": "2025-03",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "x4",
+   "title": "Entry Level Nuke Compositing jobs and pay",
+   "publisher": "ZipRecruiter",
+   "url": "https://www.ziprecruiter.com/Jobs/Entry-Level-Nuke-Compositing",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "x5",
+   "title": "Entry Level Compositing Artist jobs and pay",
+   "publisher": "ZipRecruiter",
+   "url": "https://www.ziprecruiter.com/Jobs/Entry-Level-Compositing-Artist",
+   "accessed": "2026-12-06",
+   "published": "2026-05",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "x6",
+   "title": "Nuke VFX jobs and pay",
+   "publisher": "ZipRecruiter",
+   "url": "https://www.ziprecruiter.com/Jobs/Nuke-Vfx",
+   "accessed": "2026-12-06",
+   "published": "2026-09",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "x7",
+   "title": "Average VFX Artist with Nuke Skills Salary",
+   "publisher": "Payscale",
+   "url": "https://www.payscale.com/research/US/Job=VFX_Artist/Salary/bc0c3b9f/Nuke",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "x8",
+   "title": "Nuke Compositor jobs and pay",
+   "publisher": "ZipRecruiter",
+   "url": "https://www.ziprecruiter.com/Jobs/Nuke-Compositor/2",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "x9",
+   "title": "Nuke Compositor (Framestore job posting)",
+   "publisher": "career.com",
+   "url": "https://career.com/job/framestore/nuke-compositor/j202504141717574853164",
+   "accessed": "2026-12-06",
+   "published": "2025-04",
+   "scope": "US",
+   "type": "employer_posting"
+  },
+  {
+   "id": "x10",
+   "title": "Technicolor, MPC, The Mill facing full shutdown",
+   "publisher": "Animation World Network",
+   "url": "https://awn.com/news/technicolor-mpc-mill-facing-full-shutdown",
+   "accessed": "2026-12-06",
+   "published": "2025-02",
+   "scope": "US",
+   "type": "publication"
+  },
+  {
+   "id": "x11",
+   "title": "Technicolor Group begins to shut down operations",
+   "publisher": "CG Channel",
+   "url": "https://www.cgchannel.com/2025/02/technicolor-group-begins-to-shut-down-operations/",
+   "accessed": "2026-12-06",
+   "published": "2025-02",
+   "scope": "US",
+   "type": "publication"
+  },
+  {
+   "id": "x12",
+   "title": "Cinema giant Technicolor's abrupt shutdown affects 10,000 workers worldwide",
+   "publisher": "PetaPixel",
+   "url": "https://petapixel.com/2025/03/03/cinema-giant-technicolors-abrupt-shutdown-affects-10000-workers-worldwide/",
+   "accessed": "2026-12-06",
+   "published": "2025-03",
+   "scope": "US",
+   "type": "publication"
+  },
+  {
+   "id": "x13",
+   "title": "The end of Technicolor and Jellyfish is implosion of long-suffering visual effects industry (analysis)",
+   "publisher": "TheWrap",
+   "url": "https://www.thewrap.com/technicolor-jellyfish-pictures-closure-analysis",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "US",
+   "type": "publication"
+  },
+  {
+   "id": "x14",
+   "title": "As Technicolor flounders, VFX artists at The Mill U.S. start a new chapter with Dream Machine FX",
+   "publisher": "Variety",
+   "url": "https://variety.com/2025/film/news/technicolor-vfx-mill-dream-machine-arc-creative-1236319058",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "US",
+   "type": "publication"
+  },
+  {
+   "id": "x15",
+   "title": "Technicolor shutdown: The Mill, MPC",
+   "publisher": "Axios",
+   "url": "https://www.axios.com/pro/media-deals/2025/02/25/technicolor-shutdown-the-mill-mpc",
+   "accessed": "2026-12-06",
+   "published": "2025-02",
+   "scope": "US",
+   "type": "publication"
+  },
+  {
+   "id": "x16",
+   "title": "The Animation Guild Local 839: increases and changes",
+   "publisher": "GreenSlate",
+   "url": "https://greenslate.com/blog/the-animation-guild-local-839-increases-and-changes",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "US",
+   "type": "industry_research"
   }
  ]
 }

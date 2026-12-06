@@ -2,15 +2,22 @@
  "schema": 1,
  "field_id": "ai",
  "field_title": "AI & machine learning",
- "family": "Technology & engineering",
+ "family": "Data & AI",
  "is_new_family": false,
  "researched_at": "2026-12-06",
- "researcher_notes": "Split by what you are judged on and what you touch daily. ML engineering (train and ship your own predictive models; Applied Scientist folded in as an alternative title because the day-to-day overlaps), AI engineering (build products on existing LLMs; marked emerging because the title became common only after 2023, though LinkedIn ranked it No. 1 on its 2025 Jobs on the Rise list), AI research science (new methods, papers, PhD-heavy; research engineer kept inside it as the entry title), ML infrastructure/MLOps (training and serving platforms, on-call; separated from swe.devops_sre because it centers on GPUs, model serving and ML pipelines), computer vision and robotics perception (sensor data, real-time on hardware, on-site testing; NLP is not split out because LLM work now lives in AI engineering and research), and AI evaluation/red teaming/safety (emerging; merges red teamer, model evaluator and AI trainer titles because the core task, judging and breaking model outputs, is the same). Data science stays in the data field (data.data_science) and AI product management in pm.ai_product; both appear in clusters. Pay: BLS has a matching SOC only for research scientists (15-1221); other profiles rely on dated salary-site figures, with SOC 15-1252 software developers given as the closest BLS reference. No BLS projection matches the engineering profiles, so those projections are null.",
+ "researcher_notes": "Split by what you are judged on and what you touch daily. ML engineering (train and ship your own predictive models; Applied Scientist folded in as an alternative title because the day-to-day overlaps), AI engineering (build products on existing LLMs; marked emerging because the title became common only after 2023, though LinkedIn ranked it No. 1 on its 2025 Jobs on the Rise list), AI research science (new methods, papers, PhD-heavy; research engineer kept inside it as the entry title), ML infrastructure/MLOps (training and serving platforms, on-call; separated from swe.devops_sre because it centers on GPUs, model serving and ML pipelines), computer vision and robotics perception (sensor data, real-time on hardware, on-site testing; NLP is not split out because LLM work now lives in AI engineering and research), and AI evaluation/red teaming/safety (emerging; merges red teamer, model evaluator and AI trainer titles because the core task, judging and breaking model outputs, is the same). Data science stays in the data field (data.data_science) and AI product management in pm.ai_product; both appear in clusters. Pay: BLS has a matching SOC only for research scientists (15-1221); other profiles rely on dated salary-site figures, with SOC 15-1252 software developers given as the closest BLS reference. No BLS projection matches the engineering profiles, so those projections are null. | 2026-12 supplement: added ai.ai_training_data. Adds one profile, ai.ai_training_data: the people who make the human-written data AI models learn from (demonstration answers, preference rankings for RLHF, labels) plus the quality and operations leads at data vendors and the 'human data' managers at labs who run that work. Kept separate from ai.evals_safety because the output and the decision are different: evals/red teaming produces tests and failure reports that decide whether a model ships; training-data work produces the examples the model is trained on, at volume, against a written guideline, and its senior track is operations (vendors, contributor pools, quality audits) rather than safety research. Overlap to fix at merge: ai.evals_safety currently lists 'AI Trainer / Data Specialist' as an entry title and Outlier/DataAnnotation as employers; those titles fit this profile better, and the owner may want to drop 'AI Trainer' from evals_safety. Marked emerging: the large paid market for RLHF and expert-written data grew mainly after 2022 and its titles are not standardized. Honest about the gig nature: most entry work is remote hourly contract work with no guaranteed hours; Scale AI cut about 14% of full-time staff in July 2025 and has cut contractor teams as it shifts toward specialized (expert) training data. Search results also reported lawsuits by contractors against several data-training firms alleging misclassification and underpayment; no source detail on those was gathered, so it is not stated as fact. Pay: no BLS SOC covers this work, so pay is 'estimated' from a vendor's hourly tiers (converted at 2,080 hours, which overstates most contractors' income) and individual full-time postings at Scale AI and Anthropic. Budget: 4 of 12 searches went to this profile. Dims, motivations and experience are informed judgments.",
  "specializations": [
   {
    "id": "ai.ml_engineering",
    "name": "Machine learning engineering",
    "parent_field": "ai",
+   "function": "data.ml",
+   "industry_ids": [
+    "tech",
+    "media_ent",
+    "retail",
+    "finance"
+   ],
    "subcategory": "Building, training and shipping predictive models inside products",
    "status": "established",
    "summary": "You build the models that decide what an app shows or flags (the next video in a feed, whether a payment looks like fraud, which search result goes first) and you keep them working after launch.",
@@ -409,6 +416,14 @@
    "id": "ai.ai_engineering",
    "name": "AI engineering (building apps on large language models)",
    "parent_field": "ai",
+   "function": "data.ml",
+   "industry_ids": [
+    "tech",
+    "consulting",
+    "finance",
+    "insurance",
+    "healthcare"
+   ],
    "subcategory": "Generative AI products: chatbots, copilots, agents and retrieval",
    "status": "emerging",
    "summary": "You build products on top of existing AI models like GPT, Claude or Llama (a support chatbot that answers from the company's help docs, an assistant that fills out forms) and make them reliable, fast and cheap enough for real users.",
@@ -784,6 +799,14 @@
    "id": "ai.research_science",
    "name": "AI research science",
    "parent_field": "ai",
+   "function": "data.ai_research",
+   "industry_ids": [
+    "tech",
+    "education",
+    "research",
+    "life_sciences",
+    "finance"
+   ],
    "subcategory": "Inventing and testing new machine learning methods",
    "status": "established",
    "summary": "You try to make AI models fundamentally better (smarter, more efficient, more reliable) by coming up with new ideas, running careful experiments, and writing up what you found, often as research papers.",
@@ -1152,6 +1175,12 @@
    "id": "ai.ml_infrastructure",
    "name": "ML infrastructure and MLOps",
    "parent_field": "ai",
+   "function": "data.ml",
+   "industry_ids": [
+    "tech",
+    "finance",
+    "mobility"
+   ],
    "subcategory": "Platforms for training, deploying and monitoring models",
    "status": "established",
    "summary": "You build the plumbing that lets other engineers train and run AI models: GPU clusters, training pipelines, model serving systems and monitoring, so models train faster, cost less and do not crash.",
@@ -1515,6 +1544,14 @@
    "id": "ai.computer_vision",
    "name": "Computer vision and robotics perception",
    "parent_field": "ai",
+   "function": "data.ml",
+   "industry_ids": [
+    "mobility",
+    "manufacturing",
+    "transport",
+    "defense",
+    "tech"
+   ],
    "subcategory": "AI that sees: cameras, lidar and sensors on robots, cars and devices",
    "status": "established",
    "summary": "You teach machines to understand images and sensor data, like helping a self-driving car spot pedestrians, a warehouse robot find boxes, or a phone camera recognize faces, often running on real hardware in the real world.",
@@ -1876,6 +1913,11 @@
    "id": "ai.evals_safety",
    "name": "AI evaluation, red teaming and safety",
    "parent_field": "ai",
+   "function": "data.ai_research",
+   "industry_ids": [
+    "tech",
+    "consulting"
+   ],
    "subcategory": "Testing what AI models get wrong before users find out",
    "status": "emerging",
    "summary": "You try to break AI models on purpose (trick them into harmful answers, find where they make things up) and build the tests that decide whether a model is safe and good enough to release.",
@@ -1883,7 +1925,6 @@
     "entry": [
      "AI Red Teamer",
      "AI Evaluation Specialist",
-     "AI Trainer / Data Specialist",
      "Trust and Safety Analyst (AI)"
     ],
     "common": [
@@ -1907,9 +1948,7 @@
     "Consulting and audit"
    ],
    "employers": [
-    "10a Labs",
-    "Outlier (Scale AI)",
-    "DataAnnotation"
+    "10a Labs"
    ],
    "seniority": [
     {
@@ -2246,6 +2285,440 @@
     }
    ],
    "researched_at": "2026-12-06"
+  },
+  {
+   "id": "ai.ai_training_data",
+   "name": "AI training data and human feedback (RLHF)",
+   "parent_field": "ai",
+   "function": "data.ai_data",
+   "industry_ids": [
+    "tech",
+    "consulting",
+    "personal_services"
+   ],
+   "subcategory": "Making the human-written data that teaches AI models",
+   "status": "emerging",
+   "summary": "You create the examples AI chatbots learn from, like writing a perfect answer to a hard math question or ranking which of two replies is better, usually as paid remote contract work, and with experience you can run the quality checks and teams behind that data.",
+   "titles": {
+    "entry": [
+     "AI Trainer",
+     "Data Annotator",
+     "AI Tutor",
+     "RLHF Contributor (contract)"
+    ],
+    "common": [
+     "AI Trainer",
+     "Data Annotation Specialist",
+     "Quality Operations Lead",
+     "Data Operations Manager, Human Data"
+    ],
+    "alternative": [
+     "Expert AI Trainer (coding, math, medicine, law)",
+     "Data Labeler",
+     "Generative AI Data Specialist",
+     "Annotation Project Manager",
+     "Data Program Manager, Human Data",
+     "Response Writer"
+    ]
+   },
+   "industries": [
+    "AI data and labeling vendors",
+    "AI labs",
+    "Big tech AI teams",
+    "Freelance and staffing platforms",
+    "Self-driving cars and robotics (image and sensor labeling)"
+   ],
+   "employers": [
+    "Scale AI (Outlier)",
+    "Surge AI",
+    "Turing",
+    "Mercor",
+    "DataAnnotation",
+    "Labelbox",
+    "Anthropic",
+    "OpenAI"
+   ],
+   "seniority": [
+    {
+     "level": "entry",
+     "title": "AI Trainer / Data Annotator (contract)",
+     "years": "0-2"
+    },
+    {
+     "level": "mid",
+     "title": "Reviewer / Expert AI Trainer / Annotation Project Manager",
+     "years": "1-4"
+    },
+    {
+     "level": "senior",
+     "title": "Quality Operations Lead / Human Data Program Manager",
+     "years": "4-8"
+    },
+    {
+     "level": "executive",
+     "title": "Head of Human Data / Data Operations",
+     "years": "8+"
+    }
+   ],
+   "progression": "Contract AI trainer or annotator -> reviewer who audits other contributors -> project or quality operations lead at a data vendor -> human data program or operations manager at an AI lab; domain experts can instead stay hourly at much higher expert rates; some move sideways into evaluation and red teaming (ai.evals_safety) or AI product roles",
+   "related": [
+    "ai.evals_safety",
+    "ai.research_science",
+    "pm.ai_product",
+    "ops.project_coordination"
+   ],
+   "education": {
+    "typical": "Bachelor's in any field for generalist work; a degree or advanced degree in a domain (computer science, math, physics, biology, medicine, law, finance) unlocks expert-rate projects; second-language fluency opens multilingual projects. Lead and lab roles want operations or program-management experience.",
+    "certifications": [],
+    "pathways": [
+     "Pass the skills tests on contract platforms (Outlier, DataAnnotation, Mercor, Turing) and take part-time tasks during college",
+     "Coding or STEM majors taking coding and math projects",
+     "Move from contributor to reviewer to project or quality lead at a vendor",
+     "Operations or program-management experience into a lab's human data team"
+    ]
+   },
+   "new_grad_access": "high",
+   "work": {
+    "description": "AI models like chatbots learn good behavior partly from data that people make by hand. AI trainers write prompts and ideal answers (for example, a step-by-step solution to a calculus problem), compare two model replies and rank which is better and why (the preference data used in reinforcement learning from human feedback, RLHF), label text, images or code, and fix flawed answers, all following a long written guideline, with reviewers checking their work. Most of this is hourly, remote contract work through vendors such as Scale AI's Outlier, Surge AI, Turing or Mercor; pay is set per project and work can appear or disappear from week to week. Full-time jobs sit one level up: quality and operations leads at vendors write guidelines, audit samples, track accuracy and throughput and manage contributor pools, while human data managers at labs like Anthropic and OpenAI decide what data to buy and manage the vendors and trainers. Unlike evaluation and red teaming, the goal is not to decide whether a model ships but to produce the data it learns from.",
+    "responsibilities": [
+     "Write prompts and ideal demonstration answers to a project guideline",
+     "Rank pairs of model answers and justify the ranking (preference data for RLHF)",
+     "Label, tag or correct text, image, audio or code data",
+     "Review and audit other contributors' tasks and flag gaps in the guideline",
+     "As a lead: write guidelines, run calibration, track quality and throughput, and manage contributor pools or vendors"
+    ],
+    "day_to_day": [
+     "Write a tricky chemistry question the model gets wrong, then write the full correct solution it should have given",
+     "Compare two chatbot answers to the same coding question, run both snippets, and rate which is better on correctness and clarity with a two-sentence justification",
+     "Rewrite a model answer that cited a made-up statistic so it follows the project's long accuracy and style guideline",
+     "As a reviewer, re-grade 30 of another trainer's tasks and send feedback where they misread the rubric",
+     "As a quality lead, pull this week's audit scores, see that one task type has high disagreement between annotators, and rewrite that section of the guideline",
+     "Check the platform for available tasks; when a project is paused there is no work, and no pay, until a new one opens"
+    ],
+    "weekly": [
+     "Qualification or onboarding test when a new project opens",
+     "Calibration session or reviewer office hours on common mistakes",
+     "For leads: quality and throughput report to the client lab and a call to agree on guideline changes"
+    ],
+    "projects": [
+     "A dataset of thousands of expert-written math or science problems with worked solutions",
+     "Preference rankings for a new coding model",
+     "A multilingual project writing and checking answers in another language",
+     "Setting up a new vendor and quality pipeline for a lab's safety training data"
+    ],
+    "problems_solved": [
+     "What should a good answer look like, written down so a model can learn it?",
+     "Which of two plausible answers is actually better, and why?",
+     "Is the data we are paying for accurate and consistent enough to train on?"
+    ],
+    "stakeholders": [
+     "Reviewers and project leads at the vendor",
+     "AI lab researchers who define what data they need",
+     "Other contributors (mostly through project chat channels)",
+     "Vendor operations and client-management teams"
+    ],
+    "collaboration": "Contributors mostly work alone on a platform and interact through reviewer feedback and project chat channels; leads coordinate between lab researchers, vendor operations and large pools of contributors.",
+    "environment": "Almost entirely remote. Contract work is hourly and on your own schedule but depends on project availability, with no benefits; full-time lead and lab roles are salaried and often posted for San Francisco, New York or Seattle.",
+    "tools": [
+     "Vendor task platforms (Outlier, Surge AI, DataAnnotation, Labelbox)",
+     "Model chat interfaces",
+     "Written project guidelines and rubrics",
+     "Code editors and sandboxes for coding tasks",
+     "Spreadsheets and SQL (leads)",
+     "Slack or Discord project channels"
+    ],
+    "kpis": [
+     "Task quality score from reviewer audits",
+     "Tasks completed per hour",
+     "Agreement with other annotators",
+     "Rejected tasks and guideline violations",
+     "For leads: dataset accuracy, on-time delivery and cost per task"
+    ],
+    "strategic_vs_exec": "Contributor work is almost pure execution against a guideline. Leads and lab human data managers decide what data to collect, from whom, and at what quality bar.",
+    "entry_vs_senior": "Juniors complete tasks and are paid by the hour or task. Seniors audit others, write guidelines, manage contributor pools and vendor budgets, and agree data plans with researchers."
+   },
+   "skills": [
+    {
+     "id": "data_annotation",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Labels, ranks and writes training examples exactly to the project guideline"
+    },
+    {
+     "id": "writing",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Writes clear, correct ideal answers and short justifications for every ranking"
+    },
+    {
+     "id": "attention_to_detail",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Catches subtle factual, code or formatting errors that reviewers will fail a task for"
+    },
+    {
+     "id": "critical_thinking",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Decides which of two plausible answers is actually better"
+    },
+    {
+     "id": "prompting_ai_tools",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Writes prompts that expose what the model cannot yet do, so the data teaches something new"
+    },
+    {
+     "id": "self_discipline",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Keeps steady, careful output with no manager and an hourly clock"
+    },
+    {
+     "id": "science_domain",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Domain depth (math, physics, biology, medicine) needed for expert-rate projects"
+    },
+    {
+     "id": "python",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Runs and checks code on coding projects"
+    },
+    {
+     "id": "quality_control",
+     "importance": 2,
+     "essential": false,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Audits samples and tracks error rates as a reviewer or quality lead"
+    },
+    {
+     "id": "project_mgmt",
+     "importance": 2,
+     "essential": false,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Leads run dataset projects to deadline and budget"
+    },
+    {
+     "id": "stakeholder_mgmt",
+     "importance": 1,
+     "essential": false,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Leads align lab researchers, vendors and contributors on what 'good' means"
+    },
+    {
+     "id": "translation_languages",
+     "importance": 1,
+     "essential": false,
+     "level": "entry",
+     "trainable": false,
+     "usage": "Second-language fluency unlocks multilingual projects"
+    }
+   ],
+   "differentiating_skills": [
+    "data_annotation",
+    "writing",
+    "quality_control"
+   ],
+   "motivations": {
+    "primary": [
+     "autonomy",
+     "curiosity"
+    ],
+    "secondary": [
+     "innovation",
+     "mastery"
+    ],
+    "why_rewarding": "Your knowledge becomes part of how a widely used AI model answers, and contract work can fit around school or another job.",
+    "drawn_to": "Students and experts who like explaining things precisely, want flexible remote work, or want a first foothold in the AI industry.",
+    "not_for": "Anyone who needs a steady paycheck or predictable hours, dislikes repetitive rule-following, or wants their name on their work."
+   },
+   "dims": {
+    "collab": -1,
+    "structure": -1,
+    "mode": 1,
+    "level": 2,
+    "pace": 1,
+    "variability": -1,
+    "audience": -2,
+    "autonomy": -1,
+    "breadth": -1,
+    "horizon": 2,
+    "stability": 2,
+    "competition": 0,
+    "schedule": 2,
+    "location": 2,
+    "physical": -2
+   },
+   "experience": {
+    "stressors": [
+     "Projects pause or end without warning, cutting income to zero",
+     "Strict quality audits that can remove you from a project",
+     "Guidelines that change mid-project"
+    ],
+    "frustrations": [
+     "Little explanation when reviews go against you",
+     "Repetitive tasks within a project",
+     "No benefits or career ladder for most contractors"
+    ],
+    "burnout_risk": "medium",
+    "hours": "Contract: anywhere from 0 to 40+ per week depending on available tasks; full-time leads: 40-50",
+    "work_life": "Full control over when you work but little control over whether there is work; full-time lead roles look like normal tech operations jobs.",
+    "loves": [
+     "Working from anywhere on your own hours",
+     "Getting paid for real expertise",
+     "Seeing from the inside how AI models are trained"
+    ],
+    "dislikes": [
+     "Income that swings week to week",
+     "Repetitive tasks",
+     "Opaque reviews and sudden removal from projects"
+    ]
+   },
+   "pay": {
+    "region": "US",
+    "currency": "USD",
+    "entry": {
+     "low": 24960,
+     "high": 52000
+    },
+    "mid": {
+     "low": 52000,
+     "high": 110240
+    },
+    "senior": {
+     "low": 134400,
+     "high": 365000
+    },
+    "median": null,
+    "median_basis": "No BLS SOC covers AI training or data annotation work, so no median exists. Bands are triangulated from a vendor's hourly pay tiers and individual full-time postings.",
+    "confidence": "estimated",
+    "source_ids": [
+     "x1",
+     "x2",
+     "x3"
+    ],
+    "structure": "Contract: hourly or per-task pay with no benefits, paid only for tasks actually available. Full-time leads and lab roles: base salary plus equity.",
+    "variability": "high",
+    "factors": [
+     "Contract vs. full-time",
+     "Domain expertise (coding, math, medicine and law pay far more)",
+     "Platform and project",
+     "Hours of work actually available",
+     "Location (pay is set per project and location)"
+    ],
+    "geography": "Contract work is remote with rates set by project and location; full-time lead and lab roles are posted mainly for San Francisco, New York and Seattle.",
+    "notes": "Entry and mid are Mercor's early-2026 hourly tiers (entry $12-$25/hr, mid-level $25-$53/hr; national average $31/hr) converted to annual at 2,080 hours. That conversion overstates what most contractors earn because hours depend on project availability. Mercor puts expert and specialized training at $75-$200+/hr. Senior runs from a Scale AI Quality Operations Lead posting ($134,400-$168,000 base for San Francisco, New York and Seattle, plus equity) to an Anthropic Data Operations Manager, Human Data posting ($250,000-$365,000). Both senior figures are single postings, not market surveys."
+   },
+   "outlook": {
+    "demand": "mixed",
+    "projection": null,
+    "trends": [
+     "Vendors are shifting from generalist labeling toward specialized expert data (coding, STEM, medicine, law)",
+     "Scale AI cut about 14% of its staff in July 2025 after Meta's investment, saying it had scaled up too quickly, and has also cut contractor teams",
+     "Contractor networks are very large: Outlier says it has paid more than $600M to experts and has a network of 900K+ experts worldwide"
+    ],
+    "emerging": [
+     "Expert-only projects paying professional hourly rates",
+     "Demonstrations for AI agents that complete multi-step tasks",
+     "Human data program management inside labs"
+    ],
+    "ai_exposure": "high",
+    "ai_notes": "Models increasingly label data and draft answers themselves (synthetic data), which shrinks simple labeling and generalist writing; demand moves to tasks where an expert must write or judge what the model cannot yet do.",
+    "stability": "Low for contract generalists (projects end abruptly; reported cuts at Scale AI were contested and sudden); steadier for full-time quality and data-operations roles.",
+    "advancement": "Reviewer -> quality or project lead -> human data program manager at a lab; or move into evaluation and red teaming.",
+    "future_specializations": [
+     "Expert domain trainer (medicine, law, finance)",
+     "Agent task designer",
+     "Human data program manager"
+    ]
+   },
+   "confidence": 0.45,
+   "missing": [
+    "pay.median",
+    "outlook.projection"
+   ],
+   "claims": [
+    {
+     "text": "Mercor puts entry-level AI trainer pay at $12-$25/hr, mid-level at $25-$53/hr and expert or specialized training at $75-$200+/hr, with a national average of $31/hr as of early 2026",
+     "source_id": "x1",
+     "kind": "verified"
+    },
+    {
+     "text": "A Scale AI Quality Operations Lead (Gen AI) posting lists a $134,400-$168,000 base range for San Francisco, New York and Seattle, with equity eligibility",
+     "source_id": "x2",
+     "kind": "verified"
+    },
+    {
+     "text": "Anthropic's Data Operations Manager, Human Data posting lists $250,000-$365,000 (another listing $270,000-$365,000) and covers data strategy and vendor partnerships for RLHF and safety data",
+     "source_id": "x3",
+     "kind": "verified"
+    },
+    {
+     "text": "OpenAI's Data Program Manager, Human Data role is described as a key interface between external vendors and AI trainers",
+     "source_id": "x4",
+     "kind": "verified"
+    },
+    {
+     "text": "Scale AI cut 14% of its staff following Meta's investment",
+     "source_id": "x5",
+     "kind": "verified"
+    },
+    {
+     "text": "Scale AI laid off 200 employees one month after Meta's $14 billion investment and said it had scaled up too quickly",
+     "source_id": "x6",
+     "kind": "verified"
+    },
+    {
+     "text": "Scale AI cut more contractors as it shifted toward more specialized AI training",
+     "source_id": "x7",
+     "kind": "verified"
+    },
+    {
+     "text": "In one Scale AI contractor cut, a former worker said at least 1,300 people were let go while the company put the number at 61",
+     "source_id": "x8",
+     "kind": "verified"
+    },
+    {
+     "text": "Outlier says it has paid out more than $600M to domain experts and has a network of 900K+ experts worldwide",
+     "source_id": "x9",
+     "kind": "verified"
+    },
+    {
+     "text": "Most entry work is remote hourly contract work with no guaranteed hours, done alone on a task platform",
+     "source_id": "x1",
+     "kind": "common_pattern"
+    },
+    {
+     "text": "Separated from ai.evals_safety: training-data work produces the examples a model learns from, while evals and red teaming produce tests that decide whether it ships",
+     "kind": "inference"
+    },
+    {
+     "text": "Marked emerging: the large paid market for RLHF and expert-written training data grew mainly after 2022 and titles are not standardized",
+     "kind": "inference"
+    }
+   ],
+   "researched_at": "2026-12-06"
   }
  ],
  "clusters": [
@@ -2495,6 +2968,79 @@
     {
      "id": "pm.ai_product",
      "pattern": "Cares most about what users need and when to launch (see the product management quiz)"
+    }
+   ]
+  },
+  {
+   "id": "ai.cx1",
+   "name": "Human-in-the-loop AI jobs that share the same platforms and titles",
+   "members": [
+    "ai.ai_training_data",
+    "ai.evals_safety",
+    "ops.project_coordination"
+   ],
+   "common": "All are reachable without a PhD, judge or organize the work of AI models rather than build them, and are often advertised under loose titles like 'AI trainer' or 'AI specialist'.",
+   "differences": [
+    {
+     "id": "ai.ai_training_data",
+     "distinct": "Produces the examples a model learns from (ideal answers, rankings, labels) at volume, usually as hourly contract work",
+     "responsibilities": "Demonstrations, preference rankings, labeling, reviewing others' tasks; leads run quality and vendors",
+     "skills": [
+      "data_annotation",
+      "writing",
+      "quality_control"
+     ],
+     "motivations": [
+      "autonomy",
+      "curiosity"
+     ],
+     "preferences": "Most executional, most flexible schedule, least stable income"
+    },
+    {
+     "id": "ai.evals_safety",
+     "distinct": "Builds tests and attacks that decide whether a model is safe and good enough to release",
+     "responsibilities": "Red-team campaigns, rubrics and benchmarks, failure reports, release thresholds",
+     "skills": [
+      "ai_evals",
+      "threat_analysis"
+     ],
+     "motivations": [
+      "problem_solving",
+      "social_impact"
+     ],
+     "preferences": "More adversarial and investigative; work tied to launch decisions"
+    },
+    {
+     "id": "ops.project_coordination",
+     "distinct": "Keeps multi-team projects on schedule in any industry; no AI judgment needed",
+     "responsibilities": "Plans, trackers, risks and status reports",
+     "skills": [
+      "project_mgmt",
+      "stakeholder_mgmt"
+     ],
+     "motivations": [
+      "achievement"
+     ],
+     "preferences": "Salaried, in-team, more people-facing"
+    }
+   ],
+   "question_ids": [
+    "ai.qx1",
+    "ai.qx2",
+    "ai.qx3"
+   ],
+   "fit_patterns": [
+    {
+     "id": "ai.ai_training_data",
+     "pattern": "Picks writing the correct answer for the model to learn from, managing contract coders' quality, and remote paid-by-the-hour work despite uneven weeks"
+    },
+    {
+     "id": "ai.evals_safety",
+     "pattern": "Picks building the test suite and trying rephrasings to make the model fail"
+    },
+    {
+     "id": "ops.project_coordination",
+     "pattern": "Prefers the scheduling and status side of the data project over judging the content"
     }
    ]
   }
@@ -3112,6 +3658,227 @@
     "location"
    ],
    "why": "Separates the long, degree-heavy research path from startup product work, big-tech production ML, safety testing and hardware-heavy robotics."
+  },
+  {
+   "id": "ai.qx1",
+   "stage": "refine",
+   "prompt": "An AI lab's new coding model keeps writing buggy code. Which job do you want on the fix?",
+   "choices": [
+    {
+     "id": "a",
+     "label": "Write 50 hard coding problems with correct, tested solutions for the model to learn from",
+     "effects": {
+      "ai.ai_training_data": 3,
+      "ai.evals_safety": 1,
+      "ai.ml_infrastructure": -1
+     },
+     "dims": {
+      "level": 1,
+      "collab": -1
+     },
+     "motivations": [
+      "mastery"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "Build a test suite that scores every new model version on these bugs before it ships",
+     "effects": {
+      "ai.evals_safety": 3,
+      "ai.ai_engineering": 1,
+      "ai.ai_training_data": -1
+     },
+     "dims": {
+      "mode": 1
+     },
+     "motivations": [
+      "problem_solving"
+     ]
+    },
+    {
+     "id": "c",
+     "label": "Change the training method so the model learns from its own failed attempts",
+     "effects": {
+      "ai.research_science": 3,
+      "ai.ml_engineering": 1,
+      "ai.ai_training_data": -1
+     },
+     "dims": {
+      "horizon": -1
+     },
+     "motivations": [
+      "curiosity"
+     ]
+    },
+    {
+     "id": "d",
+     "label": "Manage the 300 contract coders producing the fixes: guidelines, quality audits and a weekly report to the lab",
+     "effects": {
+      "ai.ai_training_data": 2,
+      "ai.evals_safety": 1,
+      "ai.research_science": -1
+     },
+     "dims": {
+      "collab": 1,
+      "breadth": 1
+     },
+     "motivations": [
+      "leadership"
+     ]
+    }
+   ],
+   "differentiates": [
+    "ai.ai_training_data",
+    "ai.evals_safety",
+    "ai.research_science"
+   ],
+   "dimensions": [
+    "level",
+    "mode",
+    "collab"
+   ],
+   "why": "Separates making training data (and running the people who make it) from testing models and from changing how they learn."
+  },
+  {
+   "id": "ai.qx2",
+   "stage": "refine",
+   "prompt": "A chatbot gives a subtly wrong answer to a medical question. What do you most want to do next?",
+   "choices": [
+    {
+     "id": "a",
+     "label": "Write the correct answer in full, in the required style, so the next version learns it",
+     "effects": {
+      "ai.ai_training_data": 3,
+      "ai.evals_safety": -1
+     },
+     "dims": {
+      "level": 2
+     },
+     "motivations": [
+      "helping"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "Add it to a test set and measure how often the model makes this kind of mistake across 500 questions",
+     "effects": {
+      "ai.evals_safety": 3,
+      "ai.ml_engineering": 1,
+      "ai.ai_training_data": -1
+     },
+     "dims": {
+      "mode": 1
+     },
+     "motivations": [
+      "data"
+     ]
+    },
+    {
+     "id": "c",
+     "label": "Try 20 rephrasings to see whether you can push it into giving dangerous advice",
+     "effects": {
+      "ai.evals_safety": 3,
+      "ai.ai_training_data": -1
+     },
+     "dims": {
+      "variability": 1
+     },
+     "motivations": [
+      "problem_solving"
+     ]
+    },
+    {
+     "id": "d",
+     "label": "Dig into the training data and model to find out why it learned the wrong fact",
+     "effects": {
+      "ai.research_science": 2,
+      "ai.ml_engineering": 2,
+      "ai.ai_training_data": -1
+     },
+     "dims": {
+      "horizon": -1
+     },
+     "motivations": [
+      "curiosity"
+     ]
+    }
+   ],
+   "differentiates": [
+    "ai.ai_training_data",
+    "ai.evals_safety",
+    "ai.research_science",
+    "ai.ml_engineering"
+   ],
+   "dimensions": [
+    "level",
+    "mode"
+   ],
+   "why": "The same failure, seen as something to teach (training data), measure or attack (evals and red teaming), or explain (research and ML engineering)."
+  },
+  {
+   "id": "ai.qx3",
+   "stage": "refine",
+   "prompt": "Which first-year work setup could you honestly live with?",
+   "choices": [
+    {
+     "id": "a",
+     "label": "Fully remote, any hours you like, paid by the hour, but some weeks there is no work and no pay",
+     "effects": {
+      "ai.ai_training_data": 3,
+      "ai.evals_safety": 1,
+      "ai.ml_infrastructure": -1
+     },
+     "dims": {
+      "schedule": 2,
+      "stability": 2
+     },
+     "motivations": [
+      "autonomy"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "Salaried on an engineering team, with launch deadlines and occasional on-call",
+     "effects": {
+      "ai.ml_engineering": 1,
+      "ai.ai_engineering": 1,
+      "ai.ml_infrastructure": 1,
+      "ai.ai_training_data": -2
+     },
+     "dims": {
+      "stability": -1,
+      "schedule": -1
+     },
+     "motivations": [
+      "security"
+     ]
+    },
+    {
+     "id": "c",
+     "label": "A research role where one project can take a year and may not work out",
+     "effects": {
+      "ai.research_science": 2,
+      "ai.ai_training_data": -1
+     },
+     "dims": {
+      "horizon": -2
+     },
+     "motivations": [
+      "curiosity"
+     ]
+    }
+   ],
+   "differentiates": [
+    "ai.ai_training_data",
+    "ai.ml_engineering",
+    "ai.research_science"
+   ],
+   "dimensions": [
+    "schedule",
+    "stability",
+    "horizon"
+   ],
+   "why": "Training-data work is the most flexible and least stable job in AI; this checks whether the gig trade-off is acceptable."
   }
  ],
  "new_skills": [
@@ -3138,6 +3905,12 @@
    "name": "Mathematics for machine learning",
    "category": "analytical",
    "definition": "Linear algebra, multivariable calculus, probability and optimization as used to understand, debug and design learning algorithms"
+  },
+  {
+   "id": "data_annotation",
+   "name": "AI training data annotation",
+   "category": "functional",
+   "definition": "Producing and checking the human-made data that trains AI models, following a written guideline: labeling or tagging examples, ranking pairs of model answers (preference data for RLHF), writing ideal demonstration answers, and auditing others' work for accuracy and agreement. Distinct from ai_evals, which builds tests to decide whether a model ships."
   }
  ],
  "sources": [
@@ -3480,6 +4253,96 @@
    "published": "2025",
    "scope": "US",
    "type": "publication"
+  },
+  {
+   "id": "x1",
+   "title": "AI Trainer Salary: Hourly Rates & 5 Ways to Increase Pay",
+   "publisher": "Mercor",
+   "url": "https://mercor.com/resources/experts/ai-trainer-salary-hourly-rates/",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "industry_research"
+  },
+  {
+   "id": "x2",
+   "title": "Quality Operations Lead, Gen AI (Scale AI job posting)",
+   "publisher": "Index Ventures startup jobs",
+   "url": "https://www.indexventures.com/startup-jobs/scale/quality-operations-lead-gen-ai-1/",
+   "accessed": "2026-12-06",
+   "published": "",
+   "scope": "US",
+   "type": "employer_posting"
+  },
+  {
+   "id": "x3",
+   "title": "Data Operations Manager, Human Data (Anthropic job posting)",
+   "publisher": "General Catalyst job board",
+   "url": "https://jobs.generalcatalyst.com/companies/anthropic/jobs/86824086-data-operations-manager-human-data",
+   "accessed": "2026-12-06",
+   "published": "",
+   "scope": "US",
+   "type": "employer_posting"
+  },
+  {
+   "id": "x4",
+   "title": "Data Program Manager, Human Data (San Francisco)",
+   "publisher": "OpenAI",
+   "url": "https://openai.com/careers/data-program-manager-human-data-san-francisco/",
+   "accessed": "2026-12-06",
+   "published": "",
+   "scope": "US",
+   "type": "employer_posting"
+  },
+  {
+   "id": "x5",
+   "title": "Scale AI to Cut 14% of Staff Following Meta Investment",
+   "publisher": "Bloomberg Law",
+   "url": "https://news.bloomberglaw.com/artificial-intelligence/scale-ai-to-cut-14-of-staff-following-meta-investment",
+   "accessed": "2026-12-06",
+   "published": "2025-07",
+   "scope": "US",
+   "type": "publication"
+  },
+  {
+   "id": "x6",
+   "title": "Scale AI lays off 200 employees, one month after Meta's $14 billion investment — says it scaled up too quickly",
+   "publisher": "Tom's Hardware",
+   "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/scale-ai-lays-off-200-employees-one-month-after-metas-usd14-billion-investment-says-it-scaled-up-too-quickly",
+   "accessed": "2026-12-06",
+   "published": "2025-07",
+   "scope": "US",
+   "type": "publication"
+  },
+  {
+   "id": "x7",
+   "title": "Scale AI cuts more contractors as it shifts toward more specialized AI training",
+   "publisher": "AOL",
+   "url": "https://www.aol.com/articles/scale-ai-cuts-more-contractors-200944549.html",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "US",
+   "type": "publication"
+  },
+  {
+   "id": "x8",
+   "title": "Scale AI Lays Off Workers Via Email With No Warning",
+   "publisher": "Inc.",
+   "url": "https://www.inc.com/sam-blum/scale-ai-lays-off-workers-via-email-with-no-warning.html",
+   "accessed": "2026-12-06",
+   "published": "",
+   "scope": "US",
+   "type": "publication"
+  },
+  {
+   "id": "x9",
+   "title": "Outlier (in collaboration with Scale AI): become an AI training expert",
+   "publisher": "Outlier",
+   "url": "https://outlier.ai/",
+   "accessed": "2026-12-06",
+   "published": "",
+   "scope": "Global",
+   "type": "employer_posting"
   }
  ]
 }

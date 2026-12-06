@@ -2,7 +2,7 @@
  "schema": 1,
  "field_id": "beauty",
  "field_title": "Beauty & cosmetology",
- "family": "Personal care & beauty services",
+ "family": "Hospitality, events & personal care",
  "is_new_family": false,
  "researched_at": "2026-12-06",
  "researcher_notes": "Split by the licensed service a person actually performs (hair, makeup, skin, nails) because each has a different state license, SOC code, tools and client rhythm, plus two non-service paths students reach through the 'salon assistant' and 'beauty advisor' titles: store/counter advising (retail sales, no license) and salon/spa management (operations). Barbering is merged into hairstyling because the day-to-day (cutting hair for repeat clients) is the same and BLS groups them; lash/brow and medical esthetics are kept inside esthetics. Bridal, editorial, film and stage makeup are one profile because they share the same skill and freelance structure. Beauty content creation and brand marketing are left to the creator and brand fields; no separate emerging profile was added because no posting or report evidence was gathered within the search budget.",
@@ -11,6 +11,12 @@
    "id": "beauty.hair_styling",
    "name": "Hairstyling, color and barbering",
    "parent_field": "beauty",
+   "function": "hosp.beauty",
+   "industry_ids": [
+    "personal_services",
+    "retail",
+    "fashion_beauty"
+   ],
    "subcategory": "Licensed hair services in a salon or barbershop",
    "status": "established",
    "summary": "You cut, color and style people's hair, and your income grows as you build a list of regular clients who come back every 6-10 weeks.",
@@ -402,6 +408,13 @@
    "id": "beauty.makeup_artistry",
    "name": "Makeup artistry (bridal, editorial, film and stage)",
    "parent_field": "beauty",
+   "function": "hosp.beauty",
+   "industry_ids": [
+    "media_ent",
+    "personal_services",
+    "hospitality",
+    "fashion_beauty"
+   ],
    "subcategory": "Freelance and production makeup",
    "status": "established",
    "summary": "You do people's makeup for weddings, photo shoots, TV, film or the stage, usually as a freelancer who travels to the client and gets booked gig by gig.",
@@ -786,6 +799,14 @@
    "id": "beauty.esthetics",
    "name": "Esthetics and skincare (spa and medical)",
    "parent_field": "beauty",
+   "function": "hosp.beauty",
+   "industry_ids": [
+    "personal_services",
+    "hospitality",
+    "consumer_goods",
+    "fashion_beauty",
+    "education"
+   ],
    "subcategory": "Licensed skin treatments",
    "status": "established",
    "summary": "You treat people's skin: facials, waxing, peels and device treatments in a spa, wax studio, med spa or dermatology office, and you build a plan to fix problems like acne over several visits.",
@@ -1167,6 +1188,12 @@
    "id": "beauty.nail_technology",
    "name": "Nail technology",
    "parent_field": "beauty",
+   "function": "hosp.beauty",
+   "industry_ids": [
+    "personal_services",
+    "hospitality",
+    "media_ent"
+   ],
    "subcategory": "Licensed nail services and nail art",
    "status": "established",
    "summary": "You do manicures, pedicures and nail sets like gel or acrylic, often with detailed hand-painted art, and you fill your schedule with regulars who come back every 2-3 weeks.",
@@ -1516,6 +1543,12 @@
    "id": "beauty.retail_beauty_advisor",
    "name": "Beauty retail and brand counter advising",
    "parent_field": "beauty",
+   "function": "sales.consumer",
+   "industry_ids": [
+    "retail",
+    "personal_services",
+    "fashion_beauty"
+   ],
    "subcategory": "Selling beauty products in stores",
    "status": "established",
    "summary": "You help shoppers at a beauty store or brand counter find the right makeup, skincare or fragrance, show them how to use it, and you are measured on sales and loyalty sign-ups.",
@@ -1884,6 +1917,11 @@
    "id": "beauty.salon_management",
    "name": "Salon and spa management",
    "parent_field": "beauty",
+   "function": "hosp.management",
+   "industry_ids": [
+    "personal_services",
+    "hospitality"
+   ],
    "subcategory": "Running the business side of a salon, spa or chain location",
    "status": "established",
    "summary": "You run the business side of a salon or spa: the front desk, schedules, staff, product inventory and the location's sales numbers, instead of doing the services yourself.",
@@ -2475,6 +2513,27 @@
      "pattern": "Wants the front desk during the rush, watches the whole location's revenue, and would build the spreadsheet of what makes money"
     }
    ]
+  },
+  {
+   "id": "beauty.lx1",
+   "name": "Running a salon vs. running a gym",
+   "kind": "lookalike",
+   "members": [
+    "beauty.salon_management",
+    "fitness.fitness_management"
+   ],
+   "common": "Both run the business side of a location: staff schedules, front desk, sales targets.",
+   "differences": [
+    {
+     "id": "beauty.salon_management",
+     "distinct": "Revenue comes from booked services and retail product; you manage licensed stylists and estheticians and their chair schedules."
+    },
+    {
+     "id": "fitness.fitness_management",
+     "distinct": "Revenue comes from memberships and training packages; you manage trainers and membership sales in a facility open long hours."
+    }
+   ],
+   "question_ids": []
   }
  ],
  "questions": [

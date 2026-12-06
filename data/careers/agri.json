@@ -2,7 +2,7 @@
  "schema": 1,
  "field_id": "agri",
  "field_title": "Agriculture & food science",
- "family": "Agriculture, food & natural resources",
+ "family": "Science & research",
  "is_new_family": false,
  "adjacent_fields": [
   "labsci",
@@ -11,11 +11,20 @@
   "health"
  ],
  "researched_at": "2026-12-06",
- "researcher_notes": "Split by kind of work rather than by degree: food product development (R&D formulation) and food safety/QA (plant-floor compliance) are separate because one creates recipes and the other polices production, with different skills, schedules and KPIs. On the crop side, agronomy/crop consulting, ag sales and extension are kept separate even though all three talk to farmers about fields, because their success measures (grower results vs. quota vs. people taught) and employers (co-ops/consultants vs. manufacturers vs. land-grant universities) differ; crop consultant, CCA, crop scout and field agronomist are merged into one profile. Animal science covers both livestock production management and animal nutrition because BS grads usually enter through production roles and nutritionists come from the same pipeline (with graduate school). Farm and ranch management is the business-owner track (SOC 11-9013). Agricultural and biosystems engineering (SOC 17-2021) is included because the field's occupation list maps it and its work (irrigation, equipment, grain systems) is distinct from hardware.mechanical_design, which stays in hardware. Pharma/biotech QA stays in labsci.quality_control and corporate sustainability in sustain. Pay comes from BLS OOH/OEWS for SOCs 19-1012, 19-1013, 19-1010 group, 19-4013, 11-9013, 17-2021 and 25-9021, plus IFT's 2026 compensation report and salary sites (Payscale, Salary.com, Zippia, CareerExplorer) for specialty bands. Search budget allowed 14 searches; animal science pay rests on the broad scientist group plus conflicting salary-site numbers, so it is marked estimated.",
+ "researcher_notes": "Split by kind of work rather than by degree: food product development (R&D formulation) and food safety/QA (plant-floor compliance) are separate because one creates recipes and the other polices production, with different skills, schedules and KPIs. On the crop side, agronomy/crop consulting, ag sales and extension are kept separate even though all three talk to farmers about fields, because their success measures (grower results vs. quota vs. people taught) and employers (co-ops/consultants vs. manufacturers vs. land-grant universities) differ; crop consultant, CCA, crop scout and field agronomist are merged into one profile. Animal science covers both livestock production management and animal nutrition because BS grads usually enter through production roles and nutritionists come from the same pipeline (with graduate school). Farm and ranch management is the business-owner track (SOC 11-9013). Agricultural and biosystems engineering (SOC 17-2021) is included because the field's occupation list maps it and its work (irrigation, equipment, grain systems) is distinct from hardware.mechanical_design, which stays in hardware. Pharma/biotech QA stays in labsci.quality_control and corporate sustainability in sustain. Pay comes from BLS OOH/OEWS for SOCs 19-1012, 19-1013, 19-1010 group, 19-4013, 11-9013, 17-2021 and 25-9021, plus IFT's 2026 compensation report and salary sites (Payscale, Salary.com, Zippia, CareerExplorer) for specialty bands. Search budget allowed 14 searches; animal science pay rests on the broad scientist group plus conflicting salary-site numbers, so it is marked estimated. | 2026-12 supplement: added agri.forestry_conservation. Supplement adds agri.forestry_conservation: foresters (SOC 19-1032), conservation scientists such as soil conservationists and rangeland specialists (SOC 19-1031), and park rangers and naturalists (O*NET places park naturalists inside 19-1031). Kept as one profile, as the audit scoped it, because all three manage public and private land on long horizons, usually enter through seasonal federal or state jobs, and share BLS pay and outlook data. Park ranger jobs that are mostly visitor interpretation or law enforcement differ in daily tasks and could be split into their own profile later if the quiz needs it. Studying and managing animal populations stays in vet.wildlife; full-time fire crews stay in firstresp.wildland_fire; crop advising stays in agri.agronomy. Pay from BLS OOH (May 2024 medians and the 2025-2035 projection), 2026 federal GS base pay as reported by WorldAtlas, and one GS-12 Forest Service forester posting; no private-industry or mid-level forester range was sourced within a 12-search budget shared with two other supplement files.",
  "specializations": [
   {
    "id": "agri.food_product_dev",
    "name": "Food product development (R&D)",
+   "parent_field": "agri",
+   "function": "sci.food_ag",
+   "industry_ids": [
+    "agriculture",
+    "consumer_goods",
+    "hospitality",
+    "consulting",
+    "tech"
+   ],
    "subcategory": "Food science",
    "status": "established",
    "summary": "You invent and fix the recipes for packaged foods and drinks, like a lower-sugar granola bar or a new chip flavor, then help the factory make thousands of them taste the same as your kitchen test.",
@@ -408,12 +417,19 @@
      "kind": "inference"
     }
    ],
-   "researched_at": "2026-12-06",
-   "parent_field": "agri"
+   "researched_at": "2026-12-06"
   },
   {
    "id": "agri.food_safety_quality",
    "name": "Food safety & quality assurance",
+   "parent_field": "agri",
+   "function": "sci.quality",
+   "industry_ids": [
+    "agriculture",
+    "manufacturing",
+    "consumer_goods",
+    "retail"
+   ],
    "subcategory": "Food manufacturing quality",
    "status": "established",
    "summary": "You work inside a food factory making sure nothing that leaves it can make someone sick: you test products, swab equipment for germs, check labels for allergens and keep the plant ready for surprise audits.",
@@ -780,12 +796,19 @@
      "kind": "inference"
     }
    ],
-   "researched_at": "2026-12-06",
-   "parent_field": "agri"
+   "researched_at": "2026-12-06"
   },
   {
    "id": "agri.agronomy",
    "name": "Agronomy & crop consulting",
+   "parent_field": "agri",
+   "function": "sci.food_ag",
+   "industry_ids": [
+    "agriculture",
+    "retail",
+    "consulting",
+    "government"
+   ],
    "subcategory": "Crop and soil science",
    "status": "established",
    "summary": "You walk farmers' fields, figure out why crops are struggling (weeds, bugs, disease, missing nutrients) and tell the farmer exactly what to plant, spray or fertilize and when.",
@@ -1168,12 +1191,18 @@
      "kind": "inference"
     }
    ],
-   "researched_at": "2026-12-06",
-   "parent_field": "agri"
+   "researched_at": "2026-12-06"
   },
   {
    "id": "agri.animal_science",
    "name": "Animal science & livestock production",
+   "parent_field": "agri",
+   "function": "sci.food_ag",
+   "industry_ids": [
+    "agriculture",
+    "animals",
+    "education"
+   ],
    "subcategory": "Livestock and poultry",
    "status": "established",
    "summary": "You help raise healthy, efficient cattle, pigs, chickens or dairy cows, by managing barns and herd records or by designing what the animals eat so they grow well at the lowest feed cost.",
@@ -1516,12 +1545,18 @@
      "kind": "inference"
     }
    ],
-   "researched_at": "2026-12-06",
-   "parent_field": "agri"
+   "researched_at": "2026-12-06"
   },
   {
    "id": "agri.ag_extension",
    "name": "Agricultural extension & education",
+   "parent_field": "agri",
+   "function": "edu.informal",
+   "industry_ids": [
+    "agriculture",
+    "education",
+    "government"
+   ],
    "subcategory": "Cooperative Extension",
    "status": "established",
    "summary": "You work for a state university in a county office and teach farmers, gardeners and 4-H kids the latest research, through field days, workshops, farm visits and phone calls about a sick tree or a new pest.",
@@ -1877,12 +1912,18 @@
      "kind": "inference"
     }
    ],
-   "researched_at": "2026-12-06",
-   "parent_field": "agri"
+   "researched_at": "2026-12-06"
   },
   {
    "id": "agri.farm_management",
    "name": "Farm & ranch management",
+   "parent_field": "agri",
+   "function": "nature.farming",
+   "industry_ids": [
+    "agriculture",
+    "environment",
+    "finance"
+   ],
    "subcategory": "Agricultural business operations",
    "status": "established",
    "summary": "You run the business of a farm or ranch: planning what to grow, hiring and scheduling the crew, keeping million-dollar equipment running, and deciding when to sell the crop so the year ends with a profit.",
@@ -2238,12 +2279,19 @@
      "kind": "inference"
     }
    ],
-   "researched_at": "2026-12-06",
-   "parent_field": "agri"
+   "researched_at": "2026-12-06"
   },
   {
    "id": "agri.ag_sales",
    "name": "Agricultural sales",
+   "parent_field": "agri",
+   "function": "sales.field",
+   "industry_ids": [
+    "agriculture",
+    "manufacturing",
+    "retail",
+    "animals"
+   ],
    "subcategory": "Seed, crop protection, feed and equipment sales",
    "status": "established",
    "summary": "You sell seed, fertilizer, crop chemicals, animal feed or farm equipment to farmers in your territory, and you win by knowing their fields and problems better than the competing rep.",
@@ -2601,12 +2649,18 @@
      "kind": "inference"
     }
    ],
-   "researched_at": "2026-12-06",
-   "parent_field": "agri"
+   "researched_at": "2026-12-06"
   },
   {
    "id": "agri.ag_engineering",
    "name": "Agricultural & biosystems engineering",
+   "parent_field": "agri",
+   "function": "eng.civil",
+   "industry_ids": [
+    "agriculture",
+    "manufacturing",
+    "government"
+   ],
    "subcategory": "Agricultural engineering",
    "status": "established",
    "summary": "You design the machines and systems farms and food plants rely on, like irrigation, grain dryers, barn ventilation or parts of a self-driving tractor.",
@@ -2946,8 +3000,438 @@
      "kind": "inference"
     }
    ],
-   "researched_at": "2026-12-06",
-   "parent_field": "agri"
+   "researched_at": "2026-12-06"
+  },
+  {
+   "id": "agri.forestry_conservation",
+   "name": "Forestry, conservation and park ranger work",
+   "parent_field": "agri",
+   "function": "nature.wildlife",
+   "industry_ids": [
+    "environment",
+    "agriculture",
+    "government",
+    "consulting",
+    "nonprofit"
+   ],
+   "subcategory": "Managing forests, rangelands and public lands",
+   "status": "established",
+   "summary": "You take care of forests, rangelands and parks: measuring trees and planning which to cut, plant or burn, helping landowners protect soil and water, or, as a park ranger, keeping visitors safe and teaching them about the land.",
+   "titles": {
+    "entry": [
+     "Forester Trainee (GS-5/7)",
+     "Forestry Technician",
+     "Park Ranger (seasonal)",
+     "Soil Conservationist (trainee)",
+     "Conservation Technician"
+    ],
+    "common": [
+     "Forester",
+     "Procurement Forester",
+     "Park Ranger",
+     "Soil Conservationist",
+     "Rangeland Management Specialist",
+     "Conservation Scientist"
+    ],
+    "alternative": [
+     "Consulting Forester",
+     "Silviculturist",
+     "Timber Cruiser",
+     "Natural Resource Specialist",
+     "Park Naturalist",
+     "Urban Forester",
+     "Land Steward"
+    ]
+   },
+   "industries": [
+    "Federal land agencies",
+    "State forestry and parks departments",
+    "Timber companies and sawmills",
+    "Forestry consulting firms",
+    "Land trusts and conservation nonprofits",
+    "City and county parks departments"
+   ],
+   "employers": [
+    "USDA Forest Service",
+    "National Park Service",
+    "Bureau of Land Management",
+    "USDA Natural Resources Conservation Service",
+    "CAL FIRE",
+    "Weyerhaeuser",
+    "Rayonier",
+    "The Nature Conservancy"
+   ],
+   "seniority": [
+    {
+     "level": "entry",
+     "title": "Forester or Park Ranger (GS-5/7), often after seasonal technician jobs",
+     "years": "0-2"
+    },
+    {
+     "level": "mid",
+     "title": "Forester / Soil Conservationist / Ranger (GS-9 to GS-11)",
+     "years": "2-8"
+    },
+    {
+     "level": "senior",
+     "title": "Silviculturist / District Ranger / Forest or Land Manager (GS-12+)",
+     "years": "8+"
+    }
+   ],
+   "progression": "Seasonal technician or ranger -> Forester or Park Ranger (GS-5/7) -> GS-9/11 forester, conservationist or ranger -> GS-12+ silviculturist, district ranger or forest planner; private side: forester -> procurement or land manager -> regional timberlands manager",
+   "related": [
+    "vet.wildlife",
+    "firstresp.wildland_fire",
+    "agri.agronomy",
+    "agri.ag_extension",
+    "geo.remote_sensing",
+    "geo.gis_analyst"
+   ],
+   "education": {
+    "typical": "Bachelor's in forestry, natural resources, rangeland or soil science, or a related field (BLS); federal forester jobs require specific forestry coursework",
+    "certifications": [
+     "SAF Certified Forester (later career)",
+     "State forester registration or license (required in some states)",
+     "Wildland fire qualifications (e.g., NWCG firefighter type 2) for fire assignments",
+     "Federal law enforcement training for commissioned rangers"
+    ],
+    "pathways": [
+     "Seasonal forestry, fire or park technician jobs",
+     "Federal Pathways internships",
+     "Forestry field camp in a degree program",
+     "Conservation corps crews"
+    ]
+   },
+   "new_grad_access": "medium",
+   "work": {
+    "description": "Foresters and conservation scientists manage land for timber, water, wildlife habitat, recreation and fire safety, and park rangers manage it for visitors. A forester's core work is measuring the forest, called cruising: walking sample plots with a diameter tape and clinometer to estimate how much timber is there, then writing a prescription for what to cut, thin, plant or burn and overseeing the loggers or burn crew who do it. Conservation scientists, such as soil conservationists and rangeland specialists, help farmers and ranchers write plans to stop erosion, manage grazing and protect streams, often through government cost-share programs. Park rangers patrol campgrounds and trails, staff visitor centers and lead programs about the park, and some carry law enforcement commissions. Many people in all three jobs join wildfire assignments in summer. Unlike wildlife biologists, who study the animals, this work manages the trees, soil, grass and people on the land.",
+    "responsibilities": [
+     "Inventory and measure forests or rangeland (timber cruising, plot surveys)",
+     "Write management plans and prescriptions for harvest, thinning, planting and prescribed fire",
+     "Lay out and administer timber sales and logging contracts",
+     "Help landowners plan conservation practices and apply for cost-share programs",
+     "Patrol, protect and interpret public lands for visitors",
+     "Support wildfire suppression and prescribed burns"
+    ],
+    "day_to_day": [
+     "Walk 40 inventory plots in a pine stand, measuring tree diameters and heights into a field data recorder",
+     "Paint-mark the trees to leave in a thinning and flag the sale boundary with a GPS",
+     "Check that a logging crew is staying out of the stream buffer named in the timber sale contract",
+     "Meet a rancher to plan a grazing rotation and new fencing under a conservation program",
+     "Lead an evening ranger talk at the campground amphitheater, then patrol the loop roads",
+     "Hold the fire line on a prescribed burn under a written burn plan"
+    ],
+    "weekly": [
+     "Field days in the woods or on the range, often alone or with one partner",
+     "Office days entering data and writing plans in GIS",
+     "Landowner, contractor or partner meetings",
+     "Fire, safety or law enforcement training"
+    ],
+    "projects": [
+     "Write a 10-year forest management plan for a landowner or state forest",
+     "Prepare and sell a federal timber sale",
+     "Plan a fuels-reduction and prescribed burn program across a watershed",
+     "Replant and stabilize slopes after a wildfire"
+    ],
+    "problems_solved": [
+     "How much timber is here and what is it worth?",
+     "Which trees should be cut or burned to make this forest healthier and less likely to burn badly?",
+     "How can this ranch graze cattle without eroding the land?",
+     "How do we keep visitors safe and the park protected?"
+    ],
+    "stakeholders": [
+     "Private landowners and ranchers",
+     "Logging contractors and sawmills",
+     "Agency specialists (wildlife, hydrology, archaeology)",
+     "Fire crews",
+     "Park visitors",
+     "Members of the public, tribes and interest groups who comment on federal projects"
+    ],
+    "collaboration": "Field work is often solo or in pairs; plans for public land go through interdisciplinary teams and public comment; rangers deal with visitors all day.",
+    "environment": "Mostly outdoors in all weather, often in rural or remote places; seasonal at entry, with summer fire assignments that can mean long days and weeks away from home.",
+    "tools": [
+     "Diameter tape, clinometer, wedge prism and increment borer",
+     "Field data recorders and GPS",
+     "ArcGIS and mobile map apps",
+     "Forest growth and inventory software (e.g., Forest Vegetation Simulator)",
+     "Chainsaws and drip torches (with training)",
+     "Radios",
+     "Four-wheel-drive trucks and UTVs"
+    ],
+    "kpis": [
+     "Acres treated, planted or burned",
+     "Timber volume sold and sale revenue",
+     "Conservation practices installed",
+     "Visitor safety incidents",
+     "Plans and contracts completed on schedule"
+    ],
+    "strategic_vs_exec": "Field execution early (measuring, marking, patrolling); seniors write the long-range plans that decide how thousands of acres will look in 50 years.",
+    "entry_vs_senior": "Entry staff cruise timber, mark sales, staff visitor centers and go on fire assignments. Seniors write prescriptions and plans, manage districts, and negotiate with landowners, contractors and the public."
+   },
+   "skills": [
+    {
+     "id": "forest_inventory_silviculture",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Cruise timber, read a stand and write the prescription for what to cut, plant or burn"
+    },
+    {
+     "id": "science_domain",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Forest ecology, tree identification, soils and fire ecology"
+    },
+    {
+     "id": "physical_stamina",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Long days hiking steep, brushy ground in heat, cold and smoke"
+    },
+    {
+     "id": "gis",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Map stands, sale units, plots and burn areas"
+    },
+    {
+     "id": "data_analysis",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Turn plot data into volume, growth and value estimates"
+    },
+    {
+     "id": "safety_procedures",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Chainsaw, fire line and backcountry safety"
+    },
+    {
+     "id": "wildland_fire_suppression",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Fire assignments and prescribed-burn crews"
+    },
+    {
+     "id": "teaching_explaining",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Ranger programs and explaining management plans to landowners"
+    },
+    {
+     "id": "contract_mgmt",
+     "importance": 2,
+     "essential": false,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Administer timber sale and service contracts"
+    },
+    {
+     "id": "stakeholder_mgmt",
+     "importance": 2,
+     "essential": false,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Balance landowners, loggers, agencies and public comment"
+    },
+    {
+     "id": "initiative",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Work alone in the field far from a supervisor"
+    }
+   ],
+   "differentiating_skills": [
+    "forest_inventory_silviculture",
+    "wildland_fire_suppression",
+    "physical_stamina"
+   ],
+   "motivations": {
+    "primary": [
+     "social_impact",
+     "tangible",
+     "autonomy"
+    ],
+    "secondary": [
+     "adventure",
+     "security"
+    ],
+    "why_rewarding": "You can walk a forest you thinned or burned years ago and see it healthier, and you spend your days outside on land that matters to people.",
+    "drawn_to": "Outdoor-loving science majors who want hands-on land management rather than lab or office work.",
+    "not_for": "People who need city life, steady 9-to-5 hours or quick results, or who dislike heat, bugs, rough terrain or cutting trees."
+   },
+   "dims": {
+    "collab": 0,
+    "structure": 0,
+    "mode": 1,
+    "level": 0,
+    "pace": -1,
+    "variability": 1,
+    "audience": 0,
+    "autonomy": 1,
+    "breadth": 1,
+    "horizon": -2,
+    "stability": -1,
+    "competition": -1,
+    "schedule": -1,
+    "location": -2,
+    "physical": 2
+   },
+   "experience": {
+    "stressors": [
+     "Wildfire assignments and smoke",
+     "Public conflict over logging or burning",
+     "Seasonal job insecurity early on",
+     "Working alone in remote terrain"
+    ],
+    "frustrations": [
+     "Years of seasonal jobs before a permanent position",
+     "Federal hiring freezes and budget swings",
+     "Paperwork for environmental review of projects"
+    ],
+    "burnout_risk": "medium",
+    "hours": "40 most of the year; long days and weeks away during fire assignments or peak park season",
+    "work_life": "Calm most of the year, intense in fire or tourist season; often means living in small rural towns.",
+    "loves": [
+     "Working outdoors",
+     "Visible long-term results on the land",
+     "Independence in the field"
+    ],
+    "dislikes": [
+     "Low starting federal pay",
+     "Remote postings",
+     "Moving for promotions"
+    ]
+   },
+   "pay": {
+    "region": "US",
+    "currency": "USD",
+    "entry": {
+     "low": 34799,
+     "high": 43106
+    },
+    "mid": {
+     "low": null,
+     "high": null
+    },
+    "senior": {
+     "low": 74678,
+     "high": 116362
+    },
+    "median": 69060,
+    "median_basis": "BLS OOH May 2024 median for conservation scientists and foresters combined (SOC 19-1031 and 19-1032; $69,060), the SOCs this profile covers (park naturalists sit inside 19-1031). Foresters alone: $70,660; conservation scientists: $67,950 (May 2024). Entry range is 2026 federal base pay at the usual new-grad starting grades, GS-5 step 1 ($34,799) and GS-7 step 1 ($43,106), before locality pay.",
+    "confidence": "sourced",
+    "source_ids": [
+     "x1",
+     "x2",
+     "x3"
+    ],
+    "structure": "Federal and state salary scales with locality pay, pension and benefits; overtime (and hazard pay on federal fire assignments) during fire season; private timber companies pay salary plus bonus",
+    "variability": "low",
+    "factors": [
+     "GS grade and locality",
+     "Federal vs. state vs. private timber company",
+     "Fire-season overtime",
+     "Seasonal vs. permanent position"
+    ],
+    "geography": "Federal base pay is the same nationwide and locality pay adds more in high-cost areas; forestry jobs cluster in the Southeast pine belt, the Pacific Northwest and the Rocky Mountain West.",
+    "notes": "WorldAtlas lists 2026 federal base pay for park rangers of GS-5 $34,799-$45,239 and GS-7 $43,106-$56,039, with actual pay higher by locality. Senior range is a single USDA Forest Service GS-12 forester posting in Oregon ($74,678-$116,362; posting date not shown in search results), not a survey. Seasonal rangers and technicians work only part of the year, so annual earnings can be well below these annualized rates. No dated private-industry forester salary or mid-level range was captured."
+   },
+   "outlook": {
+    "demand": "stable",
+    "projection": {
+     "pct": 4,
+     "period": "2025-2035",
+     "basis": "BLS conservation scientists and foresters (SOC 19-1031 and 19-1032); an earlier edition showed 3% for 2024-2034 with about 3,600 openings a year",
+     "source_id": "x1"
+    },
+    "trends": [
+     "More prescribed fire and fuels reduction to cut wildfire risk",
+     "Lidar, drones and satellite data replacing some ground cruising",
+     "Forest carbon-offset projects",
+     "Federal workforce and budget swings affecting hiring"
+    ],
+    "emerging": [
+     "Forest carbon project specialist",
+     "Fuels and fire-ecology planner"
+    ],
+    "ai_exposure": "low",
+    "ai_notes": "Remote sensing and AI models increasingly estimate timber volume and map fuels from lidar and imagery, cutting some plot work, but field checks, burn operations, landowner relationships and visitor work stay hands-on.",
+    "stability": "Mostly government jobs with steady demand, but federal hiring depends on budgets, and private forestry follows timber markets.",
+    "advancement": "Federal GS ladder moves fairly predictably from GS-5/7 to GS-11, then promotions to specialist, district ranger or forest leadership are competitive and often require moving.",
+    "future_specializations": [
+     "Forest carbon specialist",
+     "Fuels planner",
+     "Lidar forest inventory analyst"
+    ]
+   },
+   "confidence": 0.6,
+   "missing": [
+    "pay.mid"
+   ],
+   "claims": [
+    {
+     "text": "BLS: conservation scientists and foresters earned a combined median of $69,060 in 2024; conservation scientists $67,950 and foresters $70,660 (May 2024).",
+     "source_id": "x1",
+     "kind": "verified"
+    },
+    {
+     "text": "BLS projects 4% employment growth for conservation scientists and foresters from 2025 to 2035; an earlier edition showed 3% for 2024-2034 with about 3,600 openings a year. Entry typically needs a bachelor's in forestry, natural resources or a related field.",
+     "source_id": "x1",
+     "kind": "verified"
+    },
+    {
+     "text": "WorldAtlas: 2026 federal base pay for park rangers is $34,799-$45,239 at GS-5 and $43,106-$56,039 at GS-7, with actual pay higher by locality.",
+     "source_id": "x2",
+     "kind": "verified"
+    },
+    {
+     "text": "A USDA Forest Service forester posting in Oregon at GS-12 lists $74,678-$116,362 per year.",
+     "source_id": "x3",
+     "kind": "verified"
+    },
+    {
+     "text": "Forest Service silviculture forester postings describe writing prescriptions for vegetation projects including stand thinning, timber harvest and prescribed fire.",
+     "source_id": "x4",
+     "kind": "common_pattern"
+    },
+    {
+     "text": "Federal park rangers are hired in the GS-0025 Park Ranger series.",
+     "source_id": "x5",
+     "kind": "verified"
+    },
+    {
+     "text": "O*NET lists park naturalists (19-1031.03) and range managers (19-1031.02) as specialties within conservation scientists.",
+     "source_id": "x6",
+     "kind": "verified"
+    },
+    {
+     "text": "Forest Service forester postings include cruising and marking timber and preparing timber sale reports and appraisals.",
+     "kind": "common_pattern"
+    },
+    {
+     "text": "Dims, motivations and experience are judgments from federal forester and park ranger postings and the BLS description.",
+     "kind": "inference"
+    }
+   ],
+   "researched_at": "2026-12-06"
   }
  ],
  "clusters": [
@@ -3151,6 +3635,114 @@
      "pattern": "Chooses the barn in q3 and feed cost per pound of gain in q4."
     }
    ]
+  },
+  {
+   "id": "agri.cx1",
+   "name": "Outdoor land jobs: manage the land, study the animals, fight the fire, or advise on crops",
+   "members": [
+    "agri.forestry_conservation",
+    "vet.wildlife",
+    "firstresp.wildland_fire",
+    "agri.agronomy"
+   ],
+   "common": "All work outdoors on natural or working land, much of it for federal and state agencies or rural employers, and many start with seasonal field jobs.",
+   "differences": [
+    {
+     "id": "agri.forestry_conservation",
+     "distinct": "Manages the land itself (trees, fuels, grazing and visitors) on plans that play out over decades",
+     "responsibilities": "Timber cruising, prescriptions, timber sales, conservation plans, visitor protection",
+     "skills": [
+      "forest_inventory_silviculture",
+      "gis",
+      "contract_mgmt"
+     ],
+     "motivations": [
+      "social_impact",
+      "tangible"
+     ],
+     "preferences": "Longest horizon (-2), autonomous field work, some public contact"
+    },
+    {
+     "id": "vet.wildlife",
+     "distinct": "Studies and manages animal populations by trapping, tagging and counting them",
+     "responsibilities": "Field surveys, population data analysis, species reports",
+     "skills": [
+      "wildlife_field_techniques",
+      "statistics"
+     ],
+     "motivations": [
+      "curiosity",
+      "social_impact"
+     ],
+     "preferences": "More research and data analysis, animal-focused"
+    },
+    {
+     "id": "firstresp.wildland_fire",
+     "distinct": "Fights wildfires on a crew all season; fire is the whole job rather than one tool of land management",
+     "responsibilities": "Cutting fireline, holding burnouts, mop-up",
+     "skills": [
+      "wildland_fire_suppression",
+      "physical_stamina"
+     ],
+     "motivations": [
+      "adventure",
+      "achievement"
+     ],
+     "preferences": "Short horizon, intense physical seasons, crew life"
+    },
+    {
+     "id": "agri.agronomy",
+     "distinct": "Advises farmers on this season's crops and yields instead of forests over decades",
+     "responsibilities": "Field scouting, soil and tissue tests, input recommendations",
+     "skills": [
+      "crop_agronomy"
+     ],
+     "motivations": [
+      "problem_solving",
+      "helping"
+     ],
+     "preferences": "One-season horizon, private-sector clients"
+    }
+   ],
+   "question_ids": [
+    "agri.qx1",
+    "agri.qx2"
+   ],
+   "fit_patterns": [
+    {
+     "id": "agri.forestry_conservation",
+     "pattern": "Picks the timber-and-burn plan in qx1 and the seasonal park ranger job in qx2"
+    },
+    {
+     "id": "agri.agronomy",
+     "pattern": "Picks diagnosing the corn yield in qx1"
+    },
+    {
+     "id": "vet.wildlife",
+     "pattern": "Not separated here; shows up through the vet questions for people drawn to animals over vegetation"
+    }
+   ]
+  },
+  {
+   "id": "agri.lx1",
+   "name": "Agricultural engineering vs. mechanical product design",
+   "kind": "lookalike",
+   "members": [
+    "agri.ag_engineering",
+    "hardware.mechanical_design"
+   ],
+   "common": "Both design machines and systems in CAD and test prototypes.",
+   "differences": [
+    {
+     "id": "agri.ag_engineering",
+     "distinct": "Engineering for farms and food plants: irrigation, grain handling, barns and farm machinery, often for equipment makers or ag agencies."
+    },
+    {
+     "id": "hardware.mechanical_design",
+     "distinct": "General product design: housings, brackets and mechanisms for consumer, auto or medical products built at volume."
+    }
+   ],
+   "question_ids": []
   }
  ],
  "questions": [
@@ -3649,6 +4241,158 @@
     "mode"
    ],
    "why": "Signals the creative product, teaching, building and business/selling leanings inside the field."
+  },
+  {
+   "id": "agri.qx1",
+   "stage": "refine",
+   "prompt": "A landowner calls about 300 acres of woods, pasture and cropland. Which part of the job do you want?",
+   "choices": [
+    {
+     "id": "a",
+     "label": "Measure the timber, mark which trees to cut, and plan a prescribed burn to lower the wildfire risk",
+     "effects": {
+      "agri.forestry_conservation": 3,
+      "agri.food_product_dev": -1
+     },
+     "dims": {
+      "horizon": -2,
+      "physical": 2
+     },
+     "motivations": [
+      "tangible"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "Figure out why the corn yielded 20% less this year and what to apply next spring",
+     "effects": {
+      "agri.agronomy": 3,
+      "agri.forestry_conservation": -1
+     },
+     "dims": {
+      "horizon": 1
+     },
+     "motivations": [
+      "problem_solving"
+     ]
+    },
+    {
+     "id": "c",
+     "label": "Run a workshop for 30 landowners on soil-health practices and the cost-share programs that pay for them",
+     "effects": {
+      "agri.ag_extension": 3,
+      "agri.forestry_conservation": 1
+     },
+     "dims": {
+      "audience": 2
+     },
+     "motivations": [
+      "helping"
+     ]
+    },
+    {
+     "id": "d",
+     "label": "Work out whether renting the pasture for cattle or planting hay makes more money this year",
+     "effects": {
+      "agri.farm_management": 3,
+      "agri.forestry_conservation": -1
+     },
+     "dims": {
+      "horizon": 1
+     },
+     "motivations": [
+      "money"
+     ]
+    }
+   ],
+   "differentiates": [
+    "agri.forestry_conservation",
+    "agri.agronomy",
+    "agri.ag_extension",
+    "agri.farm_management"
+   ],
+   "dimensions": [
+    "horizon",
+    "physical",
+    "audience"
+   ],
+   "why": "Separates managing forests and fire over decades from this-season crop advice, teaching and running the farm business."
+  },
+  {
+   "id": "agri.qx2",
+   "stage": "refine",
+   "prompt": "Which first job would you actually take?",
+   "choices": [
+    {
+     "id": "a",
+     "label": "Seasonal park ranger in a national forest: lead campfire talks, patrol trails, and join a fire crew if a fire starts",
+     "effects": {
+      "agri.forestry_conservation": 3,
+      "agri.food_safety_quality": -2
+     },
+     "dims": {
+      "location": -2,
+      "physical": 2
+     },
+     "motivations": [
+      "adventure"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "Quality technician in a food plant near a city, with steady day-shift hours",
+     "effects": {
+      "agri.food_safety_quality": 2,
+      "agri.food_product_dev": 1,
+      "agri.forestry_conservation": -2
+     },
+     "dims": {
+      "schedule": -1
+     },
+     "motivations": [
+      "security"
+     ]
+    },
+    {
+     "id": "c",
+     "label": "Extension assistant in a county office, planning 4-H events and farmer field days",
+     "effects": {
+      "agri.ag_extension": 2
+     },
+     "dims": {
+      "audience": 2
+     },
+     "motivations": [
+      "helping"
+     ]
+    },
+    {
+     "id": "d",
+     "label": "Herd manager trainee on a large dairy",
+     "effects": {
+      "agri.animal_science": 2,
+      "agri.forestry_conservation": -1
+     },
+     "dims": {
+      "physical": 2
+     },
+     "motivations": [
+      "tangible"
+     ]
+    }
+   ],
+   "differentiates": [
+    "agri.forestry_conservation",
+    "agri.food_safety_quality",
+    "agri.ag_extension",
+    "agri.animal_science"
+   ],
+   "dimensions": [
+    "location",
+    "physical",
+    "schedule"
+   ],
+   "why": "Separates outdoor public-land work, with seasonal starts and remote postings, from plant, county-office and livestock jobs."
   }
  ],
  "new_skills": [
@@ -3693,6 +4437,12 @@
    "name": "Livestock production and husbandry",
    "category": "operational",
    "definition": "Day-to-day care and performance management of cattle, swine, poultry or dairy herds: handling, biosecurity, vaccination schedules, breeding and records like average daily gain, mortality and feed conversion."
+  },
+  {
+   "id": "forest_inventory_silviculture",
+   "name": "Forest inventory and silviculture",
+   "category": "technical",
+   "definition": "Measuring forests with plot cruises (tree diameter, height, volume and growth) and writing prescriptions for harvest, thinning, planting and prescribed fire that move a stand toward its management goals"
   }
  ],
  "sources": [
@@ -4015,6 +4765,66 @@
    "published": "2025",
    "scope": "US",
    "type": "salary_database"
+  },
+  {
+   "id": "x1",
+   "title": "Conservation Scientists and Foresters (Occupational Outlook Handbook)",
+   "publisher": "U.S. Bureau of Labor Statistics",
+   "url": "https://www.bls.gov/ooh/life-physical-and-social-science/conservation-scientists.htm",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "government"
+  },
+  {
+   "id": "x2",
+   "title": "What Park Rangers Earn",
+   "publisher": "WorldAtlas",
+   "url": "https://www.worldatlas.com/national-parks/what-park-rangers-earn.html",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "publication"
+  },
+  {
+   "id": "x3",
+   "title": "Forester (Silver Lake, OR) job posting",
+   "publisher": "CareerBuilder (USDA Forest Service posting)",
+   "url": "https://www.careerbuilder.com/job-details/forester-silver-lake-or--2e8090cd-f115-40fb-8cd2-ab2c5ef8be01",
+   "accessed": "2026-12-06",
+   "published": "",
+   "scope": "US",
+   "type": "employer_posting"
+  },
+  {
+   "id": "x4",
+   "title": "Job: Forester (Silviculture), Dept. of Agriculture, Bly and Lakeview, OR",
+   "publisher": "The Evergreen State College MES Weekly",
+   "url": "https://sites.evergreen.edu/mesweekly/job-forester-silviculture-dept-of-agriculture-bly-and-lakeview-or/",
+   "accessed": "2026-12-06",
+   "published": "",
+   "scope": "US",
+   "type": "employer_posting"
+  },
+  {
+   "id": "x5",
+   "title": "Park Ranger Series 0025 (qualification standard)",
+   "publisher": "U.S. Office of Personnel Management",
+   "url": "https://www.opm.gov/qualifications/standards/IORs/gs0000/0025.htm",
+   "accessed": "2026-12-06",
+   "published": "",
+   "scope": "US",
+   "type": "government"
+  },
+  {
+   "id": "x6",
+   "title": "National Wages 19-1031.03 - Park Naturalists",
+   "publisher": "O*NET OnLine (U.S. Department of Labor)",
+   "url": "https://www.onetonline.org/link/localwages/19-1031.03",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "government"
   }
  ]
 }

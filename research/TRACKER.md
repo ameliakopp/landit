@@ -13,57 +13,57 @@ Status ladder: discovered → researched (file exists) → structured (passes sc
 | partner | Partnerships | validated, integrated | 7 | 7 / 0 / 0 | 51 | 0.59 | 6 |
 | pm | Product management | validated, integrated | 7 | 5 / 2 / 0 | 35 | 0.55 | 6 |
 | ux | UX & product design | validated, integrated | 8 | 6 / 2 / 0 | 36 | 0.59 | 6 |
-| data | Data analytics | validated, integrated | 8 | 4 / 4 / 0 | 31 | 0.54 | 6 |
+| data | Data analytics | validated, integrated | 9 | 4 / 5 / 0 | 42 | 0.54 | 8 |
 | consult | Consulting | validated, integrated | 8 | 7 / 1 / 0 | 33 | 0.58 | 6 |
 | finance | Investment banking & finance | validated, integrated | 8 | 6 / 2 / 0 | 32 | 0.57 | 6 |
-| swe | Software engineering | validated, integrated | 7 | 7 / 0 / 0 | 28 | 0.63 | 6 |
+| swe | Software engineering | validated, integrated | 9 | 9 / 0 / 0 | 51 | 0.62 | 9 |
 | events | Event & experiential marketing | validated, integrated | 7 | 3 / 4 / 0 | 26 | 0.59 | 6 |
-| comms | Communications & PR | validated, integrated | 7 | 4 / 3 / 0 | 41 | 0.59 | 6 |
+| comms | Communications & PR | validated, integrated | 6 | 3 / 3 / 0 | 41 | 0.58 | 6 |
 | journal | Editorial & journalism | validated, integrated | 7 | 7 / 0 / 0 | 38 | 0.60 | 6 |
-| people | People & HR | validated, integrated | 7 | 7 / 0 / 0 | 27 | 0.68 | 5 |
-| ops | Operations | validated, integrated | 7 | 5 / 2 / 0 | 36 | 0.59 | 7 |
+| people | People & HR | validated, integrated | 6 | 6 / 0 / 0 | 27 | 0.66 | 5 |
+| ops | Operations | validated, integrated | 7 | 6 / 1 / 0 | 45 | 0.61 | 9 |
 | sales | Sales & business development | validated, integrated | 8 | 6 / 2 / 0 | 38 | 0.61 | 7 |
-| program | Program & community work | validated, integrated | 7 | 7 / 0 / 0 | 28 | 0.66 | 6 |
-| sustain | Sustainability | validated, integrated | 6 | 4 / 2 / 0 | 31 | 0.55 | 6 |
+| program | Program & community work | validated, integrated | 6 | 6 / 0 / 0 | 28 | 0.65 | 6 |
+| sustain | Sustainability | validated, integrated | 7 | 5 / 2 / 0 | 41 | 0.56 | 8 |
 | research | Research & strategy | validated, integrated | 6 | 3 / 3 / 0 | 42 | 0.63 | 6 |
 | strategy | Business strategy | validated, integrated | 7 | 6 / 1 / 0 | 38 | 0.60 | 6 |
 | vc | Venture capital & startups | validated, integrated | 6 | 5 / 1 / 0 | 30 | 0.49 | 5 |
-| policy | Public policy research | validated, integrated | 7 | 4 / 2 / 1 | 36 | 0.61 | 6 |
+| policy | Public policy research | validated, integrated | 6 | 3 / 2 / 1 | 45 | 0.58 | 9 |
 | visual | Graphic & visual design | validated, integrated | 7 | 7 / 0 / 0 | 32 | 0.64 | 6 |
 | recruit | Recruiting & talent | validated, integrated | 8 | 7 / 1 / 0 | 44 | 0.63 | 6 |
 | creator | Creator & influencer marketing | validated, integrated | 6 | 4 / 2 / 0 | 34 | 0.54 | 6 |
 | accounting | Accounting & audit | validated, integrated | 7 | 6 / 1 / 0 | 19 | 0.64 | 6 |
 | supply | Supply chain & logistics | validated, integrated | 7 | 5 / 2 / 0 | 44 | 0.62 | 6 |
-| health | Healthcare & public health | validated, integrated | 6 | 4 / 2 / 0 | 42 | 0.62 | 5 |
-| edu | Education & learning design | validated, integrated | 8 | 8 / 0 / 0 | 24 | 0.64 | 6 |
-| legal | Law & legal | validated, integrated | 7 | 7 / 0 / 0 | 22 | 0.69 | 6 |
-| ai | AI & machine learning | validated, integrated | 6 | 5 / 1 / 0 | 34 | 0.53 | 6 |
+| health | Healthcare & public health | validated, integrated | 7 | 5 / 2 / 0 | 49 | 0.63 | 7 |
+| edu | Education & learning design | validated, integrated | 8 | 8 / 0 / 0 | 36 | 0.63 | 8 |
+| legal | Law & legal | validated, integrated | 9 | 8 / 1 / 0 | 47 | 0.67 | 9 |
+| ai | AI & machine learning | validated, integrated | 7 | 5 / 2 / 0 | 43 | 0.52 | 9 |
 | hardware | Hardware & mechanical engineering | validated, integrated | 7 | 7 / 0 / 0 | 29 | 0.61 | 6 |
-| campaign | Political campaigns | validated, integrated | 7 | 5 / 2 / 0 | 38 | 0.60 | 6 |
-| legis | Legislative & government offices | validated, integrated | 7 | 5 / 2 / 0 | 22 | 0.63 | 6 |
-| advocacy | Advocacy & organizing | validated, integrated | 6 | 4 / 2 / 0 | 43 | 0.64 | 6 |
+| campaign | Political campaigns | validated, integrated | 5 | 4 / 1 / 0 | 38 | 0.61 | 6 |
+| legis | Legislative & government offices | validated, integrated | 5 | 4 / 1 / 0 | 22 | 0.65 | 6 |
+| advocacy | Advocacy & organizing | validated, integrated | 5 | 4 / 1 / 0 | 43 | 0.66 | 6 |
 | polcomms | Political communications | validated, integrated | 7 | 7 / 0 / 0 | 32 | 0.61 | 6 |
 | intl | International affairs | validated, integrated | 6 | 3 / 3 / 0 | 33 | 0.55 | 6 |
-| polling | Polling & political data | validated, integrated | 5 | 4 / 1 / 0 | 38 | 0.63 | 6 |
-| elec | Electrician | validated, integrated | 6 | 2 / 4 / 0 | 33 | 0.64 | 6 |
+| polling | Polling & political data | validated, integrated | 4 | 4 / 0 / 0 | 38 | 0.64 | 6 |
+| elec | Electrician | validated, integrated | 7 | 3 / 4 / 0 | 41 | 0.65 | 8 |
 | auto | Auto mechanic | validated, integrated | 6 | 4 / 2 / 0 | 24 | 0.63 | 6 |
 | plumb | Plumber | validated, integrated | 6 | 4 / 2 / 0 | 36 | 0.62 | 6 |
 | hvac | HVAC technician | validated, integrated | 6 | 5 / 1 / 0 | 27 | 0.62 | 6 |
-| fashion | Fashion design & buying | validated, integrated | 7 | 4 / 3 / 0 | 36 | 0.64 | 6 |
-| film | Film & TV production | validated, integrated | 8 | 6 / 1 / 1 | 33 | 0.59 | 6 |
+| fashion | Fashion design & buying | validated, integrated | 10 | 7 / 3 / 0 | 55 | 0.61 | 9 |
+| film | Film & TV production | validated, integrated | 9 | 7 / 1 / 1 | 49 | 0.59 | 8 |
 | music | Music & entertainment | validated, integrated | 7 | 6 / 1 / 0 | 37 | 0.56 | 6 |
 | sports | Sports business | validated, integrated | 7 | 5 / 1 / 1 | 58 | 0.59 | 6 |
 | hosp | Hospitality & restaurants | validated, integrated | 6 | 6 / 0 / 0 | 36 | 0.64 | 6 |
-| nursing | Nursing & allied health | validated, integrated | 7 | 7 / 0 / 0 | 24 | 0.69 | 6 |
+| nursing | Nursing & allied health | validated, integrated | 11 | 11 / 0 / 0 | 41 | 0.70 | 9 |
 | teaching | Teaching | validated, integrated | 7 | 6 / 1 / 0 | 19 | 0.71 | 6 |
 | realestate | Real estate | validated, integrated | 7 | 6 / 1 / 0 | 33 | 0.64 | 6 |
 | arch | Architecture & interior design | validated, integrated | 7 | 5 / 2 / 0 | 35 | 0.54 | 6 |
 | cyber | Cybersecurity | validated, integrated | 7 | 5 / 2 / 0 | 38 | 0.58 | 6 |
-| labsci | Lab science & biotech | validated, integrated | 7 | 6 / 1 / 0 | 34 | 0.60 | 6 |
-| socwork | Social work & counseling | validated, integrated | 7 | 4 / 3 / 0 | 29 | 0.60 | 6 |
+| labsci | Lab science & biotech | validated, integrated | 9 | 8 / 1 / 0 | 46 | 0.61 | 8 |
+| socwork | Social work & counseling | validated, integrated | 9 | 6 / 3 / 0 | 39 | 0.61 | 8 |
 | fundraise | Nonprofit fundraising | validated, integrated | 7 | 4 / 3 / 0 | 31 | 0.61 | 6 |
 | construct | Construction, welding & carpentry | validated, integrated | 8 | 7 / 1 / 0 | 31 | 0.66 | 6 |
-| firstresp | Firefighting, EMT & police | validated, integrated | 6 | 6 / 0 / 0 | 21 | 0.67 | 6 |
+| firstresp | Firefighting, EMT & police | validated, integrated | 10 | 10 / 0 / 0 | 38 | 0.68 | 9 |
 | military | Military | validated, integrated | 7 | 7 / 0 / 0 | 29 | 0.64 | 6 |
 | beauty | Beauty & cosmetology | validated, integrated | 6 | 4 / 2 / 0 | 23 | 0.63 | 6 |
 | fitness | Fitness & coaching | validated, integrated | 8 | 6 / 1 / 1 | 26 | 0.64 | 6 |
@@ -71,18 +71,32 @@ Status ladder: discovered → researched (file exists) → structured (passes sc
 | wealth | Wealth management | validated, integrated | 6 | 4 / 2 / 0 | 39 | 0.62 | 5 |
 | insure | Insurance & risk | validated, integrated | 7 | 4 / 3 / 0 | 20 | 0.66 | 6 |
 | bank | Commercial banking | validated, integrated | 6 | 6 / 0 / 0 | 41 | 0.64 | 6 |
-| itsupport | IT support & cloud infrastructure | validated, integrated | 6 | 5 / 1 / 0 | 29 | 0.65 | 6 |
+| itsupport | IT support & cloud infrastructure | validated, integrated | 7 | 6 / 1 / 0 | 43 | 0.64 | 8 |
 | civileng | Civil & environmental engineering | validated, integrated | 7 | 4 / 3 / 0 | 32 | 0.57 | 7 |
 | manufact | Manufacturing & production technology | validated, integrated | 6 | 6 / 0 / 0 | 23 | 0.68 | 6 |
-| agri | Agriculture & food science | validated, integrated | 8 | 6 / 2 / 0 | 32 | 0.60 | 6 |
+| agri | Agriculture & food science | validated, integrated | 9 | 7 / 2 / 0 | 38 | 0.60 | 8 |
 | vet | Veterinary medicine & animal care | validated, integrated | 7 | 4 / 3 / 0 | 21 | 0.63 | 6 |
-| geo | Earth science & GIS | validated, integrated | 7 | 3 / 4 / 0 | 29 | 0.64 | 6 |
+| geo | Earth science & GIS | validated, integrated | 8 | 4 / 4 / 0 | 34 | 0.64 | 8 |
 | planning | Urban & regional planning | validated, integrated | 6 | 5 / 1 / 0 | 32 | 0.58 | 6 |
 | museum | Libraries, museums & archives | validated, integrated | 7 | 6 / 1 / 0 | 32 | 0.65 | 6 |
 | translate | Translation & interpreting | validated, integrated | 7 | 4 / 3 / 0 | 34 | 0.53 | 6 |
+| agency | Advertising agencies | structured, integrated (not fact-checked) | 5 | 2 / 3 / 0 | 36 | 0.55 | 5 |
+| growth | Growth & performance marketing | structured, integrated (not fact-checked) | 6 | 1 / 5 / 0 | 38 | 0.56 | 6 |
+| medicine | Medicine, dentistry & pharmacy | structured, integrated (not fact-checked) | 7 | 7 / 0 / 0 | 27 | 0.71 | 6 |
+| eng | Aerospace, biomedical & chemical engineering | structured, integrated (not fact-checked) | 5 | 4 / 1 / 0 | 40 | 0.68 | 6 |
+| games | Video games | structured, integrated (not fact-checked) | 5 | 5 / 0 / 0 | 45 | 0.57 | 5 |
 
-Totals: 72 app fields; 72 research files; 493 specialization profiles; 430 questions; 187 clusters.
+Totals: 77 app fields; 77 research files; 539 specialization profiles; 503 questions; 243 clusters.
 
 ## Warnings
 
-None.
+- taxonomy [motivation] ai.ai_training_data: primary motivation "autonomy" draws people who want autonomy, but the work is closely directed (autonomy=-1)
+- taxonomy [broad] civileng.environmental "Environmental engineering" is named like its whole function ("Civil & environmental engineering") and shares titles with 1 sibling specialization: a category, not a job?
+- taxonomy [pay] cyber.application_security: entry pay range sits above the mid range (mixed bases, e.g. total comp vs base?)
+- taxonomy [thin] events.venue_events: thin research (1 sourced claims)
+- taxonomy [pay] hosp.revenue_management: entry pay range sits above the mid range (mixed bases, e.g. total comp vs base?)
+- taxonomy [broad] medicine.physician "Physician (MD or DO)" is named like its whole function ("Physicians & physician assistants") and shares titles with 1 sibling specialization: a category, not a job?
+- taxonomy [thin] recruit.high_volume: thin research (1 sourced claims)
+- taxonomy [thin] supply.retail_buying: thin research (1 sourced claims)
+- taxonomy [pay] swe.backend: entry pay range sits above the mid range (mixed bases, e.g. total comp vs base?)
+- taxonomy [skills] firstresp.fire_prevention: shares none of its core skills with the other 2 safety.fire specializations (wrong function, or skills mis-tagged?)

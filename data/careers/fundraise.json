@@ -2,7 +2,7 @@
  "schema": 1,
  "field_id": "fundraise",
  "field_title": "Nonprofit fundraising",
- "family": "Nonprofit, community & social impact",
+ "family": "Nonprofit & social impact",
  "is_new_family": false,
  "researched_at": "2026-12-06",
  "researcher_notes": "Split by who the money comes from and what the person does all week: many small donors through mail and calls (annual_giving) versus online channels with constant testing (digital_fundraising), large personal asks from a portfolio (major_gifts), legacy gifts through wills and trusts (planned_giving), foundations and companies through proposals (institutional_giving), and two behind-the-scenes support functions: researching donors (prospect_research) and keeping gift records and the CRM accurate (development_operations). Merged: Development Associate, Development Intern and Fundraising Associate are mostly annual-giving work at small shops, so they are entry titles there; donor relations/stewardship is folded into annual giving and major gifts because few employers outside large universities staff it separately; prospect management is kept with prospect research. Grant writer and foundation relations are one profile here; post-award grants compliance stays in program.grants_management. Nonprofit galas stay in events.nonprofit_events and candidate fundraising in campaign.finance (both referenced in questions/clusters). No emerging specialization was added: SMS and monthly-giving roles appear inside digital and annual giving rather than as separate job families. Pay: BLS SOC 13-1131 Fundraisers (May 2025 median $72,550; 6% projected growth 2025-2035) anchors every profile as the closest SOC; Payscale/Salary.com/ZipRecruiter/Zippia 2026 pages give title ranges. Digital fundraising, prospect research and development operations rely on a few job postings or conflicting aggregators, so they are marked estimated.",
@@ -11,6 +11,14 @@
    "id": "fundraise.annual_giving",
    "name": "Annual giving and direct response",
    "parent_field": "fundraise",
+   "function": "impact.fundraising",
+   "industry_ids": [
+    "nonprofit",
+    "education",
+    "media_ent",
+    "culture",
+    "healthcare"
+   ],
    "subcategory": "Yearly gifts from many donors: mail, phone, giving days, membership",
    "status": "established",
    "summary": "You run the campaigns that get thousands of regular people to give $25 to $2,500 every year, through letters, emails, phone calls and giving days, and you track who renews.",
@@ -380,6 +388,14 @@
    "id": "fundraise.digital_fundraising",
    "name": "Digital and online fundraising",
    "parent_field": "fundraise",
+   "function": "impact.fundraising",
+   "industry_ids": [
+    "nonprofit",
+    "politics",
+    "environment",
+    "advertising",
+    "healthcare"
+   ],
    "subcategory": "Email, donation pages, online ads, peer-to-peer and giving-day campaigns",
    "status": "established",
    "summary": "You raise money online: you write fundraising emails, build donation pages, run ads and peer-to-peer campaigns, and test everything to see what gets more people to click 'Donate'.",
@@ -435,7 +451,6 @@
    "related": [
     "fundraise.annual_giving",
     "fundraise.development_operations",
-    "advocacy.digital_campaigns",
     "campaign.digital"
    ],
    "education": {
@@ -748,6 +763,13 @@
    "id": "fundraise.major_gifts",
    "name": "Major gifts (frontline fundraising)",
    "parent_field": "fundraise",
+   "function": "impact.fundraising",
+   "industry_ids": [
+    "nonprofit",
+    "education",
+    "healthcare",
+    "culture"
+   ],
    "subcategory": "One-on-one relationships with donors who can give $10,000 to $1M+",
    "status": "established",
    "summary": "You manage a list of about 100-150 wealthy donors, meet them for coffee or visits, learn what they care about, and ask them in person for large gifts.",
@@ -1121,8 +1143,22 @@
   },
   {
    "id": "fundraise.institutional_giving",
-   "name": "Foundation, corporate and government grants",
+   "name": "Grant writing and institutional giving",
    "parent_field": "fundraise",
+   "function": "impact.fundraising",
+   "industry_ids": [
+    "nonprofit",
+    "education",
+    "culture",
+    "research",
+    "healthcare"
+   ],
+   "also_areas": [
+    "program"
+   ],
+   "merged_from": [
+    "program.grants_management"
+   ],
    "subcategory": "Institutional giving: proposals and relationships with foundations and companies",
    "status": "established",
    "summary": "You win money from foundations, companies and government by researching who funds your kind of work, writing persuasive proposals, and reporting back on how the money was used.",
@@ -1142,21 +1178,39 @@
      "Grants Manager",
      "Corporate Partnerships Manager (nonprofit side)",
      "Proposal Writer",
-     "Foundation Relations Officer"
+     "Foundation Relations Officer",
+     "Nonprofit Development Intern (grants)",
+     "Grants Assistant",
+     "Grants Coordinator",
+     "Grants Specialist",
+     "Institutional Giving Associate",
+     "Foundation Relations Coordinator",
+     "Development Associate, Grants",
+     "Grants Compliance Specialist"
     ]
    },
    "industries": [
     "Human-services, education and health nonprofits",
     "Universities (corporate and foundation relations offices)",
     "Arts organizations",
-    "International NGOs"
+    "International NGOs",
+    "Nonprofits",
+    "Universities and research institutes",
+    "Hospitals",
+    "Local government",
+    "Schools and districts",
+    "Foundations (grantmaker side)"
    ],
    "employers": [
     "University corporate and foundation relations offices",
     "Groundswell Fund",
     "Food & Water Watch",
     "Center for Constitutional Rights",
-    "Grant writing consultancies"
+    "Grant writing consultancies",
+    "Large human-services nonprofits",
+    "University offices of sponsored programs",
+    "City grant offices",
+    "Community foundations"
    ],
    "seniority": [
     {
@@ -1177,7 +1231,6 @@
    ],
    "progression": "Grants intern -> Grants Associate -> Grant Writer / Foundation Relations Manager -> Director of Foundation & Corporate Relations; many later freelance as grant consultants",
    "related": [
-    "program.grants_management",
     "fundraise.prospect_research",
     "program.corporate_social_impact",
     "partner.sponsorship_sales"
@@ -1482,6 +1535,13 @@
    "id": "fundraise.planned_giving",
    "name": "Planned giving (gift planning)",
    "parent_field": "fundraise",
+   "function": "impact.fundraising",
+   "industry_ids": [
+    "nonprofit",
+    "education",
+    "healthcare",
+    "culture"
+   ],
    "subcategory": "Bequests, gift annuities, trusts and gifts of stock or property",
    "status": "established",
    "summary": "You help older donors leave money to a cause in their will or through trusts and annuities, which means long, patient conversations and knowing the basics of tax and estate planning.",
@@ -1824,6 +1884,14 @@
    "id": "fundraise.prospect_research",
    "name": "Prospect research and prospect management",
    "parent_field": "fundraise",
+   "function": "impact.fundraising",
+   "industry_ids": [
+    "nonprofit",
+    "education",
+    "healthcare",
+    "culture",
+    "consulting"
+   ],
    "subcategory": "Finding and profiling potential donors; managing gift officer portfolios",
    "status": "established",
    "summary": "You are the detective of fundraising: you use public records and databases to figure out who could give a big gift and how much, and you write the briefings gift officers read before a visit.",
@@ -2183,6 +2251,13 @@
    "id": "fundraise.development_operations",
    "name": "Development operations and gift processing",
    "parent_field": "fundraise",
+   "function": "impact.fundraising",
+   "industry_ids": [
+    "nonprofit",
+    "education",
+    "healthcare",
+    "consulting"
+   ],
    "subcategory": "Advancement services: donor database, gift entry, receipts, reporting",
    "status": "established",
    "summary": "You keep the fundraising machine running behind the scenes: you enter and receipt every gift, keep the donor database clean in Raiser's Edge or Salesforce, and build the reports everyone uses.",
@@ -2239,7 +2314,7 @@
     "fundraise.prospect_research",
     "fundraise.annual_giving",
     "fundraise.digital_fundraising",
-    "program.grants_management"
+    "fundraise.institutional_giving"
    ],
    "education": {
     "typical": "Bachelor's in any field; accounting, information systems or data coursework helps",
@@ -2627,8 +2702,7 @@
    "members": [
     "fundraise.institutional_giving",
     "fundraise.prospect_research",
-    "fundraise.development_operations",
-    "program.grants_management"
+    "fundraise.development_operations"
    ],
    "common": "Desk-based roles that rarely meet individual donors but make fundraising possible.",
    "differences": [
@@ -2676,20 +2750,6 @@
       "mastery"
      ],
      "preferences": "Highly structured, executional"
-    },
-    {
-     "id": "program.grants_management",
-     "distinct": "Post-award compliance and budget tracking on grants (program field)",
-     "responsibilities": "Grant budgets, compliance, funder reports",
-     "skills": [
-      "grant_writing",
-      "budgeting",
-      "compliance"
-     ],
-     "motivations": [
-      "social_impact"
-     ],
-     "preferences": "Structured, compliance-focused"
     }
    ],
    "question_ids": [

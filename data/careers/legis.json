@@ -2,7 +2,7 @@
  "schema": 1,
  "field_id": "legis",
  "field_title": "Legislative & government offices",
- "family": "Politics & government",
+ "family": "Government, policy & politics",
  "is_new_family": false,
  "researched_at": "2026-12-06",
  "researcher_notes": "Split by what the person does all week inside or around a legislature, not by chamber or level of government: issue staff (legislative correspondent through legislative director are one ladder, merged), constituent casework (district offices; very different day and the highest new-grad access), scheduling and office operations (staff assistant, scheduler, office manager, chief of staff ladder), press and digital for the lawmaker, committee staff (specialist drafting, hearings and investigations; mostly experienced hires), nonpartisan legislative research and bill drafting (CRS, Legislative Counsel and state legislative service agencies; neutral by rule), and government affairs/legislative liaison (the outside-in side, kept because 'Government Affairs Intern' is a title this field shows; it overlaps policy.government_affairs, which carries lobbyist pay). Congress, state legislatures and city councils were not split because the same functions exist at each level; pay is sourced from CRS congressional staff pay reports (2024-2025 medians), so state and local pay is listed as missing. Elected legislators (SOC 11-1031) were excluded as a career path for students. BLS SOC 19-3094 (political scientists) was used only as a broad comparison for nonpartisan research staff. Several CRS figures were read from search-result excerpts of the reports and use different constant-dollar bases (2025 vs. 2026 dollars).",
@@ -11,6 +11,13 @@
    "id": "legis.legislative_assistant",
    "name": "Legislative assistant (issue staff in a lawmaker's office)",
    "parent_field": "legis",
+   "function": "gov.legislative",
+   "industry_ids": [
+    "government"
+   ],
+   "also_areas": [
+    "policy"
+   ],
    "subcategory": "Member office policy staff",
    "status": "established",
    "summary": "You own a list of issues for one lawmaker: you answer the public's letters about them, track the bills, and write the memo that tells your boss how to vote.",
@@ -67,9 +74,9 @@
    ],
    "progression": "Intern -> Staff Assistant or Legislative Correspondent -> Legislative Assistant -> Senior LA -> Legislative Director -> Chief of Staff, committee staff, or government affairs",
    "related": [
-    "policy.legislative_staff",
     "legis.committee_staff",
-    "legis.government_affairs",
+    "legis.constituent_services",
+    "policy.government_affairs",
     "legis.nonpartisan_services"
    ],
    "education": {
@@ -374,6 +381,10 @@
    "id": "legis.constituent_services",
    "name": "Constituent services and casework",
    "parent_field": "legis",
+   "function": "gov.legislative",
+   "industry_ids": [
+    "government"
+   ],
    "subcategory": "District office casework",
    "status": "established",
    "summary": "You help real people back home who are stuck with a federal or state agency, like a veteran whose benefits are late or a family whose passport won't arrive in time.",
@@ -427,7 +438,8 @@
    "related": [
     "legis.scheduling_operations",
     "program.community_engagement",
-    "policy.legislative_staff"
+    "legis.legislative_assistant",
+    "legis.committee_staff"
    ],
    "education": {
     "typical": "Bachelor's in any field; social work, political science or communications common. Language skills (often Spanish) are a plus.",
@@ -684,7 +696,7 @@
     "advancement": "Slower than DC policy jobs; path leads to District Director or local government roles.",
     "future_specializations": []
    },
-   "confidence": 0.75,
+   "confidence": 0.72,
    "missing": [
     "pay.entry.high",
     "pay.senior.high",
@@ -718,6 +730,13 @@
    "id": "legis.committee_staff",
    "name": "Committee staff (hearings, bills and oversight)",
    "parent_field": "legis",
+   "function": "gov.legislative",
+   "industry_ids": [
+    "government"
+   ],
+   "also_areas": [
+    "policy"
+   ],
    "subcategory": "Committee policy and investigations",
    "status": "established",
    "summary": "You are an issue expert working for a whole committee: you plan hearings, pick witnesses, write the bill text the committee votes on, and dig into whether agencies are doing their job.",
@@ -770,7 +789,7 @@
    "related": [
     "legis.legislative_assistant",
     "legis.nonpartisan_services",
-    "policy.legislative_staff"
+    "legis.constituent_services"
    ],
    "education": {
     "typical": "Bachelor's plus years of issue experience; many counsel roles require a JD, and PSMs often have a master's or agency/industry background.",
@@ -1070,6 +1089,10 @@
    "id": "legis.scheduling_operations",
    "name": "Scheduling and office operations",
    "parent_field": "legis",
+   "function": "gov.legislative",
+   "industry_ids": [
+    "government"
+   ],
    "subcategory": "Front office, scheduling and management",
    "status": "established",
    "summary": "You run the lawmaker's calendar and the office itself: who gets a meeting, where the boss is every half hour, and keeping the front desk, tours and interns running.",
@@ -1123,7 +1146,7 @@
    "progression": "Intern -> Staff Assistant -> Deputy Scheduler / Scheduler -> Director of Operations or Deputy Chief of Staff -> Chief of Staff",
    "related": [
     "legis.constituent_services",
-    "legis.member_communications",
+    "polcomms.press_office",
     "events.corporate_meetings"
    ],
    "education": {
@@ -1415,343 +1438,13 @@
    "researched_at": "2026-12-06"
   },
   {
-   "id": "legis.member_communications",
-   "name": "Press and digital for a lawmaker",
-   "parent_field": "legis",
-   "subcategory": "Official office communications",
-   "status": "established",
-   "summary": "You are the lawmaker's voice to the public: press releases, statements, social posts, newsletters and getting reporters to cover what the boss is doing.",
-   "titles": {
-    "entry": [
-     "Press Assistant",
-     "Digital Assistant",
-     "Communications Intern"
-    ],
-    "common": [
-     "Press Secretary",
-     "Digital Director",
-     "Communications Director"
-    ],
-    "alternative": [
-     "Digital Manager + Press Secretary",
-     "Deputy Communications Director",
-     "Press Aide (state legislature)",
-     "Newsletter and social writer"
-    ]
-   },
-   "industries": [
-    "Federal government (Congress)",
-    "State legislatures",
-    "Mayors' and governors' offices"
-   ],
-   "employers": [
-    "U.S. House member offices",
-    "U.S. Senate offices",
-    "Congressional leadership offices"
-   ],
-   "seniority": [
-    {
-     "level": "entry",
-     "title": "Press Assistant",
-     "years": "0-2"
-    },
-    {
-     "level": "mid",
-     "title": "Press Secretary",
-     "years": "2-5"
-    },
-    {
-     "level": "senior",
-     "title": "Communications Director",
-     "years": "5+"
-    }
-   ],
-   "progression": "Press intern or campaign comms -> Press Assistant -> Press Secretary -> Communications Director -> leadership or agency comms, or PR firms",
-   "related": [
-    "comms.public_affairs",
-    "legis.legislative_assistant",
-    "legis.scheduling_operations"
-   ],
-   "education": {
-    "typical": "Bachelor's in communications, journalism or political science; campaign communications experience is often preferred.",
-    "certifications": [],
-    "pathways": [
-     "Campaign press or digital staff",
-     "Local journalism",
-     "Press internship in a member office"
-    ]
-   },
-   "new_grad_access": "medium",
-   "work": {
-    "description": "Press secretaries and digital staff in a lawmaker's official office decide how the member's votes, bills and district work reach reporters and voters. They draft press releases, statements, talking points, speeches, op-eds and the e-newsletter, run the member's social accounts, log media requests and keep press archives. Digital staff make the video and graphics. The goal is local and national coverage that matches the office's priorities, inside House and Senate rules that bar official resources from campaigning.",
-    "responsibilities": [
-     "Draft press releases, statements, talking points and op-eds",
-     "Pitch and field reporters' questions and book interviews",
-     "Run the member's official social media and e-newsletter",
-     "Prepare the member for interviews and town halls",
-     "Track coverage and keep a press archive"
-    ],
-    "day_to_day": [
-     "Turn around a 3-sentence statement within 20 minutes of a breaking vote",
-     "Cut a 45-second vertical video of the member's floor speech for Instagram and X",
-     "Call a local TV reporter to pitch the member's visit to a new clinic",
-     "Log six media requests and decide which ones the member does",
-     "Draft talking points before a cable interview"
-    ],
-    "weekly": [
-     "E-newsletter to constituents",
-     "Coverage report for the Chief of Staff",
-     "Planning meeting on the week's message"
-    ],
-    "projects": [
-     "Rolling out a bill introduction with a press event",
-     "A district tour media plan",
-     "Year-end accomplishments video"
-    ],
-    "problems_solved": [
-     "How do we get coverage back home?",
-     "What do we say about this, and how fast?",
-     "How do we explain a complicated bill in one post?"
-    ],
-    "stakeholders": [
-     "The lawmaker",
-     "Communications Director and Chief of Staff",
-     "Reporters",
-     "Legislative staff",
-     "Constituents online"
-    ],
-    "collaboration": "Works with LAs to get policy right and with reporters all day; fast back-and-forth approvals with the Chief of Staff.",
-    "environment": "Mostly in person in DC or the district; phones on at night and weekends.",
-    "tools": [
-     "Meltwater or Cision media lists",
-     "Canva, Adobe Premiere or CapCut",
-     "X, Instagram, Facebook, YouTube",
-     "IQ or Fireside for e-newsletters"
-    ],
-    "kpis": [
-     "Earned media hits (especially local)",
-     "Social engagement and newsletter open rates",
-     "Speed of response to news"
-    ],
-    "strategic_vs_exec": "Press secretaries mostly execute; communications directors set the message strategy with the Chief of Staff.",
-    "entry_vs_senior": "Juniors clip coverage, post content and draft releases; senior staff manage reporters and plan message strategy."
-   },
-   "skills": [
-    {
-     "id": "copywriting",
-     "importance": 3,
-     "essential": true,
-     "level": "entry",
-     "trainable": true,
-     "usage": "Fast statements, releases and social copy in the boss's voice"
-    },
-    {
-     "id": "media_relations",
-     "importance": 3,
-     "essential": true,
-     "level": "entry",
-     "trainable": true,
-     "usage": "Pitching and handling reporters"
-    },
-    {
-     "id": "social_media_mgmt",
-     "importance": 2,
-     "essential": true,
-     "level": "entry",
-     "trainable": true,
-     "usage": "Running official accounts"
-    },
-    {
-     "id": "news_judgment",
-     "importance": 2,
-     "essential": true,
-     "level": "entry",
-     "trainable": true,
-     "usage": "Knowing what will get covered and what's risky"
-    },
-    {
-     "id": "video_editing",
-     "importance": 2,
-     "essential": false,
-     "level": "entry",
-     "trainable": true,
-     "usage": "Cutting floor speeches into short clips"
-    },
-    {
-     "id": "crisis_communications",
-     "importance": 2,
-     "essential": false,
-     "level": "advanced",
-     "trainable": true,
-     "usage": "Responding when the boss is criticized"
-    },
-    {
-     "id": "composure_under_pressure",
-     "importance": 2,
-     "essential": true,
-     "level": "entry",
-     "trainable": true,
-     "usage": "Writing well with minutes to spare"
-    },
-    {
-     "id": "storytelling",
-     "importance": 2,
-     "essential": false,
-     "level": "entry",
-     "trainable": true,
-     "usage": "Making a bill matter to someone in the district"
-    },
-    {
-     "id": "government_process",
-     "importance": 1,
-     "essential": false,
-     "level": "entry",
-     "trainable": true,
-     "usage": "Knowing enough process to describe votes accurately"
-    }
-   ],
-   "differentiating_skills": [
-    "media_relations",
-    "copywriting",
-    "news_judgment"
-   ],
-   "motivations": {
-    "primary": [
-     "influence",
-     "creativity",
-     "recognition"
-    ],
-    "secondary": [
-     "variety"
-    ],
-    "why_rewarding": "Your words are on the news and in thousands of feeds the same day.",
-    "drawn_to": "Fast writers who follow news and social closely and like being plugged into politics.",
-    "not_for": "People who want deep policy work or hate being on call."
-   },
-   "dims": {
-    "collab": 1,
-    "structure": 0,
-    "mode": -2,
-    "level": 1,
-    "pace": 2,
-    "variability": 2,
-    "audience": 1,
-    "autonomy": 0,
-    "breadth": 1,
-    "horizon": 2,
-    "stability": -1,
-    "competition": 1,
-    "schedule": -2,
-    "location": -1,
-    "physical": -2
-   },
-   "experience": {
-    "stressors": [
-     "Breaking news at any hour",
-     "Mistakes are public",
-     "Pressure to land coverage"
-    ],
-    "frustrations": [
-     "Everything needs approval",
-     "Official-office rules limit what you can say"
-    ],
-    "burnout_risk": "high",
-    "hours": "45-60, plus nights and weekends on call",
-    "work_life": "Always reachable.",
-    "loves": [
-     "Seeing your work in the news",
-     "Fast pace",
-     "Skills that transfer to PR and campaigns"
-    ],
-    "dislikes": [
-     "Being on call",
-     "Approval chains",
-     "Partisan blowback"
-    ]
-   },
-   "pay": {
-    "region": "US",
-    "currency": "USD",
-    "entry": {
-     "low": null,
-     "high": null
-    },
-    "mid": {
-     "low": null,
-     "high": null
-    },
-    "senior": {
-     "low": 103106,
-     "high": 160940
-    },
-    "median": 103106,
-    "median_basis": "CRS IF13073: 2024 median pay for Communications Directors in U.S. House member offices, in 2025 dollars (press secretary median not confirmed)",
-    "confidence": "sourced",
-    "source_ids": [
-     "s2",
-     "s3"
-    ],
-    "structure": "Salary only; federal benefits.",
-    "variability": "medium",
-    "factors": [
-     "House vs. Senate vs. leadership office",
-     "Member's profile",
-     "DC vs. district"
-    ],
-    "geography": "Most roles are in Washington, DC; state legislative press staff pay not sourced.",
-    "notes": "Senior: House Communications Director 2024 median $103,106 (CRS IF13073, 2025 dollars) and Senate Communications Director FY2025 median $160,940 (CRS R44324, 2026 dollars). A House Press Secretary median of $78,605 appeared in one search excerpt but the same number was attributed to a different title in another excerpt, so it is not used. Entry and mid not sourced. Neither the House ($103,106) nor the Senate ($160,940) communications director figure was re-confirmed in fact-check; CRS IF13073 does list the Communications Director title."
-   },
-   "outlook": {
-    "demand": "stable",
-    "projection": null,
-    "trends": [
-     "Short video and social now central to official comms",
-     "Press and digital roles merging in smaller offices"
-    ],
-    "emerging": [
-     "Combined digital manager and press secretary roles"
-    ],
-    "ai_exposure": "high",
-    "ai_notes": "AI drafts releases, captions and clips quickly; judgment about what to say and relationships with reporters remain human.",
-    "stability": "Tied to the member; skills transfer well to PR, campaigns and corporate comms.",
-    "advancement": "Fast for strong writers; communications directors are senior staff.",
-    "future_specializations": [
-     "Official-office creator content"
-    ]
-   },
-   "confidence": 0.6,
-   "missing": [
-    "pay.entry",
-    "pay.mid",
-    "outlook.projection"
-   ],
-   "claims": [
-    {
-     "text": "A House press secretary posting includes drafting press releases, talking points, speeches, op-eds and newsletters, logging media requests and keeping press archives.",
-     "source_id": "s21",
-     "kind": "verified"
-    },
-    {
-     "text": "Senate Communications Director FY2025 median pay was $160,940 (2026 dollars).",
-     "source_id": "s3",
-     "kind": "verified"
-    },
-    {
-     "text": "CRS covers press secretary and communications director titles among congressional staff job ads.",
-     "source_id": "s16",
-     "kind": "verified"
-    },
-    {
-     "text": "Comms staff are on call nights and weekends when news breaks.",
-     "kind": "common_pattern"
-    }
-   ],
-   "researched_at": "2026-12-06"
-  },
-  {
    "id": "legis.nonpartisan_services",
    "name": "Nonpartisan legislative research and bill drafting",
    "parent_field": "legis",
+   "function": "gov.policy",
+   "industry_ids": [
+    "government"
+   ],
    "subcategory": "Legislative service agencies",
    "status": "established",
    "summary": "You work for the whole legislature, not one party: you research questions any lawmaker asks and turn their ideas into precise bill language, without taking sides.",
@@ -2083,337 +1776,6 @@
     }
    ],
    "researched_at": "2026-12-06"
-  },
-  {
-   "id": "legis.government_affairs",
-   "name": "Government affairs and legislative liaison",
-   "parent_field": "legis",
-   "subcategory": "Outside-in legislative work",
-   "status": "established",
-   "summary": "You work for a company, nonprofit, university or agency and deal with the legislature from the outside: tracking every bill that affects your organization and meeting staff to get your view heard.",
-   "titles": {
-    "entry": [
-     "Government Affairs Intern",
-     "Government Affairs Associate",
-     "Government Relations Coordinator"
-    ],
-    "common": [
-     "Government Affairs Manager",
-     "Director of Government Relations",
-     "Lobbyist"
-    ],
-    "alternative": [
-     "Legislative Affairs Specialist (agency)",
-     "State Government Affairs Associate",
-     "Public Policy Associate",
-     "Legislative Liaison"
-    ]
-   },
-   "industries": [
-    "Trade associations",
-    "Corporations",
-    "Nonprofits and universities",
-    "Lobbying firms",
-    "Government agencies"
-   ],
-   "employers": [
-    "Trade associations",
-    "Corporate government relations teams",
-    "University state relations offices"
-   ],
-   "seniority": [
-    {
-     "level": "entry",
-     "title": "Government Affairs Associate",
-     "years": "0-3"
-    },
-    {
-     "level": "mid",
-     "title": "Government Affairs Manager",
-     "years": "3-7"
-    },
-    {
-     "level": "senior",
-     "title": "Director / VP of Government Affairs",
-     "years": "8+"
-    }
-   ],
-   "progression": "Intern -> Associate/Coordinator -> Manager -> Director -> VP; many arrive after several years as Hill or state legislative staff",
-   "related": [
-    "policy.government_affairs",
-    "legis.legislative_assistant",
-    "comms.public_affairs"
-   ],
-   "education": {
-    "typical": "Bachelor's (political science, public policy, economics); Hill or state legislative experience is the biggest advantage.",
-    "certifications": [],
-    "pathways": [
-     "Hill internship then staff job",
-     "Government affairs internship at a trade association",
-     "State legislative session staff"
-    ]
-   },
-   "new_grad_access": "medium",
-   "work": {
-    "description": "Government affairs teams make sure an organization knows about every bill that touches it and that lawmakers hear its side. Associates monitor bills and hearings across Congress or many state legislatures, write weekly tracking reports and one-pagers, prepare testimony and set up meetings for senior lobbyists, and often run the political action committee paperwork. Agency legislative affairs staff do the same in reverse, answering Congress's questions for their department. Lobbying itself must be registered and disclosed.",
-    "responsibilities": [
-     "Track bills, amendments and hearings that affect the organization",
-     "Write bill summaries, one-pagers and testimony drafts",
-     "Schedule and prepare for meetings with legislative staff",
-     "Build coalitions with allied groups",
-     "Report to leadership on what's moving and what it means"
-    ],
-    "day_to_day": [
-     "Update the 60-bill tracking spreadsheet after a committee posts its agenda",
-     "Draft a one-page leave-behind on why a tax provision hurts members of the association",
-     "Watch a committee hearing livestream and email a 5-bullet summary",
-     "Book meetings with four Senate LAs for the CEO's fly-in day",
-     "Fill out lobbying disclosure report data for the quarter"
-    ],
-    "weekly": [
-     "Legislative update email to leadership",
-     "Coalition call with allied groups",
-     "Meetings or receptions with staffers"
-    ],
-    "projects": [
-     "Annual lobby day or fly-in",
-     "State legislative session plan across many states",
-     "Drafting model bill language"
-    ],
-    "problems_solved": [
-     "Which of 2,000 bills matter to us?",
-     "Who do we need to persuade, and with what?",
-     "How do we explain our position in one page?"
-    ],
-    "stakeholders": [
-     "Legislators and their staff",
-     "The organization's executives",
-     "Coalition partners",
-     "Outside lobbying firms"
-    ],
-    "collaboration": "Highly relationship-based; works with internal experts to build arguments and with staffers to deliver them.",
-    "environment": "Office in DC or a state capital, hybrid common; busy during session.",
-    "tools": [
-     "FiscalNote, Quorum or Bloomberg Government bill tracking",
-     "Excel",
-     "Lobbying disclosure filings",
-     "Outlook"
-    ],
-    "kpis": [
-     "Bills passed, amended or stopped",
-     "Meetings held with key offices",
-     "Accuracy and speed of tracking reports"
-    ],
-    "strategic_vs_exec": "Associates execute (tracking, logistics, writing); directors set strategy and own key relationships.",
-    "entry_vs_senior": "Entry staff track and write; seniors persuade lawmakers and manage coalitions."
-   },
-   "skills": [
-    {
-     "id": "government_process",
-     "importance": 3,
-     "essential": true,
-     "level": "entry",
-     "trainable": true,
-     "usage": "Knowing where a bill is and what can still change it"
-    },
-    {
-     "id": "persuasion",
-     "importance": 3,
-     "essential": true,
-     "level": "advanced",
-     "trainable": true,
-     "usage": "Making the organization's case to staff"
-    },
-    {
-     "id": "relationship_building",
-     "importance": 3,
-     "essential": true,
-     "level": "advanced",
-     "trainable": true,
-     "usage": "Building trust with staffers over years"
-    },
-    {
-     "id": "policy_analysis",
-     "importance": 2,
-     "essential": true,
-     "level": "entry",
-     "trainable": true,
-     "usage": "Figuring out what a bill means for the organization"
-    },
-    {
-     "id": "writing",
-     "importance": 2,
-     "essential": true,
-     "level": "entry",
-     "trainable": true,
-     "usage": "One-pagers, testimony and tracking reports"
-    },
-    {
-     "id": "networking",
-     "importance": 2,
-     "essential": true,
-     "level": "entry",
-     "trainable": true,
-     "usage": "Receptions, coalitions and alumni of the Hill"
-    },
-    {
-     "id": "compliance",
-     "importance": 1,
-     "essential": false,
-     "level": "entry",
-     "trainable": true,
-     "usage": "Lobbying registration and disclosure rules"
-    },
-    {
-     "id": "industry_knowledge",
-     "importance": 2,
-     "essential": false,
-     "level": "advanced",
-     "trainable": true,
-     "usage": "Knowing the sector you represent"
-    },
-    {
-     "id": "spreadsheets",
-     "importance": 1,
-     "essential": false,
-     "level": "entry",
-     "trainable": true,
-     "usage": "Bill tracking sheets"
-    }
-   ],
-   "differentiating_skills": [
-    "persuasion",
-    "relationship_building",
-    "industry_knowledge"
-   ],
-   "motivations": {
-    "primary": [
-     "influence",
-     "people"
-    ],
-    "secondary": [
-     "money",
-     "achievement",
-     "ideas"
-    ],
-    "why_rewarding": "You see a bill change because of your argument, and pay grows faster than inside government.",
-    "drawn_to": "Students who like politics and people and are comfortable representing a side.",
-    "not_for": "People who want to serve the public directly or are uncomfortable advocating for an organization's interests."
-   },
-   "dims": {
-    "collab": 1,
-    "structure": 1,
-    "mode": 0,
-    "level": -1,
-    "pace": 1,
-    "variability": 1,
-    "audience": 1,
-    "autonomy": 1,
-    "breadth": 0,
-    "horizon": -1,
-    "stability": 0,
-    "competition": 1,
-    "schedule": -1,
-    "location": -1,
-    "physical": -2
-   },
-   "experience": {
-    "stressors": [
-     "Session crunches",
-     "Losing a vote you worked on for months"
-    ],
-    "frustrations": [
-     "Lots of monitoring before you get to persuade",
-     "Public skepticism of lobbying"
-    ],
-    "burnout_risk": "medium",
-    "hours": "45-55; heavier during session and fly-ins",
-    "work_life": "More predictable than Hill jobs; evening receptions common.",
-    "loves": [
-     "Better pay",
-     "Strategy and relationships",
-     "Less tied to elections"
-    ],
-    "dislikes": [
-     "Being an advocate for one side",
-     "Monitoring grind"
-    ]
-   },
-   "pay": {
-    "region": "US",
-    "currency": "USD",
-    "entry": {
-     "low": 55000,
-     "high": 69000
-    },
-    "mid": {
-     "low": null,
-     "high": null
-    },
-    "senior": {
-     "low": null,
-     "high": null
-    },
-    "median": null,
-    "median_basis": "No BLS SOC for government affairs or lobbyists. Salary.com reported a $62,163 average (not median) for Government Affairs Associates in January 2026.",
-    "confidence": "estimated",
-    "source_ids": [
-     "s11",
-     "s12"
-    ],
-    "structure": "Base salary; bonuses common at corporations and lobbying firms.",
-    "variability": "high",
-    "factors": [
-     "Corporate or trade association vs. nonprofit",
-     "Hill experience",
-     "Federal vs. state",
-     "DC vs. elsewhere"
-    ],
-    "geography": "Washington, DC pays most; state capitals less.",
-    "notes": "Estimated: entry range is approximate, read from Salary.com's Government Affairs Associate 25th-75th percentile (average $62,163, Jan 2026) and checked against Payscale Government Affairs Representative averages of $61,111 (2025) and $72,908 (2026). These salary-database figures were not re-confirmed in fact-check. A $75,000-$110,000 DC posting range was removed because its link could not be confirmed. Mid and senior pay not sourced in this file; policy.government_affairs has lobbyist figures."
-   },
-   "outlook": {
-    "demand": "stable",
-    "projection": null,
-    "trends": [
-     "State legislatures are a growing focus",
-     "Bill-tracking software (FiscalNote, Quorum) automates monitoring"
-    ],
-    "emerging": [
-     "AI and tech government affairs teams"
-    ],
-    "ai_exposure": "medium",
-    "ai_notes": "AI tools flag and summarize relevant bills, shrinking monitoring work; persuasion and relationships remain human.",
-    "stability": "Steady; tied to the organization's issues rather than elections.",
-    "advancement": "Hill or state staff experience speeds promotion.",
-    "future_specializations": [
-     "Multistate AI policy tracking"
-    ]
-   },
-   "confidence": 0.5,
-   "missing": [
-    "pay.senior",
-    "pay.median",
-    "outlook.projection",
-    "pay.mid"
-   ],
-   "claims": [
-    {
-     "text": "Salary.com reported a $62,163 average Government Affairs Associate salary in January 2026.",
-     "source_id": "s11",
-     "kind": "verified"
-    },
-    {
-     "text": "Payscale reported Government Affairs Representative averages of $61,111 (2025) and $72,908 (2026).",
-     "source_id": "s12",
-     "kind": "verified"
-    },
-    {
-     "text": "Entry government affairs staff spend most of their time tracking bills and preparing materials for senior lobbyists.",
-     "kind": "common_pattern"
-    }
-   ],
-   "researched_at": "2026-12-06"
   }
  ],
  "clusters": [
@@ -2424,7 +1786,7 @@
     "legis.legislative_assistant",
     "legis.constituent_services",
     "legis.scheduling_operations",
-    "legis.member_communications"
+    "polcomms.press_office"
    ],
    "common": "Same boss, same small office, same election-tied job security; interns rotate through all four.",
    "differences": [
@@ -2472,21 +1834,6 @@
       "people"
      ],
      "preferences": "fast-paced, generalist, fixed schedule"
-    },
-    {
-     "id": "legis.member_communications",
-     "distinct": "Speaks for the boss in media and online",
-     "responsibilities": "Releases, statements, social, reporters",
-     "skills": [
-      "copywriting",
-      "media_relations",
-      "news_judgment"
-     ],
-     "motivations": [
-      "influence",
-      "creativity"
-     ],
-     "preferences": "creative, fastest pace, most variable"
     }
    ],
    "question_ids": [
@@ -2506,10 +1853,6 @@
     {
      "id": "legis.scheduling_operations",
      "pattern": "Picks running logistics and the calendar; satisfied by a day that went off without a hitch"
-    },
-    {
-     "id": "legis.member_communications",
-     "pattern": "Picks the statement and social post; energized by 15-minute deadlines"
     }
    ]
   },
@@ -2520,7 +1863,7 @@
     "legis.legislative_assistant",
     "legis.committee_staff",
     "legis.nonpartisan_services",
-    "legis.government_affairs"
+    "policy.government_affairs"
    ],
    "common": "All four read bills closely and influence what the law says; they differ in who they serve and whether they take sides.",
    "differences": [
@@ -2567,21 +1910,6 @@
       "security"
      ],
      "preferences": "independent, deliberate, cooperative, most stable"
-    },
-    {
-     "id": "legis.government_affairs",
-     "distinct": "Outside advocate for one organization",
-     "responsibilities": "Bill tracking, one-pagers, meetings with staff",
-     "skills": [
-      "persuasion",
-      "relationship_building",
-      "industry_knowledge"
-     ],
-     "motivations": [
-      "influence",
-      "money"
-     ],
-     "preferences": "competitive, people-facing, outside government"
     }
    ],
    "question_ids": [
@@ -2601,10 +1929,6 @@
     {
      "id": "legis.nonpartisan_services",
      "pattern": "Chooses the neutral research office when asked what to do after an election loss"
-    },
-    {
-     "id": "legis.government_affairs",
-     "pattern": "Chooses meeting staffers to make the organization's case; drawn to higher pay"
     }
    ]
   }
@@ -2622,7 +1946,7 @@
       "legis.legislative_assistant": 2,
       "legis.nonpartisan_services": 1,
       "legis.committee_staff": 1,
-      "legis.member_communications": -1
+      "polcomms.press_office": -1
      },
      "dims": {
       "mode": 1
@@ -2636,7 +1960,7 @@
      "label": "Call back the woman whose late Social Security check is the reason she called",
      "effects": {
       "legis.constituent_services": 3,
-      "legis.member_communications": -1
+      "polcomms.press_office": -1
      },
      "dims": {
       "audience": 2
@@ -2649,7 +1973,7 @@
      "id": "c",
      "label": "Write the boss's statement and the post that goes up in the next 20 minutes",
      "effects": {
-      "legis.member_communications": 3,
+      "polcomms.press_office": 3,
       "legis.nonpartisan_services": -2
      },
      "dims": {
@@ -2678,7 +2002,7 @@
    "differentiates": [
     "legis.legislative_assistant",
     "legis.constituent_services",
-    "legis.member_communications",
+    "polcomms.press_office",
     "legis.scheduling_operations"
    ],
    "dimensions": [
@@ -2718,8 +2042,8 @@
      "label": "Write a neutral background report that both parties will use",
      "effects": {
       "legis.nonpartisan_services": 3,
-      "legis.member_communications": -1,
-      "legis.government_affairs": -1
+      "polcomms.press_office": -1,
+      "policy.government_affairs": -1
      },
      "dims": {
       "competition": -2
@@ -2732,7 +2056,7 @@
      "id": "c",
      "label": "Meet with committee staff so your organization's view gets in the record",
      "effects": {
-      "legis.government_affairs": 3,
+      "policy.government_affairs": 3,
       "legis.nonpartisan_services": -2
      },
      "dims": {
@@ -2758,7 +2082,7 @@
    "differentiates": [
     "legis.committee_staff",
     "legis.nonpartisan_services",
-    "legis.government_affairs",
+    "policy.government_affairs",
     "legis.scheduling_operations"
    ],
    "dimensions": [
@@ -2788,7 +2112,7 @@
      "id": "b",
      "label": "Your boss's quote led the local evening news",
      "effects": {
-      "legis.member_communications": 2
+      "polcomms.press_office": 2
      },
      "dims": {
       "horizon": 2
@@ -2803,7 +2127,7 @@
      "effects": {
       "legis.legislative_assistant": 2,
       "legis.committee_staff": 1,
-      "legis.government_affairs": 1
+      "policy.government_affairs": 1
      },
      "dims": {
       "horizon": -1
@@ -2827,7 +2151,7 @@
      "label": "Members from both parties said your analysis was the one they trusted",
      "effects": {
       "legis.nonpartisan_services": 2,
-      "legis.government_affairs": -1
+      "policy.government_affairs": -1
      },
      "dims": {
       "competition": -2
@@ -2839,7 +2163,7 @@
    ],
    "differentiates": [
     "legis.constituent_services",
-    "legis.member_communications",
+    "polcomms.press_office",
     "legis.legislative_assistant",
     "legis.scheduling_operations",
     "legis.nonpartisan_services"
@@ -2859,7 +2183,7 @@
      "id": "a",
      "label": "A trade association's government affairs team, at a higher salary",
      "effects": {
-      "legis.government_affairs": 3,
+      "policy.government_affairs": 3,
       "legis.nonpartisan_services": -2
      },
      "dims": {
@@ -2874,8 +2198,8 @@
      "label": "A nonpartisan research office where it doesn't matter who wins",
      "effects": {
       "legis.nonpartisan_services": 3,
-      "legis.government_affairs": -1,
-      "legis.member_communications": -1
+      "policy.government_affairs": -1,
+      "polcomms.press_office": -1
      },
      "dims": {
       "stability": -2
@@ -2914,7 +2238,7 @@
     }
    ],
    "differentiates": [
-    "legis.government_affairs",
+    "policy.government_affairs",
     "legis.nonpartisan_services",
     "legis.committee_staff",
     "legis.scheduling_operations"
@@ -2964,7 +2288,7 @@
      "id": "c",
      "label": "Draft three posts and pitch a reporter on next week's district visit",
      "effects": {
-      "legis.member_communications": 2
+      "polcomms.press_office": 2
      },
      "dims": {
       "mode": -1
@@ -2977,7 +2301,7 @@
      "id": "d",
      "label": "Grab coffee with a staffer in another office to learn how their boss will vote",
      "effects": {
-      "legis.government_affairs": 2,
+      "policy.government_affairs": 2,
       "legis.legislative_assistant": 1
      },
      "dims": {
@@ -2993,8 +2317,8 @@
     "legis.committee_staff",
     "legis.nonpartisan_services",
     "legis.constituent_services",
-    "legis.member_communications",
-    "legis.government_affairs"
+    "polcomms.press_office",
+    "policy.government_affairs"
    ],
    "dimensions": [
     "collab",
@@ -3011,7 +2335,7 @@
      "id": "a",
      "label": "15 minutes to get a statement out after news breaks",
      "effects": {
-      "legis.member_communications": 2,
+      "polcomms.press_office": 2,
       "legis.scheduling_operations": 1,
       "legis.nonpartisan_services": -2
      },
@@ -3028,7 +2352,7 @@
      "effects": {
       "legis.nonpartisan_services": 2,
       "legis.committee_staff": 1,
-      "legis.member_communications": -1
+      "polcomms.press_office": -1
      },
      "dims": {
       "pace": -2
@@ -3055,7 +2379,7 @@
      "label": "A vote in two hours and the boss needs a recommendation",
      "effects": {
       "legis.legislative_assistant": 2,
-      "legis.government_affairs": 1
+      "policy.government_affairs": 1
      },
      "dims": {
       "pace": 1
@@ -3066,7 +2390,7 @@
     }
    ],
    "differentiates": [
-    "legis.member_communications",
+    "polcomms.press_office",
     "legis.nonpartisan_services",
     "legis.constituent_services",
     "legis.legislative_assistant"

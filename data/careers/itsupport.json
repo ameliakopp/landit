@@ -2,7 +2,7 @@
  "schema": 1,
  "field_id": "itsupport",
  "field_title": "IT support & cloud infrastructure",
- "family": "Computer & information technology",
+ "family": "Software, IT & security",
  "is_new_family": false,
  "adjacent_fields": [
   "cyber",
@@ -11,12 +11,19 @@
   "ai"
  ],
  "researched_at": "2026-12-06",
- "researcher_notes": "Split by the actual work and setting rather than by title. Help desk (remote/phone ticket queue) and desktop/field support (on-site hardware, imaging, refresh projects) share SOC 15-1232 but differ in day-to-day, physical demands and location, so they are separate. NOC monitoring (SOC 15-1231) is separate because it is shift-based detect-and-escalate work on systems, not people. Systems administration and network administration share SOC 15-1244 but use different skills (servers/identity/M365 vs routing/switching/firewalls) and certification ladders (Server+/Linux+/M365 vs CCNA/CCNP). Cloud support & operations is its own profile (AWS/Azure case work and cloud admin) and is kept distinct from swe.devops_sre, which builds CI/CD and infrastructure-as-code for software teams; security monitoring stays in cyber.soc_analysis and security engineering in cyber.security_engineering. MSP technician was not split out because it is an employer type spanning help desk and sysadmin work; it is listed under industries. Data center technician (hands-on racking and hardware at hyperscale sites) is a plausible further profile but was not added because no clean pay data was found within the search budget. Pay for help desk, desktop, NOC, sysadmin and network comes from BLS OOH (May 2024) plus dated Salary.com/Payscale/Indeed/Zippia figures; salary sites disagree widely. Cloud pay is estimated because BLS has no cloud-specific occupation.",
+ "researcher_notes": "Split by the actual work and setting rather than by title. Help desk (remote/phone ticket queue) and desktop/field support (on-site hardware, imaging, refresh projects) share SOC 15-1232 but differ in day-to-day, physical demands and location, so they are separate. NOC monitoring (SOC 15-1231) is separate because it is shift-based detect-and-escalate work on systems, not people. Systems administration and network administration share SOC 15-1244 but use different skills (servers/identity/M365 vs routing/switching/firewalls) and certification ladders (Server+/Linux+/M365 vs CCNA/CCNP). Cloud support & operations is its own profile (AWS/Azure case work and cloud admin) and is kept distinct from swe.devops_sre, which builds CI/CD and infrastructure-as-code for software teams; security monitoring stays in cyber.soc_analysis and security engineering in cyber.security_engineering. MSP technician was not split out because it is an employer type spanning help desk and sysadmin work; it is listed under industries. Data center technician (hands-on racking and hardware at hyperscale sites) is a plausible further profile but was not added because no clean pay data was found within the search budget. Pay for help desk, desktop, NOC, sysadmin and network comes from BLS OOH (May 2024) plus dated Salary.com/Payscale/Indeed/Zippia figures; salary sites disagree widely. Cloud pay is estimated because BLS has no cloud-specific occupation. | 2026-12 supplement: added itsupport.solutions_architecture. Adds solutions / cloud architecture: the people who decide how a system should be built (which cloud services, how networks, identity, data and backups fit together, what it costs and how it fails) before others build and run it. Scope is architects who design for their own employer (enterprise cloud or solutions architects at banks, hospitals, retailers, government) or for consulting and IT-services clients on delivery projects, including vendor professional-services architects who design and stay through implementation. Separated from three look-alikes: (1) sales.sales_engineering, the pre-sales 'Solutions Architect / Solutions Engineer' at a vendor whose goal is winning a deal with demos and proofs of concept; the title overlaps (at large cloud providers SAs can span pre- and post-sales), so the dividing line is what you are judged on: a closed deal (sales engineering) vs a system that works in production (this profile). (2) swe.devops_sre, which builds and operates the infrastructure hands-on (Terraform, CI/CD, on-call); architects design and review it and rarely carry a pager. (3) itsupport.cloud_ops, which administers and supports cloud accounts day to day. Also distinct from consult.technology (choosing and rolling out big business software such as ERP/CRM with change management). 'Enterprise architect' is treated as the senior end of this track, not a separate profile. Pay: Salary.com and Payscale cloud solutions architect pages give specialty ranges; BLS has no architect occupation for cloud, so BLS SOC 15-1241 Computer network architects is cited as the closest OOH proxy for the projection. No search returned employer evidence, so employers is empty. Search budget was shared with two other supplement files (14 searches total).",
  "specializations": [
   {
    "id": "itsupport.service_desk",
    "name": "Help desk & service desk support",
    "parent_field": "itsupport",
+   "function": "tech.support",
+   "industry_ids": [
+    "tech",
+    "education",
+    "healthcare",
+    "government"
+   ],
    "subcategory": "End-user support (Tier 1-2)",
    "status": "established",
    "summary": "You are the person employees or customers call, chat or ticket when their computer, password, email or app stops working, and your job is to get them back to work fast, mostly over the phone and remote-control tools.",
@@ -402,6 +409,14 @@
    "id": "itsupport.desktop_field",
    "name": "Desktop, field & deployment support",
    "parent_field": "itsupport",
+   "function": "tech.support",
+   "industry_ids": [
+    "tech",
+    "healthcare",
+    "education",
+    "consulting",
+    "retail"
+   ],
    "subcategory": "On-site end-user computing",
    "status": "established",
    "summary": "You are the IT person who shows up in person: you set up, image and repair laptops, desktops, printers and conference rooms, and roll out new computers to whole offices, schools or hospital floors.",
@@ -786,6 +801,14 @@
    "id": "itsupport.noc",
    "name": "Network operations center (NOC) monitoring",
    "parent_field": "itsupport",
+   "function": "tech.infra",
+   "industry_ids": [
+    "tech",
+    "energy",
+    "healthcare",
+    "government",
+    "defense"
+   ],
    "subcategory": "Infrastructure monitoring & incident triage",
    "status": "established",
    "summary": "You sit in a 24/7 operations center watching dashboards for a company's or carrier's networks and servers, spot outages the moment they happen, and get the right engineer working on them fast.",
@@ -1158,6 +1181,14 @@
    "id": "itsupport.sysadmin",
    "name": "Systems administration",
    "parent_field": "itsupport",
+   "function": "tech.infra",
+   "industry_ids": [
+    "tech",
+    "healthcare",
+    "education",
+    "finance",
+    "insurance"
+   ],
    "subcategory": "Servers, identity & Microsoft 365 / Linux",
    "status": "established",
    "summary": "You keep the company's servers, user accounts, email and backups running: patching, fixing what breaks, and automating chores so a few hundred or a few thousand people can work without thinking about IT.",
@@ -1545,6 +1576,14 @@
    "id": "itsupport.network_admin",
    "name": "Network administration & engineering",
    "parent_field": "itsupport",
+   "function": "tech.infra",
+   "industry_ids": [
+    "tech",
+    "healthcare",
+    "education",
+    "government",
+    "defense"
+   ],
    "subcategory": "LAN, WAN, Wi-Fi and firewalls",
    "status": "established",
    "summary": "You build and run the network itself: the switches, routers, Wi-Fi and firewalls that connect every computer, phone and camera in a building or across dozens of offices.",
@@ -1921,6 +1960,13 @@
    "id": "itsupport.cloud_ops",
    "name": "Cloud support & cloud operations",
    "parent_field": "itsupport",
+   "function": "tech.infra",
+   "industry_ids": [
+    "tech",
+    "consulting",
+    "government",
+    "construction"
+   ],
    "subcategory": "AWS / Azure / Google Cloud administration and support",
    "status": "established",
    "summary": "You help companies run their systems on AWS, Azure or Google Cloud: either troubleshooting customers' cloud problems at a cloud provider, or managing a company's own cloud accounts, virtual machines, storage and access.",
@@ -2284,6 +2330,477 @@
     }
    ],
    "researched_at": "2026-12-06"
+  },
+  {
+   "id": "itsupport.solutions_architecture",
+   "name": "Solutions and cloud architecture",
+   "parent_field": "itsupport",
+   "function": "tech.infra",
+   "industry_ids": [
+    "tech",
+    "finance",
+    "insurance",
+    "healthcare",
+    "retail"
+   ],
+   "subcategory": "Designing cloud systems for an employer or consulting clients",
+   "status": "established",
+   "summary": "You decide how a company's system should be built in the cloud (which services, how it connects, how it stays secure and survives outages, and what it costs) and write the design that engineers then build.",
+   "titles": {
+    "entry": [
+     "Associate Cloud Architect",
+     "Associate Solutions Architect (delivery)",
+     "Cloud Engineer (architecture track)"
+    ],
+    "common": [
+     "Solutions Architect",
+     "Cloud Architect",
+     "Cloud Solutions Architect",
+     "Senior Solutions Architect"
+    ],
+    "alternative": [
+     "Cloud Solution Architect",
+     "Technical Architect",
+     "Infrastructure Architect",
+     "Delivery Architect",
+     "Azure / AWS / Google Cloud Architect",
+     "Enterprise Architect (senior)"
+    ]
+   },
+   "industries": [
+    "Banking and insurance",
+    "Hospitals and health systems",
+    "Retail and e-commerce",
+    "Government and government contractors",
+    "IT services and consulting",
+    "Software and SaaS",
+    "Telecommunications"
+   ],
+   "employers": [],
+   "seniority": [
+    {
+     "level": "entry",
+     "title": "Associate Cloud Architect / Cloud Engineer moving into design",
+     "years": "3-5 (rarely a first job)"
+    },
+    {
+     "level": "mid",
+     "title": "Solutions Architect / Cloud Architect",
+     "years": "5-9"
+    },
+    {
+     "level": "senior",
+     "title": "Senior or Principal Solutions Architect",
+     "years": "8-12"
+    },
+    {
+     "level": "executive",
+     "title": "Enterprise Architect / Chief Architect / Director of Cloud Architecture",
+     "years": "12+"
+    }
+   ],
+   "progression": "Help desk, sysadmin, cloud operations, network or software engineer -> Cloud Engineer -> Solutions / Cloud Architect -> Senior or Principal Architect -> Enterprise Architect, Chief Architect or Director of Cloud / CTO track",
+   "related": [
+    "itsupport.cloud_ops",
+    "swe.devops_sre",
+    "sales.sales_engineering",
+    "consult.technology",
+    "itsupport.network_admin",
+    "cyber.security_engineering"
+   ],
+   "education": {
+    "typical": "Bachelor's in computer science, information systems or engineering is common, but most architects are hired for 5+ years of hands-on infrastructure, cloud or software experience rather than a degree",
+    "certifications": [
+     "AWS Certified Solutions Architect - Associate / Professional",
+     "Microsoft Certified: Azure Solutions Architect Expert",
+     "Google Cloud Professional Cloud Architect",
+     "TOGAF (enterprise architecture)"
+    ],
+    "pathways": [
+     "Start in cloud operations, sysadmin or DevOps and volunteer to write design documents",
+     "Consulting firm graduate program on cloud migration projects, then move to the architect track",
+     "Earn the AWS or Azure associate architect certification while working in IT support"
+    ]
+   },
+   "new_grad_access": "low",
+   "work": {
+    "description": "A solutions or cloud architect decides how a system should be built before anyone builds it. Given a goal such as 'move the hospital's appointment system off its own servers' or 'launch online ordering in three states', they choose the cloud services, draw how networks, identity, databases, backups and monitoring connect, estimate the monthly bill, and plan how the system survives a data-center outage. They write the design document and architecture decision records explaining each trade-off, present it at an architecture review board, and then review the engineers' build to catch drift from the design. In-house architects also run Well-Architected-style reviews of existing systems and set standards such as the company's landing zone (the governed base for accounts, networking, identity and logging). At consulting and IT-services firms they do the same for clients on delivery projects. Unlike pre-sales solutions architects, they are judged on whether the system works in production, not on closing a deal; unlike DevOps engineers, they design and review the infrastructure more than they build and operate it.",
+    "responsibilities": [
+     "Translate business requirements (users, uptime, budget, regulations) into a target cloud design",
+     "Write design documents, diagrams and architecture decision records that explain trade-offs",
+     "Choose services and patterns for compute, storage, networking, identity, security and disaster recovery",
+     "Estimate and optimize cloud costs",
+     "Present and defend designs at architecture review boards and with security and compliance teams",
+     "Review implementations and run architecture reviews of existing systems to find risk"
+    ],
+    "day_to_day": [
+     "Draw the target diagram for moving a 20-year-old scheduling app to AWS: which parts run on managed databases, which stay on virtual machines, and how traffic reaches the hospital network",
+     "Write an architecture decision record explaining why the team picked a managed Kubernetes service over plain virtual machines, with the alternatives and costs",
+     "Price two designs in the cloud cost calculator and show that the cheaper one still meets the 99.9% uptime target",
+     "Sit with the security team to agree how patient data is encrypted and who can access it",
+     "Review a DevOps engineer's Terraform pull request to check it matches the approved network design",
+     "Answer a project manager's question about whether a new reporting tool fits the company's cloud standards"
+    ],
+    "weekly": [
+     "Architecture review board meeting",
+     "Design reviews with engineering teams",
+     "Status check-ins with project managers or the client",
+     "Cost and risk review of systems already in production"
+    ],
+    "projects": [
+     "Data-center-to-cloud migration plan for dozens of applications",
+     "Company-wide landing zone (accounts, networking, identity, logging and policies) that every new workload must use",
+     "Disaster recovery design that keeps a critical system running if a whole cloud region fails",
+     "Cost optimization program that cuts the cloud bill without reducing reliability",
+     "Reference architectures (approved patterns) other teams copy"
+    ],
+    "problems_solved": [
+     "Teams build in the cloud however they like, and nothing is secure, consistent or affordable",
+     "Nobody knows what happens if the main data center or cloud region goes down",
+     "A migration keeps stalling because no one has decided the target design",
+     "The cloud bill doubled in a year"
+    ],
+    "stakeholders": [
+     "Engineering, DevOps and cloud operations teams who build and run the design",
+     "Security, risk and compliance teams",
+     "Project and program managers",
+     "IT leadership (CIO, CTO, heads of infrastructure)",
+     "Business owners of the application, or the client at a consulting firm"
+    ],
+    "collaboration": "Most of the work happens through other people: interviewing business owners, negotiating with security, presenting to review boards and guiding engineers. Architects write and draw alone, but rarely ship changes themselves.",
+    "environment": "Office, hybrid or remote; heavy on meetings and documents. In-house architects usually sit in a central architecture or cloud platform team; consulting architects move between client projects and may travel.",
+    "tools": [
+     "AWS, Microsoft Azure or Google Cloud consoles and services",
+     "Diagramming tools (Lucidchart, draw.io, Visio)",
+     "Cloud pricing calculators and cost dashboards",
+     "AWS Well-Architected Tool / Azure Well-Architected Review",
+     "Terraform (reading and reviewing)",
+     "Confluence or SharePoint for design documents and decision records",
+     "Jira"
+    ],
+    "kpis": [
+     "Designs approved and delivered on schedule",
+     "Uptime and recovery targets met in production",
+     "Cloud cost against budget",
+     "Security and audit findings traced to design",
+     "Share of workloads following approved standards"
+    ],
+    "strategic_vs_exec": "Mostly strategic: deciding what to build and why, and reviewing others' execution; senior architects set multi-year technology direction.",
+    "entry_vs_senior": "Newer architects design single applications or components under a senior architect and write much of the documentation. Seniors own company-wide standards, multi-year migration roadmaps and the hardest trade-off decisions, and advise executives."
+   },
+   "skills": [
+    {
+     "id": "system_design",
+     "importance": 3,
+     "essential": true,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Decide how services, databases, networks and queues fit together and how the system fails safely"
+    },
+    {
+     "id": "cloud",
+     "importance": 3,
+     "essential": true,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Know AWS, Azure or Google Cloud services well enough to pick the right one and its limits"
+    },
+    {
+     "id": "computer_networking",
+     "importance": 2,
+     "essential": true,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Design how cloud networks, VPNs and on-premise sites connect"
+    },
+    {
+     "id": "identity_access_mgmt",
+     "importance": 2,
+     "essential": false,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Design who and what can access each system"
+    },
+    {
+     "id": "security_frameworks",
+     "importance": 2,
+     "essential": false,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Map designs to HIPAA, PCI DSS or SOC 2 controls"
+    },
+    {
+     "id": "budgeting",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Estimate and compare monthly cloud costs for each design option"
+    },
+    {
+     "id": "writing",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Write design documents and decision records that others can build from"
+    },
+    {
+     "id": "stakeholder_mgmt",
+     "importance": 3,
+     "essential": true,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Get security, engineering and business owners to agree on one design"
+    },
+    {
+     "id": "presentation_building",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Present and defend designs at architecture review boards"
+    },
+    {
+     "id": "risk_assessment",
+     "importance": 2,
+     "essential": true,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Spot single points of failure, data-loss and security risks in a design"
+    },
+    {
+     "id": "infrastructure_automation",
+     "importance": 1,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Read and review Terraform and pipelines so the build matches the design"
+    },
+    {
+     "id": "business_acumen",
+     "importance": 2,
+     "essential": false,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Tie technical choices to cost, deadlines and what the business actually needs"
+    }
+   ],
+   "differentiating_skills": [
+    "system_design",
+    "stakeholder_mgmt",
+    "risk_assessment",
+    "budgeting"
+   ],
+   "motivations": {
+    "primary": [
+     "problem_solving",
+     "ideas",
+     "influence"
+    ],
+    "secondary": [
+     "building",
+     "money",
+     "variety"
+    ],
+    "why_rewarding": "You get to shape whole systems: your design decides how well a hospital's, bank's or retailer's technology works for years.",
+    "drawn_to": "People who like seeing the whole picture, enjoy weighing trade-offs and explaining them, and have already done enough hands-on IT or engineering to know how things break.",
+    "not_for": "People who want to write code or fix things with their own hands every day, dislike meetings and documents, or want a technical job straight out of college."
+   },
+   "dims": {
+    "collab": 2,
+    "structure": 1,
+    "mode": 1,
+    "level": -1,
+    "pace": 0,
+    "variability": 1,
+    "audience": 1,
+    "autonomy": 1,
+    "breadth": 2,
+    "horizon": -1,
+    "stability": 0,
+    "competition": -1,
+    "schedule": 0,
+    "location": 1,
+    "physical": -2
+   },
+   "experience": {
+    "stressors": [
+     "Being accountable for an outage or breach that traces back to a design decision",
+     "Competing demands from security, budget and delivery deadlines",
+     "Client pressure and travel at consulting firms"
+    ],
+    "frustrations": [
+     "Designs ignored or changed during the build",
+     "Long review cycles and meetings",
+     "Less hands-on technical work than before"
+    ],
+    "burnout_risk": "medium",
+    "hours": "40-50; longer around migrations, go-lives and client deadlines",
+    "work_life": "Generally predictable with little on-call; consulting roles add travel and client-driven crunches.",
+    "loves": [
+     "Seeing a system you designed go live and hold up",
+     "Variety of technologies and problems",
+     "Being the person teams come to for answers"
+    ],
+    "dislikes": [
+     "Politics between teams",
+     "Documentation that nobody reads",
+     "Keeping up with constant cloud service changes"
+    ]
+   },
+   "pay": {
+    "region": "US",
+    "currency": "USD",
+    "entry": {
+     "low": null,
+     "high": null
+    },
+    "mid": {
+     "low": 118400,
+     "high": 144295
+    },
+    "senior": {
+     "low": 150620,
+     "high": 180121
+    },
+    "median": 130418,
+    "median_basis": "Salary.com AVERAGE (not a true median) for Cloud Solutions Architect in the US, April 2025. For comparison, BLS OOH reports a 2025 median of $134,050 for Computer network architects (SOC 15-1241), the closest OOH occupation; BLS has no cloud or solutions architect occupation.",
+    "confidence": "sourced",
+    "source_ids": [
+     "x1",
+     "x2",
+     "x3",
+     "x4",
+     "x5",
+     "x6",
+     "x7"
+    ],
+    "structure": "Base salary plus annual bonus; stock at tech companies; consulting firms add utilization or performance bonuses",
+    "variability": "medium",
+    "factors": [
+     "Years of hands-on experience before becoming an architect",
+     "Cloud certifications (AWS, Azure, Google Cloud)",
+     "Employer type: tech company or consultancy vs government or traditional enterprise",
+     "Metro area"
+    ],
+    "geography": "Highest in major tech and finance metros; many roles are hybrid or remote with regional pay bands.",
+    "notes": "Mid = Salary.com typical range for Cloud Solutions Architect ($118,400-$144,295, April 2025); Payscale's 2025 mid-career average is $131,948 (10th-90th percentile $94K-$172K). Senior = Salary.com Senior Cloud Solution Architect 2025 average ($150,620) to Payscale Senior Cloud Solutions Architect 2025 average ($180,121; 10th-90th percentile $127K-$254K). Payscale's all-levels Cloud Solutions Architect average is $120,631 (undated) and Salary.com's 'Cloud Solution Architect' title averages $106,747 (November 2025), so title variants disagree. No entry-level figure: the role is rarely a first job. Figures are base pay; total compensation at tech companies is higher."
+   },
+   "outlook": {
+    "demand": "growing",
+    "projection": {
+     "pct": 8,
+     "period": "2025-2035",
+     "basis": "BLS OOH Computer network architects (SOC 15-1241); closest OOH proxy, not specific to cloud or solutions architects",
+     "source_id": "x1"
+    },
+    "trends": [
+     "Companies continuing to move workloads from their own data centers to public cloud",
+     "Cost control (FinOps) becoming part of every design",
+     "Standard governed foundations (landing zones) and architecture reviews across all workloads"
+    ],
+    "emerging": [
+     "Architecture for AI workloads (GPU capacity, data privacy, model hosting)",
+     "Multi-cloud and sovereign-cloud designs for regulated industries"
+    ],
+    "ai_exposure": "medium",
+    "ai_notes": "AI tools draft diagrams, documentation and first-pass designs and answer service-limit questions; deciding trade-offs, negotiating with security and business owners, and being accountable for the design stay human.",
+    "stability": "Established senior track at most mid-size and large employers; the BLS proxy occupation is projected to grow 8% (much faster than average), about 14,100 jobs over 2025-2035.",
+    "advancement": "Senior or principal architect, enterprise architect, chief architect, director of cloud or infrastructure, or CTO.",
+    "future_specializations": [
+     "AI infrastructure architect",
+     "FinOps / cloud cost architect",
+     "Security architect"
+    ]
+   },
+   "confidence": 0.6,
+   "missing": [
+    "pay.entry",
+    "employers"
+   ],
+   "claims": [
+    {
+     "text": "BLS OOH reports a 2025 median of $134,050 ($64.45/hour) for computer network architects, with a typical entry-level education of a bachelor's degree",
+     "source_id": "x1",
+     "kind": "verified"
+    },
+    {
+     "text": "BLS projects computer network architect employment to grow 8% (much faster than average) from 2025 to 2035, about 14,100 jobs",
+     "source_id": "x1",
+     "kind": "verified"
+    },
+    {
+     "text": "Payscale reports an average of $120,631 for Cloud Solutions Architects",
+     "source_id": "x2",
+     "kind": "verified"
+    },
+    {
+     "text": "Payscale reports a 2025 mid-career Cloud Solutions Architect average of $131,948, 10th-90th percentile $94K-$172K",
+     "source_id": "x3",
+     "kind": "verified"
+    },
+    {
+     "text": "Payscale reports a 2025 Senior Cloud Solutions Architect average of $180,121, 10th-90th percentile $127K-$254K",
+     "source_id": "x4",
+     "kind": "verified"
+    },
+    {
+     "text": "Salary.com reports a Cloud Solutions Architect average of $130,418 (April 2025), typical range $118,400-$144,295",
+     "source_id": "x5",
+     "kind": "verified"
+    },
+    {
+     "text": "Salary.com reports a Cloud Solution Architect average of $106,747 (November 2025)",
+     "source_id": "x6",
+     "kind": "verified"
+    },
+    {
+     "text": "Salary.com reports a 2025 Senior Cloud Solution Architect average of $150,620",
+     "source_id": "x7",
+     "kind": "verified"
+    },
+    {
+     "text": "Microsoft's Well-Architected guidance says cloud solution architects often sit in a centralized enterprise architecture group and should use a consistent process to make design decisions",
+     "source_id": "x8",
+     "kind": "common_pattern"
+    },
+    {
+     "text": "Microsoft's solution architect checklist asks architects to record every decision in an Architecture Decision Record, including the reasoning",
+     "source_id": "x9",
+     "kind": "common_pattern"
+    },
+    {
+     "text": "AWS says running Well-Architected reviews across all workloads helps technology leaders understand risk across their portfolio",
+     "source_id": "x10",
+     "kind": "common_pattern"
+    },
+    {
+     "text": "Oracle's cloud adoption framework puts the enterprise architecture team in the lead for assessing cloud impact on existing architecture and aligning cloud solutions with overall enterprise architecture",
+     "source_id": "x11",
+     "kind": "common_pattern"
+    },
+    {
+     "text": "Huawei Cloud's cloud architect role covers the landing zone, networking, security, storage and disaster recovery and expects familiarity with TOGAF and the Well-Architected Framework",
+     "source_id": "x12",
+     "kind": "common_pattern"
+    },
+    {
+     "text": "A solutions architect interview guide describes SAs as designing the solution and staying involved until it runs in production, while sales engineers support the sale itself; at large cloud providers SAs often span pre-sales and post-sales",
+     "source_id": "x13",
+     "kind": "common_pattern"
+    },
+    {
+     "text": "TechTarget describes the architect role as more conceptual and higher level, and the engineer role as execution and implementation",
+     "source_id": "x14",
+     "kind": "common_pattern"
+    },
+    {
+     "text": "Architect roles are rarely open to new graduates; most architects move up from several years of hands-on infrastructure or software work",
+     "kind": "inference"
+    }
+   ],
+   "researched_at": "2026-12-06"
   }
  ],
  "clusters": [
@@ -2454,6 +2971,118 @@
     {
      "id": "swe.devops_sre",
      "pattern": "Wants to write code and automation more than administer existing systems"
+    }
+   ]
+  },
+  {
+   "id": "itsupport.cx1",
+   "name": "Cloud jobs: designing, selling, building or running the system",
+   "members": [
+    "itsupport.solutions_architecture",
+    "sales.sales_engineering",
+    "swe.devops_sre",
+    "itsupport.cloud_ops",
+    "consult.technology"
+   ],
+   "common": "All five need strong cloud and infrastructure knowledge and often share titles with 'cloud', 'solutions' or 'architect' in them.",
+   "differences": [
+    {
+     "id": "itsupport.solutions_architecture",
+     "distinct": "Decides how the system should be built and is judged on whether it works securely and affordably in production",
+     "responsibilities": "Target designs, decision records, cost estimates, architecture reviews",
+     "skills": [
+      "system_design",
+      "stakeholder_mgmt",
+      "risk_assessment"
+     ],
+     "motivations": [
+      "ideas",
+      "influence",
+      "problem_solving"
+     ],
+     "preferences": "Strategic, generalist, long-term, many meetings, little on-call"
+    },
+    {
+     "id": "sales.sales_engineering",
+     "distinct": "Uses the same technical knowledge to win a deal for a vendor: discovery, demos and proofs of concept",
+     "responsibilities": "Technical discovery, demos, security questionnaires, proof of concept",
+     "skills": [
+      "technical_demo",
+      "persuasion"
+     ],
+     "motivations": [
+      "money",
+      "competition"
+     ],
+     "preferences": "People-facing, tied to sales targets and the deal calendar"
+    },
+    {
+     "id": "swe.devops_sre",
+     "distinct": "Builds and operates the infrastructure hands-on with code and carries the pager",
+     "responsibilities": "Terraform, CI/CD pipelines, monitoring, incident response",
+     "skills": [
+      "infrastructure_automation",
+      "software_dev"
+     ],
+     "motivations": [
+      "building",
+      "problem_solving"
+     ],
+     "preferences": "Executional, on-call schedule, behind the scenes"
+    },
+    {
+     "id": "itsupport.cloud_ops",
+     "distinct": "Administers and supports cloud accounts day to day: access, backups, monitoring and support cases",
+     "responsibilities": "Cloud administration, support tickets, routine changes",
+     "skills": [
+      "cloud",
+      "diagnostics"
+     ],
+     "motivations": [
+      "helping",
+      "security"
+     ],
+     "preferences": "More structured and executional; open to earlier-career people"
+    },
+    {
+     "id": "consult.technology",
+     "distinct": "Helps companies choose and roll out big business software and change how people work around it",
+     "responsibilities": "Vendor selection, implementation programs, change management",
+     "skills": [
+      "project_mgmt",
+      "client_advisory"
+     ],
+     "motivations": [
+      "variety",
+      "status"
+     ],
+     "preferences": "Client-facing, business-process focus rather than infrastructure design"
+    }
+   ],
+   "question_ids": [
+    "itsupport.qx1",
+    "itsupport.qx2"
+   ],
+   "fit_patterns": [
+    {
+     "id": "itsupport.solutions_architecture",
+     "pattern": "Picks drawing the design, pricing options and defending trade-offs at a review"
+    },
+    {
+     "id": "sales.sales_engineering",
+     "pattern": "Picks the demo that wins the deal"
+    },
+    {
+     "id": "swe.devops_sre",
+     "pattern": "Picks writing the Terraform and being on call at go-live"
+    },
+    {
+     "id": "itsupport.cloud_ops",
+     "pattern": "Picks running the accounts and solving support cases after launch"
+    },
+    {
+     "id": "consult.technology",
+     "pattern": "Prefers business software rollouts and client advising over infrastructure design"
     }
    ]
   }
@@ -2912,6 +3541,171 @@
     "audience"
    ],
    "why": "Separates hands-on fixing, coaching users, fixing root causes at scale, and network-level thinking."
+  },
+  {
+   "id": "itsupport.qx1",
+   "stage": "refine",
+   "prompt": "A hospital is moving its appointment-booking system from its own server room into the cloud. Which part do you want?",
+   "choices": [
+    {
+     "id": "a",
+     "label": "Decide the design: which cloud services, how it connects back to the hospital network, how it survives an outage, and what it costs per month; then defend it at the architecture review",
+     "effects": {
+      "itsupport.solutions_architecture": 3,
+      "itsupport.cloud_ops": 1,
+      "itsupport.service_desk": -1
+     },
+     "dims": {
+      "level": -1,
+      "horizon": -1
+     },
+     "motivations": [
+      "ideas"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "Once it is live, run the cloud accounts: set up access, backups and monitoring, and handle the tickets when something breaks",
+     "effects": {
+      "itsupport.cloud_ops": 3,
+      "itsupport.sysadmin": 1,
+      "itsupport.solutions_architecture": -1
+     },
+     "dims": {
+      "level": 1
+     },
+     "motivations": [
+      "helping"
+     ]
+    },
+    {
+     "id": "c",
+     "label": "Build and test the encrypted link between the hospital network and the cloud, and the firewall rules on both sides",
+     "effects": {
+      "itsupport.network_admin": 3,
+      "itsupport.noc": 1
+     },
+     "motivations": [
+      "problem_solving"
+     ]
+    },
+    {
+     "id": "d",
+     "label": "Write the Terraform and deployment pipeline that create everything automatically, and be on call the night it goes live",
+     "effects": {
+      "swe.devops_sre": 3,
+      "itsupport.cloud_ops": 1,
+      "itsupport.solutions_architecture": -1
+     },
+     "dims": {
+      "schedule": -1,
+      "level": 1
+     },
+     "motivations": [
+      "building"
+     ]
+    }
+   ],
+   "differentiates": [
+    "itsupport.solutions_architecture",
+    "itsupport.cloud_ops",
+    "itsupport.network_admin",
+    "swe.devops_sre"
+   ],
+   "dimensions": [
+    "level",
+    "horizon",
+    "schedule"
+   ],
+   "why": "Same migration, four jobs: designing it (architecture), running it afterwards (cloud ops), connecting it (network) and building it with code (DevOps)."
+  },
+  {
+   "id": "itsupport.qx2",
+   "stage": "refine",
+   "prompt": "A year into the job, which compliment would mean the most to you?",
+   "choices": [
+    {
+     "id": "a",
+     "label": "\"Your design settled a two-month argument, and the option you picked cut the cloud bill 35% without a single outage.\"",
+     "effects": {
+      "itsupport.solutions_architecture": 3,
+      "itsupport.cloud_ops": 1,
+      "itsupport.service_desk": -1
+     },
+     "dims": {
+      "level": -1,
+      "audience": 1
+     },
+     "motivations": [
+      "influence"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "\"You closed 600 cloud support cases this year, and customers rated you the most helpful on the team.\"",
+     "effects": {
+      "itsupport.cloud_ops": 3,
+      "itsupport.service_desk": 1,
+      "itsupport.solutions_architecture": -1
+     },
+     "motivations": [
+      "helping"
+     ]
+    },
+    {
+     "id": "c",
+     "label": "\"Your demo and proof of concept are why we won the biggest deal of the quarter.\"",
+     "effects": {
+      "sales.sales_engineering": 3,
+      "itsupport.solutions_architecture": -1
+     },
+     "dims": {
+      "competition": 1
+     },
+     "motivations": [
+      "competition"
+     ]
+    },
+    {
+     "id": "d",
+     "label": "\"Not one unplanned network outage all year.\"",
+     "effects": {
+      "itsupport.network_admin": 3,
+      "itsupport.noc": 1
+     },
+     "motivations": [
+      "security"
+     ]
+    },
+    {
+     "id": "e",
+     "label": "\"Every person who called with a problem got it fixed the same day.\"",
+     "effects": {
+      "itsupport.service_desk": 3,
+      "itsupport.desktop_field": 1,
+      "itsupport.solutions_architecture": -2
+     },
+     "dims": {
+      "horizon": 1
+     },
+     "motivations": [
+      "helping"
+     ]
+    }
+   ],
+   "differentiates": [
+    "itsupport.solutions_architecture",
+    "itsupport.cloud_ops",
+    "sales.sales_engineering",
+    "itsupport.network_admin",
+    "itsupport.service_desk"
+   ],
+   "dimensions": [
+    "level",
+    "horizon",
+    "competition"
+   ],
+   "why": "Separates being credited for design decisions (architecture) from support volume (cloud ops, service desk), winning deals (sales engineering) and reliability of one domain (network)."
   }
  ],
  "new_skills": [
@@ -3232,6 +4026,146 @@
    "title": "Network Operations Center Technicians: the job",
    "publisher": "Vault",
    "url": "https://legacy.vault.com/industries-professions/professions/n/network-operations-center-technicians/the-job",
+   "accessed": "2026-12-06",
+   "published": "",
+   "scope": "US",
+   "type": "publication"
+  },
+  {
+   "id": "x1",
+   "title": "Computer Network Architects (Occupational Outlook Handbook)",
+   "publisher": "U.S. Bureau of Labor Statistics",
+   "url": "https://www.bls.gov/OOH/computer-and-information-technology/computer-network-architects.htm",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "government"
+  },
+  {
+   "id": "x2",
+   "title": "Average Cloud Solutions Architect Salary",
+   "publisher": "Payscale",
+   "url": "https://www.payscale.com/research/US/Job=Cloud_Solutions_Architect/Salary",
+   "accessed": "2026-12-06",
+   "published": "",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "x3",
+   "title": "Average Mid-Career Cloud Solutions Architect Salary",
+   "publisher": "Payscale",
+   "url": "https://www.payscale.com/research/US/Job=Cloud_Solutions_Architect/Salary/0205ccaa/Mid-Career",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "x4",
+   "title": "Average Senior Cloud Solutions Architect Salary",
+   "publisher": "Payscale",
+   "url": "https://www.payscale.com/research/US/Job=Senior_Cloud_Solutions_Architect/Salary",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "x5",
+   "title": "Cloud Solutions Architect Salary in the United States",
+   "publisher": "Salary.com",
+   "url": "https://salary.com/research/salary/listing/cloud-solutions-architect-salary",
+   "accessed": "2026-12-06",
+   "published": "2025-04",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "x6",
+   "title": "Cloud Solution Architect Salary in the United States",
+   "publisher": "Salary.com",
+   "url": "https://www.salary.com/research/salary/position/cloud-solution-architect-salary",
+   "accessed": "2026-12-06",
+   "published": "2025-11",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "x7",
+   "title": "Senior Cloud Solution Architect Salary in the United States",
+   "publisher": "Salary.com",
+   "url": "https://www.salary.com/research/salary/recruiting/senior-cloud-solution-architect-salary",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "x8",
+   "title": "Solution architect's fundamentals (Azure Well-Architected Framework)",
+   "publisher": "Microsoft Learn",
+   "url": "https://learn.microsoft.com/en-us/azure/well-architected/architect-role/fundamentals",
+   "accessed": "2026-12-06",
+   "published": "",
+   "scope": "Global",
+   "type": "industry_research"
+  },
+  {
+   "id": "x9",
+   "title": "Solution architect's checklist (Azure Well-Architected Framework)",
+   "publisher": "Microsoft Learn",
+   "url": "https://learn.microsoft.com/en-gb/azure/well-architected/architect-role/checklist",
+   "accessed": "2026-12-06",
+   "published": "",
+   "scope": "Global",
+   "type": "industry_research"
+  },
+  {
+   "id": "x10",
+   "title": "On architecture - AWS Well-Architected Framework",
+   "publisher": "Amazon Web Services",
+   "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/on-architecture.html",
+   "accessed": "2026-12-06",
+   "published": "",
+   "scope": "Global",
+   "type": "industry_research"
+  },
+  {
+   "id": "x11",
+   "title": "Enterprise Architecture (OCI Cloud Adoption Framework)",
+   "publisher": "Oracle",
+   "url": "https://docs.oracle.com/en-us/iaas/Content/cloud-adoption-framework/enterprise-architecture.htm",
+   "accessed": "2026-12-06",
+   "published": "",
+   "scope": "Global",
+   "type": "industry_research"
+  },
+  {
+   "id": "x12",
+   "title": "Cloud Adoption Framework: roles (cloud architect)",
+   "publisher": "Huawei Cloud",
+   "url": "https://support.huaweicloud.com/intl/en-us/usermanual-caf/caf_01_0031.html",
+   "accessed": "2026-12-06",
+   "published": "2025-05",
+   "scope": "Global",
+   "type": "industry_research"
+  },
+  {
+   "id": "x13",
+   "title": "Solutions architects, sales engineers and forward deployed engineers (Grokking the Solutions Architect Interview)",
+   "publisher": "Design Gurus",
+   "url": "https://www.designgurus.io/course-play/grokking-the-solutions-architect-interview/doc/solutions-architects-sales-engineers-and-forward-deployed-engineers",
+   "accessed": "2026-12-06",
+   "published": "",
+   "scope": "US",
+   "type": "publication"
+  },
+  {
+   "id": "x14",
+   "title": "DevOps architect vs. engineer: What's the difference?",
+   "publisher": "TechTarget",
+   "url": "https://www.techtarget.com/it-infrastructure/tip/DevOps-architect-vs-engineer-Whats-the-difference",
    "accessed": "2026-12-06",
    "published": "",
    "scope": "US",

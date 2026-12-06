@@ -2,7 +2,7 @@
  "schema": 1,
  "field_id": "intl",
  "field_title": "International affairs",
- "family": "Government, policy & social impact",
+ "family": "Government, policy & politics",
  "is_new_family": false,
  "researched_at": "2026-12-06",
  "researcher_notes": "Split by what people actually do all day: representing the U.S. at an embassy (Foreign Service), running donor-funded projects from headquarters (international development), emergency and refugee services (humanitarian), writing public policy research (think tanks), writing classified assessments (intelligence), and selling forecasts to companies (political risk). Development and humanitarian were kept separate because day-to-day work differs (budgets/proposals vs casework/distributions), even though some employers like IRC do both. Political scientists (SOC 19-3094) is the only BLS occupation with a projection here and fits think-tank research best; no BLS SOC covers FSOs, intelligence analysts, development or humanitarian program staff, so those rely on State Department rules, Payscale, Glassdoor, ZipRecruiter, Indeed and posted ranges. Interpreters/translators (27-3091) and economists (19-3011) are mapped by the app but are separate careers, not international affairs specializations, so they were not given profiles. 'Global Programs Intern' maps to international development. 2025 cuts at USAID, State and refugee resettlement make outlook for government-funded roles weak; demand labels reflect that.",
@@ -11,6 +11,10 @@
    "id": "intl.foreign_service",
    "name": "Diplomacy and the Foreign Service",
    "parent_field": "intl",
+   "function": "gov.intl",
+   "industry_ids": [
+    "government"
+   ],
    "subcategory": "U.S. government diplomacy",
    "status": "established",
    "summary": "You represent the U.S. at an embassy abroad: interviewing visa applicants, helping Americans in trouble, and reporting home on what a foreign government is doing, moving to a new country every few years.",
@@ -383,6 +387,12 @@
    "id": "intl.intl_development",
    "name": "International development programs",
    "parent_field": "intl",
+   "function": "gov.intl",
+   "industry_ids": [
+    "nonprofit",
+    "government",
+    "construction"
+   ],
    "subcategory": "Global development (NGOs, contractors, foundations)",
    "status": "established",
    "summary": "You help run long-term aid projects abroad (schools, farming, health, governance) from a U.S. office: writing proposals to win funding, tracking budgets and results, and reporting to donors.",
@@ -437,7 +447,7 @@
    "related": [
     "intl.humanitarian",
     "program.program_coordination",
-    "program.grants_management",
+    "fundraise.institutional_giving",
     "program.monitoring_evaluation"
    ],
    "education": {
@@ -741,6 +751,11 @@
    "id": "intl.humanitarian",
    "name": "Humanitarian and refugee response",
    "parent_field": "intl",
+   "function": "gov.intl",
+   "industry_ids": [
+    "government",
+    "nonprofit"
+   ],
    "subcategory": "Emergency relief and refugee services",
    "status": "established",
    "summary": "You help people hit by war, disaster or displacement get food, shelter and safety, either in emergency operations abroad or by resettling refugees in U.S. cities.",
@@ -1102,6 +1117,13 @@
    "id": "intl.foreign_policy_research",
    "name": "Foreign policy research (think tanks)",
    "parent_field": "intl",
+   "function": "gov.policy",
+   "industry_ids": [
+    "government",
+    "research",
+    "education",
+    "nonprofit"
+   ],
    "subcategory": "Think tanks and research institutes",
    "status": "established",
    "summary": "You research a region or issue like China, Russia or nuclear weapons for a think tank, helping senior experts write reports, articles and testimony that try to shape U.S. foreign policy.",
@@ -1465,6 +1487,12 @@
    "id": "intl.intelligence_analysis",
    "name": "Intelligence and national security analysis",
    "parent_field": "intl",
+   "function": "gov.intelligence",
+   "industry_ids": [
+    "government",
+    "defense",
+    "construction"
+   ],
    "subcategory": "Intelligence community and defense contractors",
    "status": "established",
    "summary": "You read classified and open-source information about a country or threat and write short, careful assessments that tell U.S. leaders what is happening and what is likely next.",
@@ -1824,6 +1852,14 @@
    "id": "intl.political_risk",
    "name": "Political risk and geopolitical analysis",
    "parent_field": "intl",
+   "function": "gov.intl",
+   "industry_ids": [
+    "government",
+    "consulting",
+    "politics",
+    "finance",
+    "insurance"
+   ],
    "subcategory": "Private-sector geopolitical consulting",
    "status": "established",
    "summary": "You tell companies and investors how elections, wars, sanctions and new laws in other countries could hurt or help their business, and how to prepare.",
@@ -2325,6 +2361,27 @@
      "pattern": "Picks reaching families directly, the field hub and writing distribution procedures"
     }
    ]
+  },
+  {
+   "id": "intl.lx1",
+   "name": "Foreign policy research vs. domestic policy research",
+   "kind": "lookalike",
+   "members": [
+    "intl.foreign_policy_research",
+    "policy.think_tank"
+   ],
+   "common": "Both research a policy problem at a think tank and write reports, briefs and op-eds.",
+   "differences": [
+    {
+     "id": "intl.foreign_policy_research",
+     "distinct": "Foreign and security policy: one region or threat (China, Russia, nuclear), often with a language, aimed at national-security officials."
+    },
+    {
+     "id": "policy.think_tank",
+     "distinct": "Domestic policy: housing, schools, taxes or health, aimed at Congress, state legislators and agencies."
+    }
+   ],
+   "question_ids": []
   }
  ],
  "questions": [

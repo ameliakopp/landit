@@ -2,7 +2,7 @@
  "schema": 1,
  "field_id": "cyber",
  "field_title": "Cybersecurity",
- "family": "Technology & engineering",
+ "family": "Software, IT & security",
  "is_new_family": false,
  "researched_at": "2026-12-06",
  "researcher_notes": "Split by what the work is judged on and its daily rhythm: real-time alert triage (SOC), post-breach investigation (DFIR), attacker research and warning (CTI), authorized attacking (pentest/red team), securing software with developers (AppSec/product security), building and running defensive controls (security engineering, covering cloud, network, identity and vulnerability management), and audits/policy/risk (GRC). Merged: network security, cloud security, IAM and vulnerability management engineers into one security engineering profile (same build-and-operate work with different technology; titles listed as alternatives); red teaming into pentesting (longer, stealthier version of the same craft); detection engineering and threat hunting are treated as senior SOC paths, not separate profiles. AI security is noted as an emerging direction inside AppSec, pentesting and GRC rather than its own profile because search evidence for distinct entry-level roles was not gathered. The app's intern titles map as: SOC Analyst Intern -> soc_analysis; Security Analyst Intern -> soc_analysis or grc; IT Security Intern -> security_engineering. All BLS figures are for SOC 15-1212 (all security analysts); specialty pay ranges come from salary databases whose methods and samples differ widely, noted per profile. Search budget limited senior-level pay and named employers.",
@@ -11,6 +11,14 @@
    "id": "cyber.soc_analysis",
    "name": "Security operations (SOC) analysis",
    "parent_field": "cyber",
+   "function": "tech.security",
+   "industry_ids": [
+    "tech",
+    "finance",
+    "insurance",
+    "healthcare",
+    "government"
+   ],
    "subcategory": "Monitoring and triaging security alerts",
    "status": "established",
    "summary": "You watch a company's security alerts, decide fast which ones are real attacks and which are false alarms, and kick off the response when something is real.",
@@ -411,6 +419,14 @@
    "id": "cyber.incident_response",
    "name": "Incident response and digital forensics (DFIR)",
    "parent_field": "cyber",
+   "function": "tech.security",
+   "industry_ids": [
+    "consulting",
+    "tech",
+    "government",
+    "public_safety",
+    "insurance"
+   ],
    "subcategory": "Investigating and cleaning up breaches",
    "status": "established",
    "summary": "When a company has actually been hacked, you investigate what the attacker did, collect the digital evidence, kick them out and help the company recover.",
@@ -800,6 +816,14 @@
    "id": "cyber.threat_intel",
    "name": "Cyber threat intelligence",
    "parent_field": "cyber",
+   "function": "tech.security",
+   "industry_ids": [
+    "government",
+    "defense",
+    "construction",
+    "finance",
+    "tech"
+   ],
    "subcategory": "Researching attackers and warning defenders",
    "status": "established",
    "summary": "You research the hacking groups and criminal gangs that target your company or country and write briefings that tell defenders and leaders what is coming next.",
@@ -1169,6 +1193,14 @@
    "id": "cyber.offensive_security",
    "name": "Penetration testing and red teaming",
    "parent_field": "cyber",
+   "function": "tech.security",
+   "industry_ids": [
+    "consulting",
+    "tech",
+    "finance",
+    "government",
+    "defense"
+   ],
    "subcategory": "Authorized hacking to find weaknesses first",
    "status": "established",
    "summary": "Companies pay you to hack them, legally and with permission, so you can find the holes in their websites, networks and offices before real attackers do, then write up how to fix them.",
@@ -1553,6 +1585,13 @@
    "id": "cyber.application_security",
    "name": "Application and product security",
    "parent_field": "cyber",
+   "function": "tech.security",
+   "industry_ids": [
+    "tech",
+    "finance",
+    "retail",
+    "healthcare"
+   ],
    "subcategory": "Making software secure as it is built",
    "status": "established",
    "summary": "You work with software developers to find and fix security bugs in apps before they ship, through code review, security testing and building safe-by-default tools.",
@@ -1925,6 +1964,14 @@
    "id": "cyber.security_engineering",
    "name": "Security engineering (cloud, network and identity)",
    "parent_field": "cyber",
+   "function": "tech.security",
+   "industry_ids": [
+    "tech",
+    "finance",
+    "insurance",
+    "healthcare",
+    "government"
+   ],
    "subcategory": "Building and running the defenses",
    "status": "established",
    "summary": "You build and run the defenses themselves: locking down cloud accounts, controlling who can log in to what, setting up firewalls and security tools, and making sure known holes get patched.",
@@ -2312,6 +2359,14 @@
    "id": "cyber.grc",
    "name": "Governance, risk and compliance (GRC)",
    "parent_field": "cyber",
+   "function": "tech.security",
+   "industry_ids": [
+    "tech",
+    "finance",
+    "insurance",
+    "healthcare",
+    "consulting"
+   ],
    "subcategory": "Security policy, audits and risk",
    "status": "established",
    "summary": "You make sure a company's security meets the rules and promises it has made: you run security audits, keep track of risks, write policies and answer customers' security questionnaires.",

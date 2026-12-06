@@ -2,7 +2,7 @@
  "schema": 1,
  "field_id": "advocacy",
  "field_title": "Advocacy & organizing",
- "family": "Government, policy & social impact",
+ "family": "Nonprofit & social impact",
  "is_new_family": false,
  "researched_at": "2026-12-06",
  "researcher_notes": "Split into six kinds of work that differ in day-to-day and stakeholders. In-person organizing is three profiles because practitioners treat them as distinct jobs: base-building community organizing (long-term member groups where members pick the issues; one-on-ones and leader development), labor organizing (house visits, union cards and win/lose elections; its own training pipeline via the AFL-CIO Organizing Institute) and issue-campaign organizing (fast mobilization behind an organization-chosen goal, e.g. Green Corps, PIRGs, Sierra Club). Desk-based advocacy is split into digital campaigns (email/petition/A/B testing), grassroots and legislative advocacy (action alerts, lobby days, coalitions) and advocacy communications (press, storytelling, rapid response). Candidate-campaign field work is left to campaign.field_organizing, professional lobbying to policy.government_affairs, and fundraising (SOC 13-1131) to program.grants_management and campaign.finance. Advocacy Intern, Organizing Intern and Community Organizing Fellow appear as entry titles in the profiles they lead to. Added one new skill, coalition_building, since stakeholder_mgmt describes aligning people inside a project rather than alliances between organizations. Pay draws on BLS (11-9151, 21-1099, 13-1075, 27-3031), salary sites and dated job postings; several mid/senior ranges were not found and are listed in missing.",
@@ -11,6 +11,14 @@
    "id": "advocacy.community_organizing",
    "name": "Community organizing (base building)",
    "parent_field": "advocacy",
+   "function": "impact.organizing",
+   "industry_ids": [
+    "politics",
+    "nonprofit",
+    "media_ent",
+    "real_estate",
+    "environment"
+   ],
    "subcategory": "Long-term member organizations of tenants, congregations, immigrants or neighbors",
    "status": "established",
    "summary": "You spend years in one neighborhood or community, meeting people one-on-one, finding the ones who can lead, and helping them win fights over things like rent, schools or police, so the group gets stronger each time.",
@@ -399,6 +407,11 @@
    "id": "advocacy.labor_organizing",
    "name": "Labor (union) organizing",
    "parent_field": "advocacy",
+   "function": "impact.organizing",
+   "industry_ids": [
+    "politics",
+    "nonprofit"
+   ],
    "subcategory": "Helping workers form unions and win contracts",
    "status": "established",
    "summary": "You help workers at a hospital, warehouse or campus form a union: you visit them at home, find the respected coworkers, and help them win a vote and then a better contract.",
@@ -778,6 +791,13 @@
    "id": "advocacy.issue_campaign_organizing",
    "name": "Issue campaign organizing (mobilizing students and the public)",
    "parent_field": "advocacy",
+   "function": "impact.organizing",
+   "industry_ids": [
+    "politics",
+    "nonprofit",
+    "environment",
+    "education"
+   ],
    "subcategory": "Short, goal-driven campaigns for environmental and public-interest groups",
    "status": "established",
    "summary": "You run a campaign to win one specific thing (like getting a company to drop plastic or a state to pass a clean-energy bill) by recruiting volunteers, collecting petitions and staging events that put pressure on the person who decides.",
@@ -835,7 +855,7 @@
    "progression": "Campus volunteer or advocacy intern -> organizer training program (e.g. Green Corps) -> Campaign Organizer -> Senior Organizer -> Campaign Director -> Organizing Director",
    "related": [
     "advocacy.community_organizing",
-    "advocacy.digital_campaigns",
+    "campaign.digital",
     "advocacy.policy_advocacy",
     "campaign.field_organizing",
     "sustain.policy"
@@ -1137,377 +1157,17 @@
    "researched_at": "2026-12-06"
   },
   {
-   "id": "advocacy.digital_campaigns",
-   "name": "Digital advocacy campaigns (email, petitions, text)",
-   "parent_field": "advocacy",
-   "subcategory": "Online organizing: action alerts, petitions and list growth",
-   "status": "established",
-   "summary": "You get thousands of people to take action online: you write the emails and texts, build the petition pages, test which subject line works, and turn the news of the day into signatures, calls to Congress and donations.",
-   "titles": {
-    "entry": [
-     "Digital Advocacy Intern",
-     "Digital Associate",
-     "Digital Organizer",
-     "Online Engagement Associate"
-    ],
-    "common": [
-     "Digital Campaigner",
-     "Digital Organizer",
-     "Digital Organizing Strategist",
-     "Digital Manager"
-    ],
-    "alternative": [
-     "Online Organizer",
-     "Email Campaigner",
-     "Mobilization Manager",
-     "Online Engagement and Advocacy Manager",
-     "Digital Mobilization Associate"
-    ]
-   },
-   "industries": [
-    "National advocacy nonprofits",
-    "Online petition platforms",
-    "Digital agencies serving progressive or nonprofit clients",
-    "Civil liberties and democracy groups"
-   ],
-   "employers": [
-    "MoveOn",
-    "Change.org",
-    "ACLU",
-    "Common Cause",
-    "Demand Progress",
-    "League of Conservation Voters",
-    "MissionWired"
-   ],
-   "seniority": [
-    {
-     "level": "entry",
-     "title": "Digital Associate / Digital Organizer",
-     "years": "0-2"
-    },
-    {
-     "level": "mid",
-     "title": "Digital Campaigner / Digital Manager",
-     "years": "2-5"
-    },
-    {
-     "level": "senior",
-     "title": "Senior Digital Manager / Digital Director",
-     "years": "5+"
-    }
-   ],
-   "progression": "Digital intern -> Digital Associate -> Digital Campaigner -> Senior Digital Campaigner / Digital Manager -> Digital Director",
-   "related": [
-    "advocacy.advocacy_communications",
-    "advocacy.issue_campaign_organizing",
-    "campaign.digital"
-   ],
-   "education": {
-    "typical": "Bachelor's in any field; communications, political science or marketing are common. A portfolio of emails or campaigns matters more than major.",
-    "certifications": [],
-    "pathways": [
-     "Digital internship at an advocacy group",
-     "Election-cycle digital associate jobs at agencies",
-     "Running email or social for a campus group",
-     "Moving over from email marketing"
-    ]
-   },
-   "new_grad_access": "medium",
-   "work": {
-    "description": "Digital campaigners turn a big supporter list into action. When a bill moves or a story breaks, they write the email, text and action page within hours, set up the petition or call-in tool, and send it through platforms like Action Network, EveryAction or ActionKit. They A/B test subject lines, send times and content, then read results (open, click and action rates, new sign-ups, dollars) to decide what to send next. They also grow the list and deliver results, such as handing 100,000 petition signatures to a target. It is desk work with fast turnarounds and constant data.",
-    "responsibilities": [
-     "Draft, edit and send action emails and texts end to end, including approvals",
-     "Build petition, call-in and donation pages",
-     "Run A/B tests on subject lines, send times and content",
-     "Track and report performance of digital actions",
-     "Grow the supporter list through petitions and partnerships",
-     "Plan petition deliveries and coordinate with organizing and comms teams"
-    ],
-    "day_to_day": [
-     "Turn a breaking Senate vote into an email and action page in under two hours",
-     "Set up a subject-line test to 10% of the list and send the winner to the rest",
-     "Build a click-to-call page that patches supporters through to their senator",
-     "Pull yesterday's results: open rate, action rate, unsubscribes, new sign-ups",
-     "Write a three-message text series for a weekend day of action"
-    ],
-    "weekly": [
-     "Email calendar and rapid-response planning",
-     "Results review with the digital director",
-     "Sync with comms and policy teams on upcoming moments",
-     "Write a list-growth or petition test plan"
-    ],
-    "projects": [
-     "A national petition that becomes a delivery event with press",
-     "A rebuild of the welcome series for new sign-ups",
-     "An end-of-year fundraising email program"
-    ],
-    "problems_solved": [
-     "What message gets people to act on a bill they've never heard of?",
-     "Why did action rates drop this month?",
-     "How do we grow the list without burning it out?"
-    ],
-    "stakeholders": [
-     "Digital director",
-     "Policy and legislative staff",
-     "Comms team",
-     "Field organizers",
-     "Supporters on the list"
-    ],
-    "collaboration": "A small digital team working closely with policy (what to ask), comms (message) and organizing (events); most coordination happens in Slack and docs.",
-    "environment": "Desk-based and often fully remote or hybrid; rapid response can mean evenings when news breaks.",
-    "tools": [
-     "Action Network",
-     "EveryAction / NGP VAN",
-     "ActionKit",
-     "Mobile Commons or other SMS tools",
-     "Mailchimp",
-     "Google Sheets",
-     "Canva",
-     "Slack"
-    ],
-    "kpis": [
-     "Open, click and action rates",
-     "List growth",
-     "Petition signatures and calls generated",
-     "Unsubscribe rate",
-     "Dollars raised"
-    ],
-    "strategic_vs_exec": "Entry staff build and send; mid-level campaigners own a campaign's digital plan; directors set list strategy and testing programs.",
-    "entry_vs_senior": "Juniors build pages, schedule sends and pull reports. Seniors decide what the list is asked to do, design testing programs and manage budgets and vendors."
-   },
-   "skills": [
-    {
-     "id": "copywriting",
-     "importance": 3,
-     "essential": true,
-     "level": "entry",
-     "trainable": true,
-     "usage": "Writing subject lines and emails that make people click and act"
-    },
-    {
-     "id": "experimentation",
-     "importance": 3,
-     "essential": true,
-     "level": "entry",
-     "trainable": true,
-     "usage": "A/B testing subject lines, send times and asks"
-    },
-    {
-     "id": "crm_tools",
-     "importance": 3,
-     "essential": true,
-     "level": "entry",
-     "trainable": true,
-     "usage": "Building and sending in Action Network, EveryAction or ActionKit"
-    },
-    {
-     "id": "marketing_analytics",
-     "importance": 2,
-     "essential": true,
-     "level": "entry",
-     "trainable": true,
-     "usage": "Reading open, click and action rates to decide the next send"
-    },
-    {
-     "id": "content_strategy",
-     "importance": 2,
-     "essential": false,
-     "level": "advanced",
-     "trainable": true,
-     "usage": "Planning the email and text calendar around campaign moments"
-    },
-    {
-     "id": "social_media_mgmt",
-     "importance": 1,
-     "essential": false,
-     "level": "entry",
-     "trainable": true,
-     "usage": "Pushing actions on social channels"
-    },
-    {
-     "id": "composure_under_pressure",
-     "importance": 2,
-     "essential": false,
-     "level": "entry",
-     "trainable": true,
-     "usage": "Shipping rapid-response emails within hours of news"
-    },
-    {
-     "id": "data_analysis",
-     "importance": 2,
-     "essential": false,
-     "level": "entry",
-     "trainable": true,
-     "usage": "Pulling results into spreadsheets and spotting trends"
-    },
-    {
-     "id": "attention_to_detail",
-     "importance": 2,
-     "essential": true,
-     "level": "entry",
-     "trainable": true,
-     "usage": "Catching broken links and wrong segments before 500,000 people get an email"
-    }
-   ],
-   "differentiating_skills": [
-    "experimentation",
-    "copywriting",
-    "marketing_analytics"
-   ],
-   "motivations": {
-    "primary": [
-     "influence",
-     "data",
-     "social_impact"
-    ],
-    "secondary": [
-     "creativity",
-     "autonomy"
-    ],
-    "why_rewarding": "You can see within an hour whether your words got 20,000 people to call Congress.",
-    "drawn_to": "Writers who like numbers, fast news cycles and working from a laptop.",
-    "not_for": "People who want face-to-face organizing or long, slow research projects."
-   },
-   "dims": {
-    "collab": 0,
-    "structure": 0,
-    "mode": 1,
-    "level": 1,
-    "pace": 2,
-    "variability": 0,
-    "audience": -2,
-    "autonomy": 0,
-    "breadth": 0,
-    "horizon": 2,
-    "stability": 0,
-    "competition": 0,
-    "schedule": 1,
-    "location": 2,
-    "physical": -2
-   },
-   "experience": {
-    "stressors": [
-     "Rapid response when news breaks at night",
-     "Mistakes are sent to the whole list",
-     "Falling email engagement"
-    ],
-    "frustrations": [
-     "Approvals slowing a time-sensitive send",
-     "List fatigue",
-     "Pressure to fundraise through action emails"
-    ],
-    "burnout_risk": "medium",
-    "hours": "40-50; spikes around legislative votes, elections and end-of-year giving",
-    "work_life": "Usually flexible and remote-friendly; unpredictable evenings when news breaks.",
-    "loves": [
-     "Instant feedback",
-     "Remote work",
-     "Big reach"
-    ],
-    "dislikes": [
-     "Inbox fatigue",
-     "Never meeting supporters",
-     "Rushed approvals"
-    ]
-   },
-   "pay": {
-    "region": "US",
-    "currency": "USD",
-    "entry": {
-     "low": 47881,
-     "high": 57000
-    },
-    "mid": {
-     "low": null,
-     "high": null
-    },
-    "senior": {
-     "low": 120000,
-     "high": 145000
-    },
-    "median": null,
-    "median_basis": "No median found. ZipRecruiter showed a national average (not a median) of about $47,881 for digital organizing jobs (June 2026), but that figure could not be re-confirmed in fact-checking and is used only as the low end of the entry range. No BLS SOC matches; closest broad SOC is 27-3031 Public relations specialists.",
-    "confidence": "estimated",
-    "source_ids": [
-     "s19",
-     "s20",
-     "s24",
-     "s25"
-    ],
-    "structure": "Salary; some election-cycle roles are temporary contracts",
-    "variability": "medium",
-    "factors": [
-     "National vs. local group",
-     "Agency vs. in-house",
-     "Metro area",
-     "Election-cycle temporary role"
-    ],
-    "geography": "Salary.com puts digital organizers in New York at an average of $79,245 (April 2025), far above ZipRecruiter's national average.",
-    "notes": "Estimated. Entry: ZipRecruiter national average for digital organizing (about $47,881, June 2026; not re-confirmed) to about $57,000 for a temporary election-cycle digital associate posting. Senior: one senior digital manager posting listed $120,000-$145,000, so senior pay rests on a single posting. Mid-level campaigner pay was not sourced; sources disagree widely (Salary.com shows a New York average of $79,245)."
-   },
-   "outlook": {
-    "demand": "mixed",
-    "projection": null,
-    "trends": [
-     "Email engagement is declining, pushing groups toward SMS and relational tools",
-     "Hiring spikes in election years, including temporary roles",
-     "More testing and data skills expected"
-    ],
-    "emerging": [
-     "AI-assisted drafting and testing of email variants"
-    ],
-    "ai_exposure": "high",
-    "ai_notes": "Generative AI already drafts email variants, subject lines and page copy; humans still choose the ask, judge tone and own the testing program.",
-    "stability": "Steadier at large national groups; election-cycle roles are temporary.",
-    "advancement": "Clear ladder to digital director; skills transfer to nonprofit fundraising and email marketing.",
-    "future_specializations": [
-     "Distributed and relational digital organizing",
-     "SMS and messaging-app mobilization"
-    ]
-   },
-   "confidence": 0.55,
-   "missing": [
-    "pay.mid",
-    "outlook.projection",
-    "pay.median"
-   ],
-   "claims": [
-    {
-     "text": "Digital campaigner postings cover managing the email process end to end, including drafting, approvals, petition and donation pages, testing and petition delivery",
-     "source_id": "s22",
-     "kind": "verified"
-    },
-    {
-     "text": "The ACLU Digital Organizing Strategist posting lists A/B testing on subject lines, send times and email content",
-     "source_id": "s21",
-     "kind": "verified"
-    },
-    {
-     "text": "Action Network and EveryAction appear across digital campaigner postings",
-     "source_id": "s23",
-     "kind": "common_pattern"
-    },
-    {
-     "text": "MoveOn values the ability to quickly learn new CRM systems",
-     "source_id": "s26",
-     "kind": "verified"
-    },
-    {
-     "text": "ZipRecruiter listed about $47,881 as a national average for digital organizing jobs (June 2026; not re-confirmed in fact-checking)",
-     "source_id": "s19",
-     "kind": "inference"
-    },
-    {
-     "text": "AI exposure is high because email and page copy is easy to draft with generative tools",
-     "kind": "inference"
-    }
-   ],
-   "researched_at": "2026-12-06"
-  },
-  {
    "id": "advocacy.policy_advocacy",
    "name": "Grassroots and legislative advocacy (lobby days, action alerts, coalitions)",
    "parent_field": "advocacy",
+   "function": "gov.affairs",
+   "industry_ids": [
+    "politics",
+    "nonprofit",
+    "healthcare",
+    "government",
+    "environment"
+   ],
    "subcategory": "Mobilizing an organization's supporters to move specific bills",
    "status": "established",
    "summary": "You track bills your nonprofit cares about and get its supporters to push lawmakers: you write action alerts and talking points, run lobby days at the Capitol, and keep partner groups on the same page.",
@@ -1567,8 +1227,7 @@
    "progression": "Advocacy intern -> Advocacy or Grassroots Coordinator -> Advocacy Manager -> Senior Manager -> Advocacy Director or Government Relations Director",
    "related": [
     "policy.government_affairs",
-    "legis.government_affairs",
-    "advocacy.digital_campaigns",
+    "campaign.digital",
     "advocacy.advocacy_communications"
    ],
    "education": {
@@ -1877,6 +1536,14 @@
    "id": "advocacy.advocacy_communications",
    "name": "Advocacy communications (press, storytelling and rapid response)",
    "parent_field": "advocacy",
+   "function": "comms.public_affairs",
+   "industry_ids": [
+    "politics",
+    "nonprofit",
+    "education",
+    "environment",
+    "advertising"
+   ],
    "subcategory": "In-house communications for advocacy nonprofits",
    "status": "established",
    "summary": "You get a cause into the news and in front of the public: you pitch reporters, write press releases and op-eds, prepare people affected by the issue to tell their stories, and respond fast when opponents attack.",
@@ -1934,10 +1601,10 @@
    ],
    "progression": "Comms intern -> Communications Associate -> Communications Manager or Press Secretary -> Senior Manager -> Communications Director -> VP of Communications",
    "related": [
-    "comms.public_affairs",
-    "campaign.communications",
-    "advocacy.digital_campaigns",
-    "legis.member_communications"
+    "polcomms.public_affairs_firm",
+    "polcomms.government_pio",
+    "polcomms.press_office",
+    "campaign.digital"
    ],
    "education": {
     "typical": "Bachelor's in communications, journalism, English or political science; a writing portfolio and press clips matter.",
@@ -2325,27 +1992,12 @@
    "id": "advocacy.c2",
    "name": "Moving decision-makers from a desk: digital vs. legislative advocacy vs. communications",
    "members": [
-    "advocacy.digital_campaigns",
+    "campaign.digital",
     "advocacy.policy_advocacy",
     "advocacy.advocacy_communications"
    ],
    "common": "All three work from an office or laptop, turn a policy fight into words and asks, and coordinate closely with each other on the same campaign moments.",
    "differences": [
-    {
-     "id": "advocacy.digital_campaigns",
-     "distinct": "Gets a huge online list to take action, judged by test results and action rates",
-     "responsibilities": "Action emails, texts, petition and call-in pages, A/B tests",
-     "skills": [
-      "experimentation",
-      "copywriting",
-      "marketing_analytics"
-     ],
-     "motivations": [
-      "data",
-      "influence"
-     ],
-     "preferences": "Most remote, fastest feedback, least people-facing"
-    },
     {
      "id": "advocacy.policy_advocacy",
      "distinct": "Puts real constituents in front of specific lawmakers on specific bills",
@@ -2385,10 +2037,6 @@
    ],
    "fit_patterns": [
     {
-     "id": "advocacy.digital_campaigns",
-     "pattern": "Picks the subject-line test, the petition that hit 250,000 and the remote laptop job"
-    },
-    {
      "id": "advocacy.policy_advocacy",
      "pattern": "Picks the sign-on letter, the governor signing the bill, and learning how committees work"
     },
@@ -2397,6 +2045,27 @@
      "pattern": "Picks pitching the reporter, the front-page story and the statement before deadline"
     }
    ]
+  },
+  {
+   "id": "advocacy.lx1",
+   "name": "Speaking for a cause vs. speaking for a politician",
+   "kind": "lookalike",
+   "members": [
+    "advocacy.advocacy_communications",
+    "polcomms.press_office"
+   ],
+   "common": "Both write press releases, pitch reporters and answer attacks fast.",
+   "differences": [
+    {
+     "id": "advocacy.advocacy_communications",
+     "distinct": "Speaks for a cause, not a person: pitches stories of people affected by an issue, writes op-eds and recruits storytellers for a nonprofit."
+    },
+    {
+     "id": "polcomms.press_office",
+     "distinct": "Speaks for one politician or official: handles every reporter call, statements and what the boss says on the record."
+    }
+   ],
+   "question_ids": []
   }
  ],
  "questions": [
@@ -2411,7 +2080,7 @@
      "effects": {
       "advocacy.community_organizing": 3,
       "advocacy.issue_campaign_organizing": 1,
-      "advocacy.digital_campaigns": -1
+      "campaign.digital": -1
      },
      "dims": {
       "audience": 2,
@@ -2425,7 +2094,7 @@
      "id": "b",
      "label": "Write the email and text alert that drives 2,000 supporters to call council members, and test two subject lines",
      "effects": {
-      "advocacy.digital_campaigns": 3,
+      "campaign.digital": 3,
       "advocacy.community_organizing": -1
      },
      "dims": {
@@ -2470,7 +2139,7 @@
      "effects": {
       "advocacy.issue_campaign_organizing": 3,
       "advocacy.community_organizing": 1,
-      "advocacy.digital_campaigns": -1
+      "campaign.digital": -1
      },
      "dims": {
       "pace": 2,
@@ -2483,7 +2152,7 @@
    ],
    "differentiates": [
     "advocacy.community_organizing",
-    "advocacy.digital_campaigns",
+    "campaign.digital",
     "advocacy.policy_advocacy",
     "advocacy.advocacy_communications",
     "advocacy.issue_campaign_organizing"
@@ -2514,7 +2183,7 @@
      "effects": {
       "advocacy.labor_organizing": 3,
       "advocacy.community_organizing": 1,
-      "advocacy.digital_campaigns": -2,
+      "campaign.digital": -2,
       "advocacy.advocacy_communications": -1
      },
      "dims": {
@@ -2530,7 +2199,7 @@
      "label": "Running a training for 15 new volunteers on how to table and get petition signatures",
      "effects": {
       "advocacy.issue_campaign_organizing": 3,
-      "advocacy.digital_campaigns": -1
+      "campaign.digital": -1
      },
      "dims": {
       "audience": 2
@@ -2543,7 +2212,7 @@
      "id": "c",
      "label": "Watching tonight's email results come in and sending a follow-up to people who didn't open",
      "effects": {
-      "advocacy.digital_campaigns": 3,
+      "campaign.digital": 3,
       "advocacy.labor_organizing": -1
      },
      "dims": {
@@ -2573,7 +2242,7 @@
    "differentiates": [
     "advocacy.labor_organizing",
     "advocacy.issue_campaign_organizing",
-    "advocacy.digital_campaigns",
+    "campaign.digital",
     "advocacy.policy_advocacy"
    ],
    "dimensions": [
@@ -2593,7 +2262,7 @@
      "effects": {
       "advocacy.community_organizing": 3,
       "advocacy.labor_organizing": 1,
-      "advocacy.digital_campaigns": -1
+      "campaign.digital": -1
      },
      "dims": {
       "horizon": -2
@@ -2636,7 +2305,7 @@
      "id": "d",
      "label": "Your petition hit 250,000 signatures in four days and the company reversed its policy",
      "effects": {
-      "advocacy.digital_campaigns": 3,
+      "campaign.digital": 3,
       "advocacy.issue_campaign_organizing": 1,
       "advocacy.community_organizing": -1
      },
@@ -2668,7 +2337,7 @@
     "advocacy.community_organizing",
     "advocacy.labor_organizing",
     "advocacy.policy_advocacy",
-    "advocacy.digital_campaigns",
+    "campaign.digital",
     "advocacy.advocacy_communications"
    ],
    "dimensions": [
@@ -2715,7 +2384,7 @@
      "label": "How to write a three-sentence pitch a busy reporter will actually read",
      "effects": {
       "advocacy.advocacy_communications": 3,
-      "advocacy.digital_campaigns": 1,
+      "campaign.digital": 1,
       "advocacy.labor_organizing": -1
      },
      "dims": {
@@ -2729,7 +2398,7 @@
      "id": "d",
      "label": "Setting up A/B tests and reading list-growth dashboards in Action Network",
      "effects": {
-      "advocacy.digital_campaigns": 3,
+      "campaign.digital": 3,
       "advocacy.community_organizing": -1
      },
      "dims": {
@@ -2746,7 +2415,7 @@
       "advocacy.community_organizing": 3,
       "advocacy.issue_campaign_organizing": 1,
       "advocacy.labor_organizing": 1,
-      "advocacy.digital_campaigns": -1
+      "campaign.digital": -1
      },
      "dims": {
       "audience": 2
@@ -2760,7 +2429,7 @@
     "advocacy.labor_organizing",
     "advocacy.policy_advocacy",
     "advocacy.advocacy_communications",
-    "advocacy.digital_campaigns",
+    "campaign.digital",
     "advocacy.community_organizing"
    ],
    "dimensions": [
@@ -2810,7 +2479,7 @@
      "id": "c",
      "label": "A mostly remote laptop job with a team spread across the country",
      "effects": {
-      "advocacy.digital_campaigns": 3,
+      "campaign.digital": 3,
       "advocacy.advocacy_communications": 1,
       "advocacy.labor_organizing": -2,
       "advocacy.community_organizing": -2
@@ -2841,7 +2510,7 @@
    "differentiates": [
     "advocacy.issue_campaign_organizing",
     "advocacy.community_organizing",
-    "advocacy.digital_campaigns",
+    "campaign.digital",
     "advocacy.policy_advocacy"
    ],
    "dimensions": [
@@ -2875,7 +2544,7 @@
      "id": "b",
      "label": "Turn the attack into an action email to the whole list by 6pm",
      "effects": {
-      "advocacy.digital_campaigns": 3,
+      "campaign.digital": 3,
       "advocacy.community_organizing": -1
      },
      "dims": {
@@ -2893,7 +2562,7 @@
       "advocacy.community_organizing": 2,
       "advocacy.issue_campaign_organizing": 2,
       "advocacy.labor_organizing": 2,
-      "advocacy.digital_campaigns": -1
+      "campaign.digital": -1
      },
      "dims": {
       "audience": 2
@@ -2919,7 +2588,7 @@
    ],
    "differentiates": [
     "advocacy.advocacy_communications",
-    "advocacy.digital_campaigns",
+    "campaign.digital",
     "advocacy.community_organizing",
     "advocacy.issue_campaign_organizing",
     "advocacy.policy_advocacy"

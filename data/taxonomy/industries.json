@@ -1,0 +1,224 @@
+{
+ "schema": 1,
+ "about": "Industries: where the work is done. A profile can be hired in several (profile.industry_ids, normalized from its free-text industries by match). An industry is not a career.",
+ "industries": [
+  {
+   "id": "tech",
+   "name": "Tech & software",
+   "match": "\\b(tech|short-form (mobile )?video|social (media|video) apps?|mobile apps?|technology|software|saas|internet|apps?|cloud|ai labs?|ai startups?|ai data|startups?|platforms?|data centers?|cybersecurity|it services|managed (security )?service|msps?|telecom|enterprise software|consumer electronics|semiconductors?|developer tools|marketplaces|ads technology|fintech|healthtech|health tech|edtech|legal technology|mobile|social media)\\b"
+  },
+  {
+   "id": "finance",
+   "name": "Banking & financial services",
+   "match": "\\b(banks?|banking|fintech|financial|finance|asset manag\\w*|hedge funds?|private equity|venture|investment|investors?|wealth|brokerages?|broker-dealers?|credit unions?|lenders?|lending|rias?|family offices?|pensions?|endowments?|trading|capital markets|payments|credit cards?|fund|funds|loan)\\b"
+  },
+  {
+   "id": "insurance",
+   "name": "Insurance",
+   "match": "\\b(insur\\w*|reinsur\\w*|actuarial|claims)\\b"
+  },
+  {
+   "id": "consulting",
+   "name": "Consulting & professional services",
+   "match": "\\b(consult\\w*|big four|professional services|advisory|public accounting|accounting firms?|audit firms?|outsourc\\w*|rpo|staffing|search firms?|market research firms?)\\b"
+  },
+  {
+   "id": "advertising",
+   "name": "Advertising, marketing & PR agencies",
+   "match": "(advertis\\w*|\\bad agenc|marketing agenc|creative agenc|media agenc|\\bpr agenc|digital agenc|social (and creative )?agenc|branding agenc|influencer (marketing )?agenc|ugc .*agenc|shopper .*agenc|retail media agenc|agencies and consultancies|public relations|communications firms?|\\bpr firms?|strategic communications)"
+  },
+  {
+   "id": "consumer_goods",
+   "name": "Consumer goods & brands",
+   "match": "\\b(consumer (packaged )?goods|cpg|consumer brands?|consumer products|food and beverage|beverages?|packaged food|household|personal care|dtc|direct-to-consumer|toys|brands)\\b"
+  },
+  {
+   "id": "retail",
+   "name": "Retail & e-commerce",
+   "match": "\\b(retail\\w*|e-?commerce|department stores?|grocery|marketplaces?|stores?|dtc|direct-to-consumer|private label|wholesale)\\b"
+  },
+  {
+   "id": "fashion_beauty",
+   "name": "Fashion & beauty",
+   "match": "\\b(fashion|apparel|footwear|beauty|cosmetics?|skincare|fragrance|luxury|accessories|designer brands?)\\b"
+  },
+  {
+   "id": "media_ent",
+   "name": "Media & entertainment",
+   "match": "\\b(media|entertainment|film|television|tv|streaming|studios?|music|record labels?|labels|publish\\w*|news\\w*|magazines?|broadcast\\w*|radio|podcasts?|theat(er|re)|live performance|commercials|documentar\\w*|scripted|unscripted|music videos|talent agenc\\w*|books?|post-production|production companies|networks)\\b"
+  },
+  {
+   "id": "gaming",
+   "name": "Video games",
+   "match": "\\b(video games?|gaming|games|game studios?|esports)\\b"
+  },
+  {
+   "id": "creator",
+   "name": "Creator economy",
+   "match": "\\b(creators?|influencers?|social media platforms?|social platforms?|youtube|tiktok|multi-channel networks?|creator-led)\\b"
+  },
+  {
+   "id": "sports",
+   "name": "Sports & fitness",
+   "match": "\\b(sports?|athletic\\w*|leagues?|stadiums?|arenas?|fitness|gyms?|ymcas?|recreation|mlb|nba|nfl|nhl|mls|ncaa|esports|sports teams)\\b"
+  },
+  {
+   "id": "healthcare",
+   "name": "Hospitals & healthcare",
+   "match": "\\b(hospitals?|health systems?|healthcare|health care|clinics?|medical (centers?|practices?|groups?|offices?)|physician|nursing|home health|hospice|dialysis|skilled nursing|long-term care|ems|ambulance|health insurers?|health plans?|behavioral health|mental health|dental|pharmac\\w*|urgent care|rehab\\w*|outpatient|inpatient|patients?)\\b"
+  },
+  {
+   "id": "life_sciences",
+   "name": "Pharma, biotech & medical devices",
+   "match": "\\b(pharma\\w*|biotech\\w*|medical devices?|life sciences?|cros?|contract research|cdmos?|drug|diagnostics|gene therapy|biologics?|biomanufactur\\w*)\\b"
+  },
+  {
+   "id": "government",
+   "name": "Government",
+   "match": "\\b(government|federal|state (and local )?(agenc\\w*|government|departments?|dots?|legislatures?|offices?)|city|county|counties|municipal\\w*|public works|congress|legislat\\w*|public sector|usda|faa|irs|census|dots?|transit agenc\\w*|public librar\\w*|public health departments?|courts?|mayors?|governors?|(government|federal|state|public|county|city|local) agencies|tribal)\\b"
+  },
+  {
+   "id": "politics",
+   "name": "Politics, campaigns & advocacy",
+   "match": "\\b(campaigns?|part(y|ies)|pacs?|super pacs?|political|advocacy|lobby\\w*|elections?|ballot|caucus\\w*|voters?|turnout|opposition research|organizing|unions?|labor|activis\\w*|petition|democracy)\\b"
+  },
+  {
+   "id": "defense",
+   "name": "Defense & national security",
+   "match": "\\b(defense|military|armed forces|intelligence|national security|navy|army|air force|marines?|coast guard|national guard|dod)\\b"
+  },
+  {
+   "id": "nonprofit",
+   "name": "Nonprofits & foundations",
+   "match": "\\b(nonprofits?|non-profits?|ngos?|foundations?|charit\\w*|philanthrop\\w*|community (organizations?|centers?|groups?)|americorps|social services?|human services|faith-based|religious|associations?|member councils|worker centers)\\b"
+  },
+  {
+   "id": "education",
+   "name": "Education",
+   "match": "\\b(schools?|universit\\w*|colleges?|education\\w*|edtech|tutoring|academ\\w*|k-12|campus|learning|test prep|extension|head start|child ?care|preschools?|districts?)\\b"
+  },
+  {
+   "id": "law",
+   "name": "Legal services",
+   "match": "\\b(law firms?|legal|courts?|judicial|attorneys?|e-?discovery|litigation)\\b"
+  },
+  {
+   "id": "manufacturing",
+   "name": "Manufacturing & industrial",
+   "match": "\\b(manufactur\\w*|industrial|factor(y|ies)|plants?|chemicals?|steel|machin\\w*|fabricat\\w*|semiconductors?|electronics|equipment|packaging|materials|metal|shipbuilding|co-manufacturers|processing)\\b"
+  },
+  {
+   "id": "mobility",
+   "name": "Aerospace & automotive",
+   "match": "\\b(aerospace|aircraft|space|automotive|vehicles?|evs?|dealerships?|auto service|repair shops?|body shops?|collision|tires?|fleets?|truck|trucks|mros?|avionics|drones?)\\b"
+  },
+  {
+   "id": "transport",
+   "name": "Transportation & logistics",
+   "match": "\\b(airlines?|airports?|aviation|logistics|freight|shipping|trucking|transit|rail\\w*|transportation|delivery|3pls?|warehous\\w*|distribution centers?|ports?|maritime|carriers?|flight)\\b"
+  },
+  {
+   "id": "energy",
+   "name": "Energy & utilities",
+   "match": "\\b(energy|utilit\\w*|power|oil|gas|renewables?|solar|wind|grid|nuclear|mining|petroleum|pipelines?|battery|batteries|ev charging|refiner\\w*)\\b"
+  },
+  {
+   "id": "construction",
+   "name": "Construction, architecture & engineering",
+   "match": "\\b(construction|contractors?|builders?|homebuild\\w*|architecture|engineering (firms?|services)|a/e|aec|design-build|remodel\\w*|subcontractors?|mep|infrastructure|interior design|millwork|cabinet)\\b"
+  },
+  {
+   "id": "real_estate",
+   "name": "Real estate",
+   "match": "\\b(real estate|reits?|propert(y|ies)|housing|apartments?|multifamily|commercial real estate|cre|landlords?|appraisal|mortgage|office buildings)\\b"
+  },
+  {
+   "id": "hospitality",
+   "name": "Hospitality, travel & events",
+   "match": "\\b(hotels?|resorts?|hospitality|restaurants?|food ?service|catering|casinos?|cruise|travel and tourism|travel companies|tourism|events?|venues?|weddings?|conferences?|conventions?|theme parks?|bars|dining|contract dining)\\b"
+  },
+  {
+   "id": "agriculture",
+   "name": "Agriculture & food production",
+   "match": "\\b(agri\\w*|ag|farms?|farming|ranch\\w*|crops?|seed and|seed companies|livestock|dairy|dairies|poultry|pork|cattle|feedlots?|grain|fertiliz\\w*|irrigation|greenhouses?|food processing|meat|produce|usda|co-ops?|animal feed)\\b"
+  },
+  {
+   "id": "environment",
+   "name": "Environment & conservation",
+   "match": "\\b(environment\\w*|conservation|wildlife|parks?|forest\\w*|natural resources?|fish and wildlife|zoos?|aquariums?|climate|sustainab\\w*|water (utilit\\w*|resources)|remediation|epa|stormwater|flood)\\b"
+  },
+  {
+   "id": "culture",
+   "name": "Arts, museums & libraries",
+   "match": "\\b(museums?|librar\\w*|archives?|historic\\w*|cultural|galler\\w*|botanical|heritage|arts|art)\\b"
+  },
+  {
+   "id": "public_safety",
+   "name": "Public safety & emergency services",
+   "match": "\\b(fire departments?|police|sheriff\\w*|law enforcement|emergency|911|public safety|corrections|ems|ambulance|dispatch|fire service|fire protection|first responders?)\\b"
+  },
+  {
+   "id": "animals",
+   "name": "Animal care & veterinary",
+   "match": "\\b(animals?|veterinar\\w*|vets?|pets?|shelters?|zoos?|aquariums?|kennels?|equine|livestock)\\b"
+  },
+  {
+   "id": "research",
+   "name": "Research & think tanks",
+   "match": "\\b(think tanks?|research (centers?|institutes?|organizations?|firms?|universities)|national labs?|polling organizations?|research and polling|institutes?)\\b"
+  },
+  {
+   "id": "personal_services",
+   "name": "Personal services",
+   "match": "\\b(salons?|barbers?|barbershops?|spas?|med spas?|wax|nails?|home services|cleaning|funeral|nann(y|ies)|self-employed|freelance|private clients?)\\b"
+  }
+ ],
+ "area_industry": {
+  "consult": "consulting",
+  "fashion": "fashion_beauty",
+  "beauty": "personal_services",
+  "sports": "sports",
+  "music": "media_ent",
+  "film": "media_ent",
+  "hosp": "hospitality",
+  "realestate": "real_estate",
+  "insure": "insurance",
+  "bank": "finance",
+  "wealth": "finance",
+  "vc": "finance",
+  "aviation": "transport",
+  "agri": "agriculture",
+  "health": "healthcare",
+  "nursing": "healthcare",
+  "military": "defense",
+  "campaign": "politics",
+  "polling": "politics",
+  "legis": "government",
+  "polcomms": "politics",
+  "advocacy": "politics",
+  "fundraise": "nonprofit",
+  "program": "nonprofit",
+  "museum": "culture",
+  "vet": "animals",
+  "teaching": "education",
+  "edu": "education",
+  "firstresp": "public_safety",
+  "creator": "creator",
+  "games": "gaming",
+  "medicine": "healthcare",
+  "intl": "government",
+  "planning": "government",
+  "civileng": "construction",
+  "construct": "construction",
+  "arch": "construction",
+  "elec": "construction",
+  "plumb": "construction",
+  "hvac": "construction",
+  "manufact": "manufacturing",
+  "auto": "mobility",
+  "labsci": "life_sciences",
+  "agency": "advertising",
+  "sustain": "environment",
+  "geo": "environment"
+ }
+}

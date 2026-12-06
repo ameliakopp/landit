@@ -2,7 +2,7 @@
  "schema": 1,
  "field_id": "pm",
  "field_title": "Product management",
- "family": "Technology & product",
+ "family": "Product management",
  "is_new_family": false,
  "researched_at": "2026-12-06",
  "researcher_notes": "Split product management into seven kinds of work students lump together: core consumer product management (feature PM for apps people use, incl. APM programs), B2B/enterprise PM (software sold to companies; sales and customer-driven), technical/platform PM (APIs, infrastructure and developer tools; customers are engineers), growth PM (owns a funnel metric and runs A/B tests), AI product management (emerging; evals and model-quality trade-offs), product operations (tools, feedback and planning processes for the product org) and technical program management (cross-team delivery; the 'how and when' rather than the 'what'). TPM is included because the app maps this field to project-management SOCs (13-1082, 15-1299.09) and students routinely confuse 'technical product' and 'technical program' roles. Merged: Product Owner into core/B2B PM (same work in Scrum terms); Technical Product Manager and Platform PM into one profile (the same developer-facing work); monetization/activation/retention PMs into growth PM; IT project manager and engineering program manager into TPM. Kept out: product marketing (covered by brand.product_marketing) and UX research/design (ux field). Hardware PM was considered but left out for lack of search budget to source it. Pay: BLS has no product-manager SOC, so medians use specialty salary databases (Levels.fyi, Salary.com, Payscale) with the BLS 11-3021 and 13-1082 figures given as context; Levels.fyi total compensation (includes stock) runs far above base-salary sources. B2B and AI PM pay are estimates. Projections for PM profiles use SOC 11-3021 as a stated proxy; TPM uses 13-1082 (2025-2035).",
@@ -11,6 +11,13 @@
    "id": "pm.core_product",
    "name": "Core product management (consumer apps)",
    "parent_field": "pm",
+   "function": "product.pm",
+   "industry_ids": [
+    "tech",
+    "retail",
+    "finance",
+    "media_ent"
+   ],
    "subcategory": "Feature product management for apps and websites people use directly",
    "status": "established",
    "summary": "You decide what a team of engineers and designers builds next for an app people use, write down exactly what it should do, and are judged on whether users actually use it and stick around.",
@@ -427,6 +434,13 @@
    "id": "pm.b2b_saas",
    "name": "B2B / enterprise product management",
    "parent_field": "pm",
+   "function": "product.pm",
+   "industry_ids": [
+    "tech",
+    "finance",
+    "construction",
+    "healthcare"
+   ],
    "subcategory": "Software products sold to businesses (SaaS)",
    "status": "established",
    "summary": "You decide what goes into software that companies pay for (like payroll, sales or project-tracking tools), working closely with sales and big customers, and you are judged on whether customers buy, renew and expand.",
@@ -800,6 +814,12 @@
    "id": "pm.technical_platform",
    "name": "Technical and platform product management",
    "parent_field": "pm",
+   "function": "product.pm",
+   "industry_ids": [
+    "tech",
+    "construction",
+    "finance"
+   ],
    "subcategory": "APIs, infrastructure, developer tools and internal platforms",
    "status": "established",
    "summary": "Your 'customers' are mostly engineers: you decide what goes into the APIs, tools and behind-the-scenes systems that other teams or developers build on, so you need to understand how the software fits together.",
@@ -1177,6 +1197,12 @@
    "id": "pm.growth_pm",
    "name": "Growth product management",
    "parent_field": "pm",
+   "function": "product.pm",
+   "industry_ids": [
+    "tech",
+    "retail",
+    "finance"
+   ],
    "subcategory": "Signup, activation, retention and monetization experiments",
    "status": "established",
    "summary": "You own a number, like how many new signups become weekly users, and run a steady stream of A/B tests on the product to push that number up.",
@@ -1546,6 +1572,12 @@
    "id": "pm.ai_product",
    "name": "AI product management",
    "parent_field": "pm",
+   "function": "product.pm",
+   "industry_ids": [
+    "tech",
+    "finance",
+    "healthcare"
+   ],
    "subcategory": "Products built on AI models (chat assistants, copilots, AI features)",
    "status": "emerging",
    "summary": "You decide what an AI feature (like a chatbot or writing assistant) should do, figure out how to tell whether its answers are good enough, and balance quality, cost, speed and safety.",
@@ -1911,6 +1943,11 @@
    "id": "pm.product_ops",
    "name": "Product operations",
    "parent_field": "pm",
+   "function": "product.delivery",
+   "industry_ids": [
+    "tech",
+    "finance"
+   ],
    "subcategory": "Tools, data and processes that help product teams work",
    "status": "established",
    "summary": "You don't own a product feature; you build the systems product managers rely on, like the feedback pipeline, the roadmap tool, launch checklists and the metrics dashboards, so the whole product team runs smoothly.",
@@ -2269,6 +2306,14 @@
    "id": "pm.technical_program",
    "name": "Technical program management",
    "parent_field": "pm",
+   "function": "product.delivery",
+   "industry_ids": [
+    "tech",
+    "construction",
+    "finance",
+    "insurance",
+    "consulting"
+   ],
    "subcategory": "Delivering large, multi-team technical projects on time",
    "status": "established",
    "summary": "Once the product people decide what to build, you make sure it actually ships: you map which engineering teams must do what, in what order, track risks, and keep everyone on schedule.",

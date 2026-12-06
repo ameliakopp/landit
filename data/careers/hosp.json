@@ -2,7 +2,7 @@
  "schema": 1,
  "field_id": "hosp",
  "field_title": "Hospitality & restaurants",
- "family": "Hospitality & tourism",
+ "family": "Hospitality, events & personal care",
  "is_new_family": false,
  "researched_at": "2026-12-06",
  "researcher_notes": "Split by the work people actually do rather than by employer type. Hotel rooms operations (front office, housekeeping, guest services; the field's 'Hotel Operations Intern' and 'Guest Experience Intern' titles) and restaurant/F&B management (the 'Restaurant Management Trainee' title, plus hotel outlets and banquets) are kept separate because one runs a guest's stay and staffing to occupancy, while the other runs table service and a weekly food/labor P&L. Guest experience is folded into hotel operations because the postings describe the same front-office work. Kitchen leadership (sous/executive chef) is its own profile because the daily work is cooking and food costing, not service; it uses SOC 35-1011, outside the app's two occ codes. The commercial side splits into three: hotel sales and catering (quota-driven selling of groups and events), revenue management (data-driven room pricing with IDeaS/Duetto/STR), and asset management/investment (owner-side financial modeling at REITs and PE firms). Hotel event delivery is left to the Events field (events.corporate_meetings, events.venue_events, events.social_weddings). No emerging specialization had enough evidence from these searches to stand alone. The search budget allowed BLS pages for 11-9081, 11-9051 and 35-1011, so the three commercial profiles use Payscale, ZipRecruiter and posted salaries and have no BLS projection.",
@@ -11,6 +11,11 @@
    "id": "hosp.hotel_operations",
    "name": "Hotel operations (rooms and guest experience)",
    "parent_field": "hosp",
+   "function": "hosp.lodging",
+   "industry_ids": [
+    "hospitality",
+    "fashion_beauty"
+   ],
    "subcategory": "Front office, guest services and housekeeping in hotels and resorts",
    "status": "established",
    "summary": "You run the part of a hotel guests actually touch, the front desk, housekeeping and guest services, so 300 people check in, sleep well and leave happy, and you fix it fast when something goes wrong.",
@@ -399,6 +404,13 @@
    "id": "hosp.restaurant_management",
    "name": "Restaurant and food & beverage management",
    "parent_field": "hosp",
+   "function": "hosp.food",
+   "industry_ids": [
+    "hospitality",
+    "consumer_goods",
+    "sports",
+    "education"
+   ],
    "subcategory": "Front-of-house and restaurant operations (independent, chain and hotel F&B)",
    "status": "established",
    "summary": "You run a restaurant like a small business: staff the shifts, keep guests happy on a packed Friday night, and make sure food and labor costs leave the place a profit.",
@@ -779,6 +791,12 @@
    "id": "hosp.culinary_management",
    "name": "Culinary and kitchen management",
    "parent_field": "hosp",
+   "function": "hosp.food",
+   "industry_ids": [
+    "hospitality",
+    "healthcare",
+    "education"
+   ],
    "subcategory": "Kitchens in restaurants, hotels, catering and contract dining",
    "status": "established",
    "summary": "You lead a kitchen: create and cost the menu, run the line during service, and keep food quality, safety and food cost under control.",
@@ -1153,6 +1171,12 @@
    "id": "hosp.revenue_management",
    "name": "Hotel revenue management",
    "parent_field": "hosp",
+   "function": "biz.pricing",
+   "industry_ids": [
+    "hospitality",
+    "consumer_goods",
+    "tech"
+   ],
    "subcategory": "Pricing, forecasting and distribution for hotels",
    "status": "established",
    "summary": "You decide what a hotel room costs tonight, next Tuesday and next March, using booking data and competitor prices so the hotel earns as much as possible from every room.",
@@ -1531,6 +1555,10 @@
    "id": "hosp.hotel_sales",
    "name": "Hotel sales and catering",
    "parent_field": "hosp",
+   "function": "sales.partnerships",
+   "industry_ids": [
+    "hospitality"
+   ],
    "subcategory": "Selling group rooms, meetings, weddings and banquets for hotels and resorts",
    "status": "established",
    "summary": "You sell a hotel's rooms and event space in bulk, to companies holding meetings, teams on the road and couples planning weddings, and you're measured on how much business you book.",
@@ -1913,6 +1941,14 @@
    "id": "hosp.hotel_investment",
    "name": "Hotel asset management and investment",
    "parent_field": "hosp",
+   "function": "re.investment",
+   "industry_ids": [
+    "hospitality",
+    "real_estate",
+    "finance",
+    "consumer_goods",
+    "consulting"
+   ],
    "subcategory": "The owner/investor side of hotels: underwriting, asset management and portfolio analysis",
    "status": "established",
    "summary": "You work for the people who own hotels, building financial models to decide which hotels to buy, renovate or sell and pushing the operators to make each one more profitable.",

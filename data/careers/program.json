@@ -2,7 +2,7 @@
  "schema": 1,
  "field_id": "program",
  "field_title": "Program & community work",
- "family": "Nonprofit, community & social impact",
+ "family": "Nonprofit & social impact",
  "is_new_family": false,
  "researched_at": "2026-12-06",
  "researcher_notes": "Split by what the person actually does all week and who they serve: running a direct-service program (program_coordination, matches SOC 21-1099 at coordinator level and 11-9151 at manager level), reaching and listening to a community (community_engagement), one-on-one health and benefits navigation (community_health_outreach, the SOC 21-1094 match), running volunteers (volunteer_management), winning and administering grants (grants_management; the 'Nonprofit Development Intern' title lands here, SOC 13-1131 is the closest), measuring impact (monitoring_evaluation) and company-side giving and volunteering (corporate_social_impact). Merged: Program Coordinator, Program Associate, Site Coordinator and service-year capacity-building roles are one profile; Community Engagement and Community Outreach Coordinator are the same job; grant writer and post-award grants manager are kept together because at most nonprofits one person does both. Kept out: individual donor and major-gift fundraising (the app's 'fundraise' field), clinical social work and counseling ('socwork'), organizing for policy change ('advocacy'), and nonprofit galas (events.nonprofit_events). No emerging specialization was added because searches did not show distinct new job families. Pay: BLS medians anchor program coordination, CHW and grants; Payscale/Salary.com/Indeed 2026 pages give the title ranges; M&E and CSR have no SOC match so their 'median' is a Payscale average, labeled as such. BLS has started publishing May 2025 wages and 2025-2035 projections; those are used where search results showed them, with 2024 figures in notes.",
@@ -11,6 +11,13 @@
    "id": "program.program_coordination",
    "name": "Nonprofit program coordination",
    "parent_field": "program",
+   "function": "impact.programs",
+   "industry_ids": [
+    "nonprofit",
+    "education",
+    "real_estate",
+    "government"
+   ],
    "subcategory": "Direct-service program operations (youth, housing, workforce, education programs)",
    "status": "established",
    "summary": "You keep a nonprofit program running week to week: you sign people up, schedule sessions and staff, track who showed up, and report the numbers to the people paying for it.",
@@ -74,7 +81,7 @@
    "related": [
     "program.volunteer_management",
     "program.monitoring_evaluation",
-    "program.grants_management",
+    "fundraise.institutional_giving",
     "ops.project_coordination",
     "events.nonprofit_events"
    ],
@@ -391,6 +398,14 @@
    "id": "program.community_engagement",
    "name": "Community engagement and outreach",
    "parent_field": "program",
+   "function": "impact.programs",
+   "industry_ids": [
+    "nonprofit",
+    "government",
+    "transport",
+    "culture",
+    "healthcare"
+   ],
    "subcategory": "Neighborhood outreach, partnerships and public engagement",
    "status": "established",
    "summary": "You go out into neighborhoods, schools and events to tell people about a program or service, build relationships with local groups, and bring residents' voices back to the organization.",
@@ -452,7 +467,9 @@
     "program.volunteer_management",
     "program.program_coordination",
     "events.nonprofit_events",
-    "comms.public_affairs"
+    "polcomms.public_affairs_firm",
+    "polcomms.government_pio",
+    "advocacy.advocacy_communications"
    ],
    "education": {
     "typical": "Bachelor's (sociology, urban studies, communications, public policy, ethnic studies); being bilingual or from the community served is a real advantage",
@@ -744,6 +761,13 @@
    "id": "program.community_health_outreach",
    "name": "Community health work",
    "parent_field": "program",
+   "function": "care.direct",
+   "industry_ids": [
+    "nonprofit",
+    "healthcare",
+    "government",
+    "insurance"
+   ],
    "subcategory": "Community health workers and health navigators",
    "status": "established",
    "summary": "You work one-on-one with people in your community to help them get health care, insurance, food or housing, often visiting them at home and explaining how the system works.",
@@ -1095,6 +1119,14 @@
    "id": "program.volunteer_management",
    "name": "Volunteer management",
    "parent_field": "program",
+   "function": "impact.programs",
+   "industry_ids": [
+    "nonprofit",
+    "animals",
+    "environment",
+    "finance",
+    "healthcare"
+   ],
    "subcategory": "Volunteer recruitment, training and engagement",
    "status": "established",
    "summary": "You find, train, schedule and keep the unpaid volunteers a nonprofit depends on, from weekly tutors to hundreds of people at a one-day build.",
@@ -1155,7 +1187,7 @@
     "program.program_coordination",
     "program.community_engagement",
     "program.corporate_social_impact",
-    "people.talent_acquisition",
+    "recruit.corporate_recruiting",
     "events.nonprofit_events"
    ],
    "education": {
@@ -1452,384 +1484,16 @@
    "researched_at": "2026-12-06"
   },
   {
-   "id": "program.grants_management",
-   "name": "Grant writing and grants management",
-   "parent_field": "program",
-   "subcategory": "Institutional grants: proposals, budgets, compliance and funder reporting",
-   "status": "established",
-   "summary": "You write the proposals that win money from foundations and governments, then make sure the organization spends it by the rules and reports back on time.",
-   "titles": {
-    "entry": [
-     "Nonprofit Development Intern (grants)",
-     "Grants Assistant",
-     "Grants Coordinator"
-    ],
-    "common": [
-     "Grant Writer",
-     "Grants Manager",
-     "Grants Specialist"
-    ],
-    "alternative": [
-     "Institutional Giving Associate",
-     "Foundation Relations Coordinator",
-     "Development Associate, Grants",
-     "Proposal Writer",
-     "Grants Compliance Specialist"
-    ]
-   },
-   "industries": [
-    "Nonprofits",
-    "Universities and research institutes",
-    "Hospitals",
-    "Local government",
-    "Schools and districts",
-    "Foundations (grantmaker side)"
-   ],
-   "employers": [
-    "Large human-services nonprofits",
-    "University offices of sponsored programs",
-    "City grant offices",
-    "Community foundations",
-    "Grant writing consultancies"
-   ],
-   "seniority": [
-    {
-     "level": "entry",
-     "title": "Grants Assistant / Grants Coordinator",
-     "years": "0-2"
-    },
-    {
-     "level": "mid",
-     "title": "Grant Writer / Grants Manager",
-     "years": "2-6"
-    },
-    {
-     "level": "senior",
-     "title": "Senior Grants Manager / Director of Institutional Giving",
-     "years": "6+"
-    }
-   ],
-   "progression": "Development intern -> Grants Coordinator -> Grant Writer/Grants Manager -> Senior Grants Manager -> Director of Institutional Giving or Development; some go freelance as grant consultants",
-   "related": [
-    "program.program_coordination",
-    "program.monitoring_evaluation",
-    "program.corporate_social_impact",
-    "events.nonprofit_events"
-   ],
-   "education": {
-    "typical": "Bachelor's (English, communications, political science, public policy); strong writing samples matter most",
-    "certifications": [
-     "GPC (Grant Professional Certified), for experienced grant writers",
-     "CFRE, for broader fundraising careers"
-    ],
-    "pathways": [
-     "Nonprofit development internship",
-     "Writing-heavy research or policy internships",
-     "Helping a campus org apply for student-government or foundation funding"
-    ]
-   },
-   "new_grad_access": "medium",
-   "work": {
-    "description": "Grants staff turn a program into a funding request and then protect the money once it arrives. Before the award they read funder guidelines or government notices of funding (NOFOs), gather program data and stories, write the narrative (need, approach, outcomes, evaluation plan) and build the budget with finance. After the award they track deadlines in a grants calendar, check spending against the approved budget, collect numbers from program staff and write interim and final reports. Government grants add compliance work: allowable costs, time tracking and audit documentation.",
-    "responsibilities": [
-     "Research foundation and government funding opportunities that fit the programs",
-     "Write proposals: need statement, program design, outcomes, evaluation plan, organizational history",
-     "Build proposal budgets and budget justifications with finance",
-     "Maintain the grants calendar of deadlines and reports",
-     "Write interim and final reports with program data and stories",
-     "Track spending and compliance with grant terms, especially government grants"
-    ],
-    "day_to_day": [
-     "Read a 40-page federal NOFO and list every required attachment and scoring criterion",
-     "Rewrite a 2,000-word need statement down to 500 words for a foundation's online portal",
-     "Ask the program team for last quarter's completion numbers and two participant stories",
-     "Check with finance that a budget line for staff time matches the timesheets",
-     "Log a new report deadline in Instrumentl or the grants calendar"
-    ],
-    "weekly": [
-     "Grants pipeline meeting with the development director",
-     "Deadline check across all active proposals and reports",
-     "Prospect research for new funders"
-    ],
-    "projects": [
-     "Multi-year federal grant application",
-     "Foundation renewal proposal",
-     "Annual grants calendar and boilerplate library refresh",
-     "Audit preparation for a government grant"
-    ],
-    "problems_solved": [
-     "Which funders actually fund what we do?",
-     "How do we make a strong case in 500 words?",
-     "The program spent money on something the grant does not allow: how do we fix it before the audit?"
-    ],
-    "stakeholders": [
-     "Program directors",
-     "Finance staff",
-     "Executive director",
-     "Foundation program officers",
-     "Government grant officers"
-    ],
-    "collaboration": "Pulls information from program and finance teams under deadline and represents the organization in writing to funders.",
-    "environment": "Desk-based and often remote or hybrid; small development teams of 1-6. Freelance grant writing is common later in a career.",
-    "tools": [
-     "Microsoft Word / Google Docs",
-     "Excel budget templates",
-     "Grants.gov and SAM.gov",
-     "Prospect research tools (Candid Foundation Directory, Instrumentl)",
-     "Donor/grants CRMs (Raiser's Edge, Salesforce)",
-     "Funder online application portals"
-    ],
-    "kpis": [
-     "Dollars awarded",
-     "Win rate of proposals",
-     "Reports submitted on time",
-     "Audit findings (ideally none)",
-     "Pipeline of upcoming opportunities"
-    ],
-    "strategic_vs_exec": "Juniors draft sections, track deadlines and format submissions; seniors choose which funders to pursue, own relationships with program officers and set grant strategy.",
-    "entry_vs_senior": "Entry staff gather information and write first drafts; seniors write the hardest sections, decide go/no-go on proposals and handle compliance problems."
-   },
-   "skills": [
-    {
-     "id": "grant_writing",
-     "importance": 3,
-     "essential": true,
-     "level": "entry",
-     "trainable": true,
-     "usage": "Write proposals that match each funder's scoring criteria"
-    },
-    {
-     "id": "writing",
-     "importance": 3,
-     "essential": true,
-     "level": "entry",
-     "trainable": true,
-     "usage": "Explain a program clearly and persuasively within strict word limits"
-    },
-    {
-     "id": "editing",
-     "importance": 2,
-     "essential": true,
-     "level": "entry",
-     "trainable": true,
-     "usage": "Cut and adapt boilerplate for each proposal"
-    },
-    {
-     "id": "budgeting",
-     "importance": 2,
-     "essential": true,
-     "level": "entry",
-     "trainable": true,
-     "usage": "Build proposal budgets and track spending against them"
-    },
-    {
-     "id": "compliance",
-     "importance": 2,
-     "essential": false,
-     "level": "advanced",
-     "trainable": true,
-     "usage": "Follow government grant rules on allowable costs and reporting"
-    },
-    {
-     "id": "attention_to_detail",
-     "importance": 3,
-     "essential": true,
-     "level": "entry",
-     "trainable": true,
-     "usage": "Catch missing attachments and formatting rules that disqualify proposals"
-    },
-    {
-     "id": "time_mgmt",
-     "importance": 3,
-     "essential": true,
-     "level": "entry",
-     "trainable": true,
-     "usage": "Juggle many overlapping deadlines"
-    },
-    {
-     "id": "research_methods",
-     "importance": 1,
-     "essential": false,
-     "level": "entry",
-     "trainable": true,
-     "usage": "Research funders and gather data for need statements"
-    },
-    {
-     "id": "storytelling",
-     "importance": 2,
-     "essential": false,
-     "level": "entry",
-     "trainable": true,
-     "usage": "Turn participant stories into compelling evidence"
-    },
-    {
-     "id": "fundraising_dev",
-     "importance": 1,
-     "essential": false,
-     "level": "advanced",
-     "trainable": true,
-     "usage": "Build relationships with foundation program officers"
-    }
-   ],
-   "differentiating_skills": [
-    "grant_writing",
-    "compliance",
-    "editing"
-   ],
-   "motivations": {
-    "primary": [
-     "social_impact",
-     "achievement",
-     "ideas"
-    ],
-    "secondary": [
-     "autonomy",
-     "mastery"
-    ],
-    "why_rewarding": "A proposal you wrote can fund a program for years, and you get a clear win when the award letter arrives.",
-    "drawn_to": "Strong writers who like research and structure and want impact without being on the front line.",
-    "not_for": "People who hate deadlines, detail-heavy rules, or long stretches of solo writing."
-   },
-   "dims": {
-    "collab": 0,
-    "structure": -1,
-    "mode": 0,
-    "level": 0,
-    "pace": 0,
-    "variability": -1,
-    "audience": -2,
-    "autonomy": 1,
-    "breadth": -1,
-    "horizon": -1,
-    "stability": -1,
-    "competition": 1,
-    "schedule": 1,
-    "location": 2,
-    "physical": -2
-   },
-   "experience": {
-    "stressors": [
-     "Hard submission deadlines",
-     "Rejections",
-     "Waiting on information from busy colleagues"
-    ],
-    "frustrations": [
-     "Funders' different formats for the same information",
-     "Compliance paperwork",
-     "Being blamed when funding falls short"
-    ],
-    "burnout_risk": "medium",
-    "hours": "40-45; late nights before big deadlines",
-    "work_life": "Usually flexible and remote-friendly outside deadline crunches.",
-    "loves": [
-     "Winning awards",
-     "Writing",
-     "Learning about every program"
-    ],
-    "dislikes": [
-     "Rejections",
-     "Compliance work",
-     "Deadline crunch"
-    ]
-   },
-   "pay": {
-    "region": "US",
-    "currency": "USD",
-    "entry": {
-     "low": null,
-     "high": null
-    },
-    "mid": {
-     "low": 50000,
-     "high": 94000
-    },
-    "senior": {
-     "low": 63000,
-     "high": 121000
-    },
-    "median": 72550,
-    "median_basis": "BLS OOH median for SOC 13-1131 Fundraisers, May 2025 (closest SOC; includes grant writers but also other fundraisers; May 2024 median was $66,490)",
-    "confidence": "sourced",
-    "source_ids": [
-     "s3",
-     "s10",
-     "s11",
-     "s12",
-     "s13"
-    ],
-    "structure": "Salary; freelance grant writers charge hourly or per proposal (commission-based pay is considered unethical in the field).",
-    "variability": "medium",
-    "factors": [
-     "Government vs. foundation grants",
-     "Organization size",
-     "Metro area",
-     "Employee vs. freelance"
-    ],
-    "geography": "Higher in large metros such as New York and DC.",
-    "notes": "Mid range is Payscale's 2026 Grants Manager 10th-90th band (average $67,439); senior range is Payscale's Senior Grants Manager band (average $83,212). Grant Coordinator with grant management skills averages $56,913 (no range found). Indeed lists a grants manager average of $73,018 (October 2026). Entry range not found."
-   },
-   "outlook": {
-    "demand": "stable",
-    "projection": {
-     "pct": 6,
-     "period": "2025-2035",
-     "basis": "BLS SOC 13-1131 Fundraisers (broader than grants; the 2024-2034 edition projected 4%)",
-     "source_id": "s3"
-    },
-    "trends": [
-     "AI drafting tools for boilerplate",
-     "More compliance and outcome reporting from funders",
-     "Uncertainty in some federal grant programs"
-    ],
-    "emerging": [],
-    "ai_exposure": "high",
-    "ai_notes": "AI tools now draft first versions of narratives, summarize NOFOs and adapt boilerplate; human value shifts to strategy, funder relationships, accuracy and compliance.",
-    "stability": "Steady demand, but tied to the funding climate; government grant changes can shift workloads quickly.",
-    "advancement": "Grants manager to director of institutional giving or development; freelance consulting is a common later path.",
-    "future_specializations": []
-   },
-   "confidence": 0.7,
-   "missing": [
-    "pay.entry",
-    "outlook.projection (grants-specific)"
-   ],
-   "claims": [
-    {
-     "text": "BLS: fundraisers' median pay was $72,550 in May 2025 ($66,490 in May 2024), with 6% projected growth from 2025 to 2035.",
-     "kind": "verified",
-     "source_id": "s3"
-    },
-    {
-     "text": "Payscale's 2026 Grants Manager average is $67,439, with a 10th-90th range of about $50k-$94k.",
-     "kind": "verified",
-     "source_id": "s10"
-    },
-    {
-     "text": "Payscale's 2026 Senior Grants Manager average is $83,212, with a 10th-90th range of $63k-$121k.",
-     "kind": "verified",
-     "source_id": "s11"
-    },
-    {
-     "text": "Payscale's Grant Coordinator (grant management skills) average is $56,913.",
-     "kind": "verified",
-     "source_id": "s12"
-    },
-    {
-     "text": "Indeed lists an average grants manager salary of $73,018 based on postings from the past 36 months (updated October 2026).",
-     "kind": "verified",
-     "source_id": "s13"
-    },
-    {
-     "text": "Most grants work is desk-based, deadline-driven and can be done remotely.",
-     "kind": "common_pattern"
-    }
-   ],
-   "researched_at": "2026-12-06"
-  },
-  {
    "id": "program.monitoring_evaluation",
    "name": "Program evaluation and impact measurement (MEL)",
    "parent_field": "program",
+   "function": "impact.evaluation",
+   "industry_ids": [
+    "nonprofit",
+    "consulting",
+    "government",
+    "education"
+   ],
    "subcategory": "Monitoring, evaluation and learning for nonprofits, foundations and development organizations",
    "status": "established",
    "summary": "You figure out whether a program actually works: you design surveys and data systems, analyze the results, and tell leaders what to keep, fix or stop.",
@@ -1888,7 +1552,7 @@
    "progression": "Evaluation intern -> MEL Assistant/Coordinator -> M&E Officer or Evaluation Specialist -> MEL Manager -> Director of Strategy, Learning and Impact",
    "related": [
     "program.program_coordination",
-    "program.grants_management",
+    "fundraise.institutional_giving",
     "data.statistics"
    ],
    "education": {
@@ -2185,6 +1849,14 @@
    "id": "program.corporate_social_impact",
    "name": "Corporate social impact and community relations",
    "parent_field": "program",
+   "function": "impact.programs",
+   "industry_ids": [
+    "nonprofit",
+    "tech",
+    "finance",
+    "consumer_goods",
+    "retail"
+   ],
    "subcategory": "Company-side giving, employee volunteering and community investment (CSR)",
    "status": "established",
    "summary": "You work inside a company to run its giving and volunteering programs: picking nonprofits to fund, organizing employee volunteer days, and reporting the company's community impact.",
@@ -2238,7 +1910,7 @@
    ],
    "progression": "Coordinator -> Specialist/Program Manager -> Senior Manager -> Director of Social Impact or Corporate Foundation Executive Director",
    "related": [
-    "program.grants_management",
+    "fundraise.institutional_giving",
     "program.volunteer_management",
     "comms.corporate_comms",
     "program.monitoring_evaluation"
@@ -2633,27 +2305,12 @@
    "id": "program.c2",
    "name": "Behind-the-desk impact roles",
    "members": [
-    "program.grants_management",
+    "fundraise.institutional_giving",
     "program.monitoring_evaluation",
     "program.corporate_social_impact"
    ],
    "common": "All support social programs from a desk with writing, data and partner management rather than direct service; students who want impact without front-line work often mix them up.",
    "differences": [
-    {
-     "id": "program.grants_management",
-     "distinct": "Wins and protects the money: proposals, budgets and funder compliance",
-     "responsibilities": "Proposals, budgets, grants calendar, reports, compliance",
-     "skills": [
-      "grant_writing",
-      "compliance",
-      "editing"
-     ],
-     "motivations": [
-      "achievement",
-      "ideas"
-     ],
-     "preferences": "Solo writing, deadline-driven, remote-friendly (location +2)"
-    },
     {
      "id": "program.monitoring_evaluation",
      "distinct": "Proves whether programs work using surveys, data and analysis",
@@ -2692,10 +2349,6 @@
    ],
    "fit_patterns": [
     {
-     "id": "program.grants_management",
-     "pattern": "Reaches for reading a funding notice and outlining a proposal; proudest of an award letter"
-    },
-    {
      "id": "program.monitoring_evaluation",
      "pattern": "Reaches for cleaning data and building a dashboard; proudest of evidence the program caused change"
     },
@@ -2733,7 +2386,7 @@
      "effects": {
       "program.volunteer_management": 3,
       "program.program_coordination": 1,
-      "program.grants_management": -1
+      "fundraise.institutional_giving": -1
      },
      "dims": {
       "audience": 1
@@ -2746,7 +2399,7 @@
      "id": "c",
      "label": "Writing the year-end report to the funder and tracking every dollar against the budget",
      "effects": {
-      "program.grants_management": 3,
+      "fundraise.institutional_giving": 3,
       "program.monitoring_evaluation": 1,
       "program.community_engagement": -1
      },
@@ -2762,7 +2415,7 @@
      "label": "Designing the before-and-after reading test and showing whether kids actually improved",
      "effects": {
       "program.monitoring_evaluation": 3,
-      "program.grants_management": 1,
+      "fundraise.institutional_giving": 1,
       "program.volunteer_management": -1
      },
      "dims": {
@@ -2776,7 +2429,7 @@
    "differentiates": [
     "program.program_coordination",
     "program.volunteer_management",
-    "program.grants_management",
+    "fundraise.institutional_giving",
     "program.monitoring_evaluation"
    ],
    "dimensions": [
@@ -2802,7 +2455,7 @@
      "effects": {
       "program.community_engagement": 3,
       "program.community_health_outreach": 1,
-      "program.grants_management": -1
+      "fundraise.institutional_giving": -1
      },
      "dims": {
       "audience": 2,
@@ -2848,7 +2501,7 @@
      "label": "Get a local employer to fund bus passes and send employee volunteers to spread the word",
      "effects": {
       "program.corporate_social_impact": 3,
-      "program.grants_management": 1,
+      "fundraise.institutional_giving": 1,
       "program.community_health_outreach": -1
      },
      "dims": {
@@ -2911,7 +2564,7 @@
      "id": "c",
      "label": "Honestly, not there: I would rather have planned it from a laptop during the week and written the funder recap after",
      "effects": {
-      "program.grants_management": 2,
+      "fundraise.institutional_giving": 2,
       "program.monitoring_evaluation": 1,
       "program.program_coordination": 1,
       "program.volunteer_management": -2
@@ -2943,7 +2596,7 @@
    "differentiates": [
     "program.volunteer_management",
     "program.community_engagement",
-    "program.grants_management",
+    "fundraise.institutional_giving",
     "program.corporate_social_impact"
    ],
    "dimensions": [
@@ -2962,7 +2615,7 @@
      "id": "a",
      "label": "Read a 40-page federal funding notice and outline a proposal that hits every scoring criterion",
      "effects": {
-      "program.grants_management": 3,
+      "fundraise.institutional_giving": 3,
       "program.monitoring_evaluation": -1
      },
      "dims": {
@@ -3007,7 +2660,7 @@
      "label": "Draft the company's holiday giving campaign and pick three nonprofits to feature",
      "effects": {
       "program.corporate_social_impact": 3,
-      "program.grants_management": -1
+      "fundraise.institutional_giving": -1
      },
      "dims": {
       "mode": -1
@@ -3018,7 +2671,7 @@
     }
    ],
    "differentiates": [
-    "program.grants_management",
+    "fundraise.institutional_giving",
     "program.monitoring_evaluation",
     "program.community_health_outreach",
     "program.corporate_social_impact"
@@ -3052,7 +2705,7 @@
      "id": "b",
      "label": "A $250,000 grant awarded on the first try",
      "effects": {
-      "program.grants_management": 3,
+      "fundraise.institutional_giving": 3,
       "program.corporate_social_impact": -1
      },
      "dims": {
@@ -3123,7 +2776,7 @@
    ],
    "differentiates": [
     "program.program_coordination",
-    "program.grants_management",
+    "fundraise.institutional_giving",
     "program.monitoring_evaluation",
     "program.community_health_outreach",
     "program.corporate_social_impact",
@@ -3147,7 +2800,7 @@
      "effects": {
       "program.community_health_outreach": 2,
       "program.community_engagement": 2,
-      "program.grants_management": -2,
+      "fundraise.institutional_giving": -2,
       "program.monitoring_evaluation": -1
      },
      "dims": {
@@ -3162,7 +2815,7 @@
      "id": "b",
      "label": "Mostly at a desk with long quiet stretches of writing or analysis, often from home",
      "effects": {
-      "program.grants_management": 2,
+      "fundraise.institutional_giving": 2,
       "program.monitoring_evaluation": 2,
       "program.community_health_outreach": -2,
       "program.volunteer_management": -2
@@ -3208,7 +2861,7 @@
    "differentiates": [
     "program.community_health_outreach",
     "program.community_engagement",
-    "program.grants_management",
+    "fundraise.institutional_giving",
     "program.monitoring_evaluation",
     "program.program_coordination",
     "program.volunteer_management",

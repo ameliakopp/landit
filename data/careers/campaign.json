@@ -2,7 +2,7 @@
  "schema": 1,
  "field_id": "campaign",
  "field_title": "Political campaigns",
- "family": "Government, policy & social impact",
+ "family": "Nonprofit & social impact",
  "is_new_family": false,
  "researched_at": "2026-12-06",
  "researcher_notes": "Split by campaign department, because each department does different daily work, is measured on a different number and hires different people: field (voter contact through volunteers), finance (call time and major donors), digital (email, text and ads), communications (press and rapid response), data (voter file and targeting), research (opposition and self-research), and management/operations (campaign manager, operations, scheduling and advance, merged because they share a ladder and all run the campaign machine). Polling was left out because the app has a separate polling field; government press offices and advocacy organizing are covered by the polcomms and advocacy fields, so campaign comms here is only the press shop inside a campaign or party committee. Digital fundraising was kept separate from finance because the tools, skills and daily work (copywriting and A/B tests vs. phone calls with the candidate) are different, though both share money goals. No emerging specialization was added: AI-assisted texting and content appear as trends, not separate jobs. Pay for campaign jobs comes mostly from dated 2025-2026 job postings (many quoted per month, annualized here); campaign jobs often last only a few months. BLS medians were used only for finance (13-1131 Fundraisers) and communications (27-3031 PR specialists), marked estimated because they are broader occupations; no BLS SOC fits field, digital, data, research or campaign management.",
@@ -11,6 +11,11 @@
    "id": "campaign.field_organizing",
    "name": "Field organizing (voter contact)",
    "parent_field": "campaign",
+   "function": "impact.organizing",
+   "industry_ids": [
+    "politics",
+    "government"
+   ],
    "subcategory": "Door-knocking, phone banks and volunteer teams",
    "status": "established",
    "summary": "You run a patch of a district for a candidate: you recruit and train volunteers, send them out to knock doors and make calls, and you're judged every day on how many voters your team reached.",
@@ -73,7 +78,7 @@
    "related": [
     "program.volunteer_management",
     "program.community_engagement",
-    "campaign.data_analytics",
+    "polling.voter_file_targeting",
     "campaign.management_operations"
    ],
    "education": {
@@ -399,6 +404,11 @@
    "id": "campaign.finance",
    "name": "Campaign fundraising (finance and call time)",
    "parent_field": "campaign",
+   "function": "impact.fundraising",
+   "industry_ids": [
+    "politics",
+    "consulting"
+   ],
    "subcategory": "Major-donor and call-time fundraising",
    "status": "established",
    "summary": "You make sure the candidate raises enough money: you research donors, build the call lists, sit with the candidate while they dial for dollars, and chase every pledge until the check arrives.",
@@ -748,353 +758,22 @@
    "researched_at": "2026-12-06"
   },
   {
-   "id": "campaign.communications",
-   "name": "Campaign press and communications",
-   "parent_field": "campaign",
-   "subcategory": "Press, rapid response and messaging",
-   "status": "established",
-   "summary": "You speak for the campaign: you write press releases and statements, pitch reporters, prep the candidate for interviews, and answer attacks within the hour.",
-   "titles": {
-    "entry": [
-     "Press Intern",
-     "Communications Intern",
-     "Press Assistant",
-     "Rapid Response Associate"
-    ],
-    "common": [
-     "Press Secretary",
-     "Communications Director",
-     "Rapid Response Director"
-    ],
-    "alternative": [
-     "Deputy Press Secretary",
-     "Traveling Press Secretary",
-     "Communications Associate",
-     "Spokesperson"
-    ]
-   },
-   "industries": [
-    "Candidate campaigns",
-    "Party committees",
-    "PACs and super PACs",
-    "Political communications firms"
-   ],
-   "employers": [
-    "Democratic National Committee",
-    "Democratic Senatorial Campaign Committee",
-    "End Citizens United"
-   ],
-   "seniority": [
-    {
-     "level": "entry",
-     "title": "Press Assistant / Rapid Response Associate",
-     "years": "0-2"
-    },
-    {
-     "level": "mid",
-     "title": "Press Secretary",
-     "years": "2-5"
-    },
-    {
-     "level": "senior",
-     "title": "Communications Director",
-     "years": "5+"
-    },
-    {
-     "level": "executive",
-     "title": "Senior Adviser / comms firm partner",
-     "years": "10+"
-    }
-   ],
-   "progression": "Press intern -> Press assistant or rapid response -> Press Secretary -> Communications Director -> government press office, comms firm or senior adviser",
-   "related": [
-    "comms.media_relations",
-    "comms.public_affairs",
-    "journal.news_reporting",
-    "campaign.research"
-   ],
-   "education": {
-    "typical": "Bachelor's in communications, journalism, English or political science; strong writing samples matter most.",
-    "certifications": [],
-    "pathways": [
-     "Campaign or Hill press internship",
-     "Student newspaper or campus radio",
-     "PR agency internship"
-    ]
-   },
-   "new_grad_access": "medium",
-   "work": {
-    "description": "The press shop decides what the campaign says publicly and gets reporters to cover it. Juniors build press lists, monitor news and social media all day, clip coverage, and draft releases and statements. The press secretary pitches stories, answers reporter calls, staffs the candidate at events and preps them for interviews and debates. When the opponent attacks or a story breaks, rapid response has a statement and supporting facts out within minutes.",
-    "responsibilities": [
-     "Draft press releases, statements and talking points",
-     "Pitch reporters and answer press inquiries",
-     "Monitor news and social media and flag attacks",
-     "Prep the candidate for interviews and debates",
-     "Staff press at events and manage media access"
-    ],
-    "day_to_day": [
-     "Build the 7 a.m. news clips email for senior staff",
-     "Write a 150-word statement reacting to the opponent's new ad and send it to 40 reporters",
-     "Call a local TV assignment desk to pitch the candidate's afternoon event",
-     "Fact-check a debate prep briefing book with the research team",
-     "Monitor X and local news sites for anything the campaign needs to answer"
-    ],
-    "weekly": [
-     "Message planning meeting for the week's events",
-     "Interview prep sessions with the candidate",
-     "Background calls with reporters"
-    ],
-    "projects": [
-     "A policy-plan rollout with exclusive placement",
-     "Debate prep and spin-room plan",
-     "Endorsement announcement rollout"
-    ],
-    "problems_solved": [
-     "How do we get this story covered today?",
-     "What do we say about the attack before the news cycle hardens?",
-     "Which reporters should get this first?"
-    ],
-    "stakeholders": [
-     "Reporters and editors",
-     "The candidate",
-     "Campaign manager",
-     "Research and digital teams"
-    ],
-    "collaboration": "Works constantly with research (facts for responses) and digital (the same message online); every statement is approved by senior staff.",
-    "environment": "Office plus travel with the candidate; always on the phone. Small teams of 1-5 on most races.",
-    "tools": [
-     "Cision or Muck Rack media databases",
-     "Google Alerts and news monitoring",
-     "X / social media",
-     "Google Docs",
-     "Email press lists"
-    ],
-    "kpis": [
-     "Earned media hits",
-     "Speed of response to attacks",
-     "Message pickup in coverage",
-     "Debate and interview performance"
-    ],
-    "strategic_vs_exec": "Juniors execute (clips, lists, drafts); communications directors set the message strategy with the campaign manager and consultants.",
-    "entry_vs_senior": "Press assistants monitor, clip and draft. Press secretaries are the on-the-record voice and manage reporters; comms directors decide strategy and handle crises."
-   },
-   "skills": [
-    {
-     "id": "writing",
-     "importance": 3,
-     "essential": true,
-     "level": "entry",
-     "trainable": true,
-     "usage": "Fast, clean releases and statements"
-    },
-    {
-     "id": "media_relations",
-     "importance": 3,
-     "essential": true,
-     "level": "entry",
-     "trainable": true,
-     "usage": "Pitching and handling reporters"
-    },
-    {
-     "id": "crisis_communications",
-     "importance": 2,
-     "essential": true,
-     "level": "advanced",
-     "trainable": true,
-     "usage": "Rapid response when an attack or scandal breaks"
-    },
-    {
-     "id": "news_judgment",
-     "importance": 2,
-     "essential": true,
-     "level": "entry",
-     "trainable": true,
-     "usage": "Knowing what will become a story"
-    },
-    {
-     "id": "composure_under_pressure",
-     "importance": 3,
-     "essential": true,
-     "level": "entry",
-     "trainable": true,
-     "usage": "Answering hostile calls on deadline"
-    },
-    {
-     "id": "persuasion",
-     "importance": 2,
-     "essential": false,
-     "level": "entry",
-     "trainable": true,
-     "usage": "Framing the campaign's side of a story"
-    },
-    {
-     "id": "editing",
-     "importance": 2,
-     "essential": false,
-     "level": "entry",
-     "trainable": true,
-     "usage": "Tightening talking points and statements"
-    },
-    {
-     "id": "government_process",
-     "importance": 1,
-     "essential": false,
-     "level": "entry",
-     "trainable": true,
-     "usage": "Understanding the issues and votes being argued over"
-    }
-   ],
-   "differentiating_skills": [
-    "media_relations",
-    "crisis_communications",
-    "news_judgment"
-   ],
-   "motivations": {
-    "primary": [
-     "influence",
-     "recognition",
-     "variety"
-    ],
-    "secondary": [
-     "competition",
-     "ideas"
-    ],
-    "why_rewarding": "Your words show up in the news the same day, and you shape how voters see the race.",
-    "drawn_to": "Fast writers who follow the news constantly and like the adrenaline of breaking stories.",
-    "not_for": "People who need set hours or dislike conflict and public criticism."
-   },
-   "dims": {
-    "collab": 1,
-    "structure": 1,
-    "mode": -1,
-    "level": 1,
-    "pace": 2,
-    "variability": 2,
-    "audience": 1,
-    "autonomy": 0,
-    "breadth": 0,
-    "horizon": 2,
-    "stability": 1,
-    "competition": 2,
-    "schedule": -2,
-    "location": -1,
-    "physical": -1
-   },
-   "experience": {
-    "stressors": [
-     "Always on call",
-     "Hostile reporters and attacks",
-     "Mistakes are public"
-    ],
-    "frustrations": [
-     "Statements rewritten by many approvers",
-     "Little control over the news cycle"
-    ],
-    "burnout_risk": "high",
-    "hours": "55-70+; nights and weekends during news events and debates.",
-    "work_life": "Phone never off during the campaign.",
-    "loves": [
-     "Pace",
-     "Seeing your work in the news",
-     "Strong network with reporters"
-    ],
-    "dislikes": [
-     "Constant urgency",
-     "Public mistakes"
-    ]
-   },
-   "pay": {
-    "region": "US",
-    "currency": "USD",
-    "entry": {
-     "low": null,
-     "high": null
-    },
-    "mid": {
-     "low": null,
-     "high": null
-    },
-    "senior": {
-     "low": null,
-     "high": null
-    },
-    "median": 74750,
-    "median_basis": "BLS OOH, May 2025 median for Public relations specialists (SOC 27-3031), the closest SOC; it is not campaign-specific.",
-    "confidence": "estimated",
-    "source_ids": [
-     "s2",
-     "s15",
-     "s16"
-    ],
-    "structure": "Salary for the length of the campaign; party committee and national roles are salaried year-round",
-    "variability": "high",
-    "factors": [
-     "Race level",
-     "Party committee vs. campaign",
-     "Metro area (DC)"
-    ],
-    "geography": "National party committee press jobs in Washington, DC pay far more than local races.",
-    "notes": "No campaign-specific entry or mid range was sourced. Payscale's average for all press secretaries is $43,775 (2026, not campaign-specific). The DNC's National Press Secretary posting lists a starting salary of $135,000, a senior national role. BLS PR specialists median was $69,780 in May 2024 and $74,750 in May 2025."
-   },
-   "outlook": {
-    "demand": "stable",
-    "projection": {
-     "pct": 2,
-     "period": "2025-2035",
-     "basis": "BLS SOC 27-3031 Public relations specialists (all PR specialists, not campaign-specific)",
-     "source_id": "s2"
-    },
-    "trends": [
-     "More messaging delivered through social video and creators rather than press releases",
-     "Smaller local newsrooms mean fewer reporters to pitch"
-    ],
-    "emerging": [
-     "AI-generated ads and content requiring disclosure decisions"
-    ],
-    "ai_exposure": "medium",
-    "ai_notes": "AI drafts statements, clips and talking points faster; judgment on what to say and reporter relationships stay human.",
-    "stability": "Campaign jobs end on Election Day (or when the candidate loses a primary); people move to the next race, a party committee, a consulting firm, or a government office.",
-    "advancement": "Comms skills transfer well to government press offices, PR firms and corporate communications.",
-    "future_specializations": []
-   },
-   "confidence": 0.55,
-   "missing": [
-    "pay.entry",
-    "pay.mid",
-    "pay.senior"
-   ],
-   "claims": [
-    {
-     "text": "BLS reports a May 2025 median wage of $74,750 for public relations specialists and projects 2% growth from 2025 to 2035",
-     "kind": "verified",
-     "source_id": "s2"
-    },
-    {
-     "text": "The DNC National Press Secretary posting lists a $135,000 starting salary",
-     "kind": "verified",
-     "source_id": "s15"
-    },
-    {
-     "text": "Payscale puts the average press secretary salary at $43,775 across all employers",
-     "kind": "verified",
-     "source_id": "s16"
-    },
-    {
-     "text": "A 2026 survey of campaign professionals found 71% of Republicans and 50% of Democrats use AI to draft emails, fundraising copy and speeches",
-     "kind": "verified",
-     "source_id": "s38"
-    },
-    {
-     "text": "Campaign press shops monitor news continuously and respond to attacks the same day",
-     "kind": "common_pattern"
-    }
-   ],
-   "researched_at": "2026-12-06"
-  },
-  {
    "id": "campaign.digital",
-   "name": "Digital campaigning (email, text and online ads)",
+   "name": "Digital campaigns (email, text and online ads)",
    "parent_field": "campaign",
+   "function": "impact.fundraising",
+   "industry_ids": [
+    "politics",
+    "nonprofit",
+    "tech",
+    "advertising"
+   ],
+   "also_areas": [
+    "advocacy"
+   ],
+   "merged_from": [
+    "advocacy.digital_campaigns"
+   ],
    "subcategory": "Online fundraising, list growth and digital ads",
    "status": "established",
    "summary": "You raise small-dollar money and reach voters online: you write and test fundraising emails and texts, run social and digital ads, and grow the campaign's supporter list.",
@@ -1114,20 +793,40 @@
      "Digital Strategist",
      "Digital Advertising Associate",
      "Deputy Digital Director",
-     "Digital Organizing Director"
+     "Digital Organizing Director",
+     "Digital Advocacy Intern",
+     "Online Engagement Associate",
+     "Digital Campaigner",
+     "Digital Organizing Strategist",
+     "Digital Manager",
+     "Online Organizer",
+     "Email Campaigner",
+     "Mobilization Manager",
+     "Online Engagement and Advocacy Manager",
+     "Digital Mobilization Associate"
     ]
    },
    "industries": [
     "Candidate campaigns",
     "Party committees and PACs",
     "Digital fundraising agencies",
-    "Advocacy organizations"
+    "Advocacy organizations",
+    "National advocacy nonprofits",
+    "Online petition platforms",
+    "Digital agencies serving progressive or nonprofit clients",
+    "Civil liberties and democracy groups"
    ],
    "employers": [
     "MissionWired",
     "Movement Labs",
     "Win Without War",
-    "House Majority PAC"
+    "House Majority PAC",
+    "MoveOn",
+    "Change.org",
+    "ACLU",
+    "Common Cause",
+    "Demand Progress",
+    "League of Conservation Voters"
    ],
    "seniority": [
     {
@@ -1447,354 +1146,14 @@
    "researched_at": "2026-12-06"
   },
   {
-   "id": "campaign.data_analytics",
-   "name": "Campaign data and targeting",
-   "parent_field": "campaign",
-   "subcategory": "Voter file, targeting and campaign analytics",
-   "status": "established",
-   "summary": "You manage the voter list and the numbers: you decide which voters the campaign should contact, build the lists organizers use, and track whether the campaign is on pace to win.",
-   "titles": {
-    "entry": [
-     "Data Intern",
-     "Data Associate",
-     "Data Specialist",
-     "Data Fellow"
-    ],
-    "common": [
-     "Data Manager",
-     "Data Director",
-     "Targeting Analyst"
-    ],
-    "alternative": [
-     "VAN Administrator",
-     "Deputy Data Director",
-     "Analytics Associate",
-     "Voter File Manager"
-    ]
-   },
-   "industries": [
-    "Candidate campaigns",
-    "State parties",
-    "Turnout and independent-expenditure groups",
-    "Political analytics firms"
-   ],
-   "employers": [
-    "America Votes",
-    "Battleground Alliance",
-    "Progressive Turnout Project",
-    "Vermont Democratic Party"
-   ],
-   "seniority": [
-    {
-     "level": "entry",
-     "title": "Data Associate / Data Specialist",
-     "years": "0-2"
-    },
-    {
-     "level": "mid",
-     "title": "Data Manager / Deputy Data Director",
-     "years": "2-5"
-    },
-    {
-     "level": "senior",
-     "title": "Data Director",
-     "years": "5+"
-    },
-    {
-     "level": "executive",
-     "title": "Analytics firm or national committee data lead",
-     "years": "8+"
-    }
-   ],
-   "progression": "Data intern or fellow -> Data Associate -> Data Manager -> Data Director -> analytics firm, party committee or tech/data job outside politics",
-   "related": [
-    "data.marketing_analytics",
-    "data.data_science",
-    "research.survey_research",
-    "campaign.field_organizing"
-   ],
-   "education": {
-    "typical": "Bachelor's in political science, statistics, economics, data science or similar; SQL and spreadsheet skills matter more than major.",
-    "certifications": [],
-    "pathways": [
-     "Data internship on a campaign or state party",
-     "Political data fellowships",
-     "Class projects with public voter data or election results"
-    ]
-   },
-   "new_grad_access": "medium",
-   "work": {
-    "description": "Data staff own the voter file in VAN and decide who the campaign talks to. They build 'universes' (lists of persuadable voters and supporters to turn out) using party models and past results, cut turf and call lists for organizers, and make sure field results are entered correctly. Every day they report progress to goal (doors, calls, IDs, early votes) and flag regions falling behind. Senior data directors set targets for the whole program and work with analytics vendors on models and polling.",
-    "responsibilities": [
-     "Administer VAN users, lists and data entry",
-     "Build targeting universes for canvassing, calls and mail",
-     "Produce daily and weekly progress-to-goal reports",
-     "Clean and match data (volunteers, early vote returns)",
-     "Train organizers on data tools"
-    ],
-    "day_to_day": [
-     "Cut 40 walk-list turfs for Saturday's canvass in VAN",
-     "Write a SQL query that counts voter contacts by precinct since Labor Day",
-     "Update the daily dashboard showing each region's doors vs. goal",
-     "Load the state's early-vote file and remove people who already voted from call lists",
-     "Answer an organizer's question about why their list has duplicate households"
-    ],
-    "weekly": [
-     "Targeting review with the field director",
-     "Data quality checks on entered results",
-     "Vendor calls on model scores or polling"
-    ],
-    "projects": [
-     "Building the get-out-the-vote universe",
-     "A dashboard of field progress by region",
-     "Volunteer data cleanup and deduplication"
-    ],
-    "problems_solved": [
-     "Which 50,000 voters should we contact first?",
-     "Are we on pace to hit our vote goal?",
-     "Why are some regions' numbers wrong?"
-    ],
-    "stakeholders": [
-     "Field director and organizers",
-     "Campaign manager",
-     "Analytics vendors and pollsters",
-     "State party data teams"
-    ],
-    "collaboration": "A service team for field and the campaign manager; often one or two people on a race, larger at coordinated campaigns.",
-    "environment": "Desk work; increasingly remote at coordinated and national groups, in-office on smaller campaigns.",
-    "tools": [
-     "NGP VAN / VoteBuilder",
-     "SQL (BigQuery or Civis)",
-     "Python or R",
-     "Excel / Google Sheets",
-     "Tableau or Looker Studio",
-     "TargetSmart or similar voter files"
-    ],
-    "kpis": [
-     "Accuracy and on-time delivery of lists",
-     "Contact rate in target universes",
-     "Progress-to-goal reporting",
-     "Data entry completeness"
-    ],
-    "strategic_vs_exec": "Juniors execute lists, cleanup and reports; data directors set targeting strategy and vote goals with leadership.",
-    "entry_vs_senior": "Associates cut lists, clean data and build reports. Directors design the targeting plan, manage vendors and advise on where to spend resources."
-   },
-   "skills": [
-    {
-     "id": "voter_targeting",
-     "importance": 3,
-     "essential": true,
-     "level": "entry",
-     "trainable": true,
-     "usage": "Building universes and turf from the voter file"
-    },
-    {
-     "id": "crm_tools",
-     "importance": 3,
-     "essential": true,
-     "level": "entry",
-     "trainable": true,
-     "usage": "Administering VAN lists, users and data entry"
-    },
-    {
-     "id": "sql",
-     "importance": 2,
-     "essential": false,
-     "level": "entry",
-     "trainable": true,
-     "usage": "Counting contacts and joining voter, volunteer and vote files"
-    },
-    {
-     "id": "spreadsheets",
-     "importance": 3,
-     "essential": true,
-     "level": "entry",
-     "trainable": true,
-     "usage": "Progress-to-goal trackers and quick analyses"
-    },
-    {
-     "id": "data_analysis",
-     "importance": 2,
-     "essential": true,
-     "level": "entry",
-     "trainable": true,
-     "usage": "Spotting regions behind goal and data errors"
-    },
-    {
-     "id": "data_viz",
-     "importance": 2,
-     "essential": false,
-     "level": "entry",
-     "trainable": true,
-     "usage": "Daily dashboards for leadership"
-    },
-    {
-     "id": "statistics",
-     "importance": 1,
-     "essential": false,
-     "level": "advanced",
-     "trainable": true,
-     "usage": "Reading model scores and polling"
-    },
-    {
-     "id": "attention_to_detail",
-     "importance": 3,
-     "essential": true,
-     "level": "entry",
-     "trainable": true,
-     "usage": "Clean lists with no duplicates or wrong voters"
-    },
-    {
-     "id": "teaching_explaining",
-     "importance": 1,
-     "essential": false,
-     "level": "entry",
-     "trainable": true,
-     "usage": "Training organizers on data tools"
-    }
-   ],
-   "differentiating_skills": [
-    "voter_targeting",
-    "sql",
-    "data_analysis"
-   ],
-   "motivations": {
-    "primary": [
-     "data",
-     "problem_solving",
-     "social_impact"
-    ],
-    "secondary": [
-     "mastery",
-     "competition"
-    ],
-    "why_rewarding": "Your lists decide where hundreds of volunteers spend their Saturday, and you can see if it worked.",
-    "drawn_to": "People who like puzzles, spreadsheets and SQL but want their work tied to a cause.",
-    "not_for": "People who want to be out talking to voters or who dislike cleaning messy data."
-   },
-   "dims": {
-    "collab": 0,
-    "structure": 0,
-    "mode": 2,
-    "level": 0,
-    "pace": 1,
-    "variability": 0,
-    "audience": -2,
-    "autonomy": 1,
-    "breadth": -1,
-    "horizon": 0,
-    "stability": 1,
-    "competition": 1,
-    "schedule": 0,
-    "location": 1,
-    "physical": -2
-   },
-   "experience": {
-    "stressors": [
-     "Last-minute list requests before weekend canvasses",
-     "Errors that send volunteers to the wrong doors",
-     "Early-vote file deadlines"
-    ],
-    "frustrations": [
-     "Dirty data",
-     "Being treated as a help desk"
-    ],
-    "burnout_risk": "medium",
-    "hours": "45-60; heavier in the final six weeks.",
-    "work_life": "Better than field roles; remote roles available at coordinated and national groups.",
-    "loves": [
-     "Clear impact of good targeting",
-     "Skills that transfer to analytics jobs"
-    ],
-    "dislikes": [
-     "Data cleanup",
-     "Late-night requests"
-    ]
-   },
-   "pay": {
-    "region": "US",
-    "currency": "USD",
-    "entry": {
-     "low": 50000,
-     "high": 75000
-    },
-    "mid": {
-     "low": 90000,
-     "high": 135000
-    },
-    "senior": {
-     "low": null,
-     "high": null
-    },
-    "median": null,
-    "median_basis": "No median sourced; no BLS SOC matches campaign data roles specifically.",
-    "confidence": "sourced",
-    "source_ids": [
-     "s22",
-     "s23",
-     "s24",
-     "s25"
-    ],
-    "structure": "Salary; coordinated and national roles may last through the cycle",
-    "variability": "medium",
-    "factors": [
-     "Statewide or national scope",
-     "Required SQL/VAN admin skill",
-     "Remote national vs. state party"
-    ],
-    "geography": "National and multi-state remote roles pay most; small state parties pay least.",
-    "notes": "Entry: America Votes entry-level national data specialist $60,000; Vermont Democratic Party data director $50,000-$75,000 (a small-state role open to early-career candidates). Mid: Progressive Turnout Project deputy data director $106,340; Battleground Alliance data director (about 40 congressional districts) $90,000-$135,000. Senior range not separately sourced. Fact-check 2026-12-06: Battleground Alliance $90,000-$135,000 re-confirmed; the Progressive Turnout Project $106,340 figure was not re-confirmed but sits inside that range."
-   },
-   "outlook": {
-    "demand": "stable",
-    "projection": null,
-    "trends": [
-     "Campaigns rely on shared party voter files and vendor models",
-     "Remote national data teams serving many races"
-    ],
-    "emerging": [
-     "AI used to summarize voter conversations and texting data"
-    ],
-    "ai_exposure": "medium",
-    "ai_notes": "AI helps write SQL and summarize results; targeting decisions and data quality checks still need people who know the campaign.",
-    "stability": "Data skills carry over to analytics, tech and research jobs outside politics, which softens the post-election cliff.",
-    "advancement": "Strong SQL and VAN admin skills are scarce; promotion to data director can come within two cycles.",
-    "future_specializations": []
-   },
-   "confidence": 0.6,
-   "missing": [
-    "pay.senior",
-    "pay.median",
-    "outlook.projection"
-   ],
-   "claims": [
-    {
-     "text": "Battleground Alliance's data director posting covers a congressional field program in about 40 districts and lists $90,000-$135,000",
-     "kind": "verified",
-     "source_id": "s24"
-    },
-    {
-     "text": "America Votes lists $60,000 for an entry-level national data specialist",
-     "kind": "verified",
-     "source_id": "s22"
-    },
-    {
-     "text": "Progressive Turnout Project's remote deputy data director role lists $106,340",
-     "kind": "verified",
-     "source_id": "s25"
-    },
-    {
-     "text": "Several campaign data postings require VAN/VoteBuilder administration experience",
-     "kind": "common_pattern",
-     "source_id": "s23"
-    }
-   ],
-   "researched_at": "2026-12-06"
-  },
-  {
    "id": "campaign.research",
    "name": "Opposition and candidate research",
    "parent_field": "campaign",
+   "function": "gov.campaigns",
+   "industry_ids": [
+    "politics",
+    "research"
+   ],
    "subcategory": "Public-records research on opponents and your own candidate",
    "status": "established",
    "summary": "You dig through public records, old votes, court files and news clips to find out everything about the opponent (and your own candidate) and turn it into sourced facts the campaign can use.",
@@ -1854,7 +1213,7 @@
     "journal.investigative_data",
     "research.policy_research_assistant",
     "legal.litigation_paralegal",
-    "campaign.communications"
+    "polcomms.press_office"
    ],
    "education": {
     "typical": "Bachelor's in political science, history, journalism or pre-law; strong research and writing samples.",
@@ -2139,6 +1498,11 @@
    "id": "campaign.management_operations",
    "name": "Campaign management and operations",
    "parent_field": "campaign",
+   "function": "gov.campaigns",
+   "industry_ids": [
+    "politics",
+    "government"
+   ],
    "subcategory": "Running the campaign: manager, operations, scheduling and advance",
    "status": "established",
    "summary": "You keep the whole campaign running: the budget, hiring, the candidate's schedule and the logistics of every event, and eventually you're the campaign manager making the big calls.",
@@ -2199,7 +1563,9 @@
    ],
    "progression": "Intern, scheduler or advance -> Operations Director or state legislative campaign manager -> Deputy Campaign Manager -> Congressional or statewide Campaign Manager -> general consultant or senior adviser",
    "related": [
-    "policy.legislative_staff",
+    "legis.legislative_assistant",
+    "legis.committee_staff",
+    "legis.constituent_services",
     "strategy.chief_of_staff",
     "events.event_production",
     "ops.startup_generalist"
@@ -2574,27 +1940,12 @@
    "id": "campaign.c2",
    "name": "Headquarters desks: data vs. research vs. press",
    "members": [
-    "campaign.data_analytics",
+    "polling.voter_file_targeting",
     "campaign.research",
-    "campaign.communications"
+    "polcomms.press_office"
    ],
    "common": "All three work at headquarters or a committee office and feed facts and lists to the rest of the campaign; students often lump them together as 'the policy side'.",
    "differences": [
-    {
-     "id": "campaign.data_analytics",
-     "distinct": "Decides which voters to contact and tracks whether the campaign is on pace",
-     "responsibilities": "VAN admin, targeting universes, dashboards",
-     "skills": [
-      "voter_targeting",
-      "sql",
-      "data_analysis"
-     ],
-     "motivations": [
-      "data",
-      "problem_solving"
-     ],
-     "preferences": "Most analytical, least people-facing"
-    },
     {
      "id": "campaign.research",
      "distinct": "Finds and proves facts about the opponent and your own candidate",
@@ -2609,21 +1960,6 @@
       "problem_solving"
      ],
      "preferences": "Independent, deliberate within a fast campaign, behind the scenes"
-    },
-    {
-     "id": "campaign.communications",
-     "distinct": "Turns facts into public messages and handles reporters",
-     "responsibilities": "Statements, pitches, rapid response, debate prep",
-     "skills": [
-      "media_relations",
-      "crisis_communications",
-      "news_judgment"
-     ],
-     "motivations": [
-      "influence",
-      "recognition"
-     ],
-     "preferences": "Fastest pace, on call, more people-facing"
     }
    ],
    "question_ids": [
@@ -2633,18 +1969,52 @@
    ],
    "fit_patterns": [
     {
-     "id": "campaign.data_analytics",
-     "pattern": "Picks rebuilding the voter list, the VAN cleanup query and testing message versions"
-    },
-    {
      "id": "campaign.research",
      "pattern": "Picks digging through records, the ten-year vote review and proving the roll call"
-    },
-    {
-     "id": "campaign.communications",
-     "pattern": "Picks writing the statement, the press release and the debate line"
     }
    ]
+  },
+  {
+   "id": "campaign.lx1",
+   "name": "Political digital vs. nonprofit digital fundraising",
+   "kind": "lookalike",
+   "members": [
+    "campaign.digital",
+    "fundraise.digital_fundraising"
+   ],
+   "common": "Both write and test fundraising emails and texts and run online ads.",
+   "differences": [
+    {
+     "id": "campaign.digital",
+     "distinct": "Works for a candidate, party or cause on an election clock: daily emails and texts around FEC deadlines, plus persuasion and turnout ads."
+    },
+    {
+     "id": "fundraise.digital_fundraising",
+     "distinct": "Works for a nonprofit year-round: donation pages, monthly giving, peer-to-peer and giving-day campaigns that keep donors coming back."
+    }
+   ],
+   "question_ids": []
+  },
+  {
+   "id": "campaign.lx2",
+   "name": "Campaign operations vs. a lawmaker's office operations",
+   "kind": "lookalike",
+   "members": [
+    "campaign.management_operations",
+    "legis.scheduling_operations"
+   ],
+   "common": "Both run a political boss's schedule, budget and logistics.",
+   "differences": [
+    {
+     "id": "campaign.management_operations",
+     "distinct": "Runs a temporary campaign until Election Day: budget, hiring, the candidate's schedule and event advance."
+    },
+    {
+     "id": "legis.scheduling_operations",
+     "distinct": "Runs a permanent lawmaker's office: the calendar, meeting requests, front desk, tours and interns."
+    }
+   ],
+   "question_ids": []
   }
  ],
  "questions": [
@@ -2658,7 +2028,7 @@
      "label": "Train 20 new volunteers on the door script and send them out knocking that evening",
      "effects": {
       "campaign.field_organizing": 3,
-      "campaign.data_analytics": -1,
+      "polling.voter_file_targeting": -1,
       "campaign.research": -1
      },
      "dims": {
@@ -2702,9 +2072,9 @@
      "id": "d",
      "label": "Pull the voter file and rebuild the list of persuadable voters for next weekend's canvass",
      "effects": {
-      "campaign.data_analytics": 3,
+      "polling.voter_file_targeting": 3,
       "campaign.field_organizing": 1,
-      "campaign.communications": -1
+      "polcomms.press_office": -1
      },
      "dims": {
       "mode": 2,
@@ -2719,7 +2089,7 @@
     "campaign.field_organizing",
     "campaign.finance",
     "campaign.digital",
-    "campaign.data_analytics"
+    "polling.voter_file_targeting"
    ],
    "dimensions": [
     "audience",
@@ -2741,8 +2111,8 @@
      "id": "a",
      "label": "Write the statement and call reporters back before their deadlines",
      "effects": {
-      "campaign.communications": 3,
-      "campaign.data_analytics": -1
+      "polcomms.press_office": 3,
+      "polling.voter_file_targeting": -1
      },
      "dims": {
       "audience": 1,
@@ -2757,7 +2127,7 @@
      "label": "Dig through old clips and records to find the full context, and anything on the opponent that's worse",
      "effects": {
       "campaign.research": 3,
-      "campaign.communications": 1,
+      "polcomms.press_office": 1,
       "campaign.field_organizing": -1
      },
      "dims": {
@@ -2799,7 +2169,7 @@
     }
    ],
    "differentiates": [
-    "campaign.communications",
+    "polcomms.press_office",
     "campaign.research",
     "campaign.digital",
     "campaign.management_operations"
@@ -2820,7 +2190,7 @@
      "label": "Doors knocked and volunteer shifts filled in your area",
      "effects": {
       "campaign.field_organizing": 3,
-      "campaign.data_analytics": -1
+      "polling.voter_file_targeting": -1
      },
      "dims": {
       "physical": 1
@@ -2834,7 +2204,7 @@
      "label": "Dollars raised compared with the monthly finance plan",
      "effects": {
       "campaign.finance": 3,
-      "campaign.communications": -1
+      "polcomms.press_office": -1
      },
      "dims": {
       "competition": 2
@@ -2876,7 +2246,7 @@
      "id": "e",
      "label": "How many of your target voters were actually contacted, by precinct",
      "effects": {
-      "campaign.data_analytics": 2,
+      "polling.voter_file_targeting": 2,
       "campaign.digital": 1
      },
      "dims": {
@@ -2892,7 +2262,7 @@
     "campaign.finance",
     "campaign.digital",
     "campaign.management_operations",
-    "campaign.data_analytics"
+    "polling.voter_file_targeting"
    ],
    "dimensions": [
     "breadth",
@@ -2924,8 +2294,8 @@
      "id": "b",
      "label": "Clean duplicate records in VAN and write a query counting contacts by precinct",
      "effects": {
-      "campaign.data_analytics": 3,
-      "campaign.communications": -1
+      "polling.voter_file_targeting": 3,
+      "polcomms.press_office": -1
      },
      "dims": {
       "mode": 2
@@ -2938,8 +2308,8 @@
      "id": "c",
      "label": "Draft the press release and three talking points for tomorrow's policy rollout",
      "effects": {
-      "campaign.communications": 3,
-      "campaign.data_analytics": -1
+      "polcomms.press_office": 3,
+      "polling.voter_file_targeting": -1
      },
      "dims": {
       "mode": -1
@@ -2954,7 +2324,7 @@
      "effects": {
       "campaign.management_operations": 2,
       "campaign.field_organizing": 1,
-      "campaign.data_analytics": -1
+      "polling.voter_file_targeting": -1
      },
      "dims": {
       "physical": 1,
@@ -2967,8 +2337,8 @@
    ],
    "differentiates": [
     "campaign.research",
-    "campaign.data_analytics",
-    "campaign.communications",
+    "polling.voter_file_targeting",
+    "polcomms.press_office",
     "campaign.management_operations"
    ],
    "dimensions": [
@@ -2987,7 +2357,7 @@
      "label": "In a field office and on doorsteps, talking with people you've never met",
      "effects": {
       "campaign.field_organizing": 3,
-      "campaign.data_analytics": -2,
+      "polling.voter_file_targeting": -2,
       "campaign.research": -1
      },
      "dims": {
@@ -3017,7 +2387,7 @@
      "label": "At a laptop, maybe from home, writing and testing messages that go to thousands",
      "effects": {
       "campaign.digital": 2,
-      "campaign.data_analytics": 1,
+      "polling.voter_file_targeting": 1,
       "campaign.field_organizing": -2
      },
      "dims": {
@@ -3032,7 +2402,7 @@
      "id": "d",
      "label": "On the road with the candidate, juggling the schedule and the reporters",
      "effects": {
-      "campaign.communications": 2,
+      "polcomms.press_office": 2,
       "campaign.management_operations": 2,
       "campaign.research": -1
      },
@@ -3049,7 +2419,7 @@
     "campaign.field_organizing",
     "campaign.finance",
     "campaign.digital",
-    "campaign.communications",
+    "polcomms.press_office",
     "campaign.management_operations"
    ],
    "dimensions": [
@@ -3082,7 +2452,7 @@
      "id": "b",
      "label": "Test two versions of the message on a sample of voters and report which one moves more people",
      "effects": {
-      "campaign.data_analytics": 2,
+      "polling.voter_file_targeting": 2,
       "campaign.digital": 1,
       "campaign.finance": -1
      },
@@ -3097,8 +2467,8 @@
      "id": "c",
      "label": "Write how the candidate says it in the debate and handle the reporters afterward",
      "effects": {
-      "campaign.communications": 3,
-      "campaign.data_analytics": -1
+      "polcomms.press_office": 3,
+      "polling.voter_file_targeting": -1
      },
      "dims": {
       "audience": 1
@@ -3125,8 +2495,8 @@
    ],
    "differentiates": [
     "campaign.research",
-    "campaign.data_analytics",
-    "campaign.communications",
+    "polling.voter_file_targeting",
+    "polcomms.press_office",
     "campaign.field_organizing"
    ],
    "dimensions": [

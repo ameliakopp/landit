@@ -2,7 +2,7 @@
  "schema": 1,
  "field_id": "planning",
  "field_title": "Urban & regional planning",
- "family": "Planning & community development",
+ "family": "Government, policy & politics",
  "is_new_family": false,
  "adjacent_fields": [
   "policy",
@@ -14,12 +14,17 @@
  "researcher_notes": "Split by what planners actually produce: permit decisions (current planning), adopted plans and code rewrites (long-range), regional transportation plans and models (transportation), legally required environmental documents (environmental), federal housing and community development grants (housing/CD) and business attraction deals (economic development). Planning technician, zoning analyst and historic preservation review were merged into current planning because they are the same case-review job at different levels (SF and Watsonville put preservation and counter work inside current planning). Urban design was folded into long-range. GIS planning analyst was not split out: GIS is a skill every specialty uses. Climate resilience planning appears only as an emerging trend because no search was spent to confirm distinct job demand. The existing policy.urban_planning profile is a one-card summary of this family; this file breaks it down. civileng.transportation (engineering design) is kept separate from transportation planning and compared in cluster c3. Pay: BLS covers SOC 19-3051 only; transportation uses O*NET 19-3099.01 (wages from a broader group, so estimated); environmental, housing/CD and economic development rely on salary databases that disagree, noted in each profile.",
  "specializations": [
   {
-   "parent_field": "planning",
-   "status": "established",
-   "researched_at": "2026-12-06",
    "id": "planning.current_planning",
    "name": "Current planning and zoning review",
+   "parent_field": "planning",
+   "function": "gov.planning",
+   "industry_ids": [
+    "government",
+    "consulting"
+   ],
    "subcategory": "Development review and permitting",
+   "status": "established",
+   "researched_at": "2026-12-06",
    "summary": "You check every building or business proposal in a city against the zoning rules, answer residents' questions at the planning counter, and write the reports the planning commission votes on.",
    "titles": {
     "entry": [
@@ -77,7 +82,9 @@
    "related": [
     "planning.long_range",
     "planning.environmental",
-    "policy.urban_planning",
+    "planning.transportation",
+    "planning.housing_community_dev",
+    "planning.economic_development",
     "realestate.development",
     "arch.project_architect",
     "civileng.land_development"
@@ -407,12 +414,20 @@
    ]
   },
   {
-   "parent_field": "planning",
-   "status": "established",
-   "researched_at": "2026-12-06",
    "id": "planning.long_range",
    "name": "Long-range and comprehensive planning",
+   "parent_field": "planning",
+   "function": "gov.planning",
+   "industry_ids": [
+    "government",
+    "consulting"
+   ],
+   "also_areas": [
+    "policy"
+   ],
    "subcategory": "Comprehensive plans, area plans and zoning code rewrites",
+   "status": "established",
+   "researched_at": "2026-12-06",
    "summary": "You help a city decide what it should look like in 20 years, running community workshops and turning what you learn into the plan and zoning rules that guide future building.",
    "titles": {
     "entry": [
@@ -472,7 +487,8 @@
     "planning.current_planning",
     "planning.transportation",
     "planning.housing_community_dev",
-    "policy.urban_planning",
+    "planning.environmental",
+    "planning.economic_development",
     "policy.government_analyst",
     "sustain.policy"
    ],
@@ -787,12 +803,18 @@
    ]
   },
   {
-   "parent_field": "planning",
-   "status": "established",
-   "researched_at": "2026-12-06",
    "id": "planning.transportation",
    "name": "Transportation and transit planning",
+   "parent_field": "planning",
+   "function": "gov.planning",
+   "industry_ids": [
+    "government",
+    "transport",
+    "consulting"
+   ],
    "subcategory": "Regional transportation plans, transit service and active transportation",
+   "status": "established",
+   "researched_at": "2026-12-06",
    "summary": "You figure out which roads, bus routes, rail lines and bike paths a region should fund over the next 20 years, using travel data and models and asking the public what they need.",
    "titles": {
     "entry": [
@@ -1169,12 +1191,20 @@
    ]
   },
   {
-   "parent_field": "planning",
-   "status": "established",
-   "researched_at": "2026-12-06",
    "id": "planning.environmental",
    "name": "Environmental planning and impact review",
+   "parent_field": "planning",
+   "function": "gov.planning",
+   "industry_ids": [
+    "government",
+    "consulting",
+    "environment",
+    "transport",
+    "energy"
+   ],
    "subcategory": "CEQA/NEPA environmental review and permitting",
+   "status": "established",
+   "researched_at": "2026-12-06",
    "summary": "You write the environmental reviews that big projects (housing, highways, solar farms) legally need before they can be approved, explaining their effects on things like traffic, noise, wildlife and air.",
    "titles": {
     "entry": [
@@ -1561,12 +1591,21 @@
    ]
   },
   {
-   "parent_field": "planning",
-   "status": "established",
-   "researched_at": "2026-12-06",
    "id": "planning.housing_community_dev",
    "name": "Housing and community development",
+   "parent_field": "planning",
+   "function": "gov.planning",
+   "industry_ids": [
+    "real_estate",
+    "government",
+    "nonprofit"
+   ],
+   "also_areas": [
+    "policy"
+   ],
    "subcategory": "Affordable housing programs and federal community development grants",
+   "status": "established",
+   "researched_at": "2026-12-06",
    "summary": "You manage the federal and local money a city spends on affordable housing and low-income neighborhoods, picking projects, writing the required plans and making sure every dollar follows the rules.",
    "titles": {
     "entry": [
@@ -1627,9 +1666,8 @@
     "planning.long_range",
     "planning.economic_development",
     "realestate.development",
-    "program.grants_management",
-    "program.community_engagement",
-    "fundraise.institutional_giving"
+    "fundraise.institutional_giving",
+    "program.community_engagement"
    ],
    "education": {
     "typical": "Bachelor's in planning, public policy, urban studies or public administration; MUP or MPA common for advancement.",
@@ -1931,12 +1969,16 @@
    ]
   },
   {
-   "parent_field": "planning",
-   "status": "established",
-   "researched_at": "2026-12-06",
    "id": "planning.economic_development",
    "name": "Economic development",
+   "parent_field": "planning",
+   "function": "gov.planning",
+   "industry_ids": [
+    "government"
+   ],
    "subcategory": "Business attraction, retention and downtown revitalization",
+   "status": "established",
+   "researched_at": "2026-12-06",
    "summary": "You work for a city or region to bring in new employers and help local businesses grow, by marketing available sites, putting together incentive packages and fixing up commercial districts.",
    "titles": {
     "entry": [

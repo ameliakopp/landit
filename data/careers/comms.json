@@ -2,7 +2,7 @@
  "schema": 1,
  "field_id": "comms",
  "field_title": "Communications & PR",
- "family": "Marketing & communications",
+ "family": "Communications & PR",
  "is_new_family": false,
  "researched_at": "2026-12-06",
  "researcher_notes": "Split by who the audience is and what the day actually looks like, not by job title. Seven profiles: (1) media relations and agency PR, the core pitching job and the default 'Communications/PR Intern' path (account coordinator, AE, PR specialist and in-house media relations managers are one ladder); (2) fashion, beauty and entertainment PR, split out because the work is samples, showrooms, editors, stylists and events rather than news pitching (covers the app's fashion industry tag); (3) corporate and executive communications (in-house reputation, announcements, executive voice; covers 'Corporate Communications Intern'); (4) internal/employee communications (audience is employees, built around change; distinct tools and KPIs); (5) strategic, financial and crisis communications advisory (FGS-style firms: deals, activists, litigation, crises; the app's 'crisis messaging' skill lives here and in a new crisis_communications skill); (6) public affairs, government and advocacy communications (nonprofits, government PIOs, campaigns; covers the app's nonprofit tag); (7) digital PR and AI search visibility, marked emerging based on Muck Rack's 2026 GEO findings and dedicated digital PR / AI-visibility postings. Merged: crisis communications as a junior job is mostly inside strategic advisory or corporate comms, so it is not its own in-house profile; nonprofit communications is folded into public affairs (advocacy) and media relations (nonprofit press). Excluded: investor relations (finance field), social media and content marketing (social field), events and sponsorships (partner field), fundraising communications. The app's 27-3042 (technical writers) mapping has no separate profile; internal communications writers are the closest overlap. Pay: BLS OOH 27-3031 (median $74,750, May 2025; 2% growth 2025-35) anchors every profile, with BLS 11-2032 manager data for corporate comms. Title-level ranges come from Payscale, Salary.com, Glassdoor, Indeed, the Everything PR 2026 salary survey and FGS Global's posted ranges; fashion-specific data is thin and digital PR has no specialty pay data (estimated).",
@@ -11,6 +11,14 @@
    "id": "comms.media_relations",
    "name": "Media relations and agency PR",
    "parent_field": "comms",
+   "function": "comms.pr",
+   "industry_ids": [
+    "advertising",
+    "tech",
+    "consumer_goods",
+    "healthcare",
+    "nonprofit"
+   ],
    "subcategory": "Earned media: getting clients into news coverage",
    "status": "established",
    "summary": "You get companies and causes covered by reporters for free: you find the right journalists, write the pitch and press release, chase the story and report the coverage you won.",
@@ -420,6 +428,14 @@
    "id": "comms.lifestyle_pr",
    "name": "Fashion, beauty and entertainment PR",
    "parent_field": "comms",
+   "function": "comms.pr",
+   "industry_ids": [
+    "fashion_beauty",
+    "consumer_goods",
+    "advertising",
+    "media_ent",
+    "hospitality"
+   ],
    "subcategory": "Lifestyle publicity: samples, editors, celebrities and events",
    "status": "established",
    "summary": "You get clothes, beauty products or talent seen in the right magazines, on the right celebrities and at the right events by managing samples, editor relationships and launch parties.",
@@ -815,6 +831,14 @@
    "id": "comms.corporate_comms",
    "name": "Corporate and executive communications",
    "parent_field": "comms",
+   "function": "comms.corporate",
+   "industry_ids": [
+    "tech",
+    "finance",
+    "healthcare",
+    "life_sciences",
+    "energy"
+   ],
    "subcategory": "In-house reputation, announcements and the CEO's voice",
    "status": "established",
    "summary": "You work inside one company and decide how it explains big news, from a new CEO to quarterly results, writing the announcements, executive talking points and statements the public and press see.",
@@ -1197,6 +1221,14 @@
    "id": "comms.internal_comms",
    "name": "Internal and employee communications",
    "parent_field": "comms",
+   "function": "comms.corporate",
+   "industry_ids": [
+    "healthcare",
+    "finance",
+    "insurance",
+    "retail",
+    "manufacturing"
+   ],
    "subcategory": "Communicating with a company's own employees",
    "status": "established",
    "summary": "You make sure a company's own employees understand what is changing and why, through intranet stories, leader emails, town halls and manager talking points.",
@@ -1574,6 +1606,13 @@
    "id": "comms.strategic_advisory",
    "name": "Strategic, financial and crisis communications advisory",
    "parent_field": "comms",
+   "function": "comms.corporate",
+   "industry_ids": [
+    "advertising",
+    "finance",
+    "consulting",
+    "law"
+   ],
    "subcategory": "High-stakes advisory: deals, activists, lawsuits and crises",
    "status": "established",
    "summary": "You work at a specialist firm advising companies when the stakes are highest, such as a merger, an activist investor, a lawsuit or a scandal, and help write exactly what they say and when.",
@@ -1635,7 +1674,9 @@
     "comms.corporate_comms",
     "consult.strategy",
     "finance.investment_banking",
-    "comms.public_affairs"
+    "polcomms.public_affairs_firm",
+    "polcomms.government_pio",
+    "advocacy.advocacy_communications"
    ],
    "education": {
     "typical": "Bachelor's in communications, political science, economics, history or journalism; strong writing plus interest in finance, law or politics",
@@ -1940,399 +1981,17 @@
    "researched_at": "2026-12-06"
   },
   {
-   "id": "comms.public_affairs",
-   "name": "Public affairs, government and advocacy communications",
-   "parent_field": "comms",
-   "subcategory": "Communications for government agencies, nonprofits, campaigns and issues",
-   "status": "established",
-   "summary": "You speak for a government agency, nonprofit or cause: writing statements, running press conferences and campaigns that try to change public opinion or policy.",
-   "titles": {
-    "entry": [
-     "Communications Intern (nonprofit or government)",
-     "Press Assistant",
-     "Communications Associate",
-     "Public Affairs Intern"
-    ],
-    "common": [
-     "Public Affairs Specialist",
-     "Communications Manager",
-     "Press Secretary",
-     "Public Information Officer"
-    ],
-    "alternative": [
-     "Advocacy Communications Manager",
-     "Campaign Communications Director",
-     "Media Relations Manager (nonprofit)",
-     "Deputy Press Secretary",
-     "Communications Director"
-    ]
-   },
-   "industries": [
-    "Nonprofits and advocacy groups",
-    "Federal, state and city government",
-    "Trade associations",
-    "Political campaigns",
-    "Public affairs firms",
-    "Universities and hospitals"
-   ],
-   "employers": [
-    "BerlinRosen",
-    "FGS Global",
-    "U.S. Department of Defense",
-    "American Red Cross"
-   ],
-   "seniority": [
-    {
-     "level": "entry",
-     "title": "Communications Associate / Press Assistant",
-     "years": "0-2"
-    },
-    {
-     "level": "mid",
-     "title": "Public Affairs Specialist / Communications Manager / Press Secretary",
-     "years": "2-6"
-    },
-    {
-     "level": "senior",
-     "title": "Communications Director / Senior Public Affairs Manager",
-     "years": "6-12"
-    },
-    {
-     "level": "executive",
-     "title": "Chief Communications Officer / VP Public Affairs",
-     "years": "12+"
-    }
-   ],
-   "progression": "Intern on a campaign, Hill office or nonprofit -> Press assistant or communications associate -> Press secretary or public affairs specialist -> Communications director -> VP public affairs or agency partner",
-   "related": [
-    "comms.strategic_advisory",
-    "comms.media_relations",
-    "comms.corporate_comms"
-   ],
-   "education": {
-    "typical": "Bachelor's in communications, political science, public policy or journalism; a master's in public policy or communications is sometimes useful later",
-    "certifications": [
-     "APR (optional)",
-     "FEMA public information officer training for government PIOs (role-specific)"
-    ],
-    "pathways": [
-     "Campaign or congressional internship",
-     "Nonprofit communications internship",
-     "City or state government fellowship",
-     "Student government or campus advocacy communications"
-    ]
-   },
-   "new_grad_access": "medium",
-   "work": {
-    "description": "Public affairs communicators work where communication meets policy and the public good. At a nonprofit or advocacy group you write op-eds, run press conferences, rally coalition partners and push a message to lawmakers and voters. In government you are the public information officer: you write news releases, answer reporters, run social accounts and, during emergencies like storms or outbreaks, tell the public what to do. On a campaign or at a public affairs firm you turn a policy fight into stories, ads and earned media. Juniors draft releases, build press lists, track coverage and staff events; seniors set message strategy and speak on the record.",
-    "responsibilities": [
-     "Write news releases, statements, op-eds and talking points on policy issues",
-     "Pitch local and national reporters and staff interviews",
-     "Organize press conferences, rallies and coalition calls",
-     "Run organizational social media and email updates to supporters",
-     "Coordinate emergency or rapid-response communications for government agencies"
-    ],
-    "day_to_day": [
-     "Draft a statement reacting to a city council vote within an hour of the vote",
-     "Call local TV assignment desks to get cameras to a 10am press conference",
-     "Write an op-ed for the executive director about a housing bill and pitch it to the local paper",
-     "Track how three reporters covered the issue and share clips with coalition partners",
-     "Prepare a fact sheet for legislators' staff before a hearing"
-    ],
-    "weekly": [
-     "Coalition partner call",
-     "Message and rapid-response planning meeting",
-     "Policy team briefing on upcoming votes or rules"
-    ],
-    "projects": [
-     "Ballot measure or legislative campaign",
-     "Public awareness campaign (e.g., a vaccination or safety drive)",
-     "Annual report or impact story series",
-     "Emergency communications plan"
-    ],
-    "problems_solved": [
-     "How do we make a dense policy issue matter to regular people?",
-     "What do we say in the first hour after news breaks?",
-     "How do we get local media to show up?"
-    ],
-    "stakeholders": [
-     "Policy and advocacy teams",
-     "Elected officials and their staff",
-     "Local and national reporters",
-     "Coalition partners and community groups",
-     "Supporters and donors"
-    ],
-    "collaboration": "Works closely with policy experts, organizers and leadership; at nonprofits often a one- to three-person team doing everything.",
-    "environment": "Office or hybrid with frequent in-person events; government PIOs may be on call for emergencies. Many jobs in Washington DC and state capitals.",
-    "tools": [
-     "Muck Rack or Cision",
-     "Meltwater",
-     "Social media schedulers (Sprout Social, Hootsuite)",
-     "Email tools such as Mailchimp or EveryAction",
-     "Google Workspace",
-     "Canva"
-    ],
-    "kpis": [
-     "Earned media coverage and message pull-through",
-     "Op-ed and interview placements",
-     "Supporter actions (petition signatures, calls to legislators)",
-     "Policy outcomes",
-     "Public reach during emergencies"
-    ],
-    "strategic_vs_exec": "At small nonprofits juniors do a bit of everything; strategy sits with directors and with policy leadership.",
-    "entry_vs_senior": "Associates draft, list-build and staff events; press secretaries and managers speak for the organization; directors set the message and advise leaders."
-   },
-   "skills": [
-    {
-     "id": "media_relations",
-     "importance": 3,
-     "essential": true,
-     "level": "entry",
-     "trainable": true,
-     "usage": "Get local and national reporters to cover your issue"
-    },
-    {
-     "id": "writing",
-     "importance": 3,
-     "essential": true,
-     "level": "entry",
-     "trainable": true,
-     "usage": "Write statements, releases and op-eds quickly on deadline"
-    },
-    {
-     "id": "government_process",
-     "importance": 2,
-     "essential": true,
-     "level": "entry",
-     "trainable": true,
-     "usage": "Know how bills, hearings and rules work and when to speak"
-    },
-    {
-     "id": "policy_analysis",
-     "importance": 2,
-     "essential": false,
-     "level": "entry",
-     "trainable": true,
-     "usage": "Turn a policy document into plain-language messages"
-    },
-    {
-     "id": "persuasion",
-     "importance": 3,
-     "essential": true,
-     "level": "entry",
-     "trainable": true,
-     "usage": "Move public opinion and decision-makers"
-    },
-    {
-     "id": "public_speaking",
-     "importance": 2,
-     "essential": false,
-     "level": "advanced",
-     "trainable": true,
-     "usage": "Speak on the record and run press conferences"
-    },
-    {
-     "id": "organizing",
-     "importance": 2,
-     "essential": false,
-     "level": "entry",
-     "trainable": true,
-     "usage": "Rally coalition partners and supporters around a message"
-    },
-    {
-     "id": "crisis_communications",
-     "importance": 2,
-     "essential": false,
-     "level": "advanced",
-     "trainable": true,
-     "usage": "Tell the public what to do during emergencies or controversies"
-    },
-    {
-     "id": "social_media_mgmt",
-     "importance": 1,
-     "essential": false,
-     "level": "entry",
-     "trainable": true,
-     "usage": "Run organizational accounts and rapid-response posts"
-    },
-    {
-     "id": "composure_under_pressure",
-     "importance": 2,
-     "essential": false,
-     "level": "entry",
-     "trainable": true,
-     "usage": "Respond within minutes when news breaks"
-    }
-   ],
-   "differentiating_skills": [
-    "government_process",
-    "policy_analysis",
-    "organizing"
-   ],
-   "motivations": {
-    "primary": [
-     "social_impact",
-     "influence",
-     "ideas"
-    ],
-    "secondary": [
-     "people",
-     "competition"
-    ],
-    "why_rewarding": "Your words can change a vote, a law or how a community stays safe.",
-    "drawn_to": "People who follow politics or a cause closely and want communications work with a mission.",
-    "not_for": "People who want high pay early, political neutrality, or calm, predictable news cycles."
-   },
-   "dims": {
-    "collab": 1,
-    "structure": 1,
-    "mode": 0,
-    "level": 0,
-    "pace": 1,
-    "variability": 1,
-    "audience": 1,
-    "autonomy": 0,
-    "breadth": 1,
-    "horizon": -1,
-    "stability": -1,
-    "competition": 1,
-    "schedule": -1,
-    "location": -1,
-    "physical": -1
-   },
-   "experience": {
-    "stressors": [
-     "Breaking news and votes on short notice",
-     "Public criticism and political attacks",
-     "Small teams doing everything"
-    ],
-    "frustrations": [
-     "Lower pay at nonprofits and in government",
-     "Slow approvals in government",
-     "Wins that take years"
-    ],
-    "burnout_risk": "high",
-    "hours": "40-55; much longer on campaigns and during legislative sessions or emergencies",
-    "work_life": "Government PIO jobs are steadier; campaign and advocacy jobs are intense and seasonal.",
-    "loves": [
-     "Mission-driven work",
-     "Being close to policy and power",
-     "Visible public impact"
-    ],
-    "dislikes": [
-     "Burnout on campaigns",
-     "Political pressure",
-     "Limited budgets"
-    ]
-   },
-   "pay": {
-    "region": "US",
-    "currency": "USD",
-    "entry": {
-     "low": null,
-     "high": null
-    },
-    "mid": {
-     "low": 48000,
-     "high": 98000
-    },
-    "senior": {
-     "low": null,
-     "high": null
-    },
-    "median": 74750,
-    "median_basis": "BLS Occupational Outlook Handbook: median $74,750 in May 2025 for SOC 27-3031 Public relations specialists (closest SOC). Mid = Payscale public affairs specialist 10th-90th percentile (2026).",
-    "confidence": "sourced",
-    "source_ids": [
-     "s1",
-     "s15",
-     "s16",
-     "s17",
-     "s18",
-     "s41"
-    ],
-    "structure": "Base salary; government roles follow pay scales with strong benefits and pensions; campaign jobs are short-term",
-    "variability": "low",
-    "factors": [
-     "Government vs. nonprofit vs. private firm",
-     "Washington DC and state capitals",
-     "Election cycles",
-     "Organization budget"
-    ],
-    "geography": "Washington DC pays above the national average (Payscale public affairs specialist DC average about $76,115).",
-    "notes": "Payscale public affairs specialist average $71,679 (10th-90th $48k-$98k); early-career $67,256; experienced $87,429. Payscale public information officer average $67,750 ($46k-$95k), early-career $60,551. Zippia PIO average $56,725 (Oct 2025). Entry and director ranges not found."
-   },
-   "outlook": {
-    "demand": "stable",
-    "projection": {
-     "pct": 2,
-     "period": "2025-2035",
-     "basis": "BLS OOH, SOC 27-3031 Public relations specialists (closest SOC; covers all PR specialties)",
-     "source_id": "s1"
-    },
-    "trends": [
-     "Rapid-response and social video now central to advocacy",
-     "Government agencies expanding emergency public information roles",
-     "Misinformation response becoming part of the job"
-    ],
-    "emerging": [
-     "Misinformation and rumor-control communications"
-    ],
-    "ai_exposure": "medium",
-    "ai_notes": "AI helps draft releases and monitor coverage; speaking for an organization in public and judging political risk stays human.",
-    "stability": "Government jobs are stable; campaign and advocacy jobs depend on funding and election cycles.",
-    "advancement": "Moves between government, campaigns, nonprofits and public affairs firms are common and speed promotion.",
-    "future_specializations": [
-     "Disinformation response specialist"
-    ]
-   },
-   "confidence": 0.6,
-   "missing": [
-    "pay.entry",
-    "pay.senior"
-   ],
-   "claims": [
-    {
-     "text": "BLS: median annual wage for public relations specialists (SOC 27-3031) was $74,750 in May 2025; employment projected to grow 2% from 2025 to 2035 (about 23,000 openings a year; the superseded 2024-34 edition projected 5%).",
-     "source_id": "s1",
-     "kind": "verified"
-    },
-    {
-     "text": "Payscale public affairs specialist average base pay $71,679 (10th-90th $48k-$98k); early-career $67,256.",
-     "source_id": "s15",
-     "kind": "verified"
-    },
-    {
-     "text": "Payscale public information officer average base $67,750 (10th-90th $46k-$95k).",
-     "source_id": "s17",
-     "kind": "verified"
-    },
-    {
-     "text": "Payscale public affairs specialist average in Washington DC is about $76,115.",
-     "source_id": "s18",
-     "kind": "verified"
-    },
-    {
-     "text": "Zippia reports an average public information officer salary of $56,725 (October 2025).",
-     "source_id": "s41",
-     "kind": "verified"
-    },
-    {
-     "text": "Nonprofit communications teams are often one to three people covering press, social and supporter email.",
-     "kind": "common_pattern"
-    },
-    {
-     "text": "Muck Rack's 2026 State of PR (971 US practitioners) found 55% worked more than 40 hours the prior week and 77% worked after hours at least once.",
-     "source_id": "s30",
-     "kind": "verified"
-    }
-   ],
-   "researched_at": "2026-12-06"
-  },
-  {
    "id": "comms.digital_pr",
    "name": "Digital PR and AI search visibility",
    "parent_field": "comms",
+   "function": "comms.pr",
+   "industry_ids": [
+    "tech",
+    "advertising",
+    "finance",
+    "consumer_goods",
+    "retail"
+   ],
    "subcategory": "Earning online mentions and links so a brand shows up in Google and AI answers",
    "status": "emerging",
    "summary": "You create data stories and pitches that get a brand mentioned and linked on websites, so it ranks in Google and gets named when people ask ChatGPT or other AI tools.",
@@ -2787,7 +2446,9 @@
     "comms.corporate_comms",
     "comms.internal_comms",
     "comms.strategic_advisory",
-    "comms.public_affairs"
+    "polcomms.public_affairs_firm",
+    "polcomms.government_pio",
+    "advocacy.advocacy_communications"
    ],
    "common": "All four write the official words an organization uses when something important happens, and all involve careful approvals and sometimes bad news.",
    "differences": [
@@ -2838,22 +2499,6 @@
       "ideas"
      ],
      "preferences": "Most ambiguous (structure +2), fastest and most unpredictable, least schedule control"
-    },
-    {
-     "id": "comms.public_affairs",
-     "distinct": "Communications for government, nonprofits and causes trying to change policy or protect the public",
-     "responsibilities": "Statements, op-eds, press conferences, coalition and emergency communications",
-     "skills": [
-      "government_process",
-      "policy_analysis",
-      "organizing"
-     ],
-     "motivations": [
-      "social_impact",
-      "influence",
-      "ideas"
-     ],
-     "preferences": "Mission-driven, people-facing (+1), in person around events and votes"
     }
    ],
    "question_ids": [
@@ -2873,10 +2518,6 @@
     {
      "id": "comms.strategic_advisory",
      "pattern": "Picks the late-night war room, deals and financial news"
-    },
-    {
-     "id": "comms.public_affairs",
-     "pattern": "Picks city council votes, op-eds, coalitions and causes"
     }
    ]
   }
@@ -2953,7 +2594,9 @@
      "effects": {
       "comms.digital_pr": 3,
       "comms.lifestyle_pr": -1,
-      "comms.public_affairs": -1
+      "polcomms.public_affairs_firm": -1,
+      "polcomms.government_pio": -1,
+      "advocacy.advocacy_communications": -1
      },
      "dims": {
       "mode": 1
@@ -3012,7 +2655,9 @@
      "label": "Calling reporters you know so the company's side makes it into their stories",
      "effects": {
       "comms.media_relations": 2,
-      "comms.public_affairs": 1,
+      "polcomms.public_affairs_firm": 1,
+      "polcomms.government_pio": 1,
+      "advocacy.advocacy_communications": 1,
       "comms.internal_comms": -1
      },
      "dims": {
@@ -3117,7 +2762,9 @@
      "id": "c",
      "label": "A bill your coalition pushed got a vote and your op-ed ran in the local paper",
      "effects": {
-      "comms.public_affairs": 3,
+      "polcomms.public_affairs_firm": 3,
+      "polcomms.government_pio": 3,
+      "advocacy.advocacy_communications": 3,
       "comms.lifestyle_pr": -1
      },
      "motivations": [
@@ -3155,7 +2802,9 @@
    "differentiates": [
     "comms.lifestyle_pr",
     "comms.media_relations",
-    "comms.public_affairs",
+    "polcomms.public_affairs_firm",
+    "polcomms.government_pio",
+    "advocacy.advocacy_communications",
     "comms.internal_comms",
     "comms.digital_pr"
    ],
@@ -3191,7 +2840,9 @@
      "id": "b",
      "label": "A city council agenda and the testimony on a housing bill",
      "effects": {
-      "comms.public_affairs": 3,
+      "polcomms.public_affairs_firm": 3,
+      "polcomms.government_pio": 3,
+      "advocacy.advocacy_communications": 3,
       "comms.lifestyle_pr": -1
      },
      "motivations": [
@@ -3252,7 +2903,9 @@
    "differentiates": [
     "comms.strategic_advisory",
     "comms.corporate_comms",
-    "comms.public_affairs",
+    "polcomms.public_affairs_firm",
+    "polcomms.government_pio",
+    "advocacy.advocacy_communications",
     "comms.lifestyle_pr",
     "comms.digital_pr",
     "comms.internal_comms",
@@ -3336,7 +2989,9 @@
      "id": "e",
      "label": "A ballot-measure campaign: press conferences, coalition calls and rapid response",
      "effects": {
-      "comms.public_affairs": 3,
+      "polcomms.public_affairs_firm": 3,
+      "polcomms.government_pio": 3,
+      "advocacy.advocacy_communications": 3,
       "comms.internal_comms": -1
      },
      "dims": {
@@ -3369,7 +3024,9 @@
     "comms.internal_comms",
     "comms.strategic_advisory",
     "comms.lifestyle_pr",
-    "comms.public_affairs",
+    "polcomms.public_affairs_firm",
+    "polcomms.government_pio",
+    "advocacy.advocacy_communications",
     "comms.digital_pr"
    ],
    "dimensions": [
@@ -3418,7 +3075,9 @@
      "id": "c",
      "label": "Brief the mayor's office and union leaders before the story hits",
      "effects": {
-      "comms.public_affairs": 3,
+      "polcomms.public_affairs_firm": 3,
+      "polcomms.government_pio": 3,
+      "advocacy.advocacy_communications": 3,
       "comms.digital_pr": -1
      },
      "dims": {
@@ -3448,7 +3107,9 @@
      "label": "Call the reporter back, build trust and steer them to the full context",
      "effects": {
       "comms.media_relations": 2,
-      "comms.public_affairs": 1,
+      "polcomms.public_affairs_firm": 1,
+      "polcomms.government_pio": 1,
+      "advocacy.advocacy_communications": 1,
       "comms.digital_pr": -1
      },
      "dims": {
@@ -3462,7 +3123,9 @@
    "differentiates": [
     "comms.corporate_comms",
     "comms.internal_comms",
-    "comms.public_affairs",
+    "polcomms.public_affairs_firm",
+    "polcomms.government_pio",
+    "advocacy.advocacy_communications",
     "comms.strategic_advisory",
     "comms.media_relations"
    ],

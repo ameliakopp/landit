@@ -2,7 +2,7 @@
  "schema": 1,
  "field_id": "vet",
  "field_title": "Veterinary medicine & animal care",
- "family": "Animal health & care",
+ "family": "Agriculture, animals & environment",
  "is_new_family": false,
  "adjacent_fields": [
   "nursing",
@@ -16,6 +16,14 @@
    "id": "vet.veterinarian",
    "name": "Veterinarian (clinical practice)",
    "parent_field": "vet",
+   "function": "nature.vet",
+   "industry_ids": [
+    "animals",
+    "healthcare",
+    "public_safety",
+    "government",
+    "agriculture"
+   ],
    "subcategory": "Veterinary medicine",
    "status": "established",
    "summary": "The animal doctor: you examine pets or livestock, figure out what is wrong, do surgery and prescribe treatment, after four years of vet school and a state license.",
@@ -419,6 +427,14 @@
    "id": "vet.vet_technician",
    "name": "Veterinary technician (vet nurse)",
    "parent_field": "vet",
+   "function": "nature.vet",
+   "industry_ids": [
+    "animals",
+    "healthcare",
+    "public_safety",
+    "education",
+    "environment"
+   ],
    "subcategory": "Veterinary nursing",
    "status": "established",
    "summary": "The animal hospital's nurse: you run anesthesia, draw blood, take x-rays, clean teeth and care for hospitalized pets, after a vet tech degree and the VTNE exam.",
@@ -815,6 +831,12 @@
    "id": "vet.vet_assistant",
    "name": "Veterinary assistant and animal hospital support",
    "parent_field": "vet",
+   "function": "nature.animal_care",
+   "industry_ids": [
+    "animals",
+    "healthcare",
+    "education"
+   ],
    "subcategory": "Animal hospital support",
    "status": "established",
    "summary": "The entry door into animal medicine: you hold animals for exams, clean kennels and surgery tools, feed and walk patients, and help the vets and techs keep the day moving, no degree needed.",
@@ -1155,6 +1177,12 @@
    "id": "vet.zookeeper",
    "name": "Zookeeper and aquarist",
    "parent_field": "vet",
+   "function": "nature.animal_care",
+   "industry_ids": [
+    "animals",
+    "environment",
+    "hospitality"
+   ],
    "subcategory": "Zoo and aquarium animal care",
    "status": "established",
    "summary": "You care for one group of zoo or aquarium animals every day: preparing their food, cleaning their habitats, training them for vet checks, watching for sickness and talking to visitors.",
@@ -1526,6 +1554,14 @@
    "id": "vet.animal_trainer",
    "name": "Animal trainer and behavior",
    "parent_field": "vet",
+   "function": "nature.animal_care",
+   "industry_ids": [
+    "animals",
+    "environment",
+    "defense",
+    "retail",
+    "media_ent"
+   ],
    "subcategory": "Animal training and behavior",
    "status": "established",
    "summary": "You teach animals new behaviors with rewards: dogs for service or obedience, sea lions and dolphins for shows and vet care, and you often teach their owners too.",
@@ -1877,6 +1913,12 @@
    "id": "vet.shelter",
    "name": "Animal shelter and welfare operations",
    "parent_field": "vet",
+   "function": "nature.animal_care",
+   "industry_ids": [
+    "animals",
+    "nonprofit",
+    "government"
+   ],
    "subcategory": "Animal welfare and rescue",
    "status": "established",
    "summary": "You help homeless animals get out of the shelter alive: matching pets with adopters, running foster and volunteer programs, and keeping a crowded shelter organized.",
@@ -2253,6 +2295,14 @@
    "id": "vet.wildlife",
    "name": "Wildlife technician and biologist",
    "parent_field": "vet",
+   "function": "nature.wildlife",
+   "industry_ids": [
+    "environment",
+    "animals",
+    "government",
+    "consulting",
+    "education"
+   ],
    "subcategory": "Wildlife field work and management",
    "status": "established",
    "summary": "You study and manage wild animals in their habitats: trapping, tagging and counting them in the field, then turning the data into decisions about hunting seasons, endangered species or land use.",

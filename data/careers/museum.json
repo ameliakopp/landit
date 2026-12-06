@@ -2,7 +2,7 @@
  "schema": 1,
  "field_id": "museum",
  "field_title": "Libraries, museums & archives",
- "family": "Cultural heritage & information",
+ "family": "Libraries, museums & languages",
  "is_new_family": false,
  "adjacent_fields": [
   "edu",
@@ -17,6 +17,14 @@
    "id": "museum.librarian",
    "name": "Librarian (public, academic and school)",
    "parent_field": "museum",
+   "function": "culture.libraries",
+   "industry_ids": [
+    "culture",
+    "education",
+    "government",
+    "law",
+    "healthcare"
+   ],
    "subcategory": "Libraries",
    "status": "established",
    "summary": "You help people find and use information: answering research questions, teaching search skills, choosing what the library buys and running programs, usually after a master's in library science.",
@@ -397,6 +405,12 @@
    "id": "museum.library_technician",
    "name": "Library assistant / technician",
    "parent_field": "museum",
+   "function": "culture.libraries",
+   "industry_ids": [
+    "culture",
+    "education",
+    "government"
+   ],
    "subcategory": "Libraries",
    "status": "established",
    "summary": "You keep the library running: checking items in and out, processing holds and new books, helping patrons at the front desk and keeping the shelves in order. No master's needed.",
@@ -733,6 +747,13 @@
    "id": "museum.archivist",
    "name": "Archives (processing and reference)",
    "parent_field": "museum",
+   "function": "culture.libraries",
+   "industry_ids": [
+    "culture",
+    "education",
+    "government",
+    "nonprofit"
+   ],
    "subcategory": "Archives and special collections",
    "status": "established",
    "summary": "You organize and describe one-of-a-kind papers, photos and records (a senator's letters, a company's old ads, a university's history) so researchers can find them, and help those researchers in the reading room.",
@@ -1124,6 +1145,12 @@
    "id": "museum.curator",
    "name": "Curatorial (exhibitions and collections research)",
    "parent_field": "museum",
+   "function": "culture.museums",
+   "industry_ids": [
+    "culture",
+    "nonprofit",
+    "education"
+   ],
    "subcategory": "Museums",
    "status": "established",
    "summary": "You decide what a museum collects and shows: researching objects, arguing for acquisitions, choosing what goes in an exhibition and writing the labels and catalogue that explain why it matters.",
@@ -1522,6 +1549,12 @@
    "id": "museum.collections",
    "name": "Collections management and registration",
    "parent_field": "museum",
+   "function": "culture.museums",
+   "industry_ids": [
+    "culture",
+    "education",
+    "transport"
+   ],
    "subcategory": "Museums",
    "status": "established",
    "summary": "You are responsible for the museum's objects as physical things: where every item is, its condition, its paperwork, and getting it safely packed, shipped, installed and stored.",
@@ -1904,6 +1937,13 @@
    "id": "museum.conservation",
    "name": "Conservation",
    "parent_field": "museum",
+   "function": "culture.museums",
+   "industry_ids": [
+    "culture",
+    "environment",
+    "media_ent",
+    "government"
+   ],
    "subcategory": "Museums",
    "status": "established",
    "summary": "You are part scientist, part craftsperson: examining paintings, documents or artifacts under a microscope and carefully repairing and stabilizing them so they last.",
@@ -2285,6 +2325,14 @@
    "id": "museum.records_dam",
    "name": "Records and digital asset management",
    "parent_field": "museum",
+   "function": "culture.libraries",
+   "industry_ids": [
+    "culture",
+    "media_ent",
+    "consumer_goods",
+    "life_sciences",
+    "energy"
+   ],
    "subcategory": "Information management",
    "status": "established",
    "summary": "You organize an organization's information so people can find the right file and the company keeps (or deletes) records as the law requires: think brand image libraries, contracts and government records.",

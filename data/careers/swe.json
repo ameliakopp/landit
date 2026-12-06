@@ -2,15 +2,23 @@
  "schema": 1,
  "field_id": "swe",
  "field_title": "Software engineering",
- "family": "Technology & engineering",
+ "family": "Software, IT & security",
  "is_new_family": false,
  "researched_at": "2026-12-06",
- "researcher_notes": "Split by what you build and what you are judged on, which drives day-to-day work, tools, stakeholders and schedule: front-end web (UI in the browser), back-end/distributed systems (servers, APIs, data), full-stack product engineering (whole features, mostly at startups), mobile (iOS/Android apps), DevOps/SRE/platform (infrastructure, deploys, uptime, on-call), QA/test automation (SOC 15-1253, which the app maps here), and embedded/firmware (C/C++ on devices). Merged: 'Software Engineer', 'SDE' and language-titled developer jobs into back-end because generic SWE postings are mostly back-end work; DevOps, SRE, platform and cloud engineer into one profile because the tools and on-call responsibility are shared (platform engineering noted as an emerging direction); manual QA and SDET into one profile because the career path runs from one to the other; iOS, Android and cross-platform into mobile. Not included: machine learning / AI engineering (the app has a separate 'ai' field), security engineering ('cyber' field) and data engineering (covered as a variant title in back-end and by data.analytics_engineering). Pay: BLS figures are for SOC 15-1252/15-1253/15-1254; specialty ranges come from Built In, Payscale, Salary.com and ERI pages returned by search, plus Levels.fyi data as cited by Blind,, which disagree a lot because of self-reported vs HR data and base vs total compensation. BLS OOH now shows May 2025 wages and 2025-2035 projections (10% for software developers/QA/testers, 5% for web developers and digital designers); the earlier 2024-2034 cycle showed 15% for the software group. Employers left empty because searches did not return employer evidence within the budget.",
+ "researcher_notes": "Split by what you build and what you are judged on, which drives day-to-day work, tools, stakeholders and schedule: front-end web (UI in the browser), back-end/distributed systems (servers, APIs, data), full-stack product engineering (whole features, mostly at startups), mobile (iOS/Android apps), DevOps/SRE/platform (infrastructure, deploys, uptime, on-call), QA/test automation (SOC 15-1253, which the app maps here), and embedded/firmware (C/C++ on devices). Merged: 'Software Engineer', 'SDE' and language-titled developer jobs into back-end because generic SWE postings are mostly back-end work; DevOps, SRE, platform and cloud engineer into one profile because the tools and on-call responsibility are shared (platform engineering noted as an emerging direction); manual QA and SDET into one profile because the career path runs from one to the other; iOS, Android and cross-platform into mobile. Not included: machine learning / AI engineering (the app has a separate 'ai' field), security engineering ('cyber' field) and data engineering (covered as a variant title in back-end and by data.analytics_engineering). Pay: BLS figures are for SOC 15-1252/15-1253/15-1254; specialty ranges come from Built In, Payscale, Salary.com and ERI pages returned by search, plus Levels.fyi data as cited by Blind,, which disagree a lot because of self-reported vs HR data and base vs total compensation. BLS OOH now shows May 2025 wages and 2025-2035 projections (10% for software developers/QA/testers, 5% for web developers and digital designers); the earlier 2024-2034 cycle showed 15% for the software group. Employers left empty because searches did not return employer evidence within the budget. | 2026-12 supplement: added swe.developer_relations, swe.technical_writing. Adds two roles that sit next to engineering teams but whose main output is teaching rather than shipping product code. Developer relations (developer advocate / evangelist / DevRel engineer) is public-facing: talks, workshops, sample apps, tutorials and community, plus carrying developer feedback back to the product team; developer community managers are folded in as a title variant because they share the same goals and teams. Technical writing (technical writer / documentation engineer / API writer) is mostly behind the scenes: installation and admin guides, API references, release notes and hardware manuals, increasingly written in Markdown in Git ('docs as code'). Both are separated from ux.content_design: content designers write the words inside the product interface (buttons, errors, onboarding) and sit in the design team, while technical writers write the documentation outside or alongside the product and usually sit with engineering. Developer relations is separated from sales.sales_engineering (one-to-one technical help to win a specific deal) and brand.product_marketing (positioning and launches aimed at buyers rather than hands-on teaching of developers). Technical writing is separated from edu.instructional_design (courses and training built for learning outcomes rather than reference documentation). Pay: technical writing has its own BLS occupation (SOC 27-3042, May 2025); developer relations has no BLS occupation, so pay comes from Payscale, Glassdoor and Levels.fyi, which disagree sharply with Salary.com and ZipRecruiter (noted). Search budget was shared with two other supplement files (14 searches total).",
  "specializations": [
   {
    "id": "swe.backend",
    "name": "Back-end and distributed systems engineering",
    "parent_field": "swe",
+   "function": "tech.swe",
+   "industry_ids": [
+    "tech",
+    "finance",
+    "retail",
+    "healthcare",
+    "government"
+   ],
    "subcategory": "Servers, APIs and databases behind an app",
    "status": "established",
    "summary": "You write the code that runs on servers: the APIs, databases and background jobs that store data, process payments and answer every tap in an app, so it stays fast and correct when millions of people use it.",
@@ -31,8 +39,7 @@
      "API Engineer",
      "Distributed Systems Engineer",
      "Software Development Engineer (SDE)",
-     "Java/Go/Python Developer",
-     "Data Engineer (pipeline-heavy variant)"
+     "Java/Go/Python Developer"
     ]
    },
    "industries": [
@@ -403,6 +410,14 @@
    "id": "swe.frontend",
    "name": "Front-end web engineering",
    "parent_field": "swe",
+   "function": "tech.swe",
+   "industry_ids": [
+    "tech",
+    "retail",
+    "media_ent",
+    "consulting",
+    "advertising"
+   ],
    "subcategory": "The part of a website or web app people see and click",
    "status": "established",
    "summary": "You build what people actually see and click in a website or web app, turning a designer's mockup into fast, working screens with JavaScript, React and CSS that work on every browser and screen size.",
@@ -780,6 +795,13 @@
    "id": "swe.full_stack",
    "name": "Full-stack product engineering",
    "parent_field": "swe",
+   "function": "tech.swe",
+   "industry_ids": [
+    "tech",
+    "consulting",
+    "advertising",
+    "retail"
+   ],
    "subcategory": "Whole features, from database to button, usually at startups",
    "status": "established",
    "summary": "You build whole features yourself, from the database to the button on screen, usually at a startup or small team where you ship something new every few days and talk directly with users.",
@@ -1155,6 +1177,14 @@
    "id": "swe.mobile",
    "name": "Mobile app engineering (iOS and Android)",
    "parent_field": "swe",
+   "function": "tech.swe",
+   "industry_ids": [
+    "tech",
+    "media_ent",
+    "finance",
+    "retail",
+    "transport"
+   ],
    "subcategory": "Native and cross-platform phone apps",
    "status": "established",
    "summary": "You build the apps on people's phones, writing Swift for iPhone or Kotlin for Android, and make them fast, smooth and reliable even on old phones with bad signal.",
@@ -1515,6 +1545,14 @@
    "id": "swe.devops_sre",
    "name": "DevOps, site reliability and platform engineering",
    "parent_field": "swe",
+   "function": "tech.infra",
+   "industry_ids": [
+    "tech",
+    "finance",
+    "retail",
+    "media_ent",
+    "government"
+   ],
    "subcategory": "Keeping software running: deployment pipelines, cloud infrastructure and uptime",
    "status": "established",
    "summary": "You build the systems that let other engineers ship code safely and keep the website up: automated deployment pipelines, cloud servers set up by code, monitoring and alerts, and the response when something breaks at 2 a.m.",
@@ -1905,6 +1943,14 @@
    "id": "swe.qa_automation",
    "name": "Quality assurance and test automation engineering",
    "parent_field": "swe",
+   "function": "tech.swe",
+   "industry_ids": [
+    "tech",
+    "finance",
+    "insurance",
+    "healthcare",
+    "gaming"
+   ],
    "subcategory": "Finding bugs before users do, mostly by writing code that tests code",
    "status": "established",
    "summary": "You figure out how software could break and write automated tests that catch those bugs before every release, so other engineers can ship with confidence.",
@@ -2271,6 +2317,14 @@
    "id": "swe.embedded",
    "name": "Embedded and firmware engineering",
    "parent_field": "swe",
+   "function": "tech.swe",
+   "industry_ids": [
+    "manufacturing",
+    "mobility",
+    "tech",
+    "defense",
+    "life_sciences"
+   ],
    "subcategory": "Software that runs inside physical devices",
    "status": "established",
    "summary": "You write the code that runs inside physical things like cars, medical devices, drones, game controllers and smart thermostats, usually in C or C++, where memory is tiny and a bug can mean a device that does not work at all.",
@@ -2647,6 +2701,894 @@
     }
    ],
    "researched_at": "2026-12-06"
+  },
+  {
+   "id": "swe.developer_relations",
+   "name": "Developer relations (developer advocacy)",
+   "parent_field": "swe",
+   "function": "tech.devrel",
+   "industry_ids": [
+    "tech",
+    "education",
+    "manufacturing",
+    "finance"
+   ],
+   "subcategory": "Teaching and building a community of outside developers for a tech product",
+   "status": "established",
+   "summary": "You are a programmer whose job is to get other programmers excited about and successful with your company's tools: you build sample apps, give talks, make tutorials and videos, answer questions in the community, and tell the product team what developers are struggling with.",
+   "titles": {
+    "entry": [
+     "Developer Relations Intern",
+     "Associate Developer Advocate",
+     "Junior Developer Advocate"
+    ],
+    "common": [
+     "Developer Advocate",
+     "Senior Developer Advocate",
+     "Developer Relations Engineer"
+    ],
+    "alternative": [
+     "Developer Evangelist",
+     "Technical Evangelist",
+     "Developer Experience (DX) Engineer",
+     "Community Engineer",
+     "Developer Community Manager"
+    ]
+   },
+   "industries": [
+    "Developer tools and APIs",
+    "Cloud computing",
+    "Databases and data platforms",
+    "AI and machine-learning platforms",
+    "Payments and fintech APIs",
+    "Open-source software companies",
+    "Crypto and Web3"
+   ],
+   "employers": [
+    "Amazon",
+    "Microsoft",
+    "MongoDB",
+    "Datadog"
+   ],
+   "seniority": [
+    {
+     "level": "entry",
+     "title": "Associate Developer Advocate",
+     "years": "0-2 (usually after some engineering experience)"
+    },
+    {
+     "level": "mid",
+     "title": "Developer Advocate",
+     "years": "2-5"
+    },
+    {
+     "level": "senior",
+     "title": "Senior / Staff / Principal Developer Advocate",
+     "years": "5-10"
+    },
+    {
+     "level": "executive",
+     "title": "Head of Developer Relations / Director of DevRel",
+     "years": "8+"
+    }
+   ],
+   "progression": "Software engineer, support engineer or technical content creator -> Developer Advocate -> Senior / Principal Developer Advocate -> DevRel Manager -> Head or Director of Developer Relations; side-moves into product management, product marketing or developer-experience engineering",
+   "related": [
+    "swe.technical_writing",
+    "sales.sales_engineering",
+    "brand.product_marketing",
+    "pm.technical_platform",
+    "swe.full_stack"
+   ],
+   "education": {
+    "typical": "Bachelor's in computer science or a related field, or equivalent coding ability; most advocates first work as software engineers or build a public following through blogs, videos, open source or talks",
+    "certifications": [],
+    "pathways": [
+     "Software engineering job, then volunteer to give internal talks and write the team's blog posts",
+     "Build a public portfolio: tutorials, YouTube videos, open-source contributions, hackathon wins",
+     "Student ambassador or campus developer programs run by tech companies",
+     "Speak at local meetups and student hackathons"
+    ]
+   },
+   "new_grad_access": "low",
+   "work": {
+    "description": "Developer advocates work at companies whose customers are programmers, such as cloud platforms, databases, APIs and AI model providers. Their job is to make outside developers successful with the product, and to bring what those developers say back inside. They build sample applications and code examples, write tutorials and blog posts, record videos and livestreams, give conference talks and run hands-on workshops, and answer questions on GitHub, Discord, Stack Overflow and forums. They test new features before launch the way an outside developer would, and file and argue for fixes when the experience is confusing. They are usually measured on reach and adoption (sign-ups, active developers, content views, community growth) rather than on sales quota, and companies differ on whether DevRel sits under engineering, product or marketing.",
+    "responsibilities": [
+     "Build sample apps, starter templates and code examples that show how to use the product",
+     "Create technical content: tutorials, blog posts, videos, livestreams and workshops",
+     "Give talks and run booths and workshops at conferences, meetups and hackathons",
+     "Answer developer questions and grow the community on GitHub, Discord and forums",
+     "Collect developer feedback and bring it to product and engineering teams",
+     "Test new features and APIs from an outside developer's point of view before launch"
+    ],
+    "day_to_day": [
+     "Build a small working app that uses the company's new AI API and push it to GitHub with a clear README",
+     "Record a 12-minute video showing how to deploy that app in five steps, and cut it for social media",
+     "Answer 20 questions in the company Discord and turn the most common one into a docs fix",
+     "Rehearse a conference talk and live-coding demo for next week",
+     "Join a product meeting to explain why developers keep getting stuck on authentication, with screenshots and forum threads",
+     "Review the launch blog post and code samples for a feature shipping Thursday"
+    ],
+    "weekly": [
+     "Content planning with DevRel and marketing",
+     "Product and engineering syncs to share developer feedback",
+     "Community office hours or livestream",
+     "Review of content and community metrics"
+    ],
+    "projects": [
+     "Launch-week content for a major API release: demo app, blog, video, workshop",
+     "Conference season: talks, booth and workshops in several cities",
+     "Student or community ambassador program",
+     "Developer onboarding overhaul: cut the time from sign-up to first successful API call",
+     "Hackathon sponsorship and judging"
+    ],
+    "problems_solved": [
+     "Developers sign up for the product but never make it work",
+     "Nobody outside the company knows how to use a powerful new feature",
+     "The product team doesn't hear what frustrates real developers",
+     "Competing tools have bigger, louder communities"
+    ],
+    "stakeholders": [
+     "Outside developers and community members",
+     "Product managers and engineering teams",
+     "Product marketing and content marketing",
+     "Documentation / technical writing team",
+     "Event organizers and partner companies"
+    ],
+    "collaboration": "Split between solo creation (coding demos, writing, recording) and constant contact: with developers online and at events, and with product, engineering and marketing teams inside the company.",
+    "environment": "Remote-friendly with frequent travel to conferences, meetups and customer events; small DevRel teams, often inside fast-growing tech companies and startups.",
+    "tools": [
+     "Programming languages the product's users use (JavaScript/TypeScript, Python, Go, Java)",
+     "GitHub (sample repos, issues, discussions)",
+     "Discord, Slack communities, Stack Overflow and forums",
+     "Video and streaming tools (OBS, Descript, Premiere, YouTube, Twitch)",
+     "Slides (Keynote, Google Slides) and live-coding setups",
+     "Blog and docs platforms (Markdown, static site generators)",
+     "Analytics for content and sign-ups"
+    ],
+    "kpis": [
+     "Developer sign-ups and active developers influenced by content and events",
+     "Content views, watch time and tutorial completions",
+     "Community growth and questions answered",
+     "Time to first successful API call for new developers",
+     "Product issues filed and fixed from developer feedback"
+    ],
+    "strategic_vs_exec": "Mostly hands-on creating, coding and presenting; senior advocates and DevRel leads decide which developer audiences to target, which programs to run and how to measure success.",
+    "entry_vs_senior": "Juniors produce tutorials, sample code and community answers and give smaller talks. Seniors keynote large conferences, shape product roadmaps with developer feedback, run programs and are often public figures in their technology community."
+   },
+   "skills": [
+    {
+     "id": "software_dev",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Write working sample apps, code examples and live-coding demos"
+    },
+    {
+     "id": "public_speaking",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Give conference talks, livestreams and workshops"
+    },
+    {
+     "id": "teaching_explaining",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Make a new API or framework simple enough to use in five minutes"
+    },
+    {
+     "id": "writing",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Write tutorials, blog posts and READMEs"
+    },
+    {
+     "id": "community_mgmt",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Grow and answer a developer community on Discord, GitHub and forums"
+    },
+    {
+     "id": "technical_demo",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Build demos that show the product working on realistic problems"
+    },
+    {
+     "id": "content_strategy",
+     "importance": 2,
+     "essential": false,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Decide which tutorials, videos and talks will reach the developers who matter"
+    },
+    {
+     "id": "video_production",
+     "importance": 1,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Record and edit tutorials and livestreams"
+    },
+    {
+     "id": "empathy",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Experience the product the way a confused new developer would"
+    },
+    {
+     "id": "product_sense",
+     "importance": 2,
+     "essential": false,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Turn community complaints into specific product fixes the team will prioritize"
+    },
+    {
+     "id": "networking",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Build relationships with community leaders, conference organizers and partners"
+    }
+   ],
+   "differentiating_skills": [
+    "public_speaking",
+    "community_mgmt",
+    "teaching_explaining",
+    "software_dev"
+   ],
+   "motivations": {
+    "primary": [
+     "people",
+     "creativity",
+     "recognition"
+    ],
+    "secondary": [
+     "variety",
+     "innovation",
+     "influence"
+    ],
+    "why_rewarding": "You get paid to code, teach and travel, you see developers build things with what you showed them, and your work is public under your own name.",
+    "drawn_to": "Programmers who love explaining things, enjoy being on stage or camera, and get energy from communities like hackathons and open source.",
+    "not_for": "People who want deep, uninterrupted engineering work, dislike travel or being public online, or need clear, easily measured goals."
+   },
+   "dims": {
+    "collab": 1,
+    "structure": 1,
+    "mode": -1,
+    "level": 0,
+    "pace": 1,
+    "variability": 2,
+    "audience": 2,
+    "autonomy": 1,
+    "breadth": 2,
+    "horizon": 0,
+    "stability": 0,
+    "competition": -1,
+    "schedule": 0,
+    "location": 1,
+    "physical": -1
+   },
+   "experience": {
+    "stressors": [
+     "Travel and conference weeks on top of normal deadlines",
+     "Proving the value of DevRel when results are hard to measure",
+     "Live demos failing on stage"
+    ],
+    "frustrations": [
+     "Being treated as marketing by engineers and as engineering by marketers",
+     "Feedback from developers that the product team does not act on",
+     "DevRel teams are often among the first cut in budget downturns"
+    ],
+    "burnout_risk": "medium",
+    "hours": "40-50; evenings and weekends around conferences, meetups and launches",
+    "work_life": "Flexible and often remote, but travel and public-facing work can blur work and personal time.",
+    "loves": [
+     "Seeing developers build something with your tutorial",
+     "Variety: coding, writing, speaking and travel",
+     "Being known in a technology community"
+    ],
+    "dislikes": [
+     "Constant travel",
+     "Vague success metrics",
+     "Being always 'on' online"
+    ]
+   },
+   "pay": {
+    "region": "US",
+    "currency": "USD",
+    "entry": {
+     "low": null,
+     "high": null
+    },
+    "mid": {
+     "low": 112011,
+     "high": 168325
+    },
+    "senior": {
+     "low": null,
+     "high": 236000
+    },
+    "median": 140000,
+    "median_basis": "Payscale AVERAGE base salary (not a true median) for Developer Advocate in the US, 2026. BLS has no developer relations occupation.",
+    "confidence": "sourced",
+    "source_ids": [
+     "x2",
+     "x3",
+     "x4",
+     "x5",
+     "x6"
+    ],
+    "structure": "Base salary plus bonus; stock or RSUs at tech companies; travel paid by employer",
+    "variability": "medium",
+    "factors": [
+     "Tech company size and stage",
+     "Engineering depth and public profile",
+     "Whether DevRel sits in engineering or marketing",
+     "Metro area or remote pay band"
+    ],
+    "geography": "Highest at large tech companies in the Bay Area, Seattle and New York; many roles are remote.",
+    "notes": "Mid = Glassdoor's reported range for developer advocates ($112,011-$168,325, 237 salaries). Senior high = Levels.fyi total compensation for Amazon developer advocates at L5 ($236K; L4 is $165K), one employer only. Salary.com's average ($69,497, April 2026) and ZipRecruiter's ($86,320) are far lower, probably because they mix non-engineering 'advocate' and community roles; they were not used for ranges. No entry-level figure found."
+   },
+   "outlook": {
+    "demand": "mixed",
+    "projection": null,
+    "trends": [
+     "AI model and developer-tool companies hiring advocates to win developer adoption",
+     "More video, livestream and community content alongside written tutorials",
+     "Pressure to tie DevRel to measurable sign-ups and product usage"
+    ],
+    "emerging": [
+     "AI developer advocates for model APIs and agent frameworks"
+    ],
+    "ai_exposure": "medium",
+    "ai_notes": "AI tools generate sample code, drafts and video edits quickly, which floods developer channels with content; trusted human voices, live teaching and relationships become the differentiator. Developers also increasingly learn through AI assistants, which changes what content advocates need to produce.",
+    "stability": "Common at developer-focused tech companies; teams grow in boom times and are often cut in downturns.",
+    "advancement": "Senior or principal advocate, DevRel manager or director, or moves into product management or product marketing.",
+    "future_specializations": [
+     "AI / LLM developer advocate",
+     "Developer experience (DX) engineering"
+    ]
+   },
+   "confidence": 0.5,
+   "missing": [
+    "pay.entry",
+    "pay.senior.low",
+    "outlook.projection"
+   ],
+   "claims": [
+    {
+     "text": "Payscale reports a 2026 average base salary of $140,000 for developer advocates",
+     "source_id": "x2",
+     "kind": "verified"
+    },
+    {
+     "text": "Glassdoor's developer advocate page, based on 237 salaries, reports a range of $112,011 to $168,325",
+     "source_id": "x3",
+     "kind": "verified"
+    },
+    {
+     "text": "Levels.fyi reports developer advocate compensation at Amazon from $165K (L4) to $236K (L5)",
+     "source_id": "x4",
+     "kind": "verified"
+    },
+    {
+     "text": "Salary.com reports a developer advocate average of $69,497 (April 2026)",
+     "source_id": "x5",
+     "kind": "verified"
+    },
+    {
+     "text": "ZipRecruiter reports a national developer advocate average of $86,320",
+     "source_id": "x6",
+     "kind": "verified"
+    },
+    {
+     "text": "The annual State of Developer Relations survey reports on DevRel team size, budgets, salaries and how success is measured",
+     "source_id": "x7",
+     "kind": "common_pattern"
+    },
+    {
+     "text": "A practitioner describes the developer advocate as a go-between that carries feedback in both directions between a company's engineers and its developer community, and says postings require strong verbal and written communication",
+     "source_id": "x8",
+     "kind": "common_pattern"
+    },
+    {
+     "text": "A Microsoft developer advocate describes acting as the voice of developers in internal product team meetings",
+     "source_id": "x9",
+     "kind": "common_pattern"
+    },
+    {
+     "text": "A MongoDB developer advocate lists technical articles, code samples and sample applications as typical work",
+     "source_id": "x10",
+     "kind": "common_pattern"
+    },
+    {
+     "text": "ConfigCat names creating and sharing technical content, engaging developers at events and working with development teams as core duties",
+     "source_id": "x11",
+     "kind": "common_pattern"
+    },
+    {
+     "text": "Codecademy notes advocates often do not write production code but must stay current on technology",
+     "source_id": "x12",
+     "kind": "common_pattern"
+    },
+    {
+     "text": "Another practitioner source says advocates need to code and that building products for internal or external use is part of the job",
+     "source_id": "x13",
+     "kind": "common_pattern"
+    },
+    {
+     "text": "Some companies treat developer advocacy as marketing while others see it as an engineering-facing role",
+     "source_id": "x14",
+     "kind": "common_pattern"
+    },
+    {
+     "text": "New graduates are rarely hired straight into developer advocate roles; most come from engineering or a public content portfolio",
+     "kind": "inference"
+    },
+    {
+     "text": "DevRel demand rises and falls with tech budgets",
+     "kind": "inference"
+    }
+   ],
+   "researched_at": "2026-12-06"
+  },
+  {
+   "id": "swe.technical_writing",
+   "name": "Technical writing and documentation engineering",
+   "parent_field": "swe",
+   "function": "tech.devrel",
+   "industry_ids": [
+    "tech",
+    "manufacturing",
+    "life_sciences",
+    "defense",
+    "mobility"
+   ],
+   "subcategory": "Documentation for software, APIs and hardware products",
+   "status": "established",
+   "summary": "You write the guides, API references and manuals that explain how to install, use and fix a software or hardware product, working out the details from engineers and by testing every step yourself.",
+   "titles": {
+    "entry": [
+     "Technical Writing Intern",
+     "Associate Technical Writer",
+     "Technical Writer I",
+     "Documentation Specialist"
+    ],
+    "common": [
+     "Technical Writer",
+     "Senior Technical Writer",
+     "API Technical Writer"
+    ],
+    "alternative": [
+     "Documentation Engineer",
+     "Docs Engineer",
+     "Information Developer",
+     "Programmer Writer",
+     "Technical Communicator",
+     "Staff Technical Writer"
+    ]
+   },
+   "industries": [
+    "Software and SaaS",
+    "Cloud and developer tools",
+    "Computer hardware and semiconductors",
+    "Medical devices",
+    "Aerospace and defense",
+    "Industrial machinery and manufacturing",
+    "Telecommunications"
+   ],
+   "employers": [
+    "GitLab",
+    "Cloudflare"
+   ],
+   "seniority": [
+    {
+     "level": "entry",
+     "title": "Associate Technical Writer",
+     "years": "0-2"
+    },
+    {
+     "level": "mid",
+     "title": "Technical Writer",
+     "years": "2-5"
+    },
+    {
+     "level": "senior",
+     "title": "Senior / Staff Technical Writer",
+     "years": "5-10"
+    },
+    {
+     "level": "executive",
+     "title": "Documentation Manager / Head of Docs",
+     "years": "8+"
+    }
+   ],
+   "progression": "Intern, support agent, QA tester or junior engineer who writes well -> Technical Writer -> Senior / Staff Technical Writer or Documentation Engineer -> Documentation Manager / Head of Docs; side-moves into content design, developer relations, product management or instructional design",
+   "related": [
+    "ux.content_design",
+    "swe.developer_relations",
+    "edu.instructional_design",
+    "journal.copy_fact",
+    "swe.qa_automation"
+   ],
+   "education": {
+    "typical": "Bachelor's degree (BLS lists it as the typical entry-level education); common majors are English, communications, technical communication, computer science or an engineering field, and writers in specialized hardware or medical fields often need technical background",
+    "certifications": [
+     "Certified Professional Technical Communicator (CPTC)"
+    ],
+    "pathways": [
+     "Technical writing internship at a software or hardware company",
+     "Contribute documentation fixes to open-source projects on GitHub",
+     "Move from customer support or QA after rewriting the team's help articles",
+     "Technical communication courses plus a portfolio: an API tutorial, an installation guide and a troubleshooting page"
+    ]
+   },
+   "new_grad_access": "medium",
+   "work": {
+    "description": "Technical writers produce the documentation that lets people install, configure, use and troubleshoot a product: getting-started guides, how-to articles, API references, admin and installation guides, release notes and, for hardware, user and service manuals. They learn the product by reading specs and code, interviewing the engineers who built it and trying every step themselves, then organize the information so readers can find the one page they need. At software companies the docs often live in a Git repository as Markdown ('docs as code'): writers open pull requests, engineers review them for accuracy, and the site rebuilds automatically; API reference pages are often generated from the API specification while writers focus on the conceptual and task guides. Unlike content designers, who write the short words inside an app's screens, technical writers own the longer documentation outside or alongside the product; unlike developer advocates, they work mostly behind the scenes and are judged on accuracy and completeness rather than reach.",
+    "responsibilities": [
+     "Write and maintain user guides, how-to articles, API documentation, release notes and manuals",
+     "Interview engineers and product managers and test the product to get details right",
+     "Organize documentation so users can find answers (navigation, search, page structure)",
+     "Keep docs in sync with each release and retire outdated pages",
+     "Maintain the style guide and review docs written by engineers",
+     "Run docs tooling: Markdown, static site generators, API spec rendering and docs builds"
+    ],
+    "day_to_day": [
+     "Interview the engineer who built a new billing API, then write the 'create your first invoice' tutorial and test every request yourself",
+     "Open a pull request updating 14 pages for Friday's release and address engineers' review comments",
+     "Rewrite a confusing troubleshooting page after support says it causes 50 tickets a week",
+     "Follow the installation steps for a new network router on the real device and note where the manual is wrong",
+     "Fix a broken docs build after a change to the API spec file",
+     "Edit a developer's draft README for clarity and the house style"
+    ],
+    "weekly": [
+     "Sprint or release planning with the engineering teams you document",
+     "Docs review and triage of feedback from users and support",
+     "Style-guide or docs-team sync"
+    ],
+    "projects": [
+     "Write the full documentation set for a new product launch",
+     "Restructure a 600-page docs site so users can find answers in two clicks",
+     "Migrate documentation from a wiki or Word files to a docs-as-code site",
+     "Create a hardware installation and safety manual that passes regulatory review",
+     "Set up automated checks for broken links and outdated code samples"
+    ],
+    "problems_solved": [
+     "Customers can't figure out how to set up the product and flood support",
+     "Developers abandon an API because the docs are wrong or incomplete",
+     "Docs fall behind every release",
+     "Regulated products need accurate, approved manuals before they can ship"
+    ],
+    "stakeholders": [
+     "Software and hardware engineers (subject matter experts)",
+     "Product managers",
+     "Customer support teams",
+     "QA, regulatory and compliance teams (hardware, medical devices)",
+     "Developer relations and UX teams"
+    ],
+    "collaboration": "Mostly independent writing and testing, punctuated by interviews and reviews with engineers. Writers often support several engineering teams at once and must chase busy experts for answers and reviews.",
+    "environment": "Very remote-friendly at software companies; on-site or hybrid at hardware, defense and medical-device makers where writers need lab access. Docs teams are small, often one writer for many engineers.",
+    "tools": [
+     "Markdown, reStructuredText or AsciiDoc",
+     "Git and GitHub / GitLab pull requests",
+     "Static site generators and docs platforms (Docusaurus, MkDocs, Sphinx, Hugo)",
+     "OpenAPI specifications and API reference tools",
+     "DITA / XML authoring tools (MadCap Flare, Oxygen) in larger and hardware companies",
+     "Jira",
+     "Screenshot and diagram tools (Snagit, draw.io)"
+    ],
+    "kpis": [
+     "Docs updated by release date",
+     "Support tickets avoided or deflected by documentation",
+     "Page feedback ratings and search success",
+     "Accuracy: errors reported by users",
+     "Time for a new user to complete a first task"
+    ],
+    "strategic_vs_exec": "Mostly execution at entry and mid level; senior writers and docs managers decide the information architecture, tools and standards for the whole documentation set.",
+    "entry_vs_senior": "Juniors update existing pages, write release notes and document smaller features under review. Seniors own whole product areas, design the docs site structure, choose tooling, set the style guide and train engineers to write."
+   },
+   "skills": [
+    {
+     "id": "technical_documentation",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Turn specs, code and engineer interviews into accurate task guides, references and manuals"
+    },
+    {
+     "id": "writing",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Clear, plain, consistent prose"
+    },
+    {
+     "id": "editing",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Edit engineers' drafts and enforce the style guide"
+    },
+    {
+     "id": "interviewing",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Get precise answers from busy engineers"
+    },
+    {
+     "id": "attention_to_detail",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Make every command, setting and number in the docs exactly right"
+    },
+    {
+     "id": "version_control",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Write and ship docs through Git branches and pull requests"
+    },
+    {
+     "id": "teaching_explaining",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Explain complex systems step by step for a specific reader"
+    },
+    {
+     "id": "content_strategy",
+     "importance": 2,
+     "essential": false,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Decide which docs exist, how they are organized and what to retire"
+    },
+    {
+     "id": "curiosity_learning",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Learn a new product or technology fast enough to explain it"
+    },
+    {
+     "id": "software_dev",
+     "importance": 1,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Read code, run API calls and maintain docs tooling (more for API writers and documentation engineers)"
+    },
+    {
+     "id": "organization",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Track docs work across several teams and release dates"
+    }
+   ],
+   "differentiating_skills": [
+    "technical_documentation",
+    "interviewing",
+    "attention_to_detail",
+    "version_control"
+   ],
+   "motivations": {
+    "primary": [
+     "curiosity",
+     "mastery"
+    ],
+    "secondary": [
+     "helping",
+     "security",
+     "autonomy"
+    ],
+    "why_rewarding": "You get to understand complicated technology deeply and make it usable for thousands of people who will never meet you.",
+    "drawn_to": "Strong writers who are curious about how technology works, like precision and structure, and are happy working quietly on their own.",
+    "not_for": "People who want creative or persuasive writing, public recognition, or to write code all day."
+   },
+   "dims": {
+    "collab": 0,
+    "structure": -1,
+    "mode": 1,
+    "level": 1,
+    "pace": 0,
+    "variability": -1,
+    "audience": -1,
+    "autonomy": 0,
+    "breadth": -1,
+    "horizon": 0,
+    "stability": -1,
+    "competition": -1,
+    "schedule": 1,
+    "location": 2,
+    "physical": -2
+   },
+   "experience": {
+    "stressors": [
+     "Features changing right before release",
+     "Chasing engineers for answers and reviews",
+     "Being the only writer for many teams"
+    ],
+    "frustrations": [
+     "Documentation treated as an afterthought",
+     "Little visibility or credit for good docs",
+     "Pressure to replace writers with AI-generated drafts"
+    ],
+    "burnout_risk": "low",
+    "hours": "40-45; busier in the days before releases",
+    "work_life": "Usually predictable and remote-friendly, with release crunches.",
+    "loves": [
+     "Learning how complex things work",
+     "A clean, accurate page that answers the question",
+     "Quiet, focused work"
+    ],
+    "dislikes": [
+     "Last-minute changes",
+     "Engineers who won't review",
+     "Outdated pages nobody owns"
+    ]
+   },
+   "pay": {
+    "region": "US",
+    "currency": "USD",
+    "entry": {
+     "low": 58900,
+     "high": 72500
+    },
+    "mid": {
+     "low": 80392,
+     "high": 96345
+    },
+    "senior": {
+     "low": 95000,
+     "high": 110253
+    },
+    "median": 90390,
+    "median_basis": "BLS OOH May 2025 median for Technical writers (SOC 27-3042), all industries (software, hardware, manufacturing and others); May 2024 was $91,670.",
+    "confidence": "sourced",
+    "source_ids": [
+     "x1",
+     "x15",
+     "x16",
+     "x17",
+     "x18",
+     "x19"
+    ],
+    "structure": "Salary plus small bonus; stock at tech companies; contract and freelance work is common, often hourly",
+    "variability": "low",
+    "factors": [
+     "Software/API vs general documentation",
+     "Industry (tech and aerospace pay more than general manufacturing)",
+     "Coding and docs-as-code skills",
+     "Metro area"
+    ],
+    "geography": "Highest in tech hubs; Salary.com lists San Jose, CA as the top-paying area for API technical writers ($97,009).",
+    "notes": "Entry = Salary.com entry technical writer range (January 2025, median $65,400). Mid = Indeed's US average of $38.65/hour converted to annual (x2080 = $80,392) to Salary.com's Staff Technical Writer average ($96,345). Senior = Built In senior technical writer median ($95,000; average base $98,188, max reported $200K) to the top of Salary.com's Sr. API Technical Writer range ($83,174-$110,253, average $96,714). Docs-as-code and API-specific premiums were not found."
+   },
+   "outlook": {
+    "demand": "stable",
+    "projection": {
+     "pct": 1,
+     "period": "2025-2035",
+     "basis": "BLS OOH Technical writers (SOC 27-3042)",
+     "source_id": "x1"
+    },
+    "trends": [
+     "Docs-as-code: documentation stored and reviewed in Git alongside the product code",
+     "API reference generated from specifications, shifting writers to tutorials and concepts",
+     "Docs sites becoming the source that AI assistants and chatbots answer from"
+    ],
+    "emerging": [
+     "Documentation engineers who build docs tooling and automated checks",
+     "Writing and structuring docs so AI assistants answer correctly"
+    ],
+    "ai_exposure": "high",
+    "ai_notes": "AI drafts first versions of reference pages, release notes and summaries, which reduces routine writing work. Verifying accuracy against the real product, interviewing engineers, structuring large doc sets and documenting regulated hardware stay human.",
+    "stability": "BLS projects 1% growth from 2025 to 2035 (slower than average), about 46,400 jobs in 2025, with openings mostly from replacement.",
+    "advancement": "Senior or staff writer, documentation engineer, docs manager or head of documentation, or moves into content design, developer relations or product management.",
+    "future_specializations": [
+     "Documentation engineer (docs tooling)",
+     "AI knowledge and documentation specialist"
+    ]
+   },
+   "confidence": 0.65,
+   "missing": [
+    "employers"
+   ],
+   "claims": [
+    {
+     "text": "BLS reports a May 2025 median of $90,390 ($43.46/hour) for technical writers; the May 2024 median was $91,670",
+     "source_id": "x1",
+     "kind": "verified"
+    },
+    {
+     "text": "BLS projects technical writer employment to grow 1% from 2025 to 2035 (slower than average), from about 46,400 jobs in 2025; typical entry-level education is a bachelor's degree",
+     "source_id": "x1",
+     "kind": "verified"
+    },
+    {
+     "text": "Salary.com reports an entry technical writer range of $58,900-$72,500 with a median of $65,400 (January 2025)",
+     "source_id": "x15",
+     "kind": "verified"
+    },
+    {
+     "text": "Salary.com lists a Sr. API Technical Writer average base of about $96,714 (range $83,174-$110,253) and San Jose, CA as the highest-paying area for API technical writers at $97,009",
+     "source_id": "x16",
+     "kind": "verified"
+    },
+    {
+     "text": "Salary.com reports a Staff Technical Writer average of $96,345",
+     "source_id": "x17",
+     "kind": "verified"
+    },
+    {
+     "text": "Built In reports a senior technical writer average base of $98,188 and median of $95,000, with a range of $57K-$200K",
+     "source_id": "x18",
+     "kind": "verified"
+    },
+    {
+     "text": "Indeed reports a US technical writer average of $38.65 per hour",
+     "source_id": "x19",
+     "kind": "verified"
+    },
+    {
+     "text": "GitLab's handbook places a technical writing team inside its product UX organization",
+     "source_id": "x20",
+     "kind": "common_pattern"
+    },
+    {
+     "text": "Cloudflare publishes its developer documentation with a docs-as-code approach",
+     "source_id": "x21",
+     "kind": "common_pattern"
+    },
+    {
+     "text": "Docs-as-code tooling for API documentation is taught as a standard part of API technical writing",
+     "source_id": "x22",
+     "kind": "common_pattern"
+    },
+    {
+     "text": "In docs-as-code workflows developers and technical writers contribute in a shared repository with pull-request reviews",
+     "source_id": "x23",
+     "kind": "common_pattern"
+    },
+    {
+     "text": "Technical writers own documentation outside or alongside the product, while content designers own the words inside the product interface",
+     "kind": "inference"
+    },
+    {
+     "text": "Generative AI is likely to absorb routine documentation drafting, which is why AI exposure is rated high",
+     "kind": "inference"
+    }
+   ],
+   "researched_at": "2026-12-06"
   }
  ],
  "clusters": [
@@ -2869,6 +3811,192 @@
     {
      "id": "swe.mobile",
      "pattern": "Excited by app features, design polish and bad-network user experience"
+    }
+   ]
+  },
+  {
+   "id": "swe.cx1",
+   "name": "Technical people who teach developers instead of shipping product code",
+   "members": [
+    "swe.developer_relations",
+    "sales.sales_engineering",
+    "brand.product_marketing",
+    "swe.technical_writing"
+   ],
+   "common": "All four explain a technical product to outsiders and need enough technical depth to be credible with engineers.",
+   "differences": [
+    {
+     "id": "swe.developer_relations",
+     "distinct": "Teaches the whole developer community at once through code, talks, videos and forums, and is measured on adoption, not deals",
+     "responsibilities": "Sample apps, tutorials, talks, community, product feedback",
+     "skills": [
+      "public_speaking",
+      "community_mgmt",
+      "software_dev"
+     ],
+     "motivations": [
+      "people",
+      "recognition"
+     ],
+     "preferences": "Most people-facing and variable; travel; generalist"
+    },
+    {
+     "id": "sales.sales_engineering",
+     "distinct": "Helps one buyer's engineers at a time so a specific deal closes",
+     "responsibilities": "Discovery, tailored demos, proofs of concept, security questionnaires",
+     "skills": [
+      "technical_demo",
+      "persuasion"
+     ],
+     "motivations": [
+      "money",
+      "competition"
+     ],
+     "preferences": "Tied to quota and the deal calendar"
+    },
+    {
+     "id": "brand.product_marketing",
+     "distinct": "Decides how a product is positioned and launched to buyers, mostly without writing code",
+     "responsibilities": "Positioning, messaging, launches, sales enablement",
+     "skills": [
+      "brand_strategy",
+      "market_research"
+     ],
+     "motivations": [
+      "influence",
+      "ideas"
+     ],
+     "preferences": "Business-facing and strategic rather than hands-on technical"
+    },
+    {
+     "id": "swe.technical_writing",
+     "distinct": "Writes the complete, accurate documentation behind the scenes rather than performing for an audience",
+     "responsibilities": "Guides, API references, release notes",
+     "skills": [
+      "technical_documentation",
+      "attention_to_detail"
+     ],
+     "motivations": [
+      "curiosity",
+      "mastery"
+     ],
+     "preferences": "Independent, predictable, behind the scenes"
+    }
+   ],
+   "question_ids": [
+    "swe.qx1",
+    "swe.qx2",
+    "swe.qx3"
+   ],
+   "fit_patterns": [
+    {
+     "id": "swe.developer_relations",
+     "pattern": "Picks livestreams, conference talks, sample apps and bringing community complaints to the product team"
+    },
+    {
+     "id": "sales.sales_engineering",
+     "pattern": "Prefers helping a specific customer decide to buy"
+    },
+    {
+     "id": "brand.product_marketing",
+     "pattern": "Prefers messaging and launch strategy over hands-on code"
+    },
+    {
+     "id": "swe.technical_writing",
+     "pattern": "Picks writing and testing the guide quietly over presenting it"
+    }
+   ]
+  },
+  {
+   "id": "swe.cx2",
+   "name": "Writing about technology: docs, product words, courses or advocacy",
+   "members": [
+    "swe.technical_writing",
+    "ux.content_design",
+    "edu.instructional_design",
+    "swe.developer_relations"
+   ],
+   "common": "All four turn complex products or knowledge into words people can act on, and are judged on whether readers succeed.",
+   "differences": [
+    {
+     "id": "swe.technical_writing",
+     "distinct": "Owns the long-form documentation outside or alongside the product: guides, API references, manuals and release notes",
+     "responsibilities": "Docs sets, SME interviews, testing steps, docs tooling",
+     "skills": [
+      "technical_documentation",
+      "interviewing",
+      "version_control"
+     ],
+     "motivations": [
+      "curiosity",
+      "mastery"
+     ],
+     "preferences": "Analytical and precise; sits with engineering; remote-friendly"
+    },
+    {
+     "id": "ux.content_design",
+     "distinct": "Writes the short words inside the product's screens (buttons, errors, onboarding) as part of the design team",
+     "responsibilities": "UI copy, voice and tone, terminology testing",
+     "skills": [
+      "interaction_design",
+      "user_research"
+     ],
+     "motivations": [
+      "understanding_people",
+      "creativity"
+     ],
+     "preferences": "More creative; works in Figma with designers"
+    },
+    {
+     "id": "edu.instructional_design",
+     "distinct": "Builds courses and training aimed at learning outcomes rather than reference documentation",
+     "responsibilities": "Course design, learning objectives, assessments, e-learning modules",
+     "skills": [
+      "curriculum_design",
+      "elearning_authoring"
+     ],
+     "motivations": [
+      "helping",
+      "social_impact"
+     ],
+     "preferences": "Education setting; learner-focused"
+    },
+    {
+     "id": "swe.developer_relations",
+     "distinct": "Writes and codes to win developers' attention and adoption, then talks to them in public",
+     "responsibilities": "Tutorials, demos, talks, community",
+     "skills": [
+      "public_speaking",
+      "community_mgmt"
+     ],
+     "motivations": [
+      "people",
+      "recognition"
+     ],
+     "preferences": "Public-facing, travel, variable"
+    }
+   ],
+   "question_ids": [
+    "swe.qx1",
+    "swe.qx2",
+    "swe.qx3"
+   ],
+   "fit_patterns": [
+    {
+     "id": "swe.technical_writing",
+     "pattern": "Picks the complete admin guide or API reference and testing every step on the real product"
+    },
+    {
+     "id": "ux.content_design",
+     "pattern": "Picks the four-word button label and error message inside the app"
+    },
+    {
+     "id": "edu.instructional_design",
+     "pattern": "Prefers designing a course with learning goals and quizzes"
+    },
+    {
+     "id": "swe.developer_relations",
+     "pattern": "Picks the blog post and video that get developers excited"
     }
    ]
   }
@@ -3419,6 +4547,204 @@
     "audience"
    ],
    "why": "Each specialization is defined by a different constraint: hardware limits, correctness at scale, device and network conditions, perceived speed and polish, infrastructure cost."
+  },
+  {
+   "id": "swe.qx1",
+   "stage": "refine",
+   "prompt": "Your company just launched a public payments API. Which launch-week job is yours?",
+   "choices": [
+    {
+     "id": "a",
+     "label": "Write the getting-started guide and reference pages so a stranger can make a first test payment in five minutes, and test every step yourself",
+     "effects": {
+      "swe.technical_writing": 3,
+      "swe.developer_relations": 1,
+      "swe.backend": -1
+     },
+     "dims": {
+      "audience": -1
+     },
+     "motivations": [
+      "mastery"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "Build a sample store app, livestream building it, answer developers on GitHub and Discord, and bring the top five complaints to the product team",
+     "effects": {
+      "swe.developer_relations": 3,
+      "swe.technical_writing": 1,
+      "swe.backend": -1
+     },
+     "dims": {
+      "audience": 2,
+      "variability": 1
+     },
+     "motivations": [
+      "people"
+     ]
+    },
+    {
+     "id": "c",
+     "label": "Build the API endpoints themselves and make sure they hold up when thousands of developers start calling them",
+     "effects": {
+      "swe.backend": 3,
+      "swe.full_stack": 1,
+      "swe.developer_relations": -1
+     },
+     "dims": {
+      "audience": -2
+     },
+     "motivations": [
+      "building"
+     ]
+    },
+    {
+     "id": "d",
+     "label": "Write automated tests that check every code example in the docs still works after each release",
+     "effects": {
+      "swe.qa_automation": 3,
+      "swe.technical_writing": 1,
+      "swe.developer_relations": -1
+     },
+     "motivations": [
+      "problem_solving"
+     ]
+    }
+   ],
+   "differentiates": [
+    "swe.technical_writing",
+    "swe.developer_relations",
+    "swe.backend",
+    "swe.qa_automation"
+   ],
+   "dimensions": [
+    "audience",
+    "variability"
+   ],
+   "why": "Same launch, four jobs: documenting it (technical writing), promoting and teaching it in public (DevRel), building it (back-end) and testing it (QA)."
+  },
+  {
+   "id": "swe.qx2",
+   "stage": "refine",
+   "prompt": "Which work week sounds most like you?",
+   "choices": [
+    {
+     "id": "a",
+     "label": "Fly to a conference, give a 30-minute talk, run a hands-on workshop for 80 developers and spend two days talking to people at the booth",
+     "effects": {
+      "swe.developer_relations": 3,
+      "swe.technical_writing": -1,
+      "swe.backend": -1
+     },
+     "dims": {
+      "audience": 2,
+      "physical": -1
+     },
+     "motivations": [
+      "recognition"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "Headphones on at home: rewrite the install manual for a new network router after testing every step on the real device and interviewing three engineers",
+     "effects": {
+      "swe.technical_writing": 3,
+      "swe.embedded": 1,
+      "swe.developer_relations": -1
+     },
+     "dims": {
+      "audience": -1,
+      "collab": -1
+     },
+     "motivations": [
+      "curiosity"
+     ]
+    },
+    {
+     "id": "c",
+     "label": "Ship two features through code review and watch them go live",
+     "effects": {
+      "swe.backend": 2,
+      "swe.full_stack": 2,
+      "swe.technical_writing": -1
+     },
+     "motivations": [
+      "building"
+     ]
+    }
+   ],
+   "differentiates": [
+    "swe.developer_relations",
+    "swe.technical_writing",
+    "swe.backend",
+    "swe.full_stack"
+   ],
+   "dimensions": [
+    "audience",
+    "collab"
+   ],
+   "why": "Separates public, travel-heavy teaching (DevRel) from quiet, precise documentation work (technical writing) and from shipping product code."
+  },
+  {
+   "id": "swe.qx3",
+   "stage": "refine",
+   "prompt": "Three writing jobs need an owner this week. Which one do you take?",
+   "choices": [
+    {
+     "id": "a",
+     "label": "The four-word button label and error message a user sees when their card is declined in the app",
+     "effects": {
+      "ux.content_design": 3,
+      "swe.technical_writing": -1
+     },
+     "dims": {
+      "mode": -1
+     },
+     "motivations": [
+      "understanding_people"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "The 30-page admin guide and API reference explaining every setting, limit and error code",
+     "effects": {
+      "swe.technical_writing": 3,
+      "ux.content_design": -1,
+      "swe.developer_relations": -1
+     },
+     "dims": {
+      "mode": 1
+     },
+     "motivations": [
+      "mastery"
+     ]
+    },
+    {
+     "id": "c",
+     "label": "A blog post and 10-minute video showing developers how to build something fun with the new feature",
+     "effects": {
+      "swe.developer_relations": 3,
+      "ux.content_design": -1
+     },
+     "dims": {
+      "audience": 1
+     },
+     "motivations": [
+      "creativity"
+     ]
+    }
+   ],
+   "differentiates": [
+    "ux.content_design",
+    "swe.technical_writing",
+    "swe.developer_relations"
+   ],
+   "dimensions": [
+    "mode",
+    "audience"
+   ],
+   "why": "Separates in-product words (content design), complete reference documentation (technical writing) and persuasive teaching content for developers (DevRel)."
   }
  ],
  "new_skills": [
@@ -3469,6 +4795,12 @@
    "name": "Infrastructure automation (CI/CD and IaC)",
    "category": "technical",
    "definition": "Automating builds, tests, deployments and cloud infrastructure with CI/CD pipelines, infrastructure as code (Terraform) and containers (Docker, Kubernetes)"
+  },
+  {
+   "id": "technical_documentation",
+   "name": "Technical documentation",
+   "category": "communication",
+   "definition": "Writing accurate task guides, reference pages and manuals (installation and admin guides, API references, release notes, hardware manuals) from specs, code and engineer interviews, organized so readers can find and complete one task; often in Markdown or XML authoring tools with docs-as-code review."
   }
  ],
  "sources": [
@@ -3751,6 +5083,236 @@
    "published": "2025-04",
    "scope": "US",
    "type": "salary_database"
+  },
+  {
+   "id": "x1",
+   "title": "Technical Writers (Occupational Outlook Handbook)",
+   "publisher": "U.S. Bureau of Labor Statistics",
+   "url": "https://www.bls.gov/ooh/media-and-communication/technical-writers.htm",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "government"
+  },
+  {
+   "id": "x2",
+   "title": "Average Developer Advocate Salary",
+   "publisher": "Payscale",
+   "url": "https://www.payscale.com/research/US/Job=Developer_Advocate/Salary",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "x3",
+   "title": "Developer Advocate Salaries",
+   "publisher": "Glassdoor",
+   "url": "https://www.glassdoor.com/Salaries/developer-advocate-salary-SRCH_KO0,18.htm",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "x4",
+   "title": "Amazon Developer Advocate Salaries",
+   "publisher": "Levels.fyi",
+   "url": "https://www.levels.fyi/en-gb/companies/amazon/salaries/software-engineer/title/developer-advocate",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "x5",
+   "title": "Developer Advocate Salary in the United States",
+   "publisher": "Salary.com",
+   "url": "https://www.salary.com/research/salary/listing/developer-advocate-salary",
+   "accessed": "2026-12-06",
+   "published": "2026-04",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "x6",
+   "title": "Developer Advocate Salary",
+   "publisher": "ZipRecruiter",
+   "url": "https://www.ziprecruiter.com/Salaries/Developer-Advocate-Salary",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "x7",
+   "title": "State of Developer Relations 2024 report",
+   "publisher": "DevRel.Agency (State of Developer Relations)",
+   "url": "https://stateofdeveloperrelations.com/2024devrelreport",
+   "accessed": "2026-12-06",
+   "published": "2024",
+   "scope": "Global",
+   "type": "industry_research"
+  },
+  {
+   "id": "x8",
+   "title": "What the heck is a developer advocate?",
+   "publisher": "freeCodeCamp",
+   "url": "https://www.freecodecamp.org/news/what-the-heck-is-a-developer-advocate-87ab4faccfc4/",
+   "accessed": "2026-12-06",
+   "published": "",
+   "scope": "Global",
+   "type": "publication"
+  },
+  {
+   "id": "x9",
+   "title": "The subtle art of being a developer advocate",
+   "publisher": "DEV Community",
+   "url": "https://dev.to/wassimchegham/the-subtle-art-of-being-a-developer-advocate-gdg",
+   "accessed": "2026-12-06",
+   "published": "",
+   "scope": "Global",
+   "type": "publication"
+  },
+  {
+   "id": "x10",
+   "title": "IT career roadmap: Developer advocate",
+   "publisher": "InfoWorld",
+   "url": "https://www.infoworld.com/article/3689628/it-career-roadmap-developer-advocate.html",
+   "accessed": "2026-12-06",
+   "published": "",
+   "scope": "US",
+   "type": "publication"
+  },
+  {
+   "id": "x11",
+   "title": "The role of developer advocates",
+   "publisher": "ConfigCat",
+   "url": "https://configcat.com/blog/2023/07/11/role-of-developer-advocates/",
+   "accessed": "2026-12-06",
+   "published": "2023-07",
+   "scope": "Global",
+   "type": "publication"
+  },
+  {
+   "id": "x12",
+   "title": "What is a developer advocate? Job responsibilities",
+   "publisher": "Codecademy",
+   "url": "https://www.codecademy.com/resources/blog/what-is-developer-advocate-job-responsibilities",
+   "accessed": "2026-12-06",
+   "published": "",
+   "scope": "US",
+   "type": "publication"
+  },
+  {
+   "id": "x13",
+   "title": "The importance of a developer advocate",
+   "publisher": "Clockwise",
+   "url": "https://www.getclockwise.com/blog/importance-of-a-developer-advocate",
+   "accessed": "2026-12-06",
+   "published": "",
+   "scope": "US",
+   "type": "publication"
+  },
+  {
+   "id": "x14",
+   "title": "What exactly is an AI developer advocate role?",
+   "publisher": "Analytics India Magazine",
+   "url": "https://analyticsindiamag.com/ai-highlights/what-exactly-is-an-ai-developer-advocate-role",
+   "accessed": "2026-12-06",
+   "published": "",
+   "scope": "Global",
+   "type": "publication"
+  },
+  {
+   "id": "x15",
+   "title": "Entry Technical Writer Salary",
+   "publisher": "Salary.com",
+   "url": "https://www.salary.com/research/salary/alternate/entry-technical-writer-salary",
+   "accessed": "2026-12-06",
+   "published": "2025-01",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "x16",
+   "title": "API Technical Writer Salary",
+   "publisher": "Salary.com",
+   "url": "https://www.salary.com/research/salary/position/api-technical-writer-salary",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "x17",
+   "title": "Staff Technical Writer Salary in the United States",
+   "publisher": "Salary.com",
+   "url": "https://www.salary.com/research/salary/recruiting/staff-technical-writer-salary",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "x18",
+   "title": "Senior Technical Writer Salary",
+   "publisher": "Built In",
+   "url": "https://builtin.com/salaries/us/senior-technical-writer",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "x19",
+   "title": "Technical Writer Salaries in the United States",
+   "publisher": "Indeed",
+   "url": "https://www.indeed.com/salaries/technical-writer-Salaries",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "x20",
+   "title": "Technical Writing (GitLab Handbook)",
+   "publisher": "GitLab",
+   "url": "https://handbook.gitlab.com/handbook/product/ux/technical-writing/",
+   "accessed": "2026-12-06",
+   "published": "",
+   "scope": "Global",
+   "type": "employer_posting"
+  },
+  {
+   "id": "x21",
+   "title": "Working in public: our docs-as-code approach",
+   "publisher": "Cloudflare",
+   "url": "https://blog.cloudflare.com/our-docs-as-code-approach/",
+   "accessed": "2026-12-06",
+   "published": "",
+   "scope": "Global",
+   "type": "employer_posting"
+  },
+  {
+   "id": "x22",
+   "title": "Docs-as-code tools (Documenting APIs course)",
+   "publisher": "I'd Rather Be Writing (Tom Johnson)",
+   "url": "https://idratherbewriting.com/learnapidoc/pubapis_docs_as_code.html",
+   "accessed": "2026-12-06",
+   "published": "",
+   "scope": "Global",
+   "type": "publication"
+  },
+  {
+   "id": "x23",
+   "title": "Elevating API Documentation with Developer Workflows Using Docs as Code",
+   "publisher": "Bump.sh",
+   "url": "https://bump.sh/blog/docs-as-code-api-doc-workflows/",
+   "accessed": "2026-12-06",
+   "published": "",
+   "scope": "Global",
+   "type": "industry_research"
   }
  ]
 }

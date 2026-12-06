@@ -2,7 +2,7 @@
  "schema": 1,
  "field_id": "brand",
  "field_title": "Brand marketing",
- "family": "Marketing & communications",
+ "family": "Marketing",
  "is_new_family": false,
  "researched_at": "2026-12-05",
  "researcher_notes": "Split brand marketing into six kinds of work students lump together: brand management (owns a brand's business results), product marketing (positioning, launches, sales enablement), consumer insights (brand-side research), integrated campaign marketing (the fashion/lifestyle campaign and calendar role), shopper and trade marketing (retailer-by-retailer, incl. retail media) and agency brand strategy (positioning and brand platforms for clients). Merged: Assistant/Associate Brand Manager and Brand Marketing Manager into brand management; Customer/Trade/Retail Marketing and Retail Media Manager into shopper and trade marketing because postings show the roles converging; Market Research Analyst (brand-side) into consumer insights. Kept out: social media, influencer/partnerships, PR and general market research firms, which the app covers as separate fields (social, partner, comms, research). Retail media was considered as a separate emerging profile but folded into shopper marketing since postings ask for both skill sets. Pay medians use BLS OOH May 2024 for the closest SOC (11-2021, 11-2011 or 13-1161); specialty ranges come from 2025-2026 Payscale, Salary.com, Built In and employer postings, and sources often disagree by $30k+.",
@@ -11,6 +11,11 @@
    "id": "brand.brand_management",
    "name": "Brand management",
    "parent_field": "brand",
+   "function": "mkt.brand",
+   "industry_ids": [
+    "consumer_goods",
+    "fashion_beauty"
+   ],
    "subcategory": "Consumer brand marketing (CPG, beauty, apparel)",
    "status": "established",
    "summary": "You run one product line like a mini business: you decide its price, packaging, ads and promotions, and you are judged on whether its sales and market share go up.",
@@ -419,6 +424,12 @@
    "id": "brand.product_marketing",
    "name": "Product marketing",
    "parent_field": "brand",
+   "function": "mkt.product",
+   "industry_ids": [
+    "tech",
+    "manufacturing",
+    "consumer_goods"
+   ],
    "subcategory": "Go-to-market and launches (consumer tech and products)",
    "status": "established",
    "summary": "You figure out how to explain a new product so people get why it matters, then you plan its launch and arm the sales team with what to say.",
@@ -793,6 +804,14 @@
    "id": "brand.consumer_insights",
    "name": "Consumer insights",
    "parent_field": "brand",
+   "function": "mkt.insights",
+   "industry_ids": [
+    "consumer_goods",
+    "fashion_beauty",
+    "retail",
+    "consulting",
+    "research"
+   ],
    "subcategory": "Brand-side research and analytics",
    "status": "established",
    "summary": "You find out what shoppers really think and do, using surveys, interviews and sales data, and tell the brand team what it means for their next decision.",
@@ -1165,6 +1184,10 @@
    "id": "brand.integrated_campaigns",
    "name": "Integrated campaign marketing",
    "parent_field": "brand",
+   "function": "mkt.campaigns",
+   "industry_ids": [
+    "fashion_beauty"
+   ],
    "subcategory": "Campaigns and seasonal launches (fashion, beauty, lifestyle)",
    "status": "established",
    "summary": "You run the big seasonal campaigns: write the brief, work with the agency and photographers, and make sure the shoot, social posts, emails, store windows and influencer content all go live on the same day.",
@@ -1544,6 +1567,14 @@
    "id": "brand.shopper_trade_marketing",
    "name": "Shopper and trade marketing",
    "parent_field": "brand",
+   "function": "mkt.shopper",
+   "industry_ids": [
+    "consumer_goods",
+    "fashion_beauty",
+    "advertising",
+    "retail",
+    "media_ent"
+   ],
    "subcategory": "Retailer-facing marketing (in-store and retail media)",
    "status": "established",
    "summary": "You win the moment someone is standing in the aisle or scrolling Walmart.com: you plan displays, promotions and retailer ads with stores like Target and Walmart so shoppers pick your brand.",
@@ -1918,6 +1949,12 @@
    "id": "brand.brand_strategy",
    "name": "Brand strategy (agency and consultancy)",
    "parent_field": "brand",
+   "function": "mkt.brand",
+   "industry_ids": [
+    "advertising",
+    "consulting",
+    "media_ent"
+   ],
    "subcategory": "Brand positioning and identity",
    "status": "established",
    "summary": "You help companies decide what their brand stands for, who it is for and how it should sound, usually at an agency, and turn that into a brand platform that designers and copywriters build from.",

@@ -1,0 +1,1140 @@
+{
+ "schema": 1,
+ "about": "Functions: the kind of work, inside one family. Every specialization (profile) has exactly one function (profile.function). title_signals is a regex of title words that usually mean this function; job-posting classification weighs it below responsibilities and skills.",
+ "functions": [
+  {
+   "id": "mkt.brand",
+   "family": "marketing",
+   "name": "Brand management & strategy",
+   "desc": "Own what a brand stands for and its yearly plan: positioning, product line, pricing input and sales results.",
+   "title_signals": "brand manager|brand strateg|brand marketing|assistant brand"
+  },
+  {
+   "id": "mkt.product",
+   "family": "marketing",
+   "name": "Product marketing",
+   "desc": "Explain a product to the market: positioning, launch plans, sales enablement and competitive messaging.",
+   "title_signals": "product marketing"
+  },
+  {
+   "id": "mkt.campaigns",
+   "family": "marketing",
+   "name": "Campaign & audience marketing",
+   "desc": "Plan and run multi-channel campaigns for a release, season or fan base.",
+   "title_signals": "campaign|integrated marketing|fan engagement|label marketing|release"
+  },
+  {
+   "id": "mkt.growth",
+   "family": "marketing",
+   "name": "Growth & performance marketing",
+   "desc": "Buy and optimize paid ads, search, email and e-commerce to hit measurable sales and signup targets.",
+   "title_signals": "performance marketing|growth marketing|paid search|sem|seo|lifecycle|crm|email marketing|demand gen|e-?commerce marketing|marketing operations|paid social|marketing operations|marketing ops|marketo|hubspot|amazon|marketplace|ecommerce|e-commerce"
+  },
+  {
+   "id": "mkt.creator",
+   "family": "marketing",
+   "name": "Influencer & creator marketing",
+   "desc": "Find creators, run paid and gifted creator campaigns, and turn creator content into ads.",
+   "title_signals": "influencer|creator partnerships|creator marketing|seeding|ugc"
+  },
+  {
+   "id": "mkt.social",
+   "family": "marketing",
+   "name": "Social media & content",
+   "desc": "Run a brand's own channels: posts, short video, community, social commerce and content.",
+   "title_signals": "social media|content marketing|community manager|social video|content creator|social commerce|channel|digital (communications|assistant|associate|director|media)"
+  },
+  {
+   "id": "mkt.insights",
+   "family": "marketing",
+   "name": "Consumer insights & market research",
+   "desc": "Design surveys, focus groups and data studies that tell a business what customers think and do.",
+   "title_signals": "insights|market research|consumer research|qualitative|moderator|audience research"
+  },
+  {
+   "id": "mkt.shopper",
+   "family": "marketing",
+   "name": "Shopper & trade marketing",
+   "desc": "Win at the retailer: in-store displays, promotions and retail media built with a store's buyers.",
+   "title_signals": "shopper marketing|trade marketing|retail media"
+  },
+  {
+   "id": "mkt.experiential",
+   "family": "marketing",
+   "name": "Experiential & event marketing",
+   "desc": "Use pop-ups, tours, trade shows and activations to reach customers in person.",
+   "title_signals": "experiential|activation|field marketing|trade show|brand ambassador"
+  },
+  {
+   "id": "mkt.partnerships",
+   "family": "marketing",
+   "name": "Partnership & sponsorship marketing",
+   "desc": "Market through other brands: affiliates, sponsorships and delivering partner deals.",
+   "title_signals": "affiliate|sponsorship|partnership marketing|activation"
+  },
+  {
+   "id": "mkt.advertising",
+   "family": "marketing",
+   "name": "Advertising agency work",
+   "desc": "Make and run ads for client brands at an agency: client accounts, media plans and buys, copy and production.",
+   "title_signals": "advertising|account executive|account coordinator|media planner|media buyer|copywriter|agency producer|integrated producer|ad agency"
+  },
+  {
+   "id": "comms.pr",
+   "family": "comms",
+   "name": "Media relations & PR",
+   "desc": "Get clients and brands into the news: pitches, press lists, events and online coverage.",
+   "title_signals": "public relations|\\bpr\\b|media relations|publicist|publicity|digital pr"
+  },
+  {
+   "id": "comms.corporate",
+   "family": "comms",
+   "name": "Corporate & internal communications",
+   "desc": "Speak for a company: announcements, executive messaging, crisis plans and employee communications.",
+   "title_signals": "corporate communications|internal communications|executive communications|crisis|strategic communications"
+  },
+  {
+   "id": "comms.public_affairs",
+   "family": "comms",
+   "name": "Political & public affairs communications",
+   "desc": "Speak for politicians, agencies and causes: press offices, rapid response, ads and speeches.",
+   "title_signals": "press secretary|press assistant|rapid response|public information|public affairs|speechwrit|political advertising|communications director"
+  },
+  {
+   "id": "sales.new_business",
+   "family": "sales",
+   "name": "B2B sales (prospecting & closing)",
+   "desc": "Find and close new business customers: outreach, demos, proposals and quota.",
+   "title_signals": "sales development|\\bsdr\\b|\\bbdr\\b|account executive|business development representative|inside sales"
+  },
+  {
+   "id": "sales.accounts",
+   "family": "sales",
+   "name": "Account management & customer success",
+   "desc": "Keep and grow existing customers: renewals, adoption, upsells and service.",
+   "title_signals": "account manager|customer success|client success|renewal"
+  },
+  {
+   "id": "sales.solutions",
+   "family": "sales",
+   "name": "Sales engineering",
+   "desc": "Show technical buyers how the product solves their problem: demos, proofs of concept, architecture.",
+   "title_signals": "sales engineer|solutions engineer|pre-?sales|solutions consultant"
+  },
+  {
+   "id": "sales.ops",
+   "family": "sales",
+   "name": "Sales & revenue operations",
+   "desc": "Run the CRM, data, territories and commission math behind a sales team.",
+   "title_signals": "sales operations|revenue operations|revops|salesforce admin"
+  },
+  {
+   "id": "sales.field",
+   "family": "sales",
+   "name": "Field & territory sales",
+   "desc": "Visit stores, farms or businesses in a territory to sell and service accounts.",
+   "title_signals": "territory|field sales|route|sales representative|agronomy sales"
+  },
+  {
+   "id": "sales.consumer",
+   "family": "sales",
+   "name": "Consumer & retail sales",
+   "desc": "Sell directly to individual customers by phone, at a counter or in a store.",
+   "title_signals": "beauty advisor|ticket sales|inside sales|retail sales|counter manager"
+  },
+  {
+   "id": "sales.partnerships",
+   "family": "sales",
+   "name": "Business development & partnerships",
+   "desc": "Strike deals with other companies: alliances, resellers, content licensing, sponsorships and group sales.",
+   "title_signals": "business development|partnerships|alliances|channel partner|sponsorship sales|group sales|hotel sales"
+  },
+  {
+   "id": "product.pm",
+   "family": "product",
+   "name": "Product management",
+   "desc": "Decide what a software product should do next, write the requirements and ship it with engineers and designers.",
+   "title_signals": "product manager|associate product manager|\\bapm\\b|product owner"
+  },
+  {
+   "id": "product.delivery",
+   "family": "product",
+   "name": "Product & technical program operations",
+   "desc": "Keep product and engineering teams running: tools, launch processes and multi-team programs.",
+   "title_signals": "product operations|technical program manager|\\btpm\\b|program manager|game producer|associate producer|development manager"
+  },
+  {
+   "id": "design.ux",
+   "family": "design",
+   "name": "UX & product design",
+   "desc": "Design how apps and services work: flows, screens, words, systems and AI conversations.",
+   "title_signals": "product designer|ux designer|ui designer|interaction designer|ux writer|content designer|design systems|service designer|conversation designer"
+  },
+  {
+   "id": "design.game",
+   "family": "design",
+   "name": "Game design",
+   "desc": "Design how a game plays: rules, systems, levels and story beats, then tune them from playtests.",
+   "title_signals": "game designer|level designer|systems designer|narrative designer|gameplay designer"
+  },
+  {
+   "id": "design.research",
+   "family": "design",
+   "name": "UX research & human factors",
+   "desc": "Study how people actually use products, through interviews, usability tests and safety studies.",
+   "title_signals": "ux research|user research|human factors|usability"
+  },
+  {
+   "id": "design.graphic",
+   "family": "design",
+   "name": "Graphic & brand design",
+   "desc": "Make the visuals a brand puts out: logos, layouts, packaging, campaigns and photos.",
+   "title_signals": "graphic designer|visual designer|brand designer|packaging|art director|editorial designer|production artist|photograph|retouch"
+  },
+  {
+   "id": "design.motion",
+   "family": "design",
+   "name": "Animation, VFX & 3D art",
+   "desc": "Make things move and build digital worlds: motion graphics, animation, visual effects and 3D art.",
+   "title_signals": "motion designer|motion graphics|animator|vfx|compositor|3d artist|environment artist|character artist|technical artist|concept artist|game artist"
+  },
+  {
+   "id": "design.architecture",
+   "family": "design",
+   "name": "Architecture",
+   "desc": "Design buildings and turn designs into drawings, models and renderings that can be built.",
+   "title_signals": "architect|architectural|bim|computational design|visualization artist|revit"
+  },
+  {
+   "id": "design.interiors",
+   "family": "design",
+   "name": "Interior, retail & display design",
+   "desc": "Plan and furnish interior spaces for homes, offices, hotels and stores.",
+   "title_signals": "interior design|visual merchandis|display"
+  },
+  {
+   "id": "design.fashion",
+   "family": "design",
+   "name": "Fashion design & styling",
+   "desc": "Design clothes, accessories and prints, and spec how they fit and are made.",
+   "title_signals": "apparel design|fashion design|technical design|textile|print design|accessories design|stylist|styling|wardrobe"
+  },
+  {
+   "id": "tech.swe",
+   "family": "tech",
+   "name": "Software engineering",
+   "desc": "Write, test and ship code for apps, websites, back-end systems and devices.",
+   "title_signals": "software engineer|developer|front-?end|back-?end|full-?stack|ios|android|embedded|firmware|qa engineer|sdet|test automation|gameplay|game programmer|qa tester|game tester"
+  },
+  {
+   "id": "tech.devrel",
+   "family": "tech",
+   "name": "Developer relations & technical writing",
+   "desc": "Teach developers to use a product: docs, tutorials, sample code, talks and community.",
+   "title_signals": "developer advocate|developer relations|devrel|evangelist|technical writer|documentation|api writer"
+  },
+  {
+   "id": "tech.infra",
+   "family": "tech",
+   "name": "Infrastructure & cloud",
+   "desc": "Run the servers, networks and cloud that software lives on, and keep it up.",
+   "title_signals": "devops|site reliability|\\bsre\\b|platform engineer|cloud engineer|systems administrator|network engineer|network administrator|\\bnoc\\b|infrastructure|cloud (support|operations|administrator|engineer)|azure|aws|solutions architect|cloud architect|enterprise architect"
+  },
+  {
+   "id": "tech.support",
+   "family": "tech",
+   "name": "IT support",
+   "desc": "Fix people's laptops, accounts and access problems, by ticket or in person.",
+   "title_signals": "help desk|service desk|it support|desktop support|technical support|field technician"
+  },
+  {
+   "id": "tech.security",
+   "family": "tech",
+   "name": "Cybersecurity",
+   "desc": "Watch for attacks, investigate breaches, test defenses and set security policy.",
+   "title_signals": "security analyst|\\bsoc\\b|incident response|threat intel|penetration|red team|security engineer|appsec|application security|grc|cyber"
+  },
+  {
+   "id": "tech.trust_safety",
+   "family": "tech",
+   "name": "Trust & safety",
+   "desc": "Write and enforce the rules for what people can post and do on an app, and investigate abuse.",
+   "title_signals": "trust (and|&) safety|content moderat|integrity|abuse|content policy"
+  },
+  {
+   "id": "data.analytics",
+   "family": "data",
+   "name": "Data & business analytics",
+   "desc": "Answer business questions with SQL and dashboards: what happened, why, and what to watch.",
+   "title_signals": "data analyst|business intelligence|\\bbi\\b|analytics analyst|insights analyst|reporting analyst|product analyst|marketing analyst|sports analyst|voter file|targeting"
+  },
+  {
+   "id": "data.science",
+   "family": "data",
+   "name": "Data science & statistics",
+   "desc": "Build statistical and predictive models, run experiments and optimize decisions.",
+   "title_signals": "data scientist|statistician|biostatistic|operations research|quantitative analyst|modeling"
+  },
+  {
+   "id": "data.engineering",
+   "family": "data",
+   "name": "Data & analytics engineering",
+   "desc": "Build the pipelines and clean tables everyone else's analysis runs on.",
+   "title_signals": "data engineer|analytics engineer|etl|dbt"
+  },
+  {
+   "id": "data.survey",
+   "family": "data",
+   "name": "Survey & opinion research",
+   "desc": "Design and run surveys and polls so a sample speaks for a population.",
+   "title_signals": "survey|poll|public opinion"
+  },
+  {
+   "id": "data.ml",
+   "family": "data",
+   "name": "Machine learning & AI engineering",
+   "desc": "Train, deploy and build products on machine learning and large language models.",
+   "title_signals": "machine learning|\\bml\\b|ai engineer|mlops|computer vision|llm|deep learning"
+  },
+  {
+   "id": "data.ai_research",
+   "family": "data",
+   "name": "AI research & safety",
+   "desc": "Invent and stress-test new AI methods: research, evaluations and red teaming.",
+   "title_signals": "research scientist|ai research|evaluation|red team|alignment|safety researcher"
+  },
+  {
+   "id": "data.ai_data",
+   "family": "data",
+   "name": "AI training data",
+   "desc": "Write, rank and check the examples AI models learn from, and run the quality behind that data.",
+   "title_signals": "ai trainer|data annotat|annotation|human data|rlhf|labeling|labelling"
+  },
+  {
+   "id": "eng.mechanical",
+   "family": "engineering",
+   "name": "Mechanical & robotics engineering",
+   "desc": "Design, simulate and test machines, products and robots.",
+   "title_signals": "mechanical engineer|product design engineer|robotics|mechatronics|test engineer|reliability|simulation|cae|fea"
+  },
+  {
+   "id": "eng.electrical",
+   "family": "engineering",
+   "name": "Electrical & energy hardware engineering",
+   "desc": "Design circuits, electronics, batteries and power systems.",
+   "title_signals": "electrical engineer|hardware engineer|pcb|circuit|battery|power electronics|power systems|protection engineer|substation|grid"
+  },
+  {
+   "id": "eng.aerospace",
+   "family": "engineering",
+   "name": "Aerospace engineering",
+   "desc": "Design, analyze and test aircraft, rockets, satellites and drones.",
+   "title_signals": "aerospace|aeronautical|propulsion|avionics engineer|spacecraft|flight sciences"
+  },
+  {
+   "id": "eng.biomedical",
+   "family": "engineering",
+   "name": "Biomedical engineering",
+   "desc": "Design and test medical devices, from implants to diagnostic machines, under FDA rules.",
+   "title_signals": "biomedical engineer|medical device engineer|bioengineer|r&d engineer \\(medical"
+  },
+  {
+   "id": "eng.chemical",
+   "family": "engineering",
+   "name": "Chemical, process & materials engineering",
+   "desc": "Design the processes that make chemicals, fuels, drugs and materials, and pick or invent the materials things are made of.",
+   "title_signals": "chemical engineer|process engineer|materials engineer|metallurg|polymer"
+  },
+  {
+   "id": "eng.manufacturing",
+   "family": "engineering",
+   "name": "Manufacturing & industrial engineering",
+   "desc": "Design how things get made: processes, plant flow, capacity and cost.",
+   "title_signals": "manufacturing engineer|process engineer|industrial engineer|production engineer"
+  },
+  {
+   "id": "eng.civil",
+   "family": "engineering",
+   "name": "Civil & environmental engineering",
+   "desc": "Design roads, bridges, buildings, water systems and building services.",
+   "title_signals": "civil engineer|structural engineer|geotechnical|transportation engineer|traffic engineer|water resources|stormwater|environmental engineer|site civil|land development|mep|plumbing designer|agricultural engineer"
+  },
+  {
+   "id": "eng.construction",
+   "family": "engineering",
+   "name": "Construction engineering & technicians",
+   "desc": "Turn designs into built projects: field engineering, inspection and testing.",
+   "title_signals": "field engineer|project engineer|engineering technician|inspector|materials testing"
+  },
+  {
+   "id": "fin.advisory",
+   "family": "finance",
+   "name": "Investment banking",
+   "desc": "Advise companies on mergers, acquisitions and raising money, and build the models behind deals.",
+   "title_signals": "investment banking|m&a|capital markets"
+  },
+  {
+   "id": "fin.markets",
+   "family": "finance",
+   "name": "Sales, trading & quant",
+   "desc": "Buy, sell and price securities for clients or a firm, often with math and code.",
+   "title_signals": "sales and trading|trader|trading|quant"
+  },
+  {
+   "id": "fin.investing",
+   "family": "finance",
+   "name": "Investment research & management",
+   "desc": "Research companies and markets and decide what a fund or portfolio should own.",
+   "title_signals": "equity research|investment analyst|portfolio|asset management|hedge fund|esg analyst|sustainable investing"
+  },
+  {
+   "id": "fin.private",
+   "family": "finance",
+   "name": "Private equity & venture capital",
+   "desc": "Invest in private companies, from startups to buyouts, and help them grow.",
+   "title_signals": "private equity|venture|growth equity|\\blp\\b|fund of funds|investment (analyst|associate)|private markets|primaries"
+  },
+  {
+   "id": "fin.corporate",
+   "family": "finance",
+   "name": "Corporate finance & FP&A",
+   "desc": "Plan and track a company's own money: budgets, forecasts and the numbers behind decisions.",
+   "title_signals": "fp&a|financial analyst|strategic finance|budget analyst|corporate finance"
+  },
+  {
+   "id": "fin.accounting",
+   "family": "finance",
+   "name": "Accounting & tax",
+   "desc": "Record, close and report the books, prepare taxes and run fund back offices.",
+   "title_signals": "accountant|staff accountant|tax|fund accountant|controller|accounting"
+  },
+  {
+   "id": "fin.audit",
+   "family": "finance",
+   "name": "Audit & examination",
+   "desc": "Check that financial records and controls are right, and investigate when they are not.",
+   "title_signals": "audit|examiner|forensic accountant|sox"
+  },
+  {
+   "id": "fin.banking",
+   "family": "finance",
+   "name": "Commercial & private banking",
+   "desc": "Lend to businesses and wealthy clients and manage those relationships and loans.",
+   "title_signals": "credit analyst|underwrit|relationship manager|banker|treasury management|commercial real estate lending|special assets|private bank"
+  },
+  {
+   "id": "fin.wealth",
+   "family": "finance",
+   "name": "Wealth management & financial planning",
+   "desc": "Advise households on investing, retirement and estates, and serve their accounts.",
+   "title_signals": "financial advisor|financial planner|paraplanner|client associate|wealth|trust officer"
+  },
+  {
+   "id": "fin.insurance",
+   "family": "finance",
+   "name": "Insurance underwriting, claims & brokerage",
+   "desc": "Sell, price, inspect and pay out insurance policies.",
+   "title_signals": "underwriter|claims|adjuster|insurance agent|producer|broker|loss control"
+  },
+  {
+   "id": "fin.risk",
+   "family": "finance",
+   "name": "Risk & actuarial",
+   "desc": "Measure how much money could be lost, from market swings to hurricanes, and price it.",
+   "title_signals": "actuar|risk analyst|risk management|catastrophe model"
+  },
+  {
+   "id": "biz.consulting",
+   "family": "business",
+   "name": "Consulting",
+   "desc": "Solve a client company's problem for a few weeks or months, then move to the next client.",
+   "title_signals": "consultant|consulting|transaction advisory|restructuring|financial advisory"
+  },
+  {
+   "id": "biz.strategy",
+   "family": "business",
+   "name": "Corporate strategy & development",
+   "desc": "Set where a company goes next: long-range plans, acquisitions, market intelligence and the executive's agenda.",
+   "title_signals": "corporate strategy|corporate development|competitive intelligence|market intelligence|chief of staff"
+  },
+  {
+   "id": "biz.pricing",
+   "family": "business",
+   "name": "Pricing & revenue management",
+   "desc": "Set prices and forecast demand so a company earns the most from every seat, room or product.",
+   "title_signals": "pricing|revenue management|revenue analyst|network planning"
+  },
+  {
+   "id": "biz.ops",
+   "family": "business",
+   "name": "Business operations",
+   "desc": "Fix how a company works internally: metrics, planning cadence, projects and process.",
+   "title_signals": "business operations|bizops|strategy & operations|operations analyst|project coordinator|pmo|process improvement|continuous improvement|lean|operations generalist"
+  },
+  {
+   "id": "biz.ecosystem",
+   "family": "business",
+   "name": "Startup ecosystem & VC platform",
+   "desc": "Run programs, community and support for founders at VC firms, accelerators and universities.",
+   "title_signals": "platform (associate|analyst|manager)|community (associate|lead)|talent partner|program (associate|coordinator|manager)|ecosystem|accelerator|entrepreneurship"
+  },
+  {
+   "id": "biz.site_ops",
+   "family": "business",
+   "name": "Site & facilities operations",
+   "desc": "Run a physical site day to day: shifts, staff, buildings and vendors.",
+   "title_signals": "operations manager|site manager|shift|facilities|workplace|store manager"
+  },
+  {
+   "id": "biz.admin",
+   "family": "business",
+   "name": "Executive & administrative support",
+   "desc": "Keep an executive or team running: calendars, travel, meetings, expenses and events.",
+   "title_signals": "executive assistant|administrative assistant|administrative coordinator|office coordinator"
+  },
+  {
+   "id": "biz.support",
+   "family": "business",
+   "name": "Customer support",
+   "desc": "Help customers who are stuck, and run the tools and data that make support fast.",
+   "title_signals": "customer support|customer service|support specialist|support operations|help desk \\(customer|customer experience"
+  },
+  {
+   "id": "supply.planning",
+   "family": "supply",
+   "name": "Supply chain planning & analytics",
+   "desc": "Forecast demand and plan how much to make, buy and hold, and where.",
+   "title_signals": "demand plann|supply plann|inventory|supply chain analyst|network design|forecast"
+  },
+  {
+   "id": "supply.procurement",
+   "family": "supply",
+   "name": "Procurement & sourcing",
+   "desc": "Buy the parts, materials and services a company uses, and get products made by suppliers.",
+   "title_signals": "procurement|sourcing|purchasing|buyer \\(procurement\\)|product development"
+  },
+  {
+   "id": "supply.logistics",
+   "family": "supply",
+   "name": "Logistics & trade",
+   "desc": "Move goods by truck, ship, rail and air, and get them through customs.",
+   "title_signals": "logistics|transportation|freight|customs|trade compliance|import|export"
+  },
+  {
+   "id": "supply.merchandising",
+   "family": "supply",
+   "name": "Buying & merchandising",
+   "desc": "Decide what a store or brand sells, how much, at what price and where it goes.",
+   "title_signals": "buyer|merchandis|allocation|assortment|planner"
+  },
+  {
+   "id": "people.recruiting",
+   "family": "people",
+   "name": "Recruiting & talent acquisition",
+   "desc": "Find, interview and hire people for a company or for clients.",
+   "title_signals": "recruit|talent acquisition|sourcer|executive search|staffing"
+  },
+  {
+   "id": "people.hr",
+   "family": "people",
+   "name": "HR & people operations",
+   "desc": "Advise managers, run HR processes and systems, and set pay and benefits.",
+   "title_signals": "human resources|\\bhr\\b|people operations|hris|compensation|benefits|people analytics|employee relations"
+  },
+  {
+   "id": "people.learning",
+   "family": "people",
+   "name": "Learning & development",
+   "desc": "Design and run training that helps employees get better at their jobs.",
+   "title_signals": "learning and development|l&d|training|instructional designer \\(corporate\\)|enablement"
+  },
+  {
+   "id": "law.attorney",
+   "family": "law",
+   "name": "Lawyers",
+   "desc": "Represent clients in lawsuits or structure their deals, as a licensed attorney.",
+   "title_signals": "attorney|lawyer|associate \\(law\\)|counsel|prosecutor|public defender"
+  },
+  {
+   "id": "law.paralegal",
+   "family": "law",
+   "name": "Paralegal & legal support",
+   "desc": "Prepare filings, organize evidence and run the legal process alongside attorneys.",
+   "title_signals": "paralegal|legal assistant|e-?discovery|litigation support"
+  },
+  {
+   "id": "law.compliance",
+   "family": "law",
+   "name": "Compliance, privacy & contracts",
+   "desc": "Keep an organization inside laws and agreements: policies, monitoring and contracts.",
+   "title_signals": "compliance|contract manager|contracts|nil|privacy|data protection|gdpr"
+  },
+  {
+   "id": "gov.policy",
+   "family": "gov",
+   "name": "Policy research & analysis",
+   "desc": "Study a public problem and recommend what government should do, in reports, briefs and cost estimates.",
+   "title_signals": "policy analyst|policy associate|research assistant|research associate|fiscal analyst|legislative analyst|think tank|policy fellow"
+  },
+  {
+   "id": "gov.legislative",
+   "family": "gov",
+   "name": "Legislative staff",
+   "desc": "Work inside a lawmaker's office or committee: policy, casework, hearings and scheduling.",
+   "title_signals": "legislative assistant|legislative correspondent|staff assistant|committee|caseworker|constituent|scheduler|chief of staff \\(congress\\)"
+  },
+  {
+   "id": "gov.affairs",
+   "family": "gov",
+   "name": "Government affairs & lobbying",
+   "desc": "Represent an organization to lawmakers and move its supporters to act on bills.",
+   "title_signals": "government affairs|government relations|lobby|public policy manager|advocacy manager|legislative director"
+  },
+  {
+   "id": "gov.campaigns",
+   "family": "gov",
+   "name": "Political campaigns",
+   "desc": "Run the machinery of an election campaign: management, research and digital programs.",
+   "title_signals": "campaign manager|deputy campaign|opposition research|research (intern|associate|analyst|director)|advance|scheduler"
+  },
+  {
+   "id": "gov.intl",
+   "family": "gov",
+   "name": "Diplomacy & international affairs",
+   "desc": "Represent the U.S. abroad, analyze foreign risks and run programs overseas.",
+   "title_signals": "foreign service|diplomat|international development|humanitarian|political risk|geopolitical|program officer \\(international\\)"
+  },
+  {
+   "id": "gov.intelligence",
+   "family": "gov",
+   "name": "Intelligence & national security",
+   "desc": "Analyze threats from foreign governments and groups for the intelligence community.",
+   "title_signals": "intelligence analyst|all-source|national security"
+  },
+  {
+   "id": "gov.planning",
+   "family": "gov",
+   "name": "Urban planning & community development",
+   "desc": "Decide how land, housing, streets and local economies change, through plans, zoning and grants.",
+   "title_signals": "planner|planning|zoning|community development|economic development"
+  },
+  {
+   "id": "gov.admin",
+   "family": "gov",
+   "name": "Public administration",
+   "desc": "Run a city or agency day to day: council reports, budgets and projects across departments.",
+   "title_signals": "management analyst|city manager|county administrator|public administration|assistant to the"
+  },
+  {
+   "id": "impact.fundraising",
+   "family": "impact",
+   "name": "Fundraising",
+   "desc": "Raise money from donors, foundations and supporters for a mission or a candidate.",
+   "title_signals": "fundraising|development officer|major gifts|annual giving|grant writer|grants|prospect research|gift|donor|call time|finance director \\(campaign\\)|digital (fundraising|director|organizer|associate)"
+  },
+  {
+   "id": "impact.programs",
+   "family": "impact",
+   "name": "Program management & community engagement",
+   "desc": "Run the programs a nonprofit or company offers the community, and the volunteers and partners behind them.",
+   "title_signals": "program coordinator|program manager|community engagement|outreach|volunteer|community relations|social impact|csr"
+  },
+  {
+   "id": "impact.evaluation",
+   "family": "impact",
+   "name": "Evaluation & impact measurement",
+   "desc": "Measure whether programs work, with data, surveys and evaluation studies.",
+   "title_signals": "monitoring|evaluation|\\bmel\\b|impact measurement"
+  },
+  {
+   "id": "impact.organizing",
+   "family": "impact",
+   "name": "Organizing & advocacy",
+   "desc": "Recruit and train people to take collective action: voters, workers, tenants, students.",
+   "title_signals": "organizer|organizing|field director|canvass"
+  },
+  {
+   "id": "impact.sustainability",
+   "family": "impact",
+   "name": "Corporate sustainability",
+   "desc": "Measure and cut a company's environmental and social impact, and report it.",
+   "title_signals": "sustainability|esg|carbon|ghg|climate|responsible sourcing|energy manager"
+  },
+  {
+   "id": "care.social_work",
+   "family": "care",
+   "name": "Social work & case management",
+   "desc": "Connect people and families to safety, housing, benefits and care, and follow their case.",
+   "title_signals": "social worker|case manager|caseworker|child welfare|discharge planner"
+  },
+  {
+   "id": "care.counseling",
+   "family": "care",
+   "name": "Psychology, counseling & behavior therapy",
+   "desc": "Talk people through mental health, school and crisis problems as a counselor or therapist.",
+   "title_signals": "therapist|counselor|clinician|crisis|school counselor|lcsw|lpc|psychologist|behavior technician|\\brbt\\b|bcba|behavior analyst|aba"
+  },
+  {
+   "id": "care.direct",
+   "family": "care",
+   "name": "Direct care & community health",
+   "desc": "Support people day to day on units, in homes and in neighborhoods.",
+   "title_signals": "behavioral health tech|mental health tech|community health worker|navigator|direct support"
+  },
+  {
+   "id": "edu.teaching",
+   "family": "edu",
+   "name": "K-12 teaching",
+   "desc": "Teach a classroom of students and help them reach grade-level goals.",
+   "title_signals": "teacher|teaching|paraprofessional|teaching assistant|instructional aide"
+  },
+  {
+   "id": "edu.learning_support",
+   "family": "edu",
+   "name": "Tutoring & instructional coaching",
+   "desc": "Help students or teachers improve one-on-one or in small groups.",
+   "title_signals": "tutor|instructional coach|learning specialist|interventionist"
+  },
+  {
+   "id": "edu.design",
+   "family": "edu",
+   "name": "Curriculum & instructional design",
+   "desc": "Write the lessons, courses and assessments others teach and learn from.",
+   "title_signals": "curriculum|instructional design|learning designer|course developer|assessment"
+  },
+  {
+   "id": "edu.advising",
+   "family": "edu",
+   "name": "Advising, admissions & student life",
+   "desc": "Guide students into and through college: recruiting, admissions and advising.",
+   "title_signals": "advisor|admissions|enrollment|career counselor|college counselor|student affairs|residence life|student life|student activities|orientation"
+  },
+  {
+   "id": "edu.informal",
+   "family": "edu",
+   "name": "Museum, community & extension education",
+   "desc": "Teach outside school: museums, zoos, parks and extension programs.",
+   "title_signals": "museum educator|education coordinator|extension|interpreter \\(park\\)|naturalist"
+  },
+  {
+   "id": "health.nursing",
+   "family": "health",
+   "name": "Nursing & patient care",
+   "desc": "Care for patients at the bedside, from nursing assistant to nurse practitioner.",
+   "title_signals": "nurse|\\brn\\b|nurse practitioner|patient care tech|cna|nursing assistant"
+  },
+  {
+   "id": "health.medicine",
+   "family": "health",
+   "name": "Physicians & physician assistants",
+   "desc": "Diagnose and treat patients as a doctor or PA: exams, orders, prescriptions and the care plan.",
+   "title_signals": "physician|doctor|\\bmd\\b|hospitalist|physician assistant|\\bpa-c\\b|resident physician"
+  },
+  {
+   "id": "health.dental",
+   "family": "health",
+   "name": "Dentistry & dental hygiene",
+   "desc": "Clean, diagnose and fix teeth and gums in a dental office.",
+   "title_signals": "dentist|dental hygienist|hygienist|\\bdds\\b|\\bdmd\\b"
+  },
+  {
+   "id": "health.pharmacy",
+   "family": "health",
+   "name": "Pharmacy",
+   "desc": "Check and fill prescriptions and make sure patients take medicines safely.",
+   "title_signals": "pharmacist|pharmacy tech|pharmd|pharmacy"
+  },
+  {
+   "id": "health.imaging",
+   "family": "health",
+   "name": "Medical imaging",
+   "desc": "Take the x-rays, CT and MRI scans and ultrasounds doctors use to diagnose.",
+   "title_signals": "radiologic|radiology tech|x-ray|ct tech|mri tech|sonographer|ultrasound|imaging"
+  },
+  {
+   "id": "health.clinical_support",
+   "family": "health",
+   "name": "Clinical support & technicians",
+   "desc": "Support doctors and surgeons hands-on: patient intake, vitals, instruments and the operating room.",
+   "title_signals": "medical assistant|\\bcma\\b|surgical tech|scrub tech|surgical technologist"
+  },
+  {
+   "id": "health.rehab",
+   "family": "health",
+   "name": "Therapy, rehab & nutrition",
+   "desc": "Help patients move, breathe and function again after injury or illness.",
+   "title_signals": "physical therapist|occupational therapist|respiratory therapist|athletic trainer|exercise physiologist|speech-language|speech therapist|slp|dietitian|nutritionist"
+  },
+  {
+   "id": "health.ems",
+   "family": "health",
+   "name": "Emergency medical services",
+   "desc": "Treat patients at the scene and on the way to the hospital.",
+   "title_signals": "emt|paramedic|emergency medical"
+  },
+  {
+   "id": "health.admin",
+   "family": "health",
+   "name": "Healthcare administration",
+   "desc": "Run the business side of hospitals and clinics: operations, staffing, budgets and quality.",
+   "title_signals": "healthcare administrat|practice manager|clinic manager|hospital operations|medical coder|health information|coding specialist|\\bhim\\b"
+  },
+  {
+   "id": "health.public_health",
+   "family": "health",
+   "name": "Public health",
+   "desc": "Prevent disease across a population: tracking outbreaks, education programs and emergency plans.",
+   "title_signals": "epidemiolog|public health|health educator|health promotion|preparedness"
+  },
+  {
+   "id": "health.clinical_research",
+   "family": "health",
+   "name": "Clinical research",
+   "desc": "Run clinical trials: enroll patients, follow the protocol and keep the data clean.",
+   "title_signals": "clinical research|research coordinator|\\bcrc\\b|clinical trial"
+  },
+  {
+   "id": "health.lab",
+   "family": "health",
+   "name": "Clinical laboratory",
+   "desc": "Run the lab tests doctors use to diagnose patients.",
+   "title_signals": "medical technologist|clinical laboratory|medical laboratory|\\bmls\\b"
+  },
+  {
+   "id": "sci.life",
+   "family": "science",
+   "name": "Life science research & biotech",
+   "desc": "Run experiments that discover and develop new drugs, biologics and biology knowledge.",
+   "title_signals": "research associate|scientist|lab technician|research technician|bioinformatic|computational biolog|process development"
+  },
+  {
+   "id": "sci.quality",
+   "family": "science",
+   "name": "Production & quality labs",
+   "desc": "Make and test products under strict rules so every batch is safe.",
+   "title_signals": "quality control|qc analyst|manufacturing associate|gmp|food safety|quality assurance"
+  },
+  {
+   "id": "sci.chemistry",
+   "family": "science",
+   "name": "Chemistry",
+   "desc": "Make and analyze chemicals in a lab, from new materials to quality tests.",
+   "title_signals": "chemist|analytical chemist|synthetic chemist|formulation"
+  },
+  {
+   "id": "sci.forensics",
+   "family": "science",
+   "name": "Forensic science",
+   "desc": "Analyze crime-scene evidence in a lab and explain the results in court.",
+   "title_signals": "forensic|crime lab|criminalist|latent print|dna analyst"
+  },
+  {
+   "id": "sci.earth",
+   "family": "science",
+   "name": "Earth & environmental science",
+   "desc": "Study rocks, water and weather, in the field and with data.",
+   "title_signals": "geologist|hydrologist|meteorologist|geoscientist|forecaster|environmental scientist|environmental specialist|environmental consultant"
+  },
+  {
+   "id": "sci.geospatial",
+   "family": "science",
+   "name": "GIS, mapping & surveying",
+   "desc": "Map the world: GIS data, satellite imagery and land surveys.",
+   "title_signals": "gis|remote sensing|photogrammetr|surveyor|mapping"
+  },
+  {
+   "id": "sci.food_ag",
+   "family": "science",
+   "name": "Food & agricultural science",
+   "desc": "Develop foods and improve crops and livestock with science.",
+   "title_signals": "food scientist|product developer \\(food\\)|agronomist|animal scientist|nutritionist|livestock|production management|feed|dairy|research technician"
+  },
+  {
+   "id": "media.journalism",
+   "family": "media",
+   "name": "Journalism",
+   "desc": "Report, edit and publish the news, from daily stories to investigations.",
+   "title_signals": "reporter|journalist|editor|copy editor|fact-?checker|producer \\(news\\)|audience editor|newsletter"
+  },
+  {
+   "id": "media.publishing",
+   "family": "media",
+   "name": "Book publishing",
+   "desc": "Find and edit books and get them out into the world.",
+   "title_signals": "editorial assistant|acquisitions editor|book publishing|literary"
+  },
+  {
+   "id": "media.film",
+   "family": "media",
+   "name": "Film, TV & live production",
+   "desc": "Make films, shows and live productions happen: development, set, crew and show-running.",
+   "title_signals": "production assistant|production coordinator|assistant director|development|camera|grip|gaffer|producer|virtual production|game presentation"
+  },
+  {
+   "id": "media.post",
+   "family": "media",
+   "name": "Post-production",
+   "desc": "Edit footage into finished shows and manage the post schedule.",
+   "title_signals": "editor \\(video\\)|assistant editor|post-?production|post supervisor"
+  },
+  {
+   "id": "media.music",
+   "family": "media",
+   "name": "Music business",
+   "desc": "Find artists, book shows and license songs at labels, promoters and publishers.",
+   "title_signals": "a&r|talent buyer|music publishing|sync|licensing|royalt"
+  },
+  {
+   "id": "media.talent",
+   "family": "media",
+   "name": "Talent representation",
+   "desc": "Represent artists, creators and athletes: their deals, bookings and careers.",
+   "title_signals": "talent manager|artist manager|agent|booking|athlete marketing|\\bnil\\b|representation"
+  },
+  {
+   "id": "trades.electrical",
+   "family": "trades",
+   "name": "Electrical work",
+   "desc": "Install and fix wiring, power lines, low-voltage systems and solar.",
+   "title_signals": "electrician|lineworker|lineman|low voltage|solar installer|fire alarm|wind turbine|wind tech"
+  },
+  {
+   "id": "trades.hvac",
+   "family": "trades",
+   "name": "HVAC & refrigeration",
+   "desc": "Install and repair heating, cooling, refrigeration and building controls.",
+   "title_signals": "hvac|refrigeration|building automation|controls technician|building engineer|stationary engineer"
+  },
+  {
+   "id": "trades.plumbing",
+   "family": "trades",
+   "name": "Plumbing & pipefitting",
+   "desc": "Install and repair water, drain, gas, process and sprinkler piping.",
+   "title_signals": "plumber|pipefitter|steamfitter|sprinkler fitter|drain"
+  },
+  {
+   "id": "trades.construction",
+   "family": "trades",
+   "name": "Carpentry & construction",
+   "desc": "Frame, finish and build structures on construction sites.",
+   "title_signals": "carpenter|framer|laborer|construction"
+  },
+  {
+   "id": "trades.welding",
+   "family": "trades",
+   "name": "Welding & ironwork",
+   "desc": "Join and erect metal: structures, fabrication and pipelines.",
+   "title_signals": "welder|ironworker|fabricator"
+  },
+  {
+   "id": "trades.vehicles",
+   "family": "trades",
+   "name": "Vehicle & aircraft mechanics",
+   "desc": "Diagnose and repair cars, trucks and aircraft.",
+   "title_signals": "service technician|diagnostic technician|drivability|ev technician|electric vehicle|hybrid|master technician|mechanic|automotive|diesel|collision|body tech|service advisor|a&p|aircraft maintenance"
+  },
+  {
+   "id": "trades.manufacturing",
+   "family": "trades",
+   "name": "Manufacturing & production",
+   "desc": "Run, maintain and inspect the machines and lines that make products.",
+   "title_signals": "machinist|cnc|production supervisor|quality technician|inspector|maintenance technician|fab technician|manufacturing technician"
+  },
+  {
+   "id": "safety.fire",
+   "family": "safety",
+   "name": "Firefighting & fire prevention",
+   "desc": "Fight structure and wildland fires and inspect buildings to prevent them.",
+   "title_signals": "firefighter|fire inspector|fire marshal|wildland"
+  },
+  {
+   "id": "safety.law_enforcement",
+   "family": "safety",
+   "name": "Law enforcement & corrections",
+   "desc": "Patrol, respond to calls and investigate crimes.",
+   "title_signals": "police|patrol|deputy|trooper|detective|special agent|correctional officer|probation officer|parole|federal agent|corrections officer|community supervision"
+  },
+  {
+   "id": "safety.dispatch",
+   "family": "safety",
+   "name": "Emergency communications",
+   "desc": "Answer 911 calls and send the right help.",
+   "title_signals": "dispatcher|911|telecommunicator"
+  },
+  {
+   "id": "safety.emergency",
+   "family": "safety",
+   "name": "Emergency management",
+   "desc": "Get a city, county or state ready for disasters and run the response when one hits.",
+   "title_signals": "emergency management|emergency manager|emergency operations|hazard mitigation|fema"
+  },
+  {
+   "id": "safety.military",
+   "family": "safety",
+   "name": "Military service",
+   "desc": "Serve as an officer or enlisted specialist in the armed forces.",
+   "title_signals": "\\(\\d\\d[a-z]\\)|platoon|lieutenant|enlisted|army|navy|naval|air force|marine|military|aviator|flight officer|infantry|company commander|battalion|signal officer|cyber(space)? (operations|warfare) officer|logistics officer|supply officer|communications officer|intelligence officer"
+  },
+  {
+   "id": "hosp.lodging",
+   "family": "hospitality",
+   "name": "Hotel operations",
+   "desc": "Run the guest side of a hotel: front desk, guest services and housekeeping.",
+   "title_signals": "front desk|front office|guest services|hotel operations|rooms division"
+  },
+  {
+   "id": "hosp.food",
+   "family": "hospitality",
+   "name": "Restaurants & culinary",
+   "desc": "Run restaurants and kitchens: service, menus, staff and food cost.",
+   "title_signals": "restaurant manager|chef|sous chef|kitchen manager|food and beverage|culinary"
+  },
+  {
+   "id": "hosp.events",
+   "family": "hospitality",
+   "name": "Event planning & production",
+   "desc": "Plan and produce events for companies, venues, nonprofits and families.",
+   "title_signals": "event planner|event manager|event coordinator|meeting planner|conference|wedding planner|event producer|special events|events? (coordinator|manager|intern)"
+  },
+  {
+   "id": "hosp.beauty",
+   "family": "hospitality",
+   "name": "Beauty & personal care",
+   "desc": "Do hair, makeup, skin and nails for clients.",
+   "title_signals": "stylist|hairstylist|barber|makeup artist|esthetician|nail tech|cosmetolog"
+  },
+  {
+   "id": "hosp.management",
+   "family": "hospitality",
+   "name": "Salon, spa & club management",
+   "desc": "Run the business of a salon, spa or gym: memberships, staff and revenue.",
+   "title_signals": "salon manager|spa manager|club manager|general manager \\(gym\\)|fitness manager"
+  },
+  {
+   "id": "transport.flight",
+   "family": "transport",
+   "name": "Pilots & flight crew",
+   "desc": "Fly the plane, teach others to fly, or keep the cabin safe.",
+   "title_signals": "pilot|first officer|flight instructor|cfi|flight attendant"
+  },
+  {
+   "id": "transport.ops",
+   "family": "transport",
+   "name": "Air traffic & flight operations",
+   "desc": "Direct aircraft, plan and release flights, and run airports.",
+   "title_signals": "air traffic|dispatcher \\(flight\\)|flight dispatch|airport operations|operations control"
+  },
+  {
+   "id": "nature.vet",
+   "family": "nature",
+   "name": "Veterinary medicine",
+   "desc": "Diagnose and treat animals as a vet or vet tech.",
+   "title_signals": "veterinarian|dvm|vet tech|veterinary technician"
+  },
+  {
+   "id": "nature.animal_care",
+   "family": "nature",
+   "name": "Animal care & training",
+   "desc": "Care for, train and rehome animals at hospitals, zoos and shelters.",
+   "title_signals": "veterinary assistant|kennel|zookeeper|aquarist|animal trainer|shelter"
+  },
+  {
+   "id": "nature.wildlife",
+   "family": "nature",
+   "name": "Wildlife, forestry & conservation",
+   "desc": "Study and manage wild animals and the land they live on.",
+   "title_signals": "wildlife|biologist \\(field\\)|conservation|forester|forestry|conservation"
+  },
+  {
+   "id": "nature.farming",
+   "family": "nature",
+   "name": "Farm & ranch management",
+   "desc": "Run the business and operations of a farm or ranch.",
+   "title_signals": "farm manager|ranch|grower|operations \\(farm\\)"
+  },
+  {
+   "id": "re.brokerage",
+   "family": "realestate",
+   "name": "Real estate sales & leasing",
+   "desc": "Help clients buy, sell and lease property for a commission.",
+   "title_signals": "real estate agent|realtor|broker|leasing"
+  },
+  {
+   "id": "re.property",
+   "family": "realestate",
+   "name": "Property management",
+   "desc": "Run buildings day to day: tenants, rent, repairs and budgets.",
+   "title_signals": "property manager|leasing consultant|community manager \\(apartments\\)"
+  },
+  {
+   "id": "re.investment",
+   "family": "realestate",
+   "name": "Real estate investment & development",
+   "desc": "Buy, manage and build property as an investment.",
+   "title_signals": "acquisitions|asset manager|real estate analyst|development manager|developer"
+  },
+  {
+   "id": "re.energy",
+   "family": "realestate",
+   "name": "Renewable energy development",
+   "desc": "Find land for solar, wind and battery projects, sign landowners and get permits and grid connections.",
+   "title_signals": "project developer|development manager|renewable|solar developer|wind developer|interconnection"
+  },
+  {
+   "id": "re.valuation",
+   "family": "realestate",
+   "name": "Appraisal & valuation",
+   "desc": "Estimate what property is worth for lenders, buyers and courts.",
+   "title_signals": "appraiser|valuation"
+  },
+  {
+   "id": "culture.libraries",
+   "family": "culture",
+   "name": "Libraries & archives",
+   "desc": "Organize and give people access to books, records, archives and digital assets.",
+   "title_signals": "librarian|library|archivist|records|digital asset"
+  },
+  {
+   "id": "culture.museums",
+   "family": "culture",
+   "name": "Museums & collections",
+   "desc": "Research, care for and exhibit museum collections.",
+   "title_signals": "curator|curatorial|collections|registrar|conservator"
+  },
+  {
+   "id": "culture.interpreting",
+   "family": "culture",
+   "name": "Interpreting",
+   "desc": "Carry spoken or signed meaning between people in real time: hospitals, courts, conferences.",
+   "title_signals": "interpreter|asl|linguist"
+  },
+  {
+   "id": "culture.translation",
+   "family": "culture",
+   "name": "Translation & localization",
+   "desc": "Translate written content and manage adapting products for other languages.",
+   "title_signals": "translator|translation|localization"
+  },
+  {
+   "id": "sports.fitness",
+   "family": "sports",
+   "name": "Fitness coaching",
+   "desc": "Coach individuals and classes to get fitter, in person or online.",
+   "title_signals": "personal trainer|fitness instructor|group fitness|coach \\(fitness\\)|online coach"
+  },
+  {
+   "id": "sports.coaching",
+   "family": "sports",
+   "name": "Sport coaching & performance",
+   "desc": "Coach athletes in a sport or in strength and conditioning.",
+   "title_signals": "coach|strength and conditioning|head coach|assistant coach"
+  },
+  {
+   "id": "sports.team_ops",
+   "family": "sports",
+   "name": "Team operations & player personnel",
+   "desc": "Run the operations of a team: travel, rosters, scouting and player support.",
+   "title_signals": "team operations|player personnel|scout|general manager \\(sports\\)|roster"
+  }
+ ]
+}

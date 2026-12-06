@@ -2,7 +2,7 @@
  "schema": 1,
  "field_id": "creator",
  "field_title": "Creator & influencer marketing",
- "family": "Marketing & communications",
+ "family": "Marketing",
  "is_new_family": false,
  "researched_at": "2026-12-06",
  "researcher_notes": "Split by whose side you work on and what you are judged on, not by platform. Six profiles: brand-side creator partnerships (paid influencer campaigns; in-house and agency campaign managers merged because the work is the same, only the client count differs), influencer seeding and creator relations (gifting, PR boxes, events; kept separate because larger beauty/fashion brands post dedicated seeding roles such as OSEA's 'Influencer Seeding and Campaign Senior Coordinator', although at small brands one coordinator does both), creator talent management (works for the creator on commission), platform creator partnerships (TikTok/YouTube/Meta-side), creator ads and UGC (emerging: whitelisting, Spark Ads and UGC ordering for performance brands, supported by dedicated UGC Manager and 'Influencer Coordinator, Paid & UGC' postings), and creator channel strategy (emerging: YouTube strategists and channel specialists inside creator companies such as MrBeast). Excluded or left to other fields: affiliate programs (partner.affiliate), TikTok Shop live selling (social.social_commerce), short-form video editing (social.social_video), and influencer-platform software sales (sales). Pay: BLS has no influencer SOC; 13-1161 is used as the anchor for brand-side roles and 13-1011 (agents and business managers) for talent management; title-level ranges come from Glassdoor, Salary.com, Payscale, ZipRecruiter and employer postings returned by search. UGC and channel-strategy pay is estimated because only aggregate or broader-title figures were found.",
@@ -11,6 +11,14 @@
    "id": "creator.creator_partnerships",
    "name": "Brand-side creator partnerships (paid influencer campaigns)",
    "parent_field": "creator",
+   "function": "mkt.creator",
+   "industry_ids": [
+    "creator",
+    "fashion_beauty",
+    "consumer_goods",
+    "tech",
+    "gaming"
+   ],
    "subcategory": "In-house or agency influencer campaigns for a brand",
    "status": "established",
    "summary": "You pick which creators a brand pays to post about it, write the brief, agree on the price and the rules, make sure the videos go live on time, and report whether it was worth the money.",
@@ -400,6 +408,14 @@
    "id": "creator.influencer_seeding",
    "name": "Influencer seeding and creator relations",
    "parent_field": "creator",
+   "function": "mkt.creator",
+   "industry_ids": [
+    "creator",
+    "fashion_beauty",
+    "consumer_goods",
+    "tech",
+    "manufacturing"
+   ],
    "subcategory": "Gifting, PR mailers and creator community for consumer brands",
    "status": "established",
    "summary": "You send free product to hundreds of creators, keep friendly relationships with them, plan creator events and trips, and track who posted about the brand without being paid.",
@@ -769,6 +785,12 @@
    "id": "creator.talent_management",
    "name": "Creator talent management",
    "parent_field": "creator",
+   "function": "media.talent",
+   "industry_ids": [
+    "creator",
+    "media_ent",
+    "advertising"
+   ],
    "subcategory": "Representing creators and selling their brand deals",
    "status": "established",
    "summary": "You work for the creators themselves: you answer their brand offers, pitch them to companies, negotiate higher fees and contracts, and take a cut of the deals you close.",
@@ -1148,6 +1170,12 @@
    "id": "creator.platform_partnerships",
    "name": "Platform creator partnerships",
    "parent_field": "creator",
+   "function": "mkt.creator",
+   "industry_ids": [
+    "creator",
+    "tech",
+    "media_ent"
+   ],
    "subcategory": "Creator programs at social and video platforms",
    "status": "established",
    "summary": "You work at TikTok, YouTube, Instagram or Twitch helping the platform's creators grow, teaching them new features, and bringing their feedback back to the product team.",
@@ -1510,6 +1538,14 @@
    "id": "creator.creator_ads_ugc",
    "name": "Creator ads and UGC (whitelisting, Spark Ads)",
    "parent_field": "creator",
+   "function": "mkt.creator",
+   "industry_ids": [
+    "creator",
+    "consumer_goods",
+    "retail",
+    "tech",
+    "gaming"
+   ],
    "subcategory": "Paid amplification of creator content for performance brands",
    "status": "emerging",
    "summary": "You get creators to make videos a brand can run as ads, secure the rights, run them through the creator's own account (Spark Ads, partnership ads), and keep the ones that sell.",
@@ -1867,6 +1903,12 @@
    "id": "creator.channel_strategy",
    "name": "Creator channel strategy (inside creator companies)",
    "parent_field": "creator",
+   "function": "mkt.social",
+   "industry_ids": [
+    "creator",
+    "media_ent",
+    "consumer_goods"
+   ],
    "subcategory": "Growth, packaging and operations for creator-led media businesses",
    "status": "emerging",
    "summary": "You work inside a creator's company, studying what makes their videos get clicked and watched, testing titles and thumbnails, and helping plan the next videos so the channel keeps growing.",

@@ -2,7 +2,7 @@
  "schema": 1,
  "field_id": "geo",
  "field_title": "Earth science & GIS",
- "family": "Physical & geospatial sciences",
+ "family": "Science & research",
  "is_new_family": false,
  "adjacent_fields": [
   "sustain",
@@ -11,12 +11,20 @@
   "construct"
  ],
  "researched_at": "2026-12-06",
- "researcher_notes": "Split into seven profiles by what the day actually looks like and which BLS occupation fits: GIS analysis (desk data management, closest SOC 17-1021), remote sensing/photogrammetry (imagery and lidar processing, also SOC 17-1021, kept separate because the work is computation on data collected from above rather than maintaining an organization's map database), environmental geology (consulting site investigation, SOC 19-2042), exploration/resource geology (mining and energy, SOC 19-2042, kept separate because rotations, commodity cycles and 3D resource modeling make it a different life), hydrology (streamgaging and water records, SOCs 19-2043 and 19-4044), meteorology (SOC 19-2021) and land surveying (SOCs 17-1022 and 17-3031). Cartographer and GIS technician were merged into GIS analysis; survey technician and licensed surveyor are one ladder; environmental field technician is the entry rung of environmental geology. Environmental engineering, geotechnical engineering and water-resources engineering design are left to civileng; corporate ESG/climate strategy stays in sustain. Geophysics and academic research geoscience were not given their own profiles (small entry-level markets). Search budget allowed BLS figures for each SOC plus salary-site ranges for GIS, staff geologist, remote sensing and exploration geologist; meteorology entry pay and most mid/senior ranges were not found.",
+ "researcher_notes": "Split into seven profiles by what the day actually looks like and which BLS occupation fits: GIS analysis (desk data management, closest SOC 17-1021), remote sensing/photogrammetry (imagery and lidar processing, also SOC 17-1021, kept separate because the work is computation on data collected from above rather than maintaining an organization's map database), environmental geology (consulting site investigation, SOC 19-2042), exploration/resource geology (mining and energy, SOC 19-2042, kept separate because rotations, commodity cycles and 3D resource modeling make it a different life), hydrology (streamgaging and water records, SOCs 19-2043 and 19-4044), meteorology (SOC 19-2021) and land surveying (SOCs 17-1022 and 17-3031). Cartographer and GIS technician were merged into GIS analysis; survey technician and licensed surveyor are one ladder; environmental field technician is the entry rung of environmental geology. Environmental engineering, geotechnical engineering and water-resources engineering design are left to civileng; corporate ESG/climate strategy stays in sustain. Geophysics and academic research geoscience were not given their own profiles (small entry-level markets). Search budget allowed BLS figures for each SOC plus salary-site ranges for GIS, staff geologist, remote sensing and exploration geologist; meteorology entry pay and most mid/senior ranges were not found. | 2026-12 supplement: added geo.environmental_science. Supplement adds geo.environmental_science: environmental scientists and specialists (SOC 19-2041) who handle permits, inspections, monitoring and compliance for operating facilities, at state and federal agencies, consulting firms and in-house plant EHS teams. Investigating contamination already in soil and groundwater stays in geo.environmental_geology; engineering design of treatment and cleanup systems stays in civileng.environmental; CEQA/NEPA impact review stays in planning.environmental; voluntary corporate sustainability (carbon, ESG, green programs) and climate policy stay in sustain.*. Agency permit writers, inspectors, consulting compliance staff and plant environmental specialists were merged into one profile because they apply the same permits and rules from different sides of the table and move between those employers. Wetland and ecological survey work done by consulting 'environmental scientists' was not given its own profile. Pay from BLS OOH (May 2025) and 2025 state agency postings; mid-level pay was not sourced within a 12-search budget shared with two other supplement files.",
  "specializations": [
   {
    "id": "geo.gis_analyst",
    "name": "GIS analysis and mapping",
    "parent_field": "geo",
+   "function": "sci.geospatial",
+   "industry_ids": [
+    "environment",
+    "government",
+    "energy",
+    "consulting",
+    "tech"
+   ],
    "subcategory": "Geographic information systems",
    "status": "established",
    "summary": "You build and keep up the digital maps a city, utility or company runs on, like property lines, water pipes or flood zones, and turn them into maps and apps people use to make decisions.",
@@ -395,6 +403,14 @@
    "id": "geo.remote_sensing",
    "name": "Remote sensing, photogrammetry and imagery analysis",
    "parent_field": "geo",
+   "function": "sci.geospatial",
+   "industry_ids": [
+    "environment",
+    "defense",
+    "agriculture",
+    "insurance",
+    "energy"
+   ],
    "subcategory": "Remote sensing and photogrammetry",
    "status": "established",
    "summary": "You turn satellite pictures, aerial photos, drone flights and laser (lidar) scans into measurements and maps, such as how far a wildfire spread or exactly how tall the ground is under a forest.",
@@ -754,6 +770,14 @@
    "id": "geo.environmental_geology",
    "name": "Environmental geology and site investigation",
    "parent_field": "geo",
+   "function": "sci.earth",
+   "industry_ids": [
+    "environment",
+    "consulting",
+    "energy",
+    "real_estate",
+    "government"
+   ],
    "subcategory": "Environmental consulting geoscience",
    "status": "established",
    "summary": "You figure out whether the soil and groundwater under a gas station, factory or old landfill is polluted, how far it has spread, and whether the cleanup is working.",
@@ -1138,6 +1162,13 @@
    "id": "geo.resource_geology",
    "name": "Exploration and resource geology (mining and energy)",
    "parent_field": "geo",
+   "function": "sci.earth",
+   "industry_ids": [
+    "energy",
+    "environment",
+    "manufacturing",
+    "consulting"
+   ],
    "subcategory": "Mineral and energy geoscience",
    "status": "established",
    "summary": "You help find and map metals, critical minerals, oil, gas or geothermal heat underground by logging rock from drill holes and building 3D models of where the resource is.",
@@ -1503,6 +1534,14 @@
    "id": "geo.hydrology",
    "name": "Hydrology and water-resources science",
    "parent_field": "geo",
+   "function": "sci.earth",
+   "industry_ids": [
+    "environment",
+    "government",
+    "education",
+    "energy",
+    "consulting"
+   ],
    "subcategory": "Hydrologic science",
    "status": "established",
    "summary": "You measure how much water is flowing in rivers and sitting underground, keep the gauges that warn of floods running, and study water supply and quality over years.",
@@ -1858,6 +1897,14 @@
    "id": "geo.meteorology",
    "name": "Meteorology and weather forecasting",
    "parent_field": "geo",
+   "function": "sci.earth",
+   "industry_ids": [
+    "environment",
+    "government",
+    "media_ent",
+    "finance",
+    "energy"
+   ],
    "subcategory": "Atmospheric science",
    "status": "established",
    "summary": "You read radar, satellite images and computer weather models to forecast the weather and decide when to warn people about storms, floods or heat.",
@@ -2201,6 +2248,14 @@
    "id": "geo.land_surveying",
    "name": "Land surveying",
    "parent_field": "geo",
+   "function": "sci.geospatial",
+   "industry_ids": [
+    "environment",
+    "government",
+    "transport",
+    "construction",
+    "energy"
+   ],
    "subcategory": "Surveying and mapping",
    "status": "established",
    "summary": "You measure land precisely with GPS and laser instruments to mark property lines and map the ground before anything gets built, and once licensed you sign the legal survey.",
@@ -2558,6 +2613,430 @@
     }
    ],
    "researched_at": "2026-12-06"
+  },
+  {
+   "id": "geo.environmental_science",
+   "name": "Environmental science and compliance (permits and monitoring)",
+   "parent_field": "geo",
+   "function": "sci.earth",
+   "industry_ids": [
+    "environment",
+    "energy",
+    "government",
+    "consulting",
+    "manufacturing"
+   ],
+   "subcategory": "Air, water and waste permitting and compliance",
+   "status": "established",
+   "summary": "You make sure factories, landfills, construction sites and towns follow pollution laws by writing or reviewing their air and water permits, inspecting them, checking their monitoring data and acting when they break the limits.",
+   "titles": {
+    "entry": [
+     "Environmental Specialist I",
+     "Environmental Science Specialist 1",
+     "Environmental Compliance Specialist",
+     "Environmental Protection Specialist (trainee)"
+    ],
+    "common": [
+     "Environmental Specialist",
+     "Environmental Compliance Specialist",
+     "Air Quality Specialist",
+     "Water Quality Specialist",
+     "Environmental Protection Specialist"
+    ],
+    "alternative": [
+     "Permit Writer",
+     "Environmental Inspector",
+     "EHS Specialist (environmental)",
+     "Stormwater Specialist",
+     "Environmental Scientist (regulatory)"
+    ]
+   },
+   "industries": [
+    "State environmental agencies",
+    "U.S. EPA and other federal agencies",
+    "Environmental consulting firms",
+    "Manufacturing plants (in-house EHS)",
+    "Utilities and water/wastewater systems",
+    "Local governments",
+    "Oil, gas and mining"
+   ],
+   "employers": [
+    "U.S. EPA",
+    "Florida Department of Environmental Protection",
+    "Arizona Department of Environmental Quality",
+    "Oregon Department of Environmental Quality",
+    "Trinity Consultants",
+    "Tetra Tech",
+    "AECOM",
+    "WSP"
+   ],
+   "seniority": [
+    {
+     "level": "entry",
+     "title": "Environmental Specialist I / Compliance Specialist",
+     "years": "0-2"
+    },
+    {
+     "level": "mid",
+     "title": "Environmental Specialist II-III / Senior Permit Writer / Project Scientist",
+     "years": "2-7"
+    },
+    {
+     "level": "senior",
+     "title": "Program Manager / Environmental Manager / Principal Consultant",
+     "years": "7+"
+    }
+   ],
+   "progression": "Agency: Specialist I -> II -> III or Senior (own a permit portfolio or inspection district) -> Program Supervisor -> Program Manager. Industry: EHS Specialist -> Environmental Manager -> Corporate EHS Director. Consulting: Staff Scientist -> Project Scientist -> Project Manager -> Principal",
+   "related": [
+    "geo.environmental_geology",
+    "civileng.environmental",
+    "sustain.programs",
+    "sustain.policy",
+    "planning.environmental",
+    "geo.hydrology",
+    "labsci.chemist"
+   ],
+   "education": {
+    "typical": "Bachelor's in environmental science or a related field such as natural resources, biology, chemistry or physical science (BLS)",
+    "certifications": [
+     "OSHA HAZWOPER 40-hour for field roles",
+     "Stormwater inspector credentials such as CESSWI or CPESC (optional)",
+     "Qualified Environmental Professional (QEP) or Certified Hazardous Materials Manager (CHMM) later in career"
+    ],
+    "pathways": [
+     "State agency internship or seasonal environmental aide",
+     "Environmental consulting field technician job",
+     "Plant EHS co-op",
+     "Water or air monitoring technician job"
+    ]
+   },
+   "new_grad_access": "high",
+   "work": {
+    "description": "Environmental specialists turn pollution laws into decisions about specific facilities. At a state agency you might review a factory's air permit application, calculate its potential emissions, draft its permit limits and monitoring requirements, then inspect plants and check the monthly discharge or emissions reports they submit; violations lead to warning letters and enforcement cases. At a consulting firm you work the other side: preparing permit applications, stormwater pollution prevention plans and annual emissions inventories for clients and sampling to show they comply. Inside a company, the environmental or EHS specialist tracks every permit deadline, hazardous-waste shipment and required report for the plant. Unlike environmental geologists, who investigate contamination already in the ground, and sustainability staff, who work on voluntary goals like carbon targets, this job is about legally required permits, monitoring and compliance.",
+    "responsibilities": [
+     "Write, review or prepare air, water and waste permits and their conditions",
+     "Inspect facilities and construction sites for compliance",
+     "Review monitoring data and discharge or emissions reports against permit limits",
+     "Collect air, water or stormwater samples and field measurements",
+     "Prepare required plans and reports (stormwater plans, emissions inventories, hazardous-waste records)",
+     "Document violations and support enforcement or corrective actions"
+    ],
+    "day_to_day": [
+     "Check a wastewater plant's monthly discharge monitoring report and flag the two days ammonia went over its permit limit",
+     "Calculate how much volatile organic compound a new paint line could emit to see whether the plant needs a major-source air permit",
+     "Walk a construction site after a storm and check its silt fences and sediment basins against its stormwater permit",
+     "Draft permit conditions requiring a boiler to test its stack emissions once a year",
+     "Call a facility manager to explain what a notice of violation requires and by when",
+     "Enter inspection findings and photos into the agency's compliance database"
+    ],
+    "weekly": [
+     "Permit or inspection queue meeting",
+     "One to three field inspections or sampling trips",
+     "Report and monitoring-data reviews",
+     "Calls from regulated facilities, consultants or the public"
+    ],
+    "projects": [
+     "Renew a refinery's Title V air permit",
+     "Write a plant's spill prevention (SPCC) plan",
+     "Run a year of stream water-quality sampling for a pollution-limit (TMDL) study",
+     "Respond to public comments on a contested permit"
+    ],
+    "problems_solved": [
+     "Can this facility operate without breaking pollution limits?",
+     "Is this company doing what its permit says?",
+     "What monitoring will prove compliance?",
+     "What should happen after a violation?"
+    ],
+    "stakeholders": [
+     "Facility and plant managers",
+     "Consulting clients",
+     "State and federal regulators",
+     "Environmental attorneys",
+     "Community members and advocacy groups",
+     "Field and lab technicians"
+    ],
+    "collaboration": "Lots of back-and-forth: agency staff negotiate permit terms with facilities and their consultants, and in-house specialists coordinate operators, managers and regulators.",
+    "environment": "Office-based with regular field days for inspections or sampling; many state agencies allow hybrid schedules; standard weekday hours.",
+    "tools": [
+     "State permitting and compliance databases",
+     "EPA ECHO compliance data",
+     "Emissions factors (EPA AP-42) and emissions calculators",
+     "Air dispersion models (AERMOD)",
+     "Water-quality meters and autosamplers",
+     "ArcGIS",
+     "Excel",
+     "Federal and state regulations (CFR)"
+    ],
+    "kpis": [
+     "Permits issued on time and upheld on appeal",
+     "Inspections completed",
+     "Violations found and resolved",
+     "Client or plant compliance record (no fines or missed deadlines)",
+     "Report accuracy and on-time submittals"
+    ],
+    "strategic_vs_exec": "Executional with real judgment: you apply general rules to messy, specific facilities. Seniors set inspection priorities, write the hard permits and shape agency policy or a company's compliance strategy.",
+    "entry_vs_senior": "Entry specialists handle simple permits, routine inspections, sampling and data review under supervision. Seniors own complex permits (Title V, major NPDES dischargers), lead enforcement cases, manage consulting clients or run a plant's whole environmental program."
+   },
+   "skills": [
+    {
+     "id": "environmental_permitting",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Write or prepare air, water and waste permits and track their conditions"
+    },
+    {
+     "id": "compliance",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Compare what a facility does with what the rules and its permit require"
+    },
+    {
+     "id": "writing",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Permits, inspection reports and letters that hold up legally"
+    },
+    {
+     "id": "attention_to_detail",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "One wrong limit or missed deadline becomes a violation"
+    },
+    {
+     "id": "science_domain",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Environmental chemistry, ecology and how pollution controls work"
+    },
+    {
+     "id": "data_analysis",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Check monitoring and emissions data against limits and spot trends"
+    },
+    {
+     "id": "quantitative_reasoning",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Emissions and pollutant-load calculations with unit conversions"
+    },
+    {
+     "id": "government_process",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Rulemaking, public notice and enforcement steps"
+    },
+    {
+     "id": "investigation",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Inspections and complaint follow-ups"
+    },
+    {
+     "id": "stakeholder_mgmt",
+     "importance": 2,
+     "essential": false,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Negotiate permit terms with facilities, consultants and the public"
+    },
+    {
+     "id": "gis",
+     "importance": 1,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Map facilities, outfalls and nearby waters"
+    }
+   ],
+   "differentiating_skills": [
+    "environmental_permitting",
+    "compliance",
+    "government_process"
+   ],
+   "motivations": {
+    "primary": [
+     "social_impact",
+     "problem_solving"
+    ],
+    "secondary": [
+     "security",
+     "variety"
+    ],
+    "why_rewarding": "You can point to cleaner air and water near real facilities because you held them to their permits.",
+    "drawn_to": "Environmental science majors who want a steady government or consulting job that protects the environment through rules rather than activism.",
+    "not_for": "People who want pure field research, dislike paperwork and regulations, or would rather push voluntary sustainability goals than enforce laws."
+   },
+   "dims": {
+    "collab": 1,
+    "structure": -1,
+    "mode": 1,
+    "level": 0,
+    "pace": 0,
+    "variability": 1,
+    "audience": 1,
+    "autonomy": 0,
+    "breadth": 1,
+    "horizon": 0,
+    "stability": -1,
+    "competition": -1,
+    "schedule": -1,
+    "location": 0,
+    "physical": 0
+   },
+   "experience": {
+    "stressors": [
+     "Pushback from facilities and their lawyers",
+     "Legal deadlines for permit decisions",
+     "Public hearings on controversial permits"
+    ],
+    "frustrations": [
+     "Paperwork and slow bureaucracy",
+     "Enforcement that feels weak or slow",
+     "Rules and priorities that shift with each administration"
+    ],
+    "burnout_risk": "low",
+    "hours": "40 on weekdays at agencies; consultants may work 45+ near client deadlines",
+    "work_life": "Generally good, especially at agencies; occasional early field days or evening public meetings.",
+    "loves": [
+     "Concrete environmental protection",
+     "A mix of desk and field days",
+     "Stable public jobs with benefits"
+    ],
+    "dislikes": [
+     "Bureaucracy",
+     "Being the bad guy at inspections",
+     "Regulation-heavy reading"
+    ]
+   },
+   "pay": {
+    "region": "US",
+    "currency": "USD",
+    "entry": {
+     "low": 43230,
+     "high": 50000
+    },
+    "mid": {
+     "low": null,
+     "high": null
+    },
+    "senior": {
+     "low": null,
+     "high": 134830
+    },
+    "median": 82220,
+    "median_basis": "BLS OOH May 2025 median for SOC 19-2041 Environmental scientists and specialists, including health ($82,220; May 2024 was $80,060): the exact SOC for these roles, but it covers all environmental scientists. Entry range is from 2025 state postings: Florida Environmental Specialist I ($43,230) to Arizona Environmental Science Specialist 1 in air quality ($45K-$50K).",
+    "confidence": "sourced",
+    "source_ids": [
+     "x1",
+     "x2",
+     "x3",
+     "x4"
+    ],
+    "structure": "Salary; state and federal jobs add pension and benefits; consultants may get small bonuses and overtime at junior levels",
+    "variability": "low",
+    "factors": [
+     "State vs. federal vs. consulting vs. in-house",
+     "State pay scale and metro area",
+     "Air vs. water vs. waste program",
+     "Certifications (QEP, CHMM)"
+    ],
+    "geography": "Agency pay follows each state's scale; the 2025 entry postings found ran from about $43K (Florida) to $45K-$50K (Arizona).",
+    "notes": "BLS OOH reports the lowest 10% earned under $50,130 and the highest 10% over $134,830 (shown with the May 2024 median); senior high is the 90th percentile used as a proxy, not a senior-specific figure. Payscale entry-level environmental compliance specialist average $49,856 (2025). Entry state postings sit below the BLS 10th percentile, so new-grad agency offers are well under the overall median. Mid range not separately sourced."
+   },
+   "outlook": {
+    "demand": "growing",
+    "projection": {
+     "pct": 6,
+     "period": "2025-2035",
+     "basis": "BLS SOC 19-2041 Environmental scientists and specialists (about 93,400 jobs in 2025, about 7,300 openings a year)",
+     "source_id": "x1"
+    },
+    "trends": [
+     "PFAS and emerging-contaminant rules adding monitoring and permit conditions",
+     "Electronic reporting and continuous emissions monitoring",
+     "Federal rule changes shifting more work to states",
+     "Environmental justice reviews in permitting"
+    ],
+    "emerging": [
+     "PFAS compliance specialist",
+     "Compliance data analytics"
+    ],
+    "ai_exposure": "medium",
+    "ai_notes": "AI can draft standard permit language, summarize monitoring reports and flag exceedances in data, but inspections, judgment about specific facilities and legally accountable sign-off stay human.",
+    "stability": "Stable: permits and monitoring are required by law, though agency budgets and enforcement priorities shift with politics.",
+    "advancement": "Clear agency step ladders to senior permit writer and program manager; consultants can reach principal; in industry, environmental manager to EHS director.",
+    "future_specializations": [
+     "PFAS specialist",
+     "Air dispersion modeler",
+     "Environmental justice analyst"
+    ]
+   },
+   "confidence": 0.65,
+   "missing": [
+    "pay.mid",
+    "pay.senior.low"
+   ],
+   "claims": [
+    {
+     "text": "BLS: environmental scientists and specialists earned a median $82,220 in May 2025 ($80,060 in May 2024); lowest 10% under $50,130, highest 10% over $134,830.",
+     "source_id": "x1",
+     "kind": "verified"
+    },
+    {
+     "text": "BLS projects 6% employment growth from 2025 to 2035 (about 5,700 jobs on a base of 93,400) and about 7,300 openings a year; entry typically needs a bachelor's in environmental science or a related field.",
+     "source_id": "x1",
+     "kind": "verified"
+    },
+    {
+     "text": "A Florida Environmental Specialist I posting in Jacksonville (closing August 2025) pays $43,230 and includes reviewing and evaluating permit applications for conformance with state and federal rules.",
+     "source_id": "x2",
+     "kind": "verified"
+    },
+    {
+     "text": "An Arizona Environmental Science Specialist 1 posting in the Air Quality Division lists $45K-$50K and offers remote options.",
+     "source_id": "x3",
+     "kind": "verified"
+    },
+    {
+     "text": "Payscale: entry-level environmental compliance specialists average $49,856 (2025).",
+     "source_id": "x4",
+     "kind": "verified"
+    },
+    {
+     "text": "An Oregon air quality specialist posting describes processing permits for well-defined industrial, commercial and municipal air sources.",
+     "source_id": "x5",
+     "kind": "common_pattern"
+    },
+    {
+     "text": "Separation from geo.environmental_geology (contamination investigation) and sustain.* (voluntary sustainability) is based on the permit, inspection and reporting duties in agency and compliance postings.",
+     "kind": "inference"
+    },
+    {
+     "text": "Dims, motivations and experience are judgments from agency and consulting job postings.",
+     "kind": "inference"
+    }
+   ],
+   "researched_at": "2026-12-06"
   }
  ],
  "clusters": [
@@ -2712,6 +3191,129 @@
      "pattern": "Picks measuring a flood peak, fixing a rating curve and long-term monitoring"
     }
    ]
+  },
+  {
+   "id": "geo.cx1",
+   "name": "Environmental jobs: enforce permits, investigate pollution, engineer fixes, review projects or run green programs",
+   "members": [
+    "geo.environmental_science",
+    "geo.environmental_geology",
+    "civileng.environmental",
+    "planning.environmental",
+    "sustain.programs"
+   ],
+   "common": "All protect air, water and land, hire environmental science and related grads, and often use the same 'environmental scientist' or 'specialist' titles.",
+   "differences": [
+    {
+     "id": "geo.environmental_science",
+     "distinct": "Applies pollution laws to operating facilities through permits, inspections and monitoring reports",
+     "responsibilities": "Permit writing or preparation, inspections, data review, enforcement support",
+     "skills": [
+      "environmental_permitting",
+      "compliance",
+      "government_process"
+     ],
+     "motivations": [
+      "social_impact",
+      "problem_solving"
+     ],
+     "preferences": "Regulatory, mixed office and field, regular contact with facility managers"
+    },
+    {
+     "id": "geo.environmental_geology",
+     "distinct": "Investigates contamination already in soil and groundwater, mostly as a consultant running drilling and sampling",
+     "responsibilities": "Drill oversight, well sampling, Phase I/II reports",
+     "skills": [
+      "environmental_site_assessment",
+      "field_geology"
+     ],
+     "motivations": [
+      "problem_solving",
+      "variety"
+     ],
+     "preferences": "More field and hands-on, billable consulting"
+    },
+    {
+     "id": "civileng.environmental",
+     "distinct": "Designs treatment plants and cleanup systems as an engineer on the PE track",
+     "responsibilities": "Design calculations, drawings and specs for water, wastewater and remediation",
+     "skills": [
+      "water_treatment_design",
+      "environmental_site_assessment"
+     ],
+     "motivations": [
+      "building",
+      "problem_solving"
+     ],
+     "preferences": "Engineering degree, design-heavy desk work"
+    },
+    {
+     "id": "planning.environmental",
+     "distinct": "Reviews the environmental impacts of proposed projects before they are approved (CEQA/NEPA), not ongoing compliance",
+     "responsibilities": "Impact documents, mitigation, public review",
+     "skills": [
+      "environmental_review"
+     ],
+     "motivations": [
+      "social_impact",
+      "ideas"
+     ],
+     "preferences": "Desk and documents, public process"
+    },
+    {
+     "id": "sustain.programs",
+     "distinct": "Runs voluntary energy, waste and behavior-change programs instead of enforcing legal limits",
+     "responsibilities": "Energy, recycling and engagement programs at campuses, cities and companies",
+     "skills": [
+      "energy_management",
+      "change_management"
+     ],
+     "motivations": [
+      "social_impact",
+      "influence"
+     ],
+     "preferences": "Campus or corporate, persuasion over enforcement"
+    }
+   ],
+   "question_ids": [
+    "geo.qx1",
+    "geo.qx2"
+   ],
+   "fit_patterns": [
+    {
+     "id": "geo.environmental_science",
+     "pattern": "Picks writing and enforcing the wastewater permit in qx1 and the inspection-and-reports week in qx2"
+    },
+    {
+     "id": "geo.environmental_geology",
+     "pattern": "Picks mapping the solvent leak in qx1 and the drill-rig week in qx2"
+    },
+    {
+     "id": "civileng.environmental",
+     "pattern": "Not separated here; shows up through civil engineering questions for people who want to design systems"
+    }
+   ]
+  },
+  {
+   "id": "geo.lx1",
+   "name": "Meteorology vs. hydrology",
+   "kind": "lookalike",
+   "members": [
+    "geo.meteorology",
+    "geo.hydrology"
+   ],
+   "common": "Both turn field and sensor data into forecasts and warnings about natural hazards.",
+   "differences": [
+    {
+     "id": "geo.meteorology",
+     "distinct": "The atmosphere: forecasts weather from radar, satellite and models and issues warnings, often on rotating shifts."
+    },
+    {
+     "id": "geo.hydrology",
+     "distinct": "Water on and under the ground: stream gauges, flood and groundwater data, and long-term water supply studies."
+    }
+   ],
+   "question_ids": []
   }
  ],
  "questions": [
@@ -3229,6 +3831,159 @@
     "level"
    ],
    "why": "Separates by end user: public, regulators, legal system, intelligence/commercial clients, local government."
+  },
+  {
+   "id": "geo.qx1",
+   "stage": "refine",
+   "prompt": "A chemical plant sits on a river at the edge of town. Which job about it do you want?",
+   "choices": [
+    {
+     "id": "a",
+     "label": "Write the plant's wastewater permit limits, then check its monthly reports and inspect it for violations",
+     "effects": {
+      "geo.environmental_science": 3,
+      "geo.resource_geology": -1
+     },
+     "dims": {
+      "audience": 1
+     },
+     "motivations": [
+      "social_impact"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "Drill and sample the soil and groundwater to map how far an old solvent leak has spread under it",
+     "effects": {
+      "geo.environmental_geology": 3,
+      "geo.environmental_science": -1
+     },
+     "dims": {
+      "physical": 1
+     },
+     "motivations": [
+      "problem_solving"
+     ]
+    },
+    {
+     "id": "c",
+     "label": "Measure the river's low summer flow so everyone knows how much the plant's discharge gets diluted",
+     "effects": {
+      "geo.hydrology": 3,
+      "geo.environmental_science": 1
+     },
+     "dims": {
+      "physical": 1
+     },
+     "motivations": [
+      "data"
+     ]
+    },
+    {
+     "id": "d",
+     "label": "Build the maps of outfalls, wells and drinking-water intakes that everyone else will use",
+     "effects": {
+      "geo.gis_analyst": 2,
+      "geo.land_surveying": -1
+     },
+     "dims": {
+      "physical": -2
+     },
+     "motivations": [
+      "data"
+     ]
+    }
+   ],
+   "differentiates": [
+    "geo.environmental_science",
+    "geo.environmental_geology",
+    "geo.hydrology",
+    "geo.gis_analyst"
+   ],
+   "dimensions": [
+    "audience",
+    "physical"
+   ],
+   "why": "Separates permit and compliance work from contamination investigation, streamflow science and mapping around the same facility."
+  },
+  {
+   "id": "geo.qx2",
+   "stage": "refine",
+   "prompt": "Which normal week sounds best to you?",
+   "choices": [
+    {
+     "id": "a",
+     "label": "Two days inspecting factories and landfills, three days writing reports and answering calls from facility managers",
+     "effects": {
+      "geo.environmental_science": 3,
+      "geo.gis_analyst": -1
+     },
+     "dims": {
+      "audience": 1,
+      "variability": 1
+     },
+     "motivations": [
+      "social_impact"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "Most of the week on a drill rig logging soil cores and sampling monitoring wells",
+     "effects": {
+      "geo.environmental_geology": 3,
+      "geo.environmental_science": -1
+     },
+     "dims": {
+      "physical": 2
+     },
+     "motivations": [
+      "tangible"
+     ]
+    },
+    {
+     "id": "c",
+     "label": "All week at two monitors, building and fixing a county's maps",
+     "effects": {
+      "geo.gis_analyst": 2,
+      "geo.remote_sensing": 1,
+      "geo.environmental_science": -1
+     },
+     "dims": {
+      "physical": -2,
+      "audience": -1
+     },
+     "motivations": [
+      "data"
+     ]
+    },
+    {
+     "id": "d",
+     "label": "Weeks away on a field season in remote country, measuring rivers or logging rock",
+     "effects": {
+      "geo.resource_geology": 2,
+      "geo.hydrology": 1,
+      "geo.environmental_science": -1
+     },
+     "dims": {
+      "location": -2
+     },
+     "motivations": [
+      "adventure"
+     ]
+    }
+   ],
+   "differentiates": [
+    "geo.environmental_science",
+    "geo.environmental_geology",
+    "geo.gis_analyst",
+    "geo.resource_geology"
+   ],
+   "dimensions": [
+    "audience",
+    "physical",
+    "location"
+   ],
+   "why": "Separates the people-facing inspect-and-report rhythm of compliance work from drilling, desk mapping and remote field seasons."
   }
  ],
  "new_skills": [
@@ -3273,6 +4028,12 @@
    "name": "Land and boundary surveying",
    "category": "technical",
    "definition": "Measuring and establishing property boundaries, control and topography with total stations and GNSS, researching deeds and plats, and computing and drafting legal descriptions and survey plats."
+  },
+  {
+   "id": "environmental_permitting",
+   "name": "Environmental permitting and compliance monitoring",
+   "category": "functional",
+   "definition": "Preparing, writing or reviewing air, water and waste permits (e.g., Title V, NPDES, stormwater, hazardous waste), calculating emissions or discharge loads, and tracking the monitoring, recordkeeping and reports each permit requires"
   }
  ],
  "sources": [
@@ -3565,6 +4326,56 @@
    "published": "",
    "scope": "US",
    "type": "government"
+  },
+  {
+   "id": "x1",
+   "title": "Environmental Scientists and Specialists (Occupational Outlook Handbook)",
+   "publisher": "U.S. Bureau of Labor Statistics",
+   "url": "https://www.bls.gov/ooh/life-physical-and-social-science/environmental-scientists-and-specialists.htm",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "government"
+  },
+  {
+   "id": "x2",
+   "title": "Environmental Specialist I - 37010740 (Jacksonville, FL)",
+   "publisher": "State of Florida (People First jobs)",
+   "url": "https://jobs.myflorida.com/job/JACKSONVILLE-ENVIRONMENTAL-SPECIALIST-I-37010740-FL-32256/1318180600",
+   "accessed": "2026-12-06",
+   "published": "2025-08",
+   "scope": "US",
+   "type": "employer_posting"
+  },
+  {
+   "id": "x3",
+   "title": "Environmental Science Specialist 1 (remote options, Phoenix/Tucson)",
+   "publisher": "State of Arizona (azstatejobs.gov)",
+   "url": "https://www.azstatejobs.gov/jobs/environmental-science-specialist-1-remote-options-arizona-united-states-phoenix-tucson",
+   "accessed": "2026-12-06",
+   "published": "",
+   "scope": "US",
+   "type": "employer_posting"
+  },
+  {
+   "id": "x4",
+   "title": "Average Entry-Level Environmental Compliance Specialist Salary",
+   "publisher": "Payscale",
+   "url": "https://payscale.com/research/US/Job=Environmental_Compliance_Specialist/Salary/eebe0204/Entry-Level",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "x5",
+   "title": "Permitting (tag archive, Environmental and Occupational Health job postings)",
+   "publisher": "Oregon State University blogs",
+   "url": "https://blogs.oregonstate.edu/eoh/tag/permitting/",
+   "accessed": "2026-12-06",
+   "published": "",
+   "scope": "US",
+   "type": "publication"
   }
  ]
 }

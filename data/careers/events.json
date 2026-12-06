@@ -2,7 +2,7 @@
  "schema": 1,
  "field_id": "events",
  "field_title": "Event & experiential marketing",
- "family": "Marketing & communications",
+ "family": "Hospitality, events & personal care",
  "is_new_family": false,
  "researched_at": "2026-12-06",
  "researcher_notes": "Split by who pays for the event and how success is judged, since that changes the day-to-day: experiential marketing (agency/brand-side concepts and client management for consumer activations), live event production (vendors, floor plans, load-in, calling the show), corporate meetings and conferences (registration, room blocks, contracts; the direct match for SOC 13-1121), B2B field and trade show marketing (events judged on sales pipeline), venue and live entertainment event management (working for the arena, stadium or convention center that hosts other people's events; the SOC 11-9072 match), nonprofit special events (galas and walks judged on dollars raised), and wedding/private event planning (individual clients, mostly self-employed). Merged: Events Intern, Event Coordinator and Event Planner titles are placed by employer type rather than kept as separate profiles; brand activation coordinator and experiential project manager are the same job as experiential marketing; fashion show production sits inside live event production. Kept out: sponsor-side partnership activation and sponsorship sales, which the Partnerships field already profiles (partner.activation, partner.sponsorship_sales; linked from cluster c1 instead of duplicated), hotel operations (hosp) and major gifts fundraising (fundraise). Virtual/hybrid event producer was not kept as a separate emerging profile because the searches found no clear current demand signal. Pay: BLS 13-1121 ($59,440, May 2024; +5% 2024-2034) anchors most planner profiles; 11-2011/11-2021 (6% projection) anchors field marketing; title ranges come from Payscale, Salary.com, ZipRecruiter and Zippia pages returned by search. Venue event management pay has only the broader BLS 11-9072 median ($77,180) and is marked estimated; experiential and wedding pay are also estimated because only proxy or salaried-only figures were found.",
@@ -11,6 +11,14 @@
    "id": "events.experiential_marketing",
    "name": "Experiential marketing and brand activations",
    "parent_field": "events",
+   "function": "mkt.experiential",
+   "industry_ids": [
+    "consumer_goods",
+    "hospitality",
+    "fashion_beauty",
+    "media_ent",
+    "tech"
+   ],
    "subcategory": "Consumer brand experiences (pop-ups, tours, festival activations)",
    "status": "established",
    "summary": "You help a brand turn an idea into something people walk into and remember, like a pop-up shop, a sampling truck tour or a booth at Coachella, and then prove it was worth the money.",
@@ -401,6 +409,13 @@
    "id": "events.event_production",
    "name": "Live event production",
    "parent_field": "events",
+   "function": "hosp.events",
+   "industry_ids": [
+    "media_ent",
+    "hospitality",
+    "fashion_beauty",
+    "sports"
+   ],
    "subcategory": "Production, logistics and on-site operations",
    "status": "established",
    "summary": "You are the person who makes the event physically happen: the vendors, the stage, the lights, the load-in schedule and the minute-by-minute run of show.",
@@ -780,6 +795,12 @@
    "id": "events.corporate_meetings",
    "name": "Corporate meetings and conference planning",
    "parent_field": "events",
+   "function": "hosp.events",
+   "industry_ids": [
+    "hospitality",
+    "nonprofit",
+    "education"
+   ],
    "subcategory": "Conferences, sales kickoffs, incentive trips and association meetings",
    "status": "established",
    "summary": "You plan the big work gatherings, like a 2,000-person conference or a company sales kickoff, and get every hotel room, session room, meal and registration exactly right.",
@@ -1164,6 +1185,12 @@
    "id": "events.field_marketing",
    "name": "B2B field and trade show marketing",
    "parent_field": "events",
+   "function": "mkt.experiential",
+   "industry_ids": [
+    "tech",
+    "healthcare",
+    "manufacturing"
+   ],
    "subcategory": "Events that generate sales pipeline at tech and B2B companies",
    "status": "established",
    "summary": "You run the trade show booths, customer dinners and city roadshows a software or B2B company uses to meet buyers, and you are judged on how many sales meetings and deals they create.",
@@ -1545,6 +1572,13 @@
    "id": "events.venue_events",
    "name": "Venue and live entertainment event management",
    "parent_field": "events",
+   "function": "hosp.events",
+   "industry_ids": [
+    "hospitality",
+    "sports",
+    "culture",
+    "education"
+   ],
    "subcategory": "Arenas, stadiums, theaters and convention centers hosting other people's events",
    "status": "established",
    "summary": "You work for the building, like an arena or convention center, and make sure every concert, game or show that rents it gets what it needs and runs safely for thousands of fans.",
@@ -1900,6 +1934,13 @@
    "id": "events.nonprofit_events",
    "name": "Nonprofit special events and fundraising events",
    "parent_field": "events",
+   "function": "hosp.events",
+   "industry_ids": [
+    "nonprofit",
+    "healthcare",
+    "culture",
+    "education"
+   ],
    "subcategory": "Galas, charity walks and runs, benefit auctions",
    "status": "established",
    "summary": "You plan events whose whole point is raising money for a cause, like a charity gala or a 5K walk, and your success is counted in dollars raised.",
@@ -2262,6 +2303,10 @@
    "id": "events.social_weddings",
    "name": "Wedding and private event planning",
    "parent_field": "events",
+   "function": "hosp.events",
+   "industry_ids": [
+    "hospitality"
+   ],
    "subcategory": "Weddings, milestone parties and private celebrations",
    "status": "established",
    "summary": "You plan weddings and big private parties for families and couples, often running your own business, and you are the calm person in charge on the day.",

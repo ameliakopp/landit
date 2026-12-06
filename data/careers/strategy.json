@@ -2,7 +2,7 @@
  "schema": 1,
  "field_id": "strategy",
  "field_title": "Business strategy",
- "family": "Business, strategy & consulting",
+ "family": "Strategy, consulting & operations",
  "is_new_family": false,
  "researched_at": "2026-12-06",
  "researcher_notes": "Split by the kind of work rather than by title. Seven profiles: corporate strategy / long-range planning (the company-level team near the CEO; 'Corporate Strategy Intern' and 'Business Strategy Intern' land here or in S&O depending on where the team sits), corporate development (in-house M&A and investments; split from strategy because the day-to-day is valuation and diligence), strategy & operations embedded in a business unit or go-to-market org (the field's 'Strategy & Operations Intern'; it is the same family of work as ops.bizops, kept here because it is the main entry route for this field and is cross-linked), strategic finance (forward-looking FP&A at tech and startups; covers the app's 13-2031 budget-analyst mapping, which BLS describes as a mostly public-sector occupation), pricing and monetization (distinct skills: elasticity, price tests, revenue growth management), competitive and market intelligence (outside-in research, battlecards, win/loss; holds the field's market-sizing and competitive-analysis skills), and chief of staff / founder's associate (marked emerging because entry-level founder's-associate postings at startups are now common, although no dataset measuring the trend was found). Not split out: business intelligence analysts (app SOC 15-2051.01) are covered by data.business_intelligence; strategy consulting is consult.strategy; classic FP&A is finance.corporate_finance. Pay: BLS medians are for broader SOCs (13-1111 management analysts, 13-2051 financial analysts, 13-1161 market research analysts) and are labeled as such; specialty ranges come from 2026 Payscale, Salary.com, Glassdoor and ZipRecruiter pages and one Google posting returned by search. Several figures came from search-result summaries, so the most likely returned page is cited. Chief of staff pay is only a broad Salary.com benchmark and is marked estimated. Search budget: 14 searches used.",
@@ -11,6 +11,14 @@
    "id": "strategy.corporate_strategy",
    "name": "Corporate strategy and long-range planning",
    "parent_field": "strategy",
+   "function": "biz.strategy",
+   "industry_ids": [
+    "consumer_goods",
+    "media_ent",
+    "retail",
+    "tech",
+    "healthcare"
+   ],
    "subcategory": "Company-level strategy team (in-house)",
    "status": "established",
    "summary": "You work on a small team near the CEO that decides where the whole company should go in the next three to five years: which markets to enter, which businesses get more money, and which to shrink.",
@@ -80,7 +88,6 @@
     "strategy.strategy_ops",
     "strategy.market_intelligence",
     "consult.strategy",
-    "ops.bizops",
     "finance.corporate_finance"
    ],
    "education": {
@@ -399,6 +406,14 @@
    "id": "strategy.corp_dev",
    "name": "Corporate development (M&A and strategic investments)",
    "parent_field": "strategy",
+   "function": "biz.strategy",
+   "industry_ids": [
+    "tech",
+    "consumer_goods",
+    "healthcare",
+    "media_ent",
+    "finance"
+   ],
    "subcategory": "In-house deals team",
    "status": "established",
    "summary": "You help a company buy other companies, invest in startups and form big partnerships: you find targets, build the valuation model and help negotiate and close the deal.",
@@ -778,8 +793,22 @@
   },
   {
    "id": "strategy.strategy_ops",
-   "name": "Strategy & operations (business-unit and go-to-market)",
+   "name": "Business operations / strategy & operations (BizOps)",
    "parent_field": "strategy",
+   "function": "biz.ops",
+   "industry_ids": [
+    "tech",
+    "retail",
+    "finance",
+    "consumer_goods",
+    "transport"
+   ],
+   "also_areas": [
+    "ops"
+   ],
+   "merged_from": [
+    "ops.bizops"
+   ],
    "subcategory": "Strategy embedded in a product, sales or regional team",
    "status": "established",
    "summary": "You are the planner for one part of a tech or consumer company, like the sales org or one product line: you set its goals, figure out why numbers are off, and push projects through until they are done.",
@@ -798,7 +827,16 @@
      "GTM Strategy & Operations Analyst",
      "Business Strategy & Planning Analyst",
      "Strategy & Planning Associate",
-     "Sales Strategy Analyst"
+     "Sales Strategy Analyst",
+     "Business Operations Analyst",
+     "Business Operations Intern",
+     "Operations Intern",
+     "Business Operations Associate",
+     "BizOps Manager",
+     "Strategy & Planning Analyst",
+     "Bizops & Strategy Associate",
+     "Marketplace Operations Analyst",
+     "Chief of Staff (later step)"
     ]
    },
    "industries": [
@@ -806,7 +844,11 @@
     "Consumer apps and marketplaces",
     "Fintech",
     "Consumer goods",
-    "Startups"
+    "Startups",
+    "Tech / SaaS",
+    "Marketplaces and delivery apps",
+    "Consumer tech",
+    "Health tech"
    ],
    "employers": [
     "Google",
@@ -814,7 +856,10 @@
     "Grammarly",
     "Uber",
     "Airbnb",
-    "LinkedIn"
+    "LinkedIn",
+    "DoorDash",
+    "Stripe",
+    "Block"
    ],
    "seniority": [
     {
@@ -845,11 +890,9 @@
    ],
    "progression": "S&O Intern -> Analyst -> Associate -> S&O Manager/Lead -> Director of S&O or Chief of Staff to a business-unit leader -> General manager",
    "related": [
-    "ops.bizops",
-    "ops.revops",
+    "sales.sales_operations",
     "strategy.corporate_strategy",
     "strategy.chief_of_staff",
-    "sales.sales_operations",
     "pm.product_ops"
    ],
    "education": {
@@ -1172,6 +1215,11 @@
    "id": "strategy.strategic_finance",
    "name": "Strategic finance and planning",
    "parent_field": "strategy",
+   "function": "fin.corporate",
+   "industry_ids": [
+    "tech",
+    "finance"
+   ],
    "subcategory": "Finance team that plans growth at tech companies and startups",
    "status": "established",
    "summary": "You build the money plan for a growing company: how fast it can hire, how long its cash lasts, and whether each part of the business makes money, and you use it to help leaders choose what to fund.",
@@ -1234,8 +1282,7 @@
     "finance.corporate_finance",
     "strategy.corp_dev",
     "strategy.strategy_ops",
-    "strategy.pricing",
-    "ops.bizops"
+    "strategy.pricing"
    ],
    "education": {
     "typical": "Bachelor's in finance, accounting or economics; many hires come from investment banking, consulting or FP&A",
@@ -1558,6 +1605,14 @@
    "id": "strategy.pricing",
    "name": "Pricing and monetization strategy",
    "parent_field": "strategy",
+   "function": "biz.pricing",
+   "industry_ids": [
+    "consumer_goods",
+    "tech",
+    "retail",
+    "hospitality",
+    "manufacturing"
+   ],
    "subcategory": "Price, discount and packaging decisions",
    "status": "established",
    "summary": "You decide what a company charges: you study how customers react to prices, test changes like a new subscription tier or discount, and predict how much revenue each choice brings in.",
@@ -1928,6 +1983,13 @@
    "id": "strategy.market_intelligence",
    "name": "Competitive and market intelligence",
    "parent_field": "strategy",
+   "function": "biz.strategy",
+   "industry_ids": [
+    "tech",
+    "life_sciences",
+    "manufacturing",
+    "finance"
+   ],
    "subcategory": "Outside-in research on competitors and markets",
    "status": "established",
    "summary": "You are the company's expert on its rivals and its market: you track what competitors launch, charge and say, size markets, and turn it into briefings and 'how to beat them' guides for sales and leaders.",
@@ -2293,6 +2355,11 @@
    "id": "strategy.chief_of_staff",
    "name": "Chief of staff / founder's associate",
    "parent_field": "strategy",
+   "function": "biz.strategy",
+   "industry_ids": [
+    "tech",
+    "finance"
+   ],
    "subcategory": "Right hand to a founder or executive",
    "status": "emerging",
    "summary": "You work directly for a founder or executive and take whatever is most important off their plate: running meetings and planning, fixing broken processes, and launching projects nobody else owns.",
@@ -2352,7 +2419,6 @@
    "related": [
     "strategy.strategy_ops",
     "ops.startup_generalist",
-    "ops.bizops",
     "strategy.corporate_strategy",
     "program.program_coordination"
    ],
@@ -2666,7 +2732,6 @@
     "strategy.corporate_strategy",
     "strategy.strategy_ops",
     "strategy.chief_of_staff",
-    "ops.bizops",
     "consult.strategy"
    ],
    "common": "All three help leaders decide what to do and use Excel models, slides and memos; students see 'strategy' in all their titles and assume they are the same job.",

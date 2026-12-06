@@ -2,7 +2,7 @@
  "schema": 1,
  "field_id": "sales",
  "field_title": "Sales & business development",
- "family": "Sales & business development",
+ "family": "Sales & partnerships",
  "is_new_family": false,
  "researched_at": "2026-12-06",
  "researcher_notes": "Split by what you do with the customer and where you sit: three seats on a B2B tech new-business team (SDR books meetings, AE closes, sales engineer wins the technical evaluation), two post-sale roles students confuse (account management owns renewals and upsell money; customer success owns adoption and churn, following HubSpot/Gainsight/TechTarget descriptions), one behind-the-scenes role (sales and revenue operations), and two industry-specific entry doors that match the app's sports and consumer tags (team ticket inside sales; consumer-goods territory/field sales). Merged: SDR/BDR/MDR into one profile; Account Executive levels (SMB to enterprise) into one; sales engineer, solutions engineer and solutions consultant into one; sales ops and RevOps into one. Kept out: sponsorship sales, channel/alliances and strategic BD (already in the partner field), advertising sales, and medical/pharma sales (outside this field's industries). Pay uses BLS OOH May 2024 for 41-9031 sales engineers, 41-4011/41-4012 wholesale and manufacturing reps, 41-3091 services sales reps and 11-2022 sales managers, plus 2025-2026 RepVue, Bridge Group, Founderpath, Payscale, Salary.com, Zippia, Indeed, Built In, ZipRecruiter and TeamWork Online postings. Search budget left senior pay for most profiles and projections for SDR, AM, CS, ops and ticket sales unsourced.",
@@ -11,6 +11,12 @@
    "id": "sales.sales_development",
    "name": "Sales development (SDR / BDR)",
    "parent_field": "sales",
+   "function": "sales.new_business",
+   "industry_ids": [
+    "tech",
+    "finance",
+    "sports"
+   ],
    "subcategory": "Top-of-funnel B2B prospecting",
    "status": "established",
    "summary": "You contact companies that have never heard from you (calls, emails, LinkedIn), find out whether they have a problem your product solves, and book a meeting for a closer.",
@@ -385,6 +391,14 @@
    "id": "sales.account_executive",
    "name": "Account executive (closing new business)",
    "parent_field": "sales",
+   "function": "sales.new_business",
+   "industry_ids": [
+    "tech",
+    "media_ent",
+    "sports",
+    "finance",
+    "construction"
+   ],
    "subcategory": "B2B new-business sales",
    "status": "established",
    "summary": "You run the sales process from first real meeting to signed contract: figure out what a company needs, show them the product, work out price and terms, and close the deal.",
@@ -778,6 +792,14 @@
    "id": "sales.account_management",
    "name": "Account management (renewals and expansion)",
    "parent_field": "sales",
+   "function": "sales.accounts",
+   "industry_ids": [
+    "tech",
+    "advertising",
+    "media_ent",
+    "consumer_goods",
+    "retail"
+   ],
    "subcategory": "Existing-customer commercial sales",
    "status": "established",
    "summary": "You own a set of companies that already buy from you, keep them renewing, and grow what they spend by selling them more seats, products or upgrades.",
@@ -1138,6 +1160,13 @@
    "id": "sales.customer_success",
    "name": "Customer success",
    "parent_field": "sales",
+   "function": "sales.accounts",
+   "industry_ids": [
+    "tech",
+    "sports",
+    "education",
+    "finance"
+   ],
    "subcategory": "Post-sale adoption and retention",
    "status": "established",
    "summary": "After a company buys your software, you make sure they actually set it up, use it and get results, so they don't cancel.",
@@ -1510,6 +1539,13 @@
    "id": "sales.sales_engineering",
    "name": "Sales engineering (solutions engineering / pre-sales)",
    "parent_field": "sales",
+   "function": "sales.solutions",
+   "industry_ids": [
+    "tech",
+    "construction",
+    "media_ent",
+    "sports"
+   ],
    "subcategory": "Technical pre-sales",
    "status": "established",
    "summary": "You are the technical expert on the sales team: you figure out how the product fits a customer's systems, build custom demos, and answer the hard technical questions so the deal can close.",
@@ -1886,8 +1922,22 @@
   },
   {
    "id": "sales.sales_operations",
-   "name": "Sales and revenue operations",
+   "name": "Sales and revenue operations (RevOps)",
    "parent_field": "sales",
+   "function": "sales.ops",
+   "industry_ids": [
+    "tech",
+    "media_ent",
+    "consumer_goods",
+    "sports",
+    "finance"
+   ],
+   "also_areas": [
+    "ops"
+   ],
+   "merged_from": [
+    "ops.revops"
+   ],
    "subcategory": "Sales systems, data and planning",
    "status": "established",
    "summary": "You run the machine behind the sales team: the CRM, the dashboards, the territories and the commission math, so sellers know who to call and leaders know what will close.",
@@ -1908,7 +1958,12 @@
      "Sales Analytics Analyst",
      "Sales Compensation Analyst",
      "Deal Desk Analyst",
-     "CRM Administrator"
+     "CRM Administrator",
+     "Sales Operations Associate",
+     "Business Operations Intern (GTM)",
+     "Go-to-Market Operations",
+     "Salesforce Administrator (ops-focused)",
+     "GTM Engineer (emerging variant)"
     ]
    },
    "industries": [
@@ -1916,14 +1971,22 @@
     "Consumer goods",
     "Sports and media",
     "Fintech",
-    "Healthcare technology"
+    "Healthcare technology",
+    "B2B SaaS",
+    "Health tech",
+    "Media and advertising sales",
+    "Any company with a sales team"
    ],
    "employers": [
     "Salesforce",
     "LinkedIn",
     "Google",
     "Workday",
-    "Adobe"
+    "Adobe",
+    "HubSpot",
+    "Snowflake",
+    "Gong",
+    "Datadog"
    ],
    "seniority": [
     {
@@ -2270,6 +2333,11 @@
    "id": "sales.field_sales_cpg",
    "name": "Field and territory sales (consumer goods)",
    "parent_field": "sales",
+   "function": "sales.field",
+   "industry_ids": [
+    "consumer_goods",
+    "fashion_beauty"
+   ],
    "subcategory": "CPG and wholesale route-to-market sales",
    "status": "established",
    "summary": "You drive a territory of stores, bars or restaurants and convince the managers to carry, stock and display your company's drinks, snacks or products.",
@@ -2631,6 +2699,13 @@
    "id": "sales.sports_ticket_sales",
    "name": "Sports and live-event ticket sales",
    "parent_field": "sales",
+   "function": "sales.consumer",
+   "industry_ids": [
+    "sports",
+    "education",
+    "hospitality",
+    "media_ent"
+   ],
    "subcategory": "Team and venue inside sales",
    "status": "established",
    "summary": "You work for a pro or minor-league team or arena, calling fans and local businesses to sell season tickets, ticket plans, group outings and suites.",

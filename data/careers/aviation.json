@@ -2,7 +2,7 @@
  "schema": 1,
  "field_id": "aviation",
  "field_title": "Aviation",
- "family": "Transportation & aviation",
+ "family": "Transportation",
  "is_new_family": false,
  "researched_at": "2026-12-06",
  "researcher_notes": "Split by who does what around a flight: flying it (airline/professional pilot), teaching flying (CFI, kept separate because the day-to-day is teaching and pay/lifestyle differ, even though it is the usual stepping stone), the cabin (flight attendant), separating traffic (air traffic control), fixing the aircraft (A&P maintenance; avionics merged in because it shares the certificate path and BLS groups them), planning/releasing flights from an ops center (dispatch, which also absorbs crew scheduling and 'airline operations intern' style ops-control roles), airline headquarters analytics (revenue management, network and ops research merged: same SQL/forecasting work and employers), and airport operations (the airfield itself). Charter, corporate and cargo pilots were merged into the pilot profile as the same core job. Pay: BLS OOH/OEWS for pilots (53-2011), flight attendants (53-2031), controllers (53-2021), mechanics (49-3011/49-2091) and airfield operations specialists (53-2022); salary databases for CFIs, dispatchers and airline analysts. No BLS projection was found for CFIs, dispatchers, airline analysts or airfield operations.",
@@ -11,6 +11,10 @@
    "id": "aviation.airline_pilot",
    "name": "Airline and professional pilot",
    "parent_field": "aviation",
+   "function": "transport.flight",
+   "industry_ids": [
+    "transport"
+   ],
    "subcategory": "Flight crew (cockpit)",
    "status": "established",
    "summary": "You fly passengers or cargo for an airline (or a charter or corporate operator), sharing the cockpit with a second pilot and moving up by seniority from first officer to captain.",
@@ -53,7 +57,7 @@
    ],
    "seniority": [
     {
-     "level": "training",
+     "level": "entry",
      "title": "Student pilot / CFI building hours",
      "years": "0-2"
     },
@@ -407,6 +411,11 @@
    "id": "aviation.flight_instructor",
    "name": "Flight instructor (CFI)",
    "parent_field": "aviation",
+   "function": "transport.flight",
+   "industry_ids": [
+    "transport",
+    "education"
+   ],
    "subcategory": "Flight training",
    "status": "established",
    "summary": "You teach people to fly small planes, sitting next to them in the cockpit and on the ground, usually while building the flight hours you need for an airline job.",
@@ -747,6 +756,10 @@
    "id": "aviation.flight_attendant",
    "name": "Flight attendant",
    "parent_field": "aviation",
+   "function": "transport.flight",
+   "industry_ids": [
+    "transport"
+   ],
    "subcategory": "Flight crew (cabin)",
    "status": "established",
    "summary": "You work in the airplane cabin keeping passengers safe and looked after, from the safety demo to handling a medical emergency or an evacuation, while traveling on a trip-based schedule.",
@@ -1112,6 +1125,12 @@
    "id": "aviation.air_traffic_control",
    "name": "Air traffic controller",
    "parent_field": "aviation",
+   "function": "transport.ops",
+   "industry_ids": [
+    "transport",
+    "government",
+    "defense"
+   ],
    "subcategory": "Air traffic management",
    "status": "established",
    "summary": "From a tower or a dark radar room, you tell pilots where to fly, at what altitude and when to take off and land, so dozens of airplanes stay safely apart.",
@@ -1467,6 +1486,13 @@
    "id": "aviation.aircraft_maintenance",
    "name": "Aircraft maintenance technician (A&P)",
    "parent_field": "aviation",
+   "function": "trades.vehicles",
+   "industry_ids": [
+    "transport",
+    "mobility",
+    "manufacturing",
+    "defense"
+   ],
    "subcategory": "Maintenance and avionics",
    "status": "established",
    "summary": "You inspect, troubleshoot and repair airplanes (engines, landing gear, hydraulics, wiring and avionics) and sign off that each one is safe to fly.",
@@ -1828,6 +1854,10 @@
    "id": "aviation.flight_dispatch",
    "name": "Flight dispatch and operations control",
    "parent_field": "aviation",
+   "function": "transport.ops",
+   "industry_ids": [
+    "transport"
+   ],
    "subcategory": "Airline operations control",
    "status": "established",
    "summary": "From the airline's operations center you plan each flight's route, fuel and weather plan and share legal responsibility with the captain for it, then watch it all the way to landing.",
@@ -2167,6 +2197,12 @@
    "id": "aviation.airline_planning_analytics",
    "name": "Airline network, revenue and operations analytics",
    "parent_field": "aviation",
+   "function": "biz.pricing",
+   "industry_ids": [
+    "transport",
+    "tech",
+    "consulting"
+   ],
    "subcategory": "Airline corporate / commercial",
    "status": "established",
    "summary": "At an airline's headquarters, you use data to decide where planes fly, how many seats to sell at each price, and how to run the schedule, without ever touching an airplane.",
@@ -2525,6 +2561,12 @@
    "id": "aviation.airport_operations",
    "name": "Airport operations",
    "parent_field": "aviation",
+   "function": "transport.ops",
+   "industry_ids": [
+    "transport",
+    "government",
+    "defense"
+   ],
    "subcategory": "Airport management",
    "status": "established",
    "summary": "You keep an airport running safely day to day: inspecting runways, handling snow, wildlife and emergencies on the airfield, and coordinating airlines, tenants and security.",

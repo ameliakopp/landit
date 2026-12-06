@@ -2,15 +2,22 @@
  "schema": 1,
  "field_id": "labsci",
  "field_title": "Lab science & biotech",
- "family": "Healthcare & public health",
+ "family": "Science & research",
  "is_new_family": false,
  "researched_at": "2026-12-06",
- "researcher_notes": "Split by where the lab work sits and what it produces: academic discovery (PI-driven, paper output), industry R&D (assays deciding drug candidates), bioprocess development (designing and scaling the manufacturing recipe), GMP biomanufacturing (executing that recipe on shifts), QC testing (proving batches meet spec), clinical lab science (patient testing under CLIA with ASCP certification) and computational biology (same research questions, but with code). Academic and industry bench roles were kept separate because pay, pace, ladder and stakeholders differ even though both use the 'Research Associate' title. QC microbiology and QC chemistry were merged into one QC profile (same release-testing job, different methods); upstream and downstream process development were merged; QA (document review, no bench work) was left out as it is closer to compliance. Lab automation / self-driving-lab RA roles were folded into biotech_rd as an emerging trend because evidence came from only a few company postings. Pay for clinical lab science relies on the combined BLS SOC 29-2010 median; level-specific ranges were not found. The biological technicians projection uses the current OOH edition (2025-2035), which is newer than the 2024-2034 figures used for other SOCs.",
+ "researcher_notes": "Split by where the lab work sits and what it produces: academic discovery (PI-driven, paper output), industry R&D (assays deciding drug candidates), bioprocess development (designing and scaling the manufacturing recipe), GMP biomanufacturing (executing that recipe on shifts), QC testing (proving batches meet spec), clinical lab science (patient testing under CLIA with ASCP certification) and computational biology (same research questions, but with code). Academic and industry bench roles were kept separate because pay, pace, ladder and stakeholders differ even though both use the 'Research Associate' title. QC microbiology and QC chemistry were merged into one QC profile (same release-testing job, different methods); upstream and downstream process development were merged; QA (document review, no bench work) was left out as it is closer to compliance. Lab automation / self-driving-lab RA roles were folded into biotech_rd as an emerging trend because evidence came from only a few company postings. Pay for clinical lab science relies on the combined BLS SOC 29-2010 median; level-specific ranges were not found. The biological technicians projection uses the current OOH edition (2025-2035), which is newer than the 2024-2034 figures used for other SOCs. | 2026-12 supplement: added labsci.chemist, labsci.forensic_science. Supplement adds two profiles. labsci.chemist covers analytical, formulation and environmental-lab chemists outside drug manufacturing (SOC 19-2031 Chemists): chemicals, plastics, coatings, fuels, electronic materials and environmental/contract testing labs. FDA-regulated batch-release testing of drugs and biologics stays in labsci.quality_control, and drug-discovery assay work stays in labsci.biotech_rd. Industrial analytical and formulation chemists were kept as one profile because entry titles, instruments and employers overlap heavily and new grads move between them. labsci.forensic_science covers crime-lab scientists (DNA, seized drugs, toxicology, trace, latent prints; SOC 19-4092 Forensic science technicians). Crime scene investigators share that SOC but do field scene work and are not the focus here; digital forensics stays in cyber.incident_response. Pay comes from BLS OOH and O*NET (BLS 2025 wages), Payscale and Salary.com entry figures, and 2025 crime-lab postings. A 12-search budget shared across three supplement files meant no mid-level ranges were sourced for either profile.",
  "specializations": [
   {
    "id": "labsci.academic_research",
    "name": "Academic research lab technician",
    "parent_field": "labsci",
+   "function": "sci.life",
+   "industry_ids": [
+    "life_sciences",
+    "education",
+    "research",
+    "government"
+   ],
    "subcategory": "University and institute basic research",
    "status": "established",
    "summary": "You run the experiments in a professor's lab at a university or research institute (PCR, cell culture, mice, microscopy) so the lab can answer a science question and publish it.",
@@ -396,6 +403,13 @@
    "id": "labsci.biotech_rd",
    "name": "Biotech and pharma R&D (Research Associate)",
    "parent_field": "labsci",
+   "function": "sci.life",
+   "industry_ids": [
+    "life_sciences",
+    "healthcare",
+    "research",
+    "tech"
+   ],
    "subcategory": "Industry drug discovery and assay development",
    "status": "established",
    "summary": "You run experiments at a biotech or drug company to test which drug candidates work, building and running the assays that decide which molecules move forward.",
@@ -787,6 +801,11 @@
    "id": "labsci.process_dev",
    "name": "Bioprocess development",
    "parent_field": "labsci",
+   "function": "sci.life",
+   "industry_ids": [
+    "life_sciences",
+    "manufacturing"
+   ],
    "subcategory": "Scaling up how biologic drugs are made",
    "status": "established",
    "summary": "You figure out the recipe for making a biologic drug (how to grow the cells and purify the protein) and make it work reliably at bigger and bigger scale.",
@@ -1151,6 +1170,11 @@
    "id": "labsci.biomanufacturing",
    "name": "Biomanufacturing (GMP production)",
    "parent_field": "labsci",
+   "function": "sci.quality",
+   "industry_ids": [
+    "life_sciences",
+    "manufacturing"
+   ],
    "subcategory": "Making biologic drugs in a cleanroom plant",
    "status": "established",
    "summary": "You make the actual medicine in a cleanroom factory, following a step-by-step batch record to grow cells, run purification and fill product, on shifts with a crew.",
@@ -1366,7 +1390,7 @@
     "primary": [
      "tangible",
      "security",
-     "helping"
+     "social_impact"
     ],
     "secondary": [
      "mastery"
@@ -1518,6 +1542,11 @@
    "id": "labsci.quality_control",
    "name": "Quality control lab (pharma and biotech)",
    "parent_field": "labsci",
+   "function": "sci.quality",
+   "industry_ids": [
+    "life_sciences",
+    "healthcare"
+   ],
    "subcategory": "Testing drugs before they are released",
    "status": "established",
    "summary": "You test samples of medicine and raw materials with set methods (HPLC, ELISA, microbiology) to prove each batch is pure, potent and safe before it can ship.",
@@ -1869,6 +1898,12 @@
    "id": "labsci.clinical_lab",
    "name": "Clinical laboratory science",
    "parent_field": "labsci",
+   "function": "health.lab",
+   "industry_ids": [
+    "life_sciences",
+    "healthcare",
+    "finance"
+   ],
    "subcategory": "Hospital and reference lab patient testing",
    "status": "established",
    "summary": "You run the blood, urine and tissue tests doctors order for patients in a hospital or reference lab, and your results guide diagnosis and treatment, often within the hour.",
@@ -2250,6 +2285,13 @@
    "id": "labsci.computational_biology",
    "name": "Bioinformatics and computational biology",
    "parent_field": "labsci",
+   "function": "sci.life",
+   "industry_ids": [
+    "life_sciences",
+    "healthcare",
+    "education",
+    "research"
+   ],
    "subcategory": "Analyzing biological data with code",
    "status": "established",
    "summary": "You write code to analyze the huge datasets labs generate, like DNA sequencing, so scientists can see which genes or mutations matter.",
@@ -2602,6 +2644,854 @@
     }
    ],
    "researched_at": "2026-12-06"
+  },
+  {
+   "id": "labsci.chemist",
+   "name": "Chemist (industrial, materials and environmental labs)",
+   "parent_field": "labsci",
+   "function": "sci.chemistry",
+   "industry_ids": [
+    "life_sciences",
+    "manufacturing",
+    "environment",
+    "energy",
+    "consumer_goods"
+   ],
+   "subcategory": "Analytical and product chemistry outside drug QC",
+   "status": "established",
+   "summary": "You use instruments like GC-MS and HPLC to find out exactly what is in a sample, or you mix and test new formulas, for companies that make chemicals, plastics and paints or for labs that test water and soil for pollution.",
+   "titles": {
+    "entry": [
+     "Chemist I",
+     "Analytical Chemist I",
+     "Associate Chemist",
+     "Laboratory Chemist"
+    ],
+    "common": [
+     "Analytical Chemist",
+     "Chemist",
+     "R&D Chemist",
+     "Formulation Chemist"
+    ],
+    "alternative": [
+     "Environmental Chemist (testing lab)",
+     "GC-MS Analyst",
+     "Metals Analyst (ICP-MS)",
+     "Polymer Chemist",
+     "Materials Chemist",
+     "Product Development Chemist",
+     "Technical Service Chemist"
+    ]
+   },
+   "industries": [
+    "Chemical manufacturing",
+    "Plastics, coatings and adhesives",
+    "Environmental testing laboratories",
+    "Contract testing and research labs",
+    "Oil and gas refining",
+    "Consumer products",
+    "Semiconductors and electronic materials",
+    "Government laboratories"
+   ],
+   "employers": [
+    "Dow",
+    "BASF",
+    "3M",
+    "Sherwin-Williams",
+    "PPG",
+    "ExxonMobil",
+    "Eurofins",
+    "Pace Analytical",
+    "SGS",
+    "U.S. EPA laboratories"
+   ],
+   "seniority": [
+    {
+     "level": "entry",
+     "title": "Chemist I / Analytical Chemist I",
+     "years": "0-2"
+    },
+    {
+     "level": "mid",
+     "title": "Chemist II / Senior Chemist",
+     "years": "2-7"
+    },
+    {
+     "level": "senior",
+     "title": "Principal or Staff Chemist / Lab Manager",
+     "years": "7+"
+    }
+   ],
+   "progression": "Chemist I -> Chemist II -> Senior Chemist -> Principal or Staff Chemist (technical track) or Lab Supervisor -> Lab or R&D Manager; common moves into technical service, product management, EHS or a PhD",
+   "related": [
+    "labsci.quality_control",
+    "labsci.biotech_rd",
+    "labsci.forensic_science",
+    "agri.food_product_dev",
+    "geo.environmental_science",
+    "manufact.quality"
+   ],
+   "education": {
+    "typical": "Bachelor's in chemistry or a related physical science (BLS); a master's or PhD for research-scientist and principal roles",
+    "certifications": [],
+    "pathways": [
+     "Undergraduate research using instruments (GC, HPLC, NMR)",
+     "Co-op or internship at a chemical or materials company",
+     "Analyst job at an environmental or contract testing lab",
+     "Chemical technician job while finishing a degree"
+    ]
+   },
+   "new_grad_access": "high",
+   "work": {
+    "description": "Chemists in this profile work on things that are not drugs: plastics, paints, adhesives, fuels, cleaning products, electronic materials, and the water, soil and air samples that environmental labs test. Analytical chemists figure out what is in a sample and how much, running GC-MS, HPLC, ICP-MS and FTIR, and often adapt or develop the test method itself when the standard one is not sensitive or selective enough. Formulation and R&D chemists mix new versions of a product, such as a coating that cures faster or an adhesive that holds at higher heat, and test them against a performance spec. In environmental contract labs the work follows EPA methods under accreditation and is judged on turnaround time; in industry it is tied to a product launch, a plant problem or a customer complaint. The output is a data report or a new formula that someone uses to make a decision.",
+    "responsibilities": [
+     "Run and interpret analyses on chromatography, mass spectrometry and spectroscopy instruments",
+     "Adapt, develop and validate test methods for new sample types or lower detection limits",
+     "Formulate and test new product versions against performance specifications",
+     "Troubleshoot off-spec plant batches and customer complaints",
+     "Write lab reports, methods and certificates of analysis",
+     "Calibrate and maintain instruments and follow lab safety and accreditation rules"
+    ],
+    "day_to_day": [
+     "Load 60 drinking-water extracts on a GC-MS and check that the calibration, blanks and spikes pass the EPA method's limits before reporting",
+     "Run FTIR on a failed adhesive joint a customer sent back to see whether the wrong resin was used",
+     "Mix six versions of a floor coating with different amounts of curing agent and test hardness and dry time",
+     "Change an HPLC gradient so two additives that overlap on the chromatogram separate cleanly",
+     "Write up results with a short recommendation for the plant engineer or the client"
+    ],
+    "weekly": [
+     "Instrument calibration and maintenance",
+     "Sample-queue or project meeting with the lab supervisor",
+     "Peer review of another chemist's data batch",
+     "Safety walk or chemical inventory check"
+    ],
+    "projects": [
+     "Develop a method to measure PFAS in soil at lower levels",
+     "Reformulate a coating to remove a regulated solvent",
+     "Validate a new ICP-MS for metals testing",
+     "Find the root cause of a color shift in a plastic resin lot"
+    ],
+    "problems_solved": [
+     "What exactly is in this sample, and how much?",
+     "Why did this batch fail when last month's passed?",
+     "Can we get the same performance with a cheaper or safer ingredient?",
+     "Does this water meet the regulatory limit?"
+    ],
+    "stakeholders": [
+     "Lab supervisor",
+     "Plant and process engineers",
+     "Product managers and technical sales",
+     "Environmental consultants and regulators (testing labs)",
+     "Customers"
+    ],
+    "collaboration": "Bench work is mostly solo, but results feed plant engineers, product teams or outside clients, and senior chemists present findings to them directly.",
+    "environment": "On-site in a lab, sometimes at a plant; weekday day shift is the norm, though high-volume contract labs may run evening or weekend shifts to hit turnaround times.",
+    "tools": [
+     "GC-MS and GC-FID",
+     "HPLC/UPLC",
+     "ICP-MS and ICP-OES",
+     "FTIR and UV-Vis spectroscopy",
+     "DSC/TGA thermal analysis",
+     "Rheometers and viscometers",
+     "LIMS (e.g., LabWare)",
+     "ChemDraw",
+     "Excel and JMP"
+    ],
+    "kpis": [
+     "Sample turnaround time",
+     "Data passing QC acceptance criteria and audits",
+     "Detection limits achieved",
+     "Formulations meeting spec by launch date",
+     "Customer complaint resolution time"
+    ],
+    "strategic_vs_exec": "Mostly hands-on execution early; senior chemists decide which methods or formulations to pursue and how to solve a plant's or customer's problem.",
+    "entry_vs_senior": "Entry chemists prep samples, run instruments and report data from a queue. Seniors develop and validate methods, lead formulation projects, review others' data and train new analysts."
+   },
+   "skills": [
+    {
+     "id": "lab_techniques",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Sample prep, extractions, titrations and running chromatography and spectroscopy instruments"
+    },
+    {
+     "id": "analytical_method_development",
+     "importance": 3,
+     "essential": false,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Tune or validate a method so it separates and measures the compounds that matter in a new sample type"
+    },
+    {
+     "id": "science_domain",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Organic, analytical and physical chemistry to interpret spectra and predict how a formula behaves"
+    },
+    {
+     "id": "attention_to_detail",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Dilutions, calibration curves and sample IDs must be exact"
+    },
+    {
+     "id": "quality_control",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Blanks, spikes and control samples must pass before any result is reported"
+    },
+    {
+     "id": "root_cause",
+     "importance": 2,
+     "essential": false,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Trace a failed batch or customer complaint to its chemical cause"
+    },
+    {
+     "id": "data_analysis",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Integrate peaks, build calibration curves and trend results"
+    },
+    {
+     "id": "experimentation",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Design formulation trials that change one ingredient or condition at a time"
+    },
+    {
+     "id": "writing",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Lab reports, written methods and certificates of analysis"
+    },
+    {
+     "id": "safety_procedures",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Handle solvents, acids and compressed gases safely"
+    },
+    {
+     "id": "compliance",
+     "importance": 1,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "EPA methods and lab accreditation rules in testing labs"
+    }
+   ],
+   "differentiating_skills": [
+    "analytical_method_development",
+    "experimentation",
+    "science_domain"
+   ],
+   "motivations": {
+    "primary": [
+     "problem_solving",
+     "mastery"
+    ],
+    "secondary": [
+     "tangible",
+     "curiosity",
+     "security"
+    ],
+    "why_rewarding": "You get a definite answer from an instrument you know how to run, and sometimes the formula you invented ends up in a real product.",
+    "drawn_to": "Chemistry majors who liked instrumental analysis or organic lab and want a bachelor's-level science job outside medicine.",
+    "not_for": "People who want people-facing work, dislike repetitive sample queues, or want to work with cells and medicine (see the biotech roles)."
+   },
+   "dims": {
+    "collab": -1,
+    "structure": -1,
+    "mode": 2,
+    "level": 1,
+    "pace": 0,
+    "variability": 0,
+    "audience": -1,
+    "autonomy": 0,
+    "breadth": -1,
+    "horizon": 0,
+    "stability": -1,
+    "competition": -1,
+    "schedule": -1,
+    "location": -2,
+    "physical": 1
+   },
+   "experience": {
+    "stressors": [
+     "Turnaround deadlines in contract labs",
+     "A plant or customer waiting on your answer",
+     "Instruments breaking down mid-queue"
+    ],
+    "frustrations": [
+     "Repetitive sample queues at entry level",
+     "Instrument downtime",
+     "A ceiling in R&D without a graduate degree"
+    ],
+    "burnout_risk": "medium",
+    "hours": "40-45; contract labs may add evening or weekend shifts in busy periods",
+    "work_life": "Mostly predictable day-shift lab hours.",
+    "loves": [
+     "Clear, measurable answers",
+     "Hands-on instrument work",
+     "Seeing a formula you made in a real product"
+    ],
+    "dislikes": [
+     "Solvents and PPE all day",
+     "Long runs of the same test",
+     "Paperwork for audits and accreditation"
+    ]
+   },
+   "pay": {
+    "region": "US",
+    "currency": "USD",
+    "entry": {
+     "low": 48209,
+     "high": 57089
+    },
+    "mid": {
+     "low": null,
+     "high": null
+    },
+    "senior": {
+     "low": null,
+     "high": 160830
+    },
+    "median": 91240,
+    "median_basis": "BLS OOH May 2025 median for SOC 19-2031 Chemists ($91,240); covers all chemists, including pharma and research roles, so it is not specific to industrial or environmental lab chemists. Entry range is the two entry-level analytical chemist averages found (Payscale 2026, Salary.com April 2025).",
+    "confidence": "sourced",
+    "source_ids": [
+     "x1",
+     "x2",
+     "x3",
+     "x4",
+     "x5"
+    ],
+    "structure": "Base salary; small annual bonus at large chemical companies; hourly with overtime or shift differentials at some contract labs",
+    "variability": "low",
+    "factors": [
+     "Manufacturer vs. contract testing lab",
+     "Degree level (BS vs. MS/PhD)",
+     "Metro area",
+     "Method-development and instrument expertise"
+    ],
+    "geography": "Chemical and refining jobs cluster on the Gulf Coast, around the Great Lakes and in the Mid-Atlantic; environmental testing labs are in most metro areas.",
+    "notes": "O*NET (BLS 2025 wage data) for SOC 19-2031: 10th percentile $58,460, 25th $69,460, median $91,240, 75th $125,550, 90th $160,830; senior high is the 90th percentile used as a proxy, not a senior-specific figure. Payscale entry-level analytical chemist (research analysis skills) $48,209, base range $35k-$65k (2026). Salary.com entry-level analytical chemist average $57,089 (April 2025). Payscale early-career analytical chemist with data analysis skills $63,815, range $46k-$90k (2025). Entry salary-site figures sit below the BLS 10th percentile, which suggests many new-grad lab jobs are paid like chemical technician roles. Mid range not separately sourced."
+   },
+   "outlook": {
+    "demand": "growing",
+    "projection": {
+     "pct": 7,
+     "period": "2025-2035",
+     "basis": "BLS OOH, chemists and materials scientists combined (SOC 19-2031 and 19-2032); the 2024-2034 edition showed 5%",
+     "source_id": "x1"
+    },
+    "trends": [
+     "PFAS and other emerging-contaminant testing expanding environmental lab work",
+     "Autosamplers and lab automation raising throughput per chemist",
+     "Reformulating products to remove regulated or hazardous ingredients",
+     "Battery and semiconductor materials creating new analytical work"
+    ],
+    "emerging": [
+     "Materials informatics (machine learning to choose which formulations to test)",
+     "PFAS analysis specialists"
+    ],
+    "ai_exposure": "medium",
+    "ai_notes": "Software already integrates chromatograms and flags failing QC, and machine learning is starting to suggest formulations to try. Running and fixing methods, judging odd results and the hands-on bench work still need a chemist.",
+    "stability": "Steady: manufacturing, regulation and environmental testing all need ongoing analysis, though chemical-industry hiring follows the economy.",
+    "advancement": "Technical ladder (Senior, Principal Chemist) or management (Lab Supervisor, Lab Manager); a PhD opens research-scientist roles.",
+    "future_specializations": [
+     "PFAS and emerging-contaminant analyst",
+     "Battery materials chemist",
+     "Lab automation specialist"
+    ]
+   },
+   "confidence": 0.65,
+   "missing": [
+    "pay.mid",
+    "pay.senior.low"
+   ],
+   "claims": [
+    {
+     "text": "BLS: chemists' median annual wage was $91,240 in May 2025; materials scientists' was $117,790.",
+     "source_id": "x1",
+     "kind": "verified"
+    },
+    {
+     "text": "BLS projects employment of chemists and materials scientists to grow 7% from 2025 to 2035 (about 6,500 openings a year); the 2024-2034 edition showed 5%.",
+     "source_id": "x1",
+     "kind": "verified"
+    },
+    {
+     "text": "BLS: chemical manufacturing employs about 33% of chemists; entry usually requires a bachelor's in chemistry or a related physical science.",
+     "source_id": "x1",
+     "kind": "verified"
+    },
+    {
+     "text": "O*NET (BLS 2025 wages) for chemists: 10th percentile $58,460, 25th $69,460, median $91,240, 75th $125,550, 90th $160,830.",
+     "source_id": "x2",
+     "kind": "verified"
+    },
+    {
+     "text": "Payscale: entry-level analytical chemist with research analysis skills averages $48,209, range $35k-$65k (2026).",
+     "source_id": "x3",
+     "kind": "verified"
+    },
+    {
+     "text": "Salary.com: entry-level analytical chemist average $57,089 as of April 1, 2025.",
+     "source_id": "x4",
+     "kind": "verified"
+    },
+    {
+     "text": "Payscale: early-career analytical chemist with data analysis skills $63,815, range $46k-$90k (2025).",
+     "source_id": "x5",
+     "kind": "verified"
+    },
+    {
+     "text": "Environmental contract labs run EPA methods under accreditation and compete on turnaround; industrial chemists' work is tied to products, plant problems and customer complaints.",
+     "kind": "common_pattern"
+    },
+    {
+     "text": "Dims, motivations and experience are judgments from typical analytical and formulation chemist job descriptions.",
+     "kind": "inference"
+    }
+   ],
+   "researched_at": "2026-12-06"
+  },
+  {
+   "id": "labsci.forensic_science",
+   "name": "Forensic science (crime lab)",
+   "parent_field": "labsci",
+   "function": "sci.forensics",
+   "industry_ids": [
+    "life_sciences",
+    "government",
+    "public_safety"
+   ],
+   "subcategory": "Crime lab DNA, drug, toxicology and trace analysis",
+   "status": "established",
+   "summary": "You test evidence from crimes in a crime lab, like DNA from a weapon, pills from a traffic stop or alcohol in a driver's blood, write up what the science shows, and explain it under oath in court.",
+   "titles": {
+    "entry": [
+     "Forensic Scientist I",
+     "Forensic Scientist Trainee",
+     "DNA Analyst I",
+     "Criminalist I",
+     "Forensic Chemist I"
+    ],
+    "common": [
+     "Forensic Scientist",
+     "DNA Analyst",
+     "Criminalist",
+     "Forensic Chemist",
+     "Forensic Toxicologist"
+    ],
+    "alternative": [
+     "Forensic Science Technician (BLS title)",
+     "Forensic Biologist",
+     "Seized Drugs Chemist",
+     "Trace Evidence Examiner",
+     "Latent Print Examiner"
+    ]
+   },
+   "industries": [
+    "State and local government crime laboratories",
+    "Police and sheriff's departments",
+    "Medical examiner and coroner offices",
+    "Federal laboratories",
+    "Private forensic DNA and toxicology labs"
+   ],
+   "employers": [
+    "FBI Laboratory",
+    "Arkansas State Crime Laboratory",
+    "Missouri State Highway Patrol Crime Laboratory",
+    "City of Austin forensic science services",
+    "NMS Labs",
+    "Bode Technology",
+    "Signature Science"
+   ],
+   "seniority": [
+    {
+     "level": "entry",
+     "title": "Forensic Scientist Trainee / Forensic Scientist I",
+     "years": "0-2"
+    },
+    {
+     "level": "mid",
+     "title": "Forensic Scientist II-III (independent casework and testimony)",
+     "years": "2-7"
+    },
+    {
+     "level": "senior",
+     "title": "Technical Leader / Section Supervisor / Lab Director",
+     "years": "7+"
+    }
+   ],
+   "progression": "Trainee (supervised casework, competency tests and mock trial) -> Forensic Scientist I-II signing own cases -> Senior or III -> Technical Leader or Section Supervisor -> Lab Manager or Director",
+   "related": [
+    "labsci.clinical_lab",
+    "labsci.chemist",
+    "cyber.incident_response",
+    "firstresp.fire_prevention",
+    "firstresp.patrol_officer",
+    "legal.litigation_paralegal"
+   ],
+   "education": {
+    "typical": "Bachelor's degree (BLS) in chemistry, biology, biochemistry or forensic science with strong chemistry; DNA analysts must also complete specific biochemistry, genetics, molecular biology and statistics coursework",
+    "certifications": [
+     "American Board of Criminalistics certification (optional, mid-career)",
+     "American Board of Forensic Toxicology certification (toxicologists, later career)"
+    ],
+    "pathways": [
+     "Crime lab internship",
+     "Chemistry, biology or accredited forensic science degree",
+     "Evidence technician or lab assistant job",
+     "Private DNA or toxicology lab job"
+    ]
+   },
+   "new_grad_access": "medium",
+   "work": {
+    "description": "Crime lab forensic scientists analyze evidence that police collect and turn it into a written report that can stand up in court. Each scientist usually works in one section: DNA (extracting DNA from swabs, amplifying it and interpreting mixtures with match statistics), seized drugs (identifying powders and pills with GC-MS and FTIR), toxicology (measuring alcohol and drugs in blood or urine), trace evidence (fibers, paint, glass, gunshot residue) or latent prints. Every step follows the lab's accredited procedures and a documented chain of custody, and a second scientist technically reviews each case. When a case goes to trial, the scientist testifies as an expert witness and is cross-examined on methods and results. Unlike crime scene investigators, who collect evidence at scenes, lab scientists spend most days at the bench and the computer working through a case backlog.",
+    "responsibilities": [
+     "Analyze evidence in one discipline (DNA, drugs, toxicology, trace or prints) using accredited methods",
+     "Document chain of custody and every analytical step",
+     "Interpret results and write case reports for investigators and attorneys",
+     "Technically review coworkers' cases",
+     "Testify as an expert witness in court and depositions",
+     "Run quality control, reagent checks and proficiency tests"
+    ],
+    "day_to_day": [
+     "Cut and swab stains from a sexual-assault kit and start DNA extraction on the robot",
+     "Interpret a three-person DNA mixture in probabilistic genotyping software and calculate the match statistic",
+     "Run a bag of white powder on GC-MS and confirm whether it contains fentanyl",
+     "Measure blood alcohol in 30 DUI samples by headspace GC and check the controls",
+     "Reread your notes on a two-year-old case before Thursday's trial",
+     "Log evidence in and out of the vault so the chain of custody has no gaps"
+    ],
+    "weekly": [
+     "Case assignments and backlog review with the section supervisor",
+     "Technical and administrative review of others' reports",
+     "Instrument maintenance and QC checks",
+     "Pretrial calls with prosecutors and sometimes defense attorneys"
+    ],
+    "projects": [
+     "Validate a new DNA kit or genotyping software before it is used on casework",
+     "Clear a sexual-assault kit backlog with grant funding",
+     "Add a new class of synthetic drugs to the toxicology screen",
+     "Prepare the section for an accreditation audit"
+    ],
+    "problems_solved": [
+     "Whose DNA is on this evidence, and how strong is the match?",
+     "What drug is this, and is it a controlled substance?",
+     "Was the driver impaired by alcohol or drugs?",
+     "Could these fibers or glass fragments share a source?"
+    ],
+    "stakeholders": [
+     "Detectives and police agencies",
+     "Prosecutors",
+     "Defense attorneys",
+     "Judges and juries",
+     "Medical examiners",
+     "Quality managers and accreditation assessors"
+    ],
+    "collaboration": "Casework is solo, but every report is reviewed by a second scientist; you deal with detectives and attorneys by phone and email and face them in court.",
+    "environment": "On-site in a secure, accredited lab, mostly government; weekday day shift with court dates and occasional call-outs; some labs offer overtime to cut backlogs.",
+    "tools": [
+     "Automated DNA extraction robots and qPCR",
+     "Capillary electrophoresis genetic analyzers",
+     "Probabilistic genotyping software (e.g., STRmix)",
+     "CODIS DNA database",
+     "GC-MS, LC-MS/MS and headspace GC",
+     "FTIR and comparison microscopes",
+     "LIMS and evidence-tracking systems"
+    ],
+    "kpis": [
+     "Case turnaround time and backlog size",
+     "Technical review findings and corrective actions",
+     "Proficiency test results",
+     "Accreditation audit findings",
+     "Testimony reviews"
+    ],
+    "strategic_vs_exec": "Highly executional and procedure-bound; the judgment lies in interpreting results and explaining their limits in court. Seniors decide methods, validations and how the section attacks its backlog.",
+    "entry_vs_senior": "Trainees do supervised casework, competency tests and mock trials before signing cases (BLS says on-the-job training is usually under a year; DNA sections often take longer). Seniors handle complex cases, technical review, validations and section management."
+   },
+   "skills": [
+    {
+     "id": "forensic_evidence_analysis",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Analyze DNA, drugs, toxicology or trace evidence to accredited forensic standards"
+    },
+    {
+     "id": "lab_techniques",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Extractions, PCR, chromatography and instrument runs"
+    },
+    {
+     "id": "attention_to_detail",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Chain of custody, sample IDs and notes must survive defense scrutiny"
+    },
+    {
+     "id": "integrity",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": false,
+     "usage": "Report what the science shows no matter which side it helps"
+    },
+    {
+     "id": "expert_testimony",
+     "importance": 3,
+     "essential": true,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Explain results, statistics and limits to a jury under cross-examination"
+    },
+    {
+     "id": "quality_control",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Controls, proficiency tests and second-scientist review on every case"
+    },
+    {
+     "id": "statistics",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "DNA match statistics and measurement uncertainty"
+    },
+    {
+     "id": "writing",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Clear case reports that non-scientists can follow"
+    },
+    {
+     "id": "composure_under_pressure",
+     "importance": 2,
+     "essential": false,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Stay precise when an attorney attacks your work in court"
+    },
+    {
+     "id": "science_domain",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Molecular biology, analytical chemistry or pharmacology, depending on the section"
+    }
+   ],
+   "differentiating_skills": [
+    "forensic_evidence_analysis",
+    "expert_testimony",
+    "integrity"
+   ],
+   "motivations": {
+    "primary": [
+     "social_impact",
+     "mastery",
+     "problem_solving"
+    ],
+    "secondary": [
+     "security",
+     "data"
+    ],
+    "why_rewarding": "Your results can identify a perpetrator, clear an innocent person or give a family answers, and courts trust you as a neutral expert.",
+    "drawn_to": "Chemistry and biology majors drawn to criminal justice who also love precise lab work and can stay calm in public.",
+    "not_for": "People expecting TV-style scene work and fast action, or anyone rattled by cross-examination, graphic case details or a backlog that never ends."
+   },
+   "dims": {
+    "collab": -1,
+    "structure": -2,
+    "mode": 2,
+    "level": 1,
+    "pace": 1,
+    "variability": 0,
+    "audience": -1,
+    "autonomy": -1,
+    "breadth": -2,
+    "horizon": 0,
+    "stability": -2,
+    "competition": -1,
+    "schedule": -1,
+    "location": -2,
+    "physical": 1
+   },
+   "experience": {
+    "stressors": [
+     "Case backlogs and pressure from detectives and prosecutors",
+     "Cross-examination in court",
+     "Graphic case material (assaults, homicides)",
+     "Knowing an error could convict or free the wrong person"
+    ],
+    "frustrations": [
+     "Backlogs that do not shrink",
+     "Heavy documentation and review",
+     "Government pay scales and slow hiring",
+     "Trials that get rescheduled"
+    ],
+    "burnout_risk": "medium",
+    "hours": "40 on a weekday day shift; overtime to cut backlogs, plus court days and occasional call-outs",
+    "work_life": "Mostly predictable hours with government benefits; subpoenas can disrupt plans.",
+    "loves": [
+     "Work that matters for justice",
+     "A clear, specialist craft",
+     "Government job security"
+    ],
+    "dislikes": [
+     "Testifying nerves",
+     "Backlogs",
+     "Grim subject matter"
+    ]
+   },
+   "pay": {
+    "region": "US",
+    "currency": "USD",
+    "entry": {
+     "low": 45010,
+     "high": 65000
+    },
+    "mid": {
+     "low": null,
+     "high": null
+    },
+    "senior": {
+     "low": null,
+     "high": 117250
+    },
+    "median": 72060,
+    "median_basis": "BLS OOH May 2025 median for SOC 19-4092 Forensic science technicians ($72,060), which also includes crime scene investigators. Entry range is from crime-lab postings: Arkansas state forensic scientist range starting at $45,010 (January 2025) and a private DNA analyst posting starting at $65,000.",
+    "confidence": "sourced",
+    "source_ids": [
+     "x6",
+     "x7",
+     "x8",
+     "x9",
+     "x11"
+    ],
+    "structure": "Government salary on a step scale with pension and benefits; overtime at some labs; private labs pay salary",
+    "variability": "low",
+    "factors": [
+     "State or city pay scale",
+     "Federal vs. state vs. local vs. private lab",
+     "Discipline and certification",
+     "Metro area"
+    ],
+    "geography": "Pay follows each state's or city's scale, so it varies widely; the Arkansas state range ($45,010-$71,792, 2025) sits below the national median.",
+    "notes": "O*NET (BLS 2025 wage data): 10th percentile $48,250, 90th $117,250; senior high is the 90th percentile used as a proxy. Arkansas state forensic scientist posting: $45,010-$71,792 (January 2025). Signature Science DNA analyst posting (Charlottesville, VA): $65,000-$80,000. Indeed estimates about $65,000 average for forensic scientists. No dated mid-level range specific to crime-lab scientists was captured."
+   },
+   "outlook": {
+    "demand": "growing",
+    "projection": {
+     "pct": 13,
+     "period": "2024-2034",
+     "basis": "BLS SOC 19-4092 Forensic science technicians (includes crime scene investigators); small base of about 20,700 jobs",
+     "source_id": "x6"
+    },
+    "trends": [
+     "Probabilistic genotyping for complex DNA mixtures",
+     "New synthetic drugs forcing new drug and toxicology methods",
+     "Grant-funded pushes to clear sexual-assault kit backlogs",
+     "Forensic genetic genealogy for cold cases",
+     "Rapid DNA instruments"
+    ],
+    "emerging": [
+     "Forensic genetic genealogy",
+     "Rapid DNA"
+    ],
+    "ai_exposure": "low",
+    "ai_notes": "Software already does much DNA mixture interpretation and data processing, but courts require a named, qualified scientist to run, review and testify to each result, so the human role stays.",
+    "stability": "Very stable once hired: most jobs are in government labs, but openings are few and competitive.",
+    "advancement": "Clear ladder from trainee to technical leader and supervisor; certification and a master's help.",
+    "future_specializations": [
+     "Forensic genetic genealogist",
+     "Rapid DNA specialist",
+     "Novel synthetic drug toxicologist"
+    ]
+   },
+   "confidence": 0.65,
+   "missing": [
+    "pay.mid",
+    "pay.senior.low"
+   ],
+   "claims": [
+    {
+     "text": "BLS: forensic science technicians' median pay was $72,060 in May 2025; about 20,700 jobs in 2024, projected to grow 13% (about 2,600 jobs) from 2024 to 2034; entry needs a bachelor's degree and on-the-job training is usually under a year.",
+     "source_id": "x6",
+     "kind": "verified"
+    },
+    {
+     "text": "O*NET (BLS 2025 wages) for forensic science technicians: 10th percentile $48,250, 90th percentile $117,250.",
+     "source_id": "x7",
+     "kind": "verified"
+    },
+    {
+     "text": "An Arkansas state crime lab forensic scientist posting (January 2025) lists $45,010-$71,792 and duties including the lab's QA program and reagent handling.",
+     "source_id": "x8",
+     "kind": "verified"
+    },
+    {
+     "text": "A Signature Science forensic scientist/DNA analyst posting in Charlottesville, VA lists $65,000-$80,000.",
+     "source_id": "x9",
+     "kind": "verified"
+    },
+    {
+     "text": "City of Austin's forensic scientist job description lists the disciplines Forensic Biology/DNA, Latent Prints, Seized Drugs and Toxicology.",
+     "source_id": "x10",
+     "kind": "verified"
+    },
+    {
+     "text": "Indeed's forensic scientist job description includes giving expert testimony in court to explain lab findings and estimates average pay near $65,000.",
+     "source_id": "x11",
+     "kind": "common_pattern"
+    },
+    {
+     "text": "An older BLS handbook edition (2010 data) said about 9 in 10 forensic science technicians worked for state and local government (police departments, crime labs, morgues).",
+     "source_id": "x12",
+     "kind": "verified"
+    },
+    {
+     "text": "DNA analysts in labs that use CODIS must meet FBI Quality Assurance Standards, including coursework in biochemistry, genetics, molecular biology and statistics.",
+     "kind": "common_pattern"
+    },
+    {
+     "text": "Dims, motivations and experience are judgments from crime-lab postings and job descriptions.",
+     "kind": "inference"
+    }
+   ],
+   "researched_at": "2026-12-06"
   }
  ],
  "clusters": [
@@ -2809,6 +3699,153 @@
     {
      "id": "labsci.clinical_lab",
      "pattern": "Picks the overnight hospital shift in q2, the critical value in q3 and blood bank specialist in q4"
+    }
+   ]
+  },
+  {
+   "id": "labsci.cx1",
+   "name": "Chemistry bench jobs: products and pollution, drug release, or drug discovery",
+   "members": [
+    "labsci.chemist",
+    "labsci.quality_control",
+    "labsci.biotech_rd"
+   ],
+   "common": "All hire chemistry and biochemistry bachelor's grads into bench jobs running instruments like HPLC and report data that others act on.",
+   "differences": [
+    {
+     "id": "labsci.chemist",
+     "distinct": "Chemistry for chemicals, materials and environmental samples, with method development and formulation instead of drug release",
+     "responsibilities": "Analyze unknowns, develop methods, formulate products, troubleshoot plant and customer problems",
+     "skills": [
+      "analytical_method_development",
+      "experimentation",
+      "science_domain"
+     ],
+     "motivations": [
+      "problem_solving",
+      "tangible"
+     ],
+     "preferences": "Somewhat less rigid (structure -1), some customer and plant contact"
+    },
+    {
+     "id": "labsci.quality_control",
+     "distinct": "Runs fixed, validated tests under FDA GMP rules so drug batches can be released",
+     "responsibilities": "Release and stability testing, OOS investigations",
+     "skills": [
+      "gmp_compliance",
+      "quality_control",
+      "compliance"
+     ],
+     "motivations": [
+      "security",
+      "mastery"
+     ],
+     "preferences": "Most structured (-2), heavy regulated documentation"
+    },
+    {
+     "id": "labsci.biotech_rd",
+     "distinct": "Builds and runs biological assays to pick which drug candidates move forward",
+     "responsibilities": "Assay development and screening for project teams",
+     "skills": [
+      "experimentation",
+      "data_analysis"
+     ],
+     "motivations": [
+      "innovation",
+      "achievement"
+     ],
+     "preferences": "Faster pace, more ambiguity, works with cells and proteins"
+    }
+   ],
+   "question_ids": [
+    "labsci.qx1",
+    "labsci.qx2"
+   ],
+   "fit_patterns": [
+    {
+     "id": "labsci.chemist",
+     "pattern": "Picks the cracking plastic part in qx1 and the parts-per-billion method or the new coating formula in qx2"
+    },
+    {
+     "id": "labsci.quality_control",
+     "pattern": "Picks the drug-batch vial in qx1 and the flawless FDA inspection in qx2"
+    },
+    {
+     "id": "labsci.biotech_rd",
+     "pattern": "Picks finding which drug candidate works in qx2"
+    }
+   ]
+  },
+  {
+   "id": "labsci.cx2",
+   "name": "Evidence and specimens: crime lab, hospital lab, or digital forensics",
+   "members": [
+    "labsci.forensic_science",
+    "labsci.clinical_lab",
+    "cyber.incident_response"
+   ],
+   "common": "All examine evidence or specimens to establish facts someone else acts on, under strict procedures and documentation.",
+   "differences": [
+    {
+     "id": "labsci.forensic_science",
+     "distinct": "Physical evidence from crimes, analyzed for police and courts, with chain of custody and expert testimony",
+     "responsibilities": "Casework in one discipline, case reports, technical review, court testimony",
+     "skills": [
+      "forensic_evidence_analysis",
+      "expert_testimony",
+      "integrity"
+     ],
+     "motivations": [
+      "social_impact",
+      "mastery"
+     ],
+     "preferences": "Very structured, deep specialist, government employer, occasional court appearances"
+    },
+    {
+     "id": "labsci.clinical_lab",
+     "distinct": "Patient specimens tested for doctors, often within the hour, with no courtroom",
+     "responsibilities": "Run, verify and report patient tests around the clock",
+     "skills": [
+      "clinical_lab_testing",
+      "quality_control"
+     ],
+     "motivations": [
+      "helping",
+      "security"
+     ],
+     "preferences": "Faster pace, 24/7 shifts, hospital setting"
+    },
+    {
+     "id": "cyber.incident_response",
+     "distinct": "Digital evidence from hacked computers instead of physical or biological evidence",
+     "responsibilities": "Collect and analyze disk, memory and log evidence after a breach",
+     "skills": [
+      "digital_forensics",
+      "security_ops"
+     ],
+     "motivations": [
+      "problem_solving",
+      "achievement"
+     ],
+     "preferences": "Desk-based, remote-friendly, on-call during incidents"
+    }
+   ],
+   "question_ids": [
+    "labsci.qx1",
+    "labsci.qx2"
+   ],
+   "fit_patterns": [
+    {
+     "id": "labsci.forensic_science",
+     "pattern": "Picks the crash driver's blood in qx1 and the witness stand in qx2"
+    },
+    {
+     "id": "labsci.clinical_lab",
+     "pattern": "Picks the ER patient's blood in qx1"
+    },
+    {
+     "id": "cyber.incident_response",
+     "pattern": "Not separated by these lab questions; shows up through the cyber questions for people who prefer computers to lab benches"
     }
    ]
   }
@@ -3313,6 +4350,170 @@
     "autonomy"
    ],
    "why": "Tests tolerance for ambiguity and the kind of question each specialization owns."
+  },
+  {
+   "id": "labsci.qx1",
+   "stage": "refine",
+   "prompt": "A sample with a rush tag lands on your bench. Which one do you hope it is?",
+   "choices": [
+    {
+     "id": "a",
+     "label": "Blood from a driver in a fatal crash: measure the alcohol and drugs, knowing you may have to defend the number in court",
+     "effects": {
+      "labsci.forensic_science": 3,
+      "labsci.clinical_lab": -1
+     },
+     "dims": {
+      "structure": -2
+     },
+     "motivations": [
+      "social_impact"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "A plastic part a customer says keeps cracking: find out what is chemically different from a good one",
+     "effects": {
+      "labsci.chemist": 3,
+      "labsci.quality_control": -1
+     },
+     "dims": {
+      "structure": 0
+     },
+     "motivations": [
+      "problem_solving"
+     ]
+    },
+    {
+     "id": "c",
+     "label": "A vial from today's drug batch: test its purity against the specification so it can be released",
+     "effects": {
+      "labsci.quality_control": 3,
+      "labsci.forensic_science": -1
+     },
+     "dims": {
+      "structure": -2
+     },
+     "motivations": [
+      "security"
+     ]
+    },
+    {
+     "id": "d",
+     "label": "Blood from an ER patient: run the panel and call the doctor if a value is dangerous",
+     "effects": {
+      "labsci.clinical_lab": 3,
+      "labsci.chemist": -1
+     },
+     "dims": {
+      "pace": 2
+     },
+     "motivations": [
+      "helping"
+     ]
+    }
+   ],
+   "differentiates": [
+    "labsci.forensic_science",
+    "labsci.chemist",
+    "labsci.quality_control",
+    "labsci.clinical_lab"
+   ],
+   "dimensions": [
+    "structure",
+    "pace"
+   ],
+   "why": "Separates four testing jobs by who the result is for: a court, a customer or plant, a drug release, or a patient."
+  },
+  {
+   "id": "labsci.qx2",
+   "stage": "refine",
+   "prompt": "Two years in, what would you most like to be known for in your lab?",
+   "choices": [
+    {
+     "id": "a",
+     "label": "Staying calm and precise on the witness stand while a defense attorney picks apart your DNA results",
+     "effects": {
+      "labsci.forensic_science": 3,
+      "labsci.academic_research": -1
+     },
+     "dims": {
+      "audience": 1
+     },
+     "motivations": [
+      "social_impact"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "Building a test that measures a pollutant at parts per billion when the standard method could not",
+     "effects": {
+      "labsci.chemist": 3,
+      "labsci.quality_control": -1
+     },
+     "dims": {
+      "mode": 2
+     },
+     "motivations": [
+      "mastery"
+     ]
+    },
+    {
+     "id": "c",
+     "label": "Inventing a coating or adhesive formula that ends up in a product people buy",
+     "effects": {
+      "labsci.chemist": 2,
+      "labsci.forensic_science": -1
+     },
+     "dims": {
+      "structure": 1
+     },
+     "motivations": [
+      "tangible"
+     ]
+    },
+    {
+     "id": "d",
+     "label": "Running approved methods so perfectly that every batch you signed sailed through an FDA inspection",
+     "effects": {
+      "labsci.quality_control": 2,
+      "labsci.biomanufacturing": 1,
+      "labsci.chemist": -1
+     },
+     "dims": {
+      "structure": -2
+     },
+     "motivations": [
+      "security"
+     ]
+    },
+    {
+     "id": "e",
+     "label": "Finding out which experimental drug candidate actually works",
+     "effects": {
+      "labsci.biotech_rd": 2,
+      "labsci.forensic_science": -1
+     },
+     "dims": {
+      "structure": 1
+     },
+     "motivations": [
+      "innovation"
+     ]
+    }
+   ],
+   "differentiates": [
+    "labsci.forensic_science",
+    "labsci.chemist",
+    "labsci.quality_control",
+    "labsci.biotech_rd"
+   ],
+   "dimensions": [
+    "audience",
+    "structure",
+    "mode"
+   ],
+   "why": "Separates courtroom-facing forensic work, method-building and formulation chemistry, regulated drug QC and drug discovery by the achievement each one rewards."
   }
  ],
  "new_skills": [
@@ -3345,6 +4546,24 @@
    "name": "Clinical laboratory testing",
    "category": "technical",
    "definition": "Running patient specimens on clinical analyzers under CLIA rules, applying QC rules (such as Westgard), and verifying and releasing results to the medical record"
+  },
+  {
+   "id": "analytical_method_development",
+   "name": "Analytical method development",
+   "category": "technical",
+   "definition": "Choosing, tuning and validating chromatography, mass spectrometry and spectroscopy methods (columns, conditions, calibration, detection limits) so they reliably identify and measure specific compounds in a given sample type"
+  },
+  {
+   "id": "forensic_evidence_analysis",
+   "name": "Forensic evidence analysis",
+   "category": "technical",
+   "definition": "Examining crime evidence in a forensic discipline (DNA, seized drugs, toxicology, trace or latent prints) under accredited procedures with documented chain of custody, and interpreting results with their statistical weight and limits"
+  },
+  {
+   "id": "expert_testimony",
+   "name": "Expert witness testimony",
+   "category": "communication",
+   "definition": "Explaining technical findings, methods and their limitations under oath in depositions, hearings and trials, and staying accurate under cross-examination"
   }
  ],
  "sources": [
@@ -3687,6 +4906,126 @@
    "published": "2026",
    "scope": "US",
    "type": "salary_database"
+  },
+  {
+   "id": "x1",
+   "title": "Chemists and Materials Scientists (Occupational Outlook Handbook)",
+   "publisher": "U.S. Bureau of Labor Statistics",
+   "url": "https://www.bls.gov/ooh/life-physical-and-social-science/chemists-and-materials-scientists.htm",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "government"
+  },
+  {
+   "id": "x2",
+   "title": "National Wages 19-2031.00 - Chemists",
+   "publisher": "O*NET OnLine (U.S. Department of Labor)",
+   "url": "https://www.onetonline.org/link/localwages/19-2031.00",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "government"
+  },
+  {
+   "id": "x3",
+   "title": "Average Entry-Level Analytical Chemist with Research Analysis Skills Salary",
+   "publisher": "Payscale",
+   "url": "https://www.payscale.com/research/US/Job=Analytical_Chemist/Salary/bca597ef/Entry-Level-Research-Analysis",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "x4",
+   "title": "How much does an Entry Level Analytical Chemist make?",
+   "publisher": "Salary.com",
+   "url": "https://salary.com/research/salary/posting/entry-level-analytical-chemist-salary",
+   "accessed": "2026-12-06",
+   "published": "2025-04",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "x5",
+   "title": "Average Early-Career Analytical Chemist with Data Analysis Skills Salary",
+   "publisher": "Payscale",
+   "url": "https://www.payscale.com/research/US/Job=Analytical_Chemist/Salary/90b397d4/Early-Career-Data-Analysis",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "x6",
+   "title": "Forensic Science Technicians (Occupational Outlook Handbook)",
+   "publisher": "U.S. Bureau of Labor Statistics",
+   "url": "https://www.bls.gov/ooh/life-physical-and-social-science/forensic-science-technicians.htm",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "government"
+  },
+  {
+   "id": "x7",
+   "title": "National Wages 19-4092.00 - Forensic Science Technicians",
+   "publisher": "O*NET OnLine (U.S. Department of Labor)",
+   "url": "https://www.onetonline.org/link/localwages/19-4092.00",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "government"
+  },
+  {
+   "id": "x8",
+   "title": "Forensic Scientist (Little Rock, AR) job posting",
+   "publisher": "State of Arkansas (ARCareers)",
+   "url": "https://arcareers.arkansas.gov/job/Little-Rock-FORENSIC-SCIENTIST-AR-72205/1250464200",
+   "accessed": "2026-12-06",
+   "published": "2025-01",
+   "scope": "US",
+   "type": "employer_posting"
+  },
+  {
+   "id": "x9",
+   "title": "Forensic Scientist-DNA Analyst (Charlottesville, VA)",
+   "publisher": "CareerBuilder (Signature Science posting)",
+   "url": "https://www.careerbuilder.com/job-details/forensic-scientist-dna-analyst-charlottesville-va--9c12a1ef-fddd-4ab2-b6c9-4f1c8cdacb16",
+   "accessed": "2026-12-06",
+   "published": "",
+   "scope": "US",
+   "type": "employer_posting"
+  },
+  {
+   "id": "x10",
+   "title": "Forensic Scientist job description",
+   "publisher": "City of Austin Human Resources",
+   "url": "https://services.austintexas.gov/hr/jobdesc/jobrptdesc.cfm?codeid=13668",
+   "accessed": "2026-12-06",
+   "published": "",
+   "scope": "US",
+   "type": "employer_posting"
+  },
+  {
+   "id": "x11",
+   "title": "Forensic Scientist job description",
+   "publisher": "Indeed",
+   "url": "https://www.indeed.com/hire/job-description/forensic-scientist",
+   "accessed": "2026-12-06",
+   "published": "",
+   "scope": "US",
+   "type": "publication"
+  },
+  {
+   "id": "x12",
+   "title": "Forensic Science Technicians (Occupational Outlook Handbook, archived 2012 edition)",
+   "publisher": "U.S. Bureau of Labor Statistics via UNT Web Archive",
+   "url": "https://webarchive.library.unt.edu/web/20121014040950/http://www.bls.gov/ooh/life-physical-and-social-science/forensic-science-technicians.htm",
+   "accessed": "2026-12-06",
+   "published": "2012",
+   "scope": "US",
+   "type": "government"
   }
  ]
 }

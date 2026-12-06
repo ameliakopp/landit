@@ -2,7 +2,7 @@
  "schema": 1,
  "field_id": "sports",
  "field_title": "Sports business",
- "family": "Sports, events & entertainment",
+ "family": "Sports & fitness",
  "is_new_family": false,
  "researched_at": "2026-12-06",
  "researcher_notes": "Split sports business into seven kinds of work by who you serve and what you are judged on. Team operations (players and coaches' logistics), game presentation (the live in-arena show), team marketing and fan engagement (promotions and campaigns that fill seats) and community relations (appearances and the team foundation) are separate departments at pro teams with their own postings. Athlete representation and marketing (agency side, now including NIL) was kept as one profile because entry-level marketing and contract-support work happens on the same agency desks; certified contract agents are the senior end. College athletics was split into compliance/NIL administration (established rules office) and college roster management / GM (marked emerging: power-conference schools started hiring GMs after the June 2025 House settlement). Deliberately left to other fields to avoid duplicates: sponsorship sales, partnership activation and brand-side sponsorship strategy (partner field), ticket sales (sales.sports_ticket_sales), sports analytics (data.sports_analytics) and venue/arena event operations (events.venue_events); clusters and questions reference them. 'Game-day operations' was folded into game presentation (team side) because building operations is covered by events.venue_events. Pay: BLS OEWS May 2023 for SOC 13-1011 (May 2024 was not returned by search), BLS OOH for 11-2021 and 27-3031 where those broader SOCs are the closest, otherwise dated postings, university pay tables and Payscale/Salary.com/Zippia. Search budget meant mid and senior pay is mostly unsourced and college GM pay was not found.",
@@ -11,6 +11,11 @@
    "id": "sports.team_operations",
    "name": "Team and player operations",
    "parent_field": "sports",
+   "function": "sports.team_ops",
+   "industry_ids": [
+    "sports",
+    "education"
+   ],
    "subcategory": "Pro and college team front office (hockey, football, baseball, soccer operations)",
    "status": "established",
    "summary": "You handle everything a team needs to play: flights, hotels, buses, meals, practice schedules and player paperwork, so coaches and players only have to think about the game.",
@@ -399,6 +404,12 @@
    "id": "sports.game_presentation",
    "name": "Game presentation and game-day entertainment",
    "parent_field": "sports",
+   "function": "media.film",
+   "industry_ids": [
+    "sports",
+    "education",
+    "gaming"
+   ],
    "subcategory": "In-arena and in-stadium show production",
    "status": "established",
    "summary": "You plan and run the show around the game: the video board, music, kiss cam, T-shirt toss, halftime acts and every timeout, from a script you wrote.",
@@ -770,6 +781,13 @@
    "id": "sports.fan_marketing",
    "name": "Team marketing and fan engagement",
    "parent_field": "sports",
+   "function": "mkt.campaigns",
+   "industry_ids": [
+    "sports",
+    "education",
+    "media_ent",
+    "consumer_goods"
+   ],
    "subcategory": "Team, league and college athletics marketing",
    "status": "established",
    "summary": "You get people to care about the team and show up: theme nights, giveaways, kids clubs, email and app campaigns, and the ads that fill seats on a slow Tuesday.",
@@ -1158,6 +1176,12 @@
    "id": "sports.athlete_marketing",
    "name": "Athlete representation and marketing",
    "parent_field": "sports",
+   "function": "media.talent",
+   "industry_ids": [
+    "sports",
+    "media_ent",
+    "nonprofit"
+   ],
    "subcategory": "Sports agencies and NIL firms",
    "status": "established",
    "summary": "You work at an agency for athletes: finding them endorsement and NIL deals, managing their brand and appearances, and, if you become a certified agent, negotiating their contracts.",
@@ -1548,6 +1572,14 @@
    "id": "sports.college_compliance",
    "name": "College athletics compliance and NIL administration",
    "parent_field": "sports",
+   "function": "law.compliance",
+   "industry_ids": [
+    "sports",
+    "education",
+    "hospitality",
+    "tech",
+    "consulting"
+   ],
    "subcategory": "College athletic department administration",
    "status": "established",
    "summary": "You make sure a college's athletes, coaches and boosters follow NCAA, conference and state rules, now including NIL deals and payments to players, so the school does not get penalized.",
@@ -1913,6 +1945,14 @@
    "id": "sports.college_roster_management",
    "name": "College roster management and player personnel (college GM)",
    "parent_field": "sports",
+   "function": "sports.team_ops",
+   "industry_ids": [
+    "sports",
+    "education",
+    "energy",
+    "hospitality",
+    "tech"
+   ],
    "subcategory": "College football and basketball front offices",
    "status": "emerging",
    "summary": "You help a college team build its roster like a pro front office: scouting high school and transfer players, deciding what each is worth from the team's revenue-sharing budget, and negotiating their deals.",
@@ -2262,6 +2302,11 @@
    "id": "sports.community_relations",
    "name": "Community relations and team foundations",
    "parent_field": "sports",
+   "function": "impact.programs",
+   "industry_ids": [
+    "sports",
+    "nonprofit"
+   ],
    "subcategory": "Team community impact and charitable foundations",
    "status": "established",
    "summary": "You connect the team with its city: scheduling player visits to schools and hospitals, running youth clinics and charity events, and giving out the team foundation's grants.",

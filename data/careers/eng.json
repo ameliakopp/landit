@@ -1,0 +1,3260 @@
+{
+ "schema": 1,
+ "field_id": "eng",
+ "field_title": "Aerospace, biomedical & chemical engineering",
+ "family": "Engineering",
+ "is_new_family": false,
+ "adjacent_fields": [
+  "hardware",
+  "civileng",
+  "manufact",
+  "labsci"
+ ],
+ "researched_at": "2026-12-06",
+ "researcher_notes": "New area for the classic engineering disciplines the app lacked. Split by discipline because each has its own BLS SOC, degree, regulator and workplace: aerospace (SOC 17-2011; flight hardware under FAA/NASA/DoD rules, often clearance- or ITAR-gated, on site), biomedical/medical device (SOC 17-2031; FDA design controls and verification), chemical/process (SOC 17-2041; continuous plants and refineries under process-safety rules), power systems (part of SOC 17-2071; utility grid studies, protection and substations), and materials (SOC 17-2131; material selection, specs and failure analysis). Separations: chemical_process is continuous chemical plants, not labsci.process_dev (biologic drugs from living cells, lab-scale scientist roles) or hardware.manufacturing (discrete assembly lines); power_systems is the utility grid, not hardware.electrical_hardware (circuit boards) or elec.lineworker (the trade that builds lines); biomedical is defined by FDA design controls, not general mechanical product design; aerospace covers design, analysis and test inside the aerospace regulatory and clearance world, which hardware.json deliberately left out. Materials was kept because Payscale has distinct entry-level materials engineer pages, BLS has a separate SOC with about 23,000 jobs, and the lab/failure-analysis day differs from design and test roles; new_grad_access is medium. Merged: propulsion, structures/stress, aerodynamics, GNC and flight test into aerospace (titles.alternative); R&D, design assurance, V&V and sustaining engineers into biomedical; unit, area, technical service and process design engineers into chemical_process; protection, transmission planning, interconnection, substation and distribution engineers into power_systems; M&P, metallurgical, composites and corrosion engineers into materials. Not covered: hospital clinical engineering/biomedical equipment technicians, nuclear and petroleum engineering. Sourcing: all 16 searches used; bls.gov could not be fetched directly in this session, so BLS figures come from search-result snippets of OOH pages. BLS May 2025 medians found for aerospace ($134,960), biomedical ($109,370), chemical ($125,040) and electrical engineers ($120,630); materials May 2025 ($112,860) comes from O*NET because the OOH snippet still showed May 2024. 2025-35 projections confirmed for aerospace (8%), chemical (5%) and electrical/electronics (8%); biomedical and materials use the prior 2024-34 BLS figures (5% and 6%). Note: the chemical engineers' $125,040 median equals the electrical-and-electronics group median recorded in hardware.json; the snippet gave a consistent hourly figure ($60.12), but it is worth a spot-check on bls.gov. Power-systems pay is 'estimated' because the BLS median covers all electrical engineers. Employer examples are well-known companies that hire these roles; Northrop Grumman, The Aerospace Corporation, Marathon Petroleum, Motiva, INEOS, PBF Energy, CHS, Johnson Matthey, PG&E and TRC Companies appeared in search-returned postings or pages; the others were not confirmed by a search in this session. Tool names (HYSYS, PSS/E, CATIA, etc.) are standard practice and recorded as common_pattern where postings did not name them.",
+ "specializations": [
+  {
+   "id": "eng.aerospace",
+   "name": "Aerospace engineering (aircraft, spacecraft and propulsion)",
+   "parent_field": "eng",
+   "function": "eng.aerospace",
+   "industry_ids": [
+    "mobility",
+    "defense",
+    "manufacturing",
+    "government",
+    "construction"
+   ],
+   "subcategory": "Aircraft, rockets, satellites, missiles and their engines",
+   "status": "established",
+   "summary": "You design, analyze and test parts of airplanes, rockets, satellites and missiles, like a wing structure, an engine or a guidance system, and prove they are safe before anything flies.",
+   "titles": {
+    "entry": [
+     "Associate Aerospace Engineer",
+     "Aerospace Engineer I",
+     "Associate Aeronautical Engineer",
+     "Junior Aerospace Engineer"
+    ],
+    "common": [
+     "Aerospace Engineer",
+     "Propulsion Engineer",
+     "Structures (Stress) Engineer",
+     "Guidance, Navigation and Control (GNC) Engineer"
+    ],
+    "alternative": [
+     "Aeronautical Engineer",
+     "Astronautical Engineer",
+     "Aerodynamics Engineer",
+     "Loads and Dynamics Engineer",
+     "Spacecraft Systems Engineer",
+     "Flight Test Engineer"
+    ]
+   },
+   "industries": [
+    "Aerospace and defense manufacturing",
+    "Commercial space (launch and satellites)",
+    "Federal government (NASA and military civilian engineering)",
+    "Engineering services and federally funded research centers",
+    "Commercial aviation"
+   ],
+   "employers": [
+    "Boeing",
+    "Lockheed Martin",
+    "Northrop Grumman",
+    "SpaceX",
+    "RTX (Pratt & Whitney, Collins Aerospace)",
+    "NASA",
+    "The Aerospace Corporation"
+   ],
+   "seniority": [
+    {
+     "level": "entry",
+     "title": "Associate Aerospace Engineer / Engineer I",
+     "years": "0-2"
+    },
+    {
+     "level": "mid",
+     "title": "Aerospace Engineer II-III",
+     "years": "2-8"
+    },
+    {
+     "level": "senior",
+     "title": "Senior / Principal Engineer",
+     "years": "8-15"
+    },
+    {
+     "level": "lead",
+     "title": "Chief Engineer, Technical Fellow or Engineering Manager",
+     "years": "15+"
+    }
+   ],
+   "progression": "Intern or co-op -> Associate Engineer -> Engineer II/III -> Senior/Principal (subsystem lead) -> Chief Engineer or Technical Fellow, or Engineering/Program Manager",
+   "related": [
+    "hardware.simulation_cae",
+    "hardware.test_reliability",
+    "hardware.mechanical_design",
+    "eng.materials",
+    "military.aviation"
+   ],
+   "education": {
+    "typical": "Bachelor's in aerospace or mechanical engineering from an ABET-accredited program; a master's is common for GNC, propulsion and advanced analysis roles",
+    "certifications": [],
+    "pathways": [
+     "Co-op or internship at an aerospace company or NASA center",
+     "Student rocketry, CubeSat or Design/Build/Fly teams",
+     "Security clearance sponsored by the employer after hire (US citizens only)"
+    ]
+   },
+   "new_grad_access": "high",
+   "work": {
+    "description": "You own one slice of a flight vehicle (structures, propulsion, aerodynamics, guidance and control, thermal, or systems integration) inside a large program team. Entry engineers run analyses in tools like Nastran, Ansys or MATLAB/Simulink, update CATIA or NX models, write test plans and support ground, wind-tunnel and flight tests, and document every result because each design must be shown to meet written requirements with a safety margin. Much defense and space work is classified or export-controlled (ITAR), so many jobs require US citizenship or a security clearance and must be done on site. The outcome is hardware that passes design reviews, qualification testing and, for aircraft, FAA certification, and then flies.",
+    "responsibilities": [
+     "Run structural, thermal, aerodynamic or trajectory analyses and report margins of safety",
+     "Design and update parts and assemblies in CATIA, NX or Creo",
+     "Write and execute test plans for ground, wind-tunnel, engine or flight tests",
+     "Trace requirements to analyses and tests and close them out before design reviews",
+     "Decide what to do with parts the factory built out of spec (use as is, rework or scrap)",
+     "Build charts for preliminary and critical design reviews (PDR/CDR)"
+    ],
+    "day_to_day": [
+     "Rerun a stress model of a wing rib after the loads team sends new numbers and check the margin is still positive",
+     "Sit in a test-stand control room while a rocket engine fires for 30 seconds, then pull the pressure and temperature data",
+     "Write a MATLAB script that compares wind-tunnel drag data with the CFD prediction",
+     "Answer a factory question about a hole drilled half a millimeter off and decide whether the part can still fly",
+     "Update the requirements verification matrix the night before a design review"
+    ],
+    "weekly": [
+     "Integrated product team meeting",
+     "Peer review of analyses",
+     "Test readiness review",
+     "Configuration (change) board"
+    ],
+    "projects": [
+     "Qualify a satellite structure to survive launch vibration",
+     "Size a new composite fuselage panel",
+     "Run a hot-fire test campaign for an engine upgrade",
+     "Support certification flight tests for an aircraft modification"
+    ],
+    "problems_solved": [
+     "Will this part survive launch or 30 years of flights?",
+     "Why did the test article fail early?",
+     "How do we cut weight without losing margin?",
+     "Can a part built out of spec still fly safely?"
+    ],
+    "stakeholders": [
+     "Other analysis disciplines (loads, structures, propulsion, GNC)",
+     "Systems engineers",
+     "Test technicians",
+     "Manufacturing and quality engineers",
+     "Government customer (NASA, Air Force, Navy) or FAA representatives"
+    ],
+    "collaboration": "You work inside an integrated product team: your results feed other disciplines, every analysis is peer-reviewed, and you present at formal design reviews.",
+    "environment": "On site at a plant, test site or NASA/DoD facility; classified and ITAR work cannot be done from home. Large companies often run 9/80 schedules; space startups move faster and work longer hours.",
+    "tools": [
+     "CATIA, Siemens NX or Creo",
+     "Nastran/Patran, Ansys or Abaqus",
+     "MATLAB/Simulink and Python",
+     "CFD tools (e.g. Star-CCM+, Fluent)",
+     "Requirements tools (e.g. DOORS)",
+     "Test-stand data-acquisition systems"
+    ],
+    "kpis": [
+     "Margins of safety",
+     "Mass against the weight budget",
+     "Requirements verified on schedule",
+     "Test anomalies closed",
+     "Design-review action items closed"
+    ],
+    "strategic_vs_exec": "Juniors execute analyses and tests that leads define; seniors choose architectures, run trade studies and defend designs to the customer.",
+    "entry_vs_senior": "Entry engineers own a few parts or analyses and a lot of documentation; seniors lead a subsystem and sign off on flight readiness."
+   },
+   "skills": [
+    {
+     "id": "science_domain",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Aerodynamics, propulsion, orbital mechanics, structures and flight dynamics from the aerospace curriculum"
+    },
+    {
+     "id": "finite_element_analysis",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Stress, vibration, thermal and CFD models of airframes, engines and spacecraft"
+    },
+    {
+     "id": "quantitative_reasoning",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Hand calculations that sanity-check every simulation"
+    },
+    {
+     "id": "requirements_traceability",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Showing every 'shall' requirement is met by analysis or test before flight"
+    },
+    {
+     "id": "cad",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "CATIA or NX models and drawings"
+    },
+    {
+     "id": "hardware_test_engineering",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Ground, wind-tunnel, vibration and hot-fire tests"
+    },
+    {
+     "id": "python",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "MATLAB or Python scripts to reduce test and flight data"
+    },
+    {
+     "id": "systems_thinking",
+     "importance": 2,
+     "essential": false,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Seeing how one change ripples through mass, power, loads and schedule"
+    },
+    {
+     "id": "writing",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Analysis and test reports that reviewers and customers sign off"
+    },
+    {
+     "id": "attention_to_detail",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "One wrong unit or load case can ground a vehicle"
+    },
+    {
+     "id": "integrity",
+     "importance": 1,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Handling classified and export-controlled data correctly"
+    }
+   ],
+   "differentiating_skills": [
+    "science_domain",
+    "finite_element_analysis",
+    "requirements_traceability"
+   ],
+   "motivations": {
+    "primary": [
+     "innovation",
+     "building",
+     "problem_solving"
+    ],
+    "secondary": [
+     "mastery",
+     "achievement"
+    ],
+    "why_rewarding": "Few jobs let you watch something you analyzed lift off or fly over your head.",
+    "drawn_to": "People who were the rocketry-club or flight-sim kid and like deep math and physics applied to big machines.",
+    "not_for": "People who want to work remotely, see results in weeks, or avoid paperwork and security rules; non-US citizens face many closed doors in defense work."
+   },
+   "dims": {
+    "collab": 1,
+    "structure": -1,
+    "mode": 2,
+    "level": 1,
+    "pace": -1,
+    "variability": 0,
+    "audience": -2,
+    "autonomy": -1,
+    "breadth": -1,
+    "horizon": -2,
+    "stability": -1,
+    "competition": -1,
+    "schedule": -1,
+    "location": -2,
+    "physical": -1
+   },
+   "experience": {
+    "stressors": [
+     "Design-review scrutiny of every number",
+     "Test failures close to a launch or delivery date",
+     "Program cancellations and budget swings"
+    ],
+    "frustrations": [
+     "Heavy documentation and slow approvals",
+     "Owning a narrow slice of a huge vehicle",
+     "Clearance and export rules limit what you can share or take home"
+    ],
+    "burnout_risk": "medium",
+    "hours": "40-50 at large companies (9/80 schedules common); 50-60+ at space startups and before launches or deliveries",
+    "work_life": "Steady at large defense and aviation companies; launch campaigns and startups can be intense.",
+    "loves": [
+     "Seeing hardware you worked on fly",
+     "Hard physics and math problems",
+     "Mission and national-security purpose"
+    ],
+    "dislikes": [
+     "Bureaucracy",
+     "Required on site",
+     "Defense-budget and airline-cycle layoffs"
+    ]
+   },
+   "pay": {
+    "region": "US",
+    "currency": "USD",
+    "entry": {
+     "low": 64000,
+     "high": 100000
+    },
+    "mid": {
+     "low": 72000,
+     "high": 116000
+    },
+    "senior": {
+     "low": null,
+     "high": null
+    },
+    "median": 134960,
+    "median_basis": "BLS OOH May 2025 median for SOC 17-2011 Aerospace engineers ($134,960; exact SOC). May 2024 was $134,830.",
+    "confidence": "sourced",
+    "source_ids": [
+     "s1",
+     "s2",
+     "s3",
+     "s4"
+    ],
+    "structure": "Base salary; modest annual bonus at most large companies; stock or equity at some space startups.",
+    "variability": "medium",
+    "factors": [
+     "Specialty (aerodynamics and GNC pay more than CAD-heavy roles)",
+     "Employer type (federally funded research centers and space startups vs. large primes)",
+     "Security clearance",
+     "Metro area"
+    ],
+    "geography": "Concentrated in Southern California, Seattle, Texas, Colorado, Florida's Space Coast, Huntsville and the Washington DC area; coastal hubs pay more.",
+    "notes": "Entry = Payscale 2026 entry-level aerospace engineer 10th-90th percentile ($64k-$100k, average $78,916). Mid = Payscale early-career (roughly 1-4 years) 10th-90th percentile ($72k-$116k, average $88,751), not a true mid-career band. BLS May 2025 range: lowest 10% under $86,700, highest 10% over $205,890. Payscale early-career average at The Aerospace Corporation was $106,976. No level-matched senior band found."
+   },
+   "outlook": {
+    "demand": "growing",
+    "projection": {
+     "pct": 8,
+     "period": "2025-2035",
+     "basis": "BLS SOC 17-2011 Aerospace engineers ('much faster than average'; +5,700 jobs from 68,700 in 2025; the 2024-34 cycle was 6%)",
+     "source_id": "s1"
+    },
+    "trends": [
+     "Commercial launch and satellite constellations",
+     "Defense spending on missiles, hypersonics and drones",
+     "Commercial aircraft production ramp-ups"
+    ],
+    "emerging": [
+     "Hypersonics",
+     "Reusable rockets",
+     "Electric and hybrid aircraft propulsion",
+     "Autonomous aircraft and drones"
+    ],
+    "ai_exposure": "medium",
+    "ai_notes": "AI-assisted simulation, surrogate models and code generation speed up analysis and data reduction; test, certification and signing off that something is safe to fly stay human.",
+    "stability": "Tied to defense budgets and airline orders; large companies are steady, startups can cut staff quickly.",
+    "advancement": "Technical ladder (lead, principal, chief engineer, fellow) or program and engineering management.",
+    "future_specializations": [
+     "Hypersonic vehicle analysis",
+     "Space systems for satellite constellations",
+     "Electric propulsion"
+    ]
+   },
+   "confidence": 0.75,
+   "missing": [
+    "pay.senior"
+   ],
+   "claims": [
+    {
+     "text": "BLS: aerospace engineers' median annual wage was $134,960 in May 2025; about 68,700 jobs in 2025; projected 8% growth 2025-35 (+5,700 jobs).",
+     "source_id": "s1",
+     "kind": "verified"
+    },
+    {
+     "text": "BLS May 2025: lowest 10% earned under $86,700 and highest 10% over $205,890.",
+     "source_id": "s1",
+     "kind": "verified"
+    },
+    {
+     "text": "Payscale 2026: entry-level aerospace engineer average base $78,916 (10th-90th percentile $64k-$100k).",
+     "source_id": "s2",
+     "kind": "verified"
+    },
+    {
+     "text": "Payscale 2026: early-career aerospace engineer average base $88,751 (10th-90th percentile $72k-$116k).",
+     "source_id": "s3",
+     "kind": "verified"
+    },
+    {
+     "text": "Payscale: early-career aerospace engineers at The Aerospace Corporation average $106,976 base.",
+     "source_id": "s4",
+     "kind": "verified"
+    },
+    {
+     "text": "Aerospace Corporation technical positions require the ability to obtain a security clearance, which requires US citizenship.",
+     "source_id": "s5",
+     "kind": "verified"
+    },
+    {
+     "text": "Northrop Grumman's 2026 entry-level aeronautical engineer posting lists US citizenship as a prerequisite and says Program Special Access may be required to start; the work is airframe design to maximize sensor and payload performance.",
+     "source_id": "s6",
+     "kind": "verified"
+    },
+    {
+     "text": "A new-grad missile, reentry and hypersonics systems performance role required an Interim Secret clearance.",
+     "source_id": "s7",
+     "kind": "verified"
+    },
+    {
+     "text": "Entry-level aerospace postings typically ask for an ABET-accredited aerospace or mechanical degree and focus on analysis, modeling and simulation, testing and documentation.",
+     "kind": "common_pattern"
+    },
+    {
+     "text": "Dims (on site, deliberate, long horizon, specialist) are inferred from clearance/ITAR requirements and multi-year program cycles.",
+     "kind": "inference"
+    }
+   ],
+   "researched_at": "2026-12-06"
+  },
+  {
+   "id": "eng.biomedical",
+   "name": "Biomedical and medical device engineering",
+   "parent_field": "eng",
+   "function": "eng.biomedical",
+   "industry_ids": [
+    "manufacturing",
+    "life_sciences",
+    "transport",
+    "construction"
+   ],
+   "subcategory": "Medical device R&D and design (design controls, FDA)",
+   "status": "established",
+   "summary": "You design and test medical devices like catheters, implants, surgical tools or insulin pumps, and write the proof the FDA needs that they are safe and work.",
+   "titles": {
+    "entry": [
+     "R&D Engineer I",
+     "Engineer I, Product Design",
+     "Associate Biomedical Engineer",
+     "Design Verification Engineer I"
+    ],
+    "common": [
+     "R&D Engineer",
+     "Medical Device Design Engineer",
+     "Biomedical Engineer",
+     "Product Development Engineer"
+    ],
+    "alternative": [
+     "Design Assurance Engineer",
+     "Verification and Validation Engineer",
+     "Sustaining Engineer (medical devices)",
+     "Systems Engineer (medical devices)",
+     "New Product Development (NPD) Engineer"
+    ]
+   },
+   "industries": [
+    "Medical device manufacturing",
+    "Surgical, cardiovascular and orthopedic devices",
+    "Diagnostic equipment",
+    "Drug-delivery devices",
+    "Contract design and engineering firms"
+   ],
+   "employers": [
+    "Medtronic",
+    "Boston Scientific",
+    "Stryker",
+    "Abbott",
+    "Edwards Lifesciences",
+    "BD"
+   ],
+   "seniority": [
+    {
+     "level": "entry",
+     "title": "R&D Engineer I / Associate Engineer",
+     "years": "0-2"
+    },
+    {
+     "level": "mid",
+     "title": "R&D Engineer II / Senior R&D Engineer",
+     "years": "2-7"
+    },
+    {
+     "level": "senior",
+     "title": "Principal Engineer / Staff Engineer",
+     "years": "7-12"
+    },
+    {
+     "level": "lead",
+     "title": "R&D Manager / Director of Engineering",
+     "years": "12+"
+    }
+   ],
+   "progression": "Co-op -> R&D Engineer I -> R&D Engineer II -> Senior -> Principal/Staff, or R&D Manager -> Director; side moves into quality, regulatory affairs or clinical specialist roles",
+   "related": [
+    "hardware.mechanical_design",
+    "hardware.test_reliability",
+    "labsci.biotech_rd",
+    "health.clinical_research"
+   ],
+   "education": {
+    "typical": "Bachelor's in biomedical or mechanical engineering; a master's is common and often preferred for R&D design roles",
+    "certifications": [
+     "Regulatory Affairs Certification (RAC), optional and later"
+    ],
+    "pathways": [
+     "Medtech co-op or internship",
+     "Senior design project with a clinical partner",
+     "Starting in test, quality or sustaining engineering and moving into R&D"
+    ]
+   },
+   "new_grad_access": "medium",
+   "work": {
+    "description": "You turn a clinical need, like a catheter that must reach the heart or a pump that must dose insulin precisely, into a device that can legally be sold. The job runs on FDA design controls: you help write design inputs (requirements), design parts in SolidWorks, build prototypes, write and run verification test protocols, and file every result in the design history file and risk file. You also work with surgeons on usability, with sterilization and biocompatibility labs, and with manufacturing to transfer the design to production. The outcome is a device that passes verification, validation and FDA review, then stays safe on the market.",
+    "responsibilities": [
+     "Turn user needs into design inputs, drawings and specifications",
+     "Prototype and bench-test device designs",
+     "Write and execute verification test methods, protocols and reports",
+     "Maintain the design history file and the risk management file (FMEA, hazard analysis)",
+     "Support design reviews, design transfer to manufacturing and post-market complaint investigations",
+     "Run usability sessions with clinicians"
+    ],
+    "day_to_day": [
+     "Pull 30 catheters through a kink and tensile test and record each result",
+     "Draft a verification protocol and justify the sample size with statistics",
+     "Update the FMEA after a cadaver lab shows a new way surgeons misuse the device",
+     "Revise a SolidWorks model of a handle after surgeons say it is too heavy",
+     "Answer a quality engineer's questions about a test deviation before the report can be signed"
+    ],
+    "weekly": [
+     "Core project team meeting",
+     "Design or document review",
+     "Lab test sessions",
+     "Engineering change order (ECO) review"
+    ],
+    "projects": [
+     "Finish design verification for a 510(k) submission",
+     "Redesign a component to fix a field complaint",
+     "Transfer a new device to the manufacturing line",
+     "Run a human-factors (usability) study"
+    ],
+    "problems_solved": [
+     "Proving a device meets every requirement",
+     "Reducing risk to patients and users",
+     "Fixing failures found in testing or after launch",
+     "Making a design that can be sterilized and built consistently"
+    ],
+    "stakeholders": [
+     "Surgeons and clinicians",
+     "Quality and regulatory affairs",
+     "Manufacturing engineers",
+     "Test lab technicians",
+     "Marketing (user needs)"
+    ],
+    "collaboration": "Constant hand-offs with quality, regulatory and manufacturing; every protocol and report is reviewed and signed by several functions.",
+    "environment": "Office plus lab and prototype shop at a medtech company; occasional operating-room or cadaver-lab visits; some hybrid days for documentation.",
+    "tools": [
+     "SolidWorks or Creo",
+     "Minitab or JMP",
+     "Mechanical test frames (e.g. Instron) and custom fixtures",
+     "Product lifecycle and eQMS systems (e.g. Windchill, Agile, MasterControl)",
+     "Requirements tools (e.g. Jama)",
+     "FMEA worksheets"
+    ],
+    "kpis": [
+     "Verification tests passed first time",
+     "Design-control deliverables on schedule",
+     "Submission milestones (510(k), PMA)",
+     "Complaint and CAPA closure time",
+     "Product cost"
+    ],
+    "strategic_vs_exec": "Juniors execute tests and documents; seniors define requirements, choose design concepts and defend the risk analysis to regulators.",
+    "entry_vs_senior": "Entry engineers run verification testing, prototypes and paperwork under mentorship; seniors lead a subsystem or a whole device program and decide what must be proven."
+   },
+   "skills": [
+    {
+     "id": "medical_device_design_controls",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Design inputs/outputs, verification, design history file and risk file under 21 CFR 820 and ISO 13485/14971"
+    },
+    {
+     "id": "hardware_test_engineering",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Writing test methods and building fixtures for bench verification"
+    },
+    {
+     "id": "attention_to_detail",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Every test deviation and drawing change is audited"
+    },
+    {
+     "id": "cad",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "SolidWorks or Creo models of device components"
+    },
+    {
+     "id": "statistics",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Sample sizes, confidence and reliability, test method validation in Minitab"
+    },
+    {
+     "id": "risk_assessment",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "FMEAs and hazard analysis for patients and users"
+    },
+    {
+     "id": "requirements_traceability",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Tracing each design input to a verification test"
+    },
+    {
+     "id": "science_domain",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Anatomy, physiology and biomaterials"
+    },
+    {
+     "id": "writing",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Protocols and reports a regulator can audit"
+    },
+    {
+     "id": "design_for_manufacturing",
+     "importance": 1,
+     "essential": false,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Designs that can be molded, assembled and sterilized at volume"
+    },
+    {
+     "id": "stakeholder_mgmt",
+     "importance": 1,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Getting quality, regulatory and clinicians to sign off"
+    }
+   ],
+   "differentiating_skills": [
+    "medical_device_design_controls",
+    "risk_assessment",
+    "requirements_traceability"
+   ],
+   "motivations": {
+    "primary": [
+     "social_impact",
+     "building",
+     "problem_solving"
+    ],
+    "secondary": [
+     "security",
+     "mastery"
+    ],
+    "why_rewarding": "A device you tested ends up in an operating room, helping patients you will never meet.",
+    "drawn_to": "Engineers who want their work to help patients and enjoy a mix of lab testing, CAD and careful documentation.",
+    "not_for": "People who hate paperwork and slow approvals, or who want to see a product ship within months."
+   },
+   "dims": {
+    "collab": 1,
+    "structure": -1,
+    "mode": 1,
+    "level": 1,
+    "pace": -1,
+    "variability": 0,
+    "audience": -1,
+    "autonomy": -1,
+    "breadth": 0,
+    "horizon": -2,
+    "stability": -1,
+    "competition": -1,
+    "schedule": -1,
+    "location": -1,
+    "physical": 0
+   },
+   "experience": {
+    "stressors": [
+     "Submission and design-freeze deadlines",
+     "Failures late in verification",
+     "Audits by FDA or notified bodies"
+    ],
+    "frustrations": [
+     "Documentation can outweigh design time",
+     "Years before a product launches",
+     "Many signatures for small changes"
+    ],
+    "burnout_risk": "low",
+    "hours": "40-50; heavier before design freezes and submissions",
+    "work_life": "Generally predictable at large medtech companies; startups and launch crunches are heavier.",
+    "loves": [
+     "Knowing patients benefit",
+     "Mix of lab, CAD and clinical input",
+     "Stable, well-paid industry"
+    ],
+    "dislikes": [
+     "Paperwork",
+     "Slow pace",
+     "Little design freedom once requirements are frozen"
+    ]
+   },
+   "pay": {
+    "region": "US",
+    "currency": "USD",
+    "entry": {
+     "low": 54000,
+     "high": 90000
+    },
+    "mid": {
+     "low": 60000,
+     "high": 105000
+    },
+    "senior": {
+     "low": null,
+     "high": null
+    },
+    "median": 109370,
+    "median_basis": "BLS OOH May 2025 median for SOC 17-2031 Bioengineers and biomedical engineers ($109,370; exact SOC, includes non-device bioengineers).",
+    "confidence": "sourced",
+    "source_ids": [
+     "s8",
+     "s9",
+     "s10",
+     "s11"
+    ],
+    "structure": "Base salary plus annual bonus (commonly a few percent at large medtech companies); equity at startups.",
+    "variability": "low",
+    "factors": [
+     "Degree level (MS often paid more)",
+     "Device class and company size",
+     "Metro area"
+    ],
+    "geography": "Main hubs are Minneapolis, Boston, Southern and Northern California, and the Salt Lake City, Memphis and Northeast corridors; coastal hubs pay more.",
+    "notes": "Entry = Payscale 2026 entry-level biomedical engineer 10th-90th percentile ($54k-$90k, average $70,199); the 'medical devices' skill variant is nearly identical ($53k-$91k, average $70,501). Mid = Payscale early-career band ($60k-$105k, average $81,061), not a true mid-career band. Payscale has no separate 'medical device engineer' title, so these are biomedical engineer figures. No senior band found."
+   },
+   "outlook": {
+    "demand": "growing",
+    "projection": {
+     "pct": 5,
+     "period": "2024-2034",
+     "basis": "BLS SOC 17-2031 prior projection cycle ('faster than average', +1,100 jobs from 22,200); the 2025-35 percentage was not returned by search",
+     "source_id": "s8"
+    },
+    "trends": [
+     "FDA's Quality Management System Regulation (QMSR) aligned 21 CFR 820 with ISO 13485 in 2026",
+     "More software and connected devices",
+     "Minimally invasive and robotic surgery"
+    ],
+    "emerging": [
+     "AI-enabled medical devices",
+     "Wearables and remote patient monitoring",
+     "Neuromodulation and structural-heart devices"
+    ],
+    "ai_exposure": "medium",
+    "ai_notes": "AI can draft protocols, reports and traceability matrices and speed literature and complaint review; bench testing, design judgment and regulatory accountability stay human.",
+    "stability": "Healthcare demand keeps large medtech steady; startups depend on funding and FDA clearance.",
+    "advancement": "Technical ladder to principal/staff engineer, R&D management, or moves into quality, regulatory affairs or clinical/field roles.",
+    "future_specializations": [
+     "Software as a medical device",
+     "Human factors engineering",
+     "Combination products (drug + device)"
+    ]
+   },
+   "confidence": 0.7,
+   "missing": [
+    "pay.senior"
+   ],
+   "claims": [
+    {
+     "text": "BLS: median annual wage for bioengineers and biomedical engineers was $109,370 in May 2025; about 1,200 openings projected each year.",
+     "source_id": "s8",
+     "kind": "verified"
+    },
+    {
+     "text": "BLS prior cycle: 22,200 jobs in 2024 and 5% projected growth 2024-34 (+1,100).",
+     "source_id": "s8",
+     "kind": "verified"
+    },
+    {
+     "text": "Payscale 2026: entry-level biomedical engineer average base $70,199 (10th-90th percentile $54k-$90k).",
+     "source_id": "s9",
+     "kind": "verified"
+    },
+    {
+     "text": "Payscale 2026: entry-level biomedical engineer with medical devices skills average $70,501 ($53k-$91k).",
+     "source_id": "s10",
+     "kind": "verified"
+    },
+    {
+     "text": "Payscale 2026: early-career biomedical engineer average $81,061 ($60k-$105k).",
+     "source_id": "s11",
+     "kind": "verified"
+    },
+    {
+     "text": "An 'Engineer I, Product Design' medical device posting asks for 0-2 years and describes executing design controls (requirements, design outputs, verification and validation, design history file, risk file) under guidance of senior staff.",
+     "source_id": "s12",
+     "kind": "verified"
+    },
+    {
+     "text": "Entry-level device postings commonly ask for familiarity with design controls per 21 CFR 820, ISO 13485 and ISO 14971, and for writing and executing verification protocols under supervision.",
+     "kind": "common_pattern"
+    },
+    {
+     "text": "Low burnout and deliberate pace are inferred from long design-control cycles at large medtech firms.",
+     "kind": "inference"
+    }
+   ],
+   "researched_at": "2026-12-06"
+  },
+  {
+   "id": "eng.chemical_process",
+   "name": "Chemical and process engineering (plants and refineries)",
+   "parent_field": "eng",
+   "function": "eng.chemical",
+   "industry_ids": [
+    "manufacturing",
+    "energy",
+    "agriculture",
+    "construction",
+    "consumer_goods"
+   ],
+   "subcategory": "Refineries, chemical plants and continuous process manufacturing",
+   "status": "established",
+   "summary": "You keep a chemical plant or refinery running safely and making as much product as possible, by watching how its reactors, columns and pumps perform and changing the process when something is off.",
+   "titles": {
+    "entry": [
+     "Process Engineer I",
+     "Associate Process Engineer",
+     "Refining Engineer 1",
+     "Chemical Engineer I"
+    ],
+    "common": [
+     "Process Engineer",
+     "Chemical Engineer",
+     "Process Design Engineer",
+     "Production Engineer (chemical plant)"
+    ],
+    "alternative": [
+     "Unit Engineer",
+     "Area Process Engineer",
+     "Technical Service Engineer",
+     "Process Safety Engineer",
+     "Scale-up Engineer"
+    ]
+   },
+   "industries": [
+    "Petroleum refining",
+    "Petrochemicals and plastics",
+    "Specialty and agricultural chemicals",
+    "Industrial gases and catalysts",
+    "Engineering and construction firms (process design)",
+    "Consumer products manufacturing"
+   ],
+   "employers": [
+    "ExxonMobil",
+    "Dow",
+    "Marathon Petroleum",
+    "Motiva",
+    "INEOS",
+    "PBF Energy",
+    "CHS",
+    "Johnson Matthey",
+    "BASF"
+   ],
+   "seniority": [
+    {
+     "level": "entry",
+     "title": "Process Engineer I / Unit Engineer",
+     "years": "0-3"
+    },
+    {
+     "level": "mid",
+     "title": "Process Engineer II-III / Senior Process Engineer",
+     "years": "3-8"
+    },
+    {
+     "level": "senior",
+     "title": "Principal Process Engineer / Technical Specialist",
+     "years": "8-15"
+    },
+    {
+     "level": "lead",
+     "title": "Operations Manager, Technical Manager or Plant Manager",
+     "years": "15+"
+    }
+   ],
+   "progression": "Co-op (often converts to full-time) -> Process/Unit Engineer -> Senior Process Engineer -> Principal or Area/Operations Manager -> Plant Manager; side paths to process safety, design firms or technical sales",
+   "related": [
+    "labsci.process_dev",
+    "hardware.manufacturing",
+    "manufact.industrial_engineering",
+    "civileng.environmental"
+   ],
+   "education": {
+    "typical": "Bachelor's in chemical engineering",
+    "certifications": [
+     "FE exam / Engineer in Training (EIT)",
+     "PE license (optional; more common at design firms)"
+    ],
+    "pathways": [
+     "Refinery or chemical-plant co-op that converts to full-time",
+     "Unit operations lab and senior plant-design project",
+     "AIChE student chapter"
+    ]
+   },
+   "new_grad_access": "high",
+   "work": {
+    "description": "You are responsible for one process unit (a reactor, a distillation train or a utility system) at a chemical plant, refinery or specialty-materials site. Each day you check unit performance trends, walk the unit with operators, and troubleshoot problems like a fouled heat exchanger, a flooding column or off-spec product. You do the engineering behind any change (mass and energy balances, simulation in a tool like Aspen HYSYS, marked-up P&IDs) and take it through process-safety review and management of change before anyone touches a valve. During turnarounds you help inspect and restart equipment; on small capital projects you debottleneck or scale up the process. The outcome is a unit that runs safely, on spec, at the highest rate and lowest energy per pound of product.",
+    "responsibilities": [
+     "Monitor and optimize unit performance (rates, yields, energy use)",
+     "Troubleshoot process upsets and off-spec product with operations",
+     "Prepare management-of-change packages and take part in hazard reviews",
+     "Run mass and energy balances and process simulations",
+     "Support turnarounds: inspections, cleaning and safe restart",
+     "Scope and design small capital projects and debottlenecks"
+    ],
+    "day_to_day": [
+     "Pull overnight temperature and pressure trends from the plant historian and spot that a column is starting to flood",
+     "Walk the unit in a hard hat and flame-resistant clothing with the head operator to check a noisy pump",
+     "Run a simulation case to see whether a cheaper feed blend will overload the heat exchangers",
+     "Mark up a P&ID for a new bypass line and start the management-of-change paperwork",
+     "Explain to the shift crew why this week's reactor temperature target changed"
+    ],
+    "weekly": [
+     "Unit performance review",
+     "Operations and maintenance planning meeting",
+     "Process safety or MOC review",
+     "Economics/margin review with planning"
+    ],
+    "projects": [
+     "Debottleneck a column to add capacity",
+     "Cut steam use in a reboiler",
+     "Plan the process side of a turnaround",
+     "Scale a new specialty product from pilot plant to full plant"
+    ],
+    "problems_solved": [
+     "Off-spec product",
+     "Lost throughput and wasted energy",
+     "Fouling and corrosion in equipment",
+     "Changing a running process without a safety incident"
+    ],
+    "stakeholders": [
+     "Operators and shift supervisors",
+     "Maintenance and reliability engineers",
+     "Process safety engineers",
+     "Planning and economics",
+     "Environmental compliance"
+    ],
+    "collaboration": "Daily contact with operators and maintenance; you persuade and explain rather than give orders.",
+    "environment": "On site at a plant, often in Gulf Coast or Midwest industrial areas; part desk, part outdoors in PPE; on-call for upsets and long shifts during turnarounds.",
+    "tools": [
+     "Aspen HYSYS or Aspen Plus",
+     "Plant historian (e.g. PI)",
+     "Distributed control system screens (e.g. DeltaV, Honeywell)",
+     "Excel",
+     "P&IDs and process flow diagrams",
+     "Management-of-change software"
+    ],
+    "kpis": [
+     "Throughput and yield",
+     "Energy per unit of product",
+     "On-spec product rate",
+     "Process safety events (target zero)",
+     "Unit uptime"
+    ],
+    "strategic_vs_exec": "Executional and fast at entry level; seniors own capital projects, technology choices and site-wide optimization.",
+    "entry_vs_senior": "Entry engineers own one unit's monitoring and small changes; seniors lead turnarounds and projects and mentor; managers run operations."
+   },
+   "skills": [
+    {
+     "id": "chemical_process_design",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Balances, equipment checks and simulation behind every process change"
+    },
+    {
+     "id": "process_safety_mgmt",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Hazard reviews and management of change before touching a running unit"
+    },
+    {
+     "id": "science_domain",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Thermodynamics, reaction kinetics, fluid flow, heat and mass transfer"
+    },
+    {
+     "id": "data_analysis",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Trending historian data to find what changed"
+    },
+    {
+     "id": "root_cause",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Finding why a unit upset or product went off spec"
+    },
+    {
+     "id": "process_improvement",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Squeezing more rate and less energy out of a unit"
+    },
+    {
+     "id": "stakeholder_mgmt",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Getting operators and maintenance on board with changes"
+    },
+    {
+     "id": "safety_procedures",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "PPE, work permits and confined-space rules in the field"
+    },
+    {
+     "id": "spreadsheets",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Quick balances and economics in Excel"
+    },
+    {
+     "id": "composure_under_pressure",
+     "importance": 1,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Thinking clearly during a 2 a.m. upset call"
+    }
+   ],
+   "differentiating_skills": [
+    "chemical_process_design",
+    "process_safety_mgmt",
+    "science_domain"
+   ],
+   "motivations": {
+    "primary": [
+     "tangible",
+     "problem_solving",
+     "money"
+    ],
+    "secondary": [
+     "security",
+     "data"
+    ],
+    "why_rewarding": "You change a setpoint and see the plant make more product the same day, on equipment the size of a building.",
+    "drawn_to": "Chemical engineers who like big machines, fast feedback and strong pay right out of a bachelor's degree.",
+    "not_for": "People who want a quiet office, city living near work, remote flexibility, or to avoid the fossil-fuel and chemical industries."
+   },
+   "dims": {
+    "collab": 2,
+    "structure": 0,
+    "mode": 2,
+    "level": 1,
+    "pace": 1,
+    "variability": 1,
+    "audience": -1,
+    "autonomy": 0,
+    "breadth": 1,
+    "horizon": 1,
+    "stability": -2,
+    "competition": -1,
+    "schedule": -1,
+    "location": -2,
+    "physical": 1
+   },
+   "experience": {
+    "stressors": [
+     "Process upsets and unplanned shutdowns",
+     "Turnaround schedules",
+     "Safety-critical decisions"
+    ],
+    "frustrations": [
+     "Night and weekend calls",
+     "Plants in remote or industrial locations",
+     "Weeks of paperwork for small changes"
+    ],
+    "burnout_risk": "medium",
+    "hours": "45-55; early starts; on-call rotations; 12-hour days during turnarounds",
+    "work_life": "Regular day schedule most weeks, broken up by on-call duty and turnaround crunches.",
+    "loves": [
+     "Huge, tangible equipment",
+     "Fast feedback on changes",
+     "High pay for a bachelor's degree"
+    ],
+    "dislikes": [
+     "Heat, noise and PPE",
+     "Industrial-town locations",
+     "Industry cycles tied to oil and chemical prices"
+    ]
+   },
+   "pay": {
+    "region": "US",
+    "currency": "USD",
+    "entry": {
+     "low": 58000,
+     "high": 102500
+    },
+    "mid": {
+     "low": 102500,
+     "high": 142500
+    },
+    "senior": {
+     "low": 132500,
+     "high": 187500
+    },
+    "median": 125040,
+    "median_basis": "BLS OOH May 2025 median for SOC 17-2041 Chemical engineers ($125,040; exact SOC). May 2024 was $121,860.",
+    "confidence": "sourced",
+    "source_ids": [
+     "s13",
+     "s14",
+     "s15",
+     "s16",
+     "s17"
+    ],
+    "structure": "Base salary plus annual bonus (Rigzone cites about 8-20% at refineries); overtime or on-call pay at some sites.",
+    "variability": "medium",
+    "factors": [
+     "Industry (refining and petrochemicals pay more than specialty chemicals)",
+     "Location (California and Gulf Coast refineries pay more)",
+     "Bonus tied to plant performance"
+    ],
+    "geography": "Jobs cluster on the Texas-Louisiana Gulf Coast, the Midwest and California; California refinery postings run highest (a PBF Energy Martinez posting listed $93K-$165K).",
+    "notes": "Entry low = Payscale 2026 entry-level chemical process engineer 10th percentile (~$58k; average ~$72k; 90th ~$88k); entry high = Rigzone refinery process engineer entry band top ($77,500-$102,500). Mid and senior bands are Rigzone's refinery-specific figures (page does not name its data source) and likely overstate non-refinery pay. Salary.com shows about $84,000 for under one year of experience but its trend data are inconsistent. BLS industry mix: chemical manufacturing 28%, engineering services 11%, R&D 9%."
+   },
+   "outlook": {
+    "demand": "growing",
+    "projection": {
+     "pct": 5,
+     "period": "2025-2035",
+     "basis": "BLS SOC 17-2041 Chemical engineers ('faster than average'; +1,000 jobs from 21,900 in 2025; the 2024-34 cycle was 3%)",
+     "source_id": "s13"
+    },
+    "trends": [
+     "Gulf Coast petrochemical and LNG investment",
+     "Decarbonization projects: hydrogen, carbon capture, renewable fuels",
+     "New battery-materials and semiconductor-chemicals plants"
+    ],
+    "emerging": [
+     "Carbon capture",
+     "Renewable diesel and sustainable aviation fuel",
+     "Battery materials processing"
+    ],
+    "ai_exposure": "medium",
+    "ai_notes": "Advanced process control and AI optimization already tune many units and speed data review; field troubleshooting, hazard reviews and accountability for safe changes stay human.",
+    "stability": "Large employers are stable but cyclical with oil and chemical prices; individual refinery closures happen.",
+    "advancement": "Into operations and plant management, process safety, design firms, or technical sales and marketing.",
+    "future_specializations": [
+     "Low-carbon fuels and hydrogen",
+     "Carbon capture",
+     "Electrified process heating"
+    ]
+   },
+   "confidence": 0.72,
+   "missing": [],
+   "claims": [
+    {
+     "text": "BLS: chemical engineers' median pay was $125,040 per year ($60.12/hour) in 2025; 21,900 jobs; 5% projected growth 2025-35 (+1,000).",
+     "source_id": "s13",
+     "kind": "verified"
+    },
+    {
+     "text": "BLS: largest employers are chemical manufacturing (28%), engineering services (11%) and R&D in physical, engineering and life sciences (9%).",
+     "source_id": "s13",
+     "kind": "verified"
+    },
+    {
+     "text": "Payscale 2026: entry-level chemical process engineer average base about $72,000 (10th-90th percentile $58k-$88k).",
+     "source_id": "s14",
+     "kind": "verified"
+    },
+    {
+     "text": "Rigzone: refinery process engineer base pay entry $77,500-$102,500, mid-career $102,500-$142,500, senior $132,500-$187,500, with annual bonus of about 8-20%.",
+     "source_id": "s15",
+     "kind": "verified"
+    },
+    {
+     "text": "Salary.com: entry chemical process engineer about $84,000 for under one year of experience (California about $93,598).",
+     "source_id": "s16",
+     "kind": "verified"
+    },
+    {
+     "text": "A PBF Energy process engineer posting in Martinez, CA listed $93K-$165K annually, entry level.",
+     "source_id": "s17",
+     "kind": "verified"
+    },
+    {
+     "text": "Process engineer postings describe daily monitoring and troubleshooting of assigned units, process optimization and capital projects.",
+     "source_id": "s18",
+     "kind": "verified"
+    },
+    {
+     "text": "CHS process engineer role centers on daily monitoring and optimization of refinery process units.",
+     "source_id": "s19",
+     "kind": "verified"
+    },
+    {
+     "text": "Rigzone: refinery process engineers optimize, troubleshoot and design process units, with frequent outdoor unit rounds and confined-space support.",
+     "source_id": "s20",
+     "kind": "verified"
+    },
+    {
+     "text": "Motiva lists familiarity with process safety management principles as a qualification.",
+     "source_id": "s21",
+     "kind": "verified"
+    },
+    {
+     "text": "INEOS lists ensuring safe plant operation first among process engineer duties, along with troubleshooting the DeltaV control system.",
+     "source_id": "s22",
+     "kind": "verified"
+    },
+    {
+     "text": "Johnson Matthey expects strong fundamentals: mass and energy balances, fluid flow, heat transfer, reaction engineering and process control.",
+     "source_id": "s23",
+     "kind": "verified"
+    },
+    {
+     "text": "Refiners hire chemical engineers through intern-to-full-time conversion programs (e.g. 'Refining Engineer 1').",
+     "source_id": "s24",
+     "kind": "verified"
+    },
+    {
+     "text": "HAZOP, management of change, P&ID markups and Aspen HYSYS are standard parts of plant process engineering (not named in the postings returned by search).",
+     "kind": "common_pattern"
+    }
+   ],
+   "researched_at": "2026-12-06"
+  },
+  {
+   "id": "eng.power_systems",
+   "name": "Power systems engineering (utilities and the grid)",
+   "parent_field": "eng",
+   "function": "eng.electrical",
+   "industry_ids": [
+    "energy",
+    "consulting"
+   ],
+   "subcategory": "Transmission planning, protection and substations at utilities and consultancies",
+   "status": "established",
+   "summary": "You make sure the electric grid can deliver power safely, by checking whether new solar farms and data centers can connect, designing substations, and setting the relays that cut off a line when something goes wrong.",
+   "titles": {
+    "entry": [
+     "Associate System Protection Engineer",
+     "Power Systems Engineer I",
+     "Power System Graduate Engineer (Transmission Planning)",
+     "Distribution Engineer I"
+    ],
+    "common": [
+     "Power Systems Engineer",
+     "Protection and Control Engineer",
+     "Transmission Planning Engineer",
+     "Substation Engineer",
+     "Distribution Engineer"
+    ],
+    "alternative": [
+     "System Protection Engineer",
+     "Relay Engineer",
+     "Interconnection Engineer",
+     "Grid Integration Engineer",
+     "P&C Engineer",
+     "Power Systems Studies Engineer"
+    ]
+   },
+   "industries": [
+    "Electric utilities",
+    "Grid operators (ISOs and RTOs)",
+    "Engineering consulting firms",
+    "Renewable energy developers",
+    "Electric cooperatives and public power"
+   ],
+   "employers": [
+    "PG&E",
+    "Duke Energy",
+    "Southern Company",
+    "Xcel Energy",
+    "TRC Companies",
+    "Burns & McDonnell"
+   ],
+   "seniority": [
+    {
+     "level": "entry",
+     "title": "Engineer I / Associate (EIT)",
+     "years": "0-4"
+    },
+    {
+     "level": "mid",
+     "title": "Engineer II-III (PE)",
+     "years": "4-8"
+    },
+    {
+     "level": "senior",
+     "title": "Senior / Principal Engineer",
+     "years": "8-15"
+    },
+    {
+     "level": "lead",
+     "title": "Supervisor or Manager of Planning, Protection or Substation Engineering",
+     "years": "15+"
+    }
+   ],
+   "progression": "Co-op -> Engineer I (EIT) -> PE license -> Engineer III/Senior -> Principal or Engineering Supervisor -> Manager/Director of transmission planning or system protection",
+   "related": [
+    "hardware.electrical_hardware",
+    "elec.lineworker",
+    "hardware.battery_energy",
+    "elec.solar_energy"
+   ],
+   "education": {
+    "typical": "Bachelor's in electrical engineering with power systems courses; a master's helps in planning and protection",
+    "certifications": [
+     "FE exam / Engineer in Training (EIT)",
+     "PE license in electrical power (usually after about 4 years)"
+    ],
+    "pathways": [
+     "Utility co-op or summer internship",
+     "IEEE Power & Energy Society student chapter",
+     "Starting in distribution engineering at an electric cooperative"
+    ]
+   },
+   "new_grad_access": "high",
+   "work": {
+    "description": "You work for a utility, grid operator or engineering consultancy on the high-voltage system that moves electricity from power plants and solar farms to homes and factories. Depending on the team, you build computer models of the grid and run load-flow, short-circuit and stability studies to decide whether a new solar farm, battery or data center can connect and what upgrades it needs; you calculate and test settings for the protective relays that open breakers within a fraction of a second when a line faults; or you design substations and distribution circuits. Work follows NERC reliability standards, FERC and state commission rules, and utility standards, and results go to developers, regulators and field crews. The outcome is a grid that stays up when something fails and has room for new load and clean energy.",
+    "responsibilities": [
+     "Build grid models and run load-flow, short-circuit and stability studies",
+     "Perform interconnection system impact and facility studies for new generation and large loads",
+     "Calculate and coordinate protective relay settings and review fault events",
+     "Design substation one-line diagrams, layouts and protection schemes",
+     "Support NERC, FERC and state commission compliance",
+     "Support field crews during commissioning and planned outages"
+    ],
+    "day_to_day": [
+     "Add a new 200 MW solar farm to the grid model and see which lines overload at summer peak",
+     "Calculate relay settings for a new transmission line and check they won't trip for faults outside their zone",
+     "Review an event report after a breaker tripped in a storm to see whether the relay acted correctly",
+     "Draw a one-line diagram for a substation upgrade",
+     "Chase a developer for inverter data that the model is missing"
+    ],
+    "weekly": [
+     "Study status meeting",
+     "Interconnection customer call",
+     "Relay-setting peer review",
+     "Outage coordination meeting"
+    ],
+    "projects": [
+     "Interconnection study for a wind, solar or battery project",
+     "Relay settings package for a substation rebuild",
+     "Long-range transmission plan for new data-center load",
+     "Distribution circuit upgrade for EV charging"
+    ],
+    "problems_solved": [
+     "Can the grid take this new plant or load?",
+     "Will the relays clear a fault quickly without blacking out healthy areas?",
+     "What upgrades are needed and who pays for them?",
+     "Why did an outage spread?"
+    ],
+    "stakeholders": [
+     "Grid operators (ISO/RTO) and transmission planners",
+     "Renewable and data-center developers",
+     "Relay technicians and line crews",
+     "Substation designers",
+     "State and federal regulators"
+    ],
+    "collaboration": "Team-based study work with peer review of every model and setting; regular contact with developers and field crews.",
+    "environment": "Utility or consultancy office, often hybrid for study work; substation visits for commissioning; occasional after-hours support during outages.",
+    "tools": [
+     "PSS/E or PowerWorld",
+     "ASPEN OneLiner or CAPE (protection)",
+     "ETAP or SKM (distribution and industrial)",
+     "AutoCAD (one-lines and layouts)",
+     "Relay vendor software (e.g. SEL)",
+     "Python for automating study runs"
+    ],
+    "kpis": [
+     "Studies delivered on time for the interconnection queue",
+     "Relay misoperations",
+     "Outage duration and frequency (SAIDI/SAIFI)",
+     "NERC compliance findings",
+     "Projects in service on schedule"
+    ],
+    "strategic_vs_exec": "Juniors run cases and calculate settings; seniors set study scope, approve plans and defend them to regulators and developers.",
+    "entry_vs_senior": "Entry engineers work under a licensed PE on models, settings and drawings; seniors hold a PE, sign and seal work, and lead planning or protection groups."
+   },
+   "skills": [
+    {
+     "id": "power_system_studies",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Load-flow, short-circuit and stability studies and relay setting calculations"
+    },
+    {
+     "id": "electrical_systems",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Three-phase power, transformers, symmetrical components and grounding"
+    },
+    {
+     "id": "attention_to_detail",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "A wrong relay setting can black out a city"
+    },
+    {
+     "id": "quantitative_reasoning",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Checking fault currents and impedances by hand"
+    },
+    {
+     "id": "compliance",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "NERC reliability standards, FERC and utility rules"
+    },
+    {
+     "id": "python",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Automating hundreds of repetitive study cases"
+    },
+    {
+     "id": "systems_thinking",
+     "importance": 2,
+     "essential": false,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "How one new plant shifts flows across a whole region"
+    },
+    {
+     "id": "writing",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Study reports for developers and regulators"
+    },
+    {
+     "id": "cad",
+     "importance": 1,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "AutoCAD one-line diagrams and substation drawings"
+    },
+    {
+     "id": "stakeholder_mgmt",
+     "importance": 1,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Explaining study results and upgrade costs to developers"
+    }
+   ],
+   "differentiating_skills": [
+    "power_system_studies",
+    "electrical_systems",
+    "compliance"
+   ],
+   "motivations": {
+    "primary": [
+     "social_impact",
+     "problem_solving",
+     "security"
+    ],
+    "secondary": [
+     "mastery",
+     "data"
+    ],
+    "why_rewarding": "Your work keeps the lights on for millions of people and decides how fast clean energy can connect.",
+    "drawn_to": "Electrical engineering students who liked circuits and power classes and want a stable, mission-driven career.",
+    "not_for": "People who want to build gadgets they can hold, move fast like a startup, or avoid standards and documentation."
+   },
+   "dims": {
+    "collab": 1,
+    "structure": -1,
+    "mode": 2,
+    "level": 1,
+    "pace": -1,
+    "variability": -1,
+    "audience": -1,
+    "autonomy": 0,
+    "breadth": -1,
+    "horizon": -1,
+    "stability": -2,
+    "competition": -1,
+    "schedule": -1,
+    "location": 0,
+    "physical": -1
+   },
+   "experience": {
+    "stressors": [
+     "Interconnection-queue deadlines",
+     "Relay misoperation reviews",
+     "Storm and outage call-outs"
+    ],
+    "frustrations": [
+     "Huge backlog of studies",
+     "Slow utility approval processes",
+     "Repetitive study cases"
+    ],
+    "burnout_risk": "low",
+    "hours": "40-45; occasional after-hours outage or commissioning support",
+    "work_life": "Among the most predictable engineering jobs; storms and commissioning add occasional long days.",
+    "loves": [
+     "Very stable employers",
+     "Clear role in the clean-energy buildout",
+     "Deep, respected technical craft"
+    ],
+    "dislikes": [
+     "Bureaucracy",
+     "Results take years to show",
+     "Lots of standards and paperwork"
+    ]
+   },
+   "pay": {
+    "region": "US",
+    "currency": "USD",
+    "entry": {
+     "low": 59000,
+     "high": 107000
+    },
+    "mid": {
+     "low": null,
+     "high": null
+    },
+    "senior": {
+     "low": null,
+     "high": null
+    },
+    "median": 120630,
+    "median_basis": "BLS OOH May 2025 median for SOC 17-2071 Electrical engineers ($120,630); covers all electrical engineers, not only power systems engineers.",
+    "confidence": "estimated",
+    "source_ids": [
+     "s25",
+     "s26",
+     "s27",
+     "s28"
+    ],
+    "structure": "Base salary plus small annual incentive at utilities; pensions at some utilities; overtime or call-out pay possible.",
+    "variability": "low",
+    "factors": [
+     "Utility vs. consultancy (consultancies often pay more)",
+     "PE license",
+     "Region (California and Northeast utilities pay more)"
+    ],
+    "geography": "Jobs exist in every state wherever there are utilities; pay is highest in California, the Northeast and fast-growing Texas and Southwest grids.",
+    "notes": "Estimated because the median is for all electrical engineers. Entry band is triangulated: low = Payscale power system protection engineer 10th percentile ($59k, all experience levels; average $76,310, 90th $113k); Zippia entry-level protection engineer estimate about $70,000; high = Salary.com figure for a TRC 'System Protection Engineer I' ($88,179-$107,314, consultancy). Typical utility entry offers appear to sit around $66k-$85k. No level-matched mid or senior bands found."
+   },
+   "outlook": {
+    "demand": "growing",
+    "projection": {
+     "pct": 8,
+     "period": "2025-2035",
+     "basis": "BLS electrical and electronics engineers (SOC 17-2070 group; 'much faster than average'; about 17,500 openings a year); not specific to power engineers",
+     "source_id": "s25"
+    },
+    "trends": [
+     "Large interconnection queues of solar, wind and storage",
+     "Data-center and electrification load growth",
+     "Grid hardening against wildfire and storms"
+    ],
+    "emerging": [
+     "Inverter-based resource and EMT modeling",
+     "Grid-forming inverters",
+     "Distributed energy resource integration"
+    ],
+    "ai_exposure": "medium",
+    "ai_notes": "Automation and AI can set up and screen study cases faster; engineering judgment, PE sign-off and NERC accountability stay human.",
+    "stability": "Very stable: utilities are regulated and essential; consultancies are busier but more cyclical.",
+    "advancement": "PE license, then principal engineer or group leadership in planning, protection or substation engineering; some move to grid operators or developers.",
+    "future_specializations": [
+     "Inverter-based resource modeling",
+     "Large-load (data center) interconnection",
+     "Distribution system planning for EVs and rooftop solar"
+    ]
+   },
+   "confidence": 0.62,
+   "missing": [
+    "pay.mid",
+    "pay.senior"
+   ],
+   "claims": [
+    {
+     "text": "BLS: median annual wage for electrical engineers was $120,630 in May 2025 (electronics engineers except computer: $130,220); about 199,700 electrical engineer jobs in 2025.",
+     "source_id": "s25",
+     "kind": "verified"
+    },
+    {
+     "text": "BLS: employment of electrical and electronics engineers projected to grow 8% from 2025 to 2035, about 17,500 openings a year; electric power generation, transmission and distribution is among the largest employers.",
+     "source_id": "s25",
+     "kind": "verified"
+    },
+    {
+     "text": "Payscale 2026: power system protection engineer average base about $76,310 (10th-90th percentile $59k-$113k).",
+     "source_id": "s26",
+     "kind": "verified"
+    },
+    {
+     "text": "Zippia: entry-level protection engineer salary about $70,000 a year.",
+     "source_id": "s27",
+     "kind": "verified"
+    },
+    {
+     "text": "Salary.com lists TRC Companies' System Protection Engineer I at $94,634 average (range $88,179-$107,314).",
+     "source_id": "s28",
+     "kind": "verified"
+    },
+    {
+     "text": "DOE career map: power systems engineers evaluate interconnection standards and transmission feasibility and perform system impact and facility studies.",
+     "source_id": "s29",
+     "kind": "verified"
+    },
+    {
+     "text": "DOE career map: entry-level work includes gathering system data from utilities and vendors for modeling; PE certification may be required.",
+     "source_id": "s30",
+     "kind": "verified"
+    },
+    {
+     "text": "A transmission-planning graduate posting describes steady-state, short-circuit and economic assessments, NERC/FERC/PUC compliance support, and designing substations under limited supervision.",
+     "source_id": "s31",
+     "kind": "verified"
+    },
+    {
+     "text": "Some electric cooperative entry-level engineering roles require no prior utility experience and provide training.",
+     "source_id": "s32",
+     "kind": "verified"
+    },
+    {
+     "text": "An entry-level power system studies posting requires EIT certification and expects progress toward a PE license.",
+     "source_id": "s33",
+     "kind": "verified"
+    },
+    {
+     "text": "PG&E posts an 'Associate System Protection Engineer' entry title.",
+     "source_id": "s34",
+     "kind": "verified"
+    },
+    {
+     "text": "PSS/E, PowerWorld, ASPEN OneLiner/CAPE and relay vendor software are the usual study and protection tools (not confirmed in the postings returned by search).",
+     "kind": "common_pattern"
+    }
+   ],
+   "researched_at": "2026-12-06"
+  },
+  {
+   "id": "eng.materials",
+   "name": "Materials engineering (metals, composites and failure analysis)",
+   "parent_field": "eng",
+   "function": "eng.chemical",
+   "industry_ids": [
+    "mobility",
+    "manufacturing",
+    "defense",
+    "tech",
+    "energy"
+   ],
+   "subcategory": "Material selection, specifications and failure analysis",
+   "status": "established",
+   "summary": "You pick and test the metals, plastics and composites that products are made of, and when a part cracks or corrodes you cut it open and figure out why.",
+   "titles": {
+    "entry": [
+     "Materials Engineer I",
+     "Associate Materials and Processes Engineer",
+     "Metallurgical Engineer I"
+    ],
+    "common": [
+     "Materials Engineer",
+     "Materials and Processes (M&P) Engineer",
+     "Metallurgical Engineer",
+     "Failure Analysis Engineer"
+    ],
+    "alternative": [
+     "Composites Engineer",
+     "Corrosion Engineer",
+     "Polymer Engineer",
+     "Welding and Metallurgy Engineer"
+    ]
+   },
+   "industries": [
+    "Aerospace and defense",
+    "Semiconductors and electronics",
+    "Automotive and EVs",
+    "Steel, aluminum and metals production",
+    "Oil and gas (corrosion)",
+    "Medical implants"
+   ],
+   "employers": [
+    "Boeing",
+    "SpaceX",
+    "GE Aerospace",
+    "Intel",
+    "Alcoa",
+    "Corning"
+   ],
+   "seniority": [
+    {
+     "level": "entry",
+     "title": "Materials Engineer I / Associate M&P Engineer",
+     "years": "0-2"
+    },
+    {
+     "level": "mid",
+     "title": "Materials Engineer II-III",
+     "years": "2-7"
+    },
+    {
+     "level": "senior",
+     "title": "Senior / Principal Materials Engineer",
+     "years": "7-15"
+    },
+    {
+     "level": "lead",
+     "title": "Materials Lab Manager or Technical Fellow",
+     "years": "15+"
+    }
+   ],
+   "progression": "Lab internship -> Materials Engineer I -> Materials Engineer II/III -> Senior/Principal (material-family authority) -> Lab Manager or Technical Fellow",
+   "related": [
+    "hardware.test_reliability",
+    "manufact.quality",
+    "eng.aerospace",
+    "manufact.semiconductor_fab"
+   ],
+   "education": {
+    "typical": "Bachelor's in materials science and engineering or metallurgical engineering; master's or PhD common in R&D roles",
+    "certifications": [
+     "FE exam (optional)",
+     "ASM or AWS short courses (optional)"
+    ],
+    "pathways": [
+     "Undergraduate research in a materials lab",
+     "Co-op in a metallurgy, composites or failure analysis lab",
+     "Starting as a manufacturing or quality engineer"
+    ]
+   },
+   "new_grad_access": "medium",
+   "work": {
+    "description": "You are the expert on what things are made of. You choose and qualify metals, polymers, ceramics and composites for a product, write material and process specifications (heat treatment, coatings, welding, bonding), and test samples for strength, corrosion and fatigue. When a part fails in testing or in the field, you lead the failure analysis: cutting, polishing and etching it, examining the fracture under optical and scanning electron microscopes, and reporting the root cause and fix. In aerospace this is often called materials and processes (M&P); the same work exists in semiconductors, cars, metals production, oil and gas, and medical implants.",
+    "responsibilities": [
+     "Select and qualify materials and suppliers for new designs",
+     "Write material and process specifications (heat treat, coatings, joining)",
+     "Run or direct mechanical, corrosion and chemical tests",
+     "Lead failure analyses and recommend corrective actions",
+     "Help manufacturing solve process problems in welding, casting or composite curing",
+     "Review supplier certifications and test reports against specs"
+    ],
+    "day_to_day": [
+     "Section a cracked bracket, polish and etch it, and look at the grain structure under a microscope",
+     "Read a fracture surface in the SEM and spot fatigue marks starting at a machining scratch",
+     "Compare tensile results from three suppliers' aluminum lots against the specification",
+     "Answer a design engineer asking which stainless steel will survive seawater",
+     "Write a failure analysis report with photos, root cause and recommended fix"
+    ],
+    "weekly": [
+     "Failure review board",
+     "Material review board for nonconforming parts",
+     "Supplier quality call",
+     "Lab test planning"
+    ],
+    "projects": [
+     "Qualify a cheaper alloy or composite",
+     "Root-cause a field corrosion problem",
+     "Develop a heat-treat process for 3D-printed metal parts",
+     "Write a company material specification"
+    ],
+    "problems_solved": [
+     "Why did this part fail?",
+     "Which material survives these temperatures, loads and chemicals?",
+     "Is this supplier's material good enough?",
+     "How to make a part lighter or cheaper without losing strength"
+    ],
+    "stakeholders": [
+     "Design engineers",
+     "Manufacturing and quality engineers",
+     "Suppliers",
+     "Lab technicians",
+     "Customers receiving failure reports"
+    ],
+    "collaboration": "You are the specialist other engineers come to; lab work is often independent, and findings go to design, quality and supplier teams.",
+    "environment": "On site, split between a materials lab and the office, with some plant-floor visits; lab work requires PPE.",
+    "tools": [
+     "Metallography saws, polishers and optical microscopes",
+     "Scanning electron microscope with EDS",
+     "Tensile, hardness and fatigue testers",
+     "X-ray diffraction or spectroscopy",
+     "Minitab or Excel",
+     "Material property databases (e.g. MMPDS)"
+    ],
+    "kpis": [
+     "Failure analyses closed with a confirmed root cause",
+     "Materials qualified on schedule",
+     "Scrap and nonconformances from material problems",
+     "Repeat field failures"
+    ],
+    "strategic_vs_exec": "Executional lab and analysis work early; seniors set material strategy and approve qualifications.",
+    "entry_vs_senior": "Entry engineers prepare samples, run tests and draft reports; seniors own specifications, lead investigations and become the company authority on a material family."
+   },
+   "skills": [
+    {
+     "id": "materials_characterization",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Metallography, SEM/EDS, hardness and tensile tests, fractography"
+    },
+    {
+     "id": "science_domain",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Metallurgy, polymer science, phase diagrams, corrosion and fatigue"
+    },
+    {
+     "id": "root_cause",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Proving why a part failed, not just guessing"
+    },
+    {
+     "id": "lab_techniques",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Safe, repeatable sample preparation and testing"
+    },
+    {
+     "id": "writing",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Failure analysis reports and specifications"
+    },
+    {
+     "id": "critical_thinking",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Ruling out competing failure explanations"
+    },
+    {
+     "id": "attention_to_detail",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Reading small features on fracture surfaces and certs"
+    },
+    {
+     "id": "quality_control",
+     "importance": 1,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Checking supplier material certifications against specs"
+    },
+    {
+     "id": "statistics",
+     "importance": 1,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Comparing property data across lots and suppliers"
+    }
+   ],
+   "differentiating_skills": [
+    "materials_characterization",
+    "science_domain",
+    "root_cause"
+   ],
+   "motivations": {
+    "primary": [
+     "curiosity",
+     "problem_solving",
+     "mastery"
+    ],
+    "secondary": [
+     "tangible",
+     "data"
+    ],
+    "why_rewarding": "You get to be the detective who finds the tiny flaw that explains a big failure.",
+    "drawn_to": "People who loved chemistry and physics labs and like becoming the go-to expert on one deep subject.",
+    "not_for": "People who want to design whole products, lead big teams early, or work remotely; it is a smaller field with fewer openings."
+   },
+   "dims": {
+    "collab": 1,
+    "structure": 0,
+    "mode": 2,
+    "level": 1,
+    "pace": 0,
+    "variability": 1,
+    "audience": -2,
+    "autonomy": 0,
+    "breadth": -2,
+    "horizon": 0,
+    "stability": -1,
+    "competition": -1,
+    "schedule": -1,
+    "location": -2,
+    "physical": 1
+   },
+   "experience": {
+    "stressors": [
+     "Urgent failure investigations when a production line or fleet is stopped",
+     "Being the person who says whether a part can ship or fly"
+    ],
+    "frustrations": [
+     "Getting called only when something breaks",
+     "Supplier data that does not match your tests",
+     "Repetitive sample preparation"
+    ],
+    "burnout_risk": "low",
+    "hours": "40-50; spikes during urgent failure investigations",
+    "work_life": "Mostly predictable lab and office hours.",
+    "loves": [
+     "Detective work under the microscope",
+     "Deep expertise",
+     "Every failure is a new puzzle"
+    ],
+    "dislikes": [
+     "Small field with fewer openings",
+     "Lab prep can be tedious",
+     "Limited remote work"
+    ]
+   },
+   "pay": {
+    "region": "US",
+    "currency": "USD",
+    "entry": {
+     "low": 59000,
+     "high": 96000
+    },
+    "mid": {
+     "low": null,
+     "high": null
+    },
+    "senior": {
+     "low": null,
+     "high": null
+    },
+    "median": 112860,
+    "median_basis": "BLS OEWS May 2025 national median for SOC 17-2131 Materials engineers ($112,860) as published by O*NET (exact SOC). The BLS OOH page returned by search still showed May 2024: $108,310.",
+    "confidence": "sourced",
+    "source_ids": [
+     "s35",
+     "s36",
+     "s37",
+     "s38"
+    ],
+    "structure": "Base salary plus annual bonus at larger companies.",
+    "variability": "low",
+    "factors": [
+     "Industry (aerospace and semiconductors pay more)",
+     "Degree level (MS/PhD for R&D)",
+     "Metro area"
+    ],
+    "geography": "Concentrated near aerospace, semiconductor and metals hubs; Los Angeles entry-level average about $80,530 (Payscale).",
+    "notes": "Entry = Payscale 2026 entry-level materials engineer 10th-90th percentile ($59k-$96k, average $76,175). Payscale early-career average $85,982 (90th percentile about $112k); no low end given, so mid is left null. O*NET/BLS May 2025: lowest 10% $72,300 or less, highest 10% $175,720 or more. No senior band found."
+   },
+   "outlook": {
+    "demand": "growing",
+    "projection": {
+     "pct": 6,
+     "period": "2024-2034",
+     "basis": "BLS SOC 17-2131 Materials engineers, OOH page as returned by search ('faster than average'; 23,000 jobs in 2024). Secondary sites citing BLS give 7.5% (Apollo Technical) and 8.1% (ASU) for 2025-35; the official 2025-35 figure was not confirmed.",
+     "source_id": "s36"
+    },
+    "trends": [
+     "Additive manufacturing (3D-printed metal parts)",
+     "Lightweight composites in aircraft and EVs",
+     "New semiconductor and battery materials"
+    ],
+    "emerging": [
+     "Materials informatics and AI-guided alloy design",
+     "High-temperature materials for hypersonics",
+     "Recycled and low-carbon metals"
+    ],
+    "ai_exposure": "low",
+    "ai_notes": "AI image analysis helps read micrographs and materials-informatics tools speed alloy screening; hands-on testing, failure investigation and sign-off stay human.",
+    "stability": "Steady specialist demand across many industries; small field, so openings are fewer.",
+    "advancement": "Technical expert ladder (principal, fellow), lab management, or moves into quality, manufacturing or R&D leadership.",
+    "future_specializations": [
+     "Additive manufacturing materials",
+     "Battery and semiconductor materials",
+     "Composites for aerospace and EVs"
+    ]
+   },
+   "confidence": 0.6,
+   "missing": [
+    "pay.mid",
+    "pay.senior"
+   ],
+   "claims": [
+    {
+     "text": "O*NET (BLS 2025 wage data): materials engineers' national median $112,860; 10% earn $72,300 or less, 10% $175,720 or more.",
+     "source_id": "s35",
+     "kind": "verified"
+    },
+    {
+     "text": "BLS OOH (as returned by search): May 2024 median $108,310; 23,000 jobs in 2024; 6% projected growth 2024-34.",
+     "source_id": "s36",
+     "kind": "verified"
+    },
+    {
+     "text": "Payscale 2026: entry-level materials engineer average base $76,175 (10th-90th percentile $59k-$96k); listed duties include investigating product failures and materials problems.",
+     "source_id": "s37",
+     "kind": "verified"
+    },
+    {
+     "text": "Payscale 2026: early-career materials engineer average $85,982, 90th percentile near $112k.",
+     "source_id": "s38",
+     "kind": "verified"
+    },
+    {
+     "text": "Apollo Technical reports BLS projects 7.5% growth 2025-35 with about 1,300 openings a year.",
+     "source_id": "s39",
+     "kind": "verified"
+    },
+    {
+     "text": "ASU's career page lists +8.1% projected change for 2025-35 (conflicts with Apollo Technical).",
+     "source_id": "s40",
+     "kind": "verified"
+    },
+    {
+     "text": "Aerospace companies commonly hire materials engineers under the title 'Materials and Processes (M&P) Engineer'.",
+     "kind": "common_pattern"
+    },
+    {
+     "text": "Kept as its own profile because it has its own SOC (17-2131), its own degree, distinct entry-level salary pages and a lab/failure-analysis day unlike design or test roles.",
+     "kind": "inference"
+    }
+   ],
+   "researched_at": "2026-12-06"
+  }
+ ],
+ "clusters": [
+  {
+   "id": "eng.c1",
+   "name": "Designing things where failure can kill: aircraft, devices or the materials inside them",
+   "members": [
+    "eng.aerospace",
+    "eng.biomedical",
+    "eng.materials",
+    "hardware.mechanical_design"
+   ],
+   "common": "All four design or qualify physical parts with CAD, analysis and testing, and students often think of them as 'mechanical engineering with a theme'; the first three work under strict safety regulators.",
+   "differences": [
+    {
+     "id": "eng.aerospace",
+     "distinct": "Proves flight hardware meets requirements under FAA, NASA or defense rules; often needs US citizenship or a clearance",
+     "responsibilities": "Stress, aero, propulsion or GNC analysis; design reviews; ground and flight tests",
+     "skills": [
+      "science_domain",
+      "finite_element_analysis",
+      "requirements_traceability"
+     ],
+     "motivations": [
+      "innovation",
+      "building"
+     ],
+     "preferences": "Most analytical, longest horizon, strictly on site"
+    },
+    {
+     "id": "eng.biomedical",
+     "distinct": "Designs devices that touch patients and documents everything for the FDA",
+     "responsibilities": "Design inputs, bench verification, design history file, risk file",
+     "skills": [
+      "medical_device_design_controls",
+      "risk_assessment",
+      "hardware_test_engineering"
+     ],
+     "motivations": [
+      "social_impact",
+      "building"
+     ],
+     "preferences": "More documentation-heavy, some clinician contact, slightly more hybrid"
+    },
+    {
+     "id": "eng.materials",
+     "distinct": "Owns what parts are made of and explains why they failed, rather than designing the part's shape",
+     "responsibilities": "Material selection, specifications, lab testing, failure analysis",
+     "skills": [
+      "materials_characterization",
+      "science_domain",
+      "root_cause"
+     ],
+     "motivations": [
+      "curiosity",
+      "mastery"
+     ],
+     "preferences": "Deepest specialist, most lab hands-on time"
+    },
+    {
+     "id": "hardware.mechanical_design",
+     "distinct": "Designs consumer or industrial product parts in CAD with faster cycles and lighter regulation",
+     "responsibilities": "CAD, drawings, tolerances, prototypes, supplier handoff",
+     "skills": [
+      "cad",
+      "gdt_tolerance_analysis",
+      "design_for_manufacturing"
+     ],
+     "motivations": [
+      "building",
+      "creativity"
+     ],
+     "preferences": "Faster pace, more creative, fewer regulatory documents"
+    }
+   ],
+   "question_ids": [
+    "eng.q1",
+    "eng.q2",
+    "eng.q3",
+    "eng.q4"
+   ],
+   "fit_patterns": [
+    {
+     "id": "eng.aerospace",
+     "pattern": "Picks the cracking wing or rocket engine (q1a), the design-review stress analysis (q2d) and can live with clearance rules (q3d)"
+    },
+    {
+     "id": "eng.biomedical",
+     "pattern": "Picks the catheter (q1b), the FDA test protocol (q2c), design controls (q3a) and surgeons using the device (q4b)"
+    },
+    {
+     "id": "eng.materials",
+     "pattern": "Picks the snapped bolts (q1e), the electron microscope (q2e), material specs (q3e) and the approved alloy (q4e)"
+    },
+    {
+     "id": "hardware.mechanical_design",
+     "pattern": "Drawn to aerospace or devices but rejects heavy regulation and documentation answers"
+    }
+   ]
+  },
+  {
+   "id": "eng.c2",
+   "name": "Same degree, different job: plant and grid engineering vs. their look-alikes",
+   "members": [
+    "eng.chemical_process",
+    "labsci.process_dev",
+    "eng.power_systems",
+    "hardware.electrical_hardware"
+   ],
+   "common": "Chemical and electrical engineering students see these as the default jobs for their degree; each pair shares the degree but not the day.",
+   "differences": [
+    {
+     "id": "eng.chemical_process",
+     "distinct": "Runs and improves continuous chemical plants and refineries, on the unit in PPE, under process-safety rules",
+     "responsibilities": "Unit monitoring, troubleshooting, MOC, turnarounds, debottlenecks",
+     "skills": [
+      "chemical_process_design",
+      "process_safety_mgmt"
+     ],
+     "motivations": [
+      "tangible",
+      "money"
+     ],
+     "preferences": "Most collaborative and hands-on, fast pace, on site at industrial locations"
+    },
+    {
+     "id": "labsci.process_dev",
+     "distinct": "Develops how living cells make biologic drugs, mostly in a lab with bioreactors at small and pilot scale",
+     "responsibilities": "Cell culture and purification development, scale-up, tech transfer",
+     "skills": [
+      "bioprocessing",
+      "lab_techniques"
+     ],
+     "motivations": [
+      "social_impact",
+      "curiosity"
+     ],
+     "preferences": "Lab-based, scientist titles, biology-heavy"
+    },
+    {
+     "id": "eng.power_systems",
+     "distinct": "Models and protects the high-voltage grid for utilities; studies, relay settings and substations",
+     "responsibilities": "Load-flow and short-circuit studies, interconnection studies, relay settings",
+     "skills": [
+      "power_system_studies",
+      "electrical_systems",
+      "compliance"
+     ],
+     "motivations": [
+      "social_impact",
+      "security"
+     ],
+     "preferences": "Desk and model-based, very stable employers, often hybrid"
+    },
+    {
+     "id": "hardware.electrical_hardware",
+     "distinct": "Designs small circuit boards inside products and debugs them on a lab bench",
+     "responsibilities": "Schematics, PCB layout, board bring-up",
+     "skills": [
+      "pcb_design",
+      "electronics"
+     ],
+     "motivations": [
+      "building",
+      "innovation"
+     ],
+     "preferences": "Product-company pace, more startup exposure"
+    }
+   ],
+   "question_ids": [
+    "eng.q2",
+    "eng.q5",
+    "eng.q6"
+   ],
+   "fit_patterns": [
+    {
+     "id": "eng.chemical_process",
+     "pattern": "Picks walking the process unit (q2a), the continuous plant (q6a) and the energy-saving result (q4c)"
+    },
+    {
+     "id": "labsci.process_dev",
+     "pattern": "Picks scaling living cells (q6b) over the chemical plant"
+    },
+    {
+     "id": "eng.power_systems",
+     "pattern": "Picks the grid model (q2b), the grid and relays (q5a) and the wind-farm hookup (q4d)"
+    },
+    {
+     "id": "hardware.electrical_hardware",
+     "pattern": "Picks circuit boards inside products (q5b)"
+    }
+   ]
+  },
+  {
+   "id": "eng.lx1",
+   "name": "Chemical process engineer vs. manufacturing engineer",
+   "kind": "lookalike",
+   "members": [
+    "eng.chemical_process",
+    "hardware.manufacturing"
+   ],
+   "common": "Both carry the title 'process engineer' and work in plants to raise output and cut defects.",
+   "differences": [
+    {
+     "id": "eng.chemical_process",
+     "distinct": "Continuous chemistry: reactors, distillation columns and pumps in refineries and chemical plants; mass and energy balances and process safety."
+    },
+    {
+     "id": "hardware.manufacturing",
+     "distinct": "Discrete parts: assembly lines, fixtures and tests for products like devices and cars; cycle time, yield and defect root causes."
+    }
+   ],
+   "question_ids": []
+  }
+ ],
+ "questions": [
+  {
+   "id": "eng.q1",
+   "stage": "refine",
+   "prompt": "Every engineer here prevents some kind of disaster. Which one would you most want to be the person stopping?",
+   "choices": [
+    {
+     "id": "a",
+     "label": "A wing bracket cracking after 40,000 flights, or a rocket engine failing at launch",
+     "effects": {
+      "eng.aerospace": 3,
+      "eng.materials": 1
+     },
+     "motivations": [
+      "innovation"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "A heart catheter kinking inside a patient during surgery",
+     "effects": {
+      "eng.biomedical": 3
+     },
+     "motivations": [
+      "social_impact"
+     ]
+    },
+    {
+     "id": "c",
+     "label": "A reactor overheating and releasing toxic gas near a town",
+     "effects": {
+      "eng.chemical_process": 3
+     },
+     "dims": {
+      "physical": 1
+     },
+     "motivations": [
+      "tangible"
+     ]
+    },
+    {
+     "id": "d",
+     "label": "A substation fault blacking out 200,000 homes in a heat wave",
+     "effects": {
+      "eng.power_systems": 3
+     },
+     "motivations": [
+      "social_impact"
+     ]
+    },
+    {
+     "id": "e",
+     "label": "A batch of steel bolts snapping at half their rated strength, and nobody knows why",
+     "effects": {
+      "eng.materials": 3,
+      "eng.aerospace": 1
+     },
+     "motivations": [
+      "curiosity"
+     ]
+    }
+   ],
+   "differentiates": [
+    "eng.aerospace",
+    "eng.biomedical",
+    "eng.chemical_process",
+    "eng.power_systems",
+    "eng.materials"
+   ],
+   "dimensions": [],
+   "why": "Opens with the stakes each discipline protects: flight safety, patients, plant safety, the grid, or material integrity."
+  },
+  {
+   "id": "eng.q2",
+   "stage": "refine",
+   "prompt": "Pick the Tuesday that sounds best.",
+   "choices": [
+    {
+     "id": "a",
+     "label": "Walk a hot, loud process unit in a hard hat with an operator, then adjust a column's targets to squeeze out more product",
+     "effects": {
+      "eng.chemical_process": 3,
+      "eng.power_systems": -1
+     },
+     "dims": {
+      "physical": 1,
+      "collab": 2
+     },
+     "motivations": [
+      "tangible"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "Run a computer model of the grid to see if a new solar farm overloads any lines, then write up the upgrades it needs",
+     "effects": {
+      "eng.power_systems": 3,
+      "eng.chemical_process": -1
+     },
+     "dims": {
+      "physical": -2,
+      "mode": 2
+     },
+     "motivations": [
+      "data"
+     ]
+    },
+    {
+     "id": "c",
+     "label": "Run 30 device samples through a written test protocol in the lab and document every result for the FDA file",
+     "effects": {
+      "eng.biomedical": 3,
+      "eng.materials": 1
+     },
+     "dims": {
+      "structure": -2
+     },
+     "motivations": [
+      "social_impact"
+     ]
+    },
+    {
+     "id": "d",
+     "label": "Finish a stress analysis of a rocket-engine mount for a design review where every margin will be challenged",
+     "effects": {
+      "eng.aerospace": 3,
+      "hardware.simulation_cae": 1
+     },
+     "dims": {
+      "mode": 2
+     },
+     "motivations": [
+      "mastery"
+     ]
+    },
+    {
+     "id": "e",
+     "label": "Polish and etch a cracked part, then read its fracture surface under an electron microscope",
+     "effects": {
+      "eng.materials": 3,
+      "hardware.test_reliability": 1
+     },
+     "dims": {
+      "physical": 1,
+      "breadth": -2
+     },
+     "motivations": [
+      "curiosity"
+     ]
+    }
+   ],
+   "differentiates": [
+    "eng.chemical_process",
+    "eng.power_systems",
+    "eng.biomedical",
+    "eng.aerospace",
+    "eng.materials"
+   ],
+   "dimensions": [
+    "physical",
+    "collab",
+    "mode",
+    "structure"
+   ],
+   "follow_up": {
+    "a": [
+     "eng.q6"
+    ],
+    "b": [
+     "eng.q5"
+    ]
+   },
+   "why": "Separates the five by where the day happens: plant floor, grid model, device lab, analysis desk or microscope."
+  },
+  {
+   "id": "eng.q3",
+   "stage": "refine",
+   "prompt": "All of these jobs have strict rules. Which set could you live with every day?",
+   "choices": [
+    {
+     "id": "a",
+     "label": "FDA design controls: every requirement traced to a test and every change signed off",
+     "effects": {
+      "eng.biomedical": 3,
+      "eng.aerospace": 1
+     },
+     "dims": {
+      "structure": -2
+     },
+     "motivations": [
+      "security"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "Process-safety rules: a hazard review and formal sign-off before changing any valve or setpoint",
+     "effects": {
+      "eng.chemical_process": 3
+     },
+     "dims": {
+      "pace": 1
+     },
+     "motivations": [
+      "tangible"
+     ]
+    },
+    {
+     "id": "c",
+     "label": "Grid reliability standards that every relay setting and study must meet",
+     "effects": {
+      "eng.power_systems": 3
+     },
+     "dims": {
+      "stability": -2
+     },
+     "motivations": [
+      "security"
+     ]
+    },
+    {
+     "id": "d",
+     "label": "Security-clearance and export-control rules that decide which rooms, files and projects you can touch",
+     "effects": {
+      "eng.aerospace": 3
+     },
+     "dims": {
+      "location": -2
+     },
+     "motivations": [
+      "innovation"
+     ]
+    },
+    {
+     "id": "e",
+     "label": "Material specifications and test standards that say exactly how a metal must be made and proven",
+     "effects": {
+      "eng.materials": 3,
+      "eng.aerospace": 1
+     },
+     "dims": {
+      "breadth": -2
+     },
+     "motivations": [
+      "mastery"
+     ]
+    }
+   ],
+   "differentiates": [
+    "eng.biomedical",
+    "eng.chemical_process",
+    "eng.power_systems",
+    "eng.aerospace",
+    "eng.materials"
+   ],
+   "dimensions": [
+    "structure",
+    "location",
+    "stability"
+   ],
+   "why": "Each discipline has a defining rulebook; tolerance for that specific kind of rule predicts fit better than interest alone."
+  },
+  {
+   "id": "eng.q4",
+   "stage": "refine",
+   "prompt": "Which result would make your year?",
+   "choices": [
+    {
+     "id": "a",
+     "label": "Watching a satellite or aircraft you worked on fly for the first time, after four years of work",
+     "effects": {
+      "eng.aerospace": 3
+     },
+     "dims": {
+      "horizon": -2
+     },
+     "motivations": [
+      "achievement"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "Hearing that surgeons used your device on real patients after FDA clearance",
+     "effects": {
+      "eng.biomedical": 3
+     },
+     "dims": {
+      "horizon": -2
+     },
+     "motivations": [
+      "social_impact"
+     ]
+    },
+    {
+     "id": "c",
+     "label": "Showing your unit made 3% more product with less energy this quarter because of your change",
+     "effects": {
+      "eng.chemical_process": 3,
+      "hardware.manufacturing": 1
+     },
+     "dims": {
+      "horizon": 1
+     },
+     "motivations": [
+      "tangible",
+      "money"
+     ]
+    },
+    {
+     "id": "d",
+     "label": "Getting a big wind farm connected to the grid safely and on schedule",
+     "effects": {
+      "eng.power_systems": 3
+     },
+     "motivations": [
+      "social_impact"
+     ]
+    },
+    {
+     "id": "e",
+     "label": "Getting a lighter, cheaper alloy approved that the whole company now uses",
+     "effects": {
+      "eng.materials": 3
+     },
+     "motivations": [
+      "mastery"
+     ]
+    }
+   ],
+   "differentiates": [
+    "eng.aerospace",
+    "eng.biomedical",
+    "eng.chemical_process",
+    "eng.power_systems",
+    "eng.materials"
+   ],
+   "dimensions": [
+    "horizon"
+   ],
+   "why": "Separates by the payoff each role offers and how long you wait for it."
+  },
+  {
+   "id": "eng.q5",
+   "stage": "refine",
+   "prompt": "You like electrical engineering. Which electricity do you want to work on?",
+   "choices": [
+    {
+     "id": "a",
+     "label": "The grid: substations, transmission lines and the relays that trip them during a fault",
+     "effects": {
+      "eng.power_systems": 3,
+      "hardware.electrical_hardware": -1
+     },
+     "dims": {
+      "stability": -2
+     },
+     "motivations": [
+      "social_impact"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "Circuit boards inside phones, drones or robots",
+     "effects": {
+      "hardware.electrical_hardware": 3,
+      "eng.power_systems": -1
+     },
+     "dims": {
+      "stability": 1
+     },
+     "motivations": [
+      "building"
+     ]
+    },
+    {
+     "id": "c",
+     "label": "Avionics and flight-control electronics on an aircraft or spacecraft",
+     "effects": {
+      "eng.aerospace": 2,
+      "hardware.electrical_hardware": 1
+     },
+     "motivations": [
+      "innovation"
+     ]
+    },
+    {
+     "id": "d",
+     "label": "Electronics inside a medical device like an insulin pump or pacemaker",
+     "effects": {
+      "eng.biomedical": 2,
+      "hardware.electrical_hardware": 1
+     },
+     "motivations": [
+      "social_impact"
+     ]
+    },
+    {
+     "id": "e",
+     "label": "Climbing poles and building the lines myself",
+     "effects": {
+      "elec.lineworker": 3,
+      "eng.power_systems": 1
+     },
+     "dims": {
+      "physical": 2
+     },
+     "motivations": [
+      "adventure"
+     ]
+    }
+   ],
+   "differentiates": [
+    "eng.power_systems",
+    "hardware.electrical_hardware",
+    "eng.aerospace",
+    "eng.biomedical",
+    "elec.lineworker"
+   ],
+   "dimensions": [
+    "stability",
+    "physical"
+   ],
+   "why": "Separates grid power engineering from circuit-board hardware design and from the lineworker trade, which students often lump together as 'electrical'."
+  },
+  {
+   "id": "eng.q6",
+   "stage": "refine",
+   "prompt": "You like chemistry and making things at scale. What do you want to scale up?",
+   "choices": [
+    {
+     "id": "a",
+     "label": "A continuous process making millions of pounds of plastic, fuel or fertilizer a year",
+     "effects": {
+      "eng.chemical_process": 3,
+      "labsci.process_dev": -1
+     },
+     "dims": {
+      "physical": 1
+     },
+     "motivations": [
+      "tangible"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "Living cells that make an antibody drug, from a flask to a 2,000-liter bioreactor",
+     "effects": {
+      "labsci.process_dev": 3,
+      "eng.chemical_process": 1
+     },
+     "motivations": [
+      "social_impact"
+     ]
+    },
+    {
+     "id": "c",
+     "label": "A new battery or semiconductor material moving from lab samples to a pilot line",
+     "effects": {
+      "eng.materials": 2,
+      "eng.chemical_process": 1,
+      "hardware.battery_energy": 1
+     },
+     "motivations": [
+      "innovation"
+     ]
+    },
+    {
+     "id": "d",
+     "label": "A coating or polymer for a medical implant that must pass biocompatibility tests",
+     "effects": {
+      "eng.biomedical": 2,
+      "eng.materials": 2
+     },
+     "motivations": [
+      "helping"
+     ]
+    }
+   ],
+   "differentiates": [
+    "eng.chemical_process",
+    "labsci.process_dev",
+    "eng.materials",
+    "eng.biomedical"
+   ],
+   "dimensions": [
+    "physical"
+   ],
+   "why": "Separates plant chemical engineering from bioprocess development (labsci) and from materials and device work."
+  }
+ ],
+ "new_skills": [
+  {
+   "id": "requirements_traceability",
+   "name": "Engineering requirements and verification traceability",
+   "category": "technical",
+   "definition": "Writing testable 'shall' requirements for a regulated product, tracing each one to a design output and a verification test or analysis (in tools like DOORS or Jama), and closing them out with evidence before a design review, flight or regulatory submission"
+  },
+  {
+   "id": "medical_device_design_controls",
+   "name": "Medical device design controls and risk management",
+   "category": "knowledge",
+   "definition": "Working inside FDA design controls (21 CFR 820 / QMSR, ISO 13485) and device risk management (ISO 14971): design inputs and outputs, verification and validation, the design history file, FMEAs and design reviews"
+  },
+  {
+   "id": "chemical_process_design",
+   "name": "Chemical process design and simulation",
+   "category": "technical",
+   "definition": "Mass and energy balances, sizing reactors, columns, heat exchangers and pumps, reading and marking up P&IDs and process flow diagrams, and modeling a unit in a process simulator such as Aspen HYSYS or Aspen Plus"
+  },
+  {
+   "id": "process_safety_mgmt",
+   "name": "Process safety management (PSM, HAZOP, MOC)",
+   "category": "knowledge",
+   "definition": "The rules and methods that keep chemical plants and refineries from fires, explosions and toxic releases: OSHA process safety management, hazard and operability reviews (HAZOP), management of change, relief and interlock design"
+  },
+  {
+   "id": "power_system_studies",
+   "name": "Power system studies and protection",
+   "category": "technical",
+   "definition": "Modeling the high-voltage grid to run load-flow, short-circuit and stability studies (in tools like PSS/E, PowerWorld or ETAP) and calculating and coordinating protective relay settings so faults are cleared without blacking out healthy areas"
+  },
+  {
+   "id": "materials_characterization",
+   "name": "Materials testing, characterization and failure analysis",
+   "category": "technical",
+   "definition": "Identifying what a material is and why it failed: metallography (sectioning, polishing, etching), optical and scanning electron microscopy with EDS, hardness, tensile and fatigue tests, and reading fracture surfaces"
+  }
+ ],
+ "sources": [
+  {
+   "id": "s1",
+   "title": "Aerospace Engineers (Occupational Outlook Handbook)",
+   "publisher": "U.S. Bureau of Labor Statistics",
+   "url": "https://www.bls.gov/ooh/architecture-and-engineering/aerospace-engineers.htm",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "government"
+  },
+  {
+   "id": "s2",
+   "title": "Average Entry-Level Aerospace Engineer Salary",
+   "publisher": "Payscale",
+   "url": "https://www.payscale.com/research/US/Job=Aerospace_Engineer/Salary/0a5473c4/Entry-Level",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s3",
+   "title": "Average Early-Career Aerospace Engineer Salary",
+   "publisher": "Payscale",
+   "url": "https://www.payscale.com/research/US/Job=Aerospace_Engineer/Salary/0a5473c4/Early-Career",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s4",
+   "title": "Average Early-Career Aerospace Engineer Salary at Aerospace Corporation, The",
+   "publisher": "Payscale",
+   "url": "https://www.payscale.com/research/US/Job=Aerospace_Engineer/Salary/7c6663a6/Aerospace-Corporation-The-Early-Career",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s5",
+   "title": "Aerospace Corporation jobs (graduate announcement)",
+   "publisher": "Purdue University Elmore Family School of Electrical and Computer Engineering",
+   "url": "https://engineering.purdue.edu/ECE/Academics/Graduates/Announcements/20220401_Aerospace_Corp_Jobs",
+   "accessed": "2026-12-06",
+   "published": "2022-04",
+   "scope": "US",
+   "type": "academic"
+  },
+  {
+   "id": "s6",
+   "title": "2026 Associate Aeronautical Engineer / Aeronautical Engineer (job posting)",
+   "publisher": "Northrop Grumman",
+   "url": "https://northropgrumman.com/jobs/Engineering/Aeronautical/United-States-of-America/Florida/Melbourne/R10186914/2026-associate-aeronautical-engineer-aeronautical-engineer",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "employer_posting"
+  },
+  {
+   "id": "s7",
+   "title": "2023 Graduate - Missile, Reentry, and Hypersonics Systems Performance (job posting)",
+   "publisher": "Handshake",
+   "url": "https://app.joinhandshake.com/jobs/7228745/share_preview",
+   "accessed": "2026-12-06",
+   "published": "2023",
+   "scope": "US",
+   "type": "employer_posting"
+  },
+  {
+   "id": "s8",
+   "title": "Bioengineers and Biomedical Engineers (Occupational Outlook Handbook)",
+   "publisher": "U.S. Bureau of Labor Statistics",
+   "url": "https://www.bls.gov/ooh/architecture-and-engineering/biomedical-engineers.htm",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "government"
+  },
+  {
+   "id": "s9",
+   "title": "Average Entry-Level Biomedical Engineer Salary",
+   "publisher": "Payscale",
+   "url": "https://www.payscale.com/research/US/Job=Biomedical_Engineer/Salary/e5b421f7/Entry-Level",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s10",
+   "title": "Average Entry-Level Biomedical Engineer with Medical Devices Skills Salary",
+   "publisher": "Payscale",
+   "url": "https://www.payscale.com/research/US/Job=Biomedical_Engineer/Salary/c6f35d55/Entry-Level-Medical-Devices",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s11",
+   "title": "Average Early-Career Biomedical Engineer Salary",
+   "publisher": "Payscale",
+   "url": "https://www.payscale.com/research/US/Job=Biomedical_Engineer/Salary/e5b421f7/Early-Career",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s12",
+   "title": "Engineer I, Product Design (medical device job posting)",
+   "publisher": "Built In",
+   "url": "https://builtin.com/job/engineer-i-product-design/2459457",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "US",
+   "type": "employer_posting"
+  },
+  {
+   "id": "s13",
+   "title": "Chemical Engineers (Occupational Outlook Handbook)",
+   "publisher": "U.S. Bureau of Labor Statistics",
+   "url": "https://www.bls.gov/ooh/architecture-and-engineering/chemical-engineers.htm",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "government"
+  },
+  {
+   "id": "s14",
+   "title": "Average Entry-Level Chemical Process Engineer Salary",
+   "publisher": "Payscale",
+   "url": "https://www.payscale.com/research/US/Job=Chemical_Process_Engineer/Salary/ad5c833c/Entry-Level",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s15",
+   "title": "How much does a chemical process engineer make in oil refining?",
+   "publisher": "Rigzone",
+   "url": "https://www.rigzone.com/insights/salary-1/how-much-does-a-chemical-process-engineer-make-in-oil-refining-125",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "US",
+   "type": "publication"
+  },
+  {
+   "id": "s16",
+   "title": "Chemical Process Engineer, Entry Salary in the United States",
+   "publisher": "Salary.com",
+   "url": "https://www.salary.com/research/salary/opening/chemical-process-engineer-entry-salary",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s17",
+   "title": "Process Engineer, PBF Energy (job posting, Martinez, CA)",
+   "publisher": "Built In LA",
+   "url": "https://www.builtinla.com/job/process-engineer/10187790",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "employer_posting"
+  },
+  {
+   "id": "s18",
+   "title": "Process Engineer III (job posting)",
+   "publisher": "Built In",
+   "url": "https://builtin.com/job/process-engineer-iii/7411570",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "employer_posting"
+  },
+  {
+   "id": "s19",
+   "title": "CHS Inc. Process Engineer (job posting)",
+   "publisher": "Florida International University Career Services",
+   "url": "https://career.fiu.edu/jobs/chs-inc-process-engineer/",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "US",
+   "type": "employer_posting"
+  },
+  {
+   "id": "s20",
+   "title": "What are the tasks of a chemical process engineer in oil refining?",
+   "publisher": "Rigzone",
+   "url": "https://www.rigzone.com/insights/job-descriptions-2/what-are-the-tasks-of-a-chemical-process-engineer-in-oil-refining-330",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "US",
+   "type": "publication"
+  },
+  {
+   "id": "s21",
+   "title": "Process Engineer, Motiva Enterprises, Port Arthur TX (job posting)",
+   "publisher": "The Ladders",
+   "url": "https://www.theladders.com/job/process-engineer-motivaenterprises-port-arthur-tx_88180442",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "US",
+   "type": "employer_posting"
+  },
+  {
+   "id": "s22",
+   "title": "Process Engineer (job posting)",
+   "publisher": "INEOS",
+   "url": "https://careers.ineos.com/jobs/PROCESS-ENGINEER_9438/details",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "US",
+   "type": "employer_posting"
+  },
+  {
+   "id": "s23",
+   "title": "Process Engineer - Refinery, Johnson Matthey, West Deptford NJ (job posting)",
+   "publisher": "CareerBuilder",
+   "url": "https://www.careerbuilder.com/job-details/process-engineer-refinery-west-deptford-nj--a51defba-1b9f-49f7-87f3-e5b8dea5b9de",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "US",
+   "type": "employer_posting"
+  },
+  {
+   "id": "s24",
+   "title": "Refining Engineer 1 - Chemical Engineer - Intern to Full-Time Conversion, El Paso TX (job posting)",
+   "publisher": "CareerBuilder",
+   "url": "https://www.careerbuilder.com/job-details/refining-engineer-1-chemical-engineer-intern-to-full-time-conversion-el-paso-tx--f6a8f431-dfa0-4d1f-b64f-7407c7d1cc98",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "US",
+   "type": "employer_posting"
+  },
+  {
+   "id": "s25",
+   "title": "Electrical and Electronics Engineers (Occupational Outlook Handbook)",
+   "publisher": "U.S. Bureau of Labor Statistics",
+   "url": "https://www.bls.gov/ooh/architecture-and-engineering/electrical-and-electronics-engineers.htm",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "government"
+  },
+  {
+   "id": "s26",
+   "title": "Average Power System Protection Engineer Salary",
+   "publisher": "Payscale",
+   "url": "https://www.payscale.com/research/US/Job=Power_System_Protection_Engineer/Salary",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s27",
+   "title": "What is a protection engineer and how to become one",
+   "publisher": "Zippia",
+   "url": "https://zippia.com/protection-engineer-jobs",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s28",
+   "title": "Power System Protection Engineer Salary",
+   "publisher": "Salary.com",
+   "url": "https://www.salary.com/research/salary/position/power-system-protection-engineer-salary",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s29",
+   "title": "Career Map: Power Systems/Transmission Engineer",
+   "publisher": "U.S. Department of Energy",
+   "url": "https://www.energy.gov/node/3551762",
+   "accessed": "2026-12-06",
+   "published": "2024",
+   "scope": "US",
+   "type": "government"
+  },
+  {
+   "id": "s30",
+   "title": "Career Map: Power Systems/Transmission Engineer (entry-level and credentials)",
+   "publisher": "U.S. Department of Energy",
+   "url": "https://www.energy.gov/node/944446",
+   "accessed": "2026-12-06",
+   "published": "2024",
+   "scope": "US",
+   "type": "government"
+  },
+  {
+   "id": "s31",
+   "title": "Power System Graduate Engineer (Transmission Planning) (job posting)",
+   "publisher": "Dice",
+   "url": "https://www.dice.com/job-detail/cfb14376-0320-4b3c-b4b6-009e22a1575b",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "employer_posting"
+  },
+  {
+   "id": "s32",
+   "title": "Entry-level electric cooperative engineering job (job posting)",
+   "publisher": "careers.electric.coop (NRECA)",
+   "url": "https://careers.electric.coop/jobs/22188946/",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "employer_posting"
+  },
+  {
+   "id": "s33",
+   "title": "Entry-level power system studies engineer (job posting)",
+   "publisher": "Dice",
+   "url": "https://www.dice.com/job-detail/68092383-783c-49b5-9d61-012426e13f5b",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "employer_posting"
+  },
+  {
+   "id": "s34",
+   "title": "Associate System Protection Engineer, Fresno (job posting)",
+   "publisher": "PG&E",
+   "url": "https://jobs.pge.com/job/fresno/associate-system-protection-engineer/29673/95607345536",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "employer_posting"
+  },
+  {
+   "id": "s35",
+   "title": "National Wages 17-2131.00 - Materials Engineers",
+   "publisher": "O*NET OnLine (U.S. Department of Labor)",
+   "url": "https://www.onetonline.org/link/localwages/17-2131.00",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "government"
+  },
+  {
+   "id": "s36",
+   "title": "Materials Engineers (Occupational Outlook Handbook)",
+   "publisher": "U.S. Bureau of Labor Statistics",
+   "url": "https://www.bls.gov/ooh/architecture-and-engineering/materials-engineers.htm",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "US",
+   "type": "government"
+  },
+  {
+   "id": "s37",
+   "title": "Average Entry-Level Materials Engineer Salary",
+   "publisher": "Payscale",
+   "url": "https://www.payscale.com/research/US/Job=Materials_Engineer/Salary/1154c771/Entry-Level",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s38",
+   "title": "Average Early-Career Materials Engineer Salary",
+   "publisher": "Payscale",
+   "url": "https://www.payscale.com/research/US/Job=Materials_Engineer/Salary/1154c771/Early-Career",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s39",
+   "title": "Materials Engineer Salary (2026)",
+   "publisher": "Apollo Technical",
+   "url": "https://www.apollotechnical.com/?p=59881",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "publication"
+  },
+  {
+   "id": "s40",
+   "title": "Materials Engineers",
+   "publisher": "ASU for Life (Arizona State University)",
+   "url": "https://asuforlife.asu.edu/careers/materials-engineers",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "academic"
+  }
+ ]
+}

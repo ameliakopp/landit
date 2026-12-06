@@ -2,15 +2,21 @@
  "schema": 1,
  "field_id": "socwork",
  "field_title": "Social work & counseling",
- "family": "Nonprofit, community & social impact",
+ "family": "Counseling & human services",
  "is_new_family": false,
  "researched_at": "2026-12-06",
- "researcher_notes": "Split by who the client is, where the work happens and what credential it takes, since those drive daily work, pay and access: (1) child welfare/CPS and foster care (legal authority over child safety, court work; SOC 21-1021), (2) community case management in housing, benefits, refugee and reentry programs (voluntary clients, bachelor's entry, HMIS; covers the field's Case Aide and Social Services Intern titles; SOC 21-1093 is the closest BLS match), (3) healthcare social work (hospital discharge planning on a medical team; SOC 21-1022), (4) clinical therapy, merging LCSW, LPC/LMHC, LMFT and addiction counselors because the day-to-day job (weekly therapy sessions, treatment plans) is the same and only the license differs (SOC 21-1018 and clinical social workers; the app's 21-1014 maps here), (5) school counseling with school social work folded in as an alternative title (same school-based student support team), (6) behavioral health tech on psychiatric/residential units (the field's Behavioral Health Tech title; SOC 29-2053/31-1133), and (7) crisis response (988 lines and mobile crisis), marked emerging because dedicated jobs expanded after 988 launched in 2022 and workforce reports describe it as a distinct, growing workforce. Macro social work (community organizing, policy) is left to the advocacy and program fields; social and community service managers are a senior track, not a separate student path. Specialty social worker medians (May 2024) come from a secondary site citing BLS because the BLS May 2024 detail pages were not returned by search; ranges use BLS OEWS May 2023 or O*NET where found.",
+ "researcher_notes": "Split by who the client is, where the work happens and what credential it takes, since those drive daily work, pay and access: (1) child welfare/CPS and foster care (legal authority over child safety, court work; SOC 21-1021), (2) community case management in housing, benefits, refugee and reentry programs (voluntary clients, bachelor's entry, HMIS; covers the field's Case Aide and Social Services Intern titles; SOC 21-1093 is the closest BLS match), (3) healthcare social work (hospital discharge planning on a medical team; SOC 21-1022), (4) clinical therapy, merging LCSW, LPC/LMHC, LMFT and addiction counselors because the day-to-day job (weekly therapy sessions, treatment plans) is the same and only the license differs (SOC 21-1018 and clinical social workers; the app's 21-1014 maps here), (5) school counseling with school social work folded in as an alternative title (same school-based student support team), (6) behavioral health tech on psychiatric/residential units (the field's Behavioral Health Tech title; SOC 29-2053/31-1133), and (7) crisis response (988 lines and mobile crisis), marked emerging because dedicated jobs expanded after 988 launched in 2022 and workforce reports describe it as a distinct, growing workforce. Macro social work (community organizing, policy) is left to the advocacy and program fields; social and community service managers are a senior track, not a separate student path. Specialty social worker medians (May 2024) come from a secondary site citing BLS because the BLS May 2024 detail pages were not returned by search; ranges use BLS OEWS May 2023 or O*NET where found. | 2026-12 supplement: added socwork.psychologist, socwork.aba. Supplement adding two profiles. (1) Clinical and counseling psychology (PhD/PsyD) is split from socwork.clinical_therapy because the doctorate changes the day-to-day: formal psychological and neuropsychological testing with written evaluations, harder diagnostic cases, research, and supervising trainees, plus 5-7 years of graduate school, a doctoral internship and usually a postdoc. Therapy-only work by LCSW/LPC/LMFT stays in clinical_therapy. School psychologists (SOC 19-3034, education-specialist degree, school-based testing for special education) are a different job and are not included here. (2) Applied behavior analysis covers the RBT -> BCBA ladder in autism services as one profile because RBTs carry out the plans BCBAs write and the RBT job is the standard path to BCBA; it is separate from teaching.paraprofessional (school aide under a teacher, not insurance-funded therapy) and socwork.behavioral_health_tech (psychiatric units). Pay: psychologists use BLS OEWS wages for SOC 19-3033 as reported by O*NET plus the BLS OOH psychologist page; ABA uses salary-site figures because no BLS SOC isolates RBTs or behavior analysts. ABA demand uses BACB/Lightcast job-posting counts, which are not a BLS projection, so outlook.projection is null.",
  "specializations": [
   {
    "id": "socwork.child_welfare",
    "name": "Child welfare casework (CPS and foster care)",
    "parent_field": "socwork",
+   "function": "care.social_work",
+   "industry_ids": [
+    "government",
+    "nonprofit",
+    "law"
+   ],
    "subcategory": "Public child welfare: investigations, family preservation, foster care and adoption",
    "status": "established",
    "summary": "You work for a county/state agency or foster care nonprofit, visiting homes to decide whether kids are safe and then helping families fix what's wrong so children can stay home or return home.",
@@ -410,6 +416,13 @@
    "id": "socwork.community_case_mgmt",
    "name": "Community case management (housing, benefits, reentry)",
    "parent_field": "socwork",
+   "function": "care.social_work",
+   "industry_ids": [
+    "nonprofit",
+    "real_estate",
+    "finance",
+    "government"
+   ],
    "subcategory": "Nonprofit human services: homelessness, housing, benefits, refugee and reentry programs",
    "status": "established",
    "summary": "You are the person a client calls when life falls apart: you figure out what they need (housing, food, ID, benefits, a job) and walk them through getting it.",
@@ -799,6 +812,10 @@
    "id": "socwork.healthcare_sw",
    "name": "Healthcare social work (hospital, hospice, dialysis)",
    "parent_field": "socwork",
+   "function": "care.social_work",
+   "industry_ids": [
+    "healthcare"
+   ],
    "subcategory": "Medical social work and discharge planning",
    "status": "established",
    "summary": "You are the hospital team member who handles everything outside the medical chart: who will care for the patient at home, how they'll pay, where they go after discharge, and how the family is coping.",
@@ -1190,6 +1207,11 @@
    "id": "socwork.clinical_therapy",
    "name": "Clinical therapy (mental health and substance use)",
    "parent_field": "socwork",
+   "function": "care.counseling",
+   "industry_ids": [
+    "healthcare",
+    "education"
+   ],
    "subcategory": "Outpatient psychotherapy and addiction counseling (LCSW, LPC/LMHC, LMFT, addiction counselor)",
    "status": "established",
    "summary": "You meet with clients week after week in therapy sessions, diagnose what's going on (depression, trauma, addiction) and use proven methods to help them change.",
@@ -1573,6 +1595,11 @@
    "id": "socwork.school_counseling",
    "name": "School counseling and school social work",
    "parent_field": "socwork",
+   "function": "care.counseling",
+   "industry_ids": [
+    "education",
+    "nonprofit"
+   ],
    "subcategory": "K-12 student support: academic, college/career and social-emotional counseling",
    "status": "established",
    "summary": "You support a school's students: helping them pick classes and plan for college or jobs, talking them through problems, and stepping in when a kid is struggling or unsafe.",
@@ -1928,6 +1955,10 @@
    "id": "socwork.behavioral_health_tech",
    "name": "Behavioral health tech (psychiatric and residential care)",
    "parent_field": "socwork",
+   "function": "care.direct",
+   "industry_ids": [
+    "healthcare"
+   ],
    "subcategory": "Direct care on inpatient psychiatric units, residential treatment and detox",
    "status": "established",
    "summary": "You work shifts on a psychiatric unit or residential treatment program, keeping patients safe, running daily routines and groups, and calming things down when someone is in crisis.",
@@ -2286,6 +2317,11 @@
    "id": "socwork.crisis_response",
    "name": "Crisis response (988 lines and mobile crisis teams)",
    "parent_field": "socwork",
+   "function": "care.counseling",
+   "industry_ids": [
+    "healthcare",
+    "government"
+   ],
    "subcategory": "Suicide and crisis lifeline call/text/chat centers and mobile crisis teams",
    "status": "emerging",
    "summary": "You answer 988 calls, texts or chats from people in crisis, or go out with a mobile team, helping them get through the moment safely without police or an ER when possible.",
@@ -2340,7 +2376,7 @@
    "related": [
     "socwork.clinical_therapy",
     "socwork.behavioral_health_tech",
-    "nursing.ems"
+    "firstresp.ems_field"
    ],
    "education": {
     "typical": "Bachelor's in psychology, social work or a related field for many line counselor jobs; mobile crisis clinician roles often require a master's and license.",
@@ -2634,6 +2670,839 @@
     }
    ],
    "researched_at": "2026-12-06"
+  },
+  {
+   "id": "socwork.psychologist",
+   "name": "Clinical and counseling psychology (PhD/PsyD)",
+   "parent_field": "socwork",
+   "function": "care.counseling",
+   "industry_ids": [
+    "healthcare",
+    "education"
+   ],
+   "subcategory": "Doctoral-level psychological testing, therapy and research in hospitals, the VA, clinics and private practice",
+   "status": "established",
+   "summary": "After a doctorate, you figure out what is going on in people's minds with in-depth psychological testing, treat them with therapy, and often do research or train new clinicians.",
+   "titles": {
+    "entry": [
+     "Doctoral Psychology Intern",
+     "Postdoctoral Fellow in Clinical Psychology",
+     "Staff Psychologist (newly licensed)"
+    ],
+    "common": [
+     "Clinical Psychologist",
+     "Counseling Psychologist",
+     "Licensed Psychologist",
+     "Staff Psychologist"
+    ],
+    "alternative": [
+     "Neuropsychologist",
+     "Health Psychologist",
+     "Pediatric Psychologist",
+     "Forensic Psychologist",
+     "Psychological Assessment Specialist",
+     "Psychology Training Director"
+    ]
+   },
+   "industries": [
+    "Hospitals and academic medical centers",
+    "Veterans Affairs medical centers",
+    "Private and group practice",
+    "Outpatient mental health clinics",
+    "University counseling centers",
+    "Prisons and forensic settings",
+    "Universities (faculty and research)"
+   ],
+   "employers": [
+    "Veterans Health Administration",
+    "Kaiser Permanente",
+    "Federal Bureau of Prisons",
+    "Children's hospitals",
+    "University counseling centers"
+   ],
+   "seniority": [
+    {
+     "level": "entry",
+     "title": "Doctoral intern, then postdoctoral fellow (supervised)",
+     "years": "0-2 after the doctorate coursework"
+    },
+    {
+     "level": "mid",
+     "title": "Licensed psychologist / staff psychologist",
+     "years": "2-8"
+    },
+    {
+     "level": "senior",
+     "title": "Senior psychologist, clinic or training director, or private practice owner",
+     "years": "8+"
+    },
+    {
+     "level": "executive",
+     "title": "Chief psychologist / department head",
+     "years": "12+"
+    }
+   ],
+   "progression": "Psychology major + research lab and clinical volunteer or paid work -> 5-7 year PhD or 4-6 year PsyD with practicum placements -> one-year doctoral internship -> 1-2 year postdoc for supervised hours -> national licensing exam (EPPP) and state license -> staff psychologist, specialty (neuropsychology, health, forensic, pediatric), private practice or faculty",
+   "related": [
+    "socwork.clinical_therapy",
+    "nursing.nurse_practitioner",
+    "socwork.healthcare_sw",
+    "health.clinical_research"
+   ],
+   "education": {
+    "typical": "Doctorate (PhD or PsyD) in clinical or counseling psychology, a one-year doctoral internship, usually a postdoc, and a state license.",
+    "certifications": [
+     "State psychologist license (requires passing the EPPP)",
+     "Board certification (ABPP) in a specialty such as clinical neuropsychology"
+    ],
+    "pathways": [
+     "Research assistant in a psychology lab during and after college",
+     "Psychometrist (test technician) or clinical research coordinator job before grad school",
+     "Master's in psychology or counseling first, then a doctorate"
+    ]
+   },
+   "new_grad_access": "low",
+   "work": {
+    "description": "Psychologists mix three kinds of work. Assessment: giving and scoring standardized tests of intelligence, memory, attention, personality or autism over several hours, then writing a detailed report with a diagnosis and recommendations that schools, doctors or courts act on. Therapy: weekly evidence-based treatment such as CBT, exposure therapy or DBT, often for the harder cases. And in many jobs, research, supervising trainees or consulting to medical teams. Compared with master's-level therapists, the doctorate adds testing, research training and work on complex diagnoses, at the cost of 5-7 years of graduate school plus an internship and postdoc.",
+    "responsibilities": [
+     "Conduct diagnostic interviews and psychological or neuropsychological testing",
+     "Write evaluation reports with diagnoses and recommendations",
+     "Provide evidence-based therapy to individuals, families and groups",
+     "Consult with physicians, schools, courts or treatment teams",
+     "Supervise doctoral trainees and postdoctoral fellows",
+     "Design or contribute to clinical research and program evaluation"
+    ],
+    "day_to_day": [
+     "Give a 10-year-old a four-hour test battery (WISC-V plus attention and reading tests) to see whether ADHD, dyslexia or both explain falling grades",
+     "Score an MMPI-3 and write the personality section of a pre-surgery evaluation",
+     "See four therapy patients, including a veteran doing prolonged exposure therapy for PTSD",
+     "Meet with parents to explain an autism diagnosis and what services to request from the school",
+     "Review a doctoral intern's case and co-sign their report",
+     "Consult on a hospital patient whose confusion might be depression or early dementia"
+    ],
+    "weekly": [
+     "Testing days and blocks for report writing",
+     "A therapy caseload",
+     "Supervision of trainees or peer case consultation",
+     "Interdisciplinary team meetings or grand rounds"
+    ],
+    "projects": [
+     "Earning a license after postdoc hours and the EPPP",
+     "Building a specialty such as neuropsychology or pediatric psychology",
+     "Running a study or evaluating whether a clinic's treatment works",
+     "Launching an assessment practice"
+    ],
+    "problems_solved": [
+     "What exactly explains this person's symptoms, and what will help?",
+     "Is this a learning disability, ADHD, autism, anxiety, or several at once?",
+     "Is this treatment working, according to the data?"
+    ],
+    "stakeholders": [
+     "Patients and families",
+     "Physicians and psychiatrists",
+     "Schools and teachers (for evaluations)",
+     "Courts and attorneys (forensic work)",
+     "Doctoral trainees",
+     "Insurance companies"
+    ],
+    "collaboration": "Testing and therapy are one-on-one; hospital and VA psychologists sit on interdisciplinary teams; private practice is mostly independent with peer consultation.",
+    "environment": "Clinic, hospital or private office; therapy is often available by telehealth, but testing is usually in person.",
+    "tools": [
+     "WAIS and WISC intelligence tests",
+     "MMPI-3 personality inventory",
+     "ADOS-2 autism observation",
+     "Pearson Q-global scoring",
+     "DSM-5-TR",
+     "EHRs such as Epic or SimplePractice",
+     "SPSS or R (research roles)"
+    ],
+    "kpis": [
+     "Evaluations completed and report turnaround time",
+     "Patient symptom change on standardized measures",
+     "Billable hours or RVUs in hospital roles",
+     "Grants and publications (academic roles)",
+     "Trainee supervision and licensure outcomes"
+    ],
+    "strategic_vs_exec": "Expert clinical judgment rather than business strategy; senior psychologists shape clinic programs, research agendas and training curricula.",
+    "entry_vs_senior": "Interns and postdocs see patients and write reports under a licensed supervisor's signature; licensed psychologists practice independently, choose a specialty and set fees; seniors direct clinics or training programs."
+   },
+   "skills": [
+    {
+     "id": "psychological_testing",
+     "importance": 3,
+     "essential": true,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Choosing, giving, scoring and interpreting test batteries and writing the evaluation"
+    },
+    {
+     "id": "psychotherapy_methods",
+     "importance": 3,
+     "essential": true,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Delivering CBT, exposure therapy or DBT for complex cases"
+    },
+    {
+     "id": "critical_thinking",
+     "importance": 3,
+     "essential": true,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Combining test scores, history and observation into one diagnosis"
+    },
+    {
+     "id": "writing",
+     "importance": 3,
+     "essential": true,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Writing evaluation reports that schools, doctors and courts act on"
+    },
+    {
+     "id": "research_methods",
+     "importance": 2,
+     "essential": true,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Running a dissertation and studies, and reading research to choose treatments"
+    },
+    {
+     "id": "statistics",
+     "importance": 2,
+     "essential": true,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Reading standard scores, percentiles and test reliability; analyzing research data"
+    },
+    {
+     "id": "suicide_risk_screening",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Assessing risk during evaluations and therapy and building safety plans"
+    },
+    {
+     "id": "active_listening",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Hearing what a patient means during long diagnostic interviews"
+    },
+    {
+     "id": "empathy",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Building trust with patients who are anxious about being tested or diagnosed"
+    },
+    {
+     "id": "integrity",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": false,
+     "usage": "Confidentiality, informed consent and test security under professional ethics codes"
+    },
+    {
+     "id": "coaching_mentoring",
+     "importance": 1,
+     "essential": false,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Supervising doctoral interns and postdocs"
+    },
+    {
+     "id": "hipaa_privacy",
+     "importance": 1,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Protecting test results and therapy records"
+    }
+   ],
+   "differentiating_skills": [
+    "psychological_testing",
+    "research_methods",
+    "statistics",
+    "writing"
+   ],
+   "motivations": {
+    "primary": [
+     "understanding_people",
+     "curiosity",
+     "mastery"
+    ],
+    "secondary": [
+     "helping",
+     "autonomy",
+     "status"
+    ],
+    "why_rewarding": "You solve the hardest puzzles about why a person is struggling, and your answer changes what school, doctors or family do for them.",
+    "drawn_to": "Students who love both psychology research and people, enjoy careful analysis and writing, and want the highest level of training in mental health.",
+    "not_for": "People who want to start helping full time soon, dislike statistics and long reports, or cannot face 7-9 years of training after college."
+   },
+   "dims": {
+    "collab": -1,
+    "structure": 0,
+    "mode": 1,
+    "level": 0,
+    "pace": -1,
+    "variability": 0,
+    "audience": 1,
+    "autonomy": 2,
+    "breadth": -1,
+    "horizon": -1,
+    "stability": 0,
+    "competition": -1,
+    "schedule": 1,
+    "location": 0,
+    "physical": -2
+   },
+   "experience": {
+    "stressors": [
+     "Patients in crisis or at risk of suicide",
+     "A backlog of long evaluation reports",
+     "Years of training with low pay and often debt (especially PsyD programs)"
+    ],
+    "frustrations": [
+     "5-7 years of graduate school plus internship and postdoc before full pay",
+     "Competitive admission to funded PhD programs",
+     "Insurance limits on testing and therapy"
+    ],
+    "burnout_risk": "medium",
+    "hours": "40-50; hospital and academic jobs add research, teaching and meetings; private practice sets its own schedule",
+    "work_life": "Training years are intense; licensed psychologists usually have good control over their schedule, especially in private practice.",
+    "loves": [
+     "Solving complex diagnostic puzzles",
+     "Respect and autonomy as a doctor-level expert",
+     "Variety of testing, therapy, research and teaching"
+    ],
+    "dislikes": [
+     "Report writing load",
+     "Length of training",
+     "Insurance paperwork"
+    ]
+   },
+   "pay": {
+    "region": "US",
+    "currency": "USD",
+    "entry": {
+     "low": 55170,
+     "high": 73210
+    },
+    "mid": {
+     "low": 73210,
+     "high": 135200
+    },
+    "senior": {
+     "low": 135200,
+     "high": 180960
+    },
+    "median": 100580,
+    "median_basis": "BLS OEWS national wages for SOC 19-3033 Clinical and counseling psychologists, as reported by O*NET OnLine (2025 wage data); the BLS OOH median for all psychologists was $99,110 in May 2025",
+    "confidence": "sourced",
+    "source_ids": [
+     "x1",
+     "x2",
+     "x3"
+    ],
+    "structure": "Salary in hospitals, the VA and universities; fee-for-service in private practice; productivity (RVU) bonuses in some health systems",
+    "variability": "medium",
+    "factors": [
+     "Setting (private practice, hospital, VA, academia)",
+     "Specialty (neuropsychology and forensic pay more)",
+     "Licensed vs. postdoc",
+     "Metro area"
+    ],
+    "geography": "Higher in large coastal metros and for private-pay practices; lower in academic psychology departments.",
+    "notes": "Entry is the 10th-25th percentile, mid the 25th-75th, senior the 75th-90th percentile for SOC 19-3033 (O*NET, 2025 data: $55,170 / $73,210 / $100,580 / $135,200 / $180,960). An older BLS OEWS release showed a $96,100 median (10th $48,820, 90th $168,870). Postdoctoral fellows earn less than licensed psychologists: APPIC 2021 data cited in a Cambridge article showed postdocs in psychology-department settings averaging $39,000, the lowest of the settings reported; current clinical postdoc pay was not found."
+   },
+   "outlook": {
+    "demand": "growing",
+    "projection": {
+     "pct": 6,
+     "period": "2025-2035",
+     "basis": "BLS OOH, psychologists (all types; faster than average). The 2024-34 edition also showed 6%, about 11,800 added jobs.",
+     "source_id": "x1"
+    },
+    "trends": [
+     "Long waitlists for autism, ADHD and learning-disability evaluations",
+     "Integrated behavioral health puts psychologists in primary care and medical teams",
+     "Telehealth therapy is mainstream"
+    ],
+    "emerging": [
+     "Prescriptive authority for specially trained psychologists in a few states",
+     "Digital and app-based therapy programs"
+    ],
+    "ai_exposure": "low",
+    "ai_notes": "AI tools now draft notes and parts of reports and score tests faster, but diagnosis, test administration with patients, therapy and legal responsibility stay with the licensed psychologist.",
+    "stability": "Strong, steady demand and a portable license; the main risk is the long, costly training path.",
+    "advancement": "Licensure, board certification in a specialty, training or clinic director, private practice, or faculty roles.",
+    "future_specializations": [
+     "Pediatric neuropsychology",
+     "Integrated primary care psychology",
+     "Telehealth assessment"
+    ]
+   },
+   "confidence": 0.7,
+   "missing": [],
+   "claims": [
+    {
+     "text": "The median annual wage for psychologists was $99,110 in May 2025, and employment is projected to grow 6% from 2025 to 2035, faster than average",
+     "source_id": "x1",
+     "kind": "verified"
+    },
+    {
+     "text": "An earlier OOH edition projected 6% growth for 2024-34 (about 11,800 jobs) and counted about 76,300 clinical and counseling psychologists among about 204,300 psychologist jobs in 2024",
+     "source_id": "x1",
+     "kind": "verified"
+    },
+    {
+     "text": "O*NET reports 2025 national wages for clinical and counseling psychologists (19-3033) of $55,170 (10th percentile), $100,580 (median) and $180,960 (90th percentile)",
+     "source_id": "x2",
+     "kind": "verified"
+    },
+    {
+     "text": "APPIC 2021 data showed psychology postdocs in psychology-department settings averaging $39,000, the lowest-paid setting",
+     "source_id": "x3",
+     "kind": "verified"
+    },
+    {
+     "text": "Licensure as a psychologist requires a doctorate, supervised hours and a national exam (EPPP)",
+     "kind": "common_pattern"
+    },
+    {
+     "text": "Formal psychological testing and written evaluations are the work that most separates psychologists from master's-level therapists",
+     "kind": "common_pattern"
+    }
+   ],
+   "researched_at": "2026-12-06"
+  },
+  {
+   "id": "socwork.aba",
+   "name": "Applied behavior analysis (RBT to BCBA)",
+   "parent_field": "socwork",
+   "function": "care.counseling",
+   "industry_ids": [
+    "healthcare",
+    "education"
+   ],
+   "subcategory": "ABA therapy for autistic children and adults in clinics, homes and schools",
+   "status": "established",
+   "summary": "You teach autistic kids everyday skills like asking for things, playing and getting dressed, and help reduce behaviors that hurt them or others, using step-by-step lessons and tracking every response as data.",
+   "titles": {
+    "entry": [
+     "Registered Behavior Technician (RBT)",
+     "Behavior Technician",
+     "ABA Therapist",
+     "Behavior Interventionist"
+    ],
+    "common": [
+     "Registered Behavior Technician",
+     "Board Certified Behavior Analyst (BCBA)",
+     "Behavior Analyst",
+     "Clinical Supervisor (BCBA)"
+    ],
+    "alternative": [
+     "Senior Behavior Technician",
+     "Board Certified Assistant Behavior Analyst (BCaBA)",
+     "Licensed Behavior Analyst (LBA)",
+     "Behavior Specialist",
+     "Program Supervisor",
+     "Clinical Director (ABA)"
+    ]
+   },
+   "industries": [
+    "ABA therapy clinics and autism centers",
+    "In-home behavioral health agencies",
+    "Public schools (behavior specialists)",
+    "Children's hospitals and developmental clinics",
+    "Adult developmental disability services"
+   ],
+   "employers": [
+    "Hopebridge",
+    "Action Behavior Centers",
+    "BlueSprig",
+    "Centria Autism",
+    "Kennedy Krieger Institute",
+    "School districts"
+   ],
+   "seniority": [
+    {
+     "level": "entry",
+     "title": "Registered Behavior Technician (RBT)",
+     "years": "0-2"
+    },
+    {
+     "level": "mid",
+     "title": "Senior RBT / BCaBA / BCBA candidate in supervised fieldwork",
+     "years": "2-4"
+    },
+    {
+     "level": "senior",
+     "title": "BCBA (case supervisor)",
+     "years": "4-8"
+    },
+    {
+     "level": "executive",
+     "title": "Clinical director / regional director",
+     "years": "8+"
+    }
+   ],
+   "progression": "RBT (40-hour training, competency assessment and exam; possible right after or during college) -> master's in ABA, psychology or special education while logging supervised fieldwork hours -> BCBA exam and, in many states, a license -> BCBA supervising a caseload and RBTs -> senior BCBA, clinical director, or own practice",
+   "related": [
+    "teaching.paraprofessional",
+    "teaching.special_education",
+    "socwork.behavioral_health_tech",
+    "socwork.clinical_therapy"
+   ],
+   "education": {
+    "typical": "RBT: high school diploma plus a 40-hour training, competency check and exam; many are psychology students or new graduates. BCBA: master's degree with behavior-analytic coursework, supervised fieldwork and the BACB exam; many states also license behavior analysts.",
+    "certifications": [
+     "Registered Behavior Technician (RBT, BACB)",
+     "Board Certified Assistant Behavior Analyst (BCaBA)",
+     "Board Certified Behavior Analyst (BCBA)",
+     "State behavior analyst license (in many states)"
+    ],
+    "pathways": [
+     "Part-time RBT job during college",
+     "Full-time RBT while earning an ABA master's",
+     "Special education aide or paraprofessional, then an ABA master's"
+    ]
+   },
+   "new_grad_access": "high",
+   "work": {
+    "description": "ABA is a therapy built on the science of learning, used mostly with autistic children. As an RBT you work one-on-one with a child in sessions of a few hours at a clinic, home or school, running programs a BCBA wrote: short repeated teaching trials (discrete trial training), play-based teaching, and plans for behaviors like hitting, self-injury or running away. You record every response on a tablet (correct, prompted, incorrect) and log behaviors. The BCBA does the assessments, writes the treatment plan insurance must approve, reads the graphs to change programs that are not working, trains parents and supervises a team of RBTs. Practice has shifted toward more play-based, assent-based approaches as some autistic adults have criticized older ABA methods.",
+    "responsibilities": [
+     "Run one-on-one teaching sessions following a written behavior plan",
+     "Collect trial-by-trial and behavior data in every session",
+     "Carry out behavior intervention plans for aggression, self-injury or elopement",
+     "Assess skills and the function of problem behavior (BCBA)",
+     "Write treatment plans and insurance authorization reports (BCBA)",
+     "Train parents and supervise RBTs (BCBA)"
+    ],
+    "day_to_day": [
+     "Run 20 quick trials teaching a 4-year-old to say 'more' instead of grabbing, recording each answer in CentralReach or Catalyst",
+     "Follow the plan when a child starts hitting: keep everyone safe, wait for calm, then reward asking for a break",
+     "Practice handwashing and turn-taking during a play session in the clinic gym",
+     "Write the session note before you leave so the session can be billed to insurance",
+     "As a BCBA, watch an RBT's session, change a program whose graph has been flat for two weeks and coach the tech",
+     "As a BCBA, teach a parent to use a picture schedule at bedtime"
+    ],
+    "weekly": [
+     "Supervision with your BCBA (RBTs must be supervised regularly)",
+     "Parent training sessions",
+     "Team meeting to review client graphs",
+     "BCBA: progress reports for insurance reauthorization"
+    ],
+    "projects": [
+     "Helping a child go from a few words to dozens of requests",
+     "Preparing a child to move into a kindergarten classroom",
+     "Completing supervised fieldwork hours toward the BCBA",
+     "Opening a new clinic site (senior BCBAs)"
+    ],
+    "problems_solved": [
+     "Why is this behavior happening, and what is it getting the child?",
+     "Which skill should we teach next to make daily life easier for this family?",
+     "Is this program working, according to the graph?"
+    ],
+    "stakeholders": [
+     "Children and adults in therapy",
+     "Parents and caregivers",
+     "Supervising BCBA and RBT team",
+     "Teachers and school staff",
+     "Speech and occupational therapists",
+     "Insurance companies (authorizations)"
+    ],
+    "collaboration": "RBTs spend sessions alone with one client but follow the BCBA's plan closely; BCBAs coordinate a team of RBTs, families and other therapists.",
+    "environment": "Clinics, client homes and schools; in-home RBTs drive between sessions; almost all in person, though BCBAs do some supervision and parent training by video.",
+    "tools": [
+     "CentralReach, Catalyst or Rethink data systems",
+     "VB-MAPP and ABLLS-R skills assessments",
+     "Functional behavior assessment forms",
+     "Token boards and reinforcers (toys, snacks, activities)",
+     "Picture schedules and picture exchange (PECS)",
+     "Graphs of session data"
+    ],
+    "kpis": [
+     "Skill targets mastered per month",
+     "Drop in challenging behavior frequency",
+     "Billable hours delivered vs. hours authorized",
+     "Session note and data accuracy",
+     "Parent training goals met",
+     "Insurance reauthorizations approved"
+    ],
+    "strategic_vs_exec": "RBTs execute the plan; BCBAs decide what to teach and how, based on data; clinical directors manage caseloads, quality and growth.",
+    "entry_vs_senior": "RBTs work directly with clients most of the day, often hourly and part-time, and lose pay when sessions cancel; BCBAs carry a caseload, write plans, supervise techs and are usually salaried."
+   },
+   "skills": [
+    {
+     "id": "applied_behavior_analysis",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "RBTs run teaching trials and behavior plans; BCBAs design them from assessments and data"
+    },
+    {
+     "id": "attention_to_detail",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Recording every trial and behavior accurately, since programs and insurance depend on the data"
+    },
+    {
+     "id": "child_development",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Knowing what skills a typical 3- or 5-year-old has so goals are realistic"
+    },
+    {
+     "id": "de_escalation",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Staying calm and following the plan when a child hits, bites or bolts"
+    },
+    {
+     "id": "empathy",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Building rapport so the child wants to work with you, and respecting their signs of distress"
+    },
+    {
+     "id": "physical_stamina",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Sitting on the floor, chasing toddlers and blocking self-injury for hours"
+    },
+    {
+     "id": "clinical_documentation",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Writing session notes and treatment plans that insurance requires"
+    },
+    {
+     "id": "data_analysis",
+     "importance": 2,
+     "essential": false,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "BCBAs reading session graphs to decide whether to change a program"
+    },
+    {
+     "id": "teaching_explaining",
+     "importance": 2,
+     "essential": false,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Training parents and RBTs to run the plan the same way"
+    },
+    {
+     "id": "coaching_mentoring",
+     "importance": 2,
+     "essential": false,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "BCBAs supervising and giving feedback to RBTs"
+    },
+    {
+     "id": "special_education_iep",
+     "importance": 1,
+     "essential": false,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "School-based behavior analysts fitting behavior plans into a student's IEP"
+    }
+   ],
+   "differentiating_skills": [
+    "applied_behavior_analysis",
+    "data_analysis",
+    "child_development"
+   ],
+   "motivations": {
+    "primary": [
+     "helping",
+     "tangible",
+     "data"
+    ],
+    "secondary": [
+     "mastery",
+     "social_impact"
+    ],
+    "why_rewarding": "You see a child say a first word, sit through a haircut or make it through a school day, and the data shows it was your teaching.",
+    "drawn_to": "Patient, playful people who like kids, like structure and measurement, and want a job they can start right after college with a clear path to certification.",
+    "not_for": "People who dislike repetition, physical work with kids who may hit or bite, or detailed data entry; also people uncomfortable with the debate around ABA."
+   },
+   "dims": {
+    "collab": 0,
+    "structure": -2,
+    "mode": 1,
+    "level": 1,
+    "pace": 1,
+    "variability": 0,
+    "audience": 2,
+    "autonomy": -1,
+    "breadth": -1,
+    "horizon": -1,
+    "stability": -1,
+    "competition": -1,
+    "schedule": -1,
+    "location": -2,
+    "physical": 1
+   },
+   "experience": {
+    "stressors": [
+     "Aggression and self-injury during sessions",
+     "Cancelled sessions that cut hourly pay",
+     "Billable-hour targets for BCBAs"
+    ],
+    "frustrations": [
+     "Low RBT pay for demanding work",
+     "Insurance authorizations and documentation",
+     "Public criticism of ABA from some autistic self-advocates"
+    ],
+    "burnout_risk": "high",
+    "hours": "RBTs: often 20-40 a week, clustered in after-school afternoons and evenings; BCBAs: 40-45 with billable-hour targets",
+    "work_life": "Session schedules follow families' availability, so afternoons and some evenings are standard; BCBAs gain more control over their calendar.",
+    "loves": [
+     "Visible progress you can graph",
+     "Close bonds with kids and families",
+     "A fast entry job with a clear certification ladder"
+    ],
+    "dislikes": [
+     "Physical and emotional strain",
+     "Turnover among RBTs",
+     "Paperwork for insurance"
+    ]
+   },
+   "pay": {
+    "region": "US",
+    "currency": "USD",
+    "entry": {
+     "low": 37003,
+     "high": 48506
+    },
+    "mid": {
+     "low": 61000,
+     "high": 79426
+    },
+    "senior": {
+     "low": null,
+     "high": null
+    },
+    "median": 69697,
+    "median_basis": "Salary.com 2025 national average for Board Certified Behavior Analysts (modeled estimate, an average rather than a BLS median; no BLS SOC isolates behavior analysts or RBTs). RBTs earn far less: about $44,600 a year at ZipRecruiter's $21.44/hour average.",
+    "confidence": "sourced",
+    "source_ids": [
+     "x4",
+     "x5",
+     "x6",
+     "x7"
+    ],
+    "structure": "RBTs are usually hourly, paid only for sessions held (some agencies pay drive time); BCBAs are salaried, often with billable-hour bonuses",
+    "variability": "medium",
+    "factors": [
+     "RBT vs. BCBA credential",
+     "State (insurance and Medicaid rates)",
+     "Clinic vs. in-home vs. school",
+     "Full-time vs. part-time hours"
+    ],
+    "geography": "Higher in California, New York, New Jersey and Massachusetts and lower in rural and southern states (Special Learning); Salary.com puts California BCBA pay near $82,400.",
+    "notes": "Entry is ZipRecruiter's typical RBT range of $17.79-$23.32/hour x 2080 (average $21.44/hour, about $44,595/year); Indeed lists $45,171 and Special Learning $38,000-$46,000 for full-time RBTs. Mid is Salary.com's BCBA 25th-75th percentile ($61,000-$79,426, 2025); Salary.com's own BCBA pages differ slightly ($68,000-$70,000 averages). Senior (clinical director) pay was not found. Many RBTs work part-time, so actual annual earnings are often lower than the full-time conversion."
+   },
+   "outlook": {
+    "demand": "growing",
+    "projection": null,
+    "trends": [
+     "BCBA job postings rose 28% in 2025 to 132,307, after a 58% jump the year before (BACB/Lightcast)",
+     "BCBA postings have grown about 44% a year (compounded) since 2017",
+     "Growth is uneven: 21 states saw fewer BCBA postings in 2025, and BCaBA postings fell"
+    ],
+    "emerging": [
+     "Assent-based and naturalistic ABA",
+     "Telehealth parent training",
+     "ABA for adults and in schools"
+    ],
+    "ai_exposure": "low",
+    "ai_notes": "Software already graphs data and AI can draft session notes and reports, but the therapy is hands-on, in-person work with children.",
+    "stability": "Demand driven by autism insurance mandates and diagnosis rates; agencies can be sensitive to insurance and Medicaid rate changes.",
+    "advancement": "Clear credential ladder: RBT -> BCaBA or BCBA -> clinical director or own practice; BCBA-D for doctoral-level roles.",
+    "future_specializations": [
+     "Adult and workplace ABA",
+     "School-based behavior analysis",
+     "Organizational behavior management"
+    ]
+   },
+   "confidence": 0.6,
+   "missing": [
+    "pay.senior",
+    "outlook.projection"
+   ],
+   "claims": [
+    {
+     "text": "ZipRecruiter reports an average RBT wage of $21.44 an hour, with most earning $17.79-$23.32",
+     "source_id": "x4",
+     "kind": "verified"
+    },
+    {
+     "text": "Indeed lists an average base salary of $45,171 for Registered Behavior Technicians",
+     "source_id": "x5",
+     "kind": "verified"
+    },
+    {
+     "text": "Special Learning puts full-time RBT pay at about $38,000-$46,000 a year and notes higher pay in California, New York, New Jersey and Massachusetts",
+     "source_id": "x6",
+     "kind": "verified"
+    },
+    {
+     "text": "Salary.com puts the 2025 national BCBA average at about $69,697 (25th-75th percentile $61,000-$79,426)",
+     "source_id": "x7",
+     "kind": "verified"
+    },
+    {
+     "text": "BCBA and BCBA-D job postings rose 28% in 2025 to 132,307, after a 58% increase the year before",
+     "source_id": "x8",
+     "kind": "verified"
+    },
+    {
+     "text": "BACB/Lightcast data show BCBA job postings growing at a compounded 44.2% a year since 2017; 21 states saw fewer BCBA postings in 2025",
+     "source_id": "x9",
+     "kind": "verified"
+    },
+    {
+     "text": "Job postings for BCBAs rose about 59% in 2024",
+     "source_id": "x10",
+     "kind": "verified"
+    },
+    {
+     "text": "RBTs implement plans written by a BCBA and must be supervised; the RBT job is the usual path into BCBA training",
+     "kind": "common_pattern"
+    },
+    {
+     "text": "Session schedules cluster after school, so RBT work is often part-time afternoons and evenings",
+     "kind": "inference"
+    },
+    {
+     "text": "Some autistic self-advocates criticize ABA, and many providers now describe their practice as play-based and assent-based",
+     "kind": "common_pattern"
+    }
+   ],
+   "researched_at": "2026-12-06"
   }
  ],
  "clusters": [
@@ -2857,6 +3726,153 @@
     {
      "id": "socwork.clinical_therapy",
      "pattern": "Picks weekly therapy to treat a child's depression or anxiety"
+    }
+   ]
+  },
+  {
+   "id": "socwork.cx1",
+   "name": "Treating mental health at different training levels: psychologist, therapist, psychiatric NP",
+   "members": [
+    "socwork.psychologist",
+    "socwork.clinical_therapy",
+    "nursing.nurse_practitioner"
+   ],
+   "common": "All diagnose and treat mental health problems in clinics, hospitals or private practice and need graduate training plus a license.",
+   "differences": [
+    {
+     "id": "socwork.psychologist",
+     "distinct": "Doctorate-level: does formal psychological testing and evaluations, plus therapy and often research",
+     "responsibilities": "Test batteries, evaluation reports, therapy, supervision, research",
+     "skills": [
+      "psychological_testing",
+      "research_methods",
+      "statistics"
+     ],
+     "motivations": [
+      "curiosity",
+      "understanding_people"
+     ],
+     "preferences": "More analytical (mode +1), most autonomous, longest training"
+    },
+    {
+     "id": "socwork.clinical_therapy",
+     "distinct": "Master's-level: weekly talk therapy and treatment plans, no formal testing; licensed in about 2-3 years after the master's",
+     "responsibilities": "Intake assessments, therapy sessions, treatment plans",
+     "skills": [
+      "psychotherapy_methods",
+      "suicide_risk_screening"
+     ],
+     "motivations": [
+      "helping",
+      "mastery"
+     ],
+     "preferences": "Long-term relationships, less research and writing"
+    },
+    {
+     "id": "nursing.nurse_practitioner",
+     "distinct": "Nursing route (psychiatric NP): prescribes and manages medication rather than giving therapy or testing",
+     "responsibilities": "Medication evaluations and follow-ups",
+     "skills": [
+      "clinical_diagnosis",
+      "medication_administration"
+     ],
+     "motivations": [
+      "helping"
+     ],
+     "preferences": "Medical model, shorter visits, needs a nursing degree first"
+    }
+   ],
+   "question_ids": [
+    "socwork.qx1",
+    "socwork.qx2"
+   ],
+   "fit_patterns": [
+    {
+     "id": "socwork.psychologist",
+     "pattern": "Picks the four-hour test battery and report; accepts a 5-7 year doctorate and a research step"
+    },
+    {
+     "id": "socwork.clinical_therapy",
+     "pattern": "Picks weekly sessions with the parents; prefers a two-year master's route"
+    }
+   ]
+  },
+  {
+   "id": "socwork.cx2",
+   "name": "Working one-on-one with kids who have disabilities or behavior needs",
+   "members": [
+    "socwork.aba",
+    "teaching.paraprofessional",
+    "teaching.special_education",
+    "socwork.behavioral_health_tech"
+   ],
+   "common": "All support children or patients with disabilities or behavior challenges hands-on, use behavior plans and de-escalation, and have entry routes open to new graduates.",
+   "differences": [
+    {
+     "id": "socwork.aba",
+     "distinct": "Insurance-funded therapy using behavior-analytic programs and trial-by-trial data, on a certification ladder from RBT to BCBA",
+     "responsibilities": "Teaching trials, behavior plans, data collection; BCBAs assess, write plans and supervise",
+     "skills": [
+      "applied_behavior_analysis",
+      "data_analysis",
+      "child_development"
+     ],
+     "motivations": [
+      "tangible",
+      "data"
+     ],
+     "preferences": "Most structured (structure -2), in person, afternoon/evening sessions"
+    },
+    {
+     "id": "teaching.paraprofessional",
+     "distinct": "A school employee supporting a teacher's classroom or one student during the school day",
+     "responsibilities": "Small groups, 1:1 support, classroom routines",
+     "skills": [
+      "classroom_mgmt",
+      "teaching_explaining"
+     ],
+     "motivations": [
+      "helping"
+     ],
+     "preferences": "School-day hours and calendar, directed by the teacher"
+    },
+    {
+     "id": "teaching.special_education",
+     "distinct": "Licensed teacher responsible for students' IEPs and instruction across subjects",
+     "responsibilities": "IEPs, instruction, legal compliance",
+     "skills": [
+      "special_education_iep",
+      "curriculum_design"
+     ],
+     "motivations": [
+      "helping",
+      "social_impact"
+     ],
+     "preferences": "Needs a teaching license; leads the classroom"
+    },
+    {
+     "id": "socwork.behavioral_health_tech",
+     "distinct": "Shift work on psychiatric or residential units keeping patients safe, mostly teens and adults in crisis",
+     "responsibilities": "Safety checks, groups, de-escalation",
+     "skills": [
+      "de_escalation",
+      "safety_procedures"
+     ],
+     "motivations": [
+      "helping",
+      "adventure"
+     ],
+     "preferences": "12-hour or round-the-clock shifts on a unit"
+    }
+   ],
+   "question_ids": [
+    "socwork.qx1",
+    "socwork.qx2"
+   ],
+   "fit_patterns": [
+    {
+     "id": "socwork.aba",
+     "pattern": "Picks teaching a child step by step and logging every answer; wants to start right after college and likes measurable progress"
     }
    ]
   }
@@ -3368,6 +4384,178 @@
     "variability"
    ],
    "why": "Same student, four different kinds of help: school-based planning, family safety, treatment, or practical resources."
+  },
+  {
+   "id": "socwork.qx1",
+   "stage": "refine",
+   "prompt": "A family says their 6-year-old barely talks, has several meltdowns a day and might be autistic. Which part of helping them do you want?",
+   "choices": [
+    {
+     "id": "a",
+     "label": "Spend a morning giving him standardized tests and an autism observation, then write the report that confirms or rules out the diagnosis",
+     "effects": {
+      "socwork.psychologist": 3,
+      "socwork.aba": -1
+     },
+     "dims": {
+      "mode": 1,
+      "pace": -1
+     },
+     "motivations": [
+      "curiosity",
+      "understanding_people"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "Work with him at a small table 15 hours a week, teaching him to ask for what he wants and logging every answer as data",
+     "effects": {
+      "socwork.aba": 3,
+      "socwork.clinical_therapy": -1,
+      "socwork.psychologist": -1
+     },
+     "dims": {
+      "structure": -2,
+      "physical": 1
+     },
+     "motivations": [
+      "helping",
+      "tangible"
+     ]
+    },
+    {
+     "id": "c",
+     "label": "Meet every week with his exhausted parents about their stress and the strain on their marriage",
+     "effects": {
+      "socwork.clinical_therapy": 3,
+      "socwork.aba": -1
+     },
+     "dims": {
+      "horizon": -2
+     },
+     "motivations": [
+      "understanding_people",
+      "helping"
+     ]
+    },
+    {
+     "id": "d",
+     "label": "Get the family signed up for Medicaid disability services, find a clinic with an opening and get him on the waitlist",
+     "effects": {
+      "socwork.community_case_mgmt": 2,
+      "socwork.healthcare_sw": 1,
+      "socwork.psychologist": -1
+     },
+     "dims": {
+      "level": 1,
+      "breadth": 1
+     },
+     "motivations": [
+      "problem_solving"
+     ]
+    }
+   ],
+   "differentiates": [
+    "socwork.psychologist",
+    "socwork.aba",
+    "socwork.clinical_therapy",
+    "socwork.community_case_mgmt"
+   ],
+   "dimensions": [
+    "mode",
+    "structure",
+    "horizon"
+   ],
+   "follow_up": {
+    "a": [
+     "socwork.qx2"
+    ],
+    "b": [
+     "socwork.qx2"
+    ]
+   },
+   "why": "Same family, four different helpers: testing and diagnosis (psychologist), daily skill teaching with data (ABA), weekly therapy (therapist), connecting to services (case manager)."
+  },
+  {
+   "id": "socwork.qx2",
+   "stage": "refine",
+   "prompt": "It is graduation week and you want to work in mental health or disability services. Which next step sounds right?",
+   "choices": [
+    {
+     "id": "a",
+     "label": "Start working one-on-one with autistic kids next month after a 40-hour training, and decide about grad school later",
+     "effects": {
+      "socwork.aba": 3,
+      "socwork.behavioral_health_tech": 1,
+      "socwork.psychologist": -2
+     },
+     "dims": {
+      "horizon": 1
+     },
+     "motivations": [
+      "tangible",
+      "helping"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "A two-year counseling or social work master's with a clinical internship, then a few years of supervised hours",
+     "effects": {
+      "socwork.clinical_therapy": 3,
+      "socwork.psychologist": -1
+     },
+     "dims": {
+      "horizon": -1
+     },
+     "motivations": [
+      "helping",
+      "mastery"
+     ]
+    },
+    {
+     "id": "c",
+     "label": "Two years as a research assistant in a psychology lab, then a 5-to-7-year doctorate with research and testing training",
+     "effects": {
+      "socwork.psychologist": 3,
+      "socwork.clinical_therapy": -1,
+      "socwork.aba": -1
+     },
+     "dims": {
+      "horizon": -2,
+      "mode": 1
+     },
+     "motivations": [
+      "curiosity",
+      "mastery"
+     ]
+    },
+    {
+     "id": "d",
+     "label": "Work as an RBT while earning a master's in behavior analysis so you can supervise your own cases in about three years",
+     "effects": {
+      "socwork.aba": 3,
+      "socwork.clinical_therapy": -1
+     },
+     "dims": {
+      "structure": -1,
+      "mode": 1
+     },
+     "motivations": [
+      "data",
+      "achievement"
+     ]
+    }
+   ],
+   "differentiates": [
+    "socwork.psychologist",
+    "socwork.aba",
+    "socwork.clinical_therapy"
+   ],
+   "dimensions": [
+    "horizon",
+    "mode"
+   ],
+   "why": "The three roles differ most in training length and type: a 40-hour certification you can start now, a two-year master's, or a doctorate with research."
   }
  ],
  "new_skills": [
@@ -3388,6 +4576,18 @@
    "name": "Suicide risk screening and safety planning",
    "category": "technical",
    "definition": "Asking directly about suicidal thoughts with a structured screener such as the Columbia (C-SSRS), judging the level of risk, and building a written safety plan or escalating to emergency care"
+  },
+  {
+   "id": "psychological_testing",
+   "name": "Psychological testing and evaluation",
+   "category": "technical",
+   "definition": "Choosing, administering, scoring and interpreting standardized psychological and neuropsychological tests (intelligence, memory, attention, personality, autism measures such as the WISC, MMPI or ADOS) and writing an evaluation report with diagnoses and recommendations."
+  },
+  {
+   "id": "applied_behavior_analysis",
+   "name": "Applied behavior analysis (ABA)",
+   "category": "technical",
+   "definition": "Using behavior-analytic methods with people: functional behavior assessment, writing and running skill-acquisition and behavior-reduction plans, discrete trial and play-based teaching, reinforcement and prompting, and graphing session data to decide whether a program is working."
   }
  ],
  "sources": [
@@ -3680,6 +4880,106 @@
    "published": "2024-04",
    "scope": "US",
    "type": "government"
+  },
+  {
+   "id": "x1",
+   "title": "Psychologists (Occupational Outlook Handbook)",
+   "publisher": "U.S. Bureau of Labor Statistics",
+   "url": "https://www.bls.gov/ooh/life-physical-and-social-science/psychologists.htm",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "government"
+  },
+  {
+   "id": "x2",
+   "title": "National Wages: 19-3033.00 Clinical and Counseling Psychologists",
+   "publisher": "O*NET OnLine (U.S. Department of Labor)",
+   "url": "https://www.onetonline.org/link/localwages/19-3033.00",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "US",
+   "type": "government"
+  },
+  {
+   "id": "x3",
+   "title": "Article on psychology postdoctoral training and pay (citing APPIC 2021 data)",
+   "publisher": "Cambridge University Press (Cambridge Core)",
+   "url": "https://www.cambridge.org/core/product/FEEAEB2BE3F3D1C69AAF563E9A0C1A95",
+   "accessed": "2026-12-06",
+   "published": "",
+   "scope": "US",
+   "type": "academic"
+  },
+  {
+   "id": "x4",
+   "title": "RBT Pay",
+   "publisher": "ZipRecruiter",
+   "url": "https://www.ziprecruiter.com/Jobs/Rbt-Pay",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "x5",
+   "title": "Registered Behavior Technician salaries in the United States",
+   "publisher": "Indeed",
+   "url": "https://www.indeed.com/salaries/Registered-Behavior-Technician-Salaries",
+   "accessed": "2026-12-06",
+   "published": "",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "x6",
+   "title": "RBT Salary guide",
+   "publisher": "Special Learning",
+   "url": "https://special-learning.com/guides/rbt-salary/",
+   "accessed": "2026-12-06",
+   "published": "",
+   "scope": "US",
+   "type": "industry_research"
+  },
+  {
+   "id": "x7",
+   "title": "Board Certified Behavioral Analyst Salary in the United States",
+   "publisher": "Salary.com",
+   "url": "https://www.salary.com/research/salary/opening/board-certified-behavioral-analyst-salary",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "x8",
+   "title": "Demand for BCBAs continues exponential growth despite slight slowdown",
+   "publisher": "Behavioral Health Business",
+   "url": "https://bhbusiness.com/2026/02/17/demand-for-bcbas-continues-exponential-growth-despite-slight-slowdown/",
+   "accessed": "2026-12-06",
+   "published": "2026-02",
+   "scope": "US",
+   "type": "publication"
+  },
+  {
+   "id": "x9",
+   "title": "US Employment Demand for Behavior Analysts (BACB / Lightcast report)",
+   "publisher": "Behavior Analyst Certification Board",
+   "url": "https://www.bacb.com/wp-content/us_employmentdemand_ba",
+   "accessed": "2026-12-06",
+   "published": "2026-01",
+   "scope": "US",
+   "type": "association"
+  },
+  {
+   "id": "x10",
+   "title": "Job postings for BCBAs up 59% in 2024",
+   "publisher": "Behavioral Health Business",
+   "url": "https://bhbusiness.com/2025/02/24/job-postings-for-bcbas-up-59-in-2024/",
+   "accessed": "2026-12-06",
+   "published": "2025-02",
+   "scope": "US",
+   "type": "publication"
   }
  ]
 }

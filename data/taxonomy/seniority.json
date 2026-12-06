@@ -1,0 +1,48 @@
+{
+ "schema": 1,
+ "about": "Seniority levels used in profile.seniority[].level and in job-posting parsing. rank orders them.",
+ "levels": [
+  {
+   "id": "intern",
+   "name": "Intern / co-op",
+   "match": "\\b(intern(ship)?|co-?op|summer analyst|summer associate|student)\\b",
+   "rank": 0
+  },
+  {
+   "id": "entry",
+   "name": "Entry level",
+   "match": "\\b(junior|jr|associate|assistant|coordinator|trainee|apprentice|entry[- ]level|new grad|fellow|analyst i|i)\\b",
+   "rank": 1
+  },
+  {
+   "id": "mid",
+   "name": "Mid level",
+   "match": "\\b(ii|iii|specialist|analyst|engineer|designer|manager)\\b",
+   "rank": 2
+  },
+  {
+   "id": "senior",
+   "name": "Senior",
+   "match": "\\b(senior|sr|principal|staff|lead)\\b",
+   "rank": 3
+  },
+  {
+   "id": "lead",
+   "name": "Lead / manager",
+   "match": "\\b(lead|manager|supervisor|head of)\\b",
+   "rank": 4
+  },
+  {
+   "id": "director",
+   "name": "Director",
+   "match": "\\b(director|vp|vice president|head)\\b",
+   "rank": 5
+  },
+  {
+   "id": "executive",
+   "name": "Executive",
+   "match": "\\b(chief|cmo|cfo|ceo|coo|cto|president|partner|executive director|founder)\\b",
+   "rank": 6
+  }
+ ]
+}

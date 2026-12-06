@@ -2,17 +2,25 @@
  "schema": 1,
  "field_id": "hardware",
  "field_title": "Hardware & mechanical engineering",
- "family": "Technology & engineering",
+ "family": "Engineering",
  "is_new_family": false,
  "researched_at": "2026-12-06",
  "researcher_notes": "Split by what you are responsible for in a physical product's life, which drives day-to-day work, tools and environment: mechanical/product design (create the part in CAD), simulation/CAE (predict it on the computer), test/validation/reliability (break it in the lab), manufacturing/process (build it at volume), electrical hardware (design the circuit boards; the app maps SOC 17-2071 here), robotics/mechatronics (integrate mechanics, electronics and code into moving machines; O*NET 17-2199.08), and battery/energy hardware (the main climate-hardware specialty: cell, pack and BMS work). Merged: 'Hardware Engineer', 'Product Design Engineer' and 'Mechanical Engineer' in product teams into mechanical design; process, production, NPI, industrial and quality/supplier-quality engineers into manufacturing because entry-level work (line support, yield, root cause, suppliers) overlaps heavily; test, validation, durability and reliability engineers into one profile; stress, thermal, FEA and CFD analysts into simulation; cell, pack and BMS engineers into battery (noted as sub-paths). Not split out: HVAC/building systems (closer to construction), aerospace-specific design (covered by industries), and firmware (swe.embedded). Pay: BLS OOH now shows May 2025 wages and 2025-2035 projections (mechanical 11%, electrical/electronics 8%, industrial 12%); specialty ranges come from Payscale, Indeed, Salary.com, ZipRecruiter and EV.Careers pages returned by search, which disagree a lot (self-reported base vs job-posting averages vs total pay). Battery pay relies partly on Glassdoor figures reported second-hand by Refonte Learning. Employer examples are well-known companies that hire these roles; only Apple was confirmed by a search-returned posting. No BLS projection was found for robotics engineers or battery engineers.",
  "specializations": [
   {
-   "researched_at": "2026-12-06",
    "id": "hardware.mechanical_design",
    "name": "Mechanical & product design engineering",
    "parent_field": "hardware",
+   "function": "eng.mechanical",
+   "industry_ids": [
+    "manufacturing",
+    "tech",
+    "mobility",
+    "life_sciences",
+    "energy"
+   ],
    "subcategory": "Product development",
+   "researched_at": "2026-12-06",
    "status": "established",
    "summary": "You design the physical parts of a product, like a phone's housing, a car's bracket or a medical device's hinge, in CAD software, then get prototypes made and fix whatever breaks until it can be built by the thousands.",
    "titles": {
@@ -396,11 +404,19 @@
    ]
   },
   {
-   "researched_at": "2026-12-06",
    "id": "hardware.electrical_hardware",
    "name": "Electrical hardware & circuit board design",
    "parent_field": "hardware",
+   "function": "eng.electrical",
+   "industry_ids": [
+    "manufacturing",
+    "mobility",
+    "tech",
+    "defense",
+    "life_sciences"
+   ],
    "subcategory": "Electronics",
+   "researched_at": "2026-12-06",
    "status": "established",
    "summary": "You design the circuit boards inside devices, choosing chips, drawing the circuit and laying out the board, then probe the first boards with lab tools to find out why something does not power on.",
    "titles": {
@@ -763,11 +779,19 @@
    ]
   },
   {
-   "researched_at": "2026-12-06",
    "id": "hardware.robotics_mechatronics",
    "name": "Robotics & mechatronics engineering",
    "parent_field": "hardware",
+   "function": "eng.mechanical",
+   "industry_ids": [
+    "transport",
+    "manufacturing",
+    "mobility",
+    "tech",
+    "agriculture"
+   ],
    "subcategory": "Robotics and automation",
+   "researched_at": "2026-12-06",
    "status": "established",
    "summary": "You build machines that move on their own, like warehouse robots, robot arms or drones, which means mixing mechanical parts, motors, sensors and code and then getting the whole thing to work reliably in the real world.",
    "titles": {
@@ -1134,11 +1158,19 @@
    ]
   },
   {
-   "researched_at": "2026-12-06",
    "id": "hardware.manufacturing",
    "name": "Manufacturing & process engineering",
    "parent_field": "hardware",
+   "function": "eng.manufacturing",
+   "industry_ids": [
+    "mobility",
+    "manufacturing",
+    "tech",
+    "life_sciences",
+    "energy"
+   ],
    "subcategory": "Production",
+   "researched_at": "2026-12-06",
    "status": "established",
    "summary": "You work in or with a factory to make products faster, cheaper and with fewer defects, by designing assembly steps, fixtures and tests and fixing whatever is causing bad parts.",
    "titles": {
@@ -1523,11 +1555,19 @@
    ]
   },
   {
-   "researched_at": "2026-12-06",
    "id": "hardware.test_reliability",
    "name": "Test, validation & reliability engineering",
    "parent_field": "hardware",
+   "function": "eng.mechanical",
+   "industry_ids": [
+    "mobility",
+    "manufacturing",
+    "tech",
+    "life_sciences",
+    "energy"
+   ],
    "subcategory": "Validation",
+   "researched_at": "2026-12-06",
    "status": "established",
    "summary": "Your job is to try to break the product before customers do: you plan and run drop, heat, vibration and wear tests, build the test rigs, and figure out exactly why things failed.",
    "titles": {
@@ -1896,11 +1936,19 @@
    ]
   },
   {
-   "researched_at": "2026-12-06",
    "id": "hardware.simulation_cae",
    "name": "Simulation & analysis engineering (CAE)",
    "parent_field": "hardware",
+   "function": "eng.mechanical",
+   "industry_ids": [
+    "mobility",
+    "tech",
+    "manufacturing",
+    "energy",
+    "life_sciences"
+   ],
    "subcategory": "Engineering analysis",
+   "researched_at": "2026-12-06",
    "status": "established",
    "summary": "You use computer models to predict whether a design will bend, crack, overheat or vibrate before anyone builds it, so you spend most of your day in simulation software and the math behind it.",
    "titles": {
@@ -2259,11 +2307,18 @@
    ]
   },
   {
-   "researched_at": "2026-12-06",
    "id": "hardware.battery_energy",
    "name": "Battery & energy hardware engineering",
    "parent_field": "hardware",
+   "function": "eng.electrical",
+   "industry_ids": [
+    "mobility",
+    "energy",
+    "manufacturing",
+    "tech"
+   ],
    "subcategory": "Climate and energy hardware",
+   "researched_at": "2026-12-06",
    "status": "established",
    "summary": "You design and test the batteries and energy hardware behind electric cars, home batteries and grid storage, working out how cells heat up, wear out and stay safe when packed together.",
    "titles": {

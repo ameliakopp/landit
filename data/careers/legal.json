@@ -2,15 +2,22 @@
  "schema": 1,
  "field_id": "legal",
  "field_title": "Law & legal",
- "family": "Law & legal services",
+ "family": "Law & compliance",
  "is_new_family": false,
  "researched_at": "2026-12-06",
- "researcher_notes": "Split by the work actually done, not by title. Paralegals were split into litigation vs. corporate/transactional because the day-to-day differs sharply (court deadlines, discovery and trials vs. entity filings, minute books and deal closings), though BLS pays them under one SOC (23-2011) and no source split their pay. E-discovery/litigation support is its own profile: it is a technology job (Relativity, processing, productions) with different skills and a different career ladder, though it grew out of paralegal work. Compliance (SOC 13-1041) is included because the app maps this field to the finance industry and compliance is the most common no-JD law-adjacent entry job for new grads (KYC/AML). Regulatory affairs (13-1041.07) was folded into compliance rather than split, since no search was spent on it. Contract management is separate from corporate paralegal: it is an in-house, sales-facing negotiation role run on CLM tools. Legal operations is mentioned as a future specialization, not a profile, because no search evidence was gathered on it. Lawyers (23-1011) were split into litigation vs. transactional, the basic fork in law practice; judicial law clerks (23-1012) are a 1-2 year post-JD stint and appear as an entry title on the litigation attorney profile. Public interest and government lawyers are folded into litigation attorney (most of that work is litigation) with pay notes from NALP. Search budget (14) went to BLS pay/projections for 23-2011, 23-1011 and 13-1041, NALP associate and public-service salaries, salary-site ranges for e-discovery, contracts and AML/KYC, and job-posting evidence on corporate paralegal, e-discovery and contract manager work. Dims, motivations and experience are informed judgments.",
+ "researcher_notes": "Split by the work actually done, not by title. Paralegals were split into litigation vs. corporate/transactional because the day-to-day differs sharply (court deadlines, discovery and trials vs. entity filings, minute books and deal closings), though BLS pays them under one SOC (23-2011) and no source split their pay. E-discovery/litigation support is its own profile: it is a technology job (Relativity, processing, productions) with different skills and a different career ladder, though it grew out of paralegal work. Compliance (SOC 13-1041) is included because the app maps this field to the finance industry and compliance is the most common no-JD law-adjacent entry job for new grads (KYC/AML). Regulatory affairs (13-1041.07) was folded into compliance rather than split, since no search was spent on it. Contract management is separate from corporate paralegal: it is an in-house, sales-facing negotiation role run on CLM tools. Legal operations is mentioned as a future specialization, not a profile, because no search evidence was gathered on it. Lawyers (23-1011) were split into litigation vs. transactional, the basic fork in law practice; judicial law clerks (23-1012) are a 1-2 year post-JD stint and appear as an entry title on the litigation attorney profile. Public interest and government lawyers are folded into litigation attorney (most of that work is litigation) with pay notes from NALP. Search budget (14) went to BLS pay/projections for 23-2011, 23-1011 and 13-1041, NALP associate and public-service salaries, salary-site ranges for e-discovery, contracts and AML/KYC, and job-posting evidence on corporate paralegal, e-discovery and contract manager work. Dims, motivations and experience are informed judgments. | 2026-12 supplement: added legal.privacy, legal.trust_safety. Adds two no-JD-required, law-adjacent profiles common at tech companies. legal.privacy (privacy and data protection) is separated from legal.compliance because the whole job is one subject, personal data, governed by its own laws (GDPR, CCPA and about 20 US state privacy laws), its own deliverables (data maps, DPIAs, data subject requests, privacy notices) and its own credential body (IAPP: CIPP, CIPM, AIGP); legal.compliance is bank KYC/AML and regulator-exam work. It is separated from cyber.grc because GRC asks whether data is protected (SOC 2, ISO 27001 controls) while privacy asks whether the company may collect and use it at all, and what people must be told. legal.trust_safety (content policy, enforcement and investigations at online platforms) is separated from social.community_management (a brand's own community and replies), from ai.evals_safety (testing AI models before release; note that profile lists 'Trust and Safety Analyst (AI)' as an entry title) and from cyber.threat_intel (attacks on systems, not abuse by users). Placed in the legal area because both jobs apply rules and law (privacy statutes; platform terms, the EU Digital Services Act and UK Online Safety Act) to day-to-day business decisions. Honest about T&S hiring: platforms including TikTok and X cut T&S staff in 2023-2025 and moved front-line moderation to AI and outsourcing, while EU/UK rules raised demand for compliance-type T&S roles; demand is marked mixed. Pay: privacy uses BLS SOC 13-1041 Compliance officers as the closest SOC (broader occupation, so 'estimated'), corroborated by salary sites and a secondary summary of the IAPP 2025-26 salary report (IAPP's own figures were not visible in search results); T&S has no SOC, so pay is from title-specific salary sites (Payscale, Glassdoor, Levels.fyi). Budget: 8 of 12 searches went to these two profiles. Dims, motivations and experience are informed judgments.",
  "specializations": [
   {
    "id": "legal.litigation_paralegal",
    "name": "Litigation paralegal",
    "parent_field": "legal",
+   "function": "law.paralegal",
+   "industry_ids": [
+    "law",
+    "government",
+    "insurance",
+    "defense"
+   ],
    "subcategory": "Lawsuits, court filings and trial preparation",
    "status": "established",
    "summary": "You keep a lawsuit organized for the lawyers: tracking every court deadline, gathering evidence, building exhibit binders and getting everything ready for depositions and trial.",
@@ -388,6 +395,12 @@
    "id": "legal.corporate_paralegal",
    "name": "Corporate and transactional paralegal",
    "parent_field": "legal",
+   "function": "law.paralegal",
+   "industry_ids": [
+    "law",
+    "finance",
+    "real_estate"
+   ],
    "subcategory": "Deals, company records and filings",
    "status": "established",
    "summary": "You keep companies legally in order and help deals close: filing paperwork with the state, keeping board records, and tracking every document and signature a merger or financing needs.",
@@ -747,6 +760,12 @@
    "id": "legal.ediscovery",
    "name": "E-discovery and litigation support",
    "parent_field": "legal",
+   "function": "law.paralegal",
+   "industry_ids": [
+    "law",
+    "consulting",
+    "government"
+   ],
    "subcategory": "Legal technology for evidence in lawsuits and investigations",
    "status": "established",
    "summary": "You run the software that collects, searches and hands over millions of emails and files in a lawsuit, so lawyers can find the evidence that matters.",
@@ -1118,6 +1137,14 @@
    "id": "legal.compliance",
    "name": "Compliance analyst",
    "parent_field": "legal",
+   "function": "law.compliance",
+   "industry_ids": [
+    "finance",
+    "tech",
+    "healthcare",
+    "insurance",
+    "government"
+   ],
    "subcategory": "Making a company follow laws and regulations (finance, healthcare, tech)",
    "status": "established",
    "summary": "You make sure a company follows the rules it is regulated by, for example checking that a bank's customers are who they say they are, testing controls and writing the policies employees must follow.",
@@ -1497,6 +1524,14 @@
    "id": "legal.contracts",
    "name": "Contract management",
    "parent_field": "legal",
+   "function": "law.compliance",
+   "industry_ids": [
+    "tech",
+    "healthcare",
+    "life_sciences",
+    "government",
+    "defense"
+   ],
    "subcategory": "Negotiating and managing business contracts in-house",
    "status": "established",
    "summary": "You get a company's deals in writing: you redline NDAs and sales contracts against the company's rules, push them through approvals and track what each side promised.",
@@ -1858,6 +1893,11 @@
    "id": "legal.litigation_attorney",
    "name": "Litigation attorney",
    "parent_field": "legal",
+   "function": "law.attorney",
+   "industry_ids": [
+    "law",
+    "government"
+   ],
    "subcategory": "Lawyers who handle lawsuits, prosecutions and defense",
    "status": "established",
    "summary": "After law school, you represent clients in disputes: writing the arguments, questioning witnesses and arguing in front of judges and juries.",
@@ -1924,7 +1964,9 @@
     "legal.litigation_paralegal",
     "legal.ediscovery",
     "legal.transactional_attorney",
-    "policy.legislative_staff"
+    "legis.legislative_assistant",
+    "legis.committee_staff",
+    "legis.constituent_services"
    ],
    "education": {
     "typical": "Bachelor's in any major, then a JD (3 years) and passing a state bar exam.",
@@ -2247,6 +2289,12 @@
    "id": "legal.transactional_attorney",
    "name": "Corporate and transactional attorney",
    "parent_field": "legal",
+   "function": "law.attorney",
+   "industry_ids": [
+    "law",
+    "finance",
+    "tech"
+   ],
    "subcategory": "Lawyers who structure deals and advise businesses",
    "status": "established",
    "summary": "After law school, you help companies make deals and stay out of trouble: writing and negotiating contracts for mergers, investments and financings, and advising on what the law allows.",
@@ -2618,6 +2666,921 @@
     }
    ],
    "researched_at": "2026-12-06"
+  },
+  {
+   "id": "legal.privacy",
+   "name": "Privacy and data protection",
+   "parent_field": "legal",
+   "function": "law.compliance",
+   "industry_ids": [
+    "tech",
+    "healthcare",
+    "finance",
+    "retail",
+    "consulting"
+   ],
+   "subcategory": "Privacy programs inside companies, consultancies and law firms",
+   "status": "established",
+   "summary": "You make sure a company collects, uses and shares people's personal data the way privacy laws like Europe's GDPR and California's CCPA allow, for example reviewing a new app feature for privacy risks or making sure a customer's 'delete my data' request is really carried out.",
+   "titles": {
+    "entry": [
+     "Privacy Analyst",
+     "Privacy Operations Associate",
+     "Data Protection Analyst",
+     "Privacy Program Coordinator"
+    ],
+    "common": [
+     "Privacy Analyst",
+     "Senior Privacy Analyst",
+     "Privacy Program Manager",
+     "Privacy Manager"
+    ],
+    "alternative": [
+     "Privacy Specialist",
+     "Data Privacy Consultant",
+     "Data Protection Officer (DPO)",
+     "Privacy and AI Governance Analyst",
+     "Chief Privacy Officer",
+     "Privacy Counsel (JD track)"
+    ]
+   },
+   "industries": [
+    "Technology and software",
+    "Healthcare",
+    "Banking and financial services",
+    "Retail and e-commerce",
+    "Consulting and Big Four advisory",
+    "Law firms",
+    "Government"
+   ],
+   "employers": [
+    "Big Four advisory firms",
+    "Large tech companies",
+    "Privacy software vendors such as OneTrust and TrustArc"
+   ],
+   "seniority": [
+    {
+     "level": "entry",
+     "title": "Privacy Analyst",
+     "years": "0-2"
+    },
+    {
+     "level": "mid",
+     "title": "Senior Privacy Analyst / Privacy Program Manager",
+     "years": "3-6"
+    },
+    {
+     "level": "senior",
+     "title": "Privacy Manager / Director of Privacy",
+     "years": "6-12"
+    },
+    {
+     "level": "executive",
+     "title": "Chief Privacy Officer / Data Protection Officer",
+     "years": "12+"
+    }
+   ],
+   "progression": "Privacy analyst (often after a compliance, security GRC or paralegal role) -> senior analyst or privacy program manager -> privacy manager or director -> chief privacy officer; JD holders take the privacy counsel route; many privacy teams now also own AI governance",
+   "related": [
+    "legal.compliance",
+    "cyber.grc",
+    "policy.tech_policy",
+    "legal.contracts"
+   ],
+   "education": {
+    "typical": "Bachelor's in any field (political science, information systems, business and criminal justice are common); a JD for privacy counsel roles and many senior posts; technical knowledge helps for privacy engineering and AI governance work.",
+    "certifications": [
+     "CIPP/US or CIPP/E (IAPP Certified Information Privacy Professional)",
+     "CIPM (Certified Information Privacy Manager)",
+     "CIPT (Certified Information Privacy Technologist)",
+     "AIGP (Artificial Intelligence Governance Professional)"
+    ],
+    "pathways": [
+     "Start in compliance or security GRC, then move to the privacy team",
+     "Privacy or risk internship at a tech company or Big Four advisory practice",
+     "Earn CIPP/US early to stand out for analyst roles",
+     "Law school with a privacy focus for the counsel track"
+    ]
+   },
+   "new_grad_access": "medium",
+   "work": {
+    "description": "Privacy analysts and program managers make sure personal data (names, locations, health and browsing data) is collected, used, shared and deleted the way privacy laws allow. They keep a data map of what personal data each system holds and why (the GDPR's record of processing), run privacy impact assessments (DPIAs or PIAs) on new products, vendors and AI uses before launch, handle people's requests to see or delete their data under laws like the CCPA, and keep privacy notices and cookie settings accurate. In the US that means tracking a patchwork of about 20 state privacy laws plus sector laws like HIPAA; global companies add the EU's GDPR. Unlike a general compliance analyst, the whole job is one subject, personal data, and it sits close to product and engineering teams; unlike security GRC, it asks whether the company should use the data at all, not only whether the data is protected.",
+    "responsibilities": [
+     "Maintain the data inventory and records of processing",
+     "Run privacy impact assessments (DPIAs/PIAs) on new features, vendors and AI uses",
+     "Handle data subject access and deletion requests within legal deadlines",
+     "Draft and update privacy notices, policies and cookie/consent settings",
+     "Track new state, federal and international privacy laws and turn them into requirements",
+     "Train employees and support the response to privacy incidents and breaches"
+    ],
+    "day_to_day": [
+     "Review a product team's plan to use customers' location history for ad targeting and write a DPIA listing the risks and the required fixes (consent screen, shorter retention)",
+     "Work the queue of 'delete my data' requests in OneTrust, confirming each person was erased from the CRM, data warehouse and email tool before the legal deadline",
+     "Send a privacy questionnaire to a new analytics vendor and flag that it would send EU customers' data to US servers",
+     "Update the data map after engineering adds a new database of customer support chats",
+     "Compare an amended state privacy law with the company's existing CCPA program and list the changes needed"
+    ],
+    "weekly": [
+     "Privacy review meeting with product and legal on upcoming launches",
+     "Status report on request volumes, deadlines and open assessments",
+     "Scan regulator announcements and IAPP news for new laws, enforcement actions and guidance"
+    ],
+    "projects": [
+     "Get the company ready for a new or amended state privacy law before its effective date",
+     "Set up the company's first review process for new AI uses of personal data",
+     "Cookie consent overhaul across all company websites",
+     "Annual privacy training and policy refresh"
+    ],
+    "problems_solved": [
+     "Are we allowed to use this data this way, and what must we tell people?",
+     "Which systems hold this person's data, and did we really delete it?",
+     "What changes when a new privacy law takes effect?"
+    ],
+    "stakeholders": [
+     "Product managers and engineers",
+     "Privacy counsel and the legal team",
+     "Security and GRC team",
+     "Marketing (cookies, ad tech, email lists)",
+     "Vendors",
+     "Regulators and consumers (through requests and complaints)"
+    ],
+    "collaboration": "Embedded with product, engineering and marketing as a reviewer; works for or beside privacy counsel and hands security-control questions to the GRC/security team.",
+    "environment": "Office or hybrid and often remote-friendly; usually a small privacy team inside legal or compliance at a large company, or a client-facing team at a consultancy.",
+    "tools": [
+     "Privacy management platforms (OneTrust, TrustArc)",
+     "Data subject request (DSAR) workflows",
+     "Cookie consent managers",
+     "Spreadsheets and data maps",
+     "Jira or other ticketing tools",
+     "Regulatory trackers (IAPP)"
+    ],
+    "kpis": [
+     "Requests completed within legal deadlines",
+     "Share of launches with a completed privacy review",
+     "Data map coverage of company systems",
+     "Privacy incidents and regulator complaints",
+     "Assessment and audit findings closed"
+    ],
+    "strategic_vs_exec": "Analysts execute reviews, requests and data mapping; managers and directors decide how the company reads new laws and how much risk it accepts.",
+    "entry_vs_senior": "Juniors process requests, update data maps and draft first-pass assessments. Seniors advise product leaders, settle interpretations with counsel and run the program."
+   },
+   "skills": [
+    {
+     "id": "data_privacy_compliance",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Applies GDPR, CCPA and state privacy rules to real data uses, requests and notices"
+    },
+    {
+     "id": "risk_assessment",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Rates privacy risks in DPIAs and decides which fixes are required before launch"
+    },
+    {
+     "id": "attention_to_detail",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Tracks every system a person's data sits in so deletion and disclosure are complete"
+    },
+    {
+     "id": "legal_research",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Reads new statutes, regulations and regulator guidance and turns them into requirements"
+    },
+    {
+     "id": "writing",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Writes privacy notices, assessments and policies in plain language"
+    },
+    {
+     "id": "stakeholder_mgmt",
+     "importance": 2,
+     "essential": true,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Gets product teams to change a feature without blocking the launch"
+    },
+    {
+     "id": "systems_thinking",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Follows how data flows between apps, warehouses and vendors"
+    },
+    {
+     "id": "compliance",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Builds the policies, training and evidence any compliance program needs"
+    },
+    {
+     "id": "project_mgmt",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Runs request deadlines and multi-team rollouts for new laws"
+    },
+    {
+     "id": "integrity",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Handles sensitive personal data and incidents confidentially"
+    },
+    {
+     "id": "security_frameworks",
+     "importance": 1,
+     "essential": false,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Works with security on safeguards and breach response"
+    },
+    {
+     "id": "hipaa_privacy",
+     "importance": 1,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Health-data rules for privacy roles in healthcare"
+    }
+   ],
+   "differentiating_skills": [
+    "data_privacy_compliance",
+    "risk_assessment",
+    "systems_thinking"
+   ],
+   "motivations": {
+    "primary": [
+     "social_impact",
+     "problem_solving"
+    ],
+    "secondary": [
+     "security",
+     "curiosity"
+    ],
+    "why_rewarding": "You protect millions of people's personal information and shape how products are built, in a field with recognized credentials and a steady stream of new laws.",
+    "drawn_to": "People interested in both law and technology who like applying rules to messy real systems and care about civil liberties.",
+    "not_for": "People who want courtroom work or pure engineering, or who dislike request queues and telling product teams 'not like that'."
+   },
+   "dims": {
+    "collab": 1,
+    "structure": 0,
+    "mode": 1,
+    "level": 0,
+    "pace": 0,
+    "variability": 0,
+    "audience": -1,
+    "autonomy": 0,
+    "breadth": 0,
+    "horizon": 0,
+    "stability": -1,
+    "competition": -1,
+    "schedule": 0,
+    "location": 1,
+    "physical": -2
+   },
+   "experience": {
+    "stressors": [
+     "Fixed legal deadlines for consumer requests and breach notices",
+     "New laws, amendments and enforcement actions to absorb every few months",
+     "Being seen as the team that slows launches"
+    ],
+    "frustrations": [
+     "Product teams that bring you in after the feature is built",
+     "Data spread across systems no one fully understands",
+     "Laws that differ slightly from state to state"
+    ],
+    "burnout_risk": "medium",
+    "hours": "40-45; spikes before a new law takes effect or after a data incident",
+    "work_life": "Mostly predictable office-hours work; a breach or incident can mean several urgent days.",
+    "loves": [
+     "A mix of law, technology and ethics",
+     "Clear impact on people's rights",
+     "Growing specialty with recognized certifications"
+    ],
+    "dislikes": [
+     "Request queues and paperwork",
+     "Pushback from product teams",
+     "A patchwork of overlapping laws"
+    ]
+   },
+   "pay": {
+    "region": "US",
+    "currency": "USD",
+    "entry": {
+     "low": null,
+     "high": null
+    },
+    "mid": {
+     "low": 78000,
+     "high": 119949
+    },
+    "senior": {
+     "low": 106000,
+     "high": 156000
+    },
+    "median": 78420,
+    "median_basis": "BLS May 2024 via Occupational Outlook Handbook, SOC 13-1041 Compliance officers (closest SOC; a broader occupation that includes privacy analysts; BLS publishes no privacy-specific figure)",
+    "confidence": "estimated",
+    "source_ids": [
+     "x1",
+     "x3",
+     "x4",
+     "x5",
+     "x6"
+    ],
+    "structure": "Base salary plus annual bonus; equity at tech companies; IAPP certifications are associated with higher pay",
+    "variability": "medium",
+    "factors": [
+     "Industry (tech pays more)",
+     "Metro area",
+     "JD or not",
+     "IAPP certifications (CIPP, CIPM, AIGP)",
+     "Seniority"
+    ],
+    "geography": "Highest in tech hubs: Salary.com lists San Jose at $103,593 for privacy analysts vs. a national average of $82,132.",
+    "notes": "BLS compliance officers: median $78,420 (May 2024), bottom 10% under $46,230, top 10% over $130,030; this covers all compliance officers. Mid band runs from a reported IAPP 2025-26 median of $78,000 for privacy analysts in tech to Payscale's 2026 average of $119,949 for senior privacy analysts; Salary.com's privacy analyst average is $82,132 (May 2026). Senior band uses medians reported in a secondary summary of the IAPP 2025-26 Salary and Jobs Report: privacy managers $106,000 (tech), in-house privacy lawyers $135,000, chief privacy officers $156,000 (global); these were not confirmed on IAPP's own pages. An IAPP infographic says AIGP-certified professionals earn 26% more than those with no certification. Entry pay was not separately sourced; expect it below the analyst averages above."
+   },
+   "outlook": {
+    "demand": "growing",
+    "projection": {
+     "pct": 3,
+     "period": "2024-2034",
+     "basis": "BLS SOC 13-1041 Compliance officers (broader occupation; no privacy-specific projection)",
+     "source_id": "x1"
+    },
+    "trends": [
+     "About 19-20 US states have comprehensive consumer privacy laws; none were added in 2025 but many were amended, and Indiana, Kentucky and Rhode Island's laws took effect January 1, 2026",
+     "New state privacy legislation slowed in 2025 while enforcement ramped up",
+     "Privacy teams are taking on AI governance; IAPP now surveys privacy, AI governance and digital responsibility pay together"
+    ],
+    "emerging": [
+     "AI governance (AI impact assessments, AIGP certification)",
+     "Children's and teens' privacy",
+     "Privacy engineering and automated data discovery"
+    ],
+    "ai_exposure": "medium",
+    "ai_notes": "Privacy platforms increasingly automate data discovery and request handling, shrinking manual queue work; judging whether a new AI use of personal data is lawful and fair is growing work that stays human.",
+    "stability": "Legal obligations make the function durable once a company is covered by privacy laws; team size follows company size and enforcement pressure.",
+    "advancement": "Privacy manager, director, CPO or DPO, or AI governance lead; JD holders become privacy counsel.",
+    "future_specializations": [
+     "AI governance analyst",
+     "Privacy engineer",
+     "Children's online privacy and safety compliance"
+    ]
+   },
+   "confidence": 0.6,
+   "missing": [
+    "pay.entry"
+   ],
+   "claims": [
+    {
+     "text": "Compliance officers (SOC 13-1041) had a median annual wage of $78,420 in May 2024; employment is projected to grow 3% from 2024 to 2034",
+     "source_id": "x1",
+     "kind": "verified"
+    },
+    {
+     "text": "The IAPP Salary and Jobs Report 2025-26 covers privacy, AI governance and digital responsibility and surveyed more than 1,600 people from over 60 countries in March-April 2025",
+     "source_id": "x2",
+     "kind": "verified"
+    },
+    {
+     "text": "An IAPP infographic says AIGP-certified professionals earn 26% more than those with no certifications",
+     "source_id": "x3",
+     "kind": "verified"
+    },
+    {
+     "text": "A secondary summary of the IAPP 2025-26 report lists medians of $78,000 for privacy analysts and $106,000 for managers in tech, $135,000 for internal privacy lawyers and $156,000 for chief privacy officers (global)",
+     "source_id": "x4",
+     "kind": "verified"
+    },
+    {
+     "text": "Salary.com puts the average privacy analyst salary at $82,132 (May 2026), highest in San Jose at $103,593",
+     "source_id": "x5",
+     "kind": "verified"
+    },
+    {
+     "text": "Payscale puts the average senior privacy analyst base salary at $119,949 (2026)",
+     "source_id": "x6",
+     "kind": "verified"
+    },
+    {
+     "text": "Entry-level privacy roles focus on maintaining records of processing, handling data subject requests and supporting DPIAs",
+     "source_id": "x7",
+     "kind": "common_pattern"
+    },
+    {
+     "text": "Nineteen US states enacted comprehensive consumer privacy laws between 2018 and 2024; nine amended their laws in 2025 and none enacted a new one",
+     "source_id": "x8",
+     "kind": "verified"
+    },
+    {
+     "text": "CCIA counts twenty states with comprehensive consumer data privacy laws as of its 2025 landscape report",
+     "source_id": "x9",
+     "kind": "verified"
+    },
+    {
+     "text": "Momentum slowed for state privacy legislation in 2025 but enforcement ramped up",
+     "source_id": "x10",
+     "kind": "verified"
+    },
+    {
+     "text": "Payscale data cited in 2021 put the average base salary of privacy professionals holding the CIPP at $132,000",
+     "source_id": "x25",
+     "kind": "verified"
+    },
+    {
+     "text": "Separated from legal.compliance and cyber.grc: privacy decides whether personal data may be used and what people must be told; compliance covers other regulations (e.g. bank KYC/AML) and GRC covers security controls",
+     "kind": "inference"
+    }
+   ],
+   "researched_at": "2026-12-06"
+  },
+  {
+   "id": "legal.trust_safety",
+   "name": "Trust and safety (content policy and enforcement)",
+   "parent_field": "legal",
+   "function": "tech.trust_safety",
+   "industry_ids": [
+    "tech",
+    "media_ent",
+    "retail",
+    "gaming",
+    "consulting"
+   ],
+   "subcategory": "Online platforms: rules for what users can post and do",
+   "status": "established",
+   "summary": "You write and enforce the rules for what people can post and do on apps like TikTok or an online marketplace, and you investigate the worst cases, such as scam rings, harassment campaigns or threats to children.",
+   "titles": {
+    "entry": [
+     "Trust and Safety Associate",
+     "Trust and Safety Specialist",
+     "Content Moderator",
+     "Content Policy Analyst"
+    ],
+    "common": [
+     "Trust and Safety Analyst",
+     "Trust and Safety Investigator",
+     "Policy Manager, Trust and Safety",
+     "Trust and Safety Operations Manager"
+    ],
+    "alternative": [
+     "Content Policy Manager",
+     "Product Policy Manager",
+     "Integrity Analyst",
+     "Child Safety Specialist",
+     "Threat Disruption Manager",
+     "Platform Policy Specialist"
+    ]
+   },
+   "industries": [
+    "Social media and video platforms",
+    "Online marketplaces and gig apps",
+    "Gaming",
+    "Dating apps",
+    "AI companies",
+    "Outsourced moderation vendors"
+   ],
+   "employers": [
+    "TikTok",
+    "X",
+    "Linktree",
+    "Pocket Worlds",
+    "TaskUs",
+    "Genpact"
+   ],
+   "seniority": [
+    {
+     "level": "entry",
+     "title": "Trust and Safety Associate / Content Moderator",
+     "years": "0-2"
+    },
+    {
+     "level": "mid",
+     "title": "Trust and Safety Analyst / Investigator",
+     "years": "2-5"
+    },
+    {
+     "level": "senior",
+     "title": "Policy Manager / Trust and Safety Operations Manager",
+     "years": "6-8+"
+    },
+    {
+     "level": "executive",
+     "title": "Head of Trust and Safety",
+     "years": "10+"
+    }
+   ],
+   "progression": "Content moderator or T&S associate (often at an outsourcing vendor) -> analyst or investigator -> specialist in one harm area (child safety, fraud, violent extremism) or policy manager -> head of trust and safety; side doors into AI safety, privacy and regulatory compliance (EU Digital Services Act, UK Online Safety Act)",
+   "related": [
+    "social.community_management",
+    "ai.evals_safety",
+    "cyber.threat_intel",
+    "legal.compliance",
+    "legal.privacy"
+   ],
+   "education": {
+    "typical": "Bachelor's in any field; political science, law, psychology, criminology, international relations and computer science are common, and second languages are valued. Policy roles usually want law or policy training or several years of T&S experience.",
+    "certifications": [],
+    "pathways": [
+     "Content moderation or T&S associate job at a platform or outsourcing vendor",
+     "Fraud, risk or customer-support escalation roles at a marketplace",
+     "Research or policy internship on online harms",
+     "Language skills for regional enforcement teams"
+    ]
+   },
+   "new_grad_access": "medium",
+   "work": {
+    "description": "Trust and safety teams decide what users are allowed to post and do on an online platform and enforce those rules at scale. Policy people write the rules (where exactly is the line between dark humor and a threat?) with examples and edge cases that thousands of human reviewers and AI classifiers can apply the same way. Operations and enforcement people review escalated reports, apply penalties from warnings to bans, handle appeals and track error rates. Investigators go after the serious cases, such as scam rings, coordinated harassment, extremist networks or child exploitation, linking accounts and following mandatory reporting rules. Newer laws like the EU Digital Services Act and the UK Online Safety Act add a compliance side: risk assessments, transparency reports and ways for users to challenge decisions.",
+    "responsibilities": [
+     "Write and update content and behavior policies with examples and edge cases",
+     "Review escalated reports and decide enforcement actions and appeals",
+     "Investigate networks of abusive or fraudulent accounts",
+     "Measure enforcement accuracy and how much harmful content gets through",
+     "Train and calibrate in-house and vendor moderators",
+     "Support regulatory risk assessments and transparency reports"
+    ],
+    "day_to_day": [
+     "Decide whether a viral video joking about a school shooting breaks the violent-speech policy, and write the reasoning so thousands of vendor moderators make the same call",
+     "Trace 40 seller accounts on a marketplace that share a payment method and shipping address, and remove the scam ring in one sweep",
+     "Review this week's appeals sample, find that many hate-speech removals in one language were overturned, and fix the guidance",
+     "Escalate an account showing signs of child exploitation through the platform's mandatory reporting process",
+     "Draft the plain-language version of a new rule for the public community guidelines page"
+    ],
+    "weekly": [
+     "Policy review with legal, product and communications on new edge cases",
+     "Quality calibration with vendor moderation teams",
+     "Metrics review: reports, action rates, appeal overturns and response times"
+    ],
+    "projects": [
+     "Write the platform's first policy on AI-generated images",
+     "Election-integrity readiness plan",
+     "Launch an appeals process required by regulation",
+     "Work with engineers on detection rules for a new scam pattern"
+    ],
+    "problems_solved": [
+     "Where exactly is the line for this kind of content?",
+     "Who is behind this wave of scams or harassment?",
+     "Are our moderators and AI classifiers making the right calls consistently?"
+    ],
+    "stakeholders": [
+     "Product and engineering teams",
+     "Legal and public policy teams",
+     "Vendor moderation teams",
+     "Law enforcement and child-safety organizations",
+     "Communications/PR",
+     "Users and creators (through appeals)"
+    ],
+    "collaboration": "Policy writers work with legal, product and communications; operations staff and investigators work with engineers on detection tools and with large outsourced moderation teams.",
+    "environment": "Office or hybrid at platform offices, some remote. Enforcement and investigation teams may cover weekends or be on call during crises such as elections or attacks.",
+    "tools": [
+     "Internal review and case-management consoles",
+     "SQL and dashboards for enforcement metrics",
+     "Account-linking and investigation tools",
+     "Hash-matching databases for known abuse content",
+     "Policy documents and spreadsheets",
+     "Jira"
+    ],
+    "kpis": [
+     "Enforcement accuracy and appeal overturn rate",
+     "Prevalence of violating content",
+     "Time to action on high-severity reports",
+     "Abuse networks removed",
+     "Regulatory deadlines met"
+    ],
+    "strategic_vs_exec": "Moderators and analysts execute decisions under existing policy; policy managers and leads decide where the lines go, balancing safety, free expression, law and business.",
+    "entry_vs_senior": "Juniors work review queues, escalations and cases. Seniors own a harm area, write policy, run vendor programs or lead investigations; policy-manager postings commonly ask for 6-8+ years of experience."
+   },
+   "skills": [
+    {
+     "id": "content_policy",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Applies and, at senior levels, writes the platform's rules so decisions are consistent at scale"
+    },
+    {
+     "id": "investigation",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Links accounts and evidence to prove coordinated scams or abuse"
+    },
+    {
+     "id": "critical_thinking",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Makes gray-area calls on context, intent and harm"
+    },
+    {
+     "id": "resilience",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": false,
+     "usage": "Copes with repeated exposure to disturbing content and public criticism"
+    },
+    {
+     "id": "cultural_fluency",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Reads slang, memes and coded language that change what a post means"
+    },
+    {
+     "id": "writing",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Writes policies and decision rationales thousands of reviewers can follow"
+    },
+    {
+     "id": "data_analysis",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Measures prevalence, error rates and abuse trends"
+    },
+    {
+     "id": "threat_analysis",
+     "importance": 2,
+     "essential": false,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Anticipates how scammers and abusers will adapt to new rules"
+    },
+    {
+     "id": "policy_analysis",
+     "importance": 2,
+     "essential": false,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Weighs the trade-offs of a rule change and new regulatory duties"
+    },
+    {
+     "id": "integrity",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Handles user data and sensitive cases confidentially"
+    },
+    {
+     "id": "sql",
+     "importance": 1,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Pulls enforcement data in analytics-heavy roles"
+    },
+    {
+     "id": "translation_languages",
+     "importance": 1,
+     "essential": false,
+     "level": "entry",
+     "trainable": false,
+     "usage": "Language skills for regional enforcement"
+    },
+    {
+     "id": "compliance",
+     "importance": 1,
+     "essential": false,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Meets Digital Services Act and Online Safety Act obligations"
+    }
+   ],
+   "differentiating_skills": [
+    "content_policy",
+    "investigation",
+    "cultural_fluency"
+   ],
+   "motivations": {
+    "primary": [
+     "social_impact",
+     "problem_solving"
+    ],
+    "secondary": [
+     "understanding_people",
+     "variety",
+     "ideas"
+    ],
+    "why_rewarding": "Your decisions directly protect users from scams, abuse and exploitation on platforms used by millions.",
+    "drawn_to": "People fascinated by internet culture, free-speech debates and how bad actors operate.",
+    "not_for": "Anyone who would be harmed by repeated exposure to violent or abusive content, or who wants a stable, low-drama field: T&S teams are cut and reorganized often."
+   },
+   "dims": {
+    "collab": 1,
+    "structure": 1,
+    "mode": 1,
+    "level": 0,
+    "pace": 2,
+    "variability": 1,
+    "audience": -1,
+    "autonomy": 0,
+    "breadth": 0,
+    "horizon": 1,
+    "stability": 0,
+    "competition": -1,
+    "schedule": -1,
+    "location": 0,
+    "physical": -2
+   },
+   "experience": {
+    "stressors": [
+     "Exposure to graphic violence, abuse and exploitation content",
+     "Crisis spikes (elections, attacks, viral hoaxes) under public scrutiny",
+     "Layoffs and reorganizations as platforms cut or outsource T&S work"
+    ],
+    "frustrations": [
+     "Every decision draws criticism from some side",
+     "Policy shifts driven by leadership or politics",
+     "Tools and headcount that lag behind volume"
+    ],
+    "burnout_risk": "high",
+    "hours": "40-50; weekend or on-call coverage in enforcement and investigations; surges during crises",
+    "work_life": "Reasonable in policy roles; enforcement and investigation roles add shift coverage and a heavy emotional load.",
+    "loves": [
+     "Visible protection of real users",
+     "Hard gray-area judgment calls",
+     "A mix of law, culture and data"
+    ],
+    "dislikes": [
+     "Disturbing content",
+     "Job insecurity",
+     "Public criticism"
+    ]
+   },
+   "pay": {
+    "region": "US",
+    "currency": "USD",
+    "entry": {
+     "low": 51000,
+     "high": 82318
+    },
+    "mid": {
+     "low": 82318,
+     "high": 126468
+    },
+    "senior": {
+     "low": null,
+     "high": null
+    },
+    "median": null,
+    "median_basis": "No BLS SOC covers trust and safety, and no source published a median. Payscale's 2026 average for trust and safety analysts is $70,480 (base, broad market); Glassdoor's average is about $101K (129 self-reported salaries, tech-leaning).",
+    "confidence": "sourced",
+    "source_ids": [
+     "x11",
+     "x12",
+     "x13",
+     "x14"
+    ],
+    "structure": "Base salary, plus bonus and stock at large platforms; vendor moderation jobs are often hourly",
+    "variability": "medium",
+    "factors": [
+     "Platform vs. outsourcing vendor",
+     "Policy vs. operations vs. investigations",
+     "Harm-area specialty and languages",
+     "Metro area"
+    ],
+    "geography": "Platform roles cluster in tech hubs (X announced a T&S center in Austin); much front-line moderation is outsourced to vendors, often outside the US.",
+    "notes": "Entry runs from the low end of Payscale's typical trust and safety analyst range ($51K-$99K, average $70,480, base pay, 2026) to Glassdoor's 25th percentile; mid is Glassdoor's 25th-75th percentile for trust and safety analysts ($82,318-$126,468). Levels.fyi reports a $158,225 median total compensation (salary, stock and bonus) for trust and safety analysts, mostly at large tech firms. Salary.com lists trust and safety managers at $72,241-$95,452 (average $82,575), which looks low next to the analyst figures and may reflect vendor or operations roles. No source for senior policy-manager pay."
+   },
+   "outlook": {
+    "demand": "mixed",
+    "projection": null,
+    "trends": [
+     "Platforms including TikTok and X cut trust and safety staff in 2023-2025 and shifted front-line moderation to AI and outsourcing",
+     "The EU Digital Services Act and UK Online Safety Act (Ofcom enforcement from March 2025) raised demand for T&S compliance and risk professionals",
+     "TSPA notes there is no set career path; large companies may have internal ladders while smaller ones often do not"
+    ],
+    "emerging": [
+     "Policy for AI-generated content and AI product safety",
+     "Regulatory compliance (risk assessments, transparency reports, appeals bodies)",
+     "Child safety and age assurance"
+    ],
+    "ai_exposure": "high",
+    "ai_notes": "AI classifiers make more and more first-pass moderation decisions, and platforms have cut human moderators as they automate; policy writing, investigations, edge-case judgment and regulatory work stay human and now include rules for AI-generated content.",
+    "stability": "Volatile: T&S budgets rise after scandals and new regulation and are cut during downturns or leadership changes.",
+    "advancement": "Specialist in a harm area, policy manager, T&S operations or investigations lead, head of trust and safety; moves into AI safety, privacy or regulatory compliance.",
+    "future_specializations": [
+     "AI safety policy",
+     "Online safety regulatory compliance lead",
+     "Child safety specialist"
+    ]
+   },
+   "confidence": 0.55,
+   "missing": [
+    "pay.senior",
+    "pay.median",
+    "outlook.projection"
+   ],
+   "claims": [
+    {
+     "text": "Payscale's average trust and safety analyst salary is $70,480 (2026), with a typical range of about $51K-$99K",
+     "source_id": "x11",
+     "kind": "verified"
+    },
+    {
+     "text": "Glassdoor's trust and safety analyst average is about $101K from 129 salaries, with a 25th-75th percentile range of $82,318-$126,468",
+     "source_id": "x12",
+     "kind": "verified"
+    },
+    {
+     "text": "Levels.fyi lists a $158,225 median total compensation for trust and safety analysts",
+     "source_id": "x13",
+     "kind": "verified"
+    },
+    {
+     "text": "Salary.com lists trust and safety managers at $72,241-$95,452, average $82,575",
+     "source_id": "x14",
+     "kind": "verified"
+    },
+    {
+     "text": "Tech layoffs shrank trust and safety teams, raising fears of backsliding on curbing online abuse",
+     "source_id": "x15",
+     "kind": "verified"
+    },
+    {
+     "text": "TikTok slashed its trust and safety team in early 2025",
+     "source_id": "x16",
+     "kind": "verified"
+    },
+    {
+     "text": "TikTok continued its AI push and cut UK trust and safety jobs in August 2025",
+     "source_id": "x17",
+     "kind": "verified"
+    },
+    {
+     "text": "X said it would open a trust and safety center in Austin, Texas, adding 100 full-time content moderators",
+     "source_id": "x18",
+     "kind": "verified"
+    },
+    {
+     "text": "TSPA lists the field's work as content review and moderation, policy enforcement, safety incident management, product policy, T&S tooling and analytics",
+     "source_id": "x19",
+     "kind": "verified"
+    },
+    {
+     "text": "A TikTok high-harm policy manager role develops enforcement strategies that put policy principles and rules into practice",
+     "source_id": "x20",
+     "kind": "verified"
+    },
+    {
+     "text": "A Linktree senior T&S policy manager owns the full lifecycle of content and behavior policies and asks for 6-8+ years in T&S or content policy",
+     "source_id": "x21",
+     "kind": "verified"
+    },
+    {
+     "text": "An entry-level T&S associate posting covers responding to user reports and escalations, investigating and making decisions under platform policy",
+     "source_id": "x22",
+     "kind": "verified"
+    },
+    {
+     "text": "A recruiter reports that DSA and Online Safety Act requirements increased demand for compliance professionals",
+     "source_id": "x23",
+     "kind": "verified"
+    },
+    {
+     "text": "Ofcom's Online Safety Act enforcement regime took effect on 17 March 2025",
+     "source_id": "x24",
+     "kind": "verified"
+    },
+    {
+     "text": "High burnout risk and exposure to disturbing content are inherent to enforcement and investigation work",
+     "kind": "inference"
+    },
+    {
+     "text": "Separated from social.community_management (a brand's own community) and ai.evals_safety (testing AI models): T&S sets and enforces rules for all users of a platform",
+     "kind": "inference"
+    }
+   ],
+   "researched_at": "2026-12-06"
   }
  ],
  "clusters": [
@@ -2829,6 +3792,187 @@
     {
      "id": "legal.contracts",
      "pattern": "Picks negotiating with the customer and cutting contract turnaround time"
+    }
+   ]
+  },
+  {
+   "id": "legal.cx1",
+   "name": "Rules-and-risk jobs at tech companies: privacy vs. compliance vs. GRC vs. tech policy",
+   "members": [
+    "legal.privacy",
+    "legal.compliance",
+    "cyber.grc",
+    "policy.tech_policy"
+   ],
+   "common": "All read laws or standards and turn them into what an organization must do, mostly without a law degree, through documents, reviews and meetings rather than code.",
+   "differences": [
+    {
+     "id": "legal.privacy",
+     "distinct": "Decides whether the company may collect and use personal data, and handles people's requests to see or delete it",
+     "responsibilities": "Data maps, DPIAs, data subject requests, privacy notices, new state laws",
+     "skills": [
+      "data_privacy_compliance",
+      "risk_assessment",
+      "systems_thinking"
+     ],
+     "motivations": [
+      "social_impact",
+      "problem_solving"
+     ],
+     "preferences": "Close to product teams; more ambiguous than compliance; remote-friendly"
+    },
+    {
+     "id": "legal.compliance",
+     "distinct": "Polices the company against its industry's regulators, for example bank KYC/AML checks and exam readiness",
+     "responsibilities": "Customer due diligence, alert investigations, control testing, procedures",
+     "skills": [
+      "compliance",
+      "investigation",
+      "audit_testing"
+     ],
+     "motivations": [
+      "security"
+     ],
+     "preferences": "Most structured and directed; large regulated employers"
+    },
+    {
+     "id": "cyber.grc",
+     "distinct": "Proves the company's security controls work (SOC 2, ISO 27001), not whether data use is allowed",
+     "responsibilities": "Audit evidence, risk register, security policies, vendor security reviews",
+     "skills": [
+      "security_frameworks",
+      "risk_assessment"
+     ],
+     "motivations": [
+      "problem_solving"
+     ],
+     "preferences": "More technical vocabulary; tied to the security team"
+    },
+    {
+     "id": "policy.tech_policy",
+     "distinct": "Tries to shape new tech and privacy laws from outside the company rather than comply with them",
+     "responsibilities": "Bill tracking, memos, comment letters, briefing lawmakers' staff",
+     "skills": [
+      "policy_analysis",
+      "writing"
+     ],
+     "motivations": [
+      "influence",
+      "ideas"
+     ],
+     "preferences": "Think tanks, advocacy groups and government affairs; more strategic"
+    }
+   ],
+   "question_ids": [
+    "legal.qx1",
+    "legal.qx2",
+    "legal.qx3"
+   ],
+   "fit_patterns": [
+    {
+     "id": "legal.privacy",
+     "pattern": "Picks mapping personal data and the privacy impact assessment, deciding what user data may be shared, and deletion-request queues as the bearable downside"
+    },
+    {
+     "id": "legal.compliance",
+     "pattern": "Picks banking-rule checks and suspicious-activity filings, and accepts repetitive control testing"
+    },
+    {
+     "id": "cyber.grc",
+     "pattern": "Would rather prove security controls work for an auditor than decide whether data use is allowed"
+    },
+    {
+     "id": "policy.tech_policy",
+     "pattern": "Would rather change the law than apply it inside one company"
+    }
+   ]
+  },
+  {
+   "id": "legal.cx2",
+   "name": "Keeping online spaces safe: trust and safety vs. its look-alikes",
+   "members": [
+    "legal.trust_safety",
+    "social.community_management",
+    "ai.evals_safety",
+    "cyber.threat_intel"
+   ],
+   "common": "All deal with people misusing technology, need strong judgment about online behavior, and can involve upsetting content.",
+   "differences": [
+    {
+     "id": "legal.trust_safety",
+     "distinct": "Sets and enforces the rules for every user of a platform, from policy lines to takedowns of scam and abuse networks",
+     "responsibilities": "Content policy, enforcement and appeals, investigations, regulatory reporting",
+     "skills": [
+      "content_policy",
+      "investigation",
+      "cultural_fluency"
+     ],
+     "motivations": [
+      "social_impact",
+      "problem_solving"
+     ],
+     "preferences": "Fast-paced, crisis-driven, high emotional load, volatile headcount"
+    },
+    {
+     "id": "social.community_management",
+     "distinct": "Builds and moderates one brand's own community and replies in its voice",
+     "responsibilities": "Comments, DMs, Discord moderation, community events",
+     "skills": [
+      "community_mgmt"
+     ],
+     "motivations": [
+      "people"
+     ],
+     "preferences": "Marketing team; more people-facing and upbeat"
+    },
+    {
+     "id": "ai.evals_safety",
+     "distinct": "Tests AI models for harmful outputs before release rather than policing users",
+     "responsibilities": "Red teaming, rubrics, benchmarks, release recommendations",
+     "skills": [
+      "ai_evals",
+      "threat_analysis"
+     ],
+     "motivations": [
+      "problem_solving"
+     ],
+     "preferences": "Tied to model launches; more technical"
+    },
+    {
+     "id": "cyber.threat_intel",
+     "distinct": "Tracks hackers attacking systems, not users breaking content rules",
+     "responsibilities": "Attacker research, indicators, intelligence reports for defenders",
+     "skills": [
+      "threat_analysis",
+      "structured_analytic_techniques"
+     ],
+     "motivations": [
+      "curiosity"
+     ],
+     "preferences": "More technical, security-team based"
+    }
+   ],
+   "question_ids": [
+    "legal.qx1",
+    "legal.qx2",
+    "legal.qx3"
+   ],
+   "fit_patterns": [
+    {
+     "id": "legal.trust_safety",
+     "pattern": "Picks writing the rules for what users can post, tracing scam networks, and accepts disturbing content and crisis mode"
+    },
+    {
+     "id": "social.community_management",
+     "pattern": "Would rather grow and talk with a brand's fans than police a whole platform"
+    },
+    {
+     "id": "ai.evals_safety",
+     "pattern": "Would rather break an AI model before launch than judge user posts"
+    },
+    {
+     "id": "cyber.threat_intel",
+     "pattern": "Would rather track hacking groups than content violations"
     }
    ]
   }
@@ -3329,6 +4473,254 @@
     "level"
    ],
    "why": "The outcome a student values points to which legal role's success measure fits them."
+  },
+  {
+   "id": "legal.qx1",
+   "stage": "refine",
+   "prompt": "Your company's app is launching a feature that lets users share their location with friends. Which part of the launch review is yours?",
+   "choices": [
+    {
+     "id": "a",
+     "label": "List exactly what location data is collected and kept, run the privacy impact assessment, and decide what users must be told or allowed to turn off",
+     "effects": {
+      "legal.privacy": 3,
+      "legal.compliance": 1,
+      "legal.litigation_paralegal": -1
+     },
+     "dims": {
+      "structure": 1,
+      "collab": 1
+     },
+     "motivations": [
+      "problem_solving"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "Write the rules for stalking and harassment using the feature, and how reports will be handled",
+     "effects": {
+      "legal.trust_safety": 3,
+      "legal.privacy": 1,
+      "legal.contracts": -1
+     },
+     "dims": {
+      "pace": 1
+     },
+     "motivations": [
+      "social_impact"
+     ]
+    },
+    {
+     "id": "c",
+     "label": "Check the feature against the financial regulations the company is examined on and update the written procedures",
+     "effects": {
+      "legal.compliance": 3,
+      "legal.privacy": -1
+     },
+     "dims": {
+      "structure": -1
+     },
+     "motivations": [
+      "security"
+     ]
+    },
+    {
+     "id": "d",
+     "label": "Negotiate the contract with the mapping vendor that powers the feature",
+     "effects": {
+      "legal.contracts": 3,
+      "legal.transactional_attorney": 1,
+      "legal.trust_safety": -1
+     },
+     "dims": {
+      "audience": 1
+     },
+     "motivations": [
+      "people"
+     ]
+    }
+   ],
+   "differentiates": [
+    "legal.privacy",
+    "legal.trust_safety",
+    "legal.compliance",
+    "legal.contracts"
+   ],
+   "dimensions": [
+    "structure",
+    "pace",
+    "audience"
+   ],
+   "why": "The same launch split four ways: personal data rules (privacy), user behavior rules (trust and safety), industry regulation (compliance) and vendor terms (contracts)."
+  },
+  {
+   "id": "legal.qx2",
+   "stage": "refine",
+   "prompt": "A wave of fake 'investment coach' accounts is scamming users of your platform. Where do you want to be?",
+   "choices": [
+    {
+     "id": "a",
+     "label": "Tracing which accounts share devices and payment details, then taking down the whole ring at once",
+     "effects": {
+      "legal.trust_safety": 3,
+      "legal.compliance": 1,
+      "legal.transactional_attorney": -1
+     },
+     "dims": {
+      "pace": 2
+     },
+     "motivations": [
+      "problem_solving"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "Writing the new policy line between real finance influencers and scams, with 20 examples for moderators",
+     "effects": {
+      "legal.trust_safety": 2,
+      "legal.privacy": -1
+     },
+     "dims": {
+      "structure": 1
+     },
+     "motivations": [
+      "ideas"
+     ]
+    },
+    {
+     "id": "c",
+     "label": "Deciding what victims' and scammers' data you may share with police, and what affected users must be told",
+     "effects": {
+      "legal.privacy": 3,
+      "legal.compliance": 1
+     },
+     "dims": {
+      "mode": 1
+     },
+     "motivations": [
+      "social_impact"
+     ]
+    },
+    {
+     "id": "d",
+     "label": "Checking whether the company must file a suspicious activity report and keep records for regulators",
+     "effects": {
+      "legal.compliance": 3,
+      "legal.litigation_paralegal": 1,
+      "legal.trust_safety": -1
+     },
+     "dims": {
+      "structure": -2
+     },
+     "motivations": [
+      "security"
+     ]
+    },
+    {
+     "id": "e",
+     "label": "Building the lawsuit against the people behind the scam",
+     "effects": {
+      "legal.litigation_attorney": 3,
+      "legal.litigation_paralegal": 1,
+      "legal.privacy": -1
+     },
+     "dims": {
+      "competition": 2
+     },
+     "motivations": [
+      "competition"
+     ]
+    }
+   ],
+   "differentiates": [
+    "legal.trust_safety",
+    "legal.privacy",
+    "legal.compliance",
+    "legal.litigation_attorney"
+   ],
+   "dimensions": [
+    "pace",
+    "structure",
+    "competition"
+   ],
+   "why": "One abuse incident seen through investigation and policy (trust and safety), data disclosure (privacy), regulatory reporting (compliance) and litigation."
+  },
+  {
+   "id": "legal.qx3",
+   "stage": "refine",
+   "prompt": "Every job has a hard part. Which one could you handle week after week?",
+   "choices": [
+    {
+     "id": "a",
+     "label": "Regularly reviewing violent or abusive material, on a team that switches into crisis mode during elections and attacks",
+     "effects": {
+      "legal.trust_safety": 3,
+      "legal.compliance": -1
+     },
+     "dims": {
+      "pace": 2,
+      "variability": 1
+     },
+     "motivations": [
+      "social_impact"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "Working a queue of data access and deletion requests, each with a legal deadline, while product teams push back on your reviews",
+     "effects": {
+      "legal.privacy": 3,
+      "legal.trust_safety": -1
+     },
+     "dims": {
+      "variability": -1
+     },
+     "motivations": [
+      "problem_solving"
+     ]
+    },
+    {
+     "id": "c",
+     "label": "Testing samples of accounts for the same controls every quarter before a regulator exam",
+     "effects": {
+      "legal.compliance": 3,
+      "legal.trust_safety": -1
+     },
+     "dims": {
+      "variability": -2
+     },
+     "motivations": [
+      "security"
+     ]
+    },
+    {
+     "id": "d",
+     "label": "Long nights before court filing deadlines",
+     "effects": {
+      "legal.litigation_paralegal": 2,
+      "legal.litigation_attorney": 2,
+      "legal.privacy": -1
+     },
+     "dims": {
+      "schedule": -2
+     },
+     "motivations": [
+      "achievement"
+     ]
+    }
+   ],
+   "differentiates": [
+    "legal.trust_safety",
+    "legal.privacy",
+    "legal.compliance",
+    "legal.litigation_paralegal"
+   ],
+   "dimensions": [
+    "pace",
+    "variability",
+    "schedule"
+   ],
+   "why": "Surfaces each job's real downside, so students who cannot tolerate disturbing content are steered away from trust and safety."
   }
  ],
  "new_skills": [
@@ -3343,6 +4735,18 @@
    "name": "E-discovery review platforms",
    "category": "technical",
    "definition": "Loading, searching and producing large sets of electronic documents in review platforms such as Relativity or Everlaw: processing, search-term reports, review batches, analytics and production load files"
+  },
+  {
+   "id": "data_privacy_compliance",
+   "name": "Data privacy compliance (GDPR, CCPA and state laws)",
+   "category": "functional",
+   "definition": "Applying general data protection laws such as the EU GDPR, California's CCPA/CPRA and other US state privacy laws: data maps and records of processing, privacy impact assessments (DPIAs/PIAs), data subject access and deletion requests, consent and cookie rules, and cross-border transfer terms. Broader than hipaa_privacy, which covers health data only."
+  },
+  {
+   "id": "content_policy",
+   "name": "Content policy and enforcement",
+   "category": "functional",
+   "definition": "Writing and applying the rules for what users may post or do on an online platform: definitions with examples and edge cases, enforcement actions and penalties, appeals, and guidance that lets thousands of human reviewers and automated classifiers make the same call."
   }
  ],
  "sources": [
@@ -3565,6 +4969,256 @@
    "published": "",
    "scope": "US",
    "type": "salary_database"
+  },
+  {
+   "id": "x1",
+   "title": "Compliance Officers (Occupational Outlook Handbook)",
+   "publisher": "U.S. Bureau of Labor Statistics",
+   "url": "https://www.bls.gov/ooh/business-and-financial/compliance-officers.htm",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "US",
+   "type": "government"
+  },
+  {
+   "id": "x2",
+   "title": "Salary and Jobs Report 2025-26: Privacy, AI Governance and Digital Responsibility (summary)",
+   "publisher": "IAPP",
+   "url": "https://www.iapp.org/resources/article/salary-survey-summary",
+   "accessed": "2026-12-06",
+   "published": "2025-08",
+   "scope": "Global",
+   "type": "association"
+  },
+  {
+   "id": "x3",
+   "title": "Salary and Jobs Report 2025 infographic",
+   "publisher": "IAPP",
+   "url": "https://assets.contentstack.io/v3/assets/bltd4dd5b2d705252bc/bltfdd039664c148779/salary_jobs_report_2025_infographic.pdf",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "Global",
+   "type": "association"
+  },
+  {
+   "id": "x4",
+   "title": "IAPP Salary and Jobs Report 2025-26: Privacy, AI Governance, and Digital Responsibility (summary)",
+   "publisher": "Captain Compliance",
+   "url": "https://captaincompliance.com/education/iapp-salary-and-jobs-report-2025-26-privacy-ai-governance-and-digital-responsibility/",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "Global",
+   "type": "publication"
+  },
+  {
+   "id": "x5",
+   "title": "Privacy Analyst Salary",
+   "publisher": "Salary.com",
+   "url": "https://www.salary.com/research/salary/benchmark/privacy-analyst-salary",
+   "accessed": "2026-12-06",
+   "published": "2026-05",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "x6",
+   "title": "Average Senior Privacy Analyst Salary",
+   "publisher": "Payscale",
+   "url": "https://www.payscale.com/research/US/Job=Senior_Privacy_Analyst/Salary",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "x7",
+   "title": "Data Privacy Officer Salary: Ranges by Experience (2026)",
+   "publisher": "ResumeGeni",
+   "url": "https://resumegeni.com/blog/data-privacy-officer-salary-guide",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "publication"
+  },
+  {
+   "id": "x8",
+   "title": "Anatomy of a State Comprehensive Privacy Law (2025 update)",
+   "publisher": "Future of Privacy Forum",
+   "url": "https://fpf.org/wp-content/uploads/2025/12/FPF-Anatomy-of-a-State-Comprehensive-Privacy-Law-Report.pdf",
+   "accessed": "2026-12-06",
+   "published": "2025-12",
+   "scope": "US",
+   "type": "industry_research"
+  },
+  {
+   "id": "x9",
+   "title": "2025 CCIA State Privacy Landscape",
+   "publisher": "Computer & Communications Industry Association",
+   "url": "https://ccianet.org/wp-content/uploads/2025/12/2025-CCIA-State-Privacy-Landscape.pdf",
+   "accessed": "2026-12-06",
+   "published": "2025-12",
+   "scope": "US",
+   "type": "industry_research"
+  },
+  {
+   "id": "x10",
+   "title": "Momentum Slowed for State Privacy Legislation in 2025, But Enforcement Ramped Up",
+   "publisher": "PYMNTS (CPI)",
+   "url": "https://www.pymnts.com/cpi-posts/momentum-slowed-for-state-privacy-legislation-in-2025-but-enforcement-ramped-up/",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "US",
+   "type": "publication"
+  },
+  {
+   "id": "x11",
+   "title": "Average Trust and Safety Analyst Salary",
+   "publisher": "Payscale",
+   "url": "https://www.payscale.com/research/US/Job=Trust_and_Safety_Analyst/Salary",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "x12",
+   "title": "Trust Safety Analyst Salaries",
+   "publisher": "Glassdoor",
+   "url": "https://www.glassdoor.com/Salaries/trust-safety-analyst-salary-SRCH_KO0,20.htm",
+   "accessed": "2026-12-06",
+   "published": "",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "x13",
+   "title": "Trust and Safety Salary in United States",
+   "publisher": "Levels.fyi",
+   "url": "https://www.levels.fyi/t/trust-and-safety/locations/united-states.md",
+   "accessed": "2026-12-06",
+   "published": "",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "x14",
+   "title": "How Much Does a Trust And Safety Manager Make?",
+   "publisher": "Salary.com",
+   "url": "https://www.salary.com/research/salary/position/trust-and-safety-manager-salary",
+   "accessed": "2026-12-06",
+   "published": "",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "x15",
+   "title": "Tech layoffs shrink 'trust and safety' teams, raising fears of backsliding efforts to curb online abuse",
+   "publisher": "NBC News",
+   "url": "https://www.nbcnews.com/tech/tech-news/tech-layoffs-hit-trust-safety-teams-raising-fears-backsliding-efforts-rcna69111",
+   "accessed": "2026-12-06",
+   "published": "2023",
+   "scope": "US",
+   "type": "publication"
+  },
+  {
+   "id": "x16",
+   "title": "TikTok slashes trust and safety team as looming U.S. ban threatens its future",
+   "publisher": "Allwork.Space",
+   "url": "https://allwork.space/2025/02/tiktok-slashes-trust-and-safety-team-as-looming-u-s-ban-threatens-its-future/",
+   "accessed": "2026-12-06",
+   "published": "2025-02",
+   "scope": "Global",
+   "type": "publication"
+  },
+  {
+   "id": "x17",
+   "title": "TikTok continues AI push, slashes jobs in the UK",
+   "publisher": "TechCentral.ie",
+   "url": "https://www.techcentral.ie/tiktok-continues-ai-push-slashes-jobs-in-the-uk/",
+   "accessed": "2026-12-06",
+   "published": "2025-08",
+   "scope": "UK",
+   "type": "publication"
+  },
+  {
+   "id": "x18",
+   "title": "X reportedly starts hiring new people for security and content moderation teams",
+   "publisher": "PhoneArena",
+   "url": "https://phonearena.com/news/x-reportedly-starts-hiring-new-people-for-security-and-content-moderation-teams_id162387",
+   "accessed": "2026-12-06",
+   "published": "",
+   "scope": "US",
+   "type": "publication"
+  },
+  {
+   "id": "x19",
+   "title": "What We Do",
+   "publisher": "Trust & Safety Professional Association (TSPA)",
+   "url": "https://www.tspa.org/what-we-do/",
+   "accessed": "2026-12-06",
+   "published": "",
+   "scope": "Global",
+   "type": "association"
+  },
+  {
+   "id": "x20",
+   "title": "Central High Harm Policy Manager, Trust and Safety (TikTok job posting)",
+   "publisher": "The Muse",
+   "url": "https://www.themuse.com/jobs/tiktok/central-high-harm-policy-manager-trust-and-safety-6ac03d",
+   "accessed": "2026-12-06",
+   "published": "",
+   "scope": "Global",
+   "type": "employer_posting"
+  },
+  {
+   "id": "x21",
+   "title": "Senior Trust & Safety Policy Manager (Linktree job posting)",
+   "publisher": "Index Ventures startup jobs",
+   "url": "https://www.indexventures.com/startup-jobs/linktree/senior-trust-safety-policy-manager/",
+   "accessed": "2026-12-06",
+   "published": "",
+   "scope": "Global",
+   "type": "employer_posting"
+  },
+  {
+   "id": "x22",
+   "title": "Trust and Safety Associate (Pocket Worlds job posting)",
+   "publisher": "Wellfound",
+   "url": "https://wellfound.com/jobs/3148121-trust-and-safety-associate",
+   "accessed": "2026-12-06",
+   "published": "",
+   "scope": "US",
+   "type": "employer_posting"
+  },
+  {
+   "id": "x23",
+   "title": "Understanding the Digital Services Act and the Online Safety Act and their impact on recruitment",
+   "publisher": "Barclay Simpson",
+   "url": "https://www.barclaysimpson.com/understanding-the-digital-services-act-and-the-online-safety-act-and-their-impact-on-recruitment/",
+   "accessed": "2026-12-06",
+   "published": "",
+   "scope": "UK",
+   "type": "publication"
+  },
+  {
+   "id": "x24",
+   "title": "The EU's Digital Services Act and UK Online Safety Act: where are we now?",
+   "publisher": "Slaughter and May",
+   "url": "https://slaughterandmay.com/media/yhkfefnr/the-eus-digital-services-act-and-uk-online-safety-act-where-are-we-now.pdf",
+   "accessed": "2026-12-06",
+   "published": "2025-02",
+   "scope": "UK",
+   "type": "publication"
+  },
+  {
+   "id": "x25",
+   "title": "The Highest Paid Privacy Professional Roles in 2021",
+   "publisher": "CMSWire",
+   "url": "https://www.cmswire.com/customer-experience/the-highest-paid-privacy-professional-roles-in-2021/",
+   "accessed": "2026-12-06",
+   "published": "2021",
+   "scope": "US",
+   "type": "publication"
   }
  ]
 }

@@ -2,15 +2,22 @@
  "schema": 1,
  "field_id": "policy",
  "field_title": "Public policy research",
- "family": "Government, policy & social impact",
+ "family": "Government, policy & politics",
  "is_new_family": false,
  "researched_at": "2026-12-06",
- "researcher_notes": "Split by who you work for and what you produce, not by issue area (health, education and climate policy are the same functions applied to different topics; climate policy already has its own profile in sustain.policy). Think tank research (argue for a recommendation), agency analysis (make programs and rules work), legislative staff (serve one lawmaker), government affairs (represent an organization; corporate, trade-association and nonprofit lobbying merged because the day-to-day is the same), fiscal analysis (neutral cost estimates; distinct quantitative skill set and SOC 19-3011), and urban planning (SOC 19-3051 is in the app's occ list; land-use work is distinct). Tech and AI policy is marked emerging based on multiple 2025 postings that center on tracking AI bills across all 50 states; pay for it was not found. Data-heavy think-tank research assistant work is already covered by research.policy_research_assistant and is linked, not duplicated. BLS political scientists (19-3094) pay was not used as a median for think-tank analysts because its $142k median reflects mostly PhD roles. The PMF termination claim comes from a pmf.gov notice shown in search results.",
+ "researcher_notes": "Split by who you work for and what you produce, not by issue area (health, education and climate policy are the same functions applied to different topics; climate policy already has its own profile in sustain.policy). Think tank research (argue for a recommendation), agency analysis (make programs and rules work), legislative staff (serve one lawmaker), government affairs (represent an organization; corporate, trade-association and nonprofit lobbying merged because the day-to-day is the same), fiscal analysis (neutral cost estimates; distinct quantitative skill set and SOC 19-3011), and urban planning (SOC 19-3051 is in the app's occ list; land-use work is distinct). Tech and AI policy is marked emerging based on multiple 2025 postings that center on tracking AI bills across all 50 states; pay for it was not found. Data-heavy think-tank research assistant work is already covered by research.policy_research_assistant and is linked, not duplicated. BLS political scientists (19-3094) pay was not used as a median for think-tank analysts because its $142k median reflects mostly PhD roles. The PMF termination claim comes from a pmf.gov notice shown in search results. | 2026-12 supplement: added policy.public_administration. Adds one profile: local government management (the city or county manager's office). It is kept separate from policy.government_analyst because the day-to-day is different: a federal or state agency analyst goes deep on one program or rule and writes options memos for a political appointee, while a management analyst or assistant to the city manager is a generalist who works for an appointed professional manager and an elected council, juggling council agenda reports, cross-department projects, resident complaints, labor and budget issues across every city service. It is separate from accounting.budget_analysis because budget analysts are technical specialists in the budget office (appropriations, spending tracking, transfers), whereas the manager's office touches the budget only as one of many jobs. Urban planning stays in policy.urban_planning and planning.*. The entry route is unusual: many cities and ICMA run one- or two-year management fellowships, mostly for new MPA/MPP graduates, with rotations through departments. No BLS SOC matches the role (city managers fall under chief executives, analysts under management analysts) and no BLS figure was searched for either, so pay comes from fellowship postings (Phoenix, Franklin TN, Kansas City), Salary.com and Payscale title data, and ICMA's 2018 survey of chief administrative officers (dated). No projection was found.",
  "specializations": [
   {
    "id": "policy.think_tank",
    "name": "Think tank and nonprofit policy research",
    "parent_field": "policy",
+   "function": "gov.policy",
+   "industry_ids": [
+    "nonprofit",
+    "research",
+    "politics",
+    "education"
+   ],
    "subcategory": "Independent policy analysis, reports and recommendations",
    "status": "established",
    "summary": "You research a public problem like rent costs or school funding, then write the reports, short briefs and op-eds that tell lawmakers what they should do about it.",
@@ -77,7 +84,9 @@
     "policy.fiscal_economic",
     "policy.tech_policy",
     "sustain.policy",
-    "comms.public_affairs"
+    "polcomms.public_affairs_firm",
+    "polcomms.government_pio",
+    "advocacy.advocacy_communications"
    ],
    "education": {
     "typical": "Bachelor's in political science, economics, public policy, sociology or history; analyst and fellow roles increasingly expect an MPP/MPA, JD or PhD.",
@@ -401,6 +410,12 @@
    "id": "policy.government_analyst",
    "name": "Government policy and program analysis",
    "parent_field": "policy",
+   "function": "gov.policy",
+   "industry_ids": [
+    "government",
+    "consulting",
+    "construction"
+   ],
    "subcategory": "Policy and program analysts inside executive agencies",
    "status": "established",
    "summary": "You work inside a government agency checking whether its programs and rules actually work, and write the options memo a senior official uses to decide what to change.",
@@ -463,7 +478,9 @@
    ],
    "progression": "Intern or fellow -> Program analyst (GS-7/9) -> Policy analyst (GS-11/12) -> Senior policy advisor or branch chief (GS-13/14) -> Office director (GS-15) -> Senior Executive Service",
    "related": [
-    "policy.legislative_staff",
+    "legis.legislative_assistant",
+    "legis.committee_staff",
+    "legis.constituent_services",
     "policy.fiscal_economic",
     "program.monitoring_evaluation",
     "consult.strategy"
@@ -751,370 +768,23 @@
    "researched_at": "2026-12-06"
   },
   {
-   "id": "policy.legislative_staff",
-   "name": "Legislative staff (Congress and state legislatures)",
-   "parent_field": "policy",
-   "subcategory": "Personal-office and committee staff for elected lawmakers",
-   "status": "established",
-   "summary": "You work for an elected lawmaker or a committee, answering constituent letters, tracking bills and writing the memo your boss reads before a vote.",
-   "titles": {
-    "entry": [
-     "Legislative Intern",
-     "Staff Assistant",
-     "Legislative Correspondent",
-     "Legislative Aide"
-    ],
-    "common": [
-     "Legislative Assistant",
-     "Senior Legislative Assistant",
-     "Legislative Director",
-     "Professional Staff Member (committee)"
-    ],
-    "alternative": [
-     "Policy Advisor (member office)",
-     "Legislative Aide (state legislature)",
-     "Committee Counsel",
-     "Congressional Intern"
-    ]
-   },
-   "industries": [
-    "U.S. Congress",
-    "State legislatures",
-    "City councils"
-   ],
-   "employers": [
-    "U.S. House member offices",
-    "U.S. Senate offices",
-    "House and Senate committees",
-    "State legislatures",
-    "City councils"
-   ],
-   "seniority": [
-    {
-     "level": "entry",
-     "title": "Staff Assistant / Legislative Correspondent",
-     "years": "0-2"
-    },
-    {
-     "level": "mid",
-     "title": "Legislative Assistant",
-     "years": "2-5"
-    },
-    {
-     "level": "senior",
-     "title": "Senior Legislative Assistant / Legislative Director",
-     "years": "5-10"
-    },
-    {
-     "level": "executive",
-     "title": "Chief of Staff / Committee Staff Director",
-     "years": "10+"
-    }
-   ],
-   "progression": "Hill or state legislative intern -> Staff assistant -> Legislative correspondent -> Legislative assistant -> Legislative director or committee staff -> Chief of staff; many leave after 3-6 years for government affairs, agencies or law school",
-   "related": [
-    "policy.government_affairs",
-    "policy.government_analyst",
-    "comms.public_affairs"
-   ],
-   "education": {
-    "typical": "Bachelor's in any field (political science, history, economics common); committee counsel roles need a JD.",
-    "certifications": [],
-    "pathways": [
-     "Congressional or state legislative internship",
-     "Campaign work for the member",
-     "Home-state connection to the office",
-     "Staff assistant answering phones, then promotion"
-    ]
-   },
-   "new_grad_access": "high",
-   "work": {
-    "description": "Legislative staff are the people behind a lawmaker. Juniors handle the flood of constituent mail on pending bills, research questions, and track legislation; legislative assistants each cover a portfolio of issues (for example health, veterans and education), meet with lobbyists and advocates, staff the member at hearings and votes, and draft bill text with the legislative counsel's office. The work is fast, reactive and political: you are judged on whether your boss is prepared and looks good.",
-    "responsibilities": [
-     "Answer constituent letters and emails about pending legislation",
-     "Track bills and votes in your issue portfolio",
-     "Write vote recommendations and hearing memos for the lawmaker",
-     "Meet with advocates, lobbyists and constituents",
-     "Work with legislative counsel to draft bills and amendments"
-    ],
-    "day_to_day": [
-     "Draft a form letter answering 300 emails about a gun bill, then get it approved by the legislative director",
-     "Write a one-page memo on tomorrow's floor amendments with a recommended vote on each",
-     "Take three meetings with advocacy groups that flew in for a lobby day",
-     "Sit behind your boss at a committee hearing and pass notes with follow-up questions",
-     "Call the legislative counsel's office to turn your boss's idea into bill text"
-    ],
-    "weekly": [
-     "Staff meeting with the chief of staff and legislative director",
-     "Mail reports on what constituents are writing about",
-     "Briefing the member before the week's votes",
-     "Coordination calls with committee or caucus staff"
-    ],
-    "projects": [
-     "Introducing a bill and gathering cosponsors",
-     "Getting an amendment into a must-pass bill",
-     "A district town hall briefing book",
-     "A yearly appropriations request process"
-    ],
-    "problems_solved": [
-     "How should my boss vote and why?",
-     "What are constituents upset about this week?",
-     "Can we get this idea into law, and who needs to sign on?"
-    ],
-    "stakeholders": [
-     "The lawmaker and chief of staff",
-     "Constituents",
-     "Lobbyists and advocacy groups",
-     "Committee staff",
-     "Agency legislative affairs offices",
-     "Press office"
-    ],
-    "collaboration": "Small offices (roughly 10-20 staff in a House office) where everyone covers for each other; constant contact with outside groups and other offices.",
-    "environment": "In person at the Capitol or state capitol, especially when the legislature is in session; district offices back home.",
-    "tools": [
-     "Congress.gov or state bill-tracking sites",
-     "Constituent correspondence management systems (e.g. IQ or Fireside)",
-     "Microsoft Word and Outlook",
-     "Quorum or Bloomberg Government for tracking",
-     "C-SPAN and committee hearing streams"
-    ],
-    "kpis": [
-     "Constituent mail answered on time",
-     "Bills introduced, cosponsors gained, amendments adopted",
-     "Member prepared for every vote and hearing",
-     "Relationships with committee staff"
-    ],
-    "strategic_vs_exec": "Correspondents are mostly executional (mail, tracking, research). Legislative assistants and directors shape the member's agenda and negotiate bill language.",
-    "entry_vs_senior": "Juniors answer mail and phones and track bills; seniors write legislation, negotiate with other offices and advise the member directly."
-   },
-   "skills": [
-    {
-     "id": "writing",
-     "importance": 3,
-     "essential": true,
-     "level": "entry",
-     "trainable": true,
-     "usage": "Constituent letters and one-page vote memos written fast"
-    },
-    {
-     "id": "government_process",
-     "importance": 3,
-     "essential": true,
-     "level": "entry",
-     "trainable": true,
-     "usage": "Committees, floor procedure, amendments and appropriations"
-    },
-    {
-     "id": "policy_analysis",
-     "importance": 2,
-     "essential": true,
-     "level": "entry",
-     "trainable": true,
-     "usage": "Quickly judging what a bill or amendment would do"
-    },
-    {
-     "id": "time_mgmt",
-     "importance": 2,
-     "essential": true,
-     "level": "entry",
-     "trainable": true,
-     "usage": "Juggling mail deadlines, meetings and votes"
-    },
-    {
-     "id": "relationship_building",
-     "importance": 2,
-     "essential": false,
-     "level": "entry",
-     "trainable": true,
-     "usage": "Building trust with committee staff and outside groups"
-    },
-    {
-     "id": "composure_under_pressure",
-     "importance": 2,
-     "essential": false,
-     "level": "entry",
-     "trainable": true,
-     "usage": "Last-minute votes and press questions"
-    },
-    {
-     "id": "legal_research",
-     "importance": 1,
-     "essential": false,
-     "level": "advanced",
-     "trainable": true,
-     "usage": "Working with bill text and existing law"
-    },
-    {
-     "id": "stakeholder_mgmt",
-     "importance": 2,
-     "essential": false,
-     "level": "advanced",
-     "trainable": true,
-     "usage": "Gathering cosponsors and negotiating amendments"
-    },
-    {
-     "id": "active_listening",
-     "importance": 1,
-     "essential": false,
-     "level": "entry",
-     "trainable": true,
-     "usage": "Meetings with constituents and advocates"
-    }
-   ],
-   "differentiating_skills": [
-    "government_process",
-    "time_mgmt",
-    "composure_under_pressure"
-   ],
-   "motivations": {
-    "primary": [
-     "influence",
-     "social_impact",
-     "variety"
-    ],
-    "secondary": [
-     "status",
-     "people"
-    ],
-    "why_rewarding": "You are in the room where laws are made, early in your career.",
-    "drawn_to": "Students who follow politics closely and love the pace of a campaign or newsroom.",
-    "not_for": "People who need predictable hours, high pay early or job security; the job ends if your boss loses or retires."
-   },
-   "dims": {
-    "collab": 1,
-    "structure": 0,
-    "mode": 0,
-    "level": 1,
-    "pace": 2,
-    "variability": 2,
-    "audience": 1,
-    "autonomy": -1,
-    "breadth": 2,
-    "horizon": 1,
-    "stability": 1,
-    "competition": 1,
-    "schedule": -1,
-    "location": -2,
-    "physical": -2
-   },
-   "experience": {
-    "stressors": [
-     "Votes and deadlines you do not control",
-     "Partisan conflict",
-     "Your job depends on your boss winning elections"
-    ],
-    "frustrations": [
-     "Entry pay in an expensive city",
-     "Mail volume",
-     "Little credit: work goes out under the member's name"
-    ],
-    "burnout_risk": "high",
-    "hours": "50-60+ when in session; lighter in recess",
-    "work_life": "Unpredictable while the legislature is in session; high turnover after a few years.",
-    "loves": [
-     "Being close to real decisions",
-     "Fast learning across many issues",
-     "A network that opens doors later"
-    ],
-    "dislikes": [
-     "Long hours",
-     "Low early pay",
-     "Political volatility"
-    ]
-   },
-   "pay": {
-    "region": "US",
-    "currency": "USD",
-    "entry": {
-     "low": 59500,
-     "high": 62921
-    },
-    "mid": {
-     "low": 72700,
-     "high": 80110
-    },
-    "senior": {
-     "low": 91171,
-     "high": null
-    },
-    "median": 80110,
-    "median_basis": "CRS report R44323, 2025 median pay for Legislative Assistants in U.S. House member offices (congressional staff; state legislative staff pay differs)",
-    "confidence": "sourced",
-    "source_ids": [
-     "s13",
-     "s14"
-    ],
-    "structure": "Salary set by the member within an office budget; no bonus; federal benefits.",
-    "variability": "medium",
-    "factors": [
-     "House vs. Senate vs. committee",
-     "Member's office budget",
-     "Congress vs. state legislature"
-    ],
-    "geography": "Congressional jobs are in Washington, DC and district offices; state legislative staff work in state capitals with pay that varies by state.",
-    "notes": "Entry: Legislative Correspondent medians of $59,500 (LegiStorm, 2023 data) and $62,921 (CRS, House 2025). Mid: Legislative Assistant medians $72,700 (LegiStorm 2023) and $80,110 (CRS House 2025). Senior: Senior Legislative Assistant median $91,171 (CRS). State legislative staff pay was not sourced. The CRS report (updated September 2026) states 2025 medians in 2026 dollars; the individual CRS figures were not re-checked by the fact-checker because the report page could not be opened."
-   },
-   "outlook": {
-    "demand": "stable",
-    "projection": null,
-    "trends": [
-     "High turnover keeps entry openings coming",
-     "Offices use more tracking and correspondence software",
-     "Remote work limited by in-person sessions"
-    ],
-    "emerging": [
-     "AI tools for drafting constituent replies"
-    ],
-    "ai_exposure": "medium",
-    "ai_notes": "AI can draft and sort constituent mail and summarize bills; vote advice, negotiation and relationships stay human.",
-    "stability": "Low individually (tied to elections) but steady demand overall.",
-    "advancement": "Fast for those who stay; many move to government affairs, agencies, campaigns or law school.",
-    "future_specializations": [
-     "Tech and AI policy staff on committees"
-    ]
-   },
-   "confidence": 0.7,
-   "missing": [
-    "outlook.projection",
-    "pay.senior.high"
-   ],
-   "claims": [
-    {
-     "text": "CRS reports 2025 House member-office medians of $80,110 for legislative assistants, $62,921 for legislative correspondents and $91,171 for senior legislative assistants",
-     "kind": "verified",
-     "source_id": "s13"
-    },
-    {
-     "text": "LegiStorm reports 2023 medians of $72,700 for legislative assistants and $59,500 for legislative correspondents",
-     "kind": "verified",
-     "source_id": "s14"
-    },
-    {
-     "text": "Legislative correspondents monitor incoming mail and draft responses to constituent letters about pending legislation",
-     "kind": "verified",
-     "source_id": "s29"
-    },
-    {
-     "text": "A House legislative correspondent oversees the office mail program and researches answers to constituents",
-     "kind": "verified",
-     "source_id": "s27"
-    },
-    {
-     "text": "Legislative correspondents draft form letters and memos, track legislation, research and meet constituent groups, and can move up to legislative assistant or director",
-     "kind": "verified",
-     "source_id": "s28"
-    },
-    {
-     "text": "Hours run long when the legislature is in session and turnover is high after a few years",
-     "kind": "common_pattern"
-    }
-   ],
-   "researched_at": "2026-12-06"
-  },
-  {
    "id": "policy.government_affairs",
    "name": "Government affairs and lobbying",
    "parent_field": "policy",
+   "function": "gov.affairs",
+   "industry_ids": [
+    "nonprofit",
+    "politics",
+    "education",
+    "law",
+    "healthcare"
+   ],
+   "also_areas": [
+    "legis"
+   ],
+   "merged_from": [
+    "legis.government_affairs"
+   ],
    "subcategory": "Representing a company, trade group or nonprofit to lawmakers",
    "status": "established",
    "summary": "You speak for a company, industry group or nonprofit to lawmakers: tracking bills that affect it, explaining its position to staffers and building the relationships that get it heard.",
@@ -1135,7 +805,9 @@
      "Legislative Affairs Specialist",
      "Advocacy Manager",
      "State Government Affairs Associate",
-     "Director of Public Policy"
+     "Director of Public Policy",
+     "Legislative Affairs Specialist (agency)",
+     "Legislative Liaison"
     ]
    },
    "industries": [
@@ -1144,7 +816,10 @@
     "Lobbying and law firms",
     "Advocacy nonprofits",
     "Hospitals and universities",
-    "Policy intelligence firms"
+    "Policy intelligence firms",
+    "Nonprofits and universities",
+    "Lobbying firms",
+    "Government agencies"
    ],
    "employers": [
     "U.S. Chamber of Commerce",
@@ -1152,7 +827,10 @@
     "American Hospital Association",
     "TechNet",
     "Foundation for Government Accountability",
-    "FiscalNote"
+    "FiscalNote",
+    "Trade associations",
+    "Corporate government relations teams",
+    "University state relations offices"
    ],
    "seniority": [
     {
@@ -1178,9 +856,13 @@
    ],
    "progression": "Intern -> Government affairs associate (tracking and research) -> Manager / registered lobbyist -> Director -> VP of government affairs; many enter after 2-5 years as Hill or state legislative staff",
    "related": [
-    "policy.legislative_staff",
+    "legis.legislative_assistant",
+    "legis.committee_staff",
+    "legis.constituent_services",
     "policy.tech_policy",
-    "comms.public_affairs",
+    "polcomms.public_affairs_firm",
+    "polcomms.government_pio",
+    "advocacy.advocacy_communications",
     "partner.strategic_bd"
    ],
    "education": {
@@ -1494,6 +1176,11 @@
    "id": "policy.fiscal_economic",
    "name": "Fiscal and economic policy analysis",
    "parent_field": "policy",
+   "function": "gov.policy",
+   "industry_ids": [
+    "government",
+    "research"
+   ],
    "subcategory": "Cost estimates, budgets and economic modeling of policy",
    "status": "established",
    "summary": "You figure out what a proposed law would cost or save, building spreadsheets and models that turn a bill into a dollar number lawmakers have to deal with.",
@@ -1852,370 +1539,16 @@
    "researched_at": "2026-12-06"
   },
   {
-   "id": "policy.urban_planning",
-   "name": "Urban and regional planning",
-   "parent_field": "policy",
-   "subcategory": "Land use, zoning, housing and transportation planning",
-   "status": "established",
-   "summary": "You help a city decide what gets built where, checking building proposals against zoning rules and writing long-range plans for housing, transit and parks.",
-   "titles": {
-    "entry": [
-     "Planning Intern",
-     "Planning Technician",
-     "Assistant Planner",
-     "Planner I"
-    ],
-    "common": [
-     "Associate Planner",
-     "Senior Planner",
-     "Transportation Planner",
-     "Principal Planner"
-    ],
-    "alternative": [
-     "Zoning Administrator",
-     "Long-Range Planner",
-     "Current Planner",
-     "Community Development Planner",
-     "Land Use Planner"
-    ]
-   },
-   "industries": [
-    "City and county government",
-    "Regional and metropolitan planning organizations",
-    "Engineering and planning consultancies",
-    "Transit agencies"
-   ],
-   "employers": [
-    "New York City Department of City Planning",
-    "County planning departments",
-    "Metropolitan planning organizations",
-    "AECOM",
-    "Kimley-Horn",
-    "WSP"
-   ],
-   "seniority": [
-    {
-     "level": "entry",
-     "title": "Planning Technician / Assistant Planner",
-     "years": "0-2"
-    },
-    {
-     "level": "mid",
-     "title": "Associate Planner",
-     "years": "2-6"
-    },
-    {
-     "level": "senior",
-     "title": "Senior / Principal Planner",
-     "years": "6-12"
-    },
-    {
-     "level": "executive",
-     "title": "Planning Director",
-     "years": "12+"
-    }
-   ],
-   "progression": "Planning intern -> Planning technician or assistant planner -> Associate planner (often with AICP) -> Senior planner -> Principal planner -> Planning director",
-   "related": [
-    "policy.government_analyst",
-    "sustain.policy",
-    "program.community_engagement"
-   ],
-   "education": {
-    "typical": "Bachelor's or master's from an accredited planning program, or a related field such as geography, urban studies or public policy; a master's in planning is common for advancement.",
-    "certifications": [
-     "AICP (American Institute of Certified Planners)"
-    ],
-    "pathways": [
-     "City planning department internship",
-     "GIS coursework and a mapping portfolio",
-     "Master of Urban Planning",
-     "Planning technician role, then promotion"
-    ]
-   },
-   "new_grad_access": "medium",
-   "work": {
-    "description": "Planners shape how a place grows. Current planners review applications to build or change a property, check them against the zoning code, write staff reports with a recommendation, and present them at planning commission meetings where neighbors can object. Long-range planners write comprehensive plans, housing plans and transportation plans, using census data, maps and public input. Most work for local governments; consultants do similar work for many cities.",
-    "responsibilities": [
-     "Review development applications against zoning and land-use rules",
-     "Write staff reports and present them to planning commissions and city councils",
-     "Prepare long-range plans for housing, land use and transportation",
-     "Run public meetings and collect community input",
-     "Analyze census, land-use and transportation data with GIS"
-    ],
-    "day_to_day": [
-     "Check a 40-unit apartment proposal against height, parking and setback rules and list what does not comply",
-     "Answer a homeowner's call about whether they can add a backyard cottage",
-     "Make ArcGIS maps of which parcels near a new rail station could be rezoned",
-     "Draft the staff report recommending approval with conditions",
-     "Present at an evening planning commission meeting and respond to neighbor objections"
-    ],
-    "weekly": [
-     "Development review meeting with engineering and fire departments",
-     "Planning commission or council meeting",
-     "Community workshops for a plan update",
-     "Site visits"
-    ],
-    "projects": [
-     "A citywide housing plan update",
-     "Rezoning a corridor near transit",
-     "A bike and pedestrian plan",
-     "Rewriting part of the zoning code"
-    ],
-    "problems_solved": [
-     "Can this project legally be built here, and with what conditions?",
-     "Where should the city add housing and jobs over the next 20 years?",
-     "How do we balance neighbors, developers and the law?"
-    ],
-    "stakeholders": [
-     "Residents and neighborhood groups",
-     "Developers and architects",
-     "Planning commissioners and council members",
-     "City engineers and transportation staff",
-     "State housing agencies"
-    ],
-    "collaboration": "Works across city departments and with the public; regular contact with applicants and residents.",
-    "environment": "City or county offices, some field site visits, evening public meetings; consultancies are more hybrid.",
-    "tools": [
-     "ArcGIS or QGIS",
-     "The local zoning code and permitting system",
-     "Census and American Community Survey data",
-     "Excel",
-     "Adobe InDesign or Illustrator for plan documents",
-     "SketchUp for massing"
-    ],
-    "kpis": [
-     "Permit review times",
-     "Plans adopted on schedule",
-     "Housing units approved",
-     "Public participation numbers"
-    ],
-    "strategic_vs_exec": "Current planning is executional (applying the code case by case); long-range planning is more strategic.",
-    "entry_vs_senior": "Juniors check applications, answer the public and make maps; seniors manage plans, present to elected officials and negotiate with developers."
-   },
-   "skills": [
-    {
-     "id": "land_use_zoning",
-     "importance": 3,
-     "essential": true,
-     "level": "entry",
-     "trainable": true,
-     "usage": "Applying zoning codes and land-use law to real projects"
-    },
-    {
-     "id": "gis",
-     "importance": 3,
-     "essential": true,
-     "level": "entry",
-     "trainable": true,
-     "usage": "Mapping parcels, zoning and demographics"
-    },
-    {
-     "id": "writing",
-     "importance": 2,
-     "essential": true,
-     "level": "entry",
-     "trainable": true,
-     "usage": "Staff reports and plan chapters"
-    },
-    {
-     "id": "public_speaking",
-     "importance": 2,
-     "essential": false,
-     "level": "entry",
-     "trainable": true,
-     "usage": "Presenting at commission meetings and workshops"
-    },
-    {
-     "id": "workshop_facilitation",
-     "importance": 2,
-     "essential": false,
-     "level": "advanced",
-     "trainable": true,
-     "usage": "Running community input sessions"
-    },
-    {
-     "id": "conflict_resolution",
-     "importance": 2,
-     "essential": false,
-     "level": "advanced",
-     "trainable": true,
-     "usage": "Handling neighbor and developer disputes"
-    },
-    {
-     "id": "policy_analysis",
-     "importance": 2,
-     "essential": false,
-     "level": "entry",
-     "trainable": true,
-     "usage": "Weighing housing and transportation policy options"
-    },
-    {
-     "id": "blueprint_reading",
-     "importance": 1,
-     "essential": false,
-     "level": "entry",
-     "trainable": true,
-     "usage": "Reading site plans submitted by applicants"
-    },
-    {
-     "id": "data_analysis",
-     "importance": 1,
-     "essential": false,
-     "level": "entry",
-     "trainable": true,
-     "usage": "Census and land-use data for plans"
-    }
-   ],
-   "differentiating_skills": [
-    "land_use_zoning",
-    "gis",
-    "workshop_facilitation"
-   ],
-   "motivations": {
-    "primary": [
-     "tangible",
-     "social_impact"
-    ],
-    "secondary": [
-     "ideas",
-     "security"
-    ],
-    "why_rewarding": "You can walk past buildings, bike lanes and neighborhoods you helped shape.",
-    "drawn_to": "Students who love maps, cities, housing and transit and want to see physical results.",
-    "not_for": "People who dislike public conflict, evening meetings or slow approval processes."
-   },
-   "dims": {
-    "collab": 1,
-    "structure": 0,
-    "mode": 0,
-    "level": 0,
-    "pace": -1,
-    "variability": 0,
-    "audience": 1,
-    "autonomy": 0,
-    "breadth": 1,
-    "horizon": -2,
-    "stability": -2,
-    "competition": -1,
-    "schedule": -1,
-    "location": -1,
-    "physical": -1
-   },
-   "experience": {
-    "stressors": [
-     "Angry residents at public meetings",
-     "Pressure from developers and elected officials"
-    ],
-    "frustrations": [
-     "Plans that take years",
-     "Politics overriding staff recommendations"
-    ],
-    "burnout_risk": "medium",
-    "hours": "40-45 plus one or two evening meetings a month",
-    "work_life": "Steady government schedule, with evening meetings.",
-    "loves": [
-     "Visible results in your own city",
-     "Mix of desk, field and public work",
-     "Stable public employer"
-    ],
-    "dislikes": [
-     "Public conflict",
-     "Slow processes"
-    ]
-   },
-   "pay": {
-    "region": "US",
-    "currency": "USD",
-    "entry": {
-     "low": 64000,
-     "high": 79000
-    },
-    "mid": {
-     "low": null,
-     "high": null
-    },
-    "senior": {
-     "low": null,
-     "high": null
-    },
-    "median": 83720,
-    "median_basis": "BLS OOH May 2024 median for Urban and regional planners (SOC 19-3051), the matching SOC",
-    "confidence": "sourced",
-    "source_ids": [
-     "s3",
-     "s17",
-     "s18"
-    ],
-    "structure": "Salary on a public pay scale; pension in most local governments; consultancies may add bonuses.",
-    "variability": "low",
-    "factors": [
-     "AICP certification",
-     "Master's degree",
-     "Public vs. consulting",
-     "Metro area"
-    ],
-    "geography": "Higher in large coastal metros; 75% of planners work in local government.",
-    "notes": "Entry band is the low end ($64,000) and median ($79,000) of a Glassdoor-reported entry-level city planner range ($64k-$100k) cited by the University of Cincinnati (2025). APA's 2025 survey reports a $98,000 median for full-time respondents of all experience levels and says AICP planners earn about 31% more. Mid and senior bands not sourced."
-   },
-   "outlook": {
-    "demand": "growing",
-    "projection": {
-     "pct": 3,
-     "period": "2024-2034",
-     "basis": "BLS SOC 19-3051 Urban and regional planners",
-     "source_id": "s3"
-    },
-    "trends": [
-     "Housing shortages pushing zoning reform",
-     "Climate resilience and transit planning",
-     "Digital permitting"
-    ],
-    "emerging": [
-     "Climate resilience planning",
-     "Data and digital-twin planning tools"
-    ],
-    "ai_exposure": "medium",
-    "ai_notes": "AI can pre-check applications against code and summarize public comments; public meetings and judgment calls stay human.",
-    "stability": "High: most jobs are in local government.",
-    "advancement": "AICP and a master's speed promotion.",
-    "future_specializations": [
-     "Resilience planning",
-     "Housing policy planning"
-    ]
-   },
-   "confidence": 0.7,
-   "missing": [
-    "pay.mid",
-    "pay.senior"
-   ],
-   "claims": [
-    {
-     "text": "BLS reports a May 2024 median of $83,720 for urban and regional planners and projects 3% growth 2024-2034; about 44,700 jobs, 75% in local government",
-     "kind": "verified",
-     "source_id": "s3"
-    },
-    {
-     "text": "APA's 2025 salary survey reports a $98,000 median for full-time respondents; AICP planners earn about 31% more",
-     "kind": "verified",
-     "source_id": "s17"
-    },
-    {
-     "text": "A Glassdoor-based entry-level city planner range of $64,000-$100,000 with a $79,000 median is cited by the University of Cincinnati",
-     "kind": "verified",
-     "source_id": "s18"
-    },
-    {
-     "text": "Planners commonly present staff reports at evening planning commission meetings",
-     "kind": "common_pattern"
-    }
-   ],
-   "researched_at": "2026-12-06"
-  },
-  {
    "id": "policy.tech_policy",
    "name": "Technology and AI policy",
    "parent_field": "policy",
+   "function": "gov.policy",
+   "industry_ids": [
+    "nonprofit",
+    "tech",
+    "politics",
+    "research"
+   ],
    "subcategory": "Policy analysis and advocacy on AI, privacy and tech regulation",
    "status": "emerging",
    "summary": "You track the flood of new AI and tech bills in Congress and all 50 states, and write the analysis that decides whether your organization backs them, fights them or tries to fix them.",
@@ -2559,6 +1892,446 @@
     }
    ],
    "researched_at": "2026-12-06"
+  },
+  {
+   "id": "policy.public_administration",
+   "name": "Local government management (city and county manager's office)",
+   "parent_field": "policy",
+   "function": "gov.admin",
+   "industry_ids": [
+    "government",
+    "education",
+    "consulting"
+   ],
+   "subcategory": "City and county administration",
+   "status": "established",
+   "summary": "You work in the city manager's office as the right hand of the person who runs the city day to day, turning city council decisions into action: writing council reports, running projects across departments and helping build the budget.",
+   "titles": {
+    "entry": [
+     "Management Fellow",
+     "Management Intern",
+     "Management Analyst I",
+     "Administrative Analyst"
+    ],
+    "common": [
+     "Management Analyst (City Manager's Office)",
+     "Assistant to the City Manager",
+     "Senior Management Analyst",
+     "Assistant City Manager",
+     "City Manager"
+    ],
+    "alternative": [
+     "Assistant to the County Administrator",
+     "Deputy City Manager",
+     "County Administrator",
+     "Town or Village Administrator",
+     "Chief Administrative Officer (local government)",
+     "Special Projects Manager (city)",
+     "Local Government Management Fellow (ICMA)"
+    ]
+   },
+   "industries": [
+    "City and town government",
+    "County government",
+    "Special districts and regional authorities",
+    "Local government consulting and executive search"
+   ],
+   "employers": [
+    "City of Phoenix",
+    "City of San Antonio",
+    "Kansas City, Missouri",
+    "City of Franklin, Tennessee",
+    "City of Charlotte",
+    "City of Raleigh",
+    "City of Littleton, Colorado"
+   ],
+   "seniority": [
+    {
+     "level": "entry",
+     "title": "Management Fellow / Management Analyst I",
+     "years": "0-2"
+    },
+    {
+     "level": "mid",
+     "title": "Senior Management Analyst / Assistant to the City Manager",
+     "years": "3-8"
+    },
+    {
+     "level": "senior",
+     "title": "Assistant or Deputy City Manager",
+     "years": "8-15"
+    },
+    {
+     "level": "executive",
+     "title": "City Manager / County Administrator",
+     "years": "15+"
+    }
+   ],
+   "progression": "Management fellow or intern -> Management analyst -> Senior analyst / Assistant to the city manager -> Department director or Assistant city manager -> City manager in a small city -> City manager in a larger city",
+   "related": [
+    "policy.government_analyst",
+    "accounting.budget_analysis",
+    "polcomms.government_pio",
+    "strategy.strategy_ops"
+   ],
+   "education": {
+    "typical": "Bachelor's (public administration, political science, economics, business, urban studies); a Master of Public Administration (MPA) or MPP is common and expected for most management fellowships.",
+    "certifications": [
+     "ICMA Credentialed Manager (ICMA-CM), mid-career",
+     "State city-management association programs"
+    ],
+    "pathways": [
+     "ICMA Local Government Management Fellowship (for recent MPA/MPP graduates)",
+     "City-run management fellowships (Phoenix, Kansas City Cookingham-Noll, Raleigh, Tucson)",
+     "Management or budget internship during an MPA",
+     "Starting as an analyst in another city department and moving into the manager's office",
+     "ICMA student chapter at an MPA program"
+    ]
+   },
+   "new_grad_access": "medium",
+   "work": {
+    "description": "Most U.S. cities and counties are run day to day by an appointed professional manager who answers to the elected council. The manager's office is a small team of analysts and assistants who turn council decisions into action across police, fire, parks, public works and every other department. You write the agenda reports the council votes on (background, options, cost, staff recommendation), run special projects that cut across departments, follow up on complaints residents send to council members, help departments build their part of next year's budget, and track the performance numbers the manager reports. It is a generalist job: in one week you might cost out a union contract proposal, plan a council retreat and coordinate the opening of a new facility.",
+    "responsibilities": [
+     "Write council agenda reports and memos with options, costs and a staff recommendation",
+     "Lead or coordinate projects that involve several departments",
+     "Help prepare the annual operating and capital budgets with the budget office",
+     "Track council directives and the manager's priority list and report progress",
+     "Respond to resident and council member requests and see them through to a fix",
+     "Monitor performance data and prepare dashboards and reports",
+     "Represent the manager's office with other governments, community groups and businesses"
+    ],
+    "day_to_day": [
+     "Draft a council report on renewing the trash-collection contract: what it costs, what the options are and what staff recommends",
+     "Sit in the weekly department heads' meeting and track who owes what on the city manager's priority list",
+     "Take a complaint the mayor forwarded about a dark streetlight and a flooded intersection and follow it through public works until it is fixed",
+     "Pull response-time and permit numbers into the city's performance dashboard",
+     "Staff the evening council meeting and write up the follow-up assignments council members give",
+     "Meet with the police and fire chiefs' staff to compare their budget requests with last year's spending"
+    ],
+    "weekly": [
+     "Council meeting prep and follow-up (often two evening meetings a month)",
+     "Department heads' and manager's staff meetings",
+     "Project check-ins with departments",
+     "Resident and council member requests"
+    ],
+    "projects": [
+     "A fellowship year rotating through the manager's office, budget, HR and an operating department",
+     "Launching a 311 resident service request system",
+     "Planning the council's annual goal-setting retreat and the city's strategic plan",
+     "Costing a union contract proposal or a new fire station",
+     "Coordinating a bond measure or a new recreation center opening"
+    ],
+    "problems_solved": [
+     "The council wants this done by spring: which departments do what, and what does it cost?",
+     "Why do residents keep complaining about this, and who actually owns the fix?",
+     "How do we close next year's budget gap without cutting what residents care about most?"
+    ],
+    "stakeholders": [
+     "City or county manager and assistant managers",
+     "Mayor and council members",
+     "Department directors (police, fire, public works, parks, finance, HR)",
+     "Residents, neighborhood groups and businesses",
+     "Unions, neighboring governments and state agencies"
+    ],
+    "collaboration": "You rarely own a service yourself; you get things done through department directors and their staff, and you translate between the council's priorities and what departments can actually deliver.",
+    "environment": "City hall offices with evening public meetings; small team in the manager's office. Mostly in person because the job runs on meetings with departments and officials.",
+    "tools": [
+     "Microsoft Excel, Word and PowerPoint",
+     "Agenda management software (e.g., Granicus Legistar)",
+     "Budget and ERP systems (e.g., OpenGov, Tyler Munis)",
+     "311 and resident request systems (e.g., SeeClickFix)",
+     "Power BI or Tableau performance dashboards",
+     "Resident survey results"
+    ],
+    "kpis": [
+     "Council items delivered complete and on time",
+     "Project milestones met across departments",
+     "Budget balanced and spending within appropriations",
+     "Resident request response times",
+     "Resident satisfaction survey scores"
+    ],
+    "strategic_vs_exec": "Analysts mostly execute and coordinate; the city manager and assistants decide what to recommend to the council and set organization-wide priorities.",
+    "entry_vs_senior": "Fellows and analysts research, write reports, track projects and staff meetings. Assistant city managers oversee a group of departments, negotiate with unions and stand in for the manager. The city manager hires and fires department heads, proposes the budget and answers directly to the council."
+   },
+   "skills": [
+    {
+     "id": "government_process",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Knowing how council agendas, public meeting rules, procurement and the local budget process work"
+    },
+    {
+     "id": "writing",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Council reports and memos that a council member can read in five minutes and vote on"
+    },
+    {
+     "id": "project_mgmt",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Moving projects that need five departments and a contractor to finish on a deadline"
+    },
+    {
+     "id": "stakeholder_mgmt",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Getting department directors who do not report to you to deliver, and keeping council members informed"
+    },
+    {
+     "id": "budgeting",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Reviewing department budget requests and costing out proposals"
+    },
+    {
+     "id": "data_analysis",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Performance measures, resident survey results and benchmarking against peer cities"
+    },
+    {
+     "id": "policy_analysis",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Comparing options and what peer cities did before recommending one"
+    },
+    {
+     "id": "presentation_building",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Slides for council study sessions and the budget presentation"
+    },
+    {
+     "id": "public_speaking",
+     "importance": 2,
+     "essential": false,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Presenting items at public council meetings and community forums"
+    },
+    {
+     "id": "prioritization",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Juggling the manager's priorities, council requests and resident complaints in the same week"
+    },
+    {
+     "id": "adaptability",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Switching from a budget spreadsheet to a crisis to a ribbon cutting"
+    },
+    {
+     "id": "conflict_resolution",
+     "importance": 1,
+     "essential": false,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Handling disputes between departments, unions and residents"
+    }
+   ],
+   "differentiating_skills": [
+    "government_process",
+    "project_mgmt",
+    "stakeholder_mgmt",
+    "budgeting"
+   ],
+   "motivations": {
+    "primary": [
+     "social_impact",
+     "variety",
+     "leadership"
+    ],
+    "secondary": [
+     "tangible",
+     "security"
+    ],
+    "why_rewarding": "You can see your work on the street: the park that opened, the fixed intersection, the new service residents use, and you learn how every part of a city works.",
+    "drawn_to": "Generalists who like public service, coordinating many moving parts and the idea of one day running a city.",
+    "not_for": "People who want to be deep specialists, avoid public criticism or dislike evening meetings and politics."
+   },
+   "dims": {
+    "collab": 2,
+    "structure": 1,
+    "mode": 0,
+    "level": 0,
+    "pace": 0,
+    "variability": 2,
+    "audience": 1,
+    "autonomy": 0,
+    "breadth": 2,
+    "horizon": 0,
+    "stability": -2,
+    "competition": -1,
+    "schedule": -1,
+    "location": -1,
+    "physical": -2
+   },
+   "experience": {
+    "stressors": [
+     "Council politics and changing priorities",
+     "Public criticism at meetings and online",
+     "Budget season deadlines",
+     "Being accountable for work other departments do"
+    ],
+    "frustrations": [
+     "Slow procurement and approval rules",
+     "Projects stall when one department drags its feet",
+     "Managers can lose their jobs when council majorities change"
+    ],
+    "burnout_risk": "medium",
+    "hours": "40-50 a week; evening council meetings a few times a month; crunch during budget season",
+    "work_life": "Mostly regular weekday hours with predictable evening meetings; senior managers are on call when something goes wrong in the city.",
+    "loves": [
+     "Variety",
+     "Seeing projects built in your own community",
+     "Learning every part of government"
+    ],
+    "dislikes": [
+     "Politics",
+     "Evening meetings",
+     "Red tape"
+    ]
+   },
+   "pay": {
+    "region": "US",
+    "currency": "USD",
+    "entry": {
+     "low": 54888,
+     "high": 60028
+    },
+    "mid": {
+     "low": 68937,
+     "high": 87253
+    },
+    "senior": {
+     "low": 98477,
+     "high": 136345
+    },
+    "median": 78337,
+    "median_basis": "Salary.com national average (not median) for Assistant to the City Manager, May 2025; no BLS SOC matches this role and no BLS figure was used",
+    "confidence": "sourced",
+    "source_ids": [
+     "x4",
+     "x5",
+     "x6",
+     "x7",
+     "x8",
+     "x9"
+    ],
+    "structure": "Salary on a public pay range with step or merit increases; pension and benefits; city managers have individual contracts, sometimes with a car allowance and deferred compensation.",
+    "variability": "low",
+    "factors": [
+     "City or county population",
+     "Region and cost of living",
+     "MPA vs. bachelor's",
+     "Title level in the manager's office"
+    ],
+    "geography": "Large cities and high-cost metros pay much more; ICMA's survey data show manager pay rising steeply with population.",
+    "notes": "Entry = 2025-26 fellowship salaries: Franklin, TN $54,888 and Phoenix $60,028 ($28.86/hour x 2080); Kansas City's Cookingham-Noll Fellow posting lists $4,619-$6,928/month ($55,428-$83,136/year). Mid = Salary.com range for Assistant to the City Manager ($68,937-$87,253, May 2025). Senior low = Payscale 2025 average base pay for Assistant City Managers ($98,477); senior high = ICMA's 2018 all-respondent median base salary for chief administrative officers ($136,345, dated; current pay is higher). Large-city managers earn far more than this."
+   },
+   "outlook": {
+    "demand": "stable",
+    "projection": null,
+    "trends": [
+     "Cities and counties use paid management fellowships to recruit MPA graduates into local government",
+     "More performance dashboards and resident-request data behind council decisions",
+     "Many long-time managers nearing retirement, opening a path for mid-career staff"
+    ],
+    "emerging": [
+     "Performance and data analytics units inside manager's offices",
+     "Innovation and strategic initiatives teams"
+    ],
+    "ai_exposure": "medium",
+    "ai_notes": "AI can draft first versions of council reports, summarize public comments and build dashboards; coordinating departments, reading council politics and being accountable in public stay human.",
+    "stability": "Local government jobs are generally stable with pensions; the top manager's job is not, since councils can replace a manager at any time.",
+    "advancement": "Clear ladder from analyst to assistant to the city manager, assistant city manager and city manager; moving to a smaller city is a common way to become a manager sooner.",
+    "future_specializations": [
+     "Local government performance management",
+     "Resident experience and 311 operations"
+    ]
+   },
+   "confidence": 0.6,
+   "missing": [
+    "outlook.projection"
+   ],
+   "claims": [
+    {
+     "text": "The ICMA Local Government Management Fellowship is a 12-month, full-time, management-track placement for recent MPA/MPP graduates",
+     "source_id": "x1",
+     "kind": "verified"
+    },
+    {
+     "text": "A fellow typically completes four three-month rotations within the city or county, one of them in the manager's office",
+     "source_id": "x2",
+     "kind": "verified"
+    },
+    {
+     "text": "Charlotte's fellowship is intended to introduce recent MPA graduates to municipal management",
+     "source_id": "x3",
+     "kind": "verified"
+    },
+    {
+     "text": "Phoenix's 2025-26 Management Fellowship pays $28.86 per hour ($60,028 a year) plus benefits",
+     "source_id": "x4",
+     "kind": "verified"
+    },
+    {
+     "text": "Franklin, TN's management fellow is paid $54,888 a year and the program seeks recent or current MPA/MPP students",
+     "source_id": "x5",
+     "kind": "verified"
+    },
+    {
+     "text": "Kansas City's Cookingham-Noll Fellow posting (December 2025) lists $4,619-$6,928 per month",
+     "source_id": "x6",
+     "kind": "verified"
+    },
+    {
+     "text": "Salary.com reports an average of $78,337 for Assistant to the City Manager (May 2025), range $68,937-$87,253",
+     "source_id": "x7",
+     "kind": "verified"
+    },
+    {
+     "text": "Payscale reports a 2025 average base salary of $98,477 for Assistant City Managers",
+     "source_id": "x8",
+     "kind": "verified"
+    },
+    {
+     "text": "ICMA's 2018 survey put the median base salary of local chief administrative officers at $136,345 (city $135,140, county $142,674)",
+     "source_id": "x9",
+     "kind": "verified"
+    },
+    {
+     "text": "Manager's office analysts work through department directors who do not report to them",
+     "kind": "common_pattern"
+    },
+    {
+     "text": "Evening council meetings and budget season drive the job's busiest periods",
+     "kind": "common_pattern"
+    }
+   ],
+   "researched_at": "2026-12-06"
   }
  ],
  "clusters": [
@@ -2644,28 +2417,17 @@
    "id": "policy.c2",
    "name": "Working the legislature: staff vs. lobbyist vs. tech policy",
    "members": [
-    "policy.legislative_staff",
+    "legis.legislative_assistant",
+    "legis.committee_staff",
+    "legis.constituent_services",
     "policy.government_affairs",
     "policy.tech_policy",
-    "comms.public_affairs"
+    "polcomms.public_affairs_firm",
+    "polcomms.government_pio",
+    "advocacy.advocacy_communications"
    ],
    "common": "All three live in the legislative process: tracking bills, meeting staffers and trying to shape what passes.",
    "differences": [
-    {
-     "id": "policy.legislative_staff",
-     "distinct": "Works for the lawmaker and answers to voters",
-     "responsibilities": "Constituent mail, vote memos, bill drafting",
-     "skills": [
-      "government_process",
-      "time_mgmt",
-      "composure_under_pressure"
-     ],
-     "motivations": [
-      "influence",
-      "variety"
-     ],
-     "preferences": "Fastest pace, in person, least job security"
-    },
     {
      "id": "policy.government_affairs",
      "distinct": "Represents an organization's interests to lawmakers",
@@ -2705,10 +2467,6 @@
    ],
    "fit_patterns": [
     {
-     "id": "policy.legislative_staff",
-     "pattern": "Picks the vote memo, the every-day-different week and the Senate office job"
-    },
-    {
      "id": "policy.government_affairs",
      "pattern": "Picks the staffer meetings, calling the vote-flippers and the trade-association offer"
     },
@@ -2723,8 +2481,15 @@
    "name": "Making decisions inside government: agency analyst vs. legislative staff vs. planner",
    "members": [
     "policy.government_analyst",
-    "policy.legislative_staff",
-    "policy.urban_planning"
+    "legis.legislative_assistant",
+    "legis.committee_staff",
+    "legis.constituent_services",
+    "planning.current_planning",
+    "planning.long_range",
+    "planning.transportation",
+    "planning.environmental",
+    "planning.housing_community_dev",
+    "planning.economic_development"
    ],
    "common": "All three are public employees whose work turns into real government decisions.",
    "differences": [
@@ -2741,34 +2506,6 @@
       "social_impact"
      ],
      "preferences": "Structured, behind the scenes"
-    },
-    {
-     "id": "policy.legislative_staff",
-     "distinct": "Legislative branch: serves one elected official",
-     "responsibilities": "Mail, votes, hearings, bills",
-     "skills": [
-      "time_mgmt",
-      "composure_under_pressure"
-     ],
-     "motivations": [
-      "influence",
-      "variety"
-     ],
-     "preferences": "Fast, political, in person"
-    },
-    {
-     "id": "policy.urban_planning",
-     "distinct": "Local government: decides what gets built where",
-     "responsibilities": "Zoning review, plans, public meetings",
-     "skills": [
-      "land_use_zoning",
-      "gis"
-     ],
-     "motivations": [
-      "tangible",
-      "social_impact"
-     ],
-     "preferences": "Physical results, public-facing, long horizon"
     }
    ],
    "question_ids": [
@@ -2781,14 +2518,81 @@
     {
      "id": "policy.government_analyst",
      "pattern": "Picks the program review and the rulemaking fix"
+    }
+   ]
+  },
+  {
+   "id": "policy.cx1",
+   "name": "Running government from the inside: city manager's office vs. agency analyst vs. budget office vs. planner",
+   "members": [
+    "policy.public_administration",
+    "policy.government_analyst",
+    "accounting.budget_analysis"
+   ],
+   "common": "All are public-sector staff jobs that write analysis for officials who make the final decision, with stable pay ladders and pensions.",
+   "differences": [
+    {
+     "id": "policy.public_administration",
+     "distinct": "A generalist in a city manager's office who makes council decisions happen across every department.",
+     "responsibilities": "Council reports, cross-department projects, resident requests, budget help",
+     "skills": [
+      "project_mgmt",
+      "stakeholder_mgmt",
+      "government_process"
+     ],
+     "motivations": [
+      "variety",
+      "leadership"
+     ],
+     "preferences": "breadth +2, variability +2, collab +2"
     },
     {
-     "id": "policy.legislative_staff",
-     "pattern": "Picks the fast vote-memo week and the Senate office"
+     "id": "policy.government_analyst",
+     "distinct": "A specialist inside a federal or state agency who studies one program or rule and writes options memos.",
+     "responsibilities": "Program reviews, regulations, decision memos",
+     "skills": [
+      "policy_analysis",
+      "legal_research"
+     ],
+     "motivations": [
+      "security",
+      "social_impact"
+     ],
+     "preferences": "pace -1, audience -1, breadth 0"
     },
     {
-     "id": "policy.urban_planning",
-     "pattern": "Picks mapping parcels, site plans and the planning commission meeting"
+     "id": "accounting.budget_analysis",
+     "distinct": "A budget-office specialist who builds the budget request and tracks every dollar against what was approved.",
+     "responsibilities": "Budget requests, spending tracking, transfers",
+     "skills": [
+      "budgeting",
+      "spreadsheets",
+      "forecasting"
+     ],
+     "motivations": [
+      "data",
+      "security"
+     ],
+     "preferences": "mode +1, variability -1"
+    }
+   ],
+   "question_ids": [
+    "policy.qx1",
+    "policy.qx2",
+    "policy.qx3"
+   ],
+   "fit_patterns": [
+    {
+     "id": "policy.public_administration",
+     "pattern": "Picks coordinating every department for the shelter opening, the every-day-different week and running a city in 15 years"
+    },
+    {
+     "id": "policy.government_analyst",
+     "pattern": "Picks evaluating the state grant program, the week rewriting a rule and a senior federal agency role"
+    },
+    {
+     "id": "accounting.budget_analysis",
+     "pattern": "Picks finding the money and tracking spending against what the council approved"
     }
    ]
   }
@@ -2804,7 +2608,9 @@
      "label": "Build the spreadsheet estimating what the bill would cost the state over five years",
      "effects": {
       "policy.fiscal_economic": 3,
-      "policy.legislative_staff": -1,
+      "legis.legislative_assistant": -1,
+      "legis.committee_staff": -1,
+      "legis.constituent_services": -1,
       "policy.government_affairs": -1
      },
      "dims": {
@@ -2818,9 +2624,16 @@
      "id": "b",
      "label": "Write the one-page memo telling your boss how to vote and what to ask the witnesses",
      "effects": {
-      "policy.legislative_staff": 3,
+      "legis.legislative_assistant": 3,
+      "legis.committee_staff": 3,
+      "legis.constituent_services": 3,
       "policy.government_analyst": 1,
-      "policy.urban_planning": -1
+      "planning.current_planning": -1,
+      "planning.long_range": -1,
+      "planning.transportation": -1,
+      "planning.environmental": -1,
+      "planning.housing_community_dev": -1,
+      "planning.economic_development": -1
      },
      "dims": {
       "pace": 2
@@ -2851,7 +2664,9 @@
      "effects": {
       "policy.think_tank": 3,
       "policy.government_analyst": 1,
-      "policy.legislative_staff": -1
+      "legis.legislative_assistant": -1,
+      "legis.committee_staff": -1,
+      "legis.constituent_services": -1
      },
      "dims": {
       "horizon": -1,
@@ -2864,7 +2679,9 @@
    ],
    "differentiates": [
     "policy.fiscal_economic",
-    "policy.legislative_staff",
+    "legis.legislative_assistant",
+    "legis.committee_staff",
+    "legis.constituent_services",
     "policy.government_affairs",
     "policy.think_tank"
    ],
@@ -2889,7 +2706,12 @@
      "id": "a",
      "label": "Map which lots the zoning allows and run the evening meeting where neighbors push back",
      "effects": {
-      "policy.urban_planning": 3,
+      "planning.current_planning": 3,
+      "planning.long_range": 3,
+      "planning.transportation": 3,
+      "planning.environmental": 3,
+      "planning.housing_community_dev": 3,
+      "planning.economic_development": 3,
       "policy.fiscal_economic": -1,
       "policy.tech_policy": -1
      },
@@ -2906,7 +2728,12 @@
      "label": "Estimate how much the city gains in property tax versus what new pipes and schools cost",
      "effects": {
       "policy.fiscal_economic": 3,
-      "policy.urban_planning": 1
+      "planning.current_planning": 1,
+      "planning.long_range": 1,
+      "planning.transportation": 1,
+      "planning.environmental": 1,
+      "planning.housing_community_dev": 1,
+      "planning.economic_development": 1
      },
      "dims": {
       "mode": 2
@@ -2934,9 +2761,16 @@
      "label": "Push the state legislature to pass a law requiring cities to allow apartments near transit",
      "effects": {
       "policy.government_affairs": 2,
-      "policy.legislative_staff": 1,
+      "legis.legislative_assistant": 1,
+      "legis.committee_staff": 1,
+      "legis.constituent_services": 1,
       "policy.think_tank": 1,
-      "policy.urban_planning": -1
+      "planning.current_planning": -1,
+      "planning.long_range": -1,
+      "planning.transportation": -1,
+      "planning.environmental": -1,
+      "planning.housing_community_dev": -1,
+      "planning.economic_development": -1
      },
      "dims": {
       "competition": 1
@@ -2947,7 +2781,12 @@
     }
    ],
    "differentiates": [
-    "policy.urban_planning",
+    "planning.current_planning",
+    "planning.long_range",
+    "planning.transportation",
+    "planning.environmental",
+    "planning.housing_community_dev",
+    "planning.economic_development",
     "policy.fiscal_economic",
     "policy.government_analyst",
     "policy.government_affairs"
@@ -2968,7 +2807,9 @@
      "id": "a",
      "label": "Every day different: 40 constituent emails, a hearing, and a vote memo due by 6 p.m.",
      "effects": {
-      "policy.legislative_staff": 3,
+      "legis.legislative_assistant": 3,
+      "legis.committee_staff": 3,
+      "legis.constituent_services": 3,
       "policy.tech_policy": 1,
       "policy.fiscal_economic": -1,
       "policy.think_tank": -1
@@ -2986,7 +2827,9 @@
      "label": "A quiet month writing one long study that will carry your name",
      "effects": {
       "policy.think_tank": 3,
-      "policy.legislative_staff": -2,
+      "legis.legislative_assistant": -2,
+      "legis.committee_staff": -2,
+      "legis.constituent_services": -2,
       "policy.government_affairs": -1
      },
      "dims": {
@@ -3003,7 +2846,12 @@
      "effects": {
       "policy.tech_policy": 3,
       "policy.government_affairs": 1,
-      "policy.urban_planning": -1
+      "planning.current_planning": -1,
+      "planning.long_range": -1,
+      "planning.transportation": -1,
+      "planning.environmental": -1,
+      "planning.housing_community_dev": -1,
+      "planning.economic_development": -1
      },
      "dims": {
       "structure": 2
@@ -3016,8 +2864,15 @@
      "id": "d",
      "label": "Reviewing building plans against the zoning code, a site visit, and one evening commission meeting",
      "effects": {
-      "policy.urban_planning": 3,
-      "policy.legislative_staff": -1,
+      "planning.current_planning": 3,
+      "planning.long_range": 3,
+      "planning.transportation": 3,
+      "planning.environmental": 3,
+      "planning.housing_community_dev": 3,
+      "planning.economic_development": 3,
+      "legis.legislative_assistant": -1,
+      "legis.committee_staff": -1,
+      "legis.constituent_services": -1,
       "policy.tech_policy": -1
      },
      "dims": {
@@ -3030,10 +2885,17 @@
     }
    ],
    "differentiates": [
-    "policy.legislative_staff",
+    "legis.legislative_assistant",
+    "legis.committee_staff",
+    "legis.constituent_services",
     "policy.think_tank",
     "policy.tech_policy",
-    "policy.urban_planning"
+    "planning.current_planning",
+    "planning.long_range",
+    "planning.transportation",
+    "planning.environmental",
+    "planning.housing_community_dev",
+    "planning.economic_development"
    ],
    "dimensions": [
     "pace",
@@ -3057,7 +2919,9 @@
      "label": "Call the staffers whose bosses voted no and find out what would win them over next session",
      "effects": {
       "policy.government_affairs": 3,
-      "policy.legislative_staff": 1,
+      "legis.legislative_assistant": 1,
+      "legis.committee_staff": 1,
+      "legis.constituent_services": 1,
       "policy.fiscal_economic": -1
      },
      "dims": {
@@ -3148,7 +3012,12 @@
      "id": "b",
      "label": "ArcGIS and how to read your city's zoning code",
      "effects": {
-      "policy.urban_planning": 3
+      "planning.current_planning": 3,
+      "planning.long_range": 3,
+      "planning.transportation": 3,
+      "planning.environmental": 3,
+      "planning.housing_community_dev": 3,
+      "planning.economic_development": 3
      },
      "dims": {
       "physical": 1
@@ -3162,7 +3031,9 @@
      "label": "Quorum, plus a crash course in meeting 200 congressional staffers",
      "effects": {
       "policy.government_affairs": 2,
-      "policy.legislative_staff": 1,
+      "legis.legislative_assistant": 1,
+      "legis.committee_staff": 1,
+      "legis.constituent_services": 1,
       "policy.tech_policy": 1
      },
      "dims": {
@@ -3177,8 +3048,15 @@
      "label": "How large AI models are built and tested, so you can explain a technical bill in plain English",
      "effects": {
       "policy.tech_policy": 3,
-      "policy.legislative_staff": 1,
-      "policy.urban_planning": -1
+      "legis.legislative_assistant": 1,
+      "legis.committee_staff": 1,
+      "legis.constituent_services": 1,
+      "planning.current_planning": -1,
+      "planning.long_range": -1,
+      "planning.transportation": -1,
+      "planning.environmental": -1,
+      "planning.housing_community_dev": -1,
+      "planning.economic_development": -1
      },
      "dims": {
       "structure": 1
@@ -3190,7 +3068,12 @@
    ],
    "differentiates": [
     "policy.fiscal_economic",
-    "policy.urban_planning",
+    "planning.current_planning",
+    "planning.long_range",
+    "planning.transportation",
+    "planning.environmental",
+    "planning.housing_community_dev",
+    "planning.economic_development",
     "policy.government_affairs",
     "policy.tech_policy"
    ],
@@ -3210,7 +3093,12 @@
      "label": "A city or federal agency job with a clear pay ladder, a pension and slow but large impact",
      "effects": {
       "policy.government_analyst": 3,
-      "policy.urban_planning": 2,
+      "planning.current_planning": 2,
+      "planning.long_range": 2,
+      "planning.transportation": 2,
+      "planning.environmental": 2,
+      "planning.housing_community_dev": 2,
+      "planning.economic_development": 2,
       "policy.fiscal_economic": 1,
       "policy.tech_policy": -1
      },
@@ -3225,7 +3113,9 @@
      "id": "b",
      "label": "A senator's office: long hours, front-row seat, and the job ends if she loses",
      "effects": {
-      "policy.legislative_staff": 3,
+      "legis.legislative_assistant": 3,
+      "legis.committee_staff": 3,
+      "legis.constituent_services": 3,
       "policy.government_analyst": -1
      },
      "dims": {
@@ -3269,7 +3159,9 @@
    ],
    "differentiates": [
     "policy.government_analyst",
-    "policy.legislative_staff",
+    "legis.legislative_assistant",
+    "legis.committee_staff",
+    "legis.constituent_services",
     "policy.tech_policy",
     "policy.government_affairs"
    ],
@@ -3278,6 +3170,233 @@
     "pace"
    ],
    "why": "Employer type and risk tolerance split the government, Capitol, startup-nonprofit and industry paths."
+  },
+  {
+   "id": "policy.qx1",
+   "stage": "refine",
+   "prompt": "The city council just voted to open a new homeless shelter by spring. Which piece of the work do you take?",
+   "choices": [
+    {
+     "id": "a",
+     "label": "Coordinate police, parks, public works and the nonprofit operator, keep the timeline and brief the city manager every week",
+     "effects": {
+      "policy.public_administration": 3,
+      "policy.think_tank": -1
+     },
+     "dims": {
+      "breadth": 2,
+      "collab": 2
+     },
+     "motivations": [
+      "leadership",
+      "tangible"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "Work out where the money comes from and how much the shelter will cost to run for the next five years",
+     "effects": {
+      "policy.fiscal_economic": 3,
+      "policy.public_administration": 1
+     },
+     "dims": {
+      "mode": 2
+     },
+     "motivations": [
+      "data"
+     ]
+    },
+    {
+     "id": "c",
+     "label": "Check whether the state's homelessness grant program is actually getting people housed, and write options for the agency director",
+     "effects": {
+      "policy.government_analyst": 3,
+      "policy.public_administration": -1
+     },
+     "dims": {
+      "breadth": -1,
+      "audience": -1
+     },
+     "motivations": [
+      "social_impact"
+     ]
+    },
+    {
+     "id": "d",
+     "label": "Review the site against the zoning code and run the neighborhood meeting where residents push back",
+     "effects": {
+      "policy.fiscal_economic": -1
+     },
+     "dims": {
+      "audience": 1
+     },
+     "motivations": [
+      "tangible"
+     ]
+    }
+   ],
+   "differentiates": [
+    "policy.public_administration",
+    "policy.government_analyst",
+    "policy.fiscal_economic"
+   ],
+   "dimensions": [
+    "breadth",
+    "collab",
+    "mode"
+   ],
+   "follow_up": {
+    "a": [
+     "policy.qx3"
+    ]
+   },
+   "why": "Separates the city manager's office coordinator from the agency analyst, the cost estimator and the planner using one local project."
+  },
+  {
+   "id": "policy.qx2",
+   "stage": "refine",
+   "prompt": "Which of these work weeks sounds best to you?",
+   "choices": [
+    {
+     "id": "a",
+     "label": "Monday a council report on a trash contract, Tuesday a meeting with the firefighters' union, Thursday a resident complaint the mayor forwarded, Friday a park ribbon cutting",
+     "effects": {
+      "policy.public_administration": 3,
+      "policy.think_tank": -1,
+      "policy.fiscal_economic": -1
+     },
+     "dims": {
+      "variability": 2,
+      "breadth": 2
+     },
+     "motivations": [
+      "variety"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "The whole week rewriting one section of a federal rule so it survives legal and budget review",
+     "effects": {
+      "policy.government_analyst": 3,
+      "policy.public_administration": -1
+     },
+     "dims": {
+      "variability": -1,
+      "pace": -1
+     },
+     "motivations": [
+      "problem_solving"
+     ]
+    },
+    {
+     "id": "c",
+     "label": "Building a five-year cost model for a state tax change in Stata",
+     "effects": {
+      "policy.fiscal_economic": 3,
+      "policy.public_administration": -1
+     },
+     "dims": {
+      "mode": 2,
+      "audience": -2
+     },
+     "motivations": [
+      "data"
+     ]
+    },
+    {
+     "id": "d",
+     "label": "Running between hearings and votes for one state senator, with a memo due every night",
+     "effects": {
+      "policy.government_analyst": -1
+     },
+     "dims": {
+      "pace": 2
+     },
+     "motivations": [
+      "influence"
+     ]
+    }
+   ],
+   "differentiates": [
+    "policy.public_administration",
+    "policy.government_analyst",
+    "policy.fiscal_economic"
+   ],
+   "dimensions": [
+    "variability",
+    "breadth",
+    "pace"
+   ],
+   "why": "Tests whether the student wants the generalist, every-day-different rhythm of local government management or a deeper single-track job."
+  },
+  {
+   "id": "policy.qx3",
+   "stage": "refine",
+   "prompt": "Where would you most like to be in 15 years?",
+   "choices": [
+    {
+     "id": "a",
+     "label": "Running a whole city as its city manager, hired by the council for your skill rather than elected",
+     "effects": {
+      "policy.public_administration": 3
+     },
+     "dims": {
+      "breadth": 2
+     },
+     "motivations": [
+      "leadership"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "A senior adviser at a federal agency who shapes the national rules for one program",
+     "effects": {
+      "policy.government_analyst": 3,
+      "policy.public_administration": -1
+     },
+     "dims": {
+      "breadth": -1
+     },
+     "motivations": [
+      "influence"
+     ]
+    },
+    {
+     "id": "c",
+     "label": "Chief of staff to a U.S. senator",
+     "effects": {},
+     "dims": {
+      "pace": 2
+     },
+     "motivations": [
+      "influence",
+      "status"
+     ]
+    },
+    {
+     "id": "d",
+     "label": "Leading a research team whose reports change how people think about an issue",
+     "effects": {
+      "policy.think_tank": 3,
+      "policy.public_administration": -1
+     },
+     "dims": {
+      "autonomy": 1
+     },
+     "motivations": [
+      "ideas"
+     ]
+    }
+   ],
+   "differentiates": [
+    "policy.public_administration",
+    "policy.government_analyst",
+    "policy.think_tank"
+   ],
+   "dimensions": [
+    "breadth"
+   ],
+   "why": "The career ladder is a clear separator: local government management leads to running a city, which is a different goal from agency, legislative or research careers."
   }
  ],
  "new_skills": [
@@ -3648,6 +3767,96 @@
    "published": "",
    "scope": "US",
    "type": "salary_database"
+  },
+  {
+   "id": "x1",
+   "title": "What is the Local Government Management Fellowship (LGMF) Program?",
+   "publisher": "ICMA",
+   "url": "https://icma.org/node/21046/",
+   "accessed": "2026-12-06",
+   "published": "",
+   "scope": "US",
+   "type": "association"
+  },
+  {
+   "id": "x2",
+   "title": "Build a work plan for a Local Government Management Fellow",
+   "publisher": "ICMA",
+   "url": "https://www.icma.org/page/build-work-plan-local-government-management-fellow",
+   "accessed": "2026-12-06",
+   "published": "",
+   "scope": "US",
+   "type": "association"
+  },
+  {
+   "id": "x3",
+   "title": "Charlotte, NC LGMF Work Plan",
+   "publisher": "ICMA / City of Charlotte",
+   "url": "https://www.icma.org/sites/default/files/Charlotte%2C%20NC%20LGMF%20Work%20Plan.pdf",
+   "accessed": "2026-12-06",
+   "published": "",
+   "scope": "US",
+   "type": "employer_posting"
+  },
+  {
+   "id": "x4",
+   "title": "Management Fellowship Program",
+   "publisher": "City of Phoenix, City Manager's Office",
+   "url": "https://www.phoenix.gov/administration/departments/citymanager/management-fellowship-program.html",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "US",
+   "type": "employer_posting"
+  },
+  {
+   "id": "x5",
+   "title": "Franklin Management Fellow Guidelines",
+   "publisher": "City of Franklin, Tennessee",
+   "url": "https://www.franklintn.gov/government/departments-a-j/administration/franklin-management-fellow-guidelines",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "US",
+   "type": "employer_posting"
+  },
+  {
+   "id": "x6",
+   "title": "Cookingham-Noll Fellow (Kansas City, Missouri)",
+   "publisher": "CareersInGovernment",
+   "url": "https://careersingovernment.com/job/819455/cookingham-noll-fellow",
+   "accessed": "2026-12-06",
+   "published": "2025-12",
+   "scope": "US",
+   "type": "employer_posting"
+  },
+  {
+   "id": "x7",
+   "title": "How Much Does an Assistant To The City Manager Make?",
+   "publisher": "Salary.com",
+   "url": "https://www.salary.com/research/salary/position/assistant-to-the-city-manager-salary",
+   "accessed": "2026-12-06",
+   "published": "2025-05",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "x8",
+   "title": "Average Assistant City Manager Salary",
+   "publisher": "Payscale",
+   "url": "https://www.payscale.com/research/US/Job=Assistant_City_Manager/Salary",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "x9",
+   "title": "CAO Salary and Compensation Survey 2018 Report",
+   "publisher": "ICMA",
+   "url": "https://icma.org/sites/default/files/CAO%20Salary%202018%20Report%20Final.pdf",
+   "accessed": "2026-12-06",
+   "published": "",
+   "scope": "US",
+   "type": "association"
   }
  ]
 }

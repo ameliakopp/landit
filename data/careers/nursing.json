@@ -2,15 +2,20 @@
  "schema": 1,
  "field_id": "nursing",
  "field_title": "Nursing & allied health",
- "family": "Healthcare & public health",
+ "family": "Healthcare",
  "is_new_family": false,
  "researched_at": "2026-12-06",
- "researcher_notes": "Split by who does the clinical work and how much training it takes, since that is what separates daily work, pay and access: (1) patient care tech/CNA (no degree, the common student job; CNA and PCT are the same job so merged), (2) hospital bedside RN (one profile; ICU/ER/L&D are units of the same job, listed as alternatives), (3) nurse practitioner (diagnoses and prescribes; graduate school), (4) physical therapy (PT aide and PTA folded in as entry routes because they deliver the PT's plan rather than a different kind of work), (5) occupational therapy (daily-life tasks; often confused with PT so kept separate), (6) respiratory therapy (2-year degree, ventilator specialist), (7) EMS (EMT/paramedic; prehospital emergency work that fits the field's 'calm in emergencies' skill). Nurse anesthetists, midwives, LPNs, imaging techs, and speech therapy were left out to keep the set to the most common student paths and the search budget focused. Pay uses BLS OOH/OEWS May 2024 for the exact SOC; percentile ranges only where a search returned them. Public health roles live in the separate 'health' field.",
+ "researcher_notes": "Split by who does the clinical work and how much training it takes, since that is what separates daily work, pay and access: (1) patient care tech/CNA (no degree, the common student job; CNA and PCT are the same job so merged), (2) hospital bedside RN (one profile; ICU/ER/L&D are units of the same job, listed as alternatives), (3) nurse practitioner (diagnoses and prescribes; graduate school), (4) physical therapy (PT aide and PTA folded in as entry routes because they deliver the PT's plan rather than a different kind of work), (5) occupational therapy (daily-life tasks; often confused with PT so kept separate), (6) respiratory therapy (2-year degree, ventilator specialist), (7) EMS (EMT/paramedic; prehospital emergency work that fits the field's 'calm in emergencies' skill). Nurse anesthetists, midwives, LPNs, imaging techs, and speech therapy were left out to keep the set to the most common student paths and the search budget focused. Pay uses BLS OOH/OEWS May 2024 for the exact SOC; percentile ranges only where a search returned them. Public health roles live in the separate 'health' field. | 2026-12 supplement: added nursing.diagnostic_imaging, nursing.sonography, nursing.speech_language_pathology, nursing.dietitian, nursing.surgical_tech. Supplement adding five allied health careers with their own BLS occupations. Sonography is kept separate from radiologic/imaging technology: the programs are accredited by different bodies (usually CAAHEP vs JRCERT), the registries differ (ARDMS vs ARRT), ultrasound uses no ionizing radiation, and the core skill is real-time hand scanning with preliminary findings rather than positioning for a machine. Radiography, CT and MRI are one profile because CT/MRI are usually postprimary credentials added after radiography; mammography and interventional are listed as titles. Cardiac sonographers (echo) are titles under sonography; invasive cardiovascular (cath lab) techs were not added. Dietitian covers clinical, community and food service RDNs in one profile because they share the credential; the graduate-degree requirement since 2024 drives new_grad_access low. Pay uses the newest BLS figures the searches returned (May 2025 where shown; May 2024 for sonographers).",
  "specializations": [
   {
    "id": "nursing.bedside_rn",
    "name": "Registered nursing (hospital bedside)",
    "parent_field": "nursing",
+   "function": "health.nursing",
+   "industry_ids": [
+    "healthcare",
+    "consulting"
+   ],
    "subcategory": "Acute care nursing: med-surg, ICU, ER, labor and delivery, pediatrics",
    "status": "established",
    "summary": "You are the licensed nurse responsible for a group of hospital patients for a 12-hour shift: you check on them, give their medicines, catch problems early and call the doctor when something changes.",
@@ -74,7 +79,7 @@
     "nursing.patient_care_tech",
     "nursing.nurse_practitioner",
     "nursing.respiratory_therapy",
-    "nursing.ems",
+    "firstresp.ems_field",
     "health.healthcare_admin"
    ],
    "education": {
@@ -425,6 +430,11 @@
    "id": "nursing.nurse_practitioner",
    "name": "Nurse practitioner (advanced practice nursing)",
    "parent_field": "nursing",
+   "function": "health.nursing",
+   "industry_ids": [
+    "healthcare",
+    "retail"
+   ],
    "subcategory": "Advanced practice registered nursing: primary care, urgent care, specialty clinics, hospital medicine",
    "status": "established",
    "summary": "An experienced RN with a graduate degree who examines patients, diagnoses what's wrong, orders tests and prescribes medicine, much like a primary care doctor.",
@@ -787,6 +797,10 @@
    "id": "nursing.patient_care_tech",
    "name": "Patient care tech and nursing assistant",
    "parent_field": "nursing",
+   "function": "health.nursing",
+   "industry_ids": [
+    "healthcare"
+   ],
    "subcategory": "Direct care support on hospital units and in long-term care",
    "status": "established",
    "summary": "You help patients with the basics (vital signs, bathing, walking, eating, bathroom) and tell the nurse when something seems off; it's the most common first healthcare job for students.",
@@ -844,7 +858,7 @@
    "related": [
     "nursing.bedside_rn",
     "nursing.physical_therapy",
-    "nursing.ems"
+    "firstresp.ems_field"
    ],
    "education": {
     "typical": "A short state-approved CNA training program and competency exam; PCT roles often add phlebotomy and EKG training. No degree required.",
@@ -1137,6 +1151,12 @@
    "id": "nursing.physical_therapy",
    "name": "Physical therapy",
    "parent_field": "nursing",
+   "function": "health.rehab",
+   "industry_ids": [
+    "healthcare",
+    "sports",
+    "education"
+   ],
    "subcategory": "Rehabilitation of movement: orthopedics, sports, neuro, acute care, home health",
    "status": "established",
    "summary": "You help people move again after injuries, surgeries or strokes by testing their strength and movement and coaching them through exercises over weeks.",
@@ -1499,6 +1519,11 @@
    "id": "nursing.occupational_therapy",
    "name": "Occupational therapy",
    "parent_field": "nursing",
+   "function": "health.rehab",
+   "industry_ids": [
+    "healthcare",
+    "education"
+   ],
    "subcategory": "Rehabilitation of daily-life skills: adults, pediatrics, schools, mental health, hand therapy",
    "status": "established",
    "summary": "You help people get back to everyday tasks like dressing, cooking, writing or going back to work after an injury, illness or disability, often by adapting the task or the space.",
@@ -1835,6 +1860,11 @@
    "id": "nursing.respiratory_therapy",
    "name": "Respiratory therapy",
    "parent_field": "nursing",
+   "function": "health.rehab",
+   "industry_ids": [
+    "healthcare",
+    "manufacturing"
+   ],
    "subcategory": "Breathing and airway care in hospitals: ICU, ER, NICU, pulmonary rehab",
    "status": "established",
    "summary": "You are the hospital's breathing specialist: you run ventilators and oxygen, give breathing treatments and help manage the airway when a patient can't breathe.",
@@ -1890,7 +1920,7 @@
    "progression": "Associate's or bachelor's in respiratory therapy -> NBRC exams (CRT, then RRT) -> state license -> floor/ICU RT -> NICU/adult critical care specialty -> lead therapist or department director",
    "related": [
     "nursing.bedside_rn",
-    "nursing.ems"
+    "firstresp.ems_field"
    ],
    "education": {
     "typical": "At least an associate's degree from an accredited respiratory therapy program; licensure required in every state except Alaska.",
@@ -2178,203 +2208,990 @@
    "researched_at": "2026-12-06"
   },
   {
-   "id": "nursing.ems",
-   "name": "Emergency medical services (EMT and paramedic)",
+   "id": "nursing.diagnostic_imaging",
+   "name": "Radiologic and imaging technology (X-ray, CT, MRI)",
    "parent_field": "nursing",
-   "subcategory": "Prehospital emergency care on ambulances and with fire departments",
+   "function": "health.imaging",
+   "industry_ids": [
+    "healthcare"
+   ],
+   "subcategory": "Hospital and outpatient imaging: radiography, CT, MRI, mammography",
    "status": "established",
-   "summary": "You respond to 911 calls in an ambulance, figure out what's wrong on scene, keep the patient alive and get them to the hospital.",
+   "summary": "You take the X-rays, CT scans and MRIs doctors use to find broken bones, bleeding and tumors: you position the patient, run the scanner and make sure the picture is clear enough to read.",
    "titles": {
     "entry": [
-     "Emergency Medical Technician (EMT-Basic)",
-     "EMT",
-     "Emergency Room Technician (ER Tech)"
+     "Radiologic Technologist (RT(R))",
+     "Radiographer",
+     "X-ray Technologist"
     ],
     "common": [
-     "EMT",
-     "Paramedic",
-     "Firefighter/Paramedic"
+     "Radiologic Technologist",
+     "CT Technologist",
+     "MRI Technologist"
     ],
     "alternative": [
-     "Advanced EMT (AEMT)",
-     "Flight Paramedic",
-     "Critical Care Paramedic",
-     "Campus EMS volunteer"
+     "Rad Tech",
+     "X-ray Tech",
+     "Mammography Technologist",
+     "Interventional Radiology Technologist",
+     "Imaging Technologist"
     ]
    },
    "industries": [
-    "Private ambulance companies",
-    "Fire departments",
-    "Hospital-based EMS",
-    "County and city EMS agencies",
-    "Air medical services"
+    "Hospitals",
+    "Outpatient imaging centers",
+    "Orthopedic and physician practices",
+    "Urgent care"
    ],
    "employers": [
-    "Global Medical Response (AMR)",
-    "FDNY EMS",
-    "County and city fire departments",
-    "Hospital-based ambulance services",
-    "Event medical services"
+    "Hospital radiology departments",
+    "Outpatient imaging centers",
+    "Orthopedic and urgent care clinics",
+    "Mobile X-ray companies serving nursing homes"
    ],
    "seniority": [
     {
      "level": "entry",
-     "title": "EMT",
+     "title": "Radiologic Technologist",
      "years": "0-2"
     },
     {
      "level": "mid",
-     "title": "Paramedic",
-     "years": "2-6"
+     "title": "CT or MRI Technologist",
+     "years": "2-5"
     },
     {
      "level": "senior",
-     "title": "Field Training Officer / EMS Supervisor / Flight Paramedic",
-     "years": "6+"
+     "title": "Lead Technologist / Modality Supervisor",
+     "years": "5+"
     },
     {
      "level": "executive",
-     "title": "EMS Chief / Operations Manager",
+     "title": "Imaging Manager / Director of Radiology",
      "years": "10+"
     }
    ],
-   "progression": "EMT course (one semester) and NREMT exam -> EMT on an ambulance or campus EMS -> paramedic program (1-2 years) -> paramedic -> critical care/flight, field training officer, or fire department; many use it as a stepping stone to nursing, PA or medical school",
+   "progression": "Associate's (or bachelor's) in radiography from an accredited program -> ARRT radiography exam and state license where required -> staff X-ray tech -> cross-train and earn a postprimary credential in CT, MRI, mammography or interventional -> lead tech -> imaging manager; some move into PACS administration or radiologist assistant roles",
    "related": [
-    "nursing.bedside_rn",
+    "nursing.sonography",
     "nursing.respiratory_therapy",
-    "nursing.patient_care_tech",
-    "health.emergency_preparedness"
+    "labsci.clinical_lab",
+    "nursing.surgical_tech"
    ],
    "education": {
-    "typical": "EMTs need a postsecondary certificate program and certification (often NREMT); paramedics need a longer program, sometimes an associate's degree.",
+    "typical": "Associate's degree from an accredited (JRCERT) radiography program is the usual route, followed by the ARRT exam; many states license radiologic technologists. CT and MRI are usually added after working in X-ray.",
     "certifications": [
-     "NREMT EMT or Paramedic certification",
-     "State EMS license",
-     "CPR/BLS, ACLS, PALS for paramedics",
-     "Driver training (EVOC)"
+     "ARRT Radiography (R)",
+     "ARRT postprimary credentials: CT, MRI, mammography, vascular-interventional",
+     "State license where required",
+     "Basic Life Support (CPR)"
     ],
     "pathways": [
-     "EMT class during college",
-     "Volunteer campus or community EMS squad",
-     "ER tech job"
+     "Community college radiography program with hospital clinical rotations",
+     "Hospital-based certificate program",
+     "Bachelor's in radiologic sciences",
+     "Primary MRI program for those who start in MRI"
     ]
    },
    "new_grad_access": "high",
    "work": {
-    "description": "EMTs and paramedics work in pairs on an ambulance, responding to 911 calls: chest pain, car crashes, overdoses, falls, seizures, births. On scene they assess the patient fast, control bleeding, give oxygen, do CPR or use a defibrillator, and (paramedics) start IVs, read cardiac monitors, give medications and manage airways. Then they decide which hospital to go to, keep treating in the back of the ambulance and hand off to the ER team. Between calls they restock, check equipment and write patient care reports.",
+    "description": "Radiologic technologists produce the medical images a radiologist reads. For an X-ray they line up the body part, the tube and the detector, shield what doesn't need radiation, set the exposure and take the picture, often with a portable machine at an ICU bedside or in the operating room. CT technologists start IVs, inject contrast, choose the scan protocol and check that the slices cover the right anatomy without motion; MRI technologists screen every patient for pacemakers and metal before they enter the magnet room, then run sequences that can take 20-60 minutes. Before the patient leaves, the tech confirms the images are diagnostic and sends them to PACS; the radiologist, not the tech, makes the diagnosis.",
     "responsibilities": [
-     "Respond to 911 calls and assess patients on scene",
-     "Provide emergency treatment following protocols",
-     "Safely move and transport patients",
-     "Choose the right hospital (trauma, stroke, cardiac center)",
-     "Hand off to ER staff and write the patient care report",
-     "Check and restock the ambulance and equipment"
+     "Position patients and equipment to image exactly the body part that was ordered",
+     "Choose exposure settings or scan protocols and keep radiation dose as low as reasonably achievable",
+     "Screen patients for MRI safety (implants, metal) and for contrast allergies and kidney problems",
+     "Start IVs and give contrast for CT and MRI exams when ordered",
+     "Check image quality and repeat or add views before sending the study to the radiologist",
+     "Perform portable X-rays in the ICU, ER and operating room"
     ],
     "day_to_day": [
-     "Check the ambulance's oxygen, monitor batteries and drug box at shift start",
-     "Respond to a car crash, put on a cervical collar and splint a broken leg",
-     "Run a 12-lead EKG in a living room, spot a heart attack and alert the cath lab",
-     "Give naloxone to an overdose patient and manage their breathing",
-     "Write the electronic patient care report after each call"
+     "Shoot a three-view ankle series on a soccer player, then a chest X-ray on a 90-year-old who can't stand",
+     "Roll the portable X-ray machine to the ICU to check where a new breathing tube ended up",
+     "Start an IV and run a head CT on a stroke alert minutes after the patient arrives",
+     "Walk an MRI patient through the metal-screening form and catch a pacemaker before they enter the magnet room",
+     "Retake a blurry image because the patient moved, then push the study to PACS for the radiologist"
     ],
     "weekly": [
-     "12- or 24-hour shifts, often 24 on/48 off in fire-based systems",
-     "Continuing education and protocol updates",
-     "Call reviews with a supervisor or medical director"
+     "Rotate between general X-ray, ER, portables and the OR",
+     "Cover a call shift or weekend for trauma imaging",
+     "Daily quality-control checks on the equipment and dose documentation"
     ],
     "projects": [
-     "Paramedic school while working as an EMT",
-     "Community CPR classes",
-     "Quality reviews of cardiac arrest calls"
+     "Lowering CT dose protocols with the physicist and radiologists",
+     "Shortening MRI scan times and cutting no-shows",
+     "Training on a new scanner or AI image-reconstruction software"
     ],
     "problems_solved": [
-     "What is wrong with this patient and how sick are they?",
-     "What must happen right now, and what can wait for the hospital?",
-     "Which hospital, and how fast?"
+     "How do I get a clear hip image on a patient in severe pain who can't move?",
+     "Is this patient safe to go into the MRI?",
+     "Does this image show what the radiologist needs, or do I need another view?"
     ],
     "stakeholders": [
-     "Patients and bystanders",
-     "EMS partner",
-     "Dispatchers",
-     "Firefighters and police",
-     "ER nurses and physicians",
-     "EMS medical director"
+     "Radiologists",
+     "ER and ICU nurses and physicians",
+     "Surgeons (in the OR)",
+     "Patients and families",
+     "Radiology schedulers and transport"
     ],
-    "collaboration": "Tight two-person crew; on big calls, works with fire, police and other units, then hands off to the ER.",
-    "environment": "Ambulance, streets, homes and highways in all weather; physical and unpredictable; shift-based including nights.",
+    "collaboration": "Works one patient at a time, often alone in the exam room, but takes orders from physicians, hands images to radiologists and coordinates with nurses and transport; in trauma and the OR works inside a larger team.",
+    "environment": "On-site in hospital imaging departments or outpatient centers; on your feet most of the shift, wearing lead aprons for portables and fluoroscopy; hospitals run 24/7 shifts, outpatient centers mostly daytime and evening hours.",
     "tools": [
-     "Cardiac monitor/defibrillator (e.g., LIFEPAK, ZOLL)",
-     "Stretchers and stair chairs",
-     "Bag-valve masks and airway kits",
-     "IV and medication kits (paramedics)",
-     "Electronic patient care reporting software",
-     "Radio and GPS"
+     "Digital X-ray rooms and portable X-ray units",
+     "CT scanners (e.g., GE, Siemens, Philips, Canon)",
+     "MRI scanners",
+     "Fluoroscopy C-arms",
+     "Power contrast injectors",
+     "PACS and RIS (e.g., Epic Radiant)",
+     "Dosimetry badges and lead aprons"
     ],
     "kpis": [
-     "Response time",
-     "Cardiac arrest survival (return of spontaneous circulation)",
-     "Protocol compliance on chart reviews",
-     "Scene and transport times for stroke, STEMI and trauma"
+     "Image repeat/reject rate",
+     "Turnaround time (e.g., stroke door-to-CT)",
+     "Exams completed per shift",
+     "Radiation dose within reference levels",
+     "MRI safety incidents"
     ],
-    "strategic_vs_exec": "Almost all execution and fast judgment under protocols.",
-    "entry_vs_senior": "EMTs handle basic life support and lifting; paramedics make advanced treatment decisions and lead the call; seniors train others, supervise or fly critical care."
+    "strategic_vs_exec": "Almost all execution: physicians order and read the exam; the tech's judgment is in positioning, protocol choice and image quality.",
+    "entry_vs_senior": "New techs shoot general X-ray and portables and often work nights; with experience they cross-train into CT or MRI, precept students and become lead techs who handle schedules and quality control."
    },
    "skills": [
     {
-     "id": "emergency_response",
+     "id": "radiographic_imaging",
      "importance": 3,
      "essential": true,
-     "level": "entry",
+     "level": "advanced",
      "trainable": true,
-     "usage": "Scene safety, triage, CPR and trauma care on every call"
+     "usage": "Positioning patients and setting exposure or scan protocols for X-ray, CT and MRI"
     },
     {
-     "id": "composure_under_pressure",
+     "id": "safety_procedures",
      "importance": 3,
      "essential": true,
      "level": "entry",
      "trainable": true,
-     "usage": "Staying calm and methodical in chaotic, dangerous scenes"
+     "usage": "Radiation protection for patients and staff and MRI magnet-room screening"
+    },
+    {
+     "id": "attention_to_detail",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Right patient, right side, right body part, every time"
+    },
+    {
+     "id": "science_domain",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Anatomy and imaging physics"
     },
     {
      "id": "clinical_care",
-     "importance": 3,
+     "importance": 2,
      "essential": true,
      "level": "entry",
      "trainable": true,
-     "usage": "Rapid patient assessment and treatment outside the hospital"
+     "usage": "Moving injured patients safely, starting IVs and watching for contrast reactions"
     },
     {
      "id": "physical_stamina",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "On your feet all shift, lifting and turning patients, wearing lead"
+    },
+    {
+     "id": "composure_under_pressure",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Fast, accurate scans during trauma and stroke alerts"
+    },
+    {
+     "id": "patient_education",
+     "importance": 1,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Explaining the exam and coaching breath-holds"
+    },
+    {
+     "id": "clinical_documentation",
+     "importance": 1,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Recording exam details, contrast and dose"
+    },
+    {
+     "id": "teamwork",
+     "importance": 1,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Coordinating with ER, ICU and OR teams"
+    }
+   ],
+   "differentiating_skills": [
+    "radiographic_imaging",
+    "safety_procedures"
+   ],
+   "motivations": {
+    "primary": [
+     "mastery",
+     "tangible",
+     "security"
+    ],
+    "secondary": [
+     "helping"
+    ],
+    "why_rewarding": "You master expensive, powerful machines and every exam ends with a concrete result: an image that answers the doctor's question.",
+    "drawn_to": "Students who like anatomy, technology and quick patient interactions, and want a hospital career with a 2-year degree and clear upgrades (CT, MRI).",
+    "not_for": "People who want long relationships with patients, to make the diagnosis themselves, or a desk job."
+   },
+   "dims": {
+    "collab": 1,
+    "structure": -2,
+    "mode": 1,
+    "level": 2,
+    "pace": 1,
+    "variability": 0,
+    "audience": 1,
+    "autonomy": -1,
+    "breadth": -1,
+    "horizon": 2,
+    "stability": -2,
+    "competition": -2,
+    "schedule": -1,
+    "location": -2,
+    "physical": 1
+   },
+   "experience": {
+    "stressors": [
+     "Trauma and stroke alerts with seconds that matter",
+     "Patients in pain who can't hold still",
+     "Heavy lifting and positioning"
+    ],
+    "frustrations": [
+     "Repetitive exams at high volume",
+     "Little say in what gets ordered",
+     "Night and weekend rotations in hospitals"
+    ],
+    "burnout_risk": "medium",
+    "hours": "About 40 a week in 8-, 10- or 12-hour shifts; hospitals need nights, weekends and call, outpatient centers keep mostly daytime hours",
+    "work_life": "Shift work you leave at work; outpatient jobs offer regular schedules.",
+    "loves": [
+     "Hands-on technology",
+     "Fast entry with an associate's degree",
+     "Clear ladder into CT and MRI"
+    ],
+    "dislikes": [
+     "Lifting and standing",
+     "Being told 'just one more portable' at the end of a shift"
+    ]
+   },
+   "pay": {
+    "region": "US",
+    "currency": "USD",
+    "entry": {
+     "low": 55980,
+     "high": null
+    },
+    "mid": {
+     "low": null,
+     "high": null
+    },
+    "senior": {
+     "low": null,
+     "high": 118660
+    },
+    "median": 81390,
+    "median_basis": "BLS OOH, May 2025 OEWS, radiologic and MRI technologists combined (SOC 29-2034 and 29-2035); radiologic technologists alone $80,110, MRI technologists $95,480",
+    "confidence": "sourced",
+    "source_ids": [
+     "x1",
+     "x2"
+    ],
+    "structure": "Hourly with night/weekend differentials, call pay and overtime; travel imaging contracts pay more",
+    "variability": "low",
+    "factors": [
+     "Modality (MRI and CT pay more than general X-ray)",
+     "State and metro area",
+     "Night and call shifts",
+     "Travel contracts"
+    ],
+    "geography": "Varies by state and metro; national percentiles below are for radiologic technologists (SOC 29-2034).",
+    "notes": "Entry low and senior high are the May 2025 10th ($55,980) and 90th ($118,660) percentiles for SOC 29-2034 from O*NET's BLS wage table. MRI technologists' $95,480 median shows the pay step up after adding a modality. No mid-career range found."
+   },
+   "outlook": {
+    "demand": "growing",
+    "projection": {
+     "pct": 5,
+     "period": "2025-2035",
+     "basis": "BLS OOH, radiologic and MRI technologists (SOC 29-2034, 29-2035); about 15,300 openings per year",
+     "source_id": "x1"
+    },
+    "trends": [
+     "Aging population needs more imaging for falls, cancer and heart disease",
+     "More imaging done in outpatient centers"
+    ],
+    "emerging": [
+     "AI image reconstruction and dose reduction",
+     "Photon-counting CT"
+    ],
+    "ai_exposure": "low",
+    "ai_notes": "AI already speeds up MRI and CT reconstruction, lowers dose and helps radiologists triage reads; positioning a hurt patient, giving contrast and keeping them safe stay hands-on tech work.",
+    "stability": "Strong; hospitals and outpatient centers need imaging around the clock.",
+    "advancement": "CT, MRI, mammography or interventional credentials; lead tech, educator, PACS administrator, imaging manager.",
+    "future_specializations": [
+     "CT",
+     "MRI",
+     "Mammography",
+     "Interventional radiology",
+     "Radiologist assistant"
+    ]
+   },
+   "confidence": 0.75,
+   "missing": [
+    "pay.entry.high",
+    "pay.mid",
+    "pay.senior.low"
+   ],
+   "claims": [
+    {
+     "text": "May 2025 median annual wage: $81,390 for radiologic and MRI technologists combined and $95,480 for MRI technologists",
+     "source_id": "x1",
+     "kind": "verified"
+    },
+    {
+     "text": "Radiologic technologists and technicians (SOC 29-2034): May 2025 median $80,110, 10th percentile $55,980, 90th percentile $118,660",
+     "source_id": "x2",
+     "kind": "verified"
+    },
+    {
+     "text": "Employment of radiologic and MRI technologists is projected to grow 5% from 2025 to 2035, with about 15,300 openings a year",
+     "source_id": "x1",
+     "kind": "verified"
+    },
+    {
+     "text": "ARRT CT certification requires documented clinical CT procedures verified by an ARRT-certified technologist or interpreting physician",
+     "source_id": "x3",
+     "kind": "verified"
+    },
+    {
+     "text": "Radiography training is typically a JRCERT-accredited associate degree of about two years leading to ARRT certification",
+     "source_id": "x5",
+     "kind": "common_pattern"
+    },
+    {
+     "text": "X-ray and CT use ionizing radiation; MRI uses magnetic fields instead",
+     "source_id": "x5",
+     "kind": "common_pattern"
+    },
+    {
+     "text": "Techs usually start in general radiography and add CT or MRI after a few years",
+     "kind": "common_pattern"
+    },
+    {
+     "text": "Dims (executional, structured, in person, on your feet) inferred from the exam workflow: physician orders, tech acquires, radiologist reads",
+     "kind": "inference"
+    }
+   ],
+   "researched_at": "2026-12-06"
+  },
+  {
+   "id": "nursing.sonography",
+   "name": "Diagnostic medical sonography (ultrasound)",
+   "parent_field": "nursing",
+   "function": "health.imaging",
+   "industry_ids": [
+    "healthcare"
+   ],
+   "subcategory": "Ultrasound imaging: abdominal, OB/GYN, vascular and cardiac (echo)",
+   "status": "established",
+   "summary": "You use an ultrasound probe to look inside the body in real time, finding gallstones, blood clots, a baby's heartbeat or a leaky heart valve, and you take the measurements the doctor uses to diagnose.",
+   "titles": {
+    "entry": [
+     "Diagnostic Medical Sonographer",
+     "Ultrasound Technologist",
+     "Sonographer I"
+    ],
+    "common": [
+     "Sonographer",
+     "Ultrasound Tech",
+     "Cardiac Sonographer (Echocardiographer)",
+     "Vascular Sonographer"
+    ],
+    "alternative": [
+     "Registered Diagnostic Medical Sonographer (RDMS)",
+     "Registered Diagnostic Cardiac Sonographer (RDCS)",
+     "Registered Vascular Technologist (RVT)",
+     "OB/GYN Sonographer",
+     "Echo Tech"
+    ]
+   },
+   "industries": [
+    "Hospitals",
+    "Outpatient imaging centers",
+    "OB/GYN and maternal-fetal medicine practices",
+    "Cardiology and vascular practices"
+   ],
+   "employers": [
+    "Hospital ultrasound and echo labs",
+    "Outpatient imaging centers",
+    "Maternal-fetal medicine practices",
+    "Cardiology groups",
+    "Mobile ultrasound services"
+   ],
+   "seniority": [
+    {
+     "level": "entry",
+     "title": "Sonographer",
+     "years": "0-2"
+    },
+    {
+     "level": "mid",
+     "title": "Multi-credentialed Sonographer (e.g., RDMS + RVT)",
+     "years": "2-6"
+    },
+    {
+     "level": "senior",
+     "title": "Lead Sonographer / Clinical Instructor",
+     "years": "6+"
+    },
+    {
+     "level": "executive",
+     "title": "Ultrasound or Imaging Manager",
+     "years": "10+"
+    }
+   ],
+   "progression": "Associate's or bachelor's in sonography (or a certificate after another allied health degree) -> ARDMS physics exam plus a specialty exam -> staff sonographer -> add specialties (OB, vascular, echo, breast, musculoskeletal) -> lead sonographer, educator, lab manager or clinical applications specialist for an ultrasound manufacturer",
+   "related": [
+    "nursing.diagnostic_imaging",
+    "labsci.clinical_lab",
+    "nursing.respiratory_therapy"
+   ],
+   "education": {
+    "typical": "At least an associate's degree or postsecondary certificate from an accredited (usually CAAHEP) sonography program; most employers expect registry certification and a few states require a license.",
+    "certifications": [
+     "ARDMS: SPI physics exam plus a specialty (RDMS, RDCS, RVT)",
+     "CCI cardiac and vascular credentials as an alternative for echo",
+     "ARRT Sonography (S)",
+     "Basic Life Support (CPR)"
+    ],
+    "pathways": [
+     "Community college or hospital sonography program with long clinical rotations",
+     "Bachelor's in diagnostic medical sonography",
+     "Certificate program after a radiography or other allied health degree"
+    ]
+   },
+   "new_grad_access": "high",
+   "work": {
+    "description": "Sonographers make the ultrasound images used to diagnose problems in the abdomen, pregnancy, blood vessels and the heart. Unlike an X-ray, the image exists only while you hold the transducer in the right spot: you press and angle it on the skin, find the organ, adjust depth, gain and Doppler, and decide what to capture and measure. When you see something abnormal (a clot in a leg vein, an ectopic pregnancy, an enlarged spleen) you image it fully and write preliminary findings for the radiologist or cardiologist, who gives the diagnosis. Each exam is 20-60 minutes one-on-one with an awake patient in a dim room, and hospital sonographers also scan at the bedside in the ER and ICU.",
+    "responsibilities": [
+     "Perform ultrasound exams to protocol and extend them when something looks abnormal",
+     "Take standard measurements (fetal growth, blood-flow velocities, heart chamber size and function)",
+     "Write preliminary findings for the interpreting physician and call critical results",
+     "Explain the exam and keep patients comfortable during long scans",
+     "Scan portably at the bedside in the ER and ICU",
+     "Keep machines and transducers clean, disinfected and working"
+    ],
+    "day_to_day": [
+     "Scan the upper right belly of a patient with pain and find gallstones and a thickened gallbladder wall",
+     "Measure a 20-week baby's head, belly and thigh bone and check each organ on the anatomy scan",
+     "Use color Doppler to look for a blood clot behind the knee of a patient who just had surgery",
+     "Record a heart's valves and pumping function for 40 minutes for the cardiologist",
+     "Fill in the preliminary findings sheet and phone the radiologist about a critical result"
+    ],
+    "weekly": [
+     "A full schedule of roughly a dozen or more one-on-one exams a day",
+     "Call shifts for after-hours ER and OB scans in hospitals",
+     "Image peer review and case discussions"
+    ],
+    "projects": [
+     "Setting up protocols for a new vascular lab",
+     "Preparing the lab for accreditation",
+     "Precepting sonography students"
+    ],
+    "problems_solved": [
+     "Is there a clot, and how far does it extend?",
+     "Is this pregnancy growing normally and in the right place?",
+     "How well is this heart pumping?"
+    ],
+    "stakeholders": [
+     "Radiologists",
+     "Cardiologists",
+     "OB/GYNs and maternal-fetal medicine physicians",
+     "Patients and families",
+     "ER and ICU teams"
+    ],
+    "collaboration": "Mostly one sonographer with one patient; findings go to the interpreting physician, who may come in to look at a live scan.",
+    "environment": "On-site in a dim exam room or at the bedside; arm extended and pressing for long stretches; outpatient clinics run daytime hours, hospitals add evenings, weekends and call.",
+    "tools": [
+     "Ultrasound machines and transducers (e.g., GE, Philips, Siemens, Canon)",
+     "Color and spectral Doppler",
+     "3D/4D OB imaging",
+     "Echocardiography packages",
+     "PACS and reporting worksheets",
+     "EHR"
+    ],
+    "kpis": [
+     "Exams per day",
+     "Protocol completeness and image quality on peer review",
+     "Agreement between preliminary findings and final reads",
+     "Lab accreditation standards"
+    ],
+    "strategic_vs_exec": "Execution with real-time judgment: you decide what to image and when the exam is complete; the diagnosis belongs to the physician.",
+    "entry_vs_senior": "New sonographers do general abdomen/OB or adult echo with a lead reviewing their work; experienced sonographers hold several credentials, take the hardest cases (fetal echo, transplant, stress echo), train students and run the lab."
+   },
+   "skills": [
+    {
+     "id": "ultrasound_scanning",
+     "importance": 3,
+     "essential": true,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Finding and imaging anatomy in real time and taking standard measurements"
+    },
+    {
+     "id": "science_domain",
      "importance": 3,
      "essential": true,
      "level": "entry",
      "trainable": true,
-     "usage": "Carrying patients down stairs and working 24-hour shifts"
+     "usage": "Cross-sectional anatomy, pathology and ultrasound physics"
     },
     {
-     "id": "teamwork",
+     "id": "manual_dexterity",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Tiny probe angles that make or break the image"
+    },
+    {
+     "id": "critical_thinking",
      "importance": 2,
      "essential": true,
      "level": "entry",
      "trainable": true,
-     "usage": "Working as a two-person crew and with fire and police"
+     "usage": "Recognizing what is abnormal and deciding the exam isn't done until it is fully documented"
     },
     {
-     "id": "de_escalation",
+     "id": "attention_to_detail",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Accurate measurements and labeled images"
+    },
+    {
+     "id": "empathy",
      "importance": 2,
      "essential": false,
      "level": "entry",
      "trainable": true,
-     "usage": "Calming intoxicated, scared or angry people on scene"
+     "usage": "Keeping a neutral, kind presence during pregnancy scans and bad news you can't share"
     },
     {
-     "id": "medication_administration",
+     "id": "clinical_documentation",
      "importance": 2,
      "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Preliminary findings worksheets"
+    },
+    {
+     "id": "physical_stamina",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Long scans with the arm extended"
+    },
+    {
+     "id": "patient_education",
+     "importance": 1,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Explaining prep and what will happen during the exam"
+    }
+   ],
+   "differentiating_skills": [
+    "ultrasound_scanning",
+    "manual_dexterity",
+    "critical_thinking"
+   ],
+   "motivations": {
+    "primary": [
+     "problem_solving",
+     "mastery",
+     "helping"
+    ],
+    "secondary": [
+     "curiosity",
+     "security"
+    ],
+    "why_rewarding": "Each scan is a live search where your hand and eye find the answer, and your images often decide what happens next for the patient.",
+    "drawn_to": "Students who like anatomy and puzzles, want long one-on-one time with patients and prefer no radiation, with a 2-year route into a well-paid hospital job.",
+    "not_for": "People who dislike repetitive arm work, can't keep a straight face when they see bad news, or want to make the final diagnosis."
+   },
+   "dims": {
+    "collab": 0,
+    "structure": -1,
+    "mode": 1,
+    "level": 1,
+    "pace": 0,
+    "variability": 0,
+    "audience": 2,
+    "autonomy": 0,
+    "breadth": -2,
+    "horizon": 2,
+    "stability": -2,
+    "competition": -2,
+    "schedule": -1,
+    "location": -2,
+    "physical": 1
+   },
+   "experience": {
+    "stressors": [
+     "Seeing bad news (a lost pregnancy, a tumor) and not being the one who tells the patient",
+     "Shoulder, wrist and neck strain from repetitive scanning",
+     "Add-on ER exams in a full schedule"
+    ],
+    "frustrations": [
+     "Hard-to-scan patients",
+     "Call shifts in hospitals"
+    ],
+    "burnout_risk": "medium",
+    "hours": "About 40 a week; outpatient roles mostly weekdays, hospital roles add evenings, weekends and call",
+    "work_life": "Predictable outpatient schedules are common; hospital call can interrupt nights.",
+    "loves": [
+     "Detective work in real time",
+     "One-on-one time with patients",
+     "Happy pregnancy moments"
+    ],
+    "dislikes": [
+     "Repetitive-strain pain",
+     "Delivering sad news only indirectly"
+    ]
+   },
+   "pay": {
+    "region": "US",
+    "currency": "USD",
+    "entry": {
+     "low": 62758,
+     "high": null
+    },
+    "mid": {
+     "low": null,
+     "high": null
+    },
+    "senior": {
+     "low": null,
+     "high": 122583
+    },
+    "median": 89340,
+    "median_basis": "BLS OOH, May 2024 OEWS, SOC 29-2032 Diagnostic medical sonographers (exact SOC)",
+    "confidence": "sourced",
+    "source_ids": [
+     "x4",
+     "x7"
+    ],
+    "structure": "Hourly with call pay, shift differentials and overtime; travel contracts pay more",
+    "variability": "low",
+    "factors": [
+     "Specialty credentials (echo, vascular, fetal)",
+     "Hospital vs outpatient",
+     "Metro area",
+     "Call coverage"
+    ],
+    "geography": "Varies by state and metro; no regional detail sourced.",
+    "notes": "Median is BLS May 2024. Entry low ($62,758) and senior high ($122,583) are the low and high figures on College Board BigFuture, which does not state the year; treat them as approximate. No mid-career range found."
+   },
+   "outlook": {
+    "demand": "growing",
+    "projection": {
+     "pct": 13,
+     "period": "2024-2034",
+     "basis": "BLS OOH, SOC 29-2032 Diagnostic medical sonographers (about 90,000 jobs in 2024)",
+     "source_id": "x4"
+    },
+    "trends": [
+     "Ultrasound is preferred when doctors want to avoid radiation",
+     "Aging population with vascular and heart disease"
+    ],
+    "emerging": [
+     "Point-of-care ultrasound by physicians",
+     "AI-assisted measurements and probe guidance"
+    ],
+    "ai_exposure": "medium",
+    "ai_notes": "Machines increasingly auto-measure, and guidance software can help less-trained staff get basic views; the hard scans and recognizing what is abnormal still need a skilled sonographer.",
+    "stability": "Strong; fast-growing allied health job.",
+    "advancement": "Extra credentials (echo, vascular, fetal, breast), lead sonographer, educator, lab manager, manufacturer applications specialist.",
+    "future_specializations": [
+     "Fetal echocardiography",
+     "Musculoskeletal ultrasound",
+     "Vascular",
+     "Breast"
+    ]
+   },
+   "confidence": 0.7,
+   "missing": [
+    "pay.entry.high",
+    "pay.mid",
+    "pay.senior.low"
+   ],
+   "claims": [
+    {
+     "text": "Sonographer median pay was $89,340 in May 2024 ($42.95 an hour)",
+     "source_id": "x4",
+     "kind": "verified"
+    },
+    {
+     "text": "Sonographer employment is projected to grow 13% 2024-2034, much faster than average; about 90,000 jobs in 2024",
+     "source_id": "x4",
+     "kind": "verified"
+    },
+    {
+     "text": "Sonographers typically need at least an associate's degree or postsecondary certificate; some need a license or certification",
+     "source_id": "x4",
+     "kind": "verified"
+    },
+    {
+     "text": "Sonography does not use ionizing radiation; programs are usually CAAHEP-accredited and ARDMS certification needs the SPI physics exam plus a specialty exam, while radiographers certify through ARRT",
+     "source_id": "x5",
+     "kind": "common_pattern"
+    },
+    {
+     "text": "Sonography and radiography are separate credentialed tracks with different accrediting bodies and registries",
+     "source_id": "x6",
+     "kind": "common_pattern"
+    },
+    {
+     "text": "BigFuture lists a sonographer pay range of about $62,758 to $122,583",
+     "source_id": "x7",
+     "kind": "verified"
+    },
+    {
+     "text": "Work-related shoulder, wrist and neck strain is a widely reported occupational problem for sonographers",
+     "kind": "common_pattern"
+    },
+    {
+     "text": "Kept separate from radiologic technology because the training, registry and day-to-day skill (real-time hand scanning with preliminary findings, no radiation) differ",
+     "kind": "inference"
+    }
+   ],
+   "researched_at": "2026-12-06"
+  },
+  {
+   "id": "nursing.speech_language_pathology",
+   "name": "Speech-language pathology",
+   "parent_field": "nursing",
+   "function": "health.rehab",
+   "industry_ids": [
+    "healthcare",
+    "education"
+   ],
+   "subcategory": "Communication and swallowing disorders: schools, hospitals, rehab, skilled nursing, early intervention",
+   "status": "established",
+   "summary": "You help people who have trouble talking, understanding or swallowing, from a toddler who isn't talking yet to a stroke survivor relearning words or a patient who chokes on food.",
+   "titles": {
+    "entry": [
+     "Clinical Fellow Speech-Language Pathologist (CF-SLP)",
+     "Speech-Language Pathologist"
+    ],
+    "common": [
+     "Speech-Language Pathologist (SLP)",
+     "Speech Therapist",
+     "School-Based SLP",
+     "Medical SLP"
+    ],
+    "alternative": [
+     "SLP, CCC-SLP",
+     "Dysphagia (Swallowing) Specialist",
+     "Early Intervention Speech Therapist",
+     "Teletherapy SLP",
+     "AAC Specialist"
+    ]
+   },
+   "industries": [
+    "K-12 public schools",
+    "Hospitals",
+    "Skilled nursing and rehab facilities",
+    "Outpatient and private-practice clinics",
+    "Early intervention and home health"
+   ],
+   "employers": [
+    "Public school districts",
+    "Hospital rehab departments",
+    "Skilled nursing facilities",
+    "Pediatric outpatient clinics",
+    "Contract therapy and teletherapy companies"
+   ],
+   "seniority": [
+    {
+     "level": "entry",
+     "title": "Clinical Fellow (CF-SLP)",
+     "years": "0-1"
+    },
+    {
+     "level": "mid",
+     "title": "Speech-Language Pathologist (CCC-SLP)",
+     "years": "1-6"
+    },
+    {
+     "level": "senior",
+     "title": "Lead or Specialist SLP (dysphagia, AAC, voice)",
+     "years": "6+"
+    },
+    {
+     "level": "executive",
+     "title": "Rehab Director / Private Practice Owner",
+     "years": "10+"
+    }
+   ],
+   "progression": "Bachelor's in communication sciences and disorders (or prerequisites after another major) -> master's in speech-language pathology with supervised clinical practicum -> national Praxis exam -> clinical fellowship year -> ASHA CCC-SLP and state license -> specialize (medical/swallowing, AAC, fluency, voice, early intervention) -> lead SLP, rehab director, private practice or PhD/faculty",
+   "related": [
+    "nursing.occupational_therapy",
+    "nursing.physical_therapy",
+    "teaching.special_education",
+    "nursing.dietitian"
+   ],
+   "education": {
+    "typical": "Master's degree in speech-language pathology, a supervised clinical fellowship and a state license; ASHA's CCC-SLP certification is the standard credential.",
+    "certifications": [
+     "ASHA Certificate of Clinical Competence (CCC-SLP)",
+     "State license",
+     "State school (education) certification for school SLPs",
+     "Board certification in swallowing (BCS-S) later"
+    ],
+    "pathways": [
+     "CSD undergraduate major, then a master's",
+     "Post-bacc leveling courses after another major",
+     "Working as a speech-language pathology assistant (SLPA) first"
+    ]
+   },
+   "new_grad_access": "low",
+   "work": {
+    "description": "Speech-language pathologists evaluate and treat problems with speech sounds, language, stuttering, voice, thinking-and-communication skills and swallowing. In a school, an SLP tests students with standardized assessments, writes speech-language goals into their IEPs and runs short, often small-group sessions on things like saying /r/, building vocabulary or following directions. In a hospital or nursing facility, the SLP checks whether a patient can swallow safely after a stroke, runs or joins video X-ray swallow studies, recommends diet textures, and works on word-finding and memory. Progress is tracked over weeks and months against measurable goals, and paperwork (IEPs, Medicare notes) takes a big share of the week.",
+    "responsibilities": [
+     "Evaluate speech, language, fluency, voice, cognition and swallowing with standardized tests and observation",
+     "Write treatment plans with measurable goals (IEP goals in schools, plans of care in health care)",
+     "Deliver individual and small-group therapy sessions",
+     "Recommend safe food and liquid textures for patients with swallowing problems",
+     "Set up and teach augmentative and alternative communication (AAC) devices",
+     "Coach parents, teachers and caregivers to practice strategies between sessions"
+    ],
+    "day_to_day": [
+     "Run a 30-minute group with three second graders practicing the /r/ sound with a board game",
+     "Score a CELF-5 language test and draft eligibility results for an IEP meeting",
+     "Do a bedside swallow screen on a stroke patient and recommend thickened liquids",
+     "Program core words into a nonverbal child's AAC tablet and show the classroom aide how to model them",
+     "Write daily treatment notes that show measurable progress for Medicare"
+    ],
+    "weekly": [
+     "IEP meetings with teachers and parents (schools)",
+     "Building a schedule around class times or nursing care",
+     "Logging data on every goal"
+    ],
+    "projects": [
+     "Three-year re-evaluations",
+     "Starting a social-communication group",
+     "A swallowing screening protocol for a stroke unit"
+    ],
+    "problems_solved": [
+     "Is this a language disorder, or a dialect or second-language difference?",
+     "Is it safe for this patient to eat, and what texture?",
+     "How can a person who can't speak tell people what they need?"
+    ],
+    "stakeholders": [
+     "Students and patients",
+     "Parents and caregivers",
+     "Teachers and special education staff",
+     "Physicians, nurses, OTs and PTs",
+     "Radiologists (swallow studies)"
+    ],
+    "collaboration": "Therapy is one-on-one or in small groups; planning happens in IEP teams (schools) or with rehab therapists, nurses and physicians (health care).",
+    "environment": "On-site in schools, hospitals, nursing facilities or clinics; teletherapy is common in some school and outpatient roles; school SLPs follow the academic calendar.",
+    "tools": [
+     "Standardized tests (e.g., CELF-5, GFTA-3, PLS-5)",
+     "AAC devices and apps",
+     "Modified barium swallow studies (videofluoroscopy) and FEES",
+     "Therapy games and materials",
+     "IEP software",
+     "EHR and therapy documentation systems"
+    ],
+    "kpis": [
+     "Progress toward measurable goals",
+     "Caseload size and therapy minutes delivered",
+     "Productivity percentage (skilled nursing and rehab)",
+     "Diet upgrades and aspiration events"
+    ],
+    "strategic_vs_exec": "Plans and delivers: you diagnose the disorder, set the goals and do the therapy yourself.",
+    "entry_vs_senior": "Clinical fellows carry a full caseload under a supervising SLP; experienced SLPs take complex cases (AAC, voice, pediatric feeding, instrumental swallow studies), supervise fellows and assistants, or run practices."
+   },
+   "skills": [
+    {
+     "id": "speech_language_therapy",
+     "importance": 3,
+     "essential": true,
      "level": "advanced",
      "trainable": true,
-     "usage": "Paramedics give emergency drugs by IV, injection or nasal spray"
+     "usage": "Diagnosing and treating speech, language and swallowing disorders"
+    },
+    {
+     "id": "critical_thinking",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Telling a disorder apart from a difference and choosing what to treat first"
+    },
+    {
+     "id": "child_development",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Knowing typical speech and language milestones (pediatric settings)"
+    },
+    {
+     "id": "special_education_iep",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Writing speech-language goals and service minutes into IEPs (schools)"
+    },
+    {
+     "id": "teaching_explaining",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Turning therapy targets into games and drills clients can do"
+    },
+    {
+     "id": "empathy",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Keeping frustrated clients and families motivated over months"
+    },
+    {
+     "id": "patient_education",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Training parents and caregivers to practice strategies at home"
     },
     {
      "id": "clinical_documentation",
@@ -2382,76 +3199,81 @@
      "essential": true,
      "level": "entry",
      "trainable": true,
-     "usage": "Patient care report after every call"
+     "usage": "Session notes, progress reports and Medicare documentation"
     },
     {
-     "id": "adaptability",
+     "id": "organization",
      "importance": 2,
      "essential": false,
      "level": "entry",
      "trainable": true,
-     "usage": "Every call and location is different"
+     "usage": "Scheduling a caseload of dozens of clients around classes or care"
+    },
+    {
+     "id": "science_domain",
+     "importance": 1,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Anatomy of speech and swallowing and basic neuroscience"
     }
    ],
    "differentiating_skills": [
-    "emergency_response",
-    "de_escalation",
-    "adaptability"
+    "speech_language_therapy",
+    "special_education_iep"
    ],
    "motivations": {
     "primary": [
-     "adventure",
      "helping",
-     "variety"
+     "understanding_people",
+     "mastery"
     ],
     "secondary": [
-     "achievement",
-     "people"
+     "autonomy",
+     "security"
     ],
-    "why_rewarding": "You show up when someone is having the worst day of their life and make an immediate difference.",
-    "drawn_to": "People who like action, unpredictability and working outside a building, and students who want fast, real patient experience.",
-    "not_for": "People who want high pay, regular sleep, or a calm predictable workplace."
+    "why_rewarding": "You give people back something basic, a voice, a word, a safe meal, and you see it happen session by session.",
+    "drawn_to": "Students who love language, kids or neuroscience and want a clinical career with choices: schools with summers off, hospitals, or their own practice.",
+    "not_for": "People who want quick results, dislike paperwork, or don't want two more years of graduate school."
    },
    "dims": {
     "collab": 1,
     "structure": 0,
     "mode": 0,
-    "level": 2,
-    "pace": 2,
-    "variability": 2,
+    "level": 0,
+    "pace": 0,
+    "variability": 1,
     "audience": 2,
     "autonomy": 1,
     "breadth": 0,
-    "horizon": 2,
+    "horizon": -1,
     "stability": -1,
-    "competition": -1,
-    "schedule": -2,
-    "location": -2,
-    "physical": 2
+    "competition": -2,
+    "schedule": 0,
+    "location": -1,
+    "physical": -1
    },
    "experience": {
     "stressors": [
-     "Traumatic scenes and deaths",
-     "Physical danger and injury risk",
-     "Long shifts with little sleep"
+     "Large school caseloads and IEP paperwork",
+     "Productivity quotas in skilled nursing",
+     "Clients who stop making progress"
     ],
     "frustrations": [
-     "Low pay especially for EMTs",
-     "Many non-emergency calls",
-     "Long hospital wait times to hand off"
+     "Documentation and billing rules",
+     "Being pulled into many meetings"
     ],
-    "burnout_risk": "high",
-    "hours": "12- or 24-hour shifts; 48-56+ hours a week in some systems; overtime common",
-    "work_life": "Shifts can leave several days off, but sleep disruption is common.",
+    "burnout_risk": "medium",
+    "hours": "Schools: about 40 hours on the school calendar plus paperwork; health care: about 40 a week, some weekends in hospitals",
+    "work_life": "School roles have summers off; home health, per-visit and teletherapy roles can be flexible or part-time.",
     "loves": [
-     "Adrenaline and variety",
-     "Real independence on scene",
-     "Strong crew camaraderie"
+     "A child's first words or a patient eating again",
+     "Long-term relationships with clients",
+     "Many settings to choose from"
     ],
     "dislikes": [
-     "Pay",
-     "Sleep loss",
-     "Emotional toll"
+     "Paperwork",
+     "Caseload size"
     ]
    },
    "pay": {
@@ -2469,47 +3291,54 @@
      "low": null,
      "high": null
     },
-    "median": 46350,
-    "median_basis": "BLS OOH, May 2024 OEWS, EMTs and paramedics combined (SOC 29-2042 and 29-2043); EMT median $41,340, paramedic median $58,410",
+    "median": 97870,
+    "median_basis": "BLS OOH, May 2025 OEWS, SOC 29-1127 Speech-language pathologists (exact SOC)",
     "confidence": "sourced",
     "source_ids": [
-     "s10"
+     "x8",
+     "x9",
+     "x10",
+     "x11"
     ],
-    "structure": "Hourly with overtime; fire department paramedics on municipal pay scales",
-    "variability": "medium",
+    "structure": "Salary in schools (academic year, extra pay for summer services); hourly, per-visit or salary in health care",
+    "variability": "low",
     "factors": [
-     "EMT vs. paramedic level",
-     "Private ambulance vs. fire department",
-     "Overtime",
-     "Metro area"
+     "Setting (skilled nursing and home health pay more than schools)",
+     "Academic-year vs 12-month contract",
+     "State and metro area",
+     "Per-visit and PRN work"
     ],
-    "geography": "Fire-based and big-city systems generally pay more than private and rural services.",
-    "notes": "Only medians found: EMT $41,340 (the typical entry level) and paramedic $58,410 (the typical mid level), May 2024. No percentile ranges."
+    "geography": "Varies by state; ASHA publishes state school-SLP medians.",
+    "notes": "Setting medians from ASHA: full-time health care SLPs $90,000 (2025 health care survey); school SLPs on 9-10 month contracts $79,000 (2026 schools survey); ASHA's careers page cites $95,410 for 2024. ASHA reports skilled nursing SLPs have had higher medians than other health care settings. No entry/mid/senior ranges found."
    },
    "outlook": {
     "demand": "growing",
     "projection": {
-     "pct": 5,
-     "period": "2024-2034",
-     "basis": "BLS OOH, EMTs and paramedics (about 19,000 openings per year)",
-     "source_id": "s10"
+     "pct": 17,
+     "period": "2025-2035",
+     "basis": "BLS OOH, SOC 29-1127 Speech-language pathologists (+32,100 jobs; about 12,500 openings per year)",
+     "source_id": "x8"
     },
     "trends": [
-     "Community paramedicine (home visits to prevent ER trips)",
-     "High turnover creates many openings"
+     "Aging population with strokes, dementia and swallowing problems",
+     "Earlier identification of children with speech and language delays"
     ],
     "emerging": [
-     "Community paramedicine / mobile integrated health"
+     "Teletherapy",
+     "AI-assisted speech practice apps"
     ],
     "ai_exposure": "low",
-    "ai_notes": "Dispatch and reporting software may add AI triage and auto-filled reports; field care is not automatable.",
-    "stability": "Many openings; pay is the main limitation.",
-    "advancement": "Paramedic, critical care/flight, supervisor, fire service, or a bridge into nursing or PA school.",
+    "ai_notes": "AI can draft notes and power at-home practice apps; diagnosing disorders, judging swallow safety and motivating clients stay human.",
+    "stability": "Very strong; much-faster-than-average growth.",
+    "advancement": "Specialist (swallowing, AAC, voice), clinical supervisor, rehab director, private practice, faculty.",
     "future_specializations": [
-     "Community paramedicine"
+     "Pediatric feeding",
+     "AAC",
+     "Voice and gender-affirming voice",
+     "Cognitive-communication after brain injury"
     ]
    },
-   "confidence": 0.65,
+   "confidence": 0.75,
    "missing": [
     "pay.entry",
     "pay.mid",
@@ -2517,17 +3346,796 @@
    ],
    "claims": [
     {
-     "text": "May 2024 median pay: EMTs $41,340, paramedics $58,410, combined $46,350",
-     "source_id": "s10",
+     "text": "SLP median pay was $97,870 in May 2025 ($47.05 an hour)",
+     "source_id": "x8",
      "kind": "verified"
     },
     {
-     "text": "EMT and paramedic employment projected to grow 5% from 2024 to 2034, about 19,000 openings per year",
-     "source_id": "s10",
+     "text": "SLP employment projected to grow 17% 2025-2035 (+32,100 jobs), about 12,500 openings a year; about 187,400 jobs in 2024",
+     "source_id": "x8",
      "kind": "verified"
     },
     {
-     "text": "Many students work as EMTs to gain patient-care experience before nursing, PA or medical school",
+     "text": "Full-time SLPs in health care settings reported a median annual salary of $90,000 in 2025, up from $87,000 in 2023; skilled nursing SLPs typically reported higher medians than other health care settings",
+     "source_id": "x9",
+     "kind": "verified"
+    },
+    {
+     "text": "School-based SLPs working 9-10 months had a median full-time salary of $79,000",
+     "source_id": "x10",
+     "kind": "verified"
+    },
+    {
+     "text": "ASHA's careers page cites a $95,410 SLP median for 2024",
+     "source_id": "x11",
+     "kind": "verified"
+    },
+    {
+     "text": "Practice requires a master's degree, a clinical fellowship and state licensure; CCC-SLP is the standard credential",
+     "source_id": "x11",
+     "kind": "common_pattern"
+    },
+    {
+     "text": "School SLPs spend substantial time on IEP paperwork and meetings; skilled nursing SLPs work under productivity targets",
+     "kind": "common_pattern"
+    }
+   ],
+   "researched_at": "2026-12-06"
+  },
+  {
+   "id": "nursing.dietitian",
+   "name": "Dietetics and clinical nutrition (registered dietitian)",
+   "parent_field": "nursing",
+   "function": "health.rehab",
+   "industry_ids": [
+    "healthcare",
+    "education",
+    "hospitality"
+   ],
+   "subcategory": "Clinical, community and food service nutrition",
+   "status": "established",
+   "summary": "You use food and nutrition to treat and prevent disease: you work out what a hospital patient, a person with diabetes or a whole community should eat, or you run the kitchens that feed them.",
+   "titles": {
+    "entry": [
+     "Clinical Dietitian I",
+     "Registered Dietitian Nutritionist (RDN)",
+     "WIC Nutritionist"
+    ],
+    "common": [
+     "Registered Dietitian (RD/RDN)",
+     "Clinical Dietitian",
+     "Outpatient Dietitian",
+     "Food Service Director"
+    ],
+    "alternative": [
+     "Renal Dietitian",
+     "Pediatric/NICU Dietitian",
+     "Sports Dietitian",
+     "Diabetes Care and Education Specialist",
+     "Community Nutritionist",
+     "Clinical Nutrition Manager"
+    ]
+   },
+   "industries": [
+    "Hospitals",
+    "Dialysis centers",
+    "Nursing homes and long-term care",
+    "Public health (WIC)",
+    "School and university food service",
+    "Outpatient clinics and private practice"
+   ],
+   "employers": [
+    "Hospital clinical nutrition departments",
+    "Dialysis providers",
+    "Nursing homes",
+    "State and county WIC programs",
+    "Contract food service companies",
+    "Telehealth nutrition companies"
+   ],
+   "seniority": [
+    {
+     "level": "entry",
+     "title": "Clinical Dietitian",
+     "years": "0-2"
+    },
+    {
+     "level": "mid",
+     "title": "Specialist Dietitian (ICU, renal, oncology, pediatrics)",
+     "years": "2-6"
+    },
+    {
+     "level": "senior",
+     "title": "Clinical Nutrition Manager",
+     "years": "6+"
+    },
+    {
+     "level": "executive",
+     "title": "Director of Food and Nutrition Services",
+     "years": "10+"
+    }
+   ],
+   "progression": "Bachelor's in nutrition/dietetics (accredited coursework) -> graduate degree plus accredited supervised practice (dietetic internship or coordinated program) -> CDR registration exam -> state license where required -> generalist clinical dietitian -> specialty (ICU nutrition support, renal, pediatrics, oncology, sports) or outpatient/private practice -> clinical nutrition manager or food service director",
+   "related": [
+    "health.health_education",
+    "nursing.speech_language_pathology",
+    "fitness.personal_training",
+    "agri.food_product_dev"
+   ],
+   "education": {
+    "typical": "Since January 1, 2024 a graduate degree is required to sit for the RDN exam, plus completion of an accredited supervised-practice program; many states also license dietitians.",
+    "certifications": [
+     "Registered Dietitian Nutritionist (RDN, CDR)",
+     "State license where required",
+     "Nutrition support (CNSC)",
+     "Specialty board certifications: renal, oncology, pediatric, sports (CDR)",
+     "Certified Diabetes Care and Education Specialist (CDCES)",
+     "ServSafe (food service)"
+    ],
+    "pathways": [
+     "Coordinated master's program with built-in supervised practice",
+     "Dietetic internship after an accredited undergraduate program",
+     "Diet clerk or dietetic technician job while in school"
+    ]
+   },
+   "new_grad_access": "low",
+   "work": {
+    "description": "Registered dietitians turn a diagnosis into an eating plan. A clinical dietitian in a hospital screens patients for malnutrition, reads weight history, labs and intake, calculates calorie, protein and fluid needs, and orders or recommends tube feeding, IV nutrition, supplements or a therapeutic diet such as low-sodium or carbohydrate-controlled. Outpatient and community dietitians counsel people with diabetes, kidney disease or food allergies over several visits and run programs such as WIC. Food service dietitians manage the menus, budget, staff and food safety of a hospital, school or nursing-home kitchen. Notes go into the medical record in a standard assess-diagnose-intervene-monitor format.",
+    "responsibilities": [
+     "Screen and assess patients for malnutrition and nutrition risk",
+     "Calculate calorie, protein and fluid needs and write nutrition care plans",
+     "Recommend or order tube feeding, IV nutrition and therapeutic diets",
+     "Counsel patients and families on diet changes for diabetes, kidney disease, heart disease or cancer",
+     "Plan menus and manage food service budgets, staff and food safety",
+     "Run community nutrition programs and classes (WIC, schools, public health)"
+    ],
+    "day_to_day": [
+     "Review overnight admissions and flag a patient who lost 10% of body weight in a month",
+     "Calculate a tube-feeding rate for a ventilated ICU patient and adjust it after new labs",
+     "Teach a newly diagnosed diabetic to count carbs using the foods they actually eat",
+     "Round with the medical team and recommend a potassium-restricted diet for a dialysis patient",
+     "Check that the kitchen's texture-modified trays match each patient's swallowing diet order"
+    ],
+    "weekly": [
+     "Interdisciplinary rounds",
+     "Malnutrition documentation that supports coding",
+     "Menu or formulary updates; staff meetings in food service"
+    ],
+    "projects": [
+     "A malnutrition screening program",
+     "A diabetes education class series",
+     "Cutting food waste or food cost per patient day"
+    ],
+    "problems_solved": [
+     "Is this patient malnourished, and how do we feed them safely?",
+     "What diet will control this person's blood sugar or kidney labs that they will actually follow?",
+     "How do we feed hundreds of patients safely, on budget, with every diet order right?"
+    ],
+    "stakeholders": [
+     "Physicians and nurse practitioners",
+     "Nurses",
+     "Speech-language pathologists (texture diets)",
+     "Pharmacists (IV nutrition)",
+     "Patients and families",
+     "Cooks and food service staff"
+    ],
+    "collaboration": "Clinical dietitians work through the care team (rounds, notes, orders); outpatient dietitians work one-on-one with clients; food service dietitians manage cooks and aides.",
+    "environment": "Mostly on-site in hospitals, clinics, schools and kitchens; outpatient counseling is often by telehealth; mostly weekday daytime hours with some weekend coverage in hospitals.",
+    "tools": [
+     "EHR (e.g., Epic) nutrition notes and order sets",
+     "Enteral formulas and feeding pumps",
+     "Anthropometric and body-composition tools",
+     "Nutrient analysis software",
+     "Menu management software",
+     "HACCP food-safety logs"
+    ],
+    "kpis": [
+     "Malnutrition identified and documented",
+     "Time to start feeding",
+     "Patients' glucose, weight or lab improvements",
+     "Food cost per patient day and patient satisfaction (food service)"
+    ],
+    "strategic_vs_exec": "Clinical work is applied judgment one patient at a time; food service and community roles add budgets, menus and program design.",
+    "entry_vs_senior": "New RDNs cover general medical floors or long-term care; experienced ones specialize (ICU nutrition support, renal, pediatrics, oncology), lead teams, run food service departments or open private practices."
+   },
+   "skills": [
+    {
+     "id": "medical_nutrition_therapy",
+     "importance": 3,
+     "essential": true,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Assessing nutrition status and prescribing diets, tube feeding and supplements"
+    },
+    {
+     "id": "patient_education",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Teaching carb counting, low-sodium cooking or a renal diet in plain language"
+    },
+    {
+     "id": "science_domain",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Biochemistry, physiology and how disease changes nutrient needs"
+    },
+    {
+     "id": "quantitative_reasoning",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Calorie, protein, fluid and feeding-rate calculations"
+    },
+    {
+     "id": "active_listening",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Motivational interviewing to find changes a client will actually make"
+    },
+    {
+     "id": "clinical_documentation",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Nutrition assessments and malnutrition documentation in the EHR"
+    },
+    {
+     "id": "food_production",
+     "importance": 1,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Menus, recipes and tray accuracy in food service"
+    },
+    {
+     "id": "food_safety_systems",
+     "importance": 1,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "HACCP and sanitation in hospital and school kitchens"
+    },
+    {
+     "id": "budgeting",
+     "importance": 1,
+     "essential": false,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Food cost and labor budgets for food service directors"
+    },
+    {
+     "id": "teamwork",
+     "importance": 1,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Rounding with physicians, nurses, pharmacists and SLPs"
+    }
+   ],
+   "differentiating_skills": [
+    "medical_nutrition_therapy",
+    "food_production"
+   ],
+   "motivations": {
+    "primary": [
+     "helping",
+     "problem_solving"
+    ],
+    "secondary": [
+     "social_impact",
+     "people",
+     "autonomy"
+    ],
+    "why_rewarding": "You apply real science to the most everyday thing people do, eating, and can see it in a patient's labs, weight or recovery.",
+    "drawn_to": "Students who love nutrition science and food and want a clinical career with many settings: hospitals, clinics, sports, public health or running a kitchen.",
+    "not_for": "People who want fast results, high pay for a master's-level job, or no patient counseling."
+   },
+   "dims": {
+    "collab": 1,
+    "structure": -1,
+    "mode": 1,
+    "level": 0,
+    "pace": 0,
+    "variability": 0,
+    "audience": 1,
+    "autonomy": 1,
+    "breadth": 0,
+    "horizon": 0,
+    "stability": -1,
+    "competition": -2,
+    "schedule": -1,
+    "location": -1,
+    "physical": -1
+   },
+   "experience": {
+    "stressors": [
+     "Patients who can't or won't change how they eat",
+     "Recommendations the medical team ignores",
+     "High patient census"
+    ],
+    "frustrations": [
+     "Pay lower than many master's-level clinicians",
+     "Nutrition misinformation online"
+    ],
+    "burnout_risk": "low",
+    "hours": "About 40 a week; mostly weekday days, with some hospital weekends and holidays",
+    "work_life": "Generally predictable; outpatient and telehealth roles can be flexible.",
+    "loves": [
+     "Science applied to everyday life",
+     "Seeing labs and weight improve",
+     "Many settings to choose from"
+    ],
+    "dislikes": [
+     "Paperwork",
+     "Being seen as 'the food person'"
+    ]
+   },
+   "pay": {
+    "region": "US",
+    "currency": "USD",
+    "entry": {
+     "low": null,
+     "high": null
+    },
+    "mid": {
+     "low": null,
+     "high": null
+    },
+    "senior": {
+     "low": null,
+     "high": null
+    },
+    "median": 76400,
+    "median_basis": "BLS OOH, May 2025 OEWS, SOC 29-1031 Dietitians and nutritionists (includes non-RDN nutritionists)",
+    "confidence": "sourced",
+    "source_ids": [
+     "x12",
+     "x14"
+    ],
+    "structure": "Salary or hourly; specialty credentials and management add pay; private practice income varies",
+    "variability": "low",
+    "factors": [
+     "Setting (clinical, food service management, private practice)",
+     "Specialty certification",
+     "Management responsibility",
+     "Metro area"
+    ],
+    "geography": "Varies by state and metro; no regional detail sourced.",
+    "notes": "The CDR 2024 Compensation and Benefits Survey reports a median of $37.98/hour for practicing RDNs (January 2024), about $79,000 a year at 2,080 hours. No entry/mid/senior ranges found."
+   },
+   "outlook": {
+    "demand": "growing",
+    "projection": {
+     "pct": 8,
+     "period": "2025-2035",
+     "basis": "BLS OOH, SOC 29-1031 Dietitians and nutritionists (about 90,900 jobs in 2024)",
+     "source_id": "x12"
+    },
+    "trends": [
+     "Diabetes, obesity and kidney disease keep rising",
+     "Medical nutrition therapy delivered by telehealth"
+    ],
+    "emerging": [
+     "Telehealth nutrition practices",
+     "GLP-1 medication nutrition support"
+    ],
+    "ai_exposure": "medium",
+    "ai_notes": "Apps and AI already generate meal plans and track food; diagnosing malnutrition, tube-feeding decisions and counseling people through change stay with the dietitian, but general wellness advice faces more competition.",
+    "stability": "Stable; most jobs are in health care.",
+    "advancement": "Specialty certification, clinical nutrition manager, food service director, private practice.",
+    "future_specializations": [
+     "Nutrition support (ICU)",
+     "Renal",
+     "Oncology",
+     "Sports dietetics"
+    ]
+   },
+   "confidence": 0.7,
+   "missing": [
+    "pay.entry",
+    "pay.mid",
+    "pay.senior"
+   ],
+   "claims": [
+    {
+     "text": "Dietitians and nutritionists median pay was $76,400 in May 2025",
+     "source_id": "x12",
+     "kind": "verified"
+    },
+    {
+     "text": "Employment projected to grow 8% 2025-2035, much faster than average; about 90,900 jobs in 2024",
+     "source_id": "x12",
+     "kind": "verified"
+    },
+    {
+     "text": "Since January 1, 2024 a graduate degree is required to sit for the CDR RD/RDN exam (before that, a bachelor's)",
+     "source_id": "x13",
+     "kind": "verified"
+    },
+    {
+     "text": "Practicing RDNs reported a median hourly wage of $37.98 as of January 1, 2024",
+     "source_id": "x14",
+     "kind": "verified"
+    },
+    {
+     "text": "Dietitians need supervised practice (internship) and many states require licensure",
+     "source_id": "x12",
+     "kind": "verified"
+    },
+    {
+     "text": "Clinical dietitians assess malnutrition, calculate needs and recommend tube feeding or IV nutrition with the care team",
+     "kind": "common_pattern"
+    }
+   ],
+   "researched_at": "2026-12-06"
+  },
+  {
+   "id": "nursing.surgical_tech",
+   "name": "Surgical technology (scrub tech)",
+   "parent_field": "nursing",
+   "function": "health.clinical_support",
+   "industry_ids": [
+    "healthcare"
+   ],
+   "subcategory": "Operating rooms: hospital ORs, surgery centers, labor and delivery",
+   "status": "established",
+   "summary": "You stand at the surgeon's side during operations: you set up the sterile instruments, hand over the right tool before it's asked for and make sure nothing gets left inside the patient.",
+   "titles": {
+    "entry": [
+     "Surgical Technologist",
+     "Surgical Tech I",
+     "Certified Surgical Technologist (CST)"
+    ],
+    "common": [
+     "Surgical Technologist",
+     "Scrub Tech",
+     "Operating Room Technician"
+    ],
+    "alternative": [
+     "OR Tech",
+     "Scrub Technician",
+     "Cardiovascular Surgical Tech",
+     "Labor and Delivery Surgical Tech",
+     "Travel Surgical Tech"
+    ]
+   },
+   "industries": [
+    "Hospitals",
+    "Ambulatory surgery centers",
+    "Physician and dental surgery offices"
+   ],
+   "employers": [
+    "Hospital operating rooms",
+    "Ambulatory surgery centers",
+    "Labor and delivery (C-section) units",
+    "Travel staffing agencies"
+   ],
+   "seniority": [
+    {
+     "level": "entry",
+     "title": "Surgical Technologist",
+     "years": "0-2"
+    },
+    {
+     "level": "mid",
+     "title": "Specialty Scrub (ortho, cardiac, neuro, robotics)",
+     "years": "2-6"
+    },
+    {
+     "level": "senior",
+     "title": "Lead Surgical Tech / Surgical First Assistant",
+     "years": "6+"
+    },
+    {
+     "level": "executive",
+     "title": "Surgical Services Educator or Coordinator",
+     "years": "10+"
+    }
+   ],
+   "progression": "Certificate or associate's from an accredited surgical technology program (CAAHEP or ABHES) -> NBSTSA CST exam -> scrub general, OB and short cases -> specialize (ortho, cardiac, neuro, robotics) -> lead tech, educator, or further training as a surgical first assistant; some go on to nursing or PA school",
+   "related": [
+    "nursing.bedside_rn",
+    "nursing.patient_care_tech",
+    "nursing.diagnostic_imaging"
+   ],
+   "education": {
+    "typical": "A postsecondary certificate or associate's degree from an accredited surgical technology program; CST certification is preferred or required by most employers and some states.",
+    "certifications": [
+     "Certified Surgical Technologist (CST, NBSTSA)",
+     "Certified Surgical First Assistant (CSFA) later",
+     "Basic Life Support (CPR)"
+    ],
+    "pathways": [
+     "Community college surgical technology program with OR clinical rotations",
+     "Military surgical technician training",
+     "Sterile processing technician job first"
+    ]
+   },
+   "new_grad_access": "high",
+   "work": {
+    "description": "Surgical technologists scrub in for operations. Before the patient arrives they open sterile instrument trays and supplies, lay out the back table and Mayo stand in the order the surgeon will use them, and count every sponge, needle and instrument with the circulating nurse. During surgery they stand at the sterile field passing instruments, sutures and sponges, holding retractors or the camera when asked, and watching that no one breaks sterility. At closing they repeat the counts so nothing is left inside the patient, hand off specimens and then break down the room so the next case can start, often several cases a day.",
+    "responsibilities": [
+     "Prepare the OR: open and arrange sterile instruments, supplies and implants for the procedure",
+     "Scrub, gown and glove and protect the sterile field",
+     "Anticipate and pass instruments, sutures and sponges to the surgeon",
+     "Do surgical counts with the circulating nurse before, during and after surgery",
+     "Hold retractors, cut sutures or run the camera when directed",
+     "Handle specimens and turn over the room between cases"
+    ],
+    "day_to_day": [
+     "Read the surgeon's preference card and pull extra instruments for a hip replacement",
+     "Set up the back table for a 7:30 a.m. laparoscopic gallbladder removal",
+     "Pass a clamp before the surgeon finishes asking for it during a C-section",
+     "Catch a sponge count that's off by one and hold the closing until it is found",
+     "Turn the room over fast so the next case starts on time"
+    ],
+    "weekly": [
+     "Rotate through surgical services (general, ortho, OB, cardiac)",
+     "Call shifts for emergency surgeries at night and on weekends",
+     "In-services on new instruments, implants or the surgical robot"
+    ],
+    "projects": [
+     "Updating surgeon preference cards",
+     "Cutting room turnover time",
+     "Learning robotic surgery setups"
+    ],
+    "problems_solved": [
+     "Does the surgeon have the right instrument the moment they need it?",
+     "Has sterility been broken, and what has to be replaced?",
+     "Is every sponge and needle accounted for before closing?"
+    ],
+    "stakeholders": [
+     "Surgeons and residents",
+     "Circulating nurses",
+     "Anesthesia providers",
+     "Sterile processing technicians",
+     "Device and implant reps"
+    ],
+    "collaboration": "Works inside a tight OR team (surgeon, anesthesia, circulating nurse) where timing and communication never stop.",
+    "environment": "On-site in cold, bright operating rooms; standing for hours in gown and mask; early starts, call and weekend coverage in hospitals; surgery centers mostly run weekday daytime hours.",
+    "tools": [
+     "Surgical instrument trays",
+     "Electrosurgical units",
+     "Laparoscopic towers and cameras",
+     "Surgical robots (e.g., da Vinci)",
+     "Sutures, staplers and implants",
+     "Surgeon preference cards"
+    ],
+    "kpis": [
+     "Correct counts (no retained items)",
+     "Room turnover time",
+     "First-case on-time starts",
+     "Surgeon preference accuracy"
+    ],
+    "strategic_vs_exec": "Pure execution with anticipation: success is having everything ready before it's needed.",
+    "entry_vs_senior": "New techs scrub general, OB and short cases with a preceptor; experienced techs scrub complex cardiac, neuro and robotic cases, train new staff or become surgical first assistants."
+   },
+   "skills": [
+    {
+     "id": "sterile_technique",
+     "importance": 3,
+     "essential": true,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Setting up and guarding the sterile field and passing instruments in sequence"
+    },
+    {
+     "id": "attention_to_detail",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Counts, implant sizes and surgeon preferences"
+    },
+    {
+     "id": "teamwork",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Reading the surgeon and circulating nurse without words"
+    },
+    {
+     "id": "physical_stamina",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Standing still in a gown for hours"
+    },
+    {
+     "id": "composure_under_pressure",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Staying fast and sterile when bleeding starts"
+    },
+    {
+     "id": "manual_dexterity",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Loading needles, handling instruments and retracting"
+    },
+    {
+     "id": "safety_procedures",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Sharps safety, specimen handling and fire safety in the OR"
+    },
+    {
+     "id": "organization",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Laying out the back table so every item is where it should be"
+    },
+    {
+     "id": "science_domain",
+     "importance": 1,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Anatomy and the steps of each operation"
+    }
+   ],
+   "differentiating_skills": [
+    "sterile_technique",
+    "physical_stamina"
+   ],
+   "motivations": {
+    "primary": [
+     "mastery",
+     "adventure"
+    ],
+    "secondary": [
+     "tangible",
+     "security"
+    ],
+    "why_rewarding": "You are inside the surgery, and a smooth case where you were always a step ahead is a real craft.",
+    "drawn_to": "Students who are fascinated by surgery, like precise hands-on routines and want a fast certificate route into the OR.",
+    "not_for": "People who want to talk with patients (they're asleep), dislike strict hierarchy or can't stand for long stretches."
+   },
+   "dims": {
+    "collab": 2,
+    "structure": -2,
+    "mode": 1,
+    "level": 2,
+    "pace": 1,
+    "variability": 0,
+    "audience": -1,
+    "autonomy": -2,
+    "breadth": -1,
+    "horizon": 2,
+    "stability": -2,
+    "competition": -2,
+    "schedule": -2,
+    "location": -2,
+    "physical": 2
+   },
+   "experience": {
+    "stressors": [
+     "Bleeding emergencies and trauma surgeries",
+     "Surgeons who are short-tempered under pressure",
+     "Night and weekend call"
+    ],
+    "frustrations": [
+     "Long cases without breaks",
+     "Little patient interaction",
+     "Limited pay ceiling without further training"
+    ],
+    "burnout_risk": "medium",
+    "hours": "About 40 a week in 8-, 10- or 12-hour shifts plus call; first cases start early in the morning",
+    "work_life": "Regular shifts, but call can mean late nights; surgery centers offer weekday-only schedules.",
+    "loves": [
+     "Seeing surgery up close",
+     "Being essential to the team",
+     "Fast entry with a certificate"
+    ],
+    "dislikes": [
+     "Standing for hours",
+     "Rigid OR hierarchy"
+    ]
+   },
+   "pay": {
+    "region": "US",
+    "currency": "USD",
+    "entry": {
+     "low": null,
+     "high": null
+    },
+    "mid": {
+     "low": null,
+     "high": null
+    },
+    "senior": {
+     "low": null,
+     "high": null
+    },
+    "median": 64650,
+    "median_basis": "BLS OOH, May 2025 OEWS, SOC 29-2055 Surgical technologists (exact SOC); surgical assistants $66,800",
+    "confidence": "sourced",
+    "source_ids": [
+     "x15"
+    ],
+    "structure": "Hourly with call pay, shift differentials and overtime; travel contracts pay more",
+    "variability": "low",
+    "factors": [
+     "Specialty (cardiac, neuro, robotics)",
+     "Hospital vs surgery center",
+     "Metro area",
+     "Call and travel work"
+    ],
+    "geography": "Varies by state and metro; no regional detail sourced.",
+    "notes": "Only the BLS median was found; no percentiles or experience ranges. Surgical assistants (the next step up) had a $66,800 median in May 2025."
+   },
+   "outlook": {
+    "demand": "growing",
+    "projection": {
+     "pct": 5,
+     "period": "2024-2034",
+     "basis": "BLS OOH, surgical assistants and technologists (about 141,000 jobs in 2024; +6,500)",
+     "source_id": "x15"
+    },
+    "trends": [
+     "More surgeries for an aging population",
+     "Growth of outpatient surgery centers"
+    ],
+    "emerging": [
+     "Robotic surgery",
+     "Surgical first assisting"
+    ],
+    "ai_exposure": "low",
+    "ai_notes": "Instrument tracking and count technology help, and robots change setups, but the sterile hands-on work stays human.",
+    "stability": "Stable; surgery volumes keep rising.",
+    "advancement": "Specialty scrub, lead tech, educator, surgical first assistant; many use it as a step to nursing or PA school.",
+    "future_specializations": [
+     "Robotic surgery",
+     "Cardiovascular",
+     "Neurosurgery"
+    ]
+   },
+   "confidence": 0.7,
+   "missing": [
+    "pay.entry",
+    "pay.mid",
+    "pay.senior"
+   ],
+   "claims": [
+    {
+     "text": "Surgical technologists' median pay was $64,650 in May 2025; surgical assistants $66,800",
+     "source_id": "x15",
+     "kind": "verified"
+    },
+    {
+     "text": "Surgical assistants and technologists projected to grow 5% 2024-2034, about 141,000 jobs in 2024 and +6,500; typical entry education is a postsecondary nondegree award",
+     "source_id": "x15",
+     "kind": "verified"
+    },
+    {
+     "text": "Only NBSTSA-certified surgical technologists may use the CST title; NBSTSA describes the CST as preferred or required by most employers and required by many states",
+     "source_id": "x16",
+     "kind": "verified"
+    },
+    {
+     "text": "State rules differ: some states have no certification requirement, others require an accredited program and national certification",
+     "source_id": "x17",
+     "kind": "verified"
+    },
+    {
+     "text": "Scrub techs set up the sterile field, pass instruments and do counts with the circulating nurse",
      "kind": "common_pattern"
     }
    ],
@@ -2686,27 +4294,12 @@
    "id": "nursing.c3",
    "name": "Emergency care: ambulance vs. hospital",
    "members": [
-    "nursing.ems",
+    "firstresp.ems_field",
     "nursing.bedside_rn",
     "nursing.respiratory_therapy"
    ],
    "common": "All handle medical emergencies and need composure under pressure.",
    "differences": [
-    {
-     "id": "nursing.ems",
-     "distinct": "Out in the world, first on scene with one partner and limited equipment",
-     "responsibilities": "Scene assessment, stabilization, transport",
-     "skills": [
-      "emergency_response",
-      "de_escalation",
-      "adaptability"
-     ],
-     "motivations": [
-      "adventure",
-      "variety"
-     ],
-     "preferences": "Most variable and autonomous on scene; 24-hour shifts"
-    },
     {
      "id": "nursing.bedside_rn",
      "distinct": "Inside the hospital with a full team, caring for patients for hours or days after they arrive",
@@ -2740,16 +4333,383 @@
    ],
    "fit_patterns": [
     {
-     "id": "nursing.ems",
-     "pattern": "Wants to be first on scene and likes 24-hour unpredictable shifts"
-    },
-    {
      "id": "nursing.bedside_rn",
      "pattern": "Wants the ER bay with a full team and ongoing care"
     },
     {
      "id": "nursing.respiratory_therapy",
      "pattern": "Wants to manage the airway and ventilator"
+    }
+   ]
+  },
+  {
+   "id": "nursing.cx1",
+   "name": "Equipment specialists in the hospital",
+   "members": [
+    "nursing.diagnostic_imaging",
+    "nursing.sonography",
+    "nursing.respiratory_therapy"
+   ],
+   "common": "Associate's-level allied health jobs built around running specialized equipment on patients, with national registry credentials and hospital shifts.",
+   "differences": [
+    {
+     "id": "nursing.diagnostic_imaging",
+     "distinct": "Positions the patient and runs the X-ray, CT or MRI scanner; radiation and magnet safety are part of the job",
+     "responsibilities": "Imaging to an order, image quality, contrast",
+     "skills": [
+      "radiographic_imaging",
+      "safety_procedures"
+     ],
+     "motivations": [
+      "tangible",
+      "mastery"
+     ],
+     "preferences": "Most executional and structured; quick exams"
+    },
+    {
+     "id": "nursing.sonography",
+     "distinct": "Makes the image by hand in real time with an ultrasound probe and writes preliminary findings",
+     "responsibilities": "Scanning, measuring, preliminary findings",
+     "skills": [
+      "ultrasound_scanning",
+      "manual_dexterity"
+     ],
+     "motivations": [
+      "problem_solving"
+     ],
+     "preferences": "Long one-on-one exams; more judgment during the scan"
+    },
+    {
+     "id": "nursing.respiratory_therapy",
+     "distinct": "Treats breathing in real time with ventilators and oxygen, including at every code",
+     "responsibilities": "Ventilator management, airway care",
+     "skills": [
+      "respiratory_equipment",
+      "emergency_response"
+     ],
+     "motivations": [
+      "adventure"
+     ],
+     "preferences": "Treatment rather than diagnosis; high-acuity ICU work"
+    }
+   ],
+   "question_ids": [
+    "nursing.qx1",
+    "nursing.qx3"
+   ],
+   "fit_patterns": [
+    {
+     "id": "nursing.diagnostic_imaging",
+     "pattern": "Picks running the CT scanner and the busy imaging department with trauma call"
+    },
+    {
+     "id": "nursing.sonography",
+     "pattern": "Picks hunting for gallstones with the probe and the quiet one-on-one ultrasound clinic"
+    },
+    {
+     "id": "nursing.respiratory_therapy",
+     "pattern": "Picks ventilator and airway problems over making images"
+    }
+   ]
+  },
+  {
+   "id": "nursing.cx2",
+   "name": "Diagnostic testing: producing the evidence a physician reads",
+   "members": [
+    "nursing.sonography",
+    "nursing.diagnostic_imaging",
+    "labsci.clinical_lab"
+   ],
+   "common": "All produce test results or images that a physician uses to diagnose; quality and accuracy are the product.",
+   "differences": [
+    {
+     "id": "nursing.sonography",
+     "distinct": "Long, hands-on scans with an awake patient; you find the abnormality yourself in real time",
+     "responsibilities": "Ultrasound exams and preliminary findings",
+     "skills": [
+      "ultrasound_scanning"
+     ],
+     "motivations": [
+      "problem_solving",
+      "helping"
+     ],
+     "preferences": "Most people-facing"
+    },
+    {
+     "id": "nursing.diagnostic_imaging",
+     "distinct": "Short, protocol-driven exams on big machines; the image is judged after you take it",
+     "responsibilities": "X-ray, CT and MRI acquisition",
+     "skills": [
+      "radiographic_imaging"
+     ],
+     "motivations": [
+      "tangible"
+     ],
+     "preferences": "Faster pace, more structured"
+    },
+    {
+     "id": "labsci.clinical_lab",
+     "distinct": "Tests blood and tissue samples in the lab with almost no patient contact",
+     "responsibilities": "Running analyzers, QC, releasing results",
+     "skills": [
+      "clinical_lab_testing",
+      "lab_techniques"
+     ],
+     "motivations": [
+      "data"
+     ],
+     "preferences": "Behind the scenes and analytical"
+    }
+   ],
+   "question_ids": [
+    "nursing.qx1",
+    "nursing.qx3"
+   ],
+   "fit_patterns": [
+    {
+     "id": "nursing.sonography",
+     "pattern": "Wants long one-on-one patient time and real-time detective work"
+    },
+    {
+     "id": "nursing.diagnostic_imaging",
+     "pattern": "Wants high-volume, structured exams and technology"
+    },
+    {
+     "id": "labsci.clinical_lab",
+     "pattern": "Prefers samples and instruments to patients"
+    }
+   ]
+  },
+  {
+   "id": "nursing.cx3",
+   "name": "Rehab and communication therapists",
+   "members": [
+    "nursing.speech_language_pathology",
+    "nursing.occupational_therapy",
+    "nursing.physical_therapy",
+    "teaching.special_education"
+   ],
+   "common": "Graduate-level helping professions that set measurable goals and work with the same clients over weeks or months, in schools or health care.",
+   "differences": [
+    {
+     "id": "nursing.speech_language_pathology",
+     "distinct": "Treats talking, understanding and swallowing",
+     "responsibilities": "Speech, language and swallowing evaluation and therapy",
+     "skills": [
+      "speech_language_therapy",
+      "special_education_iep"
+     ],
+     "motivations": [
+      "understanding_people",
+      "helping"
+     ],
+     "preferences": "Seated, language-focused, many school jobs"
+    },
+    {
+     "id": "nursing.occupational_therapy",
+     "distinct": "Treats everyday tasks like dressing, cooking and handwriting",
+     "responsibilities": "Daily-living skills, adaptations",
+     "skills": [
+      "functional_rehabilitation",
+      "ideation"
+     ],
+     "motivations": [
+      "creativity",
+      "helping"
+     ],
+     "preferences": "Creative problem-solving around tasks"
+    },
+    {
+     "id": "nursing.physical_therapy",
+     "distinct": "Treats movement: strength, balance and walking",
+     "responsibilities": "Exercise and mobility rehab",
+     "skills": [
+      "functional_rehabilitation",
+      "exercise_science"
+     ],
+     "motivations": [
+      "tangible",
+      "helping"
+     ],
+     "preferences": "Most physical"
+    },
+    {
+     "id": "teaching.special_education",
+     "distinct": "Teaches academics to students with disabilities all day as their teacher",
+     "responsibilities": "Instruction, IEP case management",
+     "skills": [
+      "special_education_iep",
+      "de_escalation"
+     ],
+     "motivations": [
+      "social_impact"
+     ],
+     "preferences": "Classroom-based; no clinical license"
+    }
+   ],
+   "question_ids": [
+    "nursing.qx2",
+    "nursing.qx3"
+   ],
+   "fit_patterns": [
+    {
+     "id": "nursing.speech_language_pathology",
+     "pattern": "Chooses swallowing and word-finding for the stroke patient or the school calendar with IEP meetings"
+    },
+    {
+     "id": "nursing.occupational_therapy",
+     "pattern": "Chooses dressing and cooking one-handed"
+    },
+    {
+     "id": "nursing.physical_therapy",
+     "pattern": "Chooses getting the patient walking"
+    },
+    {
+     "id": "teaching.special_education",
+     "pattern": "Wants to teach a whole class rather than treat a disorder"
+    }
+   ]
+  },
+  {
+   "id": "nursing.cx4",
+   "name": "Helping people eat and live healthier",
+   "members": [
+    "nursing.dietitian",
+    "health.health_education",
+    "fitness.personal_training"
+   ],
+   "common": "All change people's health habits through teaching and coaching.",
+   "differences": [
+    {
+     "id": "nursing.dietitian",
+     "distinct": "Licensed clinician who treats disease with nutrition, including tube feeding and therapeutic diets",
+     "responsibilities": "Nutrition assessment and prescription, counseling, food service",
+     "skills": [
+      "medical_nutrition_therapy",
+      "patient_education"
+     ],
+     "motivations": [
+      "helping",
+      "problem_solving"
+     ],
+     "preferences": "Clinical and analytical; graduate degree required"
+    },
+    {
+     "id": "health.health_education",
+     "distinct": "Designs prevention programs and classes for groups and communities",
+     "responsibilities": "Workshops, campaigns, program evaluation",
+     "skills": [
+      "curriculum_design",
+      "public_speaking"
+     ],
+     "motivations": [
+      "social_impact"
+     ],
+     "preferences": "Group-facing, program design"
+    },
+    {
+     "id": "fitness.personal_training",
+     "distinct": "Coaches exercise one-on-one, often building their own client book",
+     "responsibilities": "Workout programming and sales",
+     "skills": [
+      "exercise_science",
+      "persuasion"
+     ],
+     "motivations": [
+      "people",
+      "achievement"
+     ],
+     "preferences": "Entrepreneurial, physical, no clinical license"
+    }
+   ],
+   "question_ids": [
+    "nursing.qx2",
+    "nursing.qx3"
+   ],
+   "fit_patterns": [
+    {
+     "id": "nursing.dietitian",
+     "pattern": "Chooses calculating calories and tube feeding and weekday clinical hours"
+    },
+    {
+     "id": "health.health_education",
+     "pattern": "Prefers running community classes and campaigns"
+    },
+    {
+     "id": "fitness.personal_training",
+     "pattern": "Prefers coaching workouts and building a client base"
+    }
+   ]
+  },
+  {
+   "id": "nursing.cx5",
+   "name": "Hands-on care in the operating room and on the unit",
+   "members": [
+    "nursing.surgical_tech",
+    "nursing.bedside_rn",
+    "nursing.patient_care_tech"
+   ],
+   "common": "Hands-on hospital jobs where you are on your feet supporting patient care in a team.",
+   "differences": [
+    {
+     "id": "nursing.surgical_tech",
+     "distinct": "Works only in the OR at the sterile field, passing instruments; the patient is asleep",
+     "responsibilities": "Sterile setup, instrument passing, counts",
+     "skills": [
+      "sterile_technique",
+      "physical_stamina"
+     ],
+     "motivations": [
+      "mastery",
+      "adventure"
+     ],
+     "preferences": "Most directed and structured; little patient conversation"
+    },
+    {
+     "id": "nursing.bedside_rn",
+     "distinct": "Licensed nurse responsible for awake patients' care for a whole shift",
+     "responsibilities": "Assessment, meds, monitoring",
+     "skills": [
+      "medication_administration",
+      "prioritization"
+     ],
+     "motivations": [
+      "helping",
+      "security"
+     ],
+     "preferences": "Broader, more autonomous, people-facing"
+    },
+    {
+     "id": "nursing.patient_care_tech",
+     "distinct": "Helps patients with vitals, bathing and moving on the unit",
+     "responsibilities": "Direct basic care",
+     "skills": [
+      "physical_stamina",
+      "empathy"
+     ],
+     "motivations": [
+      "helping",
+      "people"
+     ],
+     "preferences": "People-facing entry job"
+    }
+   ],
+   "question_ids": [
+    "nursing.qx1",
+    "nursing.qx3"
+   ],
+   "fit_patterns": [
+    {
+     "id": "nursing.surgical_tech",
+     "pattern": "Chooses handing the surgeon instruments and the early-morning OR schedule"
+    },
+    {
+     "id": "nursing.bedside_rn",
+     "pattern": "Chooses managing the patient's meds and watching him for 12 hours"
+    },
+    {
+     "id": "nursing.patient_care_tech",
+     "pattern": "Wants basic care and lots of patient contact without a license"
     }
    ]
   }
@@ -2854,7 +4814,7 @@
      "effects": {
       "nursing.physical_therapy": 3,
       "nursing.occupational_therapy": 0,
-      "nursing.ems": -1
+      "firstresp.ems_field": -1
      },
      "dims": {
       "physical": 1,
@@ -2933,7 +4893,7 @@
      "id": "a",
      "label": "In the ambulance, first on scene, working it out on the gym floor with your partner",
      "effects": {
-      "nursing.ems": 3,
+      "firstresp.ems_field": 3,
       "nursing.bedside_rn": -1,
       "nursing.occupational_therapy": -1
      },
@@ -2950,7 +4910,7 @@
      "label": "In the ER bay when he rolls in, hanging IV drips and rotating through compressions with a team",
      "effects": {
       "nursing.bedside_rn": 3,
-      "nursing.ems": 1
+      "firstresp.ems_field": 1
      },
      "dims": {
       "collab": 2
@@ -2964,7 +4924,7 @@
      "label": "At the head of the bed, managing his airway and setting up the ventilator",
      "effects": {
       "nursing.respiratory_therapy": 3,
-      "nursing.ems": 1
+      "firstresp.ems_field": 1
      },
      "dims": {
       "breadth": -1,
@@ -2980,7 +4940,7 @@
      "effects": {
       "nursing.physical_therapy": 3,
       "nursing.occupational_therapy": 1,
-      "nursing.ems": -2
+      "firstresp.ems_field": -2
      },
      "dims": {
       "pace": -2,
@@ -2992,7 +4952,7 @@
     }
    ],
    "differentiates": [
-    "nursing.ems",
+    "firstresp.ems_field",
     "nursing.bedside_rn",
     "nursing.respiratory_therapy",
     "nursing.physical_therapy"
@@ -3019,7 +4979,7 @@
      "label": "A few-week certificate and start paid patient shifts this semester",
      "effects": {
       "nursing.patient_care_tech": 3,
-      "nursing.ems": 2,
+      "firstresp.ems_field": 2,
       "nursing.nurse_practitioner": -2
      },
      "dims": {
@@ -3072,7 +5032,7 @@
    ],
    "differentiates": [
     "nursing.patient_care_tech",
-    "nursing.ems",
+    "firstresp.ems_field",
     "nursing.respiratory_therapy",
     "nursing.bedside_rn",
     "nursing.physical_therapy",
@@ -3186,7 +5146,7 @@
      "id": "a",
      "label": "24 hours at a station, sleeping between calls, never knowing what comes next, then two days off",
      "effects": {
-      "nursing.ems": 3,
+      "firstresp.ems_field": 3,
       "nursing.nurse_practitioner": -1,
       "nursing.occupational_therapy": -1
      },
@@ -3220,7 +5180,7 @@
      "effects": {
       "nursing.nurse_practitioner": 2,
       "nursing.physical_therapy": 2,
-      "nursing.ems": -2
+      "firstresp.ems_field": -2
      },
      "dims": {
       "variability": -1
@@ -3247,7 +5207,7 @@
     }
    ],
    "differentiates": [
-    "nursing.ems",
+    "firstresp.ems_field",
     "nursing.bedside_rn",
     "nursing.respiratory_therapy",
     "nursing.nurse_practitioner",
@@ -3259,6 +5219,262 @@
     "variability"
    ],
    "why": "Schedule and setting differ sharply between these jobs and often decide fit."
+  },
+  {
+   "id": "nursing.qx1",
+   "stage": "refine",
+   "prompt": "A patient arrives in the ER with sharp pain under his right ribs. Which job in his care do you want?",
+   "choices": [
+    {
+     "id": "a",
+     "label": "Get him on the CT table, run the scan with contrast and check every slice is sharp before the radiologist reads it",
+     "effects": {
+      "nursing.diagnostic_imaging": 3,
+      "nursing.sonography": 1
+     },
+     "dims": {
+      "level": 2,
+      "structure": -1
+     },
+     "motivations": [
+      "tangible"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "Slide an ultrasound probe under his ribs, hunt for gallstones in real time and measure what you find",
+     "effects": {
+      "nursing.sonography": 3,
+      "nursing.diagnostic_imaging": 1
+     },
+     "dims": {
+      "audience": 1,
+      "mode": 1
+     },
+     "motivations": [
+      "problem_solving"
+     ]
+    },
+    {
+     "id": "c",
+     "label": "Set up the sterile instruments for his gallbladder surgery and hand the surgeon each one before it's asked for",
+     "effects": {
+      "nursing.surgical_tech": 3,
+      "nursing.patient_care_tech": -1
+     },
+     "dims": {
+      "collab": 2,
+      "audience": -1
+     },
+     "motivations": [
+      "mastery",
+      "adventure"
+     ]
+    },
+    {
+     "id": "d",
+     "label": "Manage his pain medicine and fluids and watch him closely for the next 12 hours",
+     "effects": {
+      "nursing.bedside_rn": 3,
+      "nursing.surgical_tech": -1
+     },
+     "dims": {
+      "breadth": 1,
+      "audience": 1
+     },
+     "motivations": [
+      "helping"
+     ]
+    }
+   ],
+   "differentiates": [
+    "nursing.diagnostic_imaging",
+    "nursing.sonography",
+    "nursing.surgical_tech",
+    "nursing.bedside_rn"
+   ],
+   "dimensions": [
+    "audience",
+    "collab",
+    "level"
+   ],
+   "why": "Same patient, four jobs: scanner imaging, hand-held ultrasound, scrubbing in for the operation, or ongoing nursing care."
+  },
+  {
+   "id": "nursing.qx2",
+   "stage": "refine",
+   "prompt": "A 70-year-old is recovering from a stroke. Which part of her recovery do you want to own?",
+   "choices": [
+    {
+     "id": "a",
+     "label": "Find out whether she can swallow safely, then help her find her words again",
+     "effects": {
+      "nursing.speech_language_pathology": 3,
+      "nursing.occupational_therapy": -1
+     },
+     "dims": {
+      "audience": 2
+     },
+     "motivations": [
+      "helping",
+      "understanding_people"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "Work out her calories and protein, set her tube-feeding rate and plan meals that control her blood sugar",
+     "effects": {
+      "nursing.dietitian": 3,
+      "nursing.physical_therapy": -1
+     },
+     "dims": {
+      "mode": 1,
+      "physical": -1
+     },
+     "motivations": [
+      "problem_solving"
+     ]
+    },
+    {
+     "id": "c",
+     "label": "Get her standing and walking with a walker",
+     "effects": {
+      "nursing.physical_therapy": 3,
+      "nursing.dietitian": -1
+     },
+     "dims": {
+      "physical": 2
+     },
+     "motivations": [
+      "tangible"
+     ]
+    },
+    {
+     "id": "d",
+     "label": "Practice getting dressed and making breakfast with one hand",
+     "effects": {
+      "nursing.occupational_therapy": 3,
+      "nursing.speech_language_pathology": -1
+     },
+     "dims": {
+      "mode": -1
+     },
+     "motivations": [
+      "creativity",
+      "helping"
+     ]
+    }
+   ],
+   "differentiates": [
+    "nursing.speech_language_pathology",
+    "nursing.dietitian",
+    "nursing.physical_therapy",
+    "nursing.occupational_therapy"
+   ],
+   "dimensions": [
+    "physical",
+    "mode",
+    "audience"
+   ],
+   "why": "Separates the four recovery specialists on the same stroke patient: communication and swallowing, nutrition, movement, daily tasks."
+  },
+  {
+   "id": "nursing.qx3",
+   "stage": "refine",
+   "prompt": "Which version of the workweek sounds most like you?",
+   "choices": [
+    {
+     "id": "a",
+     "label": "The school calendar with summers off, a caseload of 50 kids and IEP meetings with teachers and parents",
+     "effects": {
+      "nursing.speech_language_pathology": 3,
+      "nursing.surgical_tech": -1
+     },
+     "dims": {
+      "audience": 2,
+      "horizon": -1
+     },
+     "motivations": [
+      "security",
+      "helping"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "Weekday daytime hours seeing patients on the floors or by video, with a lot of charting and counseling",
+     "effects": {
+      "nursing.dietitian": 3,
+      "nursing.speech_language_pathology": 1
+     },
+     "dims": {
+      "physical": -1,
+      "schedule": -1
+     },
+     "motivations": [
+      "helping"
+     ]
+    },
+    {
+     "id": "c",
+     "label": "Up before dawn for 7 a.m. surgeries, on your feet in a cold OR, with call some nights",
+     "effects": {
+      "nursing.surgical_tech": 3,
+      "nursing.dietitian": -1
+     },
+     "dims": {
+      "physical": 2,
+      "schedule": -2
+     },
+     "motivations": [
+      "adventure"
+     ]
+    },
+    {
+     "id": "d",
+     "label": "Rotating hospital shifts in a busy imaging department, with trauma call and portable X-rays on every floor",
+     "effects": {
+      "nursing.diagnostic_imaging": 3,
+      "nursing.respiratory_therapy": 1
+     },
+     "dims": {
+      "pace": 1,
+      "schedule": -2
+     },
+     "motivations": [
+      "mastery"
+     ]
+    },
+    {
+     "id": "e",
+     "label": "A calm outpatient ultrasound clinic: a dozen scheduled one-on-one exams a day, weekdays",
+     "effects": {
+      "nursing.sonography": 3,
+      "nursing.diagnostic_imaging": 1
+     },
+     "dims": {
+      "audience": 2,
+      "pace": -1
+     },
+     "motivations": [
+      "problem_solving",
+      "helping"
+     ]
+    }
+   ],
+   "differentiates": [
+    "nursing.speech_language_pathology",
+    "nursing.dietitian",
+    "nursing.surgical_tech",
+    "nursing.diagnostic_imaging",
+    "nursing.sonography"
+   ],
+   "dimensions": [
+    "schedule",
+    "physical",
+    "audience",
+    "pace"
+   ],
+   "why": "Each schedule and setting is the real everyday shape of one new profile."
   }
  ],
  "new_skills": [
@@ -3291,6 +5507,36 @@
    "name": "Respiratory care equipment",
    "category": "technical",
    "definition": "Setting up, adjusting and troubleshooting ventilators, BiPAP/CPAP, high-flow oxygen and nebulizers, and drawing and reading arterial blood gases"
+  },
+  {
+   "id": "radiographic_imaging",
+   "name": "Radiographic and cross-sectional imaging",
+   "category": "technical",
+   "definition": "Positioning patients and running X-ray, CT and MRI equipment: choosing the exam protocol and exposure settings, giving contrast when ordered, screening for MRI metal hazards and keeping radiation dose as low as reasonably achievable (ALARA) while still getting a readable image"
+  },
+  {
+   "id": "ultrasound_scanning",
+   "name": "Diagnostic ultrasound scanning",
+   "category": "technical",
+   "definition": "Steering an ultrasound transducer by hand to find and image organs, vessels, a fetus or the heart in real time, adjusting depth, gain and Doppler, taking standard measurements and documenting abnormal findings for the interpreting physician"
+  },
+  {
+   "id": "speech_language_therapy",
+   "name": "Speech, language and swallowing therapy",
+   "category": "technical",
+   "definition": "Assessing and treating speech-sound, language, fluency, voice, cognitive-communication and swallowing disorders with standardized tests (e.g., CELF, GFTA), instrumental swallow studies and individualized therapy with measurable goals"
+  },
+  {
+   "id": "medical_nutrition_therapy",
+   "name": "Medical nutrition therapy",
+   "category": "technical",
+   "definition": "Assessing nutrition status (weight history, labs, intake, malnutrition criteria), calculating calorie, protein and fluid needs, and prescribing diets, supplements, tube feeding or IV nutrition to treat conditions such as diabetes, kidney disease or cancer"
+  },
+  {
+   "id": "sterile_technique",
+   "name": "Sterile technique and surgical instrumentation",
+   "category": "technical",
+   "definition": "Scrubbing, gowning and gloving, setting up and protecting a sterile field, knowing the instruments, sutures and supplies for each operation, passing them in sequence and running counts so nothing is left inside the patient"
   }
  ],
  "sources": [
@@ -3533,6 +5779,176 @@
    "published": "2025",
    "scope": "US",
    "type": "government"
+  },
+  {
+   "id": "x1",
+   "title": "Radiologic and MRI Technologists (Occupational Outlook Handbook)",
+   "publisher": "U.S. Bureau of Labor Statistics",
+   "url": "https://www.bls.gov/ooh/healthcare/radiologic-technologists.htm",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "government"
+  },
+  {
+   "id": "x2",
+   "title": "National Wages 29-2034.00 Radiologic Technologists and Technicians",
+   "publisher": "O*NET OnLine (BLS OEWS data)",
+   "url": "https://www.onetonline.org/link/localwages/29-2034.00",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "government"
+  },
+  {
+   "id": "x3",
+   "title": "CT Clinical Experience Requirements",
+   "publisher": "American Registry of Radiologic Technologists (ARRT)",
+   "url": "https://www.arrt.org/pdfs/Disciplines/Clinical-Experience/CT-Clinical-Experience.pdf",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "association"
+  },
+  {
+   "id": "x4",
+   "title": "Diagnostic Medical Sonographers (Occupational Outlook Handbook)",
+   "publisher": "U.S. Bureau of Labor Statistics",
+   "url": "https://www.bls.gov/ooh/healthcare/diagnostic-medical-sonographers.htm",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "US",
+   "type": "government"
+  },
+  {
+   "id": "x5",
+   "title": "Radiologic Technology vs. Sonography: Choosing the Right Path for You",
+   "publisher": "Rasmussen University",
+   "url": "https://www.rasmussen.edu/degrees/health-sciences/blog/radiologic-technology-vs-sonography/",
+   "accessed": "2026-12-06",
+   "published": "",
+   "scope": "US",
+   "type": "publication"
+  },
+  {
+   "id": "x6",
+   "title": "Sonography vs. Radiography: What's the Difference?",
+   "publisher": "AdventHealth University",
+   "url": "https://www.ahu.edu/blog/sonography-vs-radiography-whats-difference",
+   "accessed": "2026-12-06",
+   "published": "",
+   "scope": "US",
+   "type": "publication"
+  },
+  {
+   "id": "x7",
+   "title": "Diagnostic Medical Sonographers: Income and Hiring",
+   "publisher": "College Board BigFuture",
+   "url": "https://bigfuture.collegeboard.org/careers/diagnostic-medical-sonographer/income-and-hiring",
+   "accessed": "2026-12-06",
+   "published": "",
+   "scope": "US",
+   "type": "publication"
+  },
+  {
+   "id": "x8",
+   "title": "Speech-Language Pathologists (Occupational Outlook Handbook)",
+   "publisher": "U.S. Bureau of Labor Statistics",
+   "url": "https://www.bls.gov/ooh/healthcare/speech-language-pathologists.htm",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "government"
+  },
+  {
+   "id": "x9",
+   "title": "2025 SLP Health Care Survey: Annual Salary Trends",
+   "publisher": "American Speech-Language-Hearing Association (ASHA)",
+   "url": "https://inte.asha.org/siteassets/surveys/2025-slp-hc-survey-annual-salary-trends.pdf",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "US",
+   "type": "association"
+  },
+  {
+   "id": "x10",
+   "title": "2026 Schools Survey: SLP Annual Salary and Hourly Wage Trends",
+   "publisher": "American Speech-Language-Hearing Association (ASHA)",
+   "url": "https://www.asha.org/siteassets/surveys/2026-schools-survey-slp-annual-salary-and-hourly-wage-trends.pdf",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "association"
+  },
+  {
+   "id": "x11",
+   "title": "About Speech-Language Pathology Careers",
+   "publisher": "American Speech-Language-Hearing Association (ASHA)",
+   "url": "https://asha.org/students/about-speech-language-pathology-careers",
+   "accessed": "2026-12-06",
+   "published": "",
+   "scope": "US",
+   "type": "association"
+  },
+  {
+   "id": "x12",
+   "title": "Dietitians and Nutritionists (Occupational Outlook Handbook)",
+   "publisher": "U.S. Bureau of Labor Statistics",
+   "url": "https://www.bls.gov/ooh/healthcare/dietitians-and-nutritionists.htm",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "government"
+  },
+  {
+   "id": "x13",
+   "title": "Graduate Degree Registration Eligibility Requirement FAQ (November 2023)",
+   "publisher": "Commission on Dietetic Registration (CDR)",
+   "url": "https://CDRnet.org/vault/2459/web//Graduate%20Degree%20Registration%20Eligibility%20Requirement%20FAQ%20November%202023[60].pdf",
+   "accessed": "2026-12-06",
+   "published": "2023-11",
+   "scope": "US",
+   "type": "association"
+  },
+  {
+   "id": "x14",
+   "title": "2024 Compensation and Benefits Survey",
+   "publisher": "Commission on Dietetic Registration (CDR) / Academy of Nutrition and Dietetics",
+   "url": "https://www.cdrnet.org/2024-compensation-and-benefits-survey",
+   "accessed": "2026-12-06",
+   "published": "2025-01",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "x15",
+   "title": "Surgical Assistants and Technologists (Occupational Outlook Handbook)",
+   "publisher": "U.S. Bureau of Labor Statistics",
+   "url": "https://www.bls.gov/ooh/healthcare/surgical-technologists.htm",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "government"
+  },
+  {
+   "id": "x16",
+   "title": "CST Certification",
+   "publisher": "National Board of Surgical Technology and Surgical Assisting (NBSTSA)",
+   "url": "https://www.nbstsa.org/cst-certification",
+   "accessed": "2026-12-06",
+   "published": "",
+   "scope": "US",
+   "type": "association"
+  },
+  {
+   "id": "x17",
+   "title": "State Surgical Technologist Regulatory Overview (June 2025)",
+   "publisher": "Lake Region State College (compiled state rules)",
+   "url": "https://www.lrsc.edu/sites/default/files/2025-08/State%20Surgical%20Tech%20Regulatory%20Overview%20with%20Disclaimer%206_10_25%20%281%29%20%281%29%20%281%29.pdf",
+   "accessed": "2026-12-06",
+   "published": "2025-06",
+   "scope": "US",
+   "type": "academic"
   }
  ]
 }

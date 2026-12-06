@@ -2,15 +2,22 @@
  "schema": 1,
  "field_id": "fashion",
  "field_title": "Fashion design & buying",
- "family": "Fashion, retail & consumer products",
+ "family": "Design",
  "is_new_family": false,
  "researched_at": "2026-12-06",
- "researcher_notes": "Split into four design-side and three merchant-side jobs because postings and practitioner sources describe different daily work, tools and KPIs. Design side: apparel design (the look; SOC 27-1022), technical design (fit, specs, tech packs; distinct postings centered on fit sessions and PLM), textile and print design (fabric surface; often studio or freelance) and product development and sourcing (factory sampling, T&A calendars, costing). Merchant side: retail buying (vendor selection and negotiation), merchandise planning and allocation (open-to-buy, forecasts, stock distribution; allocation analyst is folded in as the entry rung), and brand-side product/line merchandising (line plans and pricing at a brand), kept separate from buying because the stakeholders (designers vs. vendors) and decisions differ even though the 'Merchandising Intern' title is used for both. Footwear and accessories design are titles of apparel design; trend forecasting (WGSN-style) is folded into design and buying because it is a small niche; visual merchandising and e-commerce site merchandising were left out for lack of searched pay evidence and overlap with store operations and digital marketing; non-fashion retail buying lives in supply.retail_buying. No emerging profile was added: McKinsey's State of Fashion 2026 frames AI as becoming a business necessity, but no search showed a separate new job. Pay: BLS figures only for SOC 27-1022 (fashion designers, May 2024) and the buyers and purchasing agents group (May 2024); specialty ranges come from 2025-2026 Payscale, Salary.com, ZipRecruiter, Zippia and Comparably figures returned in search summaries. Textile/print and product merchandising pay are marked estimated because sources disagree or titles are broader.",
+ "researcher_notes": "Split into four design-side and three merchant-side jobs because postings and practitioner sources describe different daily work, tools and KPIs. Design side: apparel design (the look; SOC 27-1022), technical design (fit, specs, tech packs; distinct postings centered on fit sessions and PLM), textile and print design (fabric surface; often studio or freelance) and product development and sourcing (factory sampling, T&A calendars, costing). Merchant side: retail buying (vendor selection and negotiation), merchandise planning and allocation (open-to-buy, forecasts, stock distribution; allocation analyst is folded in as the entry rung), and brand-side product/line merchandising (line plans and pricing at a brand), kept separate from buying because the stakeholders (designers vs. vendors) and decisions differ even though the 'Merchandising Intern' title is used for both. Footwear and accessories design are titles of apparel design; trend forecasting (WGSN-style) is folded into design and buying because it is a small niche; visual merchandising and e-commerce site merchandising were left out for lack of searched pay evidence and overlap with store operations and digital marketing; non-fashion retail buying lives in supply.retail_buying. No emerging profile was added: McKinsey's State of Fashion 2026 frames AI as becoming a business necessity, but no search showed a separate new job. Pay: BLS figures only for SOC 27-1022 (fashion designers, May 2024) and the buyers and purchasing agents group (May 2024); specialty ranges come from 2025-2026 Payscale, Salary.com, ZipRecruiter, Zippia and Comparably figures returned in search summaries. Textile/print and product merchandising pay are marked estimated because sources disagree or titles are broader. | 2026-12 supplement: added fashion.visual_merchandising, fashion.ecommerce_merchandising, fashion.styling. Supplement adding three roles the original file left out. (1) Visual merchandising: in-store presentation (windows, displays, floor sets), store-level and head-office visual teams in one profile because they share the craft and path; window trimmer and display artist are alternative titles (BLS SOC 27-1026). (2) E-commerce merchandising: running the online assortment after it is bought (sort order, product pages, on-site promotions, homepage). It is kept separate from fashion.product_merchandising, which plans the line before it is designed, and from fashion.buying and fashion.merchandise_planning, which decide what and how much to buy. (3) Fashion styling: editorial, commercial/e-commerce and personal/wardrobe styling in one profile because the core craft (pulling, fitting and putting looks together) is shared; pay differs sharply by setting and is reported honestly, including freelance day rates. Costume design for film/theater was not included. No BLS projections were searched, so projections are null.",
  "specializations": [
   {
    "id": "fashion.apparel_design",
    "name": "Apparel and accessories design",
    "parent_field": "fashion",
+   "function": "design.fashion",
+   "industry_ids": [
+    "fashion_beauty",
+    "consumer_goods",
+    "retail",
+    "sports"
+   ],
    "subcategory": "Creating the styles in a seasonal collection",
    "status": "established",
    "summary": "You come up with what the clothes (or bags, shoes) look like for each season: research trends, sketch styles, pick fabrics and colors, and fix the samples until they are ready to sell.",
@@ -383,6 +390,14 @@
    "id": "fashion.technical_design",
    "name": "Technical design",
    "parent_field": "fashion",
+   "function": "design.fashion",
+   "industry_ids": [
+    "fashion_beauty",
+    "consumer_goods",
+    "retail",
+    "sports",
+    "manufacturing"
+   ],
    "subcategory": "Fit, specs and tech packs",
    "status": "established",
    "summary": "You make sure the clothes fit and get built right: you write the measurement specs a factory sews from, run fittings on a live model, and send exact fixes until the sample is approved.",
@@ -741,6 +756,13 @@
    "id": "fashion.textile_print_design",
    "name": "Textile and print design",
    "parent_field": "fashion",
+   "function": "design.fashion",
+   "industry_ids": [
+    "fashion_beauty",
+    "consumer_goods",
+    "retail",
+    "media_ent"
+   ],
    "subcategory": "Prints, graphics and fabric surface design",
    "status": "established",
    "summary": "You design the prints, patterns and graphics that go on the fabric itself, like florals, stripes and T-shirt graphics, and make them repeat cleanly and print in the right colors.",
@@ -1071,6 +1093,13 @@
    "id": "fashion.product_development",
    "name": "Product development and sourcing",
    "parent_field": "fashion",
+   "function": "supply.procurement",
+   "industry_ids": [
+    "fashion_beauty",
+    "consumer_goods",
+    "retail",
+    "manufacturing"
+   ],
    "subcategory": "Getting styles made by factories on time and on cost",
    "status": "established",
    "summary": "You are the link between the brand and the factories: you get samples made, negotiate cost, keep the calendar on track and make sure the clothes ship on time and at the right price.",
@@ -1417,6 +1446,11 @@
    "id": "fashion.buying",
    "name": "Fashion buying",
    "parent_field": "fashion",
+   "function": "supply.merchandising",
+   "industry_ids": [
+    "retail",
+    "fashion_beauty"
+   ],
    "subcategory": "Choosing what a store or site sells",
    "status": "established",
    "summary": "You decide which clothes a store or website carries in your category, how many to order and at what cost, and you are judged on whether they sell.",
@@ -1782,6 +1816,11 @@
    "id": "fashion.merchandise_planning",
    "name": "Merchandise planning and allocation",
    "parent_field": "fashion",
+   "function": "supply.merchandising",
+   "industry_ids": [
+    "retail",
+    "fashion_beauty"
+   ],
    "subcategory": "The numbers behind what gets bought and where it goes",
    "status": "established",
    "summary": "You build the budget for how much a retailer should buy, forecast sales, and decide how much stock goes to each store or warehouse, all in spreadsheets and planning systems.",
@@ -2146,6 +2185,13 @@
    "id": "fashion.product_merchandising",
    "name": "Product and line merchandising",
    "parent_field": "fashion",
+   "function": "supply.merchandising",
+   "industry_ids": [
+    "fashion_beauty",
+    "consumer_goods",
+    "retail",
+    "sports"
+   ],
    "subcategory": "Planning a brand's collection: what to make, how many, at what price",
    "status": "established",
    "summary": "At a brand, you plan the collection before it is designed: how many styles, which categories, which price points, and then you work with designers to cut the line to what will sell.",
@@ -2496,6 +2542,1221 @@
     }
    ],
    "researched_at": "2026-12-06"
+  },
+  {
+   "id": "fashion.visual_merchandising",
+   "name": "Visual merchandising",
+   "parent_field": "fashion",
+   "function": "design.interiors",
+   "industry_ids": [
+    "fashion_beauty",
+    "retail"
+   ],
+   "subcategory": "In-store presentation: windows, displays and floor sets",
+   "status": "established",
+   "summary": "You make a store look good and sell more: you design and build the window displays, dress the mannequins and arrange racks and tables so shoppers notice and buy what the store wants to sell.",
+   "titles": {
+    "entry": [
+     "Visual Merchandising Associate",
+     "Visual Merchandising Assistant",
+     "Visual Merchandising Coordinator",
+     "Display Assistant"
+    ],
+    "common": [
+     "Visual Merchandiser",
+     "Visual Manager (store)",
+     "Visual Merchandising Manager",
+     "Senior Visual Merchandiser"
+    ],
+    "alternative": [
+     "Display Artist",
+     "Window Dresser",
+     "Merchandise Displayer and Window Trimmer",
+     "Visual Presentation Specialist",
+     "Visual Merchandising Director"
+    ]
+   },
+   "industries": [
+    "Department stores",
+    "Apparel and specialty retail",
+    "Luxury retail",
+    "Beauty and accessories retail",
+    "Home furnishings retail"
+   ],
+   "employers": [
+    "Nordstrom",
+    "Macy's",
+    "Anthropologie (URBN)",
+    "Zara (Inditex)",
+    "Ralph Lauren",
+    "H&M"
+   ],
+   "seniority": [
+    {
+     "level": "entry",
+     "title": "Visual Merchandising Associate / Coordinator",
+     "years": "0-2"
+    },
+    {
+     "level": "mid",
+     "title": "Visual Merchandiser / Store Visual Manager",
+     "years": "2-5"
+    },
+    {
+     "level": "senior",
+     "title": "Regional or Head-office Visual Merchandising Manager",
+     "years": "5-10"
+    },
+    {
+     "level": "lead",
+     "title": "Director of Visual Merchandising",
+     "years": "10+"
+    }
+   ],
+   "progression": "Sales associate or visual associate -> Visual merchandiser / store visual manager -> Regional visual manager or head-office visual team -> Visual merchandising director (or store design and creative services)",
+   "related": [
+    "fashion.buying",
+    "fashion.ecommerce_merchandising",
+    "arch.commercial_interiors",
+    "brand.shopper_trade_marketing",
+    "events.experiential_marketing"
+   ],
+   "education": {
+    "typical": "Associate or bachelor's in visual merchandising, fashion merchandising, interior or display design is common; many store-level visual merchandisers start as sales associates with a portfolio of displays",
+    "certifications": [],
+    "pathways": [
+     "Retail sales associate who helps with displays, then visual associate",
+     "Fashion merchandising or display design program with a store internship",
+     "Head-office visual coordinator role after an internship"
+    ]
+   },
+   "new_grad_access": "medium",
+   "work": {
+    "description": "Visual merchandisers decide how product is shown so shoppers stop, try on and buy. In stores they build windows and focal-point displays, dress mannequins in full outfits, and run floor sets: moving fixtures and rehanging much of the store for a new season or promotion, often before opening or overnight. They follow a visual directive from head office (photos, fixture plans and rules), adapt it to their store's layout, and move product based on what is selling. Head-office visual teams design those directives, prototype them in a mock store and check photos from hundreds of stores for compliance.",
+    "responsibilities": [
+     "Design and build window and in-store displays",
+     "Plan and execute floor sets and seasonal changeovers",
+     "Dress mannequins and style outfits that feature key items",
+     "Apply head-office visual directives and fixture plans to the store's layout",
+     "Train store staff on folding, hanging and presentation standards",
+     "Adjust displays based on weekly sales of featured items"
+    ],
+    "day_to_day": [
+     "Arrive before opening to rebuild the front table around the new denim launch and its matching tops",
+     "Dress three mannequins in head-to-toe looks from the visual directive and swap in the jacket that sold out",
+     "Steam, size and color-block a wall of shirts so it reads from the store entrance",
+     "Climb a ladder to hang signage and adjust lighting in the front window",
+     "Photograph finished displays and upload them to head office for the compliance check"
+    ],
+    "weekly": [
+     "Read the weekly sales report and move slow sellers to better spots",
+     "Plan the next floor set with the store manager",
+     "Refresh one window or focal display",
+     "Coach sales associates on presentation standards"
+    ],
+    "projects": [
+     "Holiday windows built over several overnight shifts",
+     "A full-store floor set for a new season",
+     "A pop-up shop inside a department store",
+     "A head-office visual directive rolled out to 300 stores"
+    ],
+    "problems_solved": [
+     "Shoppers walking past without noticing new product",
+     "Key items not selling because they are hidden",
+     "Stores that look inconsistent with the brand"
+    ],
+    "stakeholders": [
+     "Store manager and sales associates",
+     "Regional and head-office visual teams",
+     "Buyers and merchandisers",
+     "Marketing and creative teams",
+     "Fixture and prop vendors"
+    ],
+    "collaboration": "Store-level visual merchandisers work with the store manager and associates; head-office teams work with buying, marketing and store design on each season's look.",
+    "environment": "On the sales floor, in stock rooms and on ladders; early-morning and overnight floor sets; head-office roles split time between an office and a mock store.",
+    "tools": [
+     "Visual directives and fixture plans",
+     "Mannequins, forms and props",
+     "Steamers, ladders and basic power tools",
+     "Store sales reports",
+     "Photo compliance apps",
+     "Adobe InDesign or Illustrator and SketchUp (head office)"
+    ],
+    "kpis": [
+     "Sales of featured items",
+     "Floor sets finished on time",
+     "Visual compliance scores",
+     "Store conversion and sales per square foot"
+    ],
+    "strategic_vs_exec": "Store roles are mostly execution of a plan from head office; head-office and director roles set the seasonal concept and standards.",
+    "entry_vs_senior": "Associates steam, fold, hang and help build displays; managers plan floor sets, design windows and train teams; directors set the visual strategy for the whole chain."
+   },
+   "skills": [
+    {
+     "id": "visual_merchandising",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Building windows, displays, mannequin looks and floor sets to brand standards"
+    },
+    {
+     "id": "visual_taste",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Color-blocking, balance and outfit pairing that draws the eye"
+    },
+    {
+     "id": "merchandising",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Knowing which items the business needs to push and putting them in the best spots"
+    },
+    {
+     "id": "physical_stamina",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Moving fixtures, climbing ladders and standing through overnight floor sets"
+    },
+    {
+     "id": "concepting",
+     "importance": 2,
+     "essential": false,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Coming up with window and display concepts for a season or launch"
+    },
+    {
+     "id": "space_planning",
+     "importance": 1,
+     "essential": false,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Fixture layouts and shopper flow through the store"
+    },
+    {
+     "id": "organization",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Running a floor set so every rack, sign and size is in place by opening"
+    },
+    {
+     "id": "hand_tools",
+     "importance": 1,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Assembling props, fixtures and signage"
+    },
+    {
+     "id": "teaching_explaining",
+     "importance": 1,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Training associates on folding, hanging and display standards"
+    },
+    {
+     "id": "data_analysis",
+     "importance": 1,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Reading weekly sales of featured items to decide what to move"
+    }
+   ],
+   "differentiating_skills": [
+    "visual_merchandising",
+    "visual_taste",
+    "physical_stamina",
+    "concepting"
+   ],
+   "motivations": {
+    "primary": [
+     "creativity",
+     "tangible"
+    ],
+    "secondary": [
+     "influence",
+     "variety"
+    ],
+    "why_rewarding": "You see your idea built in real life the same day, and you can watch shoppers stop at it and buy.",
+    "drawn_to": "Hands-on creative people who love fashion and want to make physical things, not sit at a screen.",
+    "not_for": "People who want a desk job, regular daytime hours or high pay early on."
+   },
+   "dims": {
+    "collab": 1,
+    "structure": 0,
+    "mode": -1,
+    "level": 1,
+    "pace": 1,
+    "variability": 1,
+    "audience": 0,
+    "autonomy": 0,
+    "breadth": 0,
+    "horizon": 1,
+    "stability": -1,
+    "competition": -1,
+    "schedule": -1,
+    "location": -2,
+    "physical": 2
+   },
+   "experience": {
+    "stressors": [
+     "Overnight and early-morning floor sets",
+     "Holiday season deadlines",
+     "Store staff who do not keep displays up"
+    ],
+    "frustrations": [
+     "Head-office directives that do not fit your store's layout",
+     "Low budgets for props",
+     "Displays undone by busy weekends"
+    ],
+    "burnout_risk": "medium",
+    "hours": "About 40; early starts and overnight shifts around floor sets; weekends and heavy weeks before holidays",
+    "work_life": "Store retail schedule with seasonal crunches; head-office roles are closer to office hours.",
+    "loves": [
+     "Building something you can see",
+     "Fashion every day",
+     "Watching a display sell product"
+    ],
+    "dislikes": [
+     "Physical strain",
+     "Odd hours",
+     "Modest store-level pay"
+    ]
+   },
+   "pay": {
+    "region": "US",
+    "currency": "USD",
+    "entry": {
+     "low": 39256,
+     "high": 48474
+    },
+    "mid": {
+     "low": 49000,
+     "high": 107000
+    },
+    "senior": {
+     "low": 93486,
+     "high": 116197
+    },
+    "median": 39390,
+    "median_basis": "O*NET national median for SOC 27-1026 Merchandise displayers and window trimmers (BLS 2025 wage data; direct SOC, but it also includes non-fashion store displays)",
+    "confidence": "sourced",
+    "source_ids": [
+     "x1",
+     "x2",
+     "x3",
+     "x4",
+     "x5"
+    ],
+    "structure": "Store-level roles are usually hourly; manager and head-office roles are salaried with a small bonus and employee discount.",
+    "variability": "low",
+    "factors": [
+     "Store-level vs head office",
+     "Luxury vs mass retail",
+     "Metro",
+     "Managing multiple stores"
+    ],
+    "geography": "Head-office visual teams cluster in New York, Los Angeles, Seattle and other retail headquarters cities; store roles are everywhere.",
+    "notes": "Entry: Salary.com visual merchandiser range where most earners fall, $39,256-$48,474 (median about $44,403). Mid: PayScale visual merchandising manager middle 80%, about $49k-$107k (average $73,848, 2026). Senior: Salary.com visual merchandising manager 25th-75th percentile, $93,486-$116,197 (average $101,982, April 2026). BLS OEWS mean wage for SOC 27-1026 is $39,040 ($18.77/hour). Hourly store pay x 2080 for annual."
+   },
+   "outlook": {
+    "demand": "mixed",
+    "projection": null,
+    "trends": [
+     "Fewer physical stores in some chains but bigger investment in flagship and experiential stores",
+     "Head-office teams sending digital visual directives and checking store photos remotely",
+     "Pop-up shops and shop-in-shops"
+    ],
+    "emerging": [
+     "Experiential and flagship store design",
+     "Visual merchandising for shop-in-shops and pop-ups"
+    ],
+    "ai_exposure": "low",
+    "ai_notes": "AI can draft layouts, planograms and directives and score store photos for compliance, but building displays and dressing mannequins stays physical.",
+    "stability": "Tied to store retail; head-office roles are fewer and more competitive.",
+    "advancement": "Regional or head-office visual management, store design, creative services or a move into buying or marketing.",
+    "future_specializations": [
+     "Experiential retail design",
+     "Digital visual directive and compliance"
+    ]
+   },
+   "confidence": 0.6,
+   "missing": [
+    "outlook.projection"
+   ],
+   "claims": [
+    {
+     "text": "O*NET: national median for merchandise displayers and window trimmers (SOC 27-1026) is $39,390 (BLS 2025 wage data).",
+     "source_id": "x1",
+     "kind": "verified"
+    },
+    {
+     "text": "BLS OEWS: SOC 27-1026 employment 175,790 with a mean wage of $18.77/hour or $39,040/year.",
+     "source_id": "x2",
+     "kind": "verified"
+    },
+    {
+     "text": "Salary.com: visual merchandiser median about $44,403, with most earners between $39,256 and $48,474; the role typically requires 2-4 years of related experience.",
+     "source_id": "x3",
+     "kind": "verified"
+    },
+    {
+     "text": "Salary.com: visual merchandising manager average $101,982, 25th-75th percentile $93,486-$116,197 (April 2026).",
+     "source_id": "x4",
+     "kind": "verified"
+    },
+    {
+     "text": "PayScale: visual merchandising manager average $73,848 in 2026, middle 80% about $49k-$107k.",
+     "source_id": "x5",
+     "kind": "verified"
+    },
+    {
+     "text": "Visual merchandiser duties include producing window displays, signs, interior displays, floor plans and special promotion displays.",
+     "source_id": "x6",
+     "kind": "verified"
+    },
+    {
+     "text": "Glassdoor describes visual merchandisers as developing creative visual concepts to build attractive store displays.",
+     "source_id": "x7",
+     "kind": "verified"
+    },
+    {
+     "text": "Overnight floor sets, ladder work and head-office directives are judged from typical store visual roles.",
+     "kind": "inference"
+    }
+   ],
+   "researched_at": "2026-12-06"
+  },
+  {
+   "id": "fashion.ecommerce_merchandising",
+   "name": "E-commerce merchandising",
+   "parent_field": "fashion",
+   "function": "supply.merchandising",
+   "industry_ids": [
+    "fashion_beauty",
+    "retail",
+    "consumer_goods"
+   ],
+   "subcategory": "Online store: site assortment, product pages, sort order and on-site promotions",
+   "status": "established",
+   "summary": "You run the online version of the store shelf: you decide which clothes show up first on each page of a fashion website, make sure every product page is right, and set up sales on the site, then watch what people click and buy.",
+   "titles": {
+    "entry": [
+     "E-commerce Merchandising Assistant",
+     "Assistant Site Merchandiser",
+     "E-commerce Coordinator",
+     "Digital Merchandising Coordinator"
+    ],
+    "common": [
+     "E-commerce Merchandiser",
+     "Site Merchandiser",
+     "Digital Merchandiser",
+     "E-commerce Merchandising Manager"
+    ],
+    "alternative": [
+     "Online Merchandiser",
+     "Onsite Merchandiser",
+     "Digital Merchandising Analyst",
+     "Category Merchandiser (e-commerce)",
+     "Marketplace Merchandiser"
+    ]
+   },
+   "industries": [
+    "Apparel and footwear brands (direct-to-consumer)",
+    "Department stores and fashion retailers",
+    "Online fashion retailers",
+    "Beauty and accessories brands"
+   ],
+   "employers": [
+    "Nordstrom",
+    "Revolve",
+    "AMIRI",
+    "Macy's",
+    "Urban Outfitters (URBN)"
+   ],
+   "seniority": [
+    {
+     "level": "entry",
+     "title": "Assistant Site Merchandiser / E-commerce Coordinator",
+     "years": "0-2"
+    },
+    {
+     "level": "mid",
+     "title": "E-commerce Merchandiser / Site Merchandiser",
+     "years": "2-5"
+    },
+    {
+     "level": "senior",
+     "title": "E-commerce Merchandising Manager",
+     "years": "5-8"
+    },
+    {
+     "level": "lead",
+     "title": "Director of Digital Merchandising / E-commerce",
+     "years": "8+"
+    }
+   ],
+   "progression": "Assistant / coordinator -> Site merchandiser -> E-commerce merchandising manager -> Director of digital merchandising or e-commerce (or a move into buying, planning or growth marketing)",
+   "related": [
+    "fashion.product_merchandising",
+    "fashion.merchandise_planning",
+    "fashion.buying",
+    "fashion.visual_merchandising",
+    "visual.photo_content"
+   ],
+   "education": {
+    "typical": "Bachelor's in fashion merchandising, marketing, business or a related field",
+    "certifications": [],
+    "pathways": [
+     "E-commerce or merchandising internship at a retailer or brand",
+     "E-commerce coordinator role loading product, then site merchandiser",
+     "Retail store experience plus spreadsheet and analytics skills"
+    ]
+   },
+   "new_grad_access": "medium",
+   "work": {
+    "description": "E-commerce merchandisers decide how a brand's or retailer's products are shown online once they have been bought. They set the order of products on category and search pages using rules in the commerce platform (pinning new arrivals, boosting best sellers, burying sold-out sizes), check that every product page has the right photos, copy, size chart and attributes, and build landing pages and homepage spots for launches. They set up on-site promotions and sale sections with marketing, then read daily analytics to see which pages convert and which products need a push. Unlike line or product merchandisers, they do not decide what gets designed or bought; they get the most sales out of what is already in stock.",
+    "responsibilities": [
+     "Set and test the sort order of category and search result pages",
+     "Launch new arrivals and keep product pages complete and accurate",
+     "Plan homepage and landing page placements with marketing and creative",
+     "Set up on-site promotions, sale sections and markdown pages",
+     "Report weekly on conversion, sell-through and page performance",
+     "Flag low-stock or broken-size products and push overstocked ones"
+    ],
+    "day_to_day": [
+     "Open the morning dashboard in Google Analytics and see that the dresses page converts worse than last week",
+     "Pin 20 new arrivals to the top of 'New In' and bury styles with only one size left using sorting rules in Salesforce Commerce Cloud",
+     "Chase the photo studio for missing back-view images on 15 products before launch",
+     "Fix product pages where the fabric or size chart is wrong",
+     "Build the 'Friends and Family 25% off' sale page and test that the promo applies at checkout"
+    ],
+    "weekly": [
+     "Trading meeting with buyers and planners on which styles to push",
+     "Homepage and email calendar planning with marketing",
+     "New-arrival drops and product page QA",
+     "Review of A/B tests on default sort order"
+    ],
+    "projects": [
+     "Black Friday site plan: sale pages, sort rules and homepage takeovers",
+     "Launch a new collection with its own landing page",
+     "Test whether sorting by best sellers beats sorting by newest",
+     "Clean up product attributes so filters (color, fit, length) work"
+    ],
+    "problems_solved": [
+     "Good products buried where shoppers never see them",
+     "Lost sales from broken or incomplete product pages",
+     "Overstock that needs to sell before markdowns get deeper"
+    ],
+    "stakeholders": [
+     "Buyers and merchandise planners",
+     "E-commerce and growth marketing",
+     "Photo studio and copywriters",
+     "Site developers and product managers",
+     "Customer service"
+    ],
+    "collaboration": "Sits between the buying team, which owns the product, and the marketing and site teams, which own traffic and the website; constant coordination by chat and weekly trading meetings.",
+    "environment": "Office or hybrid at a brand or retailer headquarters; mostly at a laptop.",
+    "tools": [
+     "Salesforce Commerce Cloud, Shopify or Adobe Commerce admin",
+     "Google Analytics or Adobe Analytics",
+     "Excel",
+     "Product information management (PIM) systems",
+     "On-site search and sorting tools",
+     "A/B testing tools such as Optimizely"
+    ],
+    "kpis": [
+     "Conversion rate and add-to-cart rate",
+     "Revenue per visit",
+     "Sell-through of featured styles",
+     "Time from product arrival to live on site",
+     "Promotion revenue and margin"
+    ],
+    "strategic_vs_exec": "Mostly hands-on execution at the start; managers set the site trading strategy and decide what the homepage and promotions push each week.",
+    "entry_vs_senior": "Assistants load products, fix pages and update sort rules; merchandisers plan launches and read the analytics; managers own the online sales target and the trading calendar."
+   },
+   "skills": [
+    {
+     "id": "site_merchandising",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Sort rules, product pages, landing pages and on-site promotions in the commerce platform"
+    },
+    {
+     "id": "data_analysis",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Reading conversion, traffic and sell-through to decide what to move up or down"
+    },
+    {
+     "id": "spreadsheets",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Weekly trading reports and launch trackers"
+    },
+    {
+     "id": "merchandising",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Understanding the assortment and which styles the business needs to sell"
+    },
+    {
+     "id": "consumer_insight",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Knowing what online shoppers click, filter and buy"
+    },
+    {
+     "id": "visual_taste",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Making category pages and landing pages look curated, not random"
+    },
+    {
+     "id": "attention_to_detail",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Catching wrong prices, sizes and photos before they go live"
+    },
+    {
+     "id": "experimentation",
+     "importance": 1,
+     "essential": false,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "A/B tests of default sort order and page layouts"
+    },
+    {
+     "id": "marketing_analytics",
+     "importance": 1,
+     "essential": false,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Linking promotions and traffic sources to sales"
+    },
+    {
+     "id": "copywriting",
+     "importance": 1,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Product names, descriptions and banner copy"
+    },
+    {
+     "id": "seo_sem",
+     "importance": 1,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Product page titles and attributes that search engines can read"
+    },
+    {
+     "id": "stakeholder_mgmt",
+     "importance": 1,
+     "essential": false,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Balancing what buyers, marketing and site teams each want on the homepage"
+    }
+   ],
+   "differentiating_skills": [
+    "site_merchandising",
+    "data_analysis",
+    "experimentation",
+    "consumer_insight"
+   ],
+   "motivations": {
+    "primary": [
+     "data",
+     "influence"
+    ],
+    "secondary": [
+     "creativity",
+     "achievement"
+    ],
+    "why_rewarding": "You change the site in the morning and see sales move by the afternoon.",
+    "drawn_to": "Fashion lovers who also like numbers and screens and want fast feedback on their decisions.",
+    "not_for": "People who want to design product, work with physical clothes, or avoid detail-heavy work."
+   },
+   "dims": {
+    "collab": 1,
+    "structure": 0,
+    "mode": 1,
+    "level": 1,
+    "pace": 2,
+    "variability": 0,
+    "audience": -1,
+    "autonomy": 0,
+    "breadth": 1,
+    "horizon": 2,
+    "stability": 0,
+    "competition": 0,
+    "schedule": 0,
+    "location": 1,
+    "physical": -2
+   },
+   "experience": {
+    "stressors": [
+     "Black Friday and big sale launches",
+     "Errors that go live to every shopper",
+     "Competing requests for homepage space"
+    ],
+    "frustrations": [
+     "Missing photos and product data",
+     "Platform limits and slow site releases",
+     "Last-minute promotion changes"
+    ],
+    "burnout_risk": "medium",
+    "hours": "40-50; spikes before holiday and sale launches, sometimes late-night or early-morning go-lives",
+    "work_life": "Mostly regular office or hybrid hours outside peak season.",
+    "loves": [
+     "Fast feedback from data",
+     "Fashion without the factory side",
+     "Seeing a launch sell"
+    ],
+    "dislikes": [
+     "Repetitive product-loading work early on",
+     "Peak-season crunch",
+     "Being blamed for sales you cannot fully control"
+    ]
+   },
+   "pay": {
+    "region": "US",
+    "currency": "USD",
+    "entry": {
+     "low": null,
+     "high": null
+    },
+    "mid": {
+     "low": 60621,
+     "high": 80558
+    },
+    "senior": {
+     "low": null,
+     "high": null
+    },
+    "median": 73030,
+    "median_basis": "Salary.com average for Ecommerce Merchandiser (an average, not a BLS median; no BLS SOC matches this job)",
+    "confidence": "sourced",
+    "source_ids": [
+     "x8",
+     "x9"
+    ],
+    "structure": "Salary plus small annual bonus; some entry roles are hourly.",
+    "variability": "low",
+    "factors": [
+     "Metro (New York and Los Angeles pay more)",
+     "Brand vs retailer",
+     "Luxury vs mass",
+     "Managing a team or a whole site"
+    ],
+    "geography": "Jobs cluster in New York, Los Angeles and other retail headquarters cities; more remote and hybrid options than store roles.",
+    "notes": "Mid range is Salary.com's Ecommerce Merchandiser range ($60,621-$80,558, average $73,030). Job board listings found in the same search ran from about $17-20 per hour for entry roles to $80k-$100k for a New York fashion site merchandiser and $110k-$115k for an e-commerce merchandising manager, but entry and senior ranges were not sourced from a salary database."
+   },
+   "outlook": {
+    "demand": "growing",
+    "projection": null,
+    "trends": [
+     "More fashion sales online and through apps",
+     "Algorithmic and personalized sort order",
+     "Retail media and marketplaces adding new on-site placements"
+    ],
+    "emerging": [
+     "Personalization and search merchandising",
+     "Marketplace merchandising (Amazon, Zalando-style marketplaces)"
+    ],
+    "ai_exposure": "high",
+    "ai_notes": "Commerce platforms increasingly auto-sort and personalize pages and AI writes product descriptions, so the job shifts from moving products by hand to setting rules, testing and deciding what the business wants to push.",
+    "stability": "Steady demand at brands and retailers, but automation may shrink junior product-loading work.",
+    "advancement": "E-commerce merchandising manager, director of e-commerce, or moves into buying, planning or growth marketing.",
+    "future_specializations": [
+     "Search and personalization merchandising",
+     "Marketplace merchandising"
+    ]
+   },
+   "confidence": 0.55,
+   "missing": [
+    "pay.entry",
+    "pay.senior",
+    "outlook.projection"
+   ],
+   "claims": [
+    {
+     "text": "Salary.com: Ecommerce Merchandiser average $73,030 per year, range $60,621-$80,558.",
+     "source_id": "x8",
+     "kind": "verified"
+    },
+    {
+     "text": "E-commerce merchandiser postings describe managing the product catalog and optimizing the shopping experience through product merchandising, site search and product promotions that raise conversion, often asking for 3+ years in e-commerce merchandising and Google Analytics or Shopify skills.",
+     "source_id": "x9",
+     "kind": "common_pattern"
+    },
+    {
+     "text": "AMIRI, a luxury fashion brand, has posted an Assistant Site Merchandiser role.",
+     "source_id": "x10",
+     "kind": "verified"
+    },
+    {
+     "text": "Salesforce Commerce Cloud sorting rules can order products by revenue, units ordered, conversion rate and availability; well-configured rules can raise add-to-basket and conversion rates.",
+     "source_id": "x11",
+     "kind": "verified"
+    },
+    {
+     "text": "Adobe Commerce Live Search lets merchandisers override automatic sort order with pin, boost, bury and hide rules on category pages.",
+     "source_id": "x12",
+     "kind": "verified"
+    },
+    {
+     "text": "Many e-commerce sites show products in a 'default' sort order, and testing which default sort gives the best click-through and conversion is a standard optimization.",
+     "source_id": "x13",
+     "kind": "verified"
+    },
+    {
+     "text": "Growth outlook and AI exposure are judgments from the shift to online shopping and automated sorting tools; no projection was sourced.",
+     "kind": "inference"
+    }
+   ],
+   "researched_at": "2026-12-06"
+  },
+  {
+   "id": "fashion.styling",
+   "name": "Fashion styling",
+   "parent_field": "fashion",
+   "function": "design.fashion",
+   "industry_ids": [
+    "fashion_beauty",
+    "media_ent",
+    "retail",
+    "advertising"
+   ],
+   "subcategory": "Editorial, commercial and e-commerce shoots, and personal/wardrobe styling",
+   "status": "established",
+   "summary": "You pick and put together the clothes and accessories people wear in photos, videos, shows or everyday life, from dressing models for an online store's product shots to building a client's wardrobe.",
+   "titles": {
+    "entry": [
+     "Styling Assistant",
+     "Assistant Stylist",
+     "E-commerce Styling Assistant",
+     "Fashion Assistant (magazine)",
+     "Wardrobe Assistant"
+    ],
+    "common": [
+     "Stylist",
+     "Fashion Stylist",
+     "Wardrobe Stylist",
+     "E-commerce Stylist"
+    ],
+    "alternative": [
+     "Personal Stylist",
+     "Personal Shopper",
+     "Celebrity Stylist",
+     "Fashion Editor (styling)",
+     "Digital / Online Stylist",
+     "Commercial Stylist"
+    ]
+   },
+   "industries": [
+    "Fashion e-commerce and retail",
+    "Advertising and photo/video production",
+    "Magazines and digital media",
+    "Music, TV and celebrity entertainment",
+    "Personal styling services"
+   ],
+   "employers": [
+    "Revolve",
+    "Stitch Fix",
+    "Nordstrom",
+    "Wantable",
+    "Condé Nast"
+   ],
+   "seniority": [
+    {
+     "level": "entry",
+     "title": "Styling Assistant / E-commerce Styling Assistant",
+     "years": "0-3"
+    },
+    {
+     "level": "mid",
+     "title": "Stylist (in-house or freelance)",
+     "years": "3-7"
+    },
+    {
+     "level": "senior",
+     "title": "Senior / Lead Stylist with a regular client list",
+     "years": "7+"
+    },
+    {
+     "level": "lead",
+     "title": "Fashion Director, Celebrity Stylist or Creative Director",
+     "years": "10+"
+    }
+   ],
+   "progression": "Intern or assistant to a stylist (or e-commerce styling assistant) -> stylist on smaller shoots and in-house studios -> freelance stylist with an agent and regular clients -> fashion director, celebrity stylist or creative director",
+   "related": [
+    "visual.photo_content",
+    "visual.art_direction",
+    "comms.lifestyle_pr",
+    "fashion.visual_merchandising",
+    "beauty.retail_beauty_advisor"
+   ],
+   "education": {
+    "typical": "No set degree; fashion, design or communications degrees are common, but portfolio and assisting experience matter most",
+    "certifications": [],
+    "pathways": [
+     "Intern or assist an established stylist (often low or unpaid at first)",
+     "Magazine fashion closet or fashion assistant role",
+     "In-house e-commerce styling assistant at a retailer's photo studio",
+     "Retail personal stylist at a department store or online styling service"
+    ]
+   },
+   "new_grad_access": "medium",
+   "work": {
+    "description": "Stylists choose and assemble the outfits that appear in photos, videos, shows or a client's real life. In-house e-commerce stylists dress models or lay out product for dozens of looks a day, clipping and pinning garments so they look perfect on camera and following the brand's style guide. Freelance stylists for advertising and editorial shoots get a creative brief and budget, pull samples from brand PR showrooms and buy from stores, run fittings with talent, dress people on set and then return or track every piece. Personal and wardrobe stylists work with individual clients: closet edits, shopping and building outfits, or picking items for a subscription box. Assistants do the pulls, returns, steaming and sample tracking.",
+    "responsibilities": [
+     "Turn a creative brief or client goal into outfits",
+     "Pull samples from showrooms and PR, and buy or rent pieces within budget",
+     "Run fittings and dress models or clients on set",
+     "Track, return and account for every borrowed sample",
+     "Build mood boards and look lists before shoots",
+     "Find and keep clients and bookings (freelance)"
+    ],
+    "day_to_day": [
+     "Steam and size-sort 40 looks on the rolling rack the night before an e-commerce shoot",
+     "Clip and pin a blazer behind the model so it fits perfectly on camera, then switch to the next look in under five minutes",
+     "Email three PR showrooms to request size 4 samples for a magazine story and arrange courier pickups",
+     "Run a fitting with a musician for a video shoot and swap the boots the director does not like",
+     "Log returns against the sample list so nothing goes missing and the shoot is not billed for a lost dress"
+    ],
+    "weekly": [
+     "Prep, shoot and return days for each job",
+     "Pitching and following up with photographers, agents and brands for bookings",
+     "Shopping and showroom visits to stay current",
+     "Invoicing and chasing payments (freelance)"
+    ],
+    "projects": [
+     "A brand's seasonal lookbook or campaign",
+     "An e-commerce studio shooting a new collection",
+     "A magazine fashion story",
+     "A client's wardrobe refresh for a new job or event"
+    ],
+    "problems_solved": [
+     "Making clothes look as good as possible in photos so they sell",
+     "Giving a shoot or campaign a clear look",
+     "Helping a person feel confident in what they wear"
+    ],
+    "stakeholders": [
+     "Photographers and art directors",
+     "Models, talent and clients",
+     "Brand PR showrooms",
+     "Hair and makeup artists",
+     "Producers and e-commerce studio managers"
+    ],
+    "collaboration": "Works as part of a shoot crew (photographer, art director, hair and makeup, producer); personal stylists work one-on-one with clients.",
+    "environment": "Studios, locations, showrooms, stores and clients' homes; long days on your feet; freelance work comes in bursts.",
+    "tools": [
+     "Rolling racks, steamers and clips",
+     "Garment bags and sample tracking sheets",
+     "Mood boards (Pinterest, Google Slides)",
+     "Shoot call sheets and shot lists",
+     "Instagram and a portfolio site",
+     "Invoicing apps"
+    ],
+    "kpis": [
+     "Client and photographer rebookings",
+     "Shoots finished on schedule (looks per day for e-commerce)",
+     "Sample returns with no losses",
+     "Portfolio quality and published credits"
+    ],
+    "strategic_vs_exec": "Mostly hands-on execution on set; senior stylists and fashion directors shape the creative concept.",
+    "entry_vs_senior": "Assistants steam, pull, return and track samples, often for low day rates; established stylists choose the looks, pitch concepts and command higher day rates."
+   },
+   "skills": [
+    {
+     "id": "wardrobe_styling",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Pulling, fitting, clipping and dressing looks for camera or for a client"
+    },
+    {
+     "id": "visual_taste",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Putting together outfits, colors and accessories that look right and fit the brief"
+    },
+    {
+     "id": "networking",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Getting booked through photographers, agents, PR contacts and past clients"
+    },
+    {
+     "id": "organization",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Tracking hundreds of borrowed samples, sizes and return dates"
+    },
+    {
+     "id": "relationship_building",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Keeping PR showrooms willing to lend and clients coming back"
+    },
+    {
+     "id": "trend_forecasting",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Knowing which brands, silhouettes and looks are current"
+    },
+    {
+     "id": "client_book_building",
+     "importance": 2,
+     "essential": false,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Turning one-off shoots or clients into regular bookings"
+    },
+    {
+     "id": "physical_stamina",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Carrying garment bags and standing through 10-12 hour shoot days"
+    },
+    {
+     "id": "resilience",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Handling irregular income, rejection and low-paid assisting years"
+    },
+    {
+     "id": "budgeting",
+     "importance": 1,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Spending a shoot's wardrobe budget and tracking receipts"
+    },
+    {
+     "id": "empathy",
+     "importance": 1,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Personal styling with clients who are self-conscious about their bodies"
+    },
+    {
+     "id": "composure_under_pressure",
+     "importance": 1,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Fixing a wardrobe problem in seconds while a whole crew waits"
+    }
+   ],
+   "differentiating_skills": [
+    "wardrobe_styling",
+    "visual_taste",
+    "networking",
+    "client_book_building"
+   ],
+   "motivations": {
+    "primary": [
+     "creativity",
+     "variety",
+     "autonomy"
+    ],
+    "secondary": [
+     "recognition",
+     "people",
+     "helping"
+    ],
+    "why_rewarding": "Your eye is the product: you see your looks in a campaign, a magazine or on a happy client, and every job is different.",
+    "drawn_to": "People obsessed with clothes and images who like fast, social, on-set work and can hustle for their own bookings.",
+    "not_for": "People who need a steady paycheck early on, dislike self-promotion, or want predictable hours."
+   },
+   "dims": {
+    "collab": 1,
+    "structure": 1,
+    "mode": -2,
+    "level": 1,
+    "pace": 2,
+    "variability": 2,
+    "audience": 1,
+    "autonomy": 1,
+    "breadth": 0,
+    "horizon": 2,
+    "stability": 2,
+    "competition": 1,
+    "schedule": 1,
+    "location": -2,
+    "physical": 1
+   },
+   "experience": {
+    "stressors": [
+     "Irregular income and slow seasons",
+     "Lost or damaged samples you are responsible for",
+     "Last-minute changes on set"
+    ],
+    "frustrations": [
+     "Editorial work that pays little or nothing",
+     "Late client payments",
+     "Years of low-paid assisting"
+    ],
+    "burnout_risk": "high",
+    "hours": "Irregular; 10-12 hour shoot days plus prep and return days; quiet weeks between jobs",
+    "work_life": "Freelancers control which jobs they take but not when shoots happen; in-house e-commerce stylists work steadier studio hours.",
+    "loves": [
+     "Creative variety",
+     "Being on set with a team",
+     "Seeing your work published"
+    ],
+    "dislikes": [
+     "Money uncertainty",
+     "Physical, long days",
+     "Constant self-promotion"
+    ]
+   },
+   "pay": {
+    "region": "US",
+    "currency": "USD",
+    "entry": {
+     "low": 43937,
+     "high": null
+    },
+    "mid": {
+     "low": null,
+     "high": null
+    },
+    "senior": {
+     "low": null,
+     "high": 66915
+    },
+    "median": 55923,
+    "median_basis": "Salary.com national median for Fashion Stylist (April 2025; reflects employed, posted roles, not freelance income). No BLS SOC covers fashion stylists.",
+    "confidence": "sourced",
+    "source_ids": [
+     "x14",
+     "x15",
+     "x16",
+     "x17",
+     "x18",
+     "x19"
+    ],
+    "structure": "Freelance: day rates (shoot, prep and return days), hourly or per project, no benefits. In-house e-commerce stylists: often hourly. Personal stylists: hourly, package or commission.",
+    "variability": "high",
+    "factors": [
+     "Freelance vs in-house",
+     "Advertising vs editorial vs e-commerce",
+     "Reputation and agent",
+     "New York and Los Angeles vs elsewhere"
+    ],
+    "geography": "Work concentrates in New York and Los Angeles, where rates are highest; elsewhere work is mostly e-commerce, catalog and personal styling.",
+    "notes": "Honest picture: freelance income depends on days booked, which no source gave. Vault (undated) says most stylists average about $350-$500 per day and well-known stylists $1,000+; Chron says assistants earn about $150-$300 per day. Editorial pays least, advertising and commercials pay most (Wikipedia). In-house e-commerce stylist postings on ZipRecruiter run roughly $9-$32 per hour; PayScale's wardrobe stylist median is about $22 per hour (about $45,800 a year if full-time x2080, which many are not). Entry low and senior high are Salary.com's 10th and 90th percentiles for fashion stylists ($43,937-$66,915); top freelance and celebrity stylists earn far more, but no sourced figure."
+   },
+   "outlook": {
+    "demand": "mixed",
+    "projection": null,
+    "trends": [
+     "Steady demand for e-commerce product shoots and social content",
+     "Shrinking magazine budgets",
+     "Online styling services and subscription boxes"
+    ],
+    "emerging": [
+     "Content and social-media styling for brands and creators",
+     "Virtual and online personal styling"
+    ],
+    "ai_exposure": "medium",
+    "ai_notes": "AI-generated model images and virtual try-on can replace some basic e-commerce shoots, and recommendation algorithms do part of online personal styling; on-set and celebrity styling stay human.",
+    "stability": "Low for freelancers; in-house e-commerce and retail styling jobs are steadier but pay less.",
+    "advancement": "Higher day rates and bigger clients, an agent, fashion director, creative director or a move into art direction or brand roles.",
+    "future_specializations": [
+     "Social content styling",
+     "Virtual styling"
+    ]
+   },
+   "confidence": 0.5,
+   "missing": [
+    "pay.mid",
+    "pay.freelance_annual",
+    "outlook.projection"
+   ],
+   "claims": [
+    {
+     "text": "Salary.com: fashion stylist national median about $55,923 (April 2025), 10th-90th percentile about $43,937-$66,915.",
+     "source_id": "x14",
+     "kind": "verified"
+    },
+    {
+     "text": "PayScale: wardrobe fashion stylist median pay is about $22 per hour (2026), with many early-career and part-time roles.",
+     "source_id": "x15",
+     "kind": "verified"
+    },
+    {
+     "text": "ZipRecruiter e-commerce stylist postings mostly pay hourly, roughly $9-$32 per hour.",
+     "source_id": "x16",
+     "kind": "common_pattern"
+    },
+    {
+     "text": "Vault: most stylists average approximately $350-$500 per day; a well-known stylist can demand $1,000 or more a day.",
+     "source_id": "x17",
+     "kind": "verified"
+    },
+    {
+     "text": "Wardrobe stylists are paid hourly, by day rate or by project; advertising and commercial work pays the most and editorial pays less.",
+     "source_id": "x18",
+     "kind": "verified"
+    },
+    {
+     "text": "Chron: assistant stylists earn about $150-$300 a day.",
+     "source_id": "x19",
+     "kind": "verified"
+    },
+    {
+     "text": "Burnout, hours and the long low-paid assisting path are judged from practitioner accounts of freelance styling; AI-image risk is an inference.",
+     "kind": "inference"
+    }
+   ],
+   "researched_at": "2026-12-06"
   }
  ],
  "clusters": [
@@ -2670,6 +3931,267 @@
      "pattern": "Picks the line plan, cutting the line and price tiers"
     }
    ]
+  },
+  {
+   "id": "fashion.cx1",
+   "name": "Making product look good in a store: visual merchandiser, store designer or shopper marketer?",
+   "members": [
+    "fashion.visual_merchandising",
+    "arch.commercial_interiors",
+    "brand.shopper_trade_marketing"
+   ],
+   "common": "All three shape what shoppers see and feel inside a store.",
+   "differences": [
+    {
+     "id": "fashion.visual_merchandising",
+     "distinct": "Builds the windows, mannequins and displays by hand and changes them every season",
+     "responsibilities": "Windows, displays, floor sets, store standards",
+     "skills": [
+      "visual_merchandising",
+      "visual_taste",
+      "physical_stamina"
+     ],
+     "motivations": [
+      "creativity",
+      "tangible"
+     ],
+     "preferences": "Hands-on, in-store, early and overnight hours"
+    },
+    {
+     "id": "arch.commercial_interiors",
+     "distinct": "Designs the permanent store interior (walls, lighting, fixtures) in CAD, years ahead",
+     "responsibilities": "Space plans, drawings, finishes and code",
+     "skills": [
+      "space_planning",
+      "cad",
+      "ffe_specification"
+     ],
+     "motivations": [
+      "creativity",
+      "building"
+     ],
+     "preferences": "Desk-based design, long project cycles"
+    },
+    {
+     "id": "brand.shopper_trade_marketing",
+     "distinct": "Works for the brand selling into a retailer and plans in-store promotions and retail media",
+     "responsibilities": "Retailer programs, promotions, displays budget",
+     "skills": [
+      "consumer_insight",
+      "account_mgmt",
+      "data_analysis"
+     ],
+     "motivations": [
+      "influence",
+      "data"
+     ],
+     "preferences": "Office-based, analytical, retailer-facing"
+    }
+   ],
+   "question_ids": [
+    "fashion.qx1",
+    "fashion.qx3"
+   ],
+   "fit_patterns": [
+    {
+     "id": "fashion.visual_merchandising",
+     "pattern": "Picks building the front window and early-morning floor sets on your feet"
+    }
+   ]
+  },
+  {
+   "id": "fashion.cx2",
+   "name": "Which kind of merchandiser: online site, line planning, planning or buying?",
+   "members": [
+    "fashion.ecommerce_merchandising",
+    "fashion.product_merchandising",
+    "fashion.merchandise_planning",
+    "fashion.buying"
+   ],
+   "common": "All four are called 'merchandising' and are judged on whether product sells.",
+   "differences": [
+    {
+     "id": "fashion.ecommerce_merchandising",
+     "distinct": "Decides how already-bought product is shown and promoted on the website, day to day",
+     "responsibilities": "Sort order, product pages, landing pages, on-site promos",
+     "skills": [
+      "site_merchandising",
+      "data_analysis",
+      "experimentation"
+     ],
+     "motivations": [
+      "data",
+      "influence"
+     ],
+     "preferences": "Screen-based, fastest feedback loop, more remote-friendly"
+    },
+    {
+     "id": "fashion.product_merchandising",
+     "distinct": "At a brand, decides what the collection should contain before it is designed",
+     "responsibilities": "Line plans, price points, line reviews",
+     "skills": [
+      "pricing_strategy",
+      "commercial_judgment",
+      "stakeholder_mgmt"
+     ],
+     "motivations": [
+      "influence",
+      "leadership"
+     ],
+     "preferences": "More strategic, months-long season cycles"
+    },
+    {
+     "id": "fashion.merchandise_planning",
+     "distinct": "Owns the budget, forecast and where stock goes",
+     "responsibilities": "Sales and inventory plans, allocation",
+     "skills": [
+      "inventory_planning",
+      "forecasting",
+      "quantitative_reasoning"
+     ],
+     "motivations": [
+      "data",
+      "problem_solving"
+     ],
+     "preferences": "Most numbers-heavy, behind the scenes"
+    },
+    {
+     "id": "fashion.buying",
+     "distinct": "Picks and negotiates what a retailer buys from vendors",
+     "responsibilities": "Vendor appointments, orders, markdowns",
+     "skills": [
+      "negotiation",
+      "merchandising",
+      "relationship_building"
+     ],
+     "motivations": [
+      "competition",
+      "influence"
+     ],
+     "preferences": "People-facing, competitive"
+    }
+   ],
+   "question_ids": [
+    "fashion.qx1",
+    "fashion.qx2",
+    "fashion.qx3"
+   ],
+   "fit_patterns": [
+    {
+     "id": "fashion.ecommerce_merchandising",
+     "pattern": "Picks reordering the New Arrivals page, fixing the product page and testing sort order, and the laptop-and-dashboard work setup"
+    },
+    {
+     "id": "fashion.product_merchandising",
+     "pattern": "Picks deciding whether a style stays in next season's line"
+    }
+   ]
+  },
+  {
+   "id": "fashion.cx3",
+   "name": "Making fashion look good on camera: stylist, photographer, art director or fashion PR?",
+   "members": [
+    "fashion.styling",
+    "visual.photo_content",
+    "visual.art_direction",
+    "comms.lifestyle_pr"
+   ],
+   "common": "All four work on fashion shoots and campaigns and share the same sets, showrooms and samples.",
+   "differences": [
+    {
+     "id": "fashion.styling",
+     "distinct": "Chooses and puts together the clothes on the model or client, and is responsible for every borrowed piece",
+     "responsibilities": "Pulls, fittings, on-set dressing, returns",
+     "skills": [
+      "wardrobe_styling",
+      "visual_taste",
+      "networking"
+     ],
+     "motivations": [
+      "creativity",
+      "variety",
+      "autonomy"
+     ],
+     "preferences": "Mostly freelance, irregular income, on your feet"
+    },
+    {
+     "id": "visual.photo_content",
+     "distinct": "Shoots and retouches the images",
+     "responsibilities": "Lighting, shooting, retouching",
+     "skills": [
+      "photography",
+      "photo_retouching",
+      "visual_taste"
+     ],
+     "motivations": [
+      "creativity",
+      "mastery"
+     ],
+     "preferences": "Camera and editing craft"
+    },
+    {
+     "id": "visual.art_direction",
+     "distinct": "Sets the overall concept and look of a campaign and directs the whole crew",
+     "responsibilities": "Concepts, shoot direction, campaign look",
+     "skills": [
+      "creative_direction",
+      "concepting",
+      "visual_design"
+     ],
+     "motivations": [
+      "creativity",
+      "influence"
+     ],
+     "preferences": "More strategic, agency or in-house creative team"
+    },
+    {
+     "id": "comms.lifestyle_pr",
+     "distinct": "Lends the brand's samples to stylists and editors to win coverage",
+     "responsibilities": "Sample trafficking, editor and stylist relationships, events",
+     "skills": [
+      "media_relations",
+      "relationship_building",
+      "event_planning"
+     ],
+     "motivations": [
+      "people",
+      "influence"
+     ],
+     "preferences": "Steadier salaried job on the brand side"
+    }
+   ],
+   "question_ids": [
+    "fashion.qx1",
+    "fashion.qx2",
+    "fashion.qx3"
+   ],
+   "fit_patterns": [
+    {
+     "id": "fashion.styling",
+     "pattern": "Picks dressing 40 looks for the shoot, restyling the dress for a new photo and booking your own freelance shoots"
+    }
+   ]
+  },
+  {
+   "id": "fashion.lx1",
+   "name": "Fashion buyer vs. non-fashion retail buyer",
+   "kind": "lookalike",
+   "members": [
+    "fashion.buying",
+    "supply.retail_buying"
+   ],
+   "common": "Both choose what a retailer sells in a category and are judged on sell-through and margin.",
+   "differences": [
+    {
+     "id": "fashion.buying",
+     "distinct": "Apparel and accessories: commits to trend-driven styles a season ahead, reviews samples at market and lives with markdowns if a style misses."
+    },
+    {
+     "id": "supply.retail_buying",
+     "distinct": "Grocery, toys, electronics or home goods: negotiates cost and promotions with brands and manages in-stock and replenishment week to week."
+    }
+   ],
+   "question_ids": []
   }
  ],
  "questions": [
@@ -3176,6 +4698,280 @@
     "breadth"
    ],
    "why": "A wrap-up question that gives every specialization a concrete deliverable to compete for."
+  },
+  {
+   "id": "fashion.qx1",
+   "stage": "refine",
+   "prompt": "The spring collection just arrived. Which job is yours this week?",
+   "choices": [
+    {
+     "id": "a",
+     "label": "Design and build the front window and rearrange the tables so spring is the first thing shoppers see",
+     "effects": {
+      "fashion.visual_merchandising": 3,
+      "fashion.styling": 1,
+      "fashion.merchandise_planning": -1
+     },
+     "dims": {
+      "physical": 2,
+      "location": -2
+     },
+     "motivations": [
+      "tangible",
+      "creativity"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "Decide which spring pieces show first on the website's 'New Arrivals' page and set up the homepage launch",
+     "effects": {
+      "fashion.ecommerce_merchandising": 3,
+      "fashion.visual_merchandising": -1
+     },
+     "dims": {
+      "physical": -2,
+      "mode": 1
+     },
+     "motivations": [
+      "data",
+      "influence"
+     ]
+    },
+    {
+     "id": "c",
+     "label": "Dress models in 40 looks for the online-store shoot and make each one hang perfectly in the photos",
+     "effects": {
+      "fashion.styling": 3,
+      "fashion.merchandise_planning": -1
+     },
+     "dims": {
+      "pace": 2,
+      "mode": -2
+     },
+     "motivations": [
+      "creativity",
+      "variety"
+     ]
+    },
+    {
+     "id": "d",
+     "label": "Look at what sold last spring and decide how many styles and price points next spring's line needs",
+     "effects": {
+      "fashion.product_merchandising": 3,
+      "fashion.ecommerce_merchandising": -1,
+      "fashion.styling": -1
+     },
+     "dims": {
+      "level": -1
+     },
+     "motivations": [
+      "ideas"
+     ]
+    },
+    {
+     "id": "e",
+     "label": "Meet the vendors and negotiate a reorder on the pieces already selling",
+     "effects": {
+      "fashion.buying": 3,
+      "fashion.styling": -1
+     },
+     "dims": {
+      "competition": 1
+     },
+     "motivations": [
+      "competition"
+     ]
+    }
+   ],
+   "differentiates": [
+    "fashion.visual_merchandising",
+    "fashion.ecommerce_merchandising",
+    "fashion.styling",
+    "fashion.product_merchandising",
+    "fashion.buying"
+   ],
+   "dimensions": [
+    "physical",
+    "mode",
+    "location"
+   ],
+   "why": "Separates presenting product in a store, on the website and on camera from planning the line or buying it."
+  },
+  {
+   "id": "fashion.qx2",
+   "stage": "refine",
+   "prompt": "A dress that looked like a winner is not selling. Which fix do you want to try?",
+   "choices": [
+    {
+     "id": "a",
+     "label": "Put it on the mannequin by the entrance, paired with the jacket that is selling",
+     "effects": {
+      "fashion.visual_merchandising": 3,
+      "fashion.styling": 1
+     },
+     "dims": {
+      "physical": 1
+     },
+     "motivations": [
+      "tangible"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "Check its product page photos and size chart, then test moving it to the top of the dresses page",
+     "effects": {
+      "fashion.ecommerce_merchandising": 3,
+      "fashion.merchandise_planning": 1
+     },
+     "dims": {
+      "mode": 2,
+      "horizon": 2
+     },
+     "motivations": [
+      "data"
+     ]
+    },
+    {
+     "id": "c",
+     "label": "Restyle it for a new photo with different shoes, a belt and a denim jacket",
+     "effects": {
+      "fashion.styling": 3,
+      "fashion.visual_merchandising": 1,
+      "fashion.merchandise_planning": -1
+     },
+     "dims": {
+      "mode": -2
+     },
+     "motivations": [
+      "creativity"
+     ]
+    },
+    {
+     "id": "d",
+     "label": "Mark it down and move units from slow stores to the ones where it sells",
+     "effects": {
+      "fashion.merchandise_planning": 2,
+      "fashion.buying": 1,
+      "fashion.styling": -1
+     },
+     "dims": {
+      "mode": 2
+     },
+     "motivations": [
+      "problem_solving"
+     ]
+    },
+    {
+     "id": "e",
+     "label": "Decide whether a dress like it belongs in next season's line at all",
+     "effects": {
+      "fashion.product_merchandising": 3,
+      "fashion.ecommerce_merchandising": -1
+     },
+     "dims": {
+      "level": -1,
+      "horizon": -1
+     },
+     "motivations": [
+      "ideas"
+     ]
+    }
+   ],
+   "differentiates": [
+    "fashion.visual_merchandising",
+    "fashion.ecommerce_merchandising",
+    "fashion.styling",
+    "fashion.merchandise_planning",
+    "fashion.product_merchandising"
+   ],
+   "dimensions": [
+    "mode",
+    "horizon",
+    "physical"
+   ],
+   "why": "The same sales problem fixed five ways shows whether the student wants to present product (store, site, camera) or change the numbers and the line."
+  },
+  {
+   "id": "fashion.qx3",
+   "stage": "refine",
+   "prompt": "Which work setup sounds best for your first fashion job?",
+   "choices": [
+    {
+     "id": "a",
+     "label": "In a store before it opens, on ladders with a steamer, building something new each season",
+     "effects": {
+      "fashion.visual_merchandising": 3,
+      "fashion.ecommerce_merchandising": -1
+     },
+     "dims": {
+      "physical": 2,
+      "schedule": -1
+     },
+     "motivations": [
+      "tangible"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "At a laptop with live sales dashboards, changing the website every day, often hybrid",
+     "effects": {
+      "fashion.ecommerce_merchandising": 3,
+      "fashion.merchandise_planning": 1,
+      "fashion.visual_merchandising": -1
+     },
+     "dims": {
+      "location": 1,
+      "physical": -2
+     },
+     "motivations": [
+      "data"
+     ]
+    },
+    {
+     "id": "c",
+     "label": "Freelance: a different shoot and crew every week, paid by the day, finding your own bookings",
+     "effects": {
+      "fashion.styling": 3,
+      "fashion.merchandise_planning": -1
+     },
+     "dims": {
+      "stability": 2,
+      "variability": 2
+     },
+     "motivations": [
+      "autonomy",
+      "variety"
+     ]
+    },
+    {
+     "id": "d",
+     "label": "A head office with line reviews, design meetings and a set season calendar",
+     "effects": {
+      "fashion.product_merchandising": 2,
+      "fashion.apparel_design": 1,
+      "fashion.styling": -1
+     },
+     "dims": {
+      "stability": -1
+     },
+     "motivations": [
+      "security"
+     ]
+    }
+   ],
+   "differentiates": [
+    "fashion.visual_merchandising",
+    "fashion.ecommerce_merchandising",
+    "fashion.styling",
+    "fashion.product_merchandising"
+   ],
+   "dimensions": [
+    "physical",
+    "stability",
+    "location",
+    "variability"
+   ],
+   "why": "The three new roles differ most in setting: on a store floor, at a screen, or freelance on set."
   }
  ],
  "new_skills": [
@@ -3208,6 +5004,24 @@
    "name": "Product costing",
    "category": "functional",
    "definition": "Building a unit cost from materials, trims, labor, duty and freight, and changing the product or supplier to hit a target cost and margin"
+  },
+  {
+   "id": "visual_merchandising",
+   "name": "Visual merchandising",
+   "category": "creative",
+   "definition": "Turning a merchandise plan into in-store presentation: windows and focal displays, mannequin dressing, fixture layouts and floor sets that follow brand visual standards"
+  },
+  {
+   "id": "site_merchandising",
+   "name": "Site (e-commerce) merchandising",
+   "category": "functional",
+   "definition": "Arranging what shoppers see online: category and search sort rules, product page content, landing pages and on-site promotions in a commerce platform, judged by conversion and sell-through"
+  },
+  {
+   "id": "wardrobe_styling",
+   "name": "Wardrobe styling",
+   "category": "creative",
+   "definition": "Pulling, fitting and styling clothes and accessories on models, talent or clients for shoots, shows or everyday wear, including clipping garments for camera and tracking and returning borrowed samples"
   }
  ],
  "sources": [
@@ -3570,6 +5384,196 @@
    "published": "2026",
    "scope": "US",
    "type": "salary_database"
+  },
+  {
+   "id": "x1",
+   "title": "National Wages 27-1026.00 Merchandise Displayers and Window Trimmers",
+   "publisher": "O*NET OnLine (BLS OEWS data)",
+   "url": "https://www.onetonline.org/link/localwages/27-1026.00",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "government"
+  },
+  {
+   "id": "x2",
+   "title": "Occupational Employment and Wages: Merchandise Displayers and Window Trimmers (27-1026)",
+   "publisher": "U.S. Bureau of Labor Statistics",
+   "url": "https://www.bls.gov/OES/current/oes271026.htm",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "US",
+   "type": "government"
+  },
+  {
+   "id": "x3",
+   "title": "Visual Merchandiser Salary in the United States",
+   "publisher": "Salary.com",
+   "url": "https://www.salary.com/research/salary/recruiting/visual-merchandiser-salary",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "x4",
+   "title": "Visual Merchandising Manager Salary",
+   "publisher": "Salary.com",
+   "url": "https://www.salary.com/research/salary/benchmark/visual-merchandising-manager-salary",
+   "accessed": "2026-12-06",
+   "published": "2026-04",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "x5",
+   "title": "Average Visual Merchandising Manager Salary",
+   "publisher": "PayScale",
+   "url": "https://www.payscale.com/research/US/Job=Visual_Merchandising_Manager/Salary",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "x6",
+   "title": "Visual Merchandiser job description",
+   "publisher": "Workable",
+   "url": "https://resources.workable.com/visual-merchandiser-job-description",
+   "accessed": "2026-12-06",
+   "published": "",
+   "scope": "US",
+   "type": "publication"
+  },
+  {
+   "id": "x7",
+   "title": "Visual Merchandiser Job Description",
+   "publisher": "Glassdoor",
+   "url": "https://www.glassdoor.com/Job-Descriptions/Visual-Merchandiser.htm",
+   "accessed": "2026-12-06",
+   "published": "",
+   "scope": "US",
+   "type": "publication"
+  },
+  {
+   "id": "x8",
+   "title": "How Much Does an Ecommerce Merchandiser Make?",
+   "publisher": "Salary.com",
+   "url": "https://www.salary.com/research/salary/position/ecommerce-merchandiser-salary",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "x9",
+   "title": "Ecommerce Merchandiser jobs",
+   "publisher": "ZipRecruiter",
+   "url": "https://www.ziprecruiter.com/Jobs/Ecommerce-Merchandiser",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "employer_posting"
+  },
+  {
+   "id": "x10",
+   "title": "Assistant Site Merchandiser",
+   "publisher": "AMIRI (job posting)",
+   "url": "https://jobs.lever.co/AMIRI/3d8de40d-eaf6-43a2-9b9e-4ed25f0dbe44",
+   "accessed": "2026-12-06",
+   "published": "",
+   "scope": "US",
+   "type": "employer_posting"
+  },
+  {
+   "id": "x11",
+   "title": "Learn About Sorting Rules (B2C Commerce storefront sorting rules)",
+   "publisher": "Salesforce Trailhead",
+   "url": "https://trailhead.salesforce.com/content/learn/modules/b2c-storefront-sorting-rules/b2c-learn-about-sorting-rules",
+   "accessed": "2026-12-06",
+   "published": "",
+   "scope": "US",
+   "type": "publication"
+  },
+  {
+   "id": "x12",
+   "title": "Live Search category merchandising",
+   "publisher": "Adobe Experience League",
+   "url": "https://experienceleague.adobe.com/en/docs/commerce-merchant-services/live-search/live-search-admin/category-merch?lang=en",
+   "accessed": "2026-12-06",
+   "published": "",
+   "scope": "US",
+   "type": "publication"
+  },
+  {
+   "id": "x13",
+   "title": "E-commerce Test Idea: Default Sort Order on Category Pages",
+   "publisher": "Optimizely",
+   "url": "https://blog.optimizely.com/2013/12/20/ecommerce-test-default-sort-of-products-on-category-pages/",
+   "accessed": "2026-12-06",
+   "published": "2013-12",
+   "scope": "US",
+   "type": "publication"
+  },
+  {
+   "id": "x14",
+   "title": "How much does a Fashion Stylist make?",
+   "publisher": "Salary.com",
+   "url": "https://salary.com/research/salary/posting/fashion-stylist-salary",
+   "accessed": "2026-12-06",
+   "published": "2025-04",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "x15",
+   "title": "Average Wardrobe Fashion Stylist Hourly Pay",
+   "publisher": "PayScale",
+   "url": "https://www.payscale.com/research/US/Job=Wardrobe_Fashion_Stylist/Hourly_Rate",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "x16",
+   "title": "Ecommerce Stylist jobs",
+   "publisher": "ZipRecruiter",
+   "url": "https://www.ziprecruiter.com/Jobs/Ecommerce-Stylist",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "employer_posting"
+  },
+  {
+   "id": "x17",
+   "title": "Fashion Stylists: Earnings",
+   "publisher": "Vault",
+   "url": "https://legacy.vault.com/industries-professions/professions/f/fashion-stylists/earnings",
+   "accessed": "2026-12-06",
+   "published": "",
+   "scope": "US",
+   "type": "publication"
+  },
+  {
+   "id": "x18",
+   "title": "Fashion stylist (wardrobe stylist)",
+   "publisher": "Wikipedia",
+   "url": "https://wikipedia.com/wiki/Fashion_stylist",
+   "accessed": "2026-12-06",
+   "published": "",
+   "scope": "Global",
+   "type": "publication"
+  },
+  {
+   "id": "x19",
+   "title": "The Salary of a Wardrobe Stylist",
+   "publisher": "Chron",
+   "url": "https://work.chron.com/salary-wardrobe-stylist-29117.html",
+   "accessed": "2026-12-06",
+   "published": "",
+   "scope": "US",
+   "type": "publication"
   }
  ]
 }

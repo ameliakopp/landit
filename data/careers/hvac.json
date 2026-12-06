@@ -2,7 +2,7 @@
  "schema": 1,
  "field_id": "hvac",
  "field_title": "HVAC technician",
- "family": "Skilled trades",
+ "family": "Skilled trades & manufacturing",
  "is_new_family": false,
  "researched_at": "2026-12-06",
  "researcher_notes": "Split by the equipment you own and who you work for, since those change the day-to-day far more than the titles do: residential service (solo diagnostics plus customer sales), residential/light-commercial installation (crew-based install and ductwork), commercial service (rooftop units, boilers, chillers), commercial refrigeration (food-cold equipment, heavy on-call), building automation/controls (programming BAS on a laptop) and in-house building/stationary engineers (one campus, fixed team). Merged: new-construction and replacement installers (same crews and skills); 'HVAC mechanic', 'HVAC/R tech' and 'chiller tech' kept inside commercial service as titles. Heat pump/electrification work is treated as a trend inside service and installation rather than its own specialization, because postings and trade press show the same techs doing it with the same tools (A2L transition, heat pumps). Not split out: industrial ammonia refrigeration (rare entry path for students) and sheet-metal duct fabrication (separate SOC 47-2211). Pay: BLS OOH May 2025 median $61,010 and 2025-35 +11% for SOC 49-9021 are used as the broad baseline; stationary engineers use O*NET/BLS 2025 median $78,620 and OOH 2025-35 +3% for SOC 51-8021. Specialty ranges come from Payscale, Indeed, Salary.com and ZipRecruiter pages and a handful of employer postings returned by search; hourly figures converted at 2,080 hours. These sources disagree (Payscale self-reports run below Indeed postings) and mostly cover base pay. Employer names are well-known examples; only those in cited postings (Estes, ABM, Comfort Systems USA, RK) and Hussmann (Payscale page) appeared in search results.",
@@ -11,6 +11,11 @@
    "id": "hvac.residential_service",
    "name": "Residential service and repair technician",
    "parent_field": "hvac",
+   "function": "trades.hvac",
+   "industry_ids": [
+    "construction",
+    "personal_services"
+   ],
    "subcategory": "Residential HVAC service",
    "status": "established",
    "summary": "You drive a company van to people's homes, figure out why their AC or furnace stopped working, explain the fix and the price, and repair it the same day.",
@@ -400,6 +405,10 @@
    "id": "hvac.installer",
    "name": "Installation technician (residential and light commercial)",
    "parent_field": "hvac",
+   "function": "trades.hvac",
+   "industry_ids": [
+    "construction"
+   ],
    "subcategory": "HVAC installation and replacement",
    "status": "established",
    "summary": "You work on a small crew that tears out old furnaces and AC units and puts in new systems, ductwork and heat pumps, finishing a whole home in a day or two.",
@@ -794,6 +803,11 @@
    "id": "hvac.commercial_service",
    "name": "Commercial HVAC service technician",
    "parent_field": "hvac",
+   "function": "trades.hvac",
+   "industry_ids": [
+    "construction",
+    "manufacturing"
+   ],
    "subcategory": "Commercial HVAC service (rooftop units, chillers, boilers)",
    "status": "established",
    "summary": "You keep the big heating and cooling equipment in offices, schools, hospitals and stores running: rooftop units, boilers and chillers the size of a truck.",
@@ -1179,6 +1193,14 @@
    "id": "hvac.refrigeration",
    "name": "Commercial refrigeration technician",
    "parent_field": "hvac",
+   "function": "trades.hvac",
+   "industry_ids": [
+    "construction",
+    "retail",
+    "hospitality",
+    "manufacturing",
+    "agriculture"
+   ],
    "subcategory": "Commercial and supermarket refrigeration",
    "status": "established",
    "summary": "You keep grocery store cases, restaurant walk-in freezers and ice machines cold, because if they fail the store throws away thousands of dollars of food.",
@@ -1538,6 +1560,13 @@
    "id": "hvac.controls",
    "name": "Building automation and controls technician",
    "parent_field": "hvac",
+   "function": "trades.hvac",
+   "industry_ids": [
+    "construction",
+    "manufacturing",
+    "tech",
+    "healthcare"
+   ],
    "subcategory": "Building automation systems (BAS/BMS)",
    "status": "established",
    "summary": "You install and program the computer systems that run a big building's heating and cooling, so the right fans, valves and chillers turn on at the right time.",
@@ -1902,6 +1931,14 @@
    "id": "hvac.facilities",
    "name": "In-house building engineer (facilities HVAC)",
    "parent_field": "hvac",
+   "function": "trades.hvac",
+   "industry_ids": [
+    "construction",
+    "healthcare",
+    "education",
+    "real_estate",
+    "government"
+   ],
    "subcategory": "Facilities and stationary engineering",
    "status": "established",
    "summary": "You work for one hospital, university or office tower and keep its boilers, chillers and air handlers running every day instead of driving to customers.",
@@ -2417,6 +2454,27 @@
      "pattern": "Picks one building, a steady team and long-term upkeep over chasing calls"
     }
    ]
+  },
+  {
+   "id": "hvac.lx1",
+   "name": "HVAC service tech vs. service plumber",
+   "kind": "lookalike",
+   "members": [
+    "hvac.residential_service",
+    "plumb.service_repair"
+   ],
+   "common": "Both drive to homes, diagnose a broken system, quote the fix and repair it the same day.",
+   "differences": [
+    {
+     "id": "hvac.residential_service",
+     "distinct": "Heating and cooling: refrigerant, airflow, furnaces and heat pumps; needs EPA 608 certification; busiest in summer and winter."
+    },
+    {
+     "id": "plumb.service_repair",
+     "distinct": "Water and drains: leaks, clogs, water heaters and fixtures; licensed plumber; steady demand all year."
+    }
+   ],
+   "question_ids": []
   }
  ],
  "questions": [

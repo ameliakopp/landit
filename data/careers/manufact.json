@@ -2,7 +2,7 @@
  "schema": 1,
  "field_id": "manufact",
  "field_title": "Manufacturing & production technology",
- "family": "Production / industrial engineering",
+ "family": "Skilled trades & manufacturing",
  "is_new_family": false,
  "adjacent_fields": [
   "hardware",
@@ -17,6 +17,14 @@
    "id": "manufact.industrial_engineering",
    "name": "Industrial engineering (plant flow, capacity and cost)",
    "parent_field": "manufact",
+   "function": "eng.manufacturing",
+   "industry_ids": [
+    "manufacturing",
+    "mobility",
+    "defense",
+    "consumer_goods",
+    "life_sciences"
+   ],
    "subcategory": "Production engineering",
    "status": "established",
    "summary": "You figure out how a factory should be laid out and staffed so it makes more with the same people, machines and floor space: you time the work, find the bottleneck and redesign the flow.",
@@ -391,6 +399,13 @@
    "id": "manufact.quality",
    "name": "Quality technician and inspection",
    "parent_field": "manufact",
+   "function": "trades.manufacturing",
+   "industry_ids": [
+    "manufacturing",
+    "mobility",
+    "defense",
+    "life_sciences"
+   ],
    "subcategory": "Quality assurance",
    "status": "established",
    "summary": "You measure parts with gauges and a CMM to prove they match the drawing, catch defects before they ship, and track down why bad parts happened.",
@@ -763,6 +778,14 @@
    "id": "manufact.cnc_machining",
    "name": "CNC machining and programming",
    "parent_field": "manufact",
+   "function": "trades.manufacturing",
+   "industry_ids": [
+    "manufacturing",
+    "defense",
+    "mobility",
+    "life_sciences",
+    "energy"
+   ],
    "subcategory": "Machining",
    "status": "established",
    "summary": "You set up and run computer-controlled mills and lathes that cut metal into precise parts, and with experience you write the programs that tell the machines how to cut.",
@@ -1132,6 +1155,14 @@
    "id": "manufact.maintenance",
    "name": "Industrial maintenance and mechatronics technician",
    "parent_field": "manufact",
+   "function": "trades.manufacturing",
+   "industry_ids": [
+    "manufacturing",
+    "consumer_goods",
+    "mobility",
+    "transport",
+    "healthcare"
+   ],
    "subcategory": "Plant maintenance",
    "status": "established",
    "summary": "You keep a factory's machines, conveyors and robots running: when something breaks you find out why and fix it fast, and between breakdowns you service machines so they do not break.",
@@ -1499,6 +1530,12 @@
    "id": "manufact.semiconductor_fab",
    "name": "Semiconductor fab technician",
    "parent_field": "manufact",
+   "function": "trades.manufacturing",
+   "industry_ids": [
+    "manufacturing",
+    "tech",
+    "energy"
+   ],
    "subcategory": "Semiconductor and advanced manufacturing",
    "status": "established",
    "summary": "You work in a chip factory's cleanroom, in a full-body suit, running and repairing the multimillion-dollar machines that build computer chips layer by layer on silicon wafers.",
@@ -1878,6 +1915,12 @@
    "id": "manufact.production_supervision",
    "name": "Production supervision (first-line plant leadership)",
    "parent_field": "manufact",
+   "function": "trades.manufacturing",
+   "industry_ids": [
+    "manufacturing",
+    "consumer_goods",
+    "mobility"
+   ],
    "subcategory": "Plant operations",
    "status": "established",
    "summary": "You run a shift on a factory floor: you lead a crew of 15-50 operators, make sure the line hits its safety, quality and output targets, and fix whatever goes wrong during your shift.",

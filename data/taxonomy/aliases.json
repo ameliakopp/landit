@@ -1,0 +1,171 @@
+{
+ "schema": 1,
+ "about": "Profiles removed in the taxonomy audit. duplicate: the same job researched twice (merged into 'to'; titles, industries and employers were folded in). umbrella: a broad category presented as one job (replaced by its specializations in 'to'). Old ids keep working: the build maps them to 'to'.",
+ "aliases": {
+  "nursing.ems": {
+   "kind": "duplicate",
+   "to": [
+    "firstresp.ems_field"
+   ],
+   "area": "nursing",
+   "name": "Emergency medical services (EMT and paramedic)",
+   "reason": "Same job (911 ambulance EMT/paramedic) researched twice, in two areas."
+  },
+  "legis.government_affairs": {
+   "kind": "duplicate",
+   "to": [
+    "policy.government_affairs"
+   ],
+   "area": "legis",
+   "name": "Government affairs and legislative liaison",
+   "reason": "Same job: an organization's representative to lawmakers. Titles were identical."
+  },
+  "campaign.data_analytics": {
+   "kind": "duplicate",
+   "to": [
+    "polling.voter_file_targeting"
+   ],
+   "area": "campaign",
+   "name": "Campaign data and targeting",
+   "reason": "Same job: managing the voter file and building contact lists. Titles were identical."
+  },
+  "people.talent_acquisition": {
+   "kind": "duplicate",
+   "to": [
+    "recruit.corporate_recruiting"
+   ],
+   "area": "people",
+   "name": "Recruiting and talent acquisition",
+   "reason": "Same job as corporate full-cycle recruiting; the recruit area already splits recruiting into its real specializations."
+  },
+  "ops.revops": {
+   "kind": "duplicate",
+   "to": [
+    "sales.sales_operations"
+   ],
+   "area": "ops",
+   "name": "Revenue operations / sales operations (RevOps)",
+   "reason": "RevOps and sales operations are the same entry job (titles overlapped)."
+  },
+  "polling.public_opinion_research": {
+   "kind": "duplicate",
+   "to": [
+    "research.survey_research"
+   ],
+   "area": "polling",
+   "name": "Nonpartisan public opinion research",
+   "reason": "Same work: designing and fielding scientific surveys; public opinion is one subject of survey research."
+  },
+  "program.grants_management": {
+   "kind": "duplicate",
+   "to": [
+    "fundraise.institutional_giving"
+   ],
+   "area": "program",
+   "name": "Grant writing and grants management",
+   "reason": "Same job: grant writing and reporting to foundations and government funders."
+  },
+  "ops.bizops": {
+   "kind": "duplicate",
+   "to": [
+    "strategy.strategy_ops"
+   ],
+   "area": "ops",
+   "name": "Business operations / strategy & operations (BizOps)",
+   "reason": "Same job: 'Strategy & Operations' / 'BizOps' titles were used for both."
+  },
+  "campaign.communications": {
+   "kind": "duplicate",
+   "to": [
+    "polcomms.press_office"
+   ],
+   "area": "campaign",
+   "name": "Campaign press and communications",
+   "reason": "Same work (press secretary: statements, reporters, rapid response); campaign vs. office is the setting, not the job."
+  },
+  "legis.member_communications": {
+   "kind": "duplicate",
+   "to": [
+    "polcomms.press_office"
+   ],
+   "area": "legis",
+   "name": "Press and digital for a lawmaker",
+   "reason": "Same work as a politician's press office; a lawmaker's office is one setting."
+  },
+  "advocacy.digital_campaigns": {
+   "kind": "duplicate",
+   "to": [
+    "campaign.digital"
+   ],
+   "area": "advocacy",
+   "name": "Digital advocacy campaigns (email, petitions, text)",
+   "reason": "Same work: email/text/ads programs that grow lists and drive action; candidate vs. cause is the setting."
+  },
+  "comms.public_affairs": {
+   "kind": "umbrella",
+   "to": [
+    "polcomms.public_affairs_firm",
+    "polcomms.government_pio",
+    "advocacy.advocacy_communications"
+   ],
+   "area": "comms",
+   "name": "Public affairs, government and advocacy communications",
+   "cross_listed": [
+    "polcomms.public_affairs_firm",
+    "polcomms.government_pio"
+   ],
+   "reason": "Broad category (government, nonprofit, campaign and issue communications) that bundled three distinct jobs already researched separately."
+  },
+  "policy.legislative_staff": {
+   "kind": "umbrella",
+   "to": [
+    "legis.legislative_assistant",
+    "legis.committee_staff",
+    "legis.constituent_services"
+   ],
+   "area": "policy",
+   "name": "Legislative staff (Congress and state legislatures)",
+   "cross_listed": [
+    "legis.legislative_assistant",
+    "legis.committee_staff"
+   ],
+   "reason": "Broad category (all staff of a legislature) presented as one job; the legis area splits it into the real specializations."
+  },
+  "policy.urban_planning": {
+   "kind": "umbrella",
+   "to": [
+    "planning.current_planning",
+    "planning.long_range",
+    "planning.transportation",
+    "planning.environmental",
+    "planning.housing_community_dev",
+    "planning.economic_development"
+   ],
+   "area": "policy",
+   "name": "Urban and regional planning",
+   "cross_listed": [
+    "planning.long_range",
+    "planning.housing_community_dev"
+   ],
+   "reason": "Whole planning profession presented as one job; the planning area splits it into six specializations."
+  },
+  "edu.classroom_teaching": {
+   "kind": "umbrella",
+   "to": [
+    "teaching.elementary",
+    "teaching.secondary_subject",
+    "teaching.special_education",
+    "teaching.esl_bilingual",
+    "teaching.early_childhood",
+    "teaching.cte"
+   ],
+   "area": "edu",
+   "name": "K-12 classroom teaching",
+   "cross_listed": [
+    "teaching.elementary",
+    "teaching.secondary_subject"
+   ],
+   "reason": "All of K-12 teaching presented as one job; the teaching area splits it by grade band and student population."
+  }
+ }
+}

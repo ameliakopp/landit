@@ -2,7 +2,7 @@
  "schema": 1,
  "field_id": "arch",
  "field_title": "Architecture & interior design",
- "family": "Design & creative",
+ "family": "Design",
  "is_new_family": false,
  "researched_at": "2026-12-06",
  "researcher_notes": "Split by what you actually produce and for whom. Architecture is split into design (concept to design development), technical/project architecture (construction documents, code, construction administration) and visualization, because firms staff these separately and students confuse them; 'architecture intern', 'architectural designer', 'intern architect' and 'architectural associate' are the same entry job and live in titles. Design technology is split into BIM coordination (model management, clash detection; overlaps with SOC 17-3011 drafters) and computational design (Grasshopper/Dynamo/Python scripting) because the day-to-day differs (coordination meetings vs. writing code) and search returned separate pay and postings. Interiors (SOC 27-1025) is split into commercial and residential because clients, firm type, codes, business model (fees plus product markup) and entry paths differ; kitchen and bath design and decorating/e-design are merged into residential. Not included: landscape architecture (separate SOC 17-1012 not mapped to this field), urban planning, and contractor-side VDC (mentioned under BIM titles). Pay: BLS OOH architects (May 2025 median, 2025-2035 projection), interior designers (May 2024 median, 2024-2034 projection) and drafters, from search snippets; specialty ranges from Payscale, Salary.com, Zippia and ZipRecruiter pages and two employer postings returned by search, dated as shown. Interior design specialty ranges were not found, so both interiors profiles are 'estimated' on the all-interior-designers BLS median. Employers: Gensler, HOK, Perkins&Will (intern postings), Grimshaw and Armstrong (computational postings) appeared in search results; the others are well-known examples not confirmed by search. AI adoption figures conflict across surveys (6% regular use per an AIA study; 74% of firms using AI in 2025 per secondary coverage of an AIA survey; 64% experimented per Chaos/Architizer).",
@@ -11,6 +11,11 @@
    "id": "arch.architectural_design",
    "name": "Architectural design",
    "parent_field": "arch",
+   "function": "design.architecture",
+   "industry_ids": [
+    "construction",
+    "real_estate"
+   ],
    "subcategory": "Design studio (concept through design development)",
    "status": "established",
    "summary": "You figure out what a building should look and feel like: sketching options, building study models and 3D models, and pinning them up for critique until the client and design lead pick a direction.",
@@ -405,6 +410,11 @@
    "id": "arch.project_architect",
    "name": "Technical architecture and construction administration",
    "parent_field": "arch",
+   "function": "design.architecture",
+   "industry_ids": [
+    "construction",
+    "healthcare"
+   ],
    "subcategory": "Construction documents, code compliance and construction administration",
    "status": "established",
    "summary": "You turn an approved design into the detailed drawings a contractor can build from, make sure it meets building code, and answer the contractor's questions on site until the building is done.",
@@ -788,6 +798,10 @@
    "id": "arch.bim_coordination",
    "name": "BIM coordination and design technology",
    "parent_field": "arch",
+   "function": "design.architecture",
+   "industry_ids": [
+    "construction"
+   ],
    "subcategory": "Building information modeling (BIM) and model management",
    "status": "established",
    "summary": "You keep the project's 3D building model accurate and organized, combine it with the engineers' models, and find the spots where a duct runs into a beam before anyone builds it.",
@@ -1149,6 +1163,12 @@
    "id": "arch.computational_design",
    "name": "Computational design",
    "parent_field": "arch",
+   "function": "design.architecture",
+   "industry_ids": [
+    "construction",
+    "manufacturing",
+    "tech"
+   ],
    "subcategory": "Parametric design, scripting and design automation",
    "status": "established",
    "summary": "You write scripts that design and test parts of buildings for you, like a facade with 2,000 different panels, so the team can explore options and get fabrication data that would take months by hand.",
@@ -1502,6 +1522,13 @@
    "id": "arch.visualization",
    "name": "Architectural visualization",
    "parent_field": "arch",
+   "function": "design.architecture",
+   "industry_ids": [
+    "construction",
+    "media_ent",
+    "advertising",
+    "real_estate"
+   ],
    "subcategory": "Rendering, animation and real-time walkthroughs",
    "status": "established",
    "summary": "You turn 3D models of buildings and interiors into photo-real images, animations and walkthroughs that clients, investors and the public see before anything is built.",
@@ -1847,6 +1874,13 @@
    "id": "arch.commercial_interiors",
    "name": "Commercial interior design",
    "parent_field": "arch",
+   "function": "design.interiors",
+   "industry_ids": [
+    "construction",
+    "media_ent",
+    "hospitality",
+    "real_estate"
+   ],
    "subcategory": "Workplace, hospitality, healthcare and retail interiors",
    "status": "established",
    "summary": "You design the insides of offices, hotels, restaurants and hospitals: how many people fit, where the rooms go, and which floors, lights, furniture and finishes go in, all within code and budget.",
@@ -2221,6 +2255,13 @@
    "id": "arch.residential_interiors",
    "name": "Residential interior design",
    "parent_field": "arch",
+   "function": "design.interiors",
+   "industry_ids": [
+    "construction",
+    "media_ent",
+    "retail",
+    "personal_services"
+   ],
    "subcategory": "Homes, kitchens and baths, decorating and e-design",
    "status": "established",
    "summary": "You work directly with homeowners to redesign their rooms, from layouts and kitchens to paint, furniture and art, then order everything and oversee installation.",

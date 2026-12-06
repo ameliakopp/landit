@@ -2,7 +2,7 @@
  "schema": 1,
  "field_id": "military",
  "field_title": "Military",
- "family": "Government & public service",
+ "family": "Public safety & military",
  "is_new_family": false,
  "researched_at": "2026-12-06",
  "researcher_notes": "Split by the kind of work a new officer actually does, not by service branch, because an Army logistics officer and a Navy Supply Corps officer do similar jobs while an infantry and an intelligence officer in the same Army do very different ones. Merged infantry, armor, field artillery and Marine ground officers into ground_combat (all lead troops and weapons in the field). Merged surface warfare and submarine officers into naval_shipboard (both lead a division and qualify to run a ship; submarine/nuclear differences noted). Merged cyber and signal/communications into cyber_signal (technical network work, often in the same school and commands). Kept enlisted_specialist because the app lists 'Enlisted Service Member' and students genuinely weigh enlisting vs. commissioning; it is a different path (no degree, hands-on craft, directed). Left out as separate profiles: medical, legal (JAG), chaplain and engineer officers (they map to their civilian fields), and Space Force space operations (no sourced material in this search budget). Pay: BLS OEWS does not cover the armed forces, so all pay comes from 2026 statutory basic pay tables (annualized monthly rates) plus CRS Regular Military Compensation; specialty differences are bonuses, described in notes. No BLS projection exists for military careers.",
@@ -11,6 +11,11 @@
    "id": "military.ground_combat",
    "name": "Ground combat arms officer",
    "parent_field": "military",
+   "function": "safety.military",
+   "industry_ids": [
+    "defense",
+    "government"
+   ],
    "subcategory": "Maneuver and fires (Army and Marine Corps)",
    "status": "established",
    "summary": "You lead a platoon of 20-40 soldiers or Marines (infantry, tanks, or artillery), train them, keep their gear ready, and are responsible for them in the field and in combat.",
@@ -394,6 +399,11 @@
    "id": "military.aviation",
    "name": "Military aviator (pilot / flight officer)",
    "parent_field": "military",
+   "function": "safety.military",
+   "industry_ids": [
+    "defense",
+    "government"
+   ],
    "subcategory": "Aviation",
    "status": "established",
    "summary": "You train for about two years to fly military jets, helicopters, tankers or transports (or run their weapons and sensors), then fly missions and keep training.",
@@ -767,6 +777,11 @@
    "id": "military.naval_shipboard",
    "name": "Shipboard naval officer (surface warfare / submarine)",
    "parent_field": "military",
+   "function": "safety.military",
+   "industry_ids": [
+    "defense",
+    "government"
+   ],
    "subcategory": "Surface and submarine warfare",
    "status": "established",
    "summary": "You live and work on a Navy ship or submarine, leading a division of sailors, standing watch driving the ship, and qualifying on its systems.",
@@ -1138,6 +1153,11 @@
    "id": "military.intelligence",
    "name": "Military intelligence officer",
    "parent_field": "military",
+   "function": "safety.military",
+   "industry_ids": [
+    "defense",
+    "government"
+   ],
    "subcategory": "Intelligence",
    "status": "established",
    "summary": "You figure out what the enemy is likely to do, using reports, imagery, signals and maps, and brief the commander so they can make decisions.",
@@ -1508,6 +1528,12 @@
    "id": "military.cyber_signal",
    "name": "Cyber and communications officer",
    "parent_field": "military",
+   "function": "safety.military",
+   "industry_ids": [
+    "defense",
+    "government",
+    "tech"
+   ],
    "subcategory": "Cyber, signal and space",
    "status": "established",
    "summary": "You lead teams that defend (or attack) military computer networks, or that build and run the radios, satellites and networks units use to talk.",
@@ -1876,6 +1902,12 @@
    "id": "military.logistics",
    "name": "Logistics and supply officer",
    "parent_field": "military",
+   "function": "safety.military",
+   "industry_ids": [
+    "defense",
+    "government",
+    "transport"
+   ],
    "subcategory": "Sustainment",
    "status": "established",
    "summary": "You make sure units have the fuel, food, ammunition, spare parts, vehicles and transportation they need, when and where they need them.",
@@ -2233,6 +2265,11 @@
    "id": "military.enlisted_specialist",
    "name": "Enlisted technical specialist",
    "parent_field": "military",
+   "function": "safety.military",
+   "industry_ids": [
+    "defense",
+    "government"
+   ],
    "subcategory": "Enlisted service",
    "status": "established",
    "summary": "You join as an enlisted member and are trained in one hands-on job (mechanic, medic, cyber, intelligence analyst, electronics), doing the work itself rather than leading officers' plans.",

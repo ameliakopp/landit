@@ -2,7 +2,7 @@
  "schema": 1,
  "field_id": "supply",
  "field_title": "Supply chain & logistics",
- "family": "Operations & supply chain",
+ "family": "Supply chain & merchandising",
  "is_new_family": false,
  "researched_at": "2026-12-06",
  "researcher_notes": "Split by what you actually decide day to day. Seven profiles: demand planning (forecast, commercial-facing) and supply & inventory planning (MRP, safety stock, shortages) are kept separate because industry sources describe distinct metrics (forecast accuracy/bias vs. OTIF, fill rate, inventory turns) and stakeholders, even though both sit in S&OP; materials, production and retail allocation/replenishment planners are folded into supply planning. Procurement & strategic sourcing (buying inputs; Buyer/Purchasing Agent/Category Manager are titles of the same work) is split from non-fashion retail buying (choosing what shoppers see, judged on sales and margin; SOC 13-1022) because the outcome and pace differ; fashion buying stays in the app's 'fashion' field. Logistics & transportation (carriers, lanes, TMS) is split from global trade compliance & customs (HTS classification, origin, export controls), which is research-and-rules work with its own licence path and rising demand since 2025 tariffs. Supply chain analytics & network design is its own profile because it is modeling and dashboards for one-off decisions rather than running the cycle; it borders data.operations_research. Left out because other fields cover them: warehouse/fulfillment shift leadership (ops.frontline_ops) and supplier social/environmental audits (sustain.responsible_sourcing). No emerging profile was added: AI-agent planning is real (Gartner 2026) but shows up as a change inside planning roles, not a separate job. Pay: BLS medians are for the closest broad SOC (13-1081 logisticians May 2025; buyers & purchasing agents May 2024) and labeled as such; specialty ranges come from 2026 Payscale, Salary.com, Indeed and Glassdoor figures returned in search summaries. Retail buying pay is estimated from the broad BLS buyer median only. Trade compliance has no BLS median or projection in this research.",
@@ -11,6 +11,14 @@
    "id": "supply.demand_planning",
    "name": "Demand planning & forecasting",
    "parent_field": "supply",
+   "function": "supply.planning",
+   "industry_ids": [
+    "consumer_goods",
+    "retail",
+    "tech",
+    "manufacturing",
+    "healthcare"
+   ],
    "subcategory": "Supply chain planning (the 'how much will we sell' side)",
    "status": "established",
    "summary": "You predict how much of each product customers will buy next week, next month and next year, so the company makes and stocks the right amount instead of running out or drowning in leftovers.",
@@ -394,6 +402,13 @@
    "id": "supply.supply_planning",
    "name": "Supply & inventory planning",
    "parent_field": "supply",
+   "function": "supply.planning",
+   "industry_ids": [
+    "manufacturing",
+    "consumer_goods",
+    "retail",
+    "life_sciences"
+   ],
    "subcategory": "Supply chain planning (the 'how much do we make, buy and hold' side)",
    "status": "established",
    "summary": "You take the sales forecast and decide how much to make, order and keep in each warehouse, so products are on the shelf without tying up millions of dollars in extra stock.",
@@ -773,6 +788,14 @@
    "id": "supply.procurement",
    "name": "Procurement & strategic sourcing",
    "parent_field": "supply",
+   "function": "supply.procurement",
+   "industry_ids": [
+    "manufacturing",
+    "defense",
+    "mobility",
+    "tech",
+    "consumer_goods"
+   ],
    "subcategory": "Buying the materials, parts and services a company uses",
    "status": "established",
    "summary": "You choose which suppliers a company buys from and negotiate the price and contract, whether it's steel, packaging, laptops or a cleaning service.",
@@ -1150,6 +1173,13 @@
    "id": "supply.retail_buying",
    "name": "Retail buying & assortment (non-fashion)",
    "parent_field": "supply",
+   "function": "supply.merchandising",
+   "industry_ids": [
+    "retail",
+    "tech",
+    "consumer_goods",
+    "manufacturing"
+   ],
    "subcategory": "Deciding what a retailer sells and buying it from brands",
    "status": "established",
    "summary": "You decide which products a store or website carries in your category, like snacks, toys or electronics, negotiate the cost with brands, and are judged on how much of it sells.",
@@ -1509,6 +1539,14 @@
    "id": "supply.logistics_transportation",
    "name": "Logistics & transportation management",
    "parent_field": "supply",
+   "function": "supply.logistics",
+   "industry_ids": [
+    "transport",
+    "politics",
+    "retail",
+    "consumer_goods",
+    "manufacturing"
+   ],
    "subcategory": "Moving goods by truck, rail, ocean and air",
    "status": "established",
    "summary": "You figure out how products physically get from factories to warehouses to customers: which carrier, which route, at what price, and what to do when a shipment is stuck.",
@@ -1887,6 +1925,14 @@
    "id": "supply.supply_chain_analytics",
    "name": "Supply chain analytics & network design",
    "parent_field": "supply",
+   "function": "supply.planning",
+   "industry_ids": [
+    "retail",
+    "consumer_goods",
+    "transport",
+    "manufacturing",
+    "consulting"
+   ],
    "subcategory": "Data and modeling for supply chain decisions",
    "status": "established",
    "summary": "You use data and models to answer big supply chain questions, like where to put a new warehouse or how much it really costs to serve each customer, instead of running day-to-day orders.",
@@ -2260,6 +2306,14 @@
    "id": "supply.trade_compliance",
    "name": "Global trade compliance & customs",
    "parent_field": "supply",
+   "function": "supply.logistics",
+   "industry_ids": [
+    "mobility",
+    "transport",
+    "consumer_goods",
+    "retail",
+    "tech"
+   ],
    "subcategory": "Import/export rules, tariffs and customs",
    "status": "established",
    "summary": "You make sure everything the company imports or exports follows customs and tariff rules: giving each product the right tariff code, proving where it was made, and keeping shipments from getting stuck or fined at the border.",

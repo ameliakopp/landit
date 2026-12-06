@@ -2,7 +2,7 @@
  "schema": 1,
  "field_id": "auto",
  "field_title": "Auto mechanic",
- "family": "Skilled trades",
+ "family": "Skilled trades & manufacturing",
  "is_new_family": false,
  "researched_at": "2026-12-06",
  "researcher_notes": "Split by the work actually done, not by seniority title. Lube tech, apprentice and service technician trainee are entry rungs of the same general-service job, so they are one profile (auto.general_service). Diagnostic/drivability work is split out because the day is genuinely different (scan tools, oscilloscopes, wiring diagrams, few long puzzles instead of many repairs), though it is usually reached after general service. EV/hybrid is marked emerging: ASE xEV certifications and EV-brand technician jobs exist, but it is still a small share and pay data is thin. Diesel/heavy truck (SOC 49-3031) and collision repair (SOC 49-3021) are separate BLS occupations that students who 'like cars' confuse with mechanic work. Service advisor is included as the customer-facing shop path (no specific BLS SOC; pay from Salary.com, Payscale and dealer postings). Considered but not split: ADAS calibration (folded into collision as an emerging specialty; I-CAR made it an optional role in 2022), fleet maintenance (folded into general service and diesel), tire/express service (entry rung of general service), motorsports/performance (too small, no data). Search budget was 14; percentile ranges for diesel and collision were not captured.",
@@ -11,6 +11,11 @@
    "id": "auto.general_service",
    "name": "General automotive service and repair",
    "parent_field": "auto",
+   "function": "trades.vehicles",
+   "industry_ids": [
+    "mobility",
+    "government"
+   ],
    "subcategory": "Cars and light trucks: maintenance and mechanical repair",
    "status": "established",
    "summary": "You fix everyday cars and trucks in a dealership or repair shop: oil changes and tires at first, then brakes, suspension, cooling systems and engine repairs as you learn.",
@@ -408,6 +413,11 @@
    "id": "auto.diagnostic_specialist",
    "name": "Diagnostic and electrical (drivability) specialist",
    "parent_field": "auto",
+   "function": "trades.vehicles",
+   "industry_ids": [
+    "mobility",
+    "tech"
+   ],
    "subcategory": "Cars and light trucks: electrical, electronic and engine-performance diagnosis",
    "status": "established",
    "summary": "You are the shop's problem-solver: when a car has a warning light, a weird electrical fault or a stall nobody can find, you use scan tools, wiring diagrams and an oscilloscope to track down the cause.",
@@ -770,6 +780,10 @@
    "id": "auto.ev_hybrid",
    "name": "EV and hybrid technician",
    "parent_field": "auto",
+   "function": "trades.vehicles",
+   "industry_ids": [
+    "mobility"
+   ],
    "subcategory": "Electric and hybrid vehicles: high-voltage systems",
    "status": "emerging",
    "summary": "You service electric and hybrid cars, including the high-voltage battery, motors and charging system, using strict electrical safety steps and a lot of laptop diagnostics.",
@@ -1136,6 +1150,14 @@
    "id": "auto.diesel_heavy",
    "name": "Diesel and heavy truck technician",
    "parent_field": "auto",
+   "function": "trades.vehicles",
+   "industry_ids": [
+    "mobility",
+    "education",
+    "transport",
+    "government",
+    "media_ent"
+   ],
    "subcategory": "Diesel engines: trucks, buses and heavy equipment",
    "status": "established",
    "summary": "You keep semi-trucks, buses and delivery trucks running, working on big diesel engines, air brakes, and emissions systems for fleets and truck dealers.",
@@ -1506,6 +1528,12 @@
    "id": "auto.collision_repair",
    "name": "Collision repair and refinishing",
    "parent_field": "auto",
+   "function": "trades.vehicles",
+   "industry_ids": [
+    "mobility",
+    "insurance",
+    "media_ent"
+   ],
    "subcategory": "Auto body: structural repair, paint and driver-assist calibration",
    "status": "established",
    "summary": "You rebuild cars after crashes: straightening frames, replacing and reshaping body panels, painting so the color matches perfectly, and recalibrating safety sensors.",
@@ -1876,6 +1904,10 @@
    "id": "auto.service_advisor",
    "name": "Service advisor (service writer)",
    "parent_field": "auto",
+   "function": "trades.vehicles",
+   "industry_ids": [
+    "mobility"
+   ],
    "subcategory": "Customer-facing shop role: estimates, sales and scheduling",
    "status": "established",
    "summary": "You are the person customers talk to at the service desk: you write up what is wrong, explain the repairs the techs recommend, sell the work, and keep everyone updated until the car is done.",

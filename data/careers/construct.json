@@ -2,7 +2,7 @@
  "schema": 1,
  "field_id": "construct",
  "field_title": "Construction, welding & carpentry",
- "family": "Skilled trades",
+ "family": "Skilled trades & manufacturing",
  "is_new_family": false,
  "researched_at": "2026-12-06",
  "researcher_notes": "Split by the work a student would actually do, using the field's two SOCs (47-2031 carpenters, 51-4121 welders) plus the two occupations most 'construction apprentice' postings really are (47-2061 laborers and helpers, 47-2221 ironworkers). Carpentry is three profiles because the day-to-day differs sharply: framing (fast outdoor crew building the wood skeleton), finish carpentry (precise indoor trim/cabinet work, often client-facing and self-employed), and commercial/concrete-form carpentry (union-heavy formwork and metal-stud interiors on big sites). Welding is three: structural welder/ironworker (outdoors at height, AWS D1.1), fabrication/production welder (indoor shop, fixed shift, most exposed to robotic welding), and pipe/pipeline welder (6G, X-rayed welds, travel and overtime). Construction laborer is kept because it is the most common no-experience entry door and is a different job from any trade. Field/project engineer is included as the college-degree management path students confuse with the trades; it has no median of its own (BLS construction managers, the role it leads to, is cited in its pay notes only). Merged: rough carpenter into framing; cabinet and millwork installers into finish carpentry; drywall/ceiling/metal-stud 'interior systems' work into commercial carpentry (same union carpenters); connectors, bolters and structural welders into one ironworker profile; welder-fitters into fabrication; combo and rig welders into pipe welding. Not included: cabinetmakers in shops (manufacturing, SOC 51-7011), rebar workers, and electricians/plumbers/HVAC (separate fields; pipefitters live in plumb). Pay: BLS OOH figures (carpenters May 2024 $59,310; welders May 2024 $51,000; laborers May 2024 $46,050; structural iron and steel workers May 2024 $62,700; construction managers May 2025 $114,990) and projections came from search snippets of BLS OOH pages; the carpenter page has since been updated to May 2025 data (that update was not re-confirmed in fact-check), and the laborer and construction-manager projections cited are the 2025-2035 figures. Specialty ranges are from Salary.com, Zippia, Payscale, Glassdoor, ZipRecruiter, VelvetJobs, Comparably and Career.com pages returned by search; they disagree a lot and mostly reflect base pay (pipe welder overtime and per diem not captured). AWS entry range ($35k-$45k) is for welders generally. No union wage scales, foreman pay or senior ranges were found. Employers are well-known examples, not confirmed by search. 14 searches used.",
@@ -11,6 +11,10 @@
    "id": "construct.framing",
    "name": "Framing carpenter",
    "parent_field": "construct",
+   "function": "trades.construction",
+   "industry_ids": [
+    "construction"
+   ],
    "subcategory": "Rough carpentry, residential and light commercial",
    "status": "established",
    "summary": "You build the wooden skeleton of houses and small buildings: walls, floors, stairs and roofs, working with a crew that can stand up a whole house frame in a couple of weeks.",
@@ -394,6 +398,10 @@
    "id": "construct.finish_carpentry",
    "name": "Finish carpenter",
    "parent_field": "construct",
+   "function": "trades.construction",
+   "industry_ids": [
+    "construction"
+   ],
    "subcategory": "Trim, cabinets, stairs and millwork installation",
    "status": "established",
    "summary": "You install the parts of a building people actually see and touch: doors, trim, cabinets, stair rails and built-ins, where gaps of a sixteenth of an inch show.",
@@ -752,6 +760,10 @@
    "id": "construct.commercial_carpentry",
    "name": "Commercial and concrete-form carpenter",
    "parent_field": "construct",
+   "function": "trades.construction",
+   "industry_ids": [
+    "construction"
+   ],
    "subcategory": "Commercial, heavy and union carpentry",
    "status": "established",
    "summary": "On big projects like hospitals, schools, parking garages and bridges, you build the wooden and metal forms that concrete is poured into, then frame interior walls and ceilings with metal studs.",
@@ -1128,6 +1140,10 @@
    "id": "construct.general_labor",
    "name": "Construction laborer",
    "parent_field": "construct",
+   "function": "trades.construction",
+   "industry_ids": [
+    "construction"
+   ],
    "subcategory": "General site labor and trade helpers",
    "status": "established",
    "summary": "You keep a job site moving: setting up, digging, hauling material, running compactors and saws, pouring concrete and cleaning up, often as the first step into a trade.",
@@ -1468,6 +1484,12 @@
    "id": "construct.structural_welding",
    "name": "Structural welder and ironworker",
    "parent_field": "construct",
+   "function": "trades.welding",
+   "industry_ids": [
+    "construction",
+    "manufacturing",
+    "tech"
+   ],
    "subcategory": "Structural steel erection and field welding",
    "status": "established",
    "summary": "You put up the steel skeleton of buildings, stadiums and bridges: guiding beams off a crane, bolting them up high, and welding the connections that hold the structure together.",
@@ -1844,6 +1866,12 @@
    "id": "construct.fabrication_welding",
    "name": "Fabrication and production welder",
    "parent_field": "construct",
+   "function": "trades.welding",
+   "industry_ids": [
+    "manufacturing",
+    "construction",
+    "mobility"
+   ],
    "subcategory": "Shop fabrication and manufacturing welding",
    "status": "established",
    "summary": "You weld metal parts together in a shop or factory, from trailer frames and farm equipment to steel stairs and railings, working from drawings at the same station most days.",
@@ -2208,6 +2236,12 @@
    "id": "construct.pipe_welding",
    "name": "Pipe and pipeline welder",
    "parent_field": "construct",
+   "function": "trades.welding",
+   "industry_ids": [
+    "energy",
+    "construction",
+    "manufacturing"
+   ],
    "subcategory": "Pipe welding for pipelines, power and process plants",
    "status": "established",
    "summary": "You weld steel pipe for pipelines, power plants and refineries, where every weld is X-rayed, and you often travel from job to job for long stretches.",
@@ -2568,6 +2602,10 @@
    "id": "construct.field_engineering",
    "name": "Construction field engineer and project engineer",
    "parent_field": "construct",
+   "function": "eng.construction",
+   "industry_ids": [
+    "construction"
+   ],
    "subcategory": "Construction management (builder side)",
    "status": "established",
    "summary": "You work for the builder in the site trailer and on the site, tracking drawings, questions, schedules and quality so the crews can build without stopping; it is the college-degree path into running construction projects.",

@@ -88,10 +88,11 @@
     ["pref", /^(preferred|nice[- ]to[- ]have|bonus|pluses|it('s| is) a plus|additional qualifications)/i],
     ["req", /^(qualifications|minimum qualifications|basic qualifications|requirements|what you('| wi)ll need|what we('| a)re looking for|who you are|you have\b|you('| wi)ll bring|what you bring|must[- ]haves?|about you|skills|ideal candidate)/i],
     ["pay", /^(compensation|salary|pay( range)?|base pay|benefits|perks|what we offer)/i],
+    ["team", /^(about the team|the team|meet the team|team (overview|description)|who you('| wi)ll work with|where you('| wi)ll sit|reporting (line|structure|to))/i],
     ["about", /^(about (us|the team|the company|[A-Z][\w&.' -]{1,30})|who we are|our mission|company overview)/i],
     ["eeo", /^(equal (employment )?opportunity|eeo|we are an equal|accommodation)/i],
   ];
-  const ROLE_NOUN = /\b(intern(ship)?|co-?op|analyst|associate|coordinator|specialist|manager|engineer|designer|developer|scientist|strategist|assistant|representative|consultant|researcher|writer|editor|producer|planner|administrator|technician|apprentice|fellow|lead|director|marketer|recruiter|accountant|buyer|merchandiser|teacher|nurse|officer)\b/i;
+  const ROLE_NOUN = /\b(intern(ship)?|co-?op|analyst|associate|coordinator|specialist|manager|engineer|designer|developer|scientist|strategist|assistant|representative|consultant|researcher|writer|editor|producer|planner|administrator|technician|apprentice|fellow|lead|director|marketer|recruiter|accountant|buyer|merchandiser|teacher|nurse|officer|secretary|aide|organizer|tester|clerk|attorney|paralegal|counsel|agent|advocate|therapist|pharmacist|hygienist|dentist|physician|counselor|coach|trainer|stylist|artist|architect|programmer|copywriter|merchandiser|generalist|partner|representative|rep)\b/i;
   const VERB_START = /^(develop|lead|own|partner|create|analy[sz]e|support|manage|drive|build|write|work|collaborate|help|plan|execute|design|conduct|research|coordinate|track|define|launch|craft|deliver|identify|monitor|report|prepare|assist|present|shape|run|test|maintain)/i;
   const SOFT = new Set(["comm", "ambig", "org", "detail", "problem", "lead", "xfn", "stake"]);
   const QUAL_HINT = /\b(experience|degree|bachelor|master|pursuing|enrolled|proficien|familiar|knowledge of|ability to|skills?|years?|graduat|gpa|major)\b/i;
@@ -113,12 +114,13 @@
     return null;
   }
 
+  const TEAM_RE = /\b(report(s|ing)? (directly )?(in)?to|join(ing)? (our|the|a)\b[^.]{0,60}\bteam|part of (our|the)\b[^.]{0,60}\bteam|(work|partner|collaborate) (closely )?with (the|our)\b|sit(s|ting)? (on|within|in) (the|our)\b)/i;
   // text: the posting as plain text. meta: {title, company, location, pay, url, source} when an API gave them.
   function parse(text, meta) {
     meta = meta || {};
     const raw = norm(text);
     const lines = raw.split("\n").map(l => l.replace(/\s+/g, " ").trim()).filter(Boolean);
-    const sec = { intro: [], resp: [], req: [], pref: [], pay: [], about: [], eeo: [] };
+    const sec = { intro: [], resp: [], req: [], pref: [], pay: [], about: [], team: [], eeo: [] };
     let cur = "intro";
     for (const l0 of lines) {
       const l = stripBullet(l0), short = l.length < 70 && !/[.;]$/.test(l);
@@ -174,58 +176,156 @@
     return {
       ok, title, short: title.replace(/\s*(\(|\s[–—-]\s|,|\|).*$/, "").trim() || title, company, location: loc, level, years, degree, pay,
       resp: sec.resp.slice(0, 12), req: sec.req.slice(0, 12), pref: sec.pref.slice(0, 8), about: sec.about.slice(0, 4).join(" ").slice(0, 400),
+      intro: sec.intro.slice(0, 6).join(" ").slice(0, 600),
+      // who the role sits with / reports to: evidence #4 for classification
+      team: [...new Set([...sec.team, ...lines.filter(l => TEAM_RE.test(l))])].map(l => l.slice(0, 240)).slice(0, 4),
       skills: skills.slice(0, 14), chars: raw.length, source: meta.source || "paste", url: meta.url || "",
     };
   }
 
   /* ---------- 2. classify ---------- */
-  const STOP = new Set("a an and or the of to in for with on at by from as is are be this that you your we our will their it its into across using use who what how about can all more new other such any each work team role job help own".split(" "));
-  const tok = s => norm(s).toLowerCase().replace(/[^a-z0-9+#/ -]/g, " ").split(/[\s/-]+/).filter(w => w.length > 2 && !STOP.has(w));
-  const grams = s => { const t = tok(s), out = [...t]; for (let i = 0; i < t.length - 1; i++) out.push(t[i] + " " + t[i + 1]); return out; };
+  // Classifies a posting on the shared taxonomy (data/taxonomy: family -> function -> specialization, with industry
+  // and seniority kept separate). Evidence is weighed in a fixed order, highest first:
+  //   1 responsibilities (what you'll do)  2 competencies (requirements, skills)  3 outcomes (what you're measured on)
+  //   4 team / reporting line  5 title  6 industry keywords (industry only; never moves the function)
+  // A title can only break near-ties when the posting has real responsibilities: it never overrides them.
+  // When two functions stay close, both are returned with probabilities (alts, ambiguous: true).
+  const STOP = new Set("a an and or the of to in for with on at by from as is are be this that you your we our will their it its into across using use who what how about can all more new other such any each work team role job help own per via etc including within".split(" "));
+  // light plural folding so "campaigns" matches "campaign" and "strategies" matches "strategy"
+  const stem = w => w.length > 5 && /ies$/.test(w) ? w.slice(0, -3) + "y" : w.length > 4 && /[^su]s$/.test(w) && !/ics$/.test(w) ? w.slice(0, -1) : w;
+  const tok = s => norm(s).toLowerCase().replace(/[^a-z0-9+#/ -]/g, " ").split(/[\s/-]+/).filter(w => w.length > 2 && !STOP.has(w)).map(stem);
+  // words plus two-word phrases; a phrase never spans punctuation or a dropped word ("decide what to build" gives no
+  // "decide build"), so phrases stay real phrases like "user stories" or "brand guidelines"
+  const grams = s => {
+    const out = [];
+    for (const seg of norm(s).toLowerCase().split(/[.,;:!?()\[\]\n•·|"]+/)) {
+      let prev = null;
+      for (const w0 of seg.replace(/[^a-z0-9+#/ -]/g, " ").split(/[\s/-]+/)) {
+        if (!w0) continue;
+        if (w0.length < 3 || STOP.has(w0)) { prev = null; continue; }
+        const w = stem(w0); out.push(w); if (prev) out.push(prev + " " + w); prev = w;
+      }
+    }
+    return out;
+  };
   // Title core: drop level/season words so "Product Marketing Manager Intern, Summer 2026" -> "product marketing".
   const LEVEL_W = /\b(intern(ship)?|co-?op|summer|fall|spring|winter|20\d\d|sr|senior|junior|jr|lead|principal|staff|associate|assistant|entry|level|i{1,3}|iv|head|chief|vp|director|manager|specialist|coordinator|representative|analyst|trainee|apprentice|fellow|program|student|undergraduate|graduate|new|grad|remote|hybrid|part|full|time|contract|temporary)\b/gi;
   const titleCore = t => norm(t).toLowerCase().replace(/\(.*?\)/g, " ").replace(/(,|\||:|\s[–—-]\s).*$/, "").replace(LEVEL_W, " ").replace(/[^a-z& ]/g, " ").replace(/\s+/g, " ").trim();
   const jacc = (a, b) => { const A = new Set(a.split(" ").filter(Boolean)), B = new Set(b.split(" ").filter(Boolean)); if (!A.size || !B.size) return 0; let n = 0; A.forEach(x => B.has(x) && n++); return n / (A.size + B.size - n); };
+  const OUT_RE = /\b(increase|grow|growth|drive|reduce|improve|boost|lift|achieve|deliver|kpis?|metrics?|revenue|conversion|retention|roi|pipeline|quota|targets?|outcomes?|results|measur\w*|success)\b|%|\$/i;
+  const W = { r: 3, c: 1.7, o: 1.2, t: 0.8, title: 0.9 };
+  const TITLE_SHARE = 0.1;
+  const FLOOR = { r: 1.2, c: 0.8, o: 0.4, t: 0.3 };
+  const tfOf = s => { const tf = {}; grams(s).forEach(g => tf[g] = (tf[g] || 0) + 1); return tf; };
+  // sqrt on the profile weights: several shared terms beat one heavily repeated phrase
+  const simOf = (vec, tf, minHits) => { if (!vec) return 0; let dot = 0, n1 = 0, hits = 0; for (const t in vec) { const w = Math.sqrt(vec[t]); n1 += w * w; if (tf[t]) { dot += w * Math.min(2, tf[t]); hits++; } } return n1 && hits >= (minHits || 1) ? dot / Math.sqrt(n1) : 0; };
+  const reCache = {};
+  const reOf = src => reCache[src] || (reCache[src] = new RegExp(src, "i"));
 
-  // match: data/careers-match.json ({profiles:[{id,f,name,titles:[core],terms:{term:w}}]}) or null.
-  // fields: [{id, t, kw: RegExp}] from the app (fallback for fields without research yet).
+  function seniorityOf(job, match) {
+    const L = (match && match.seniority) || [];
+    const t = job.title || "", byId = id => L.find(x => x[0] === id);
+    if (job.level === "internship") return { id: "intern", name: (byId("intern") || [0, "Intern"])[1] };
+    for (const id of ["executive", "director", "lead", "senior", "entry", "mid"]) { const x = byId(id); if (x && reOf("\\b(" + x[2].replace(/^\\b\(|\)\\b$/g, "") + ")\\b").test(t)) return { id, name: x[1] }; }
+    const y = job.years || 0, id = y >= 8 ? "senior" : y >= 3 ? "mid" : "entry";
+    return { id, name: (byId(id) || [0, id])[1] };
+  }
+  // words in a company name that describe the sector or the office ("Lantern Bay Games", "Office of Congresswoman
+  // Hill") stay: they are real evidence. Only the brand-name words go.
+  const CO_KEEP = /^(office|congress\w*|senat\w*|representative|governor|mayor|city|county|state|department|university|college|school|hospital|health\w*|clinics?|medical|bank\w*|foods?|coffee|creative|labs?|games?|gaming|studios?|software|analytics|logistics|delivery|pharmacy|drug|partners|communications|consulting|agency|apparel|fashion|outfitters|beauty|skincare|security|telecom|insurance|energy|solar|capital|ventures|media|news|records|music|sports|fitness|kitchen|home|gear|recipes|travel|hotels?|restaurants?|construction|engineering|design|marketing|advertising|realty|properties|pr)$/i;
+  const scrubCo = (s, co) => {
+    const w = String(co || "").split(/[^A-Za-z0-9&]+/).filter(x => x.length > 2 && !/^(inc|llc|ltd|corp|company|group|the|and)$/i.test(x) && !CO_KEEP.test(x));
+    return w.length ? s.replace(new RegExp("\\b(" + w.map(x => x.replace(/[&]/g, "\\$&")).join("|") + ")\\b", "gi"), " ") : s;
+  };
+  // Eligibility lines (degree, graduation date, work authorization) say who can apply, not what the work is.
+  const BOILER_RE = /\b(pursuing|enrolled|currently (a )?student|bachelor'?s|master'?s|degree|gpa|graduat(e|ing|ion)|class of|authori[sz]\w*|eligib\w*|sponsorship|visa|background check|drug (test|screen)|commute|relocat\w*|years? of age|18\+)\b/i;
+  const BOILER_G = new RegExp(BOILER_RE.source, "gi");
+  function industryOf(job, match) {
+    const L = (match && match.industries) || [];
+    // The company's own name is not evidence of its industry ("TikTok" is a tech platform, not a creator business).
+    const txt = scrubCo([job.about, job.intro, ...(job.team || [])].filter(Boolean).join(" \n "), job.company);
+    if (!txt.trim()) return null;
+    const hits = L.map(([id, name, src]) => { const m = txt.match(new RegExp(src, "gi")); return { id, name, n: m ? m.length : 0 }; }).filter(x => x.n).sort((a, b) => b.n - a.n);
+    return hits[0] ? { id: hits[0].id, name: hits[0].name, also: hits.slice(1, 3).map(x => x.id) } : null;
+  }
+
+  // match: data/careers-match.json (schema 2). fields: [{id, t, kw: RegExp}] fallback for areas with no research.
   function classify(job, match, fields) {
-    const tCore = titleCore(job.title);
-    const body = [job.resp.join(" "), job.resp.join(" "), job.req.join(" "), job.title].join(" ");
-    const tf = {}; grams(body).forEach(g => tf[g] = (tf[g] || 0) + 1);
-    const cands = [];
-    const researched = new Set();
-    if (match && match.profiles) {
-      let maxSim = 0;
-      const sims = match.profiles.map(p => {
-        let dot = 0, n1 = 0;
-        for (const [t, w] of Object.entries(p.terms)) { n1 += w * w; if (tf[t]) dot += w * Math.min(3, tf[t]); }
-        const sim = n1 ? dot / Math.sqrt(n1) : 0; if (sim > maxSim) maxSim = sim; return sim;
+    const tCore = titleCore(job.title), co = job.company;
+    const sc = t => scrubCo(t, co);
+    const respT = sc(job.resp.join("\n")), reqT = sc([...job.req, ...(job.pref || [])].join("\n").replace(BOILER_G, " "));
+    const thin = job.resp.length + job.req.length < 4;
+    const tfs = {
+      r: tfOf((respT || sc([job.intro, job.about].join(" "))) + "\n" + (thin ? job.title : "")),
+      c: tfOf(reqT),
+      o: tfOf(sc(job.resp.filter(l => OUT_RE.test(l)).join("\n"))),
+      t: tfOf(sc((job.team || []).join("\n"))),
+    };
+    const cands = [], researched = new Set();
+    const prof = (match && match.profiles) || [];
+    if (prof.length) {
+      const raw = { r: [], c: [], o: [], t: [] }, max = { r: 0, c: 0, o: 0, t: 0 };
+      prof.forEach((p, i) => {
+        for (const k of ["r", "c", "o", "t"]) {
+          // requirements often restate the work ("turn complex product details into simple messaging"), so competency
+          // evidence also counts the posting's requirements against what the role does, at half weight
+          const v = simOf(p[k], tfs[k], k === "o" || k === "t" ? 2 : 1) + (k === "c" ? 0.5 * simOf(p.r, tfs.c) : 0);
+          raw[k][i] = v; if (v > max[k]) max[k] = v;
+        }
       });
-      match.profiles.forEach((p, i) => {
+      // a kind whose best match is weak (one stray shared word) cannot hand out full credit
+      for (const k of ["r", "c", "o", "t"]) max[k] = Math.max(max[k], FLOOR[k]);
+      // title evidence: the specialization's own titles, or its function's title words ("press secretary")
+      const FNS = (match && match.functions) || {}, fnTitle = {};
+      for (const [id, f] of Object.entries(FNS)) if (f.sig && job.title && reOf("\\b(" + f.sig + ")").test(job.title)) fnTitle[id] = 1;
+      const rows = prof.map((p, i) => {
+        const ev = {}; let evid = 0;
+        for (const k of ["r", "c", "o", "t"]) { ev[k] = max[k] ? raw[k][i] / max[k] : 0; evid += W[k] * ev[k]; }
+        const own = Math.max(0, ...p.titles.map((c, j) => (c && tCore ? (c === tCore ? 1 : (c.includes(" ") && tCore.includes(c)) || (tCore.includes(" ") && c.includes(tCore)) ? 0.8 : jacc(c, tCore)) : 0) * (p.tw ? p.tw[j] : 1)));
+        return { p, ev, evid, ts: Math.max(own, fnTitle[p.fn] ? 0.6 : 0) };
+      });
+      // The title only breaks near-ties when the posting describes the work: its bonus is a small share of the best
+      // evidence score, so it can never outweigh a clear lead from responsibilities and skills. A thin posting
+      // (title and a line or two) leans on the title more, and is marked low confidence.
+      const topEvid = Math.max(0, ...rows.map(x => x.evid));
+      rows.forEach(({ p, ev, evid, ts }) => {
         researched.add(p.f);
-        // title match, weighted down when many profiles share that title (tw from the build)
-        const ts = Math.max(0, ...p.titles.map((c, j) => (c && tCore ? (c === tCore ? 1 : (c.includes(" ") && tCore.includes(c)) || (tCore.includes(" ") && c.includes(tCore)) ? 0.8 : jacc(c, tCore)) : 0) * (p.tw ? p.tw[j] : 1)));
-        const text = maxSim ? sims[i] / maxSim : 0;
-        const why = Object.keys(p.terms).filter(t => tf[t] && t.includes(" ")).slice(0, 4);
-        cands.push({ id: p.id, field: p.f, name: p.name, score: 2.5 * ts + 2 * text, title: ts, text, why });
+        const tb = thin ? W.title * ts : TITLE_SHARE * topEvid * ts;
+        const why = Object.keys(p.r || {}).filter(t => tfs.r[t] && t.includes(" ")).slice(0, 4);
+        cands.push({ id: p.id, field: p.f, fn: p.fn, name: p.name, score: evid + tb, evid, title: ts, ev, why });
       });
     }
-    // Fields with no research file yet: field-level evidence from the title (strong) and the responsibilities (weak).
     (fields || []).forEach(d => {
       if (researched.has(d.id) || !d.kw) return;
       const re = new RegExp(d.kw.source, "gi");
-      const inTitle = re.test(job.title) ? 1 : 0;
-      const hits = (body.match(new RegExp(d.kw.source, "gi")) || []).length;
+      const body = [respT, reqT, job.title].join(" ");
+      const inTitle = re.test(job.title) ? 1 : 0, hits = (body.match(new RegExp(d.kw.source, "gi")) || []).length;
       if (!inTitle && hits < 2) return;
-      cands.push({ id: null, field: d.id, name: d.t, score: 1.6 * inTitle + Math.min(1.2, hits * 0.15), title: inTitle * 0.6, text: 0, why: [] });
+      cands.push({ id: null, field: d.id, fn: null, name: d.t, score: 1.6 * inTitle + Math.min(1.2, hits * 0.15), evid: Math.min(1.2, hits * 0.15), title: inTitle * 0.6, ev: {}, why: [] });
     });
     cands.sort((a, b) => b.score - a.score || (a.name < b.name ? -1 : 1));
+    const industry = industryOf(job, match), seniority = seniorityOf(job, match);
     const top = cands[0];
-    if (!top || top.score < 0.6) return { field: null, spec: null, name: job.title || "", conf: "low", cands: cands.slice(0, 3) };
-    const gap = cands[1] ? top.score - cands[1].score : top.score;
-    const conf = top.title >= 0.8 && gap >= 0.5 ? "high" : gap >= 0.4 || top.score >= 2.5 ? "medium" : "low";
-    return { field: top.field, spec: top.id, name: top.name, conf, why: top.why, cands: cands.slice(0, 4).map(c => ({ id: c.id, field: c.field, name: c.name, score: Math.round(c.score * 100) / 100 })) };
+    if (!top || top.score < 0.6) return { field: null, spec: null, fn: null, name: job.title || "", conf: "low", ambiguous: true, alts: [], industry, seniority, cands: cands.slice(0, 3) };
+    // Function level: a function scores as its best specialization.
+    const FN = (match && match.functions) || {}, FAM = (match && match.families) || {};
+    const byFn = new Map();
+    cands.forEach(c => { const k = c.fn || "field:" + c.field; if (!byFn.has(k)) byFn.set(k, c); });
+    const fnList = [...byFn.entries()].map(([fn, c]) => ({ fn, c }));
+    const T = 0.45, ex = fnList.slice(0, 6).map(x => Math.exp((x.c.score - top.score) / T)), Z = ex.reduce((a, b) => a + b, 0);
+    const alts = fnList.slice(0, 6).map((x, i) => ({ fn: x.c.fn, fnName: (FN[x.c.fn] || {}).name || x.c.name, fam: (FN[x.c.fn] || {}).fam || null, spec: x.c.id, name: x.c.name, field: x.c.field, p: Math.round(ex[i] / Z * 100) / 100 })).filter((x, i) => i === 0 || x.p >= 0.12).slice(0, 3);
+    const gap = fnList[1] ? top.score - fnList[1].c.score : top.score;
+    const sameFn = cands.find(c => c !== top && c.fn && c.fn === top.fn);
+    const specGap = sameFn ? top.score - sameFn.score : gap;
+    const conf = alts[0].p >= 0.8 && specGap >= 0.3 ? "high" : alts[0].p >= 0.55 ? "medium" : "low";
+    const f = FN[top.fn] || {};
+    return {
+      field: top.field, spec: top.id, name: top.name, conf, why: top.why,
+      fn: top.fn, fnName: f.name || null, fam: f.fam || null, famName: FAM[f.fam] || null,
+      fnConf: alts[0].p, ambiguous: alts.length > 1 && alts[0].p < 0.6, alts, industry, seniority,
+      evidence: { resp: +(top.ev.r || 0).toFixed(2), comp: +(top.ev.c || 0).toFixed(2), out: +(top.ev.o || 0).toFixed(2), team: +(top.ev.t || 0).toFixed(2), title: +top.title.toFixed(2) },
+      cands: cands.slice(0, 4).map(c => ({ id: c.id, field: c.field, fn: c.fn, name: c.name, score: Math.round(c.score * 100) / 100, e: Object.fromEntries(Object.entries(c.ev || {}).map(([k, v]) => [k, Math.round(v * 100) / 100])), ts: Math.round((c.title || 0) * 100) / 100 })),
+    };
   }
 
   /* ---------- 3. what the student has shown vs what the posting asks ---------- */
@@ -242,7 +342,7 @@
     });
   }
 
-  const api = { LEX, parse, parsePay, classify, evidence, titleCore, grams, tok };
+  const api = { LEX, parse, parsePay, classify, evidence, titleCore, grams, tok, W, FLOOR };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.JobEngine = api;
 })(typeof window !== "undefined" ? window : globalThis);

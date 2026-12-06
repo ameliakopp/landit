@@ -2,7 +2,7 @@
  "schema": 1,
  "field_id": "journal",
  "field_title": "Editorial & journalism",
- "family": "Media, writing & publishing",
+ "family": "Media & entertainment",
  "is_new_family": false,
  "researched_at": "2026-12-06",
  "researcher_notes": "Split by what the day actually consists of, not by title. Seven profiles: (1) news reporting (daily/beat reporting for papers, wires and digital sites; covers 'Newsroom Intern' and most 'Reporter' titles); (2) investigative and data journalism (split from reporting because the work is months-long records and data analysis with Python/SQL, different pace and skills); (3) copy editing, fact-checking and standards (merged: copy editors and magazine fact-checkers share the verification job and ladder; proofreader and research editor are alternative titles); (4) audience, newsletters and digital production (homepage, SEO, newsletters and analytics; marked established since dedicated audience jobs are routinely posted, e.g. Guardian, Gannett, ProPublica); (5) TV, radio and podcast news production (producers and multimedia journalists; kept in this field because the app maps SOC 27-3023, which includes broadcast news, while entertainment video lives in the film field); (6) magazine, features and service journalism (includes commerce/product-review writing, which shares the editorial-assistant-to-editor ladder); (7) book publishing editorial (the 'Editorial Intern' title is common at publishing houses and SOC 27-3041 covers book editors). Not split out: opinion/column writing (a senior reporting path), photojournalism (visual field), content marketing and brand journalism (social field), PR (comms field). Pay anchors: BLS OOH/OEWS for 27-3023 ($62,200 May 2025; -6% 2025-35), 27-3041 ($77,920 May 2025; -1% 2025-35) and 27-3043 ($76,910 May 2025; 0% 2025-35); specialty ranges from Payscale, Salary.com, ZipRecruiter, Zippia, Comparably, Glassdoor, JournalismJobs.com, Publishers Weekly and job postings. Salary-site figures disagree widely, which is noted in each profile; senior ranges were mostly not found.",
@@ -11,6 +11,11 @@
    "id": "journal.news_reporting",
    "name": "News reporting",
    "parent_field": "journal",
+   "function": "media.journalism",
+   "industry_ids": [
+    "media_ent",
+    "nonprofit"
+   ],
    "subcategory": "Daily and beat reporting for newspapers, wire services and digital newsrooms",
    "status": "established",
    "summary": "You find out what happened today, talk to the people involved, and write a clear, accurate story fast enough to publish before your competitors.",
@@ -81,7 +86,9 @@
     "journal.investigative_data",
     "journal.broadcast_audio",
     "comms.media_relations",
-    "comms.public_affairs"
+    "polcomms.public_affairs_firm",
+    "polcomms.government_pio",
+    "advocacy.advocacy_communications"
    ],
    "education": {
     "typical": "Bachelor's in journalism, English, political science or any major; published clips matter more than the degree",
@@ -422,6 +429,11 @@
    "id": "journal.investigative_data",
    "name": "Investigative and data journalism",
    "parent_field": "journal",
+   "function": "media.journalism",
+   "industry_ids": [
+    "media_ent",
+    "nonprofit"
+   ],
    "subcategory": "Long-form accountability reporting built on records and data",
    "status": "established",
    "summary": "You spend weeks or months digging through records and spreadsheets to prove something powerful people would rather keep hidden.",
@@ -817,6 +829,11 @@
    "id": "journal.copy_fact",
    "name": "Copy editing, fact-checking and standards",
    "parent_field": "journal",
+   "function": "media.journalism",
+   "industry_ids": [
+    "media_ent",
+    "education"
+   ],
    "subcategory": "Making sure every published word is correct, clear and in style",
    "status": "established",
    "summary": "You are the last line of defense: you check every name, number and quote, fix the grammar and style, and write the headline before a story goes out.",
@@ -1203,6 +1220,11 @@
    "id": "journal.audience_digital",
    "name": "Audience, newsletters and digital news production",
    "parent_field": "journal",
+   "function": "media.journalism",
+   "industry_ids": [
+    "media_ent",
+    "nonprofit"
+   ],
    "subcategory": "Getting journalism in front of readers: homepage, search, social and newsletters",
    "status": "established",
    "summary": "You decide how and when the newsroom's stories reach people: you program the homepage, write newsletters and headlines, post to social, and use data to see what readers want.",
@@ -1591,6 +1613,10 @@
    "id": "journal.broadcast_audio",
    "name": "TV, radio and podcast news production",
    "parent_field": "journal",
+   "function": "media.journalism",
+   "industry_ids": [
+    "media_ent"
+   ],
    "subcategory": "Producing and reporting news for television, radio and podcasts",
    "status": "established",
    "summary": "You build news shows: you pick and order the stories, write the scripts anchors read, book guests, and cut video or audio so everything airs on time to the second.",
@@ -1988,6 +2014,11 @@
    "id": "journal.magazine_features",
    "name": "Magazine, features and service journalism",
    "parent_field": "journal",
+   "function": "media.journalism",
+   "industry_ids": [
+    "media_ent",
+    "government"
+   ],
    "subcategory": "Longer, voice-driven stories, reviews and guides for magazines and lifestyle sites",
    "status": "established",
    "summary": "You write and edit stories people read for pleasure or advice, like profiles, essays, culture reviews and 'best of' product guides, where voice and storytelling matter as much as news.",
@@ -2364,6 +2395,11 @@
    "id": "journal.book_publishing",
    "name": "Book publishing editorial",
    "parent_field": "journal",
+   "function": "media.publishing",
+   "industry_ids": [
+    "media_ent",
+    "education"
+   ],
    "subcategory": "Finding and editing books at publishing houses",
    "status": "established",
    "summary": "You help decide which books get published and then work with authors for months to make the manuscript as good as it can be.",

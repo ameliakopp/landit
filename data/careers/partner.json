@@ -2,7 +2,7 @@
  "schema": 1,
  "field_id": "partner",
  "field_title": "Partnerships",
- "family": "Sales, partnerships & business development",
+ "family": "Sales & partnerships",
  "is_new_family": false,
  "researched_at": "2026-12-06",
  "researcher_notes": "Split partnerships into seven kinds of work that share the 'partnerships' label but differ in who the partner is and what you trade. Tech: strategic partnerships/BD (a few custom deals and integrations), channel and alliance management (running resellers and consultancies against a quota) and affiliate/performance partnerships (commission programs run with tracking data). Media: content and distribution partnerships (licensing rights to platforms). Sports and events: property-side sponsorship sales (commission selling), partnership activation (delivering and renewing sold deals; postings show it is a separate team with its own titles) and brand/agency-side sponsorship strategy (the buyer). Merged: Business Development Manager, Partnerships Manager and Partner Development Manager into strategic BD; Channel Account Manager, Alliance Manager and Partner Manager into channel & alliances; Sponsorship Coordinator, Brand Solutions and Brand Alliances titles into sponsorship sales; Partnership Service/Fulfillment into activation. Kept out: creator/influencer brand deals (the creator field), athlete agents (the sports field) and direct sales (the sales field). Pay uses BLS OOH May 2024 for Sales managers (11-2022) and Advertising sales agents (41-3011, closer to sponsorship selling than the app's 41-3091) where they fit, plus 2025-2026 Payscale, Salary.com, ZipRecruiter, Indeed, Levels.fyi and posted salary ranges; sources disagree widely. 13-1011 (agents and business managers) was not used because it describes talent representation rather than these roles. Search budget limited coverage of senior pay and brand-side sponsorship pay.",
@@ -11,6 +11,12 @@
    "id": "partner.strategic_bd",
    "name": "Strategic partnerships and business development (tech)",
    "parent_field": "partner",
+   "function": "sales.partnerships",
+   "industry_ids": [
+    "tech",
+    "finance",
+    "retail"
+   ],
    "subcategory": "Corporate and tech business development",
    "status": "established",
    "summary": "You find other companies your company should team up with (an app that plugs into yours, a bank that offers your product), work out what each side gets, and get the deal signed.",
@@ -404,6 +410,11 @@
    "id": "partner.channel_alliances",
    "name": "Channel and alliance partner management",
    "parent_field": "partner",
+   "function": "sales.partnerships",
+   "industry_ids": [
+    "tech",
+    "construction"
+   ],
    "subcategory": "Partner programs (resellers, consultancies, tech alliances)",
    "status": "established",
    "summary": "You manage the outside companies that sell or install your company's product for you (resellers, consulting firms, cloud marketplaces) and help them sell more of it.",
@@ -783,6 +794,13 @@
    "id": "partner.affiliate",
    "name": "Affiliate and performance partnerships",
    "parent_field": "partner",
+   "function": "mkt.partnerships",
+   "industry_ids": [
+    "tech",
+    "retail",
+    "finance",
+    "media_ent"
+   ],
    "subcategory": "Commission-based marketing partnerships",
    "status": "established",
    "summary": "You recruit websites, coupon apps, newsletters and creators who promote your brand, and you pay them a commission only when someone they send actually buys.",
@@ -1132,6 +1150,11 @@
    "id": "partner.media_content",
    "name": "Media distribution and content partnerships",
    "parent_field": "partner",
+   "function": "sales.partnerships",
+   "industry_ids": [
+    "media_ent",
+    "sports"
+   ],
    "subcategory": "Content licensing, distribution and platform deals",
    "status": "established",
    "summary": "You make deals that put shows, music, news or sports clips onto other platforms (streaming apps, TVs, social platforms) and decide who pays what for the rights.",
@@ -1510,6 +1533,13 @@
    "id": "partner.sponsorship_sales",
    "name": "Sponsorship and corporate partnership sales",
    "parent_field": "partner",
+   "function": "sales.partnerships",
+   "industry_ids": [
+    "sports",
+    "hospitality",
+    "education",
+    "nonprofit"
+   ],
    "subcategory": "Property-side sales (teams, leagues, venues, events)",
    "status": "established",
    "summary": "You sell sponsorships for a sports team, arena, festival or event: logos on signs and jerseys, naming rights, sponsored nights, and you earn commission on what you close.",
@@ -1900,6 +1930,12 @@
    "id": "partner.activation",
    "name": "Partnership activation and sponsor services",
    "parent_field": "partner",
+   "function": "mkt.partnerships",
+   "industry_ids": [
+    "sports",
+    "hospitality",
+    "education"
+   ],
    "subcategory": "Delivering sponsorship deals (property side)",
    "status": "established",
    "summary": "After a sponsor signs, you make every promise happen: the logo on the scoreboard, the giveaway night, the social posts, and the photo report that convinces them to renew.",
@@ -2274,6 +2310,14 @@
    "id": "partner.sponsorship_strategy",
    "name": "Sponsorship strategy (brand and agency side)",
    "parent_field": "partner",
+   "function": "mkt.partnerships",
+   "industry_ids": [
+    "advertising",
+    "media_ent",
+    "sports",
+    "consumer_goods",
+    "finance"
+   ],
    "subcategory": "Buying and managing sponsorships for brands",
    "status": "established",
    "summary": "You work for a brand or a sports marketing agency and decide which teams, events or athletes the brand should sponsor, negotiate the deal, and prove it was worth the money.",

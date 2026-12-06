@@ -2,7 +2,7 @@
  "schema": 1,
  "field_id": "civileng",
  "field_title": "Civil & environmental engineering",
- "family": "Architecture & engineering",
+ "family": "Engineering",
  "is_new_family": false,
  "adjacent_fields": [
   "hardware",
@@ -14,12 +14,20 @@
  "researcher_notes": "Split by the civil engineering sub-disciplines that have different day-to-day work, software and employers, which also mirror the NCEES civil PE depth areas (structural, geotechnical, transportation, water resources and environmental): structural, transportation/traffic, geotechnical, water resources/stormwater, environmental (treatment, remediation, compliance), plus land development/site civil (the most common private-sector entry job for civil grads, distinct because it is fast, client-driven and generalist) and civil engineering technician/field inspection (SOC 17-3022, associate-degree path, field testing and drafting). Merged traffic engineering with roadway design (same teams, many entry roles do both) and water/wastewater treatment with remediation and compliance under environmental (same SOC 17-2081 and employers). Construction-side project/field engineering stays in construct.field_engineering, and architecture-side work stays in arch. Pay: BLS medians are for SOC 17-2051 (all civil engineers) except environmental (17-2081) and technicians (17-3022); specialty ranges come from Payscale, Salary.com, Glassdoor and Zippia pages returned by search. Transportation and water resources pay is marked estimated because only all-levels averages were found. 14 web searches used.",
  "specializations": [
   {
-   "researched_at": "2026-12-06",
-   "parent_field": "civileng",
-   "status": "established",
    "id": "civileng.structural",
    "name": "Structural engineering",
+   "parent_field": "civileng",
+   "function": "eng.civil",
+   "industry_ids": [
+    "construction",
+    "manufacturing",
+    "consulting",
+    "government",
+    "energy"
+   ],
    "subcategory": "Buildings and bridges",
+   "researched_at": "2026-12-06",
+   "status": "established",
    "summary": "You calculate whether a bridge, parking garage or building will hold up its own weight, people, wind and earthquakes, then pick the size of every beam, column and bolt.",
    "titles": {
     "entry": [
@@ -397,12 +405,19 @@
    ]
   },
   {
-   "researched_at": "2026-12-06",
-   "parent_field": "civileng",
-   "status": "established",
    "id": "civileng.transportation",
    "name": "Transportation and traffic engineering",
+   "parent_field": "civileng",
+   "function": "eng.civil",
+   "industry_ids": [
+    "government",
+    "transport",
+    "construction",
+    "consulting"
+   ],
    "subcategory": "Roads, intersections and transit",
+   "researched_at": "2026-12-06",
+   "status": "established",
    "summary": "You design roads, intersections, traffic signals and bike lanes and figure out how to move cars, buses, bikes and people more safely and with less delay.",
    "titles": {
     "entry": [
@@ -464,7 +479,12 @@
    "related": [
     "civileng.land_development",
     "civileng.civil_technician",
-    "policy.urban_planning"
+    "planning.current_planning",
+    "planning.long_range",
+    "planning.transportation",
+    "planning.environmental",
+    "planning.housing_community_dev",
+    "planning.economic_development"
    ],
    "education": {
     "typical": "Bachelor's in civil engineering with transportation electives; master's common for traffic modeling and planning-heavy roles",
@@ -775,12 +795,20 @@
    ]
   },
   {
-   "researched_at": "2026-12-06",
-   "parent_field": "civileng",
-   "status": "established",
    "id": "civileng.geotechnical",
    "name": "Geotechnical engineering",
+   "parent_field": "civileng",
+   "function": "eng.civil",
+   "industry_ids": [
+    "construction",
+    "consulting",
+    "manufacturing",
+    "government",
+    "defense"
+   ],
    "subcategory": "Soil, rock and foundations",
+   "researched_at": "2026-12-06",
+   "status": "established",
    "summary": "You figure out what the ground under a project is made of, by drilling and testing soil, and then tell the designers what kind of foundation, retaining wall or slope will stay put.",
    "titles": {
     "entry": [
@@ -1161,12 +1189,20 @@
    ]
   },
   {
-   "researched_at": "2026-12-06",
-   "parent_field": "civileng",
-   "status": "established",
    "id": "civileng.water_resources",
    "name": "Water resources and stormwater engineering",
+   "parent_field": "civileng",
+   "function": "eng.civil",
+   "industry_ids": [
+    "construction",
+    "environment",
+    "government",
+    "consulting",
+    "energy"
+   ],
    "subcategory": "Hydrology, hydraulics and flood control",
+   "researched_at": "2026-12-06",
+   "status": "established",
    "summary": "You use computer models of rain, rivers and pipes to keep neighborhoods from flooding and to size the culverts, storm drains, ponds and levees that move water safely.",
    "titles": {
     "entry": [
@@ -1534,12 +1570,20 @@
    ]
   },
   {
-   "researched_at": "2026-12-06",
-   "parent_field": "civileng",
-   "status": "established",
    "id": "civileng.land_development",
    "name": "Land development and site civil engineering",
+   "parent_field": "civileng",
+   "function": "eng.civil",
+   "industry_ids": [
+    "construction",
+    "consulting",
+    "tech",
+    "retail",
+    "manufacturing"
+   ],
    "subcategory": "Private development site design",
+   "researched_at": "2026-12-06",
+   "status": "established",
    "summary": "You turn an empty lot into a buildable site for a developer: grading, parking, driveways, water and sewer lines and stormwater, then shepherd the plans through city approval.",
    "titles": {
     "entry": [
@@ -1911,12 +1955,20 @@
    ]
   },
   {
-   "researched_at": "2026-12-06",
-   "parent_field": "civileng",
-   "status": "established",
    "id": "civileng.environmental",
    "name": "Environmental engineering",
+   "parent_field": "civileng",
+   "function": "eng.civil",
+   "industry_ids": [
+    "environment",
+    "construction",
+    "consulting",
+    "energy",
+    "government"
+   ],
    "subcategory": "Water treatment, remediation and compliance",
+   "researched_at": "2026-12-06",
+   "status": "established",
    "summary": "You design the systems that clean drinking water and wastewater, clean up polluted land, and keep factories and cities within environmental laws.",
    "titles": {
     "entry": [
@@ -2286,12 +2338,18 @@
    ]
   },
   {
-   "researched_at": "2026-12-06",
-   "parent_field": "civileng",
-   "status": "established",
    "id": "civileng.civil_technician",
    "name": "Civil engineering technician and field inspection",
+   "parent_field": "civileng",
+   "function": "eng.construction",
+   "industry_ids": [
+    "construction",
+    "government",
+    "manufacturing"
+   ],
    "subcategory": "Materials testing, inspection and CAD support",
+   "researched_at": "2026-12-06",
+   "status": "established",
    "summary": "You test concrete, soil and asphalt on job sites, inspect construction against the plans, or draft plan sheets, helping engineers make sure what gets built matches the design.",
    "titles": {
     "entry": [

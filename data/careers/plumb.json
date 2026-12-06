@@ -2,7 +2,7 @@
  "schema": 1,
  "field_id": "plumb",
  "field_title": "Plumber",
- "family": "Skilled trades",
+ "family": "Skilled trades & manufacturing",
  "is_new_family": false,
  "researched_at": "2026-12-06",
  "researcher_notes": "Split by which pipe system you own and where you work. All four field trades share SOC 47-2152 and the UA's jointly written apprenticeship standards (plumber, steamfitter-pipefitter, sprinkler fitter), but the day-to-day differs a lot: service/repair (customer homes, diagnosing, quoting), new construction (rough-in, top-out, trim with a crew), pipefitting (high-pressure, welded industrial piping), and fire sprinkler fitting (overhead fire suppression plus inspection/testing). Drain, sewer and service-line work is kept separate from service plumbing because large service companies hire drain techs as a distinct, often unlicensed role using jetters, cameras and excavation, and lead service line replacement (EPA 2024 rule) is growing this work. Plumbing design (MEP) is included as the desk-based path students confuse with plumbing; its pay uses BLS drafters. Merged: residential and commercial construction plumbing (same apprentices, same three stages); medical gas into construction; gas fitting into service and construction; welder-fitter into pipefitter. Not included: plumbing inspector (not an entry path) and HVAC technicians (separate field). Pay: BLS OOH May 2025 and 2025-2035 projection for SOC 47-2152 from search snippets; O*NET national percentile row taken from the 47-2152.04 page, which reuses the 47-2152 wage data. Specialty ranges from Salary.com, Zippia, Payscale, Glassdoor, ZipRecruiter and Indeed pages returned by search, hourly converted at 2,080 hours; aggregator numbers disagree and mostly cover base pay. No drain-technician pay or pipefitter apprentice pay was found. Employers are well-known examples, not confirmed by search except Bechtel (fact sheet) and Roto-Rooter (its own blog).",
@@ -11,6 +11,12 @@
    "id": "plumb.service_repair",
    "name": "Service and repair plumber",
    "parent_field": "plumb",
+   "function": "trades.plumbing",
+   "industry_ids": [
+    "construction",
+    "personal_services",
+    "real_estate"
+   ],
    "subcategory": "Residential and light commercial service",
    "status": "established",
    "summary": "You drive to homes and small businesses to fix leaks, clogs, broken water heaters and running toilets, explain the fix and price to the owner, and finish the job the same day.",
@@ -411,6 +417,11 @@
    "id": "plumb.construction",
    "name": "New construction plumber",
    "parent_field": "plumb",
+   "function": "trades.plumbing",
+   "industry_ids": [
+    "construction",
+    "healthcare"
+   ],
    "subcategory": "Residential and commercial construction",
    "status": "established",
    "summary": "You install all the pipes in new houses, apartments, schools or hospitals in three stages (rough-in, top-out, trim) by following the plans, with a crew, until the building passes inspection.",
@@ -794,6 +805,13 @@
    "id": "plumb.drain_sewer",
    "name": "Drain, sewer and service-line technician",
    "parent_field": "plumb",
+   "function": "trades.plumbing",
+   "industry_ids": [
+    "construction",
+    "energy",
+    "personal_services",
+    "government"
+   ],
    "subcategory": "Drain cleaning, sewer repair and underground lines",
    "status": "established",
    "summary": "You clear clogged drains and sewer lines with cable machines and high-pressure water jets, run cameras down pipes to find breaks and roots, and repair or replace underground lines, including old lead water pipes.",
@@ -1165,6 +1183,14 @@
    "id": "plumb.pipefitter",
    "name": "Pipefitter and steamfitter",
    "parent_field": "plumb",
+   "function": "trades.plumbing",
+   "industry_ids": [
+    "construction",
+    "energy",
+    "manufacturing",
+    "tech",
+    "healthcare"
+   ],
    "subcategory": "Industrial and commercial process piping",
    "status": "established",
    "summary": "You build and weld the high-pressure pipe systems that carry steam, chemicals, gas and chilled water in factories, refineries, power plants and big buildings, working from 3D isometric drawings.",
@@ -1564,6 +1590,11 @@
    "id": "plumb.sprinkler_fitter",
    "name": "Fire sprinkler fitter",
    "parent_field": "plumb",
+   "function": "trades.plumbing",
+   "industry_ids": [
+    "construction",
+    "public_safety"
+   ],
    "subcategory": "Fire protection systems",
    "status": "established",
    "summary": "You install and repair the fire sprinkler pipes in the ceilings of offices, warehouses, apartments and hospitals, and test them so they will put out a fire if one starts.",
@@ -1937,6 +1968,11 @@
    "id": "plumb.mep_design",
    "name": "Plumbing designer (MEP)",
    "parent_field": "plumb",
+   "function": "eng.civil",
+   "industry_ids": [
+    "construction",
+    "consulting"
+   ],
    "subcategory": "Building systems design and engineering",
    "status": "established",
    "summary": "You sit at a computer at an engineering or contracting firm and design how water, drains, vents and gas will run through a new building, using code tables and 3D software like Revit, so plumbers can build it.",

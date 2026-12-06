@@ -11,6 +11,13 @@
    "id": "recruit.coordination",
    "name": "Recruiting coordination and candidate experience",
    "parent_field": "recruit",
+   "function": "people.recruiting",
+   "industry_ids": [
+    "tech",
+    "finance",
+    "consulting",
+    "healthcare"
+   ],
    "subcategory": "In-house talent acquisition team",
    "status": "established",
    "summary": "You run the logistics of hiring: you book every interview, keep every candidate informed, and make sure nobody falls through the cracks between 'applied' and 'start date'.",
@@ -67,7 +74,6 @@
     "recruit.corporate_recruiting",
     "recruit.recruiting_ops",
     "recruit.campus",
-    "people.talent_acquisition",
     "people.people_ops"
    ],
    "education": {
@@ -359,6 +365,12 @@
    "id": "recruit.sourcing",
    "name": "Talent sourcing",
    "parent_field": "recruit",
+   "function": "people.recruiting",
+   "industry_ids": [
+    "tech",
+    "finance",
+    "consulting"
+   ],
    "subcategory": "In-house talent acquisition team",
    "status": "established",
    "summary": "You hunt for people who aren't applying, using search strings and smart messages to get the right engineers, designers or salespeople to say 'sure, let's talk.'",
@@ -717,6 +729,20 @@
    "id": "recruit.corporate_recruiting",
    "name": "Corporate full-cycle recruiting (incl. technical recruiting)",
    "parent_field": "recruit",
+   "function": "people.recruiting",
+   "industry_ids": [
+    "tech",
+    "healthcare",
+    "consulting",
+    "finance",
+    "consumer_goods"
+   ],
+   "also_areas": [
+    "people"
+   ],
+   "merged_from": [
+    "people.talent_acquisition"
+   ],
    "subcategory": "In-house talent acquisition team",
    "status": "established",
    "summary": "You own hiring for a set of open jobs at one company, from writing the job post to calling the finalist with the offer.",
@@ -737,7 +763,13 @@
      "Full-Cycle Recruiter",
      "Engineering Recruiter",
      "GTM Recruiter",
-     "Talent Partner"
+     "Talent Partner",
+     "Recruiting Coordinator",
+     "Talent Acquisition Coordinator",
+     "Sourcer",
+     "University Recruiter",
+     "Campus Recruiter",
+     "Recruiting Operations Coordinator"
     ]
    },
    "industries": [
@@ -746,7 +778,11 @@
     "Startups",
     "Healthcare",
     "Consulting",
-    "Consumer goods"
+    "Consumer goods",
+    "Healthcare systems",
+    "Staffing and recruiting agencies",
+    "Retail",
+    "Nonprofits"
    ],
    "employers": [
     "Google",
@@ -754,7 +790,12 @@
     "LinkedIn",
     "JPMorgan Chase",
     "Salesforce",
-    "Stripe"
+    "Stripe",
+    "Amazon",
+    "Robert Half",
+    "Randstad",
+    "Kaiser Permanente",
+    "Deloitte"
    ],
    "seniority": [
     {
@@ -773,7 +814,7 @@
      "years": "5-8"
     },
     {
-     "level": "leadership",
+     "level": "executive",
      "title": "Recruiting Manager -> Head of Talent Acquisition",
      "years": "8+"
     }
@@ -783,7 +824,6 @@
     "recruit.sourcing",
     "recruit.agency",
     "recruit.coordination",
-    "people.talent_acquisition",
     "sales.account_executive"
    ],
    "education": {
@@ -1108,6 +1148,14 @@
    "id": "recruit.high_volume",
    "name": "High-volume and hourly recruiting",
    "parent_field": "recruit",
+   "function": "people.recruiting",
+   "industry_ids": [
+    "retail",
+    "transport",
+    "healthcare",
+    "hospitality",
+    "consulting"
+   ],
    "subcategory": "In-house or RPO recruiting for frontline jobs",
    "status": "established",
    "summary": "You hire lots of people fast for frontline jobs like warehouse, retail, call-center or hospital roles, often hundreds a month through hiring events and quick screens.",
@@ -1162,7 +1210,7 @@
      "years": "4+"
     },
     {
-     "level": "leadership",
+     "level": "executive",
      "title": "Talent Acquisition Manager (region or site)",
      "years": "7+"
     }
@@ -1449,6 +1497,13 @@
    "id": "recruit.agency",
    "name": "Agency and staffing recruiting",
    "parent_field": "recruit",
+   "function": "people.recruiting",
+   "industry_ids": [
+    "consulting",
+    "tech",
+    "finance",
+    "healthcare"
+   ],
    "subcategory": "Third-party recruiting firms (contingency and contract staffing)",
    "status": "established",
    "summary": "You work for a recruiting firm that gets paid when it fills other companies' jobs, so you both win clients and find candidates, and your pay depends on placements.",
@@ -1502,7 +1557,7 @@
      "years": "4-8"
     },
     {
-     "level": "leadership",
+     "level": "executive",
      "title": "Branch or Practice Director, or own firm",
      "years": "8+"
     }
@@ -1818,6 +1873,11 @@
    "id": "recruit.executive_search",
    "name": "Executive search",
    "parent_field": "recruit",
+   "function": "people.recruiting",
+   "industry_ids": [
+    "consulting",
+    "finance"
+   ],
    "subcategory": "Retained search firms",
    "status": "established",
    "summary": "You help firms find CEOs, CFOs and board members by researching who the best leaders are and quietly convincing them to consider a move.",
@@ -1868,7 +1928,7 @@
      "years": "6-10"
     },
     {
-     "level": "leadership",
+     "level": "executive",
      "title": "Partner / Consultant",
      "years": "10+"
     }
@@ -2187,6 +2247,13 @@
    "id": "recruit.campus",
    "name": "Campus and early-career recruiting",
    "parent_field": "recruit",
+   "function": "people.recruiting",
+   "industry_ids": [
+    "finance",
+    "tech",
+    "consulting",
+    "consumer_goods"
+   ],
    "subcategory": "In-house university relations",
    "status": "established",
    "summary": "You run a company's hiring of interns and new grads: career fairs, info sessions, interview days and the intern program pipeline.",
@@ -2240,7 +2307,7 @@
      "years": "5-8"
     },
     {
-     "level": "leadership",
+     "level": "executive",
      "title": "Head of University Recruiting / Early Careers",
      "years": "8+"
     }
@@ -2538,6 +2605,11 @@
    "id": "recruit.recruiting_ops",
    "name": "Recruiting operations and analytics",
    "parent_field": "recruit",
+   "function": "people.recruiting",
+   "industry_ids": [
+    "tech",
+    "finance"
+   ],
    "subcategory": "Talent acquisition operations",
    "status": "established",
    "summary": "You run the systems and data behind hiring: the applicant tracking system, the reports leaders use, and the processes that make hiring faster and fairer.",
@@ -2590,7 +2662,7 @@
      "years": "5-8"
     },
     {
-     "level": "leadership",
+     "level": "executive",
      "title": "Head of TA Operations / Talent Programs",
      "years": "8+"
     }
@@ -2600,7 +2672,7 @@
     "recruit.coordination",
     "people.people_analytics",
     "people.hris",
-    "ops.revops"
+    "sales.sales_operations"
    ],
    "education": {
     "typical": "Bachelor's in any field; business, information systems, economics or psychology common",

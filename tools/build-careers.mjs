@@ -9,6 +9,7 @@ import path from "node:path";
 import crypto from "node:crypto";
 import { createRequire } from "node:module";
 import { validateField } from "./validate-field.mjs";
+import { validateTaxonomy, loadAll } from "./validate-taxonomy.mjs";
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const P = (...a) => path.join(root, ...a);
@@ -87,6 +88,11 @@ for (const d of docs) for (const s of d.j.new_skills || []) {
   if (!skillIds.has(s.id)) { const rec = { id: s.id, name: s.name, category: s.category, definition: s.definition, added_by: d.j.field_id }; skillIds.set(s.id, rec); skillsDoc.skills.push(rec); added.push(s.id); }
 }
 
+// Taxonomy: families -> functions -> specializations, industries kept separate (research/TAXONOMY.md).
+const TAX = loadAll().tax;
+const taxR = validateTaxonomy({ docs: docs.map(d => ({ name: d.name, j: d.j })), tax: TAX });
+taxR.errors.forEach(e => errors.push("taxonomy " + e));
+warns.push(...taxR.warnings.map(w => "taxonomy " + w));
 errors.forEach(e => console.log("ERROR " + e));
 console.log(`${docs.length} files, ${allIds.size} profiles, ${Object.keys(qOwner).length} questions, ${errors.length} errors, ${warns.length} warnings, ${added.length} new skills`);
 if (CHECK) process.exit(errors.length ? 1 : 0);
@@ -101,13 +107,35 @@ function topInd(specs) {
   return ind.length ? { ind, emp } : {};
 }
 const fields = {}, profiles = [], questions = [], clusters = [];
+const FNS = new Map(TAX.functions.map(f => [f.id, f]));
+// One "what makes this different" line per profile: from a cluster of its own area first (vs. its nearest siblings), else any.
+const distinctOf = {};
+for (const pass of [0, 1]) for (const d of docs) for (const c of d.j.clusters || []) for (const x of c.differences || [])
+  if (x.distinct && !distinctOf[x.id] && (pass === 1 || (x.id.split(".")[0] === d.j.field_id && c.kind !== "lookalike"))) distinctOf[x.id] = x.distinct;
+// What a career gives you, from its own data (for "priorities" filters and explanations). Deterministic.
+function priorities(p) {
+  const d = k => (p.dims || {})[k] || 0, pay = p.pay || {}, mot = [...((p.motivations || {}).primary || []), ...((p.motivations || {}).secondary || [])];
+  const m = pay.median ?? (pay.mid && pay.mid.low != null && pay.mid.high != null ? (pay.mid.low + pay.mid.high) / 2 : null);
+  const out = [];
+  if (m != null && m >= 95000) out.push("pay");
+  if (d("stability") <= -1 && ["growing", "stable"].includes((p.outlook || {}).demand)) out.push("stability");
+  if (d("schedule") >= 1 || d("location") >= 1) out.push("flexibility");
+  if (mot.includes("social_impact") || mot.includes("helping")) out.push("impact");
+  if ((p.outlook || {}).demand === "growing") out.push("growth");
+  if (mot.includes("status") || mot.includes("recognition")) out.push("prestige");
+  if ((p.experience || {}).burnout_risk === "low") out.push("balance");
+  if (mot.includes("creativity")) out.push("creativity");
+  return out;
+}
 for (const d of docs) {
   const j = d.j;
-  if (j.field_id !== "_cross") fields[j.field_id] = { title: j.field_title, family: j.family, isNew: !!j.is_new_family, n: (j.specializations || []).length, ...(j.is_new_family ? { adj: j.adjacent_fields || [] } : {}), ...topInd(j.specializations || []) };
+  const AR = TAX.areas[j.field_id] || {};
+  if (j.field_id !== "_cross") fields[j.field_id] = { title: j.field_title, family: j.family, kind: AR.kind || "function", fams: AR.families || [], ...(AR.industry ? { ind: AR.industry } : {}), isNew: !!j.is_new_family, n: (j.specializations || []).length, ...(j.is_new_family ? { adj: j.adjacent_fields || [] } : {}), ...topInd(j.specializations || []) };
   for (const p of j.specializations || []) {
     const pay = p.pay || {}, txt = JSON.stringify([p.work && p.work.environment, p.experience]).toLowerCase();
     profiles.push({
-      id: p.id, f: j.field_id, name: p.name, sum: p.summary, ...(SHORT[p.id] ? { do: SHORT[p.id] } : {}), status: p.status, nga: p.new_grad_access,
+      id: p.id, f: j.field_id, fn: p.function, ind: p.industry_ids || [], ...((p.also_areas || []).length ? { a: [j.field_id, ...p.also_areas] } : {}),
+      ...(distinctOf[p.id] ? { dx: distinctOf[p.id] } : {}), pri: priorities(p), name: p.name, sum: p.summary, ...(SHORT[p.id] ? { do: SHORT[p.id] } : {}), status: p.status, nga: p.new_grad_access,
       dims: DIMS.map(k => p.dims[k]),
       mp: (p.motivations || {}).primary || [], ms: (p.motivations || {}).secondary || [],
       sk: (p.skills || []).slice().sort((a, b) => b.importance - a.importance).map(s => s.id),
@@ -123,43 +151,73 @@ for (const d of docs) {
     ch: q.choices.map(c => ({ id: c.id, l: c.label, e: c.effects || {}, ...(c.dims && Object.keys(c.dims).length ? { d: c.dims } : {}), ...(c.motivations && c.motivations.length ? { m: c.motivations } : {}) })),
     ...(q.follow_up && Object.keys(q.follow_up).length ? { fu: q.follow_up } : {}),
   });
-  for (const c of j.clusters || []) clusters.push({ id: c.id, name: c.name, members: c.members, q: c.question_ids || [] });
+  for (const c of j.clusters || []) clusters.push({ id: c.id, name: c.name, members: c.members, q: c.question_ids || [], ...(c.kind ? { kind: c.kind } : {}), ...(c.differences ? { dx: Object.fromEntries(c.differences.filter(x => x.distinct).map(x => [x.id, x.distinct])) } : {}) });
 }
 const usedSkills = new Set(profiles.flatMap(p => p.sk));
 const index = {
   schema: 1,
   dims: DIMS,
   fields, profiles, questions, clusters,
+  families: TAX.families.map(f => ({ id: f.id, name: f.name, desc: f.desc, img: f.area_img })),
+  functions: Object.fromEntries(TAX.functions.map(f => [f.id, { fam: f.family, name: f.name, desc: f.desc }])),
+  industries: Object.fromEntries(TAX.industries.map(i => [i.id, i.name])),
+  alias: Object.fromEntries(Object.entries(TAX.aliases).map(([k, v]) => [k, v.to])),
   skills: Object.fromEntries([...skillIds.values()].filter(s => usedSkills.has(s.id)).map(s => [s.id, s.name])),
   mots: Object.fromEntries(motT.map(m => [m.id, m.name])),
 };
 /* ---------- matching data for reading job postings (data/careers-match.json) ---------- */
-// Per profile: normalized title cores and its most distinctive terms (TF-IDF over the research text:
-// titles, responsibilities, day-to-day, projects, tools, KPIs). Used by job-engine.js classify().
+// Per profile, one TF-IDF term vector per KIND of evidence, so job-engine.js classify() can weigh them in the
+// required order: responsibilities (r) > competencies (c) > outcomes (o) > team / reporting (t) > title > industry.
+//   r: description, responsibilities, day-to-day, weekly, projects      c: skills (+ how used), tools, certifications
+//   o: KPIs and problems solved                                          t: stakeholders, collaboration
+// Titles are kept as normalized cores with a weight that falls when many profiles share them.
 {
   const JE = createRequire(import.meta.url)("../job-engine.js");
+  const SK = new Map(skillsDoc.skills.map(s => [s.id, s.name]));
+  // [single words, two-word phrases] kept per kind. Separate quotas so rare phrases cannot crowd out the plain
+  // words ("process", "metrics", "bugs") that most postings actually use.
+  const KINDS = { r: [40, 40], c: [30, 25], o: [12, 10], t: [10, 8] };
+  // Profile text is written conversationally ("anyone else designs anything"); postings are not. Grams built on
+  // filler words never match a posting, they only take slots from real signals, so they are left out.
+  const FILLER = new Set(("like else anyone they them then than should could would feel before after start say says one two three four five " +
+    "every many much why where when which while next behind keep pick turn choose whether lands land time times also just get gets got make makes " +
+    "made want wants need needs way ways lot lots thing things often usually mostly really very most some same day days week weeks year years " +
+    "person people someone something whole first last part parts kind kinds sure good great big small real actually still even going goes").split(" "));
+  const okGram = g => !g.split(" ").some(w => FILLER.has(w));
   const docsT = [];
   for (const d of docs) for (const p of d.j.specializations || []) {
-    const w = p.work || {}, T = p.titles || {};
-    const text = [p.name, ...(T.entry || []), ...(T.common || []), ...(T.alternative || []), w.description, ...(w.responsibilities || []), ...(w.day_to_day || []), ...(w.projects || []), ...(w.tools || []), ...(w.kpis || []), ...(p.skills || []).map(s => s.usage || "")].join(" \n ");
-    const tf = {}; JE.grams(text).forEach(g => tf[g] = (tf[g] || 0) + 1);
+    const w = p.work || {}, T = p.titles || {}, E = p.education || {};
+    const txt = {
+      r: [w.description, ...(w.responsibilities || []), ...(w.day_to_day || []), ...(w.weekly || []), ...(w.projects || [])],
+      c: [...(p.skills || []).flatMap(s => [SK.get(s.id) || s.id, s.usage || ""]), ...(w.tools || []), ...(E.certifications || [])],
+      o: [...(w.kpis || []), ...(w.problems_solved || [])],
+      t: [...(w.stakeholders || []), w.collaboration || ""],
+    };
+    const tf = {};
+    for (const k of Object.keys(KINDS)) { tf[k] = {}; JE.grams(txt[k].join(" \n ")).filter(okGram).forEach(g => tf[k][g] = (tf[k][g] || 0) + 1); }
     docsT.push({ p, f: d.j.field_id, tf, titles: [...new Set([p.name, ...(T.entry || []), ...(T.common || []), ...(T.alternative || [])].map(JE.titleCore).filter(Boolean))] });
   }
-  // Shared title cores tell specializations apart less. One-word cores shared by 3+ profiles (plain "marketing")
-  // and any core shared by 7+ are dropped; the rest keep a weight that falls as more profiles share them
-  // ("brand marketing" still says brand, even if three brand profiles use it).
   const tcount = {}; docsT.forEach(x => x.titles.forEach(t => tcount[t] = (tcount[t] || 0) + 1));
   docsT.forEach(x => {
     x.titles = x.titles.filter(t => !(tcount[t] >= 3 && !t.includes(" ")) && tcount[t] < 7);
     x.tw = x.titles.map(t => Math.round(100 / (1 + 0.25 * (tcount[t] - 1))) / 100);
   });
-  const df = {}; docsT.forEach(x => Object.keys(x.tf).forEach(t => df[t] = (df[t] || 0) + 1));
-  const N = docsT.length;
-  const profilesM = docsT.map(x => {
-    const terms = Object.entries(x.tf).map(([t, n]) => [t, (1 + Math.log(n)) * Math.log(1 + N / df[t]) * (t.includes(" ") ? 1.3 : 1)]).sort((a, b) => b[1] - a[1]).slice(0, 60);
-    return { id: x.p.id, f: x.f, name: x.p.name, titles: x.titles, tw: x.tw, terms: Object.fromEntries(terms.map(([t, w]) => [t, Math.round(w * 100) / 100])) };
-  });
-  fs.writeFileSync(P("data/careers-match.json"), JSON.stringify({ schema: 1, profiles: profilesM }));
+  const N = docsT.length, vec = {};
+  for (const k of Object.keys(KINDS)) {
+    const df = {}; docsT.forEach(x => Object.keys(x.tf[k]).forEach(t => df[t] = (df[t] || 0) + 1));
+    docsT.forEach(x => {
+      const all = Object.entries(x.tf[k]).map(([t, n]) => [t, (1 + Math.log(n)) * Math.log(1 + N / df[t]) * (t.includes(" ") ? 1.3 : 1)]).sort((a, b) => b[1] - a[1]);
+      const terms = [...all.filter(([t]) => !t.includes(" ")).slice(0, KINDS[k][0]), ...all.filter(([t]) => t.includes(" ")).slice(0, KINDS[k][1])];
+      (vec[x.p.id] = vec[x.p.id] || {})[k] = Object.fromEntries(terms.map(([t, w]) => [t, Math.round(w * 10) / 10]));
+    });
+  }
+  const profilesM = docsT.map(x => ({ id: x.p.id, f: x.f, fn: x.p.function, ind: x.p.industry_ids || [], name: x.p.name, titles: x.titles, tw: x.tw, ...vec[x.p.id] }));
+  fs.writeFileSync(P("data/careers-match.json"), JSON.stringify({ schema: 2,
+    functions: Object.fromEntries(TAX.functions.map(f => [f.id, { fam: f.family, name: f.name, sig: f.title_signals }])),
+    families: Object.fromEntries(TAX.families.map(f => [f.id, f.name])),
+    industries: TAX.industries.map(i => [i.id, i.name, i.match]),
+    seniority: TAX.seniority.map(l => [l.id, l.name, l.match, l.rank]),
+    profiles: profilesM }));
 }
 const body = JSON.stringify(index);
 index.v = crypto.createHash("sha1").update(body).digest("hex").slice(0, 10);

@@ -2,7 +2,7 @@
  "schema": 1,
  "field_id": "wealth",
  "field_title": "Wealth management",
- "family": "Finance",
+ "family": "Finance & investing",
  "is_new_family": false,
  "researched_at": "2026-12-06",
  "researcher_notes": "Split by what the person actually does for wealthy households, not by firm. Financial advisor (book-building, paid on assets) is separated from financial planning (paraplanner/associate advisor: salaried modeling in eMoney/MoneyGuidePro) and from client service (licensed operations: accounts, money movement, order entry), because these three share a team but differ sharply in day-to-day work, pay structure and risk. At private banks and trust companies, lending/credit (private banking), investment research and model portfolios (investment analyst) and fiduciary trust administration are distinct crafts with different skills. 'Wealth Management Intern', 'Financial Advisor Trainee' and 'Client Associate Intern' map to the advisor, advisor and client service profiles respectively. Wealth advisor/financial consultant/wealth manager are treated as the same job as financial advisor. Family-office roles and digital/robo advice were not split out: no search evidence was gathered for them and the work overlaps these six. Only SOC 13-2052 has BLS pay and projection data; other profiles rely on dated salary-site ranges. Budget: 14 searches.",
@@ -11,6 +11,11 @@
    "id": "wealth.financial_advisor",
    "name": "Financial advisor (client-facing, book-building)",
    "parent_field": "wealth",
+   "function": "fin.wealth",
+   "industry_ids": [
+    "finance",
+    "media_ent"
+   ],
    "subcategory": "Retail and high-net-worth advice at wirehouses, regional brokerages and RIAs",
    "status": "established",
    "summary": "You find people and families who need help with their money, earn their trust, and manage their investments and plans, getting paid mostly on the assets and clients you bring in.",
@@ -431,6 +436,10 @@
    "id": "wealth.financial_planning",
    "name": "Financial planning (paraplanner / associate advisor)",
    "parent_field": "wealth",
+   "function": "fin.wealth",
+   "industry_ids": [
+    "finance"
+   ],
    "subcategory": "Building the household financial plan behind the advisor",
    "status": "established",
    "summary": "You build the actual financial plans: you take a family's paychecks, accounts, debts and goals and model whether they can retire, pay for college and lower their taxes.",
@@ -798,6 +807,10 @@
    "id": "wealth.client_service",
    "name": "Client service and operations (client associate)",
    "parent_field": "wealth",
+   "function": "fin.wealth",
+   "industry_ids": [
+    "finance"
+   ],
    "subcategory": "Licensed service and operations support for advisor teams",
    "status": "established",
    "summary": "You keep an advisor team running: opening accounts, moving money, entering trades the advisor approves, and fixing problems when a client calls.",
@@ -1156,6 +1169,10 @@
    "id": "wealth.private_banking",
    "name": "Private banking and wealth lending",
    "parent_field": "wealth",
+   "function": "fin.banking",
+   "industry_ids": [
+    "finance"
+   ],
    "subcategory": "Banking, lending and credit for very wealthy clients at private banks",
    "status": "established",
    "summary": "You work at a private bank where very wealthy clients borrow, hold cash and get custom loans, structuring things like a loan backed by someone's stock portfolio or a mortgage for a $10M home.",
@@ -1524,6 +1541,10 @@
    "id": "wealth.investment_analyst",
    "name": "Wealth investment analyst / portfolio management",
    "parent_field": "wealth",
+   "function": "fin.investing",
+   "industry_ids": [
+    "finance"
+   ],
    "subcategory": "Investment research and model portfolios for advisors' clients",
    "status": "established",
    "summary": "You decide what goes in clients' portfolios: researching funds and ETFs, building model portfolios, and rebalancing hundreds of accounts so they stay on target.",
@@ -1877,6 +1898,10 @@
    "id": "wealth.trust_administration",
    "name": "Trust and estate administration",
    "parent_field": "wealth",
+   "function": "fin.wealth",
+   "industry_ids": [
+    "finance"
+   ],
    "subcategory": "Fiduciary administration of trusts and estates at banks and trust companies",
    "status": "established",
    "summary": "You make sure family trusts are run exactly as written: deciding whether a beneficiary's request for money is allowed, paying it out, filing the taxes and keeping records.",

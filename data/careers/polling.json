@@ -2,7 +2,7 @@
  "schema": 1,
  "field_id": "polling",
  "field_title": "Polling & political data",
- "family": "Government, policy & social impact",
+ "family": "Data & AI",
  "is_new_family": false,
  "researched_at": "2026-12-06",
  "researcher_notes": "Split by who the work is for and what the output is: (1) partisan/strategic polling firms (private polls, message tests, client memos); (2) nonpartisan public opinion research (Pew, Gallup, university polls: published, methods-heavy, slow); (3) voter-file data and targeting (VAN lists, universes, contact reporting); (4) political data science (turnout/support models, MRP, randomized voter-contact experiments); (5) election analytics and data journalism (polling averages, race calls, stories). 'Political Data Intern', 'Polling Intern' and 'Research Analyst Intern' are entry titles that appear across these; they were mapped to the specialization whose day-to-day they match. Experimentation (e.g. Analyst Institute-style RCTs) was merged into political data science because postings put it on the same teams and skills; it lacked separate pay evidence. Focus-group/message work was kept inside campaign polling rather than split, since analysts do both at the same firms. Voter-file data overlaps campaign.data_analytics; this profile covers the broader year-round party/hub/vendor side and is cross-linked in cluster polling.c2. Redistricting/GIS analysis was considered but left out for lack of searched evidence. Pay came from BLS OOH (SOC 19-3022, 15-2051, 19-3094; May 2025) and 2025-2026 employer postings returned by search; the search budget (14) left senior ranges for several profiles unsourced.",
@@ -11,6 +11,10 @@
    "id": "polling.campaign_polling",
    "name": "Campaign & strategic polling",
    "parent_field": "polling",
+   "function": "data.survey",
+   "industry_ids": [
+    "politics"
+   ],
    "subcategory": "Partisan and issue-advocacy polling firms",
    "status": "established",
    "summary": "You work at a polling firm hired by candidates, parties and advocacy groups: you help write their surveys, check the results as they come in, and turn the numbers into a memo telling the client which message to run.",
@@ -75,7 +79,6 @@
    ],
    "progression": "Polling intern -> Analyst -> Senior Analyst -> Vice President (runs client accounts) -> Partner/principal pollster",
    "related": [
-    "polling.public_opinion_research",
     "research.survey_research",
     "research.market_research",
     "campaign.research",
@@ -435,405 +438,19 @@
    "researched_at": "2026-12-06"
   },
   {
-   "id": "polling.public_opinion_research",
-   "name": "Nonpartisan public opinion research",
-   "parent_field": "polling",
-   "subcategory": "Research centers, media polls and university polls",
-   "status": "established",
-   "summary": "You help a neutral research group like Pew or Gallup ask Americans what they think, check that the survey is accurate, and publish reports and charts anyone can read.",
-   "titles": {
-    "entry": [
-     "Research Assistant",
-     "Polling Intern",
-     "Research Intern",
-     "Computational Social Science Assistant"
-    ],
-    "common": [
-     "Research Associate",
-     "Research Analyst",
-     "Survey Methodologist",
-     "Senior Researcher"
-    ],
-    "alternative": [
-     "Research Analyst Intern",
-     "Methods Associate",
-     "Poll Director (university poll)",
-     "Political Scientist (federal)"
-    ]
-   },
-   "industries": [
-    "Nonprofit research centers",
-    "Media polling units",
-    "University survey centers",
-    "Federal statistical and research agencies"
-   ],
-   "employers": [
-    "Pew Research Center",
-    "Gallup",
-    "AP-NORC Center for Public Affairs Research",
-    "NORC at the University of Chicago",
-    "KFF",
-    "Marist Poll",
-    "Siena College Research Institute",
-    "Quinnipiac University Poll"
-   ],
-   "seniority": [
-    {
-     "level": "entry",
-     "title": "Research Assistant",
-     "years": "0-2"
-    },
-    {
-     "level": "mid",
-     "title": "Research Associate",
-     "years": "2-5"
-    },
-    {
-     "level": "senior",
-     "title": "Senior Researcher / Survey Methodologist",
-     "years": "5-10"
-    },
-    {
-     "level": "executive",
-     "title": "Associate Director / Director of Research",
-     "years": "10+"
-    }
-   ],
-   "progression": "Research intern -> Research Assistant -> Research Associate -> Senior Researcher -> Associate Director -> Director (often with a master's or PhD for the top roles)",
-   "related": [
-    "research.survey_research",
-    "research.policy_research_assistant",
-    "policy.think_tank",
-    "polling.campaign_polling"
-   ],
-   "education": {
-    "typical": "Bachelor's in political science, sociology, statistics, economics or public policy; master's or PhD common for methodologist and senior researcher roles. BLS notes political scientists usually need a master's.",
-    "certifications": [],
-    "pathways": [
-     "Research assistant job at a campus poll or survey center",
-     "Internship at a research center or media polling unit",
-     "Undergrad thesis using survey data (GSS, ANES, Pew datasets)",
-     "Master's in survey methodology or quantitative social science"
-    ]
-   },
-   "new_grad_access": "medium",
-   "work": {
-    "description": "Nonpartisan research centers survey thousands of Americans on politics, religion, technology or the economy and publish the results for the public, journalists and policymakers. Entry staff clean and analyze survey data in R or Stata, check every number in a draft report against the tables, make charts, and help write questionnaire drafts that methodologists review. Because the findings are public and cited for years, the pace is slower and the bar for accuracy is very high: a report can take months from questionnaire to publication. Methodology teams also study the polls themselves, such as how online panels compare with phone surveys.",
-    "responsibilities": [
-     "Clean, weight-check and analyze large survey datasets",
-     "Draft and review questionnaire items, often reusing trend questions asked for decades",
-     "Number-check reports and charts against the source tables",
-     "Build charts and short data essays for publication",
-     "Write methodology notes and topline documents",
-     "Answer data questions from reporters after a release"
-    ],
-    "day_to_day": [
-     "Write R code that recodes 40 survey variables and reproduces last wave's numbers exactly",
-     "Number-check a 30-page draft report line by line against the crosstab output",
-     "Build five charts in the house style for a report on how young adults get news",
-     "Read open-ended answers and help code them into themes",
-     "Sit in a questionnaire review where every word of a new question is debated"
-    ],
-    "weekly": [
-     "Team meeting on report timelines",
-     "Questionnaire review with methodologists",
-     "Code review of another analyst's scripts",
-     "Reading new academic papers on survey methods"
-    ],
-    "projects": [
-     "A national report from a panel survey of 10,000+ adults",
-     "A tracking series that repeats the same question every year",
-     "A methods study comparing two ways of contacting respondents",
-     "A public dataset release with documentation"
-    ],
-    "problems_solved": [
-     "What do Americans actually think about an issue, measured without spin?",
-     "How have views changed over 20 years?",
-     "Are online and phone polls giving different answers, and why?"
-    ],
-    "stakeholders": [
-     "Research team leads and methodologists",
-     "Communications and editorial staff",
-     "Journalists and policymakers who cite the work",
-     "Fieldwork vendors and panel managers"
-    ],
-    "collaboration": "Topic teams of researchers work with a central methods team and an editorial team; work is reviewed several times before publication.",
-    "environment": "Office or hybrid; Washington, DC, New York, Chicago and college towns are common. Predictable hours compared with campaign polling.",
-    "tools": [
-     "R",
-     "Stata or SPSS",
-     "Python (for computational social science roles)",
-     "Excel",
-     "Survey platforms and probability panels such as Pew's American Trends Panel",
-     "Datawrapper or in-house chart tools",
-     "GitHub"
-    ],
-    "kpis": [
-     "Report accuracy (zero published errors)",
-     "Reports and data releases delivered on schedule",
-     "Media and policy citations",
-     "Methodological quality reviews"
-    ],
-    "strategic_vs_exec": "Entry work is executional (data, checking, charts); research agenda and question choices sit with senior researchers and directors.",
-    "entry_vs_senior": "Assistants code, check and chart. Associates write sections and run analyses. Seniors choose topics, design studies and are quoted as the expert."
-   },
-   "skills": [
-    {
-     "id": "survey_design",
-     "importance": 3,
-     "essential": true,
-     "level": "entry",
-     "trainable": true,
-     "usage": "Wording neutral questions and keeping trend questions identical across years"
-    },
-    {
-     "id": "survey_sampling",
-     "importance": 2,
-     "essential": true,
-     "level": "advanced",
-     "trainable": true,
-     "usage": "Understanding probability panels, nonresponse and weights"
-    },
-    {
-     "id": "statistics",
-     "importance": 3,
-     "essential": true,
-     "level": "entry",
-     "trainable": true,
-     "usage": "Significance of differences between groups and over time"
-    },
-    {
-     "id": "data_analysis",
-     "importance": 3,
-     "essential": true,
-     "level": "entry",
-     "trainable": true,
-     "usage": "Recoding, tabulating and exploring survey data in R or Stata"
-    },
-    {
-     "id": "attention_to_detail",
-     "importance": 3,
-     "essential": true,
-     "level": "entry",
-     "trainable": true,
-     "usage": "Number-checking every figure before publication"
-    },
-    {
-     "id": "data_viz",
-     "importance": 2,
-     "essential": true,
-     "level": "entry",
-     "trainable": true,
-     "usage": "Clean charts the public can read"
-    },
-    {
-     "id": "writing",
-     "importance": 2,
-     "essential": true,
-     "level": "entry",
-     "trainable": true,
-     "usage": "Plain, neutral explanatory prose"
-    },
-    {
-     "id": "research_methods",
-     "importance": 3,
-     "essential": true,
-     "level": "advanced",
-     "trainable": true,
-     "usage": "Designing studies and methods experiments"
-    },
-    {
-     "id": "python",
-     "importance": 1,
-     "essential": false,
-     "level": "entry",
-     "trainable": true,
-     "usage": "Computational social science roles analyze text and web data"
-    },
-    {
-     "id": "fact_checking",
-     "importance": 2,
-     "essential": false,
-     "level": "entry",
-     "trainable": true,
-     "usage": "Matching every claim in a draft to the data"
-    },
-    {
-     "id": "critical_thinking",
-     "importance": 2,
-     "essential": false,
-     "level": "entry",
-     "trainable": true,
-     "usage": "Spotting when a finding might be an artifact of wording or sample"
-    }
-   ],
-   "differentiating_skills": [
-    "research_methods",
-    "fact_checking",
-    "data_viz"
-   ],
-   "motivations": {
-    "primary": [
-     "curiosity",
-     "data",
-     "social_impact"
-    ],
-    "secondary": [
-     "mastery",
-     "ideas",
-     "security"
-    ],
-    "why_rewarding": "You produce numbers that journalists, teachers and lawmakers trust, and you get to be careful instead of fast.",
-    "drawn_to": "Careful, curious people who like methods and want neutral work with stable hours.",
-    "not_for": "People who want to pick a side, see results the same week, or advise decision-makers directly."
-   },
-   "dims": {
-    "collab": 0,
-    "structure": 0,
-    "mode": 2,
-    "level": 0,
-    "pace": -2,
-    "variability": -1,
-    "audience": -2,
-    "autonomy": 0,
-    "breadth": -1,
-    "horizon": -1,
-    "stability": -2,
-    "competition": -1,
-    "schedule": 1,
-    "location": 1,
-    "physical": -2
-   },
-   "experience": {
-    "stressors": [
-     "Publishing an error in a widely cited report",
-     "Long review cycles"
-    ],
-    "frustrations": [
-     "Months between work and publication",
-     "Few openings; teams are small and turnover is low"
-    ],
-    "burnout_risk": "low",
-    "hours": "40-45, steady; short pushes before big releases",
-    "work_life": "Generally good and predictable; nonprofit benefits.",
-    "loves": [
-     "Seeing your chart cited in the news",
-     "Deep methodological rigor"
-    ],
-    "dislikes": [
-     "Repetitive checking",
-     "Slow pace for people who want action"
-    ]
-   },
-   "pay": {
-    "region": "US",
-    "currency": "USD",
-    "entry": {
-     "low": 46000,
-     "high": 70200
-    },
-    "mid": {
-     "low": null,
-     "high": 93000
-    },
-    "senior": {
-     "low": null,
-     "high": null
-    },
-    "median": 69460,
-    "median_basis": "BLS OOH, May 2025 median for SOC 19-3022 Survey researchers (closest SOC). Senior federal political scientists (SOC 19-3094) had a May 2025 median of $142,080 but usually hold graduate degrees.",
-    "confidence": "estimated",
-    "source_ids": [
-     "s1",
-     "s3",
-     "s4",
-     "s15",
-     "s16"
-    ],
-    "structure": "Salary; nonprofit benefits; little or no bonus",
-    "variability": "low",
-    "factors": [
-     "Master's or PhD",
-     "Computational/coding skill",
-     "DC/NYC cost of living"
-    ],
-    "geography": "Concentrated in Washington, DC, New York, Chicago and university towns.",
-    "notes": "Median ($69,460, BLS May 2025, survey researchers) and the mid-level $93,000 Pew Research Associate (Global Attitudes) starting salary were re-confirmed in fact-check. The entry range is a composite: its low end is Payscale's all-experience range floor for survey research analysts ($46k-$90k, average $62,516), and its high end is a Pew Computational Social Science Assistant typical start of $70,200 that could not be re-confirmed (cited from a career-center jobs index page). Other Pew research associate postings list typical starts of about $93,000-$95,370. Senior research-center ranges not found."
-   },
-   "outlook": {
-    "demand": "declining",
-    "projection": {
-     "pct": -5,
-     "period": "2025-2035",
-     "basis": "BLS SOC 19-3022 Survey researchers",
-     "source_id": "s1"
-    },
-    "trends": [
-     "Shift from phone to online probability panels and text-to-web",
-     "More computational work with text and web data",
-     "Tight hiring: survey researcher jobs projected to shrink"
-    ],
-    "emerging": [
-     "Computational social science roles",
-     "Methods research on online opt-in panel quality"
-    ],
-    "ai_exposure": "medium",
-    "ai_notes": "AI helps code open-ended answers and draft chart text; questionnaire design, methods judgment and final checking remain human.",
-    "stability": "Stable employers with long tenure; few openings each year.",
-    "advancement": "Slow but clear; graduate degrees speed it up.",
-    "future_specializations": [
-     "Computational social science",
-     "Survey methodology for online panels"
-    ]
-   },
-   "confidence": 0.6,
-   "missing": [
-    "pay.mid.low",
-    "pay.senior",
-    "pay.entry"
-   ],
-   "claims": [
-    {
-     "text": "BLS: May 2025 survey researcher median $69,460; employment projected to decline 5% 2025-2035.",
-     "kind": "verified",
-     "source_id": "s1"
-    },
-    {
-     "text": "BLS: political scientists' May 2025 median $142,080; usually need a master's; projected -2% 2025-2035.",
-     "kind": "verified",
-     "source_id": "s3"
-    },
-    {
-     "text": "Pew Research Center Computational Social Science Assistant reportedly starts at about $70,200 (not re-confirmed).",
-     "kind": "inference",
-     "source_id": "s15"
-    },
-    {
-     "text": "Pew Research Center Research Associate, Global Attitudes typical starting salary $93,000.",
-     "kind": "verified",
-     "source_id": "s16"
-    },
-    {
-     "text": "Payscale survey research analyst average base $62,516, range about $46k-$90k (2026).",
-     "kind": "verified",
-     "source_id": "s4"
-    },
-    {
-     "text": "Pew's methods research finds opt-in online samples tend to have larger errors than probability-based panels, and most national pollsters have changed methods since 2016.",
-     "kind": "common_pattern",
-     "source_id": "s18"
-    },
-    {
-     "text": "Research center work is slower-paced with heavy review and number-checking before release.",
-     "kind": "common_pattern"
-    }
-   ],
-   "researched_at": "2026-12-06"
-  },
-  {
    "id": "polling.voter_file_targeting",
    "name": "Voter file data & targeting",
    "parent_field": "polling",
+   "function": "data.analytics",
+   "industry_ids": [
+    "politics"
+   ],
+   "also_areas": [
+    "campaign"
+   ],
+   "merged_from": [
+    "campaign.data_analytics"
+   ],
    "subcategory": "Voter-file management for parties, campaigns and civic groups",
    "status": "established",
    "summary": "You run the voter database for a party, campaign or organizing group: you build the lists of which voters to call, text or visit, keep the data clean, and report how many voters the team has reached.",
@@ -854,14 +471,20 @@
      "VAN Administrator",
      "Voter File Manager",
      "Data and Targeting Associate",
-     "Data Hub Manager"
+     "Data Hub Manager",
+     "Data Intern",
+     "Analytics Associate"
     ]
    },
    "industries": [
     "State and national party committees",
     "Candidate campaigns and coordinated campaigns",
     "Civic engagement and union data hubs",
-    "Voter-file vendors"
+    "Voter-file vendors",
+    "Candidate campaigns",
+    "State parties",
+    "Turnout and independent-expenditure groups",
+    "Political analytics firms"
    ],
    "employers": [
     "Democratic Congressional Campaign Committee (DCCC)",
@@ -871,7 +494,8 @@
     "Mississippi Data Hub",
     "Battleground Alliance",
     "TargetSmart",
-    "L2"
+    "L2",
+    "Progressive Turnout Project"
    ],
    "seniority": [
     {
@@ -897,7 +521,6 @@
    ],
    "progression": "Data intern or fellow -> Data Associate -> Data Manager -> Deputy Data Director -> Data Director -> national data leadership",
    "related": [
-    "campaign.data_analytics",
     "campaign.field_organizing",
     "polling.political_data_science"
    ],
@@ -1230,6 +853,12 @@
    "id": "polling.political_data_science",
    "name": "Political data science & modeling",
    "parent_field": "polling",
+   "function": "data.science",
+   "industry_ids": [
+    "politics",
+    "tech",
+    "education"
+   ],
    "subcategory": "Predictive models, MRP and voter-contact experiments",
    "status": "established",
    "summary": "You build statistical models that give every voter a score (how likely to vote, how likely to support you) and run experiments to test which outreach actually changes votes.",
@@ -1622,6 +1251,11 @@
    "id": "polling.election_data_journalism",
    "name": "Election analytics & data journalism",
    "parent_field": "polling",
+   "function": "media.journalism",
+   "industry_ids": [
+    "politics",
+    "media_ent"
+   ],
    "subcategory": "Newsroom election desks, race calls and forecasts",
    "status": "established",
    "summary": "You work for a news organization turning polls and vote counts into charts, stories and forecasts, and on election night you help decide when a race can be called.",
@@ -1684,7 +1318,7 @@
    "progression": "Newsroom intern or fellow -> elections researcher -> data reporter / decision analyst -> deputy editor or deputy director -> director of elections/data",
    "related": [
     "journal.investigative_data",
-    "polling.public_opinion_research",
+    "research.survey_research",
     "polling.political_data_science"
    ],
    "education": {
@@ -2024,7 +1658,6 @@
    "name": "Survey-based polling jobs",
    "members": [
     "polling.campaign_polling",
-    "polling.public_opinion_research",
     "research.survey_research"
    ],
    "common": "All write survey questions, field them and turn answers into findings about what people think.",
@@ -2042,20 +1675,6 @@
       "competition"
      ],
      "preferences": "fast pace (+2), more people-facing, election-year crunch"
-    },
-    {
-     "id": "polling.public_opinion_research",
-     "distinct": "Neutral and public: results are published for everyone and must hold up for years",
-     "responsibilities": "Data analysis, number-checking, public reports and charts",
-     "skills": [
-      "research_methods",
-      "fact_checking"
-     ],
-     "motivations": [
-      "curiosity",
-      "social_impact"
-     ],
-     "preferences": "deliberate pace (-2), stable employers, behind the scenes"
     },
     {
      "id": "research.survey_research",
@@ -2083,10 +1702,6 @@
      "pattern": "Picks the overnight client memo, the message-testing deck and feedback from a campaign manager"
     },
     {
-     "id": "polling.public_opinion_research",
-     "pattern": "Picks checking the weighting before publishing, the national report, and the methodologist's feedback"
-    },
-    {
      "id": "research.survey_research",
      "pattern": "Likes careful methods but shows little interest in politics-specific choices"
     }
@@ -2097,8 +1712,7 @@
    "name": "Voter data jobs",
    "members": [
     "polling.voter_file_targeting",
-    "polling.political_data_science",
-    "campaign.data_analytics"
+    "polling.political_data_science"
    ],
    "common": "All work with the voter file and help campaigns decide which voters to contact.",
    "differences": [
@@ -2131,20 +1745,6 @@
       "mastery"
      ],
      "preferences": "specialist (-2), behind the scenes (-2), remote-friendly"
-    },
-    {
-     "id": "campaign.data_analytics",
-     "distinct": "The data seat on a single campaign: mixes list building with tracking whether the campaign is on pace to win",
-     "responsibilities": "Targeting, list pulls and win-number math for one race",
-     "skills": [
-      "voter_targeting",
-      "spreadsheets"
-     ],
-     "motivations": [
-      "competition",
-      "data"
-     ],
-     "preferences": "one campaign, one cycle, in the office with field staff"
     }
    ],
    "question_ids": [
@@ -2160,10 +1760,6 @@
     {
      "id": "polling.political_data_science",
      "pattern": "Chooses rerunning the model, the 6-million-voter score, and the randomized experiment"
-    },
-    {
-     "id": "campaign.data_analytics",
-     "pattern": "Chooses list building but also wants to be inside one campaign's war room"
     }
    ]
   },
@@ -2236,6 +1832,27 @@
      "pattern": "Wants to rerun the model and run experiments"
     }
    ]
+  },
+  {
+   "id": "polling.lx1",
+   "name": "Business data science vs. political data science",
+   "kind": "lookalike",
+   "members": [
+    "data.data_science",
+    "polling.political_data_science"
+   ],
+   "common": "Both build predictive models in Python or R and test them.",
+   "differences": [
+    {
+     "id": "data.data_science",
+     "distinct": "Predicts business outcomes (churn, fraud, demand) for a company and ships models into products or operations."
+    },
+    {
+     "id": "polling.political_data_science",
+     "distinct": "Scores every voter on turnout and support, runs persuasion experiments and forecasts races on an election calendar."
+    }
+   ],
+   "question_ids": []
   }
  ],
  "questions": [
@@ -2263,7 +1880,7 @@
      "label": "Pull 40,000 low-turnout supporters from the voter file and cut them into walk lists for Saturday's canvass",
      "effects": {
       "polling.voter_file_targeting": 3,
-      "polling.public_opinion_research": -2
+      "research.survey_research": -2
      },
      "dims": {
       "level": 1,
@@ -2292,7 +1909,7 @@
      "label": "Write a public explainer on why polls of this race disagree and what the margin of error really means",
      "effects": {
       "polling.election_data_journalism": 3,
-      "polling.public_opinion_research": 1,
+      "research.survey_research": 1,
       "polling.campaign_polling": -1
      },
      "dims": {
@@ -2330,7 +1947,7 @@
      "id": "a",
      "label": "Spend the week checking the weighting, question order and past waves before anyone publishes it",
      "effects": {
-      "polling.public_opinion_research": 3,
+      "research.survey_research": 3,
       "polling.election_data_journalism": -1
      },
      "dims": {
@@ -2346,7 +1963,7 @@
      "label": "Turn it into a two-page memo tonight with a clear recommendation for the client call tomorrow",
      "effects": {
       "polling.campaign_polling": 3,
-      "polling.public_opinion_research": -1
+      "research.survey_research": -1
      },
      "dims": {
       "pace": 2,
@@ -2361,7 +1978,7 @@
      "label": "Make a chart and a 600-word story that goes live by noon",
      "effects": {
       "polling.election_data_journalism": 3,
-      "polling.public_opinion_research": -1
+      "research.survey_research": -1
      },
      "dims": {
       "pace": 2,
@@ -2387,7 +2004,7 @@
     }
    ],
    "differentiates": [
-    "polling.public_opinion_research",
+    "research.survey_research",
     "polling.campaign_polling",
     "polling.election_data_journalism",
     "polling.political_data_science"
@@ -2407,7 +2024,7 @@
      "id": "a",
      "label": "A national report on how Americans view an issue, with your charts and your name in the credits",
      "effects": {
-      "polling.public_opinion_research": 3
+      "research.survey_research": 3
      },
      "dims": {
       "horizon": -1
@@ -2449,7 +2066,7 @@
      "label": "A message-testing deck that changed what the candidate said in their TV ad",
      "effects": {
       "polling.campaign_polling": 3,
-      "polling.public_opinion_research": -1
+      "research.survey_research": -1
      },
      "dims": {
       "level": -1
@@ -2473,7 +2090,7 @@
     }
    ],
    "differentiates": [
-    "polling.public_opinion_research",
+    "research.survey_research",
     "polling.political_data_science",
     "polling.voter_file_targeting",
     "polling.campaign_polling",
@@ -2523,7 +2140,7 @@
      "id": "c",
      "label": "Asleep. The work you care about is the careful post-election study of who voted and why, published in spring",
      "effects": {
-      "polling.public_opinion_research": 2,
+      "research.survey_research": 2,
       "polling.political_data_science": 2,
       "polling.election_data_journalism": -2
      },
@@ -2552,7 +2169,7 @@
    "differentiates": [
     "polling.election_data_journalism",
     "polling.voter_file_targeting",
-    "polling.public_opinion_research",
+    "research.survey_research",
     "polling.political_data_science",
     "polling.campaign_polling"
    ],
@@ -2586,7 +2203,7 @@
      "id": "b",
      "label": "Survey 1,000 young people about how they decide whether to vote and what reminders they notice",
      "effects": {
-      "polling.public_opinion_research": 2,
+      "research.survey_research": 2,
       "polling.campaign_polling": 1
      },
      "dims": {
@@ -2601,7 +2218,7 @@
      "label": "Build the list of young voters in the target districts and run the texting program so it reaches them on time",
      "effects": {
       "polling.voter_file_targeting": 3,
-      "polling.public_opinion_research": -1
+      "research.survey_research": -1
      },
      "dims": {
       "level": 1
@@ -2615,7 +2232,7 @@
      "label": "After the election, analyze youth turnout by state and publish a story with maps",
      "effects": {
       "polling.election_data_journalism": 2,
-      "polling.public_opinion_research": 1
+      "research.survey_research": 1
      },
      "dims": {
       "audience": 1
@@ -2627,7 +2244,7 @@
    ],
    "differentiates": [
     "polling.political_data_science",
-    "polling.public_opinion_research",
+    "research.survey_research",
     "polling.voter_file_targeting",
     "polling.election_data_journalism"
    ],
@@ -2647,7 +2264,7 @@
      "label": "A campaign manager who paid for answers and needs them by Thursday",
      "effects": {
       "polling.campaign_polling": 3,
-      "polling.public_opinion_research": -2
+      "research.survey_research": -2
      },
      "dims": {
       "audience": 1,
@@ -2688,7 +2305,7 @@
      "id": "d",
      "label": "A methodologist who questions every word of your survey question",
      "effects": {
-      "polling.public_opinion_research": 3,
+      "research.survey_research": 3,
       "polling.campaign_polling": -1
      },
      "dims": {
@@ -2717,7 +2334,7 @@
     "polling.campaign_polling",
     "polling.election_data_journalism",
     "polling.voter_file_targeting",
-    "polling.public_opinion_research",
+    "research.survey_research",
     "polling.political_data_science"
    ],
    "dimensions": [

@@ -2,15 +2,28 @@
  "schema": 1,
  "field_id": "firstresp",
  "field_title": "Firefighting, EMT & police",
- "family": "Public safety & emergency services",
+ "family": "Public safety & military",
  "is_new_family": false,
  "researched_at": "2026-12-06",
- "researcher_notes": "Split by the actual work and setting rather than by agency. EMT and paramedic are one profile (same ambulance job; paramedic is the advanced level), matching the app's existing nursing.ems profile but framed for the 911/public-safety side. Structural firefighting and wildland firefighting are separate because the day-to-day (24-hour station shifts and mostly medical calls vs. seasonal remote hand-crew work) and employers (cities vs. federal/state land agencies) differ, even though BLS puts both in SOC 33-2011. Fire inspection and fire investigation are merged into one fire prevention profile (same bureau, same SOC 33-2021, common career path) with low new-grad access. 911 dispatch (SOC 43-5031) was added because it is a distinct, entry-accessible first-response job students often overlook. Detectives were folded into patrol's progression (promotion from patrol, not an entry role); federal law enforcement and corrections were left out as they are separate fields. Pay uses BLS OOH May 2024 medians, May 2023 OEWS percentiles, O*NET 2025 wage data for patrol officers and OPM 2025 GW tables for federal wildland firefighters.",
+ "researcher_notes": "Split by the actual work and setting rather than by agency. EMT and paramedic are one profile (same ambulance job; paramedic is the advanced level), matching the app's existing nursing.ems profile but framed for the 911/public-safety side. Structural firefighting and wildland firefighting are separate because the day-to-day (24-hour station shifts and mostly medical calls vs. seasonal remote hand-crew work) and employers (cities vs. federal/state land agencies) differ, even though BLS puts both in SOC 33-2011. Fire inspection and fire investigation are merged into one fire prevention profile (same bureau, same SOC 33-2021, common career path) with low new-grad access. 911 dispatch (SOC 43-5031) was added because it is a distinct, entry-accessible first-response job students often overlook. Detectives were folded into patrol's progression (promotion from patrol, not an entry role); federal law enforcement and corrections were left out as they are separate fields. Pay uses BLS OOH May 2024 medians, May 2023 OEWS percentiles, O*NET 2025 wage data for patrol officers and OPM 2025 GW tables for federal wildland firefighters. | 2026-12 supplement: added firstresp.probation_parole, firstresp.corrections, firstresp.federal_agent, firstresp.emergency_management. Adds the four justice and emergency-management careers the original file left out. Probation/parole and correctional treatment specialists are one profile because BLS treats them as one occupation (SOC 21-1092) and the core work is the same: assess risk, write reports for courts or parole boards, and supervise or plan for people convicted of crimes; it differs from socwork.community_case_mgmt because the officer has legal authority (drug tests, searches, violation reports that can send someone back to jail) and answers to a court. Corrections (SOC 33-3012) is the custody job inside jails and prisons; bailiffs share BLS's broader group but are court-security work and were not included. Federal special agents and police detectives are one profile (SOC 33-3021): both do case-based criminal investigation (warrants, interviews, records, testimony) rather than answering calls; the existing patrol profile keeps detective as a promotion step, and this profile describes the investigative job itself, including the direct-entry federal route. Emergency management covers all-hazards planning and response for counties, states and FEMA (whole-jurisdiction plans, EOC, FEMA disaster reimbursement and mitigation grants) and is separated from health.emergency_preparedness, which plans the medical and public-health side (mass vaccination, hospital surge). Pay uses the BLS Occupational Outlook Handbook (May 2025 medians, 2025-35 projections) and O*NET national wage percentiles; emergency management entry and mid ranges come from Payscale and a 2025 county posting. The federal agent projection was not found for the 2025-35 cycle.",
  "specializations": [
   {
    "id": "firstresp.ems_field",
    "name": "Ambulance EMS (EMT and paramedic)",
    "parent_field": "firstresp",
+   "function": "health.ems",
+   "industry_ids": [
+    "public_safety",
+    "healthcare",
+    "government",
+    "hospitality"
+   ],
+   "also_areas": [
+    "nursing"
+   ],
+   "merged_from": [
+    "nursing.ems"
+   ],
    "subcategory": "Emergency medical services",
    "status": "established",
    "summary": "You ride an ambulance to 911 calls, figure out what is wrong with the patient, treat them on the spot and keep them stable on the way to the hospital.",
@@ -31,7 +44,10 @@
      "Critical care paramedic",
      "Flight paramedic",
      "Community paramedic",
-     "Campus EMS volunteer"
+     "Campus EMS volunteer",
+     "Emergency Medical Technician (EMT-Basic)",
+     "Emergency Room Technician (ER Tech)",
+     "Firefighter/Paramedic"
     ]
    },
    "industries": [
@@ -39,14 +55,22 @@
     "Fire-based EMS",
     "Hospital-based EMS",
     "County/municipal third-service EMS",
-    "Event medical coverage"
+    "Event medical coverage",
+    "Private ambulance companies",
+    "Fire departments",
+    "County and city EMS agencies",
+    "Air medical services"
    ],
    "employers": [
     "American Medical Response (AMR)",
     "Falck",
     "FDNY EMS",
     "County and city EMS agencies",
-    "Hospital systems that run ambulances"
+    "Hospital systems that run ambulances",
+    "Global Medical Response (AMR)",
+    "County and city fire departments",
+    "Hospital-based ambulance services",
+    "Event medical services"
    ],
    "seniority": [
     {
@@ -67,7 +91,6 @@
    ],
    "progression": "EMT-Basic -> Advanced EMT -> Paramedic -> Field Training Officer -> EMS Supervisor/Captain -> Operations Manager; side exits into firefighter/paramedic, flight medicine, nursing or PA school",
    "related": [
-    "nursing.ems",
     "firstresp.municipal_firefighter",
     "firstresp.dispatch_911",
     "nursing.patient_care_tech"
@@ -399,6 +422,14 @@
    "id": "firstresp.municipal_firefighter",
    "name": "Structural (city and county) firefighting",
    "parent_field": "firstresp",
+   "function": "safety.fire",
+   "industry_ids": [
+    "public_safety",
+    "government",
+    "education",
+    "transport",
+    "manufacturing"
+   ],
    "subcategory": "Fire service",
    "status": "established",
    "summary": "You live at a fire station on 24-hour shifts with your crew and respond to everything from house fires and car crashes to medical calls, which are most of the work.",
@@ -779,6 +810,12 @@
    "id": "firstresp.wildland_fire",
    "name": "Wildland firefighting",
    "parent_field": "firstresp",
+   "function": "safety.fire",
+   "industry_ids": [
+    "public_safety",
+    "government",
+    "environment"
+   ],
    "subcategory": "Fire service",
    "status": "established",
    "summary": "You spend fire season on a crew in forests and grasslands, digging firebreaks with hand tools and chainsaws to stop wildfires, often camping for weeks far from home.",
@@ -1157,6 +1194,13 @@
    "id": "firstresp.patrol_officer",
    "name": "Police patrol",
    "parent_field": "firstresp",
+   "function": "safety.law_enforcement",
+   "industry_ids": [
+    "public_safety",
+    "government",
+    "education",
+    "transport"
+   ],
    "subcategory": "Law enforcement",
    "status": "established",
    "summary": "You drive a patrol area answering 911 calls, from break-ins and fights to car crashes and mental-health crises, deciding on the spot whether to warn, help, cite or arrest.",
@@ -1540,6 +1584,13 @@
    "id": "firstresp.dispatch_911",
    "name": "911 dispatch (public safety telecommunicator)",
    "parent_field": "firstresp",
+   "function": "safety.dispatch",
+   "industry_ids": [
+    "public_safety",
+    "government",
+    "healthcare",
+    "education"
+   ],
    "subcategory": "Emergency communications",
    "status": "established",
    "summary": "You answer 911 calls, find out where and what the emergency is in seconds, coach callers through things like CPR, and send the right police, fire and ambulance units.",
@@ -1914,6 +1965,13 @@
    "id": "firstresp.fire_prevention",
    "name": "Fire prevention and investigation (inspector, fire marshal)",
    "parent_field": "firstresp",
+   "function": "safety.fire",
+   "industry_ids": [
+    "public_safety",
+    "government",
+    "insurance",
+    "construction"
+   ],
    "subcategory": "Fire service",
    "status": "established",
    "summary": "You inspect buildings to make sure they follow fire codes before anything goes wrong, and after a fire you dig through the scene to find out how it started.",
@@ -2272,6 +2330,1658 @@
     }
    ],
    "researched_at": "2026-12-06"
+  },
+  {
+   "id": "firstresp.probation_parole",
+   "name": "Probation and parole (community supervision)",
+   "parent_field": "firstresp",
+   "function": "safety.law_enforcement",
+   "industry_ids": [
+    "public_safety",
+    "government",
+    "law"
+   ],
+   "subcategory": "Community corrections and courts",
+   "status": "established",
+   "summary": "You supervise people a court has put on probation or released on parole: you check they follow the rules, drug test them, visit their homes, connect them to treatment and jobs, and tell the judge when they don't comply.",
+   "titles": {
+    "entry": [
+     "Probation Officer Trainee",
+     "Probation Officer I",
+     "Juvenile Probation Officer",
+     "Correctional Case Manager"
+    ],
+    "common": [
+     "Probation Officer",
+     "Parole Officer",
+     "Probation and Parole Officer",
+     "Correctional Treatment Specialist"
+    ],
+    "alternative": [
+     "Parole Agent",
+     "Community Supervision Officer",
+     "Pretrial Services Officer",
+     "U.S. Probation Officer",
+     "Correctional Counselor",
+     "Community Corrections Officer"
+    ]
+   },
+   "industries": [
+    "County probation departments",
+    "State departments of corrections",
+    "State parole boards and agencies",
+    "Federal courts (U.S. Probation and Pretrial Services)",
+    "Juvenile justice agencies"
+   ],
+   "employers": [
+    "County probation departments",
+    "State departments of corrections",
+    "U.S. Probation and Pretrial Services",
+    "Federal Bureau of Prisons",
+    "State juvenile justice departments"
+   ],
+   "seniority": [
+    {
+     "level": "entry",
+     "title": "Probation Officer Trainee / Probation Officer I",
+     "years": "0-2"
+    },
+    {
+     "level": "mid",
+     "title": "Probation or Parole Officer (specialized caseload)",
+     "years": "2-8"
+    },
+    {
+     "level": "senior",
+     "title": "Supervising Probation Officer",
+     "years": "8+"
+    },
+    {
+     "level": "executive",
+     "title": "Chief Probation Officer / Regional Parole Administrator",
+     "years": "15+"
+    }
+   ],
+   "progression": "Trainee -> Probation or parole officer -> Specialized caseload (sex offense, mental health, drug court, gangs) -> Senior officer -> Supervisor -> Deputy chief -> Chief probation officer",
+   "related": [
+    "socwork.community_case_mgmt",
+    "firstresp.corrections",
+    "firstresp.patrol_officer",
+    "socwork.child_welfare"
+   ],
+   "education": {
+    "typical": "Bachelor's degree (criminal justice, social work, psychology, sociology); BLS lists a bachelor's as the typical entry education plus moderate-term on-the-job training. Agencies usually also require a background check, drug screen and an academy or certification course.",
+    "certifications": [
+     "State probation/parole officer certification or POST (where officers are sworn)",
+     "Firearms qualification (in agencies where officers carry)",
+     "Risk assessment tool certification (e.g., ORAS, LSI-R)",
+     "Motivational interviewing training"
+    ],
+    "pathways": [
+     "Probation or court internship",
+     "Juvenile detention or residential youth counselor job",
+     "Corrections or case management job first",
+     "Civil service exam and background check"
+    ]
+   },
+   "new_grad_access": "high",
+   "work": {
+    "description": "Probation officers supervise people sentenced to probation instead of jail; parole officers supervise people released from prison; correctional treatment specialists work inside prisons or with these agencies to plan each person's rehabilitation and release. Officers carry a caseload, score each person's risk with an assessment tool, and set how often to meet, test and visit them. They write presentence investigation reports that judges read before sentencing, check that people keep jobs, attend treatment and pay restitution, and file violation reports that can send someone back to court or jail. The job mixes social work and law enforcement: you are trying to help people succeed while holding them to court orders.",
+    "responsibilities": [
+     "Supervise a caseload of people on probation, parole or pretrial release",
+     "Conduct risk and needs assessments and write supervision plans",
+     "Write presentence investigation reports and recommendations for judges",
+     "Do office meetings, home and job visits, drug tests and searches",
+     "Refer people to treatment, housing, education and job programs",
+     "Write violation reports and testify at revocation hearings"
+    ],
+    "day_to_day": [
+     "Interview a newly convicted client and their family, pull their criminal history and write the presentence report the judge will read before sentencing",
+     "Score a risk-and-needs assessment (e.g., ORAS or LSI-R) to decide whether someone gets weekly or monthly check-ins",
+     "Drive to three home and job visits to confirm people live and work where they say",
+     "Watch a urine drug test, log the result and decide what to do about a positive",
+     "Write a violation report after a client misses treatment three times and recommend a sanction to the court",
+     "Call a treatment program to get a client off the waitlist"
+    ],
+    "weekly": [
+     "Office reporting days for your caseload",
+     "Field visits, sometimes in the evening",
+     "Court hearings and case staffings with treatment providers",
+     "Hours of case notes in the case management system"
+    ],
+    "projects": [
+     "Taking over a specialized caseload such as drug court or mental health court",
+     "Training on a new risk assessment tool",
+     "Helping start a reentry or employment program with local partners"
+    ],
+    "problems_solved": [
+     "How risky is this person, and how closely do we need to watch them?",
+     "What will actually keep this person from going back to prison?",
+     "Is this slip a reason for treatment or for going back to court?"
+    ],
+    "stakeholders": [
+     "People on probation or parole and their families",
+     "Judges, prosecutors and defense attorneys",
+     "Parole boards",
+     "Treatment providers, employers and housing programs",
+     "Police and victims"
+    ],
+    "collaboration": "You manage your own caseload but work closely with judges, attorneys and treatment providers; supervisors review violation recommendations, and police sometimes join home visits or arrests.",
+    "environment": "Office plus field visits in a county or state car; courtrooms; some agencies issue body armor and firearms. Mostly daytime weekday hours with some evening visits.",
+    "tools": [
+     "Case management system for notes and contacts",
+     "Risk and needs assessment instruments (e.g., ORAS, LSI-R)",
+     "GPS ankle-monitor platforms",
+     "Drug test kits",
+     "State and national criminal history databases",
+     "Body armor and firearm (in some agencies)"
+    ],
+    "kpis": [
+     "Required contacts completed on time",
+     "Presentence reports filed by the court's deadline",
+     "Successful completion vs. revocation rates",
+     "New arrests among people supervised",
+     "Restitution and fees collected"
+    ],
+    "strategic_vs_exec": "Officers carry out supervision with a lot of daily discretion; judges, parole boards and agency leaders set the conditions and policies.",
+    "entry_vs_senior": "New officers get standard caseloads and are closely reviewed. Experienced officers take specialized or high-risk caseloads and train others. Supervisors approve violation filings and manage a unit."
+   },
+   "skills": [
+    {
+     "id": "case_management",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Tracking dozens of people's conditions, contacts and deadlines"
+    },
+    {
+     "id": "risk_assessment",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Scoring risk-and-needs tools that set how closely each person is supervised"
+    },
+    {
+     "id": "writing",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Presentence reports and violation reports that judges rely on"
+    },
+    {
+     "id": "interviewing",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Getting honest histories from clients, families and victims"
+    },
+    {
+     "id": "integrity",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Holding firm when clients try to manipulate or bargain"
+    },
+    {
+     "id": "coaching_mentoring",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Motivational interviewing to help people change behavior"
+    },
+    {
+     "id": "court_procedure",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Sentencing, revocation hearings and court-ordered conditions"
+    },
+    {
+     "id": "de_escalation",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Handling angry clients during office visits and home checks"
+    },
+    {
+     "id": "resource_navigation",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Finding treatment beds, housing and employers who will hire people with records"
+    },
+    {
+     "id": "organization",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Keeping caseload contacts and documentation current"
+    },
+    {
+     "id": "law_enforcement_tactics",
+     "importance": 1,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Searches, arrests and firearms in agencies where officers are sworn"
+    }
+   ],
+   "differentiating_skills": [
+    "case_management",
+    "risk_assessment",
+    "court_procedure",
+    "writing"
+   ],
+   "motivations": {
+    "primary": [
+     "helping",
+     "social_impact",
+     "understanding_people"
+    ],
+    "secondary": [
+     "security",
+     "problem_solving"
+    ],
+    "why_rewarding": "You get to see people rebuild their lives after prison or a conviction, and your judgment shapes both public safety and their second chance.",
+    "drawn_to": "People interested in criminal justice and psychology who want authority plus a helping role, and a stable government job with a regular schedule.",
+    "not_for": "People who want quick wins, dislike paperwork, or are uncomfortable both enforcing rules and sending clients back to jail."
+   },
+   "dims": {
+    "collab": 0,
+    "structure": 0,
+    "mode": 0,
+    "level": 1,
+    "pace": 0,
+    "variability": 1,
+    "audience": 2,
+    "autonomy": 1,
+    "breadth": 1,
+    "horizon": -1,
+    "stability": -2,
+    "competition": -2,
+    "schedule": 0,
+    "location": -1,
+    "physical": 0
+   },
+   "experience": {
+    "stressors": [
+     "Large caseloads and documentation deadlines",
+     "Safety risks on home visits",
+     "Clients relapsing or reoffending",
+     "Exposure to victims' trauma"
+    ],
+    "frustrations": [
+     "Paperwork takes most of the week",
+     "Waitlists for treatment and housing",
+     "Courts and boards don't always follow your recommendation"
+    ],
+    "burnout_risk": "medium",
+    "hours": "40-45 a week, mostly weekdays; some evening field visits and on-call rotations",
+    "work_life": "More regular than police or corrections shift work; heavy caseloads can push work home.",
+    "loves": [
+     "Clients who succeed",
+     "Mix of office, field and court",
+     "Stable government job"
+    ],
+    "dislikes": [
+     "Paperwork",
+     "Caseload size",
+     "Revoking people you tried to help"
+    ]
+   },
+   "pay": {
+    "region": "US",
+    "currency": "USD",
+    "entry": {
+     "low": 46840,
+     "high": null
+    },
+    "mid": {
+     "low": null,
+     "high": null
+    },
+    "senior": {
+     "low": null,
+     "high": 107790
+    },
+    "median": 66270,
+    "median_basis": "BLS OOH May 2025 median for SOC 21-1092 Probation officers and correctional treatment specialists (the exact SOC)",
+    "confidence": "sourced",
+    "source_ids": [
+     "x1",
+     "x2"
+    ],
+    "structure": "Salary on a public step scale; pension; some agencies add hazard or bilingual pay.",
+    "variability": "low",
+    "factors": [
+     "State vs. county vs. federal employer",
+     "Sworn (peace officer) status",
+     "Specialized caseloads",
+     "Union contract"
+    ],
+    "geography": "Federal probation and agencies in high-cost states pay most; small rural counties pay least.",
+    "notes": "Entry low = 10th percentile ($46,840) and senior high = 90th percentile ($107,790) from O*NET national wages for SOC 21-1092 (BLS wage data; the result did not state the year). Mid-range percentiles were not found."
+   },
+   "outlook": {
+    "demand": "stable",
+    "projection": {
+     "pct": 3,
+     "period": "2025-2035",
+     "basis": "BLS OOH, probation officers and correctional treatment specialists (about 2,800 jobs added; about 7,900 openings a year)",
+     "source_id": "x1"
+    },
+    "trends": [
+     "More use of risk-and-needs assessment tools to set supervision levels",
+     "Specialty courts (drug, mental health, veterans) with treatment-focused caseloads",
+     "Electronic and GPS monitoring"
+    ],
+    "emerging": [
+     "Pretrial services officers as bail practices change",
+     "Reentry-focused supervision units"
+    ],
+    "ai_exposure": "low",
+    "ai_notes": "Algorithmic risk scores already shape decisions and AI can draft case notes and reports, but face-to-face supervision, court testimony and judgment calls stay human.",
+    "stability": "Stable government employment; openings come mainly from people retiring or leaving.",
+    "advancement": "Specialized caseloads, supervisor, deputy chief and chief probation officer; federal probation is a sought-after move.",
+    "future_specializations": [
+     "Pretrial supervision",
+     "Behavioral health caseloads"
+    ]
+   },
+   "confidence": 0.75,
+   "missing": [
+    "pay.mid",
+    "pay.entry.high",
+    "pay.senior.low"
+   ],
+   "claims": [
+    {
+     "text": "Probation officers and correctional treatment specialists had a May 2025 median wage of $66,270",
+     "source_id": "x1",
+     "kind": "verified"
+    },
+    {
+     "text": "Employment is projected to grow 3% from 2025 to 2035, with about 7,900 openings a year; 93,700 jobs in 2025",
+     "source_id": "x1",
+     "kind": "verified"
+    },
+    {
+     "text": "Typical entry-level education is a bachelor's degree with moderate-term on-the-job training",
+     "source_id": "x1",
+     "kind": "verified"
+    },
+    {
+     "text": "10th percentile wage $46,840 and 90th percentile $107,790",
+     "source_id": "x2",
+     "kind": "verified"
+    },
+    {
+     "text": "Officers spend much of the week on documentation and court reports",
+     "kind": "common_pattern"
+    },
+    {
+     "text": "Whether officers carry firearms depends on the state and agency",
+     "kind": "common_pattern"
+    }
+   ],
+   "researched_at": "2026-12-06"
+  },
+  {
+   "id": "firstresp.corrections",
+   "name": "Corrections (jail and prison officer)",
+   "parent_field": "firstresp",
+   "function": "safety.law_enforcement",
+   "industry_ids": [
+    "public_safety",
+    "government"
+   ],
+   "subcategory": "Jails and prisons",
+   "status": "established",
+   "summary": "You keep order inside a jail or prison: counting and supervising the people held there, searching for weapons and drugs, moving them safely around the building and stepping in when fights or emergencies break out.",
+   "titles": {
+    "entry": [
+     "Correctional Officer Trainee",
+     "Detention Officer",
+     "Correctional Officer I"
+    ],
+    "common": [
+     "Correctional Officer",
+     "Detention Deputy",
+     "Jailer"
+    ],
+    "alternative": [
+     "Corrections Deputy",
+     "Detention Specialist",
+     "Juvenile Detention Officer",
+     "Federal Correctional Officer (Bureau of Prisons)",
+     "Correctional Sergeant"
+    ]
+   },
+   "industries": [
+    "State prison systems",
+    "County jails and sheriff's offices",
+    "Federal Bureau of Prisons",
+    "Juvenile detention",
+    "Private prison operators"
+   ],
+   "employers": [
+    "Federal Bureau of Prisons",
+    "Michigan Department of Corrections",
+    "North Carolina Department of Adult Correction",
+    "New York State DOCCS",
+    "County sheriff's offices"
+   ],
+   "seniority": [
+    {
+     "level": "entry",
+     "title": "Correctional Officer Trainee / Officer",
+     "years": "0-2"
+    },
+    {
+     "level": "mid",
+     "title": "Senior Correctional Officer / Specialty post (transport, K-9, emergency response team)",
+     "years": "3-7"
+    },
+    {
+     "level": "senior",
+     "title": "Sergeant / Lieutenant",
+     "years": "7+"
+    },
+    {
+     "level": "executive",
+     "title": "Captain / Deputy Warden / Warden",
+     "years": "15+"
+    }
+   ],
+   "progression": "Trainee -> Correctional officer -> Specialty post or training officer -> Sergeant -> Lieutenant -> Captain -> Deputy warden -> Warden; some move to probation, police or federal law enforcement",
+   "related": [
+    "firstresp.patrol_officer",
+    "firstresp.probation_parole",
+    "socwork.behavioral_health_tech",
+    "military.enlisted_specialist"
+   ],
+   "education": {
+    "typical": "High school diploma for most state and county jobs; some college or a bachelor's helps with promotion and is used for federal Bureau of Prisons hiring. Candidates pass a background check, physical test and a corrections academy.",
+    "certifications": [
+     "State corrections officer certification via the academy",
+     "CPR/first aid",
+     "Crisis intervention training",
+     "Firearms qualification (perimeter and transport posts)"
+    ],
+    "pathways": [
+     "Apply directly; many agencies hire year-round",
+     "Military police or security experience",
+     "Criminal justice coursework",
+     "Part-time detention jobs in county jails"
+    ]
+   },
+   "new_grad_access": "high",
+   "work": {
+    "description": "Correctional officers supervise people held in county jails (usually awaiting trial or serving short sentences) and state or federal prisons (serving longer sentences). On each shift you work an assigned post, such as a housing unit, control room, kitchen or perimeter, following written post orders. You do formal counts several times a day, search cells and people for contraband, escort people to meals, medical, visits and court, enforce rules and write incident reports. Much of the job is talking: heading off fights, handling mental-health crises and keeping a unit calm. Staffing shortages in many systems mean long shifts and mandatory overtime.",
+    "responsibilities": [
+     "Supervise people in housing units and keep order",
+     "Conduct counts, searches and contraband checks",
+     "Control movement, escorts and transports",
+     "Book and classify new arrivals (jails)",
+     "Respond to fights, medical emergencies and disturbances",
+     "Write incident and disciplinary reports"
+    ],
+    "day_to_day": [
+     "Do the count: confirm every person on your unit is present and call the number in to central control",
+     "Search two cells and find a phone hidden in a mattress, then write up the contraband report",
+     "Escort people to the medical unit, visiting room and video court",
+     "Book a new arrival into the county jail: property inventory, fingerprints, classification questions",
+     "Talk down an argument in the dayroom before it becomes a fight",
+     "Respond to a code on another unit and help restrain someone safely"
+    ],
+    "weekly": [
+     "4-5 shifts of 8 or 12 hours on a rotating or fixed schedule",
+     "Mandatory or voluntary overtime in understaffed facilities",
+     "Shakedowns and security checks",
+     "In-service training on use of force and emergency drills"
+    ],
+    "projects": [
+     "Joining the emergency response or transport team",
+     "Becoming a field training officer for new hires",
+     "Preparing for a PREA or accreditation audit"
+    ],
+    "problems_solved": [
+     "Is everyone accounted for and safe right now?",
+     "How do I stop this tension from turning into violence?",
+     "Where is the contraband coming in from?"
+    ],
+    "stakeholders": [
+     "People who are incarcerated",
+     "Fellow officers and supervisors",
+     "Medical and mental health staff",
+     "Case managers and chaplains",
+     "Visitors, attorneys and courts"
+    ],
+    "collaboration": "You work as a tight shift team: officers back each other up on every post, and supervisors assign posts and review use of force.",
+    "environment": "Inside a secure facility for the whole shift, often loud and tense; 24/7 operations with nights, weekends and holidays.",
+    "tools": [
+     "Radio and keys",
+     "Restraints and pepper spray",
+     "Body scanners and metal detectors",
+     "Jail or offender management system",
+     "Body-worn cameras",
+     "Security cameras in control rooms"
+    ],
+    "kpis": [
+     "Accurate counts and zero escapes",
+     "Assaults and use-of-force incidents",
+     "Contraband found",
+     "Audit and inspection results",
+     "Grievances filed"
+    ],
+    "strategic_vs_exec": "Almost entirely execution under written post orders; supervisors and wardens set policy and staffing.",
+    "entry_vs_senior": "New officers work posts under supervision and rotate shifts. Experienced officers get specialty posts and train new hires. Sergeants and lieutenants run shifts, assign posts and review incidents."
+   },
+   "skills": [
+    {
+     "id": "custody_security",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Counts, searches, key control and movement procedures"
+    },
+    {
+     "id": "de_escalation",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Calming arguments and crises before they turn violent"
+    },
+    {
+     "id": "composure_under_pressure",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Staying steady during fights, threats and emergencies"
+    },
+    {
+     "id": "integrity",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Resisting manipulation and refusing to bring in contraband"
+    },
+    {
+     "id": "attention_to_detail",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Spotting hidden contraband and changes in a unit's mood"
+    },
+    {
+     "id": "teamwork",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Backing up other officers on every incident"
+    },
+    {
+     "id": "writing",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Incident and disciplinary reports"
+    },
+    {
+     "id": "law_enforcement_tactics",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Restraint techniques and lawful use of force"
+    },
+    {
+     "id": "physical_stamina",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "12-hour shifts on your feet and responding to emergencies"
+    },
+    {
+     "id": "resilience",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Coping with violence, stress and long overtime"
+    },
+    {
+     "id": "emergency_response",
+     "importance": 1,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "First aid and overdose response on the unit"
+    }
+   ],
+   "differentiating_skills": [
+    "custody_security",
+    "de_escalation",
+    "composure_under_pressure"
+   ],
+   "motivations": {
+    "primary": [
+     "security",
+     "people",
+     "social_impact"
+    ],
+    "secondary": [
+     "adventure",
+     "leadership"
+    ],
+    "why_rewarding": "You get a steady government job with a pension straight out of high school or college, a tight team, and the chance to be the calm, fair presence people inside remember.",
+    "drawn_to": "People who want stable public-safety work without a degree requirement, like structure and teamwork, and can stay calm in tense rooms.",
+    "not_for": "People who need variety and freedom, dislike rigid rules, or don't want long shifts in a locked building."
+   },
+   "dims": {
+    "collab": 1,
+    "structure": -2,
+    "mode": 0,
+    "level": 2,
+    "pace": 0,
+    "variability": -1,
+    "audience": 2,
+    "autonomy": -2,
+    "breadth": -1,
+    "horizon": 2,
+    "stability": -2,
+    "competition": -1,
+    "schedule": -2,
+    "location": -2,
+    "physical": 1
+   },
+   "experience": {
+    "stressors": [
+     "Risk of assault",
+     "Mandatory overtime and double shifts",
+     "Exposure to violence, self-harm and overdoses",
+     "Manipulation attempts"
+    ],
+    "frustrations": [
+     "Chronic understaffing",
+     "Rigid rules and paperwork",
+     "Low public recognition"
+    ],
+    "burnout_risk": "high",
+    "hours": "40+ a week on 8- or 12-hour shifts, including nights, weekends and holidays; understaffed systems require frequent overtime, sometimes 16-hour shifts",
+    "work_life": "Hard while you are junior or the facility is short-staffed; overtime pay is plentiful.",
+    "loves": [
+     "Team camaraderie",
+     "Stable pay and pension",
+     "Overtime money"
+    ],
+    "dislikes": [
+     "Forced overtime",
+     "Danger",
+     "Stress carried home"
+    ]
+   },
+   "pay": {
+    "region": "US",
+    "currency": "USD",
+    "entry": {
+     "low": 42760,
+     "high": 48640
+    },
+    "mid": {
+     "low": 48640,
+     "high": 75850
+    },
+    "senior": {
+     "low": null,
+     "high": 93220
+    },
+    "median": 58940,
+    "median_basis": "O*NET national wages for SOC 33-3012 Correctional officers and jailers (BLS 2025 wage data); BLS OOH May 2025 median for correctional officers and bailiffs is $58,850",
+    "confidence": "sourced",
+    "source_ids": [
+     "x4",
+     "x3"
+    ],
+    "structure": "Hourly or salaried on a step scale plus overtime, shift differential and hazard pay; pension.",
+    "variability": "medium",
+    "factors": [
+     "State vs. county vs. federal",
+     "Overtime hours",
+     "Union contract",
+     "Rank"
+    ],
+    "geography": "Pay is generally highest in some West Coast and Northeast state systems and federal facilities, and lowest in many Southern state systems.",
+    "notes": "Entry = 10th-25th percentile, mid = 25th-75th percentile, senior high = 90th percentile (O*NET, BLS 2025 wage data; hourly $20.56-$44.82). Overtime can add a large share of pay in understaffed systems."
+   },
+   "outlook": {
+    "demand": "mixed",
+    "projection": {
+     "pct": -7,
+     "period": "2025-2035",
+     "basis": "BLS OOH, correctional officers and bailiffs (about 30,000 openings a year despite the decline)",
+     "source_id": "x3"
+    },
+    "trends": [
+     "Fewer people incarcerated in many states, shrinking total jobs",
+     "Severe staffing shortages and vacancy rates in many systems drive overtime and hiring bonuses",
+     "Body scanners and cameras for contraband control"
+    ],
+    "emerging": [
+     "Crisis intervention and mental health units in jails",
+     "Reentry-focused housing units"
+    ],
+    "ai_exposure": "low",
+    "ai_notes": "Camera analytics and scanners help find contraband and track movement, but supervising people in person cannot be automated.",
+    "stability": "Total jobs are projected to shrink, but turnover keeps hiring high and openings constant.",
+    "advancement": "Rank ladder to sergeant, lieutenant, captain and warden; common springboard to probation, police and federal law enforcement.",
+    "future_specializations": [
+     "Mental health unit officer"
+    ]
+   },
+   "confidence": 0.75,
+   "missing": [
+    "pay.senior.low"
+   ],
+   "claims": [
+    {
+     "text": "BLS OOH lists a 2025 median of $58,850 for correctional officers and bailiffs",
+     "source_id": "x3",
+     "kind": "verified"
+    },
+    {
+     "text": "Employment of correctional officers and bailiffs is projected to decline 7% from 2025 to 2035, with about 30,000 openings a year",
+     "source_id": "x3",
+     "kind": "verified"
+    },
+    {
+     "text": "Correctional officers and jailers: 10th percentile $42,760, 25th $48,640, median $58,940, 75th $75,850, 90th $93,220",
+     "source_id": "x4",
+     "kind": "verified"
+    },
+    {
+     "text": "When there are not enough officers for required posts, the Bureau of Prisons pays overtime to cover the shifts",
+     "source_id": "x5",
+     "kind": "verified"
+    },
+    {
+     "text": "A Senate hearing record cites 21% of Bureau of Prisons correctional positions as vacant",
+     "source_id": "x6",
+     "kind": "verified"
+    },
+    {
+     "text": "In FY 2025, 94% of Michigan DOC staff overtime hours were corrections officer overtime",
+     "source_id": "x7",
+     "kind": "verified"
+    },
+    {
+     "text": "December 2025 data showed 14 North Carolina prisons with half or more of officer positions vacant",
+     "source_id": "x8",
+     "kind": "verified"
+    },
+    {
+     "text": "Counts, searches and escorts structure every shift",
+     "kind": "common_pattern"
+    }
+   ],
+   "researched_at": "2026-12-06"
+  },
+  {
+   "id": "firstresp.federal_agent",
+   "name": "Criminal investigation (federal special agents and detectives)",
+   "parent_field": "firstresp",
+   "function": "safety.law_enforcement",
+   "industry_ids": [
+    "public_safety",
+    "government",
+    "education",
+    "law"
+   ],
+   "subcategory": "Federal and local criminal investigation",
+   "status": "established",
+   "summary": "You investigate crimes as cases that can last months or years, from drug rings and fraud to homicides, by interviewing witnesses, digging through records, writing warrants and building the evidence a prosecutor takes to court.",
+   "titles": {
+    "entry": [
+     "New Agent Trainee",
+     "Special Agent (entry grade)",
+     "Investigator I"
+    ],
+    "common": [
+     "Special Agent",
+     "Criminal Investigator (GS-1811)",
+     "Detective",
+     "Investigator"
+    ],
+    "alternative": [
+     "Police Detective",
+     "Sheriff's Investigator",
+     "Postal Inspector",
+     "Inspector General Special Agent",
+     "State Bureau of Investigation Agent",
+     "District Attorney Investigator"
+    ]
+   },
+   "industries": [
+    "Federal law enforcement agencies",
+    "Offices of Inspector General",
+    "State bureaus of investigation",
+    "City police and county sheriff's departments",
+    "District attorney's offices"
+   ],
+   "employers": [
+    "FBI",
+    "Drug Enforcement Administration (DEA)",
+    "Homeland Security Investigations (HSI)",
+    "U.S. Secret Service",
+    "IRS Criminal Investigation",
+    "ATF",
+    "City police detective bureaus"
+   ],
+   "seniority": [
+    {
+     "level": "entry",
+     "title": "New Agent Trainee / Special Agent (probationary)",
+     "years": "0-2"
+    },
+    {
+     "level": "mid",
+     "title": "Special Agent (journeyman) / Detective",
+     "years": "3-10"
+    },
+    {
+     "level": "senior",
+     "title": "Senior Special Agent / Supervisory Special Agent / Detective Sergeant",
+     "years": "10+"
+    },
+    {
+     "level": "executive",
+     "title": "Assistant Special Agent in Charge / Special Agent in Charge / Detective Commander",
+     "years": "15+"
+    }
+   ],
+   "progression": "Federal: Trainee at the academy -> Probationary special agent -> Journeyman special agent (case agent) -> Senior or task force agent -> Supervisory special agent -> ASAC -> SAC. Local: Patrol officer (3-5+ years) -> Detective -> Detective sergeant -> Lieutenant over investigations",
+   "related": [
+    "firstresp.patrol_officer",
+    "accounting.forensic_accounting",
+    "intl.intelligence_analysis",
+    "cyber.incident_response",
+    "legal.litigation_attorney"
+   ],
+   "education": {
+    "typical": "Federal agencies expect a bachelor's degree (any major; accounting for IRS-CI and often for FBI accounting tracks) plus professional work experience, and appointment before age 37 (DEA has used 36). Local detectives are promoted from patrol and need the patrol officer requirements.",
+    "certifications": [
+     "Federal academy (FBI Academy at Quantico, FLETC, DEA Basic Agent Training)",
+     "Firearms qualification",
+     "Top Secret or other security clearance (FBI, many agencies)",
+     "Certified Fraud Examiner (CFE), optional"
+    ],
+    "pathways": [
+     "FBI Honors Internship or agency student programs",
+     "Accounting, law, language, cyber or military experience (agencies recruit for these)",
+     "Patrol officer then promotion to detective",
+     "Work 2+ years in a professional job, then apply"
+    ]
+   },
+   "new_grad_access": "low",
+   "work": {
+    "description": "Criminal investigators work cases instead of answering calls. A federal special agent is assigned cases (drug trafficking, fraud, cybercrime, corruption, child exploitation, terrorism) and builds each one over months or years: interviewing witnesses and suspects, running informants, subpoenaing bank and phone records, doing surveillance, and writing the affidavits that get judges to sign search and arrest warrants. Agents work closely with federal prosecutors, present evidence to grand juries, execute warrants and arrests with their team, and testify at trial. Police detectives do the same kind of work on local crimes (burglary, robbery, sexual assault, homicide) after being promoted from patrol, usually with heavier caseloads and shorter timelines.",
+    "responsibilities": [
+     "Investigate assigned criminal cases from lead to indictment",
+     "Interview witnesses, victims, suspects and informants",
+     "Gather and analyze financial, phone and digital records",
+     "Write affidavits for search and arrest warrants",
+     "Execute warrants and make arrests",
+     "Present cases to prosecutors and grand juries and testify at trial"
+    ],
+    "day_to_day": [
+     "Write a search warrant affidavit laying out probable cause and review it with the assistant U.S. attorney",
+     "Interview a cooperating witness and write up the interview report the same day",
+     "Go through months of bank records from a subpoena to trace where fraud money went",
+     "Sit on surveillance outside a suspect's house with your squad",
+     "Execute an early-morning search warrant with your team",
+     "Testify before a grand jury about what your investigation found"
+    ],
+    "weekly": [
+     "Case meetings with your squad and supervisor",
+     "Calls and meetings with prosecutors",
+     "Firearms and defensive tactics training",
+     "Long days or late nights when a case is active"
+    ],
+    "projects": [
+     "A multi-agency task force case lasting a year or more",
+     "Building a wiretap case on a trafficking organization",
+     "A complex fraud case that ends in indictments of several people",
+     "Becoming a certified instructor, polygrapher or computer forensics agent"
+    ],
+    "problems_solved": [
+     "Who is behind this crime and how do we prove it beyond reasonable doubt?",
+     "Where did the money go?",
+     "Do we have enough probable cause for a warrant?"
+    ],
+    "stakeholders": [
+     "Prosecutors (assistant U.S. attorneys or district attorneys)",
+     "Your squad and supervisor",
+     "Witnesses, victims and informants",
+     "Other agencies and task force partners",
+     "Judges and juries"
+    ],
+    "collaboration": "You own your cases but work in squads and task forces, with analysts, forensic examiners and prosecutors building the case together.",
+    "environment": "Field office plus field work (interviews, surveillance, arrests); federal agents may be assigned anywhere in the country and can be transferred.",
+    "tools": [
+     "Agency case management system",
+     "Criminal and public records databases (e.g., NCIC, commercial data services)",
+     "Link-analysis software (e.g., i2 Analyst's Notebook)",
+     "Phone extraction reports (e.g., Cellebrite) from forensic examiners",
+     "Surveillance equipment",
+     "Firearm and protective gear"
+    ],
+    "kpis": [
+     "Cases opened and closed",
+     "Indictments and convictions",
+     "Assets seized or forfeited",
+     "Case clearance rate (local detectives)",
+     "Quality of affidavits and testimony"
+    ],
+    "strategic_vs_exec": "Agents decide how to work their own cases within agency priorities; supervisors and SACs choose which threats get resources.",
+    "entry_vs_senior": "New agents complete academy training, a probation period and support senior agents' cases. Journeyman agents run their own cases. Supervisory agents manage a squad's cases and set its priorities."
+   },
+   "skills": [
+    {
+     "id": "investigation",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Building a case from a tip to proof that holds up in court"
+    },
+    {
+     "id": "interviewing",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Getting witnesses, suspects and informants to talk"
+    },
+    {
+     "id": "writing",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Affidavits, interview reports and case summaries prosecutors rely on"
+    },
+    {
+     "id": "law_enforcement_tactics",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Arrests, search warrants and firearms"
+    },
+    {
+     "id": "court_procedure",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Evidence rules, grand juries and testifying"
+    },
+    {
+     "id": "data_analysis",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Bank, phone and transaction records"
+    },
+    {
+     "id": "integrity",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Passing a background check and polygraph and handling evidence honestly"
+    },
+    {
+     "id": "attention_to_detail",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Chain of custody and accurate reports"
+    },
+    {
+     "id": "relationship_building",
+     "importance": 2,
+     "essential": false,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Developing sources and working with prosecutors and partner agencies"
+    },
+    {
+     "id": "physical_stamina",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Academy fitness tests and field work"
+    },
+    {
+     "id": "accounting_principles",
+     "importance": 1,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Following money in fraud and tax cases (essential at IRS-CI)"
+    },
+    {
+     "id": "translation_languages",
+     "importance": 1,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Agencies recruit speakers of critical languages"
+    }
+   ],
+   "differentiating_skills": [
+    "investigation",
+    "interviewing",
+    "court_procedure",
+    "writing"
+   ],
+   "motivations": {
+    "primary": [
+     "problem_solving",
+     "social_impact",
+     "adventure"
+    ],
+    "secondary": [
+     "status",
+     "security"
+    ],
+    "why_rewarding": "You solve real puzzles with real consequences: putting together the evidence that stops a trafficking ring, a fraud scheme or a killer.",
+    "drawn_to": "People who like puzzles and digging through details, want public service with prestige, and are willing to relocate and work long hours.",
+    "not_for": "People who want a predictable schedule, can't relocate, or dislike paperwork; one late-night arrest is surrounded by weeks of reports."
+   },
+   "dims": {
+    "collab": 1,
+    "structure": 1,
+    "mode": 1,
+    "level": 0,
+    "pace": 0,
+    "variability": 1,
+    "audience": 1,
+    "autonomy": 1,
+    "breadth": 0,
+    "horizon": -2,
+    "stability": -2,
+    "competition": 0,
+    "schedule": 0,
+    "location": -2,
+    "physical": 0
+   },
+   "experience": {
+    "stressors": [
+     "Long and unpredictable hours",
+     "Danger during arrests and warrants",
+     "Exposure to disturbing evidence",
+     "Cases that fall apart after months of work"
+    ],
+    "frustrations": [
+     "Paperwork and approvals",
+     "Transfers and relocation",
+     "Slow courts and legal process"
+    ],
+    "burnout_risk": "medium",
+    "hours": "Around 50 a week is expected of federal agents (availability pay), with surges during active cases; on call; local detectives often work call-outs",
+    "work_life": "Irregular when cases are hot; federal agents may be transferred across the country.",
+    "loves": [
+     "Solving cases",
+     "Prestige",
+     "Pay and benefits"
+    ],
+    "dislikes": [
+     "Paperwork",
+     "Relocation",
+     "Long hours"
+    ]
+   },
+   "pay": {
+    "region": "US",
+    "currency": "USD",
+    "entry": {
+     "low": 55390,
+     "high": null
+    },
+    "mid": {
+     "low": 69330,
+     "high": 120520
+    },
+    "senior": {
+     "low": null,
+     "high": 160540
+    },
+    "median": 93790,
+    "median_basis": "O*NET national wages for SOC 33-3021 Detectives and criminal investigators (BLS wage data; a secondary source gives it as the May 2025 median); the SOC covers both federal agents and police detectives",
+    "confidence": "sourced",
+    "source_ids": [
+     "x9",
+     "x10",
+     "x11"
+    ],
+    "structure": "Federal: law-enforcement pay schedule plus locality pay plus Law Enforcement Availability Pay (25% of base); 20-year law enforcement retirement. Local: salary step scale plus overtime.",
+    "variability": "low",
+    "factors": [
+     "Federal vs. local",
+     "Locality pay area",
+     "Grade and step",
+     "Overtime for local detectives"
+    ],
+    "geography": "Federal pay adds locality supplements (highest in high-cost metros); local detective pay follows the department's scale.",
+    "notes": "Entry low = 10th percentile, mid = 25th-75th percentile, senior high = 90th percentile from O*NET national wages for SOC 33-3021; Wagedex lists the same $93,790 median as May 2025 (mean $99,430). Federal agents usually sit above the SOC median because availability pay adds 25% to base pay."
+   },
+   "outlook": {
+    "demand": "stable",
+    "projection": null,
+    "trends": [
+     "More cyber, financial and crypto-related cases",
+     "Federal priorities and hiring swing with each administration's enforcement focus",
+     "Heavier use of digital evidence from phones and cloud accounts"
+    ],
+    "emerging": [
+     "Cybercrime and cryptocurrency tracing agents",
+     "Multi-agency task forces"
+    ],
+    "ai_exposure": "low",
+    "ai_notes": "AI helps sort huge volumes of records and digital evidence, but interviews, warrants, arrests and testimony remain human and legally accountable.",
+    "stability": "Very stable federal careers with early law-enforcement retirement; local detective jobs depend on department budgets.",
+    "advancement": "Supervisory agent, special agent in charge and headquarters roles; detectives can move to sergeant and command ranks.",
+    "future_specializations": [
+     "Cryptocurrency tracing",
+     "Cyber-enabled fraud investigations"
+    ]
+   },
+   "confidence": 0.65,
+   "missing": [
+    "outlook.projection",
+    "pay.entry.high",
+    "pay.senior.low"
+   ],
+   "claims": [
+    {
+     "text": "Detectives and criminal investigators: 10th percentile $55,390, 25th $69,330, median $93,790, 75th $120,520, 90th $160,540",
+     "source_id": "x9",
+     "kind": "verified"
+    },
+    {
+     "text": "Detectives and criminal investigators May 2025 median $93,790, mean $99,430",
+     "source_id": "x10",
+     "kind": "verified"
+    },
+    {
+     "text": "A DEA special agent announcement set the age range at 21 to 36 at appointment and pays availability pay of 25% of base salary",
+     "source_id": "x11",
+     "kind": "verified"
+    },
+    {
+     "text": "OPM's 1811 Treasury enforcement agent standard limits referral to candidates who have not reached age 37",
+     "source_id": "x12",
+     "kind": "verified"
+    },
+    {
+     "text": "Police and detectives May 2025 median wage was $77,310",
+     "source_id": "x13",
+     "kind": "verified"
+    },
+    {
+     "text": "Local detectives are usually promoted from patrol rather than hired directly",
+     "kind": "common_pattern"
+    },
+    {
+     "text": "Federal agencies rarely hire straight out of undergrad; most expect professional work experience first",
+     "kind": "common_pattern"
+    }
+   ],
+   "researched_at": "2026-12-06"
+  },
+  {
+   "id": "firstresp.emergency_management",
+   "name": "Emergency management (county, state and FEMA)",
+   "parent_field": "firstresp",
+   "function": "safety.emergency",
+   "industry_ids": [
+    "public_safety",
+    "government",
+    "education",
+    "consulting"
+   ],
+   "subcategory": "All-hazards disaster planning and response",
+   "status": "established",
+   "summary": "You get a whole county or state ready for disasters like hurricanes, floods and wildfires, run the emergency operations center when one hits, and chase the federal money to rebuild afterward.",
+   "titles": {
+    "entry": [
+     "Emergency Management Specialist",
+     "Emergency Management Planner",
+     "Emergency Management Coordinator I",
+     "FEMA CORE Emergency Management Specialist"
+    ],
+    "common": [
+     "Emergency Management Coordinator",
+     "Emergency Manager",
+     "Emergency Management Program Manager",
+     "Emergency Management Director"
+    ],
+    "alternative": [
+     "Hazard Mitigation Planner",
+     "Disaster Recovery Specialist",
+     "Continuity of Operations Planner",
+     "EOC Manager",
+     "Homeland Security Planner",
+     "Office of Emergency Management (OEM) Specialist"
+    ]
+   },
+   "industries": [
+    "County and city government",
+    "State emergency management agencies",
+    "Federal government (FEMA)",
+    "Universities",
+    "Emergency management consulting firms"
+   ],
+   "employers": [
+    "FEMA",
+    "Broward County Emergency Management",
+    "Florida Division of Emergency Management",
+    "California Governor's Office of Emergency Services",
+    "NYC Emergency Management",
+    "Hagerty Consulting",
+    "Tetra Tech"
+   ],
+   "seniority": [
+    {
+     "level": "entry",
+     "title": "Emergency Management Specialist / Planner",
+     "years": "0-3"
+    },
+    {
+     "level": "mid",
+     "title": "Emergency Management Coordinator / Senior Planner",
+     "years": "3-8"
+    },
+    {
+     "level": "senior",
+     "title": "Emergency Management Program Manager / Deputy Director",
+     "years": "8+"
+    },
+    {
+     "level": "executive",
+     "title": "Emergency Management Director / State Director",
+     "years": "15+"
+    }
+   ],
+   "progression": "Intern or specialist -> Planner (plans, exercises, mitigation or recovery) -> Coordinator -> Program manager or deputy director -> County or state emergency management director; FEMA staff move from CORE to permanent roles",
+   "related": [
+    "health.emergency_preparedness",
+    "firstresp.dispatch_911",
+    "firstresp.fire_prevention",
+    "intl.humanitarian"
+   ],
+   "education": {
+    "typical": "Bachelor's degree (emergency management, public administration, homeland security, geography, environmental science); many coordinators come from fire, EMS, police or the military.",
+    "certifications": [
+     "FEMA Independent Study courses (IS-100, IS-200, IS-700, IS-800) and ICS-300/400",
+     "FEMA Emergency Management Basic Academy",
+     "Certified Emergency Manager (CEM) from IAEM",
+     "State emergency manager certifications (e.g., Florida Professional Emergency Manager)",
+     "HSEEP exercise training"
+    ],
+    "pathways": [
+     "County OEM or state agency internship",
+     "FEMA CORE (temporary disaster) appointments",
+     "Volunteer with CERT or the Red Cross",
+     "Transfer from fire, EMS, police or military"
+    ]
+   },
+   "new_grad_access": "medium",
+   "work": {
+    "description": "Emergency managers prepare a whole jurisdiction for disasters of every kind: hurricanes, floods, wildfires, chemical spills, blackouts. In normal times you write and update the county's emergency management plan and its annexes (evacuation, sheltering, debris), run training and exercises with fire, police, public works, schools and hospitals, keep shelters, generators and supply contracts ready, and apply for FEMA hazard mitigation grants. When a disaster hits, you staff the emergency operations center (EOC), where every agency sits together to decide on evacuations, shelters and resources and to brief elected officials. Afterward, you lead damage assessments and the long paperwork to get FEMA disaster reimbursement. Unlike public health preparedness, which plans the medical side, you coordinate all departments for all hazards.",
+    "responsibilities": [
+     "Write and maintain the comprehensive emergency management plan and hazard mitigation plan",
+     "Design and run training and exercises and write after-action reports",
+     "Manage the emergency operations center during activations",
+     "Coordinate shelters, evacuation, resources and public warnings",
+     "Lead damage assessment and FEMA reimbursement after disasters",
+     "Apply for and manage preparedness and mitigation grants"
+    ],
+    "day_to_day": [
+     "Update the flood annex of the county emergency plan after a new floodplain map comes out",
+     "Run a tabletop exercise on a train derailment with fire, police, public works and the school district, then write the after-action report",
+     "Check generator, fuel and shelter supply contracts before hurricane season",
+     "Staff a 12-hour EOC shift during a storm: track resource requests in WebEOC and brief county commissioners",
+     "Walk flooded neighborhoods with damage assessment teams and log the damage for a FEMA declaration request",
+     "Draft a hazard mitigation grant application to elevate flood-prone homes"
+    ],
+    "weekly": [
+     "Planning meetings with partner agencies",
+     "Grant reporting and plan updates",
+     "Community preparedness talks or CERT classes",
+     "Duty officer rotation for after-hours alerts"
+    ],
+    "projects": [
+     "Five-year update of the local hazard mitigation plan",
+     "Full-scale exercise with hospitals and first responders",
+     "New mass-notification system rollout",
+     "Disaster recovery program after a major declaration"
+    ],
+    "problems_solved": [
+     "Which neighborhoods should evacuate and where will people go?",
+     "Who is doing what when every agency shows up at once?",
+     "How do we get the federal government to pay for rebuilding?"
+    ],
+    "stakeholders": [
+     "Fire, police, EMS and public works",
+     "County or city leaders and elected officials",
+     "State emergency management and FEMA",
+     "Hospitals, schools, utilities and the Red Cross",
+     "Residents and businesses"
+    ],
+    "collaboration": "Almost everything is done through other agencies: you coordinate, they respond. You build relationships in quiet times so the EOC works during a crisis.",
+    "environment": "Office or EOC with field visits; mostly regular hours until an activation, then long shifts for days or weeks; FEMA staff may deploy across the country.",
+    "tools": [
+     "WebEOC or similar incident management software",
+     "GIS (ArcGIS) hazard and damage maps",
+     "Mass notification systems (e.g., Everbridge, CodeRED) and IPAWS",
+     "FEMA Hazus loss-estimation tool",
+     "FEMA grants portals",
+     "Microsoft Office for plans and after-action reports"
+    ],
+    "kpis": [
+     "Plans current and approved by the state and FEMA",
+     "Exercises completed and corrective actions closed",
+     "FEMA reimbursement and grant dollars secured",
+     "Time to open shelters and send alerts",
+     "Community preparedness reach"
+    ],
+    "strategic_vs_exec": "Planning is strategic and slow; activations are fast execution. Directors set priorities and advise elected officials.",
+    "entry_vs_senior": "Specialists write plan sections, organize exercises, manage grant paperwork and staff EOC positions. Coordinators run programs and lead activations. Directors advise elected leaders and decide on evacuation recommendations."
+   },
+   "skills": [
+    {
+     "id": "emergency_planning",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "All-hazards plans, annexes and continuity plans for a whole jurisdiction"
+    },
+    {
+     "id": "stakeholder_mgmt",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Getting fire, police, public works and hospitals to plan and train together"
+    },
+    {
+     "id": "composure_under_pressure",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Making decisions in the EOC with incomplete information"
+    },
+    {
+     "id": "writing",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Plans, after-action reports and grant applications"
+    },
+    {
+     "id": "risk_assessment",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Hazard identification and risk assessments for mitigation plans"
+    },
+    {
+     "id": "workshop_facilitation",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Running tabletop and functional exercises"
+    },
+    {
+     "id": "grant_writing",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Hazard mitigation and preparedness grant applications and reporting"
+    },
+    {
+     "id": "logistics",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Shelters, supplies, generators and resource requests"
+    },
+    {
+     "id": "project_mgmt",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Multi-year plan updates and recovery projects"
+    },
+    {
+     "id": "government_process",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Disaster declarations, FEMA programs and public procurement"
+    },
+    {
+     "id": "gis",
+     "importance": 1,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Mapping hazards, evacuation zones and damage"
+    },
+    {
+     "id": "public_speaking",
+     "importance": 1,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Briefing officials and community groups"
+    }
+   ],
+   "differentiating_skills": [
+    "emergency_planning",
+    "risk_assessment",
+    "grant_writing",
+    "stakeholder_mgmt"
+   ],
+   "motivations": {
+    "primary": [
+     "social_impact",
+     "problem_solving",
+     "adventure"
+    ],
+    "secondary": [
+     "variety",
+     "security"
+    ],
+    "why_rewarding": "When disaster strikes, the plan you wrote and the relationships you built decide how fast your community gets safe and rebuilt.",
+    "drawn_to": "Planners who like systems, logistics and high-stakes moments, and want public service without being on the front line every day.",
+    "not_for": "People who need constant action (most months are planning and paperwork) or who dislike being on call."
+   },
+   "dims": {
+    "collab": 2,
+    "structure": 1,
+    "mode": 0,
+    "level": 0,
+    "pace": -1,
+    "variability": 1,
+    "audience": 1,
+    "autonomy": 1,
+    "breadth": 2,
+    "horizon": -1,
+    "stability": -2,
+    "competition": -2,
+    "schedule": -1,
+    "location": -1,
+    "physical": -1
+   },
+   "experience": {
+    "stressors": [
+     "Long EOC shifts during disasters",
+     "High stakes decisions with incomplete information",
+     "Grant and reimbursement deadlines",
+     "Deployments away from home (FEMA)"
+    ],
+    "frustrations": [
+     "Getting other agencies to take planning seriously in quiet years",
+     "Federal paperwork",
+     "Small offices with one or two staff"
+    ],
+    "burnout_risk": "medium",
+    "hours": "About 40 a week normally; 12-hour shifts for days or weeks during activations; on-call duty officer rotation",
+    "work_life": "Calm most of the year, intense during disasters; FEMA deployments can last weeks.",
+    "loves": [
+     "Meaningful mission",
+     "Variety",
+     "Being the coordinator everyone relies on"
+    ],
+    "dislikes": [
+     "Paperwork",
+     "On-call",
+     "Slow planning cycles"
+    ]
+   },
+   "pay": {
+    "region": "US",
+    "currency": "USD",
+    "entry": {
+     "low": 34000,
+     "high": 73000
+    },
+    "mid": {
+     "low": 60838,
+     "high": 97099
+    },
+    "senior": {
+     "low": 121785,
+     "high": 158322
+    },
+    "median": 93330,
+    "median_basis": "BLS OOH May 2025 median for SOC 11-9161 Emergency management directors (the matching SOC for directors and coordinators; specialists and planners earn less)",
+    "confidence": "sourced",
+    "source_ids": [
+     "x14",
+     "x15",
+     "x16",
+     "x17"
+    ],
+    "structure": "Salary on a public pay scale; pension; overtime or comp time during activations in many local jobs.",
+    "variability": "low",
+    "factors": [
+     "County size and disaster risk",
+     "Federal vs. state vs. local",
+     "Certifications (CEM)",
+     "Locality pay"
+    ],
+    "geography": "Hurricane-prone and large metro jurisdictions (Florida, Texas, California, New York) have bigger offices and more jobs; federal pay adds locality supplements.",
+    "notes": "Entry = Payscale 10th-90th percentile for Emergency Management Specialists ($34k-$73k; average $57,232, 2026). Mid = 2025 Broward County Emergency Management Specialist posting ($60,837.95-$97,098.92). Senior = FEMA Emergency Management Specialist (Response) GS-13 posting in Washington, DC ($121,785-$158,322). Median is for directors, so typical early-career pay is well below it."
+   },
+   "outlook": {
+    "demand": "stable",
+    "projection": {
+     "pct": 4,
+     "period": "2025-2035",
+     "basis": "BLS OOH, emergency management directors (about 1,100 openings a year; 14,000 jobs in 2025)",
+     "source_id": "x14"
+    },
+    "trends": [
+     "More frequent and costly weather disasters keep demand for planners and recovery staff",
+     "Federal debate since 2025 over shifting more disaster responsibility from FEMA to states",
+     "Growth in hazard mitigation and resilience funding work"
+    ],
+    "emerging": [
+     "Climate resilience and mitigation planners",
+     "Disaster recovery grant specialists"
+    ],
+    "ai_exposure": "medium",
+    "ai_notes": "AI can draft plan sections and after-action reports and help map damage from imagery; coordinating agencies and making evacuation calls stay human.",
+    "stability": "Stable local and state jobs; FEMA CORE appointments are temporary and renewable, and federal roles depend on federal policy.",
+    "advancement": "Specialist to coordinator to director; many move between county, state, FEMA and consulting.",
+    "future_specializations": [
+     "Climate resilience planning",
+     "Long-term disaster recovery management"
+    ]
+   },
+   "confidence": 0.65,
+   "missing": [],
+   "claims": [
+    {
+     "text": "Emergency management directors' May 2025 median wage was $93,330",
+     "source_id": "x14",
+     "kind": "verified"
+    },
+    {
+     "text": "Employment of emergency management directors is projected to grow 4% from 2025 to 2035, with about 1,100 openings a year",
+     "source_id": "x14",
+     "kind": "verified"
+    },
+    {
+     "text": "Payscale reports a 2026 average base salary of $57,232 for Emergency Management Specialists, 10th-90th percentile $34k-$73k",
+     "source_id": "x15",
+     "kind": "verified"
+    },
+    {
+     "text": "A Broward County Emergency Management Specialist posting lists $60,837.95-$97,098.92, supporting continuity planning and training and the County's Comprehensive Emergency Management Plan",
+     "source_id": "x16",
+     "kind": "verified"
+    },
+    {
+     "text": "A FEMA GS-13 Emergency Management Specialist (Response) posting in Washington, DC lists $121,785-$158,322",
+     "source_id": "x17",
+     "kind": "verified"
+    },
+    {
+     "text": "Most of the year is planning, training and grants; activations are short and intense",
+     "kind": "common_pattern"
+    },
+    {
+     "text": "Many coordinators enter from fire, EMS, police or the military",
+     "kind": "common_pattern"
+    }
+   ],
+   "researched_at": "2026-12-06"
   }
  ],
  "clusters": [
@@ -2443,6 +4153,312 @@
     {
      "id": "firstresp.fire_prevention",
      "pattern": "Picks the clipboard walk-through, finding where the fire started and a weekday schedule"
+    }
+   ]
+  },
+  {
+   "id": "firstresp.cx1",
+   "name": "Working with people in the justice system: probation officer vs. case manager vs. patrol",
+   "members": [
+    "firstresp.probation_parole",
+    "socwork.community_case_mgmt",
+    "firstresp.patrol_officer"
+   ],
+   "common": "All work face to face with people in crisis or in trouble with the law and connect them to services or consequences.",
+   "differences": [
+    {
+     "id": "firstresp.probation_parole",
+     "distinct": "Supervises court-ordered people for months with the legal power to drug test, search and send them back to court.",
+     "responsibilities": "Caseload supervision, presentence reports, violations",
+     "skills": [
+      "case_management",
+      "risk_assessment",
+      "court_procedure"
+     ],
+     "motivations": [
+      "helping",
+      "social_impact"
+     ],
+     "preferences": "horizon -1, schedule 0, audience +2"
+    },
+    {
+     "id": "socwork.community_case_mgmt",
+     "distinct": "Helps people voluntarily get housing, benefits and jobs, with no power to enforce anything.",
+     "responsibilities": "Intake, housing search, benefits applications",
+     "skills": [
+      "resource_navigation",
+      "empathy"
+     ],
+     "motivations": [
+      "helping"
+     ],
+     "preferences": "level +2, competition -2"
+    },
+    {
+     "id": "firstresp.patrol_officer",
+     "distinct": "Responds to calls in the moment and decides whether to warn, cite or arrest.",
+     "responsibilities": "Calls for service, stops, arrests",
+     "skills": [
+      "law_enforcement_tactics",
+      "de_escalation"
+     ],
+     "motivations": [
+      "variety",
+      "adventure"
+     ],
+     "preferences": "variability +2, schedule -2, physical +1"
+    }
+   ],
+   "question_ids": [
+    "firstresp.qx1",
+    "firstresp.qx3"
+   ],
+   "fit_patterns": [
+    {
+     "id": "firstresp.probation_parole",
+     "pattern": "Picks writing the report for the judge and supervising the caseload, and the weekday office-plus-field setup"
+    },
+    {
+     "id": "socwork.community_case_mgmt",
+     "pattern": "Wants to help without enforcing rules"
+    },
+    {
+     "id": "firstresp.patrol_officer",
+     "pattern": "Picks catching the burglar leaving the house"
+    }
+   ]
+  },
+  {
+   "id": "firstresp.cx2",
+   "name": "Keeping order face to face: corrections vs. patrol vs. psychiatric care",
+   "members": [
+    "firstresp.corrections",
+    "firstresp.patrol_officer",
+    "socwork.behavioral_health_tech"
+   ],
+   "common": "All supervise people who may be agitated or dangerous, rely on de-escalation and work 24/7 shifts.",
+   "differences": [
+    {
+     "id": "firstresp.corrections",
+     "distinct": "Inside one locked facility all shift, running counts, searches and movement under strict post orders.",
+     "responsibilities": "Counts, searches, escorts, incident response",
+     "skills": [
+      "custody_security",
+      "de_escalation"
+     ],
+     "motivations": [
+      "security",
+      "people"
+     ],
+     "preferences": "structure -2, autonomy -2, variability -1"
+    },
+    {
+     "id": "firstresp.patrol_officer",
+     "distinct": "Out on the street with wide discretion and a different call every hour.",
+     "responsibilities": "Calls, stops, arrests, reports",
+     "skills": [
+      "law_enforcement_tactics",
+      "investigation"
+     ],
+     "motivations": [
+      "variety",
+      "adventure"
+     ],
+     "preferences": "variability +2, autonomy +1"
+    },
+    {
+     "id": "socwork.behavioral_health_tech",
+     "distinct": "Keeps patients safe and supported on a psychiatric or residential unit as part of a care team.",
+     "responsibilities": "Patient observation, groups, crisis support",
+     "skills": [
+      "de_escalation",
+      "empathy"
+     ],
+     "motivations": [
+      "helping"
+     ],
+     "preferences": "helping focus, clinical setting"
+    }
+   ],
+   "question_ids": [
+    "firstresp.qx1",
+    "firstresp.qx3"
+   ],
+   "fit_patterns": [
+    {
+     "id": "firstresp.corrections",
+     "pattern": "Picks running the jail housing unit and the 12-hour team shifts with overtime"
+    },
+    {
+     "id": "firstresp.patrol_officer",
+     "pattern": "Picks responding to the 911 call and the street"
+    },
+    {
+     "id": "socwork.behavioral_health_tech",
+     "pattern": "Wants to calm people as part of treatment rather than custody"
+    }
+   ]
+  },
+  {
+   "id": "firstresp.cx3",
+   "name": "Investigating crime: special agent or detective vs. patrol vs. forensic accountant vs. intelligence analyst",
+   "members": [
+    "firstresp.federal_agent",
+    "firstresp.patrol_officer",
+    "accounting.forensic_accounting",
+    "intl.intelligence_analysis"
+   ],
+   "common": "All dig into who did what, using records, interviews and evidence.",
+   "differences": [
+    {
+     "id": "firstresp.federal_agent",
+     "distinct": "Carries a badge and gun and builds criminal cases for months, from warrants to arrests to trial testimony.",
+     "responsibilities": "Case investigation, warrants, arrests, testimony",
+     "skills": [
+      "investigation",
+      "interviewing",
+      "court_procedure"
+     ],
+     "motivations": [
+      "problem_solving",
+      "adventure"
+     ],
+     "preferences": "horizon -2, location -2, mode +1"
+    },
+    {
+     "id": "firstresp.patrol_officer",
+     "distinct": "Handles each incident on the spot and hands bigger cases to detectives.",
+     "responsibilities": "First response, initial reports",
+     "skills": [
+      "law_enforcement_tactics",
+      "de_escalation"
+     ],
+     "motivations": [
+      "variety"
+     ],
+     "preferences": "horizon +1, schedule -2"
+    },
+    {
+     "id": "accounting.forensic_accounting",
+     "distinct": "Traces fraud through financial records as a civilian expert, without arrest powers.",
+     "responsibilities": "Financial analysis, expert reports",
+     "skills": [
+      "accounting_principles",
+      "data_analysis"
+     ],
+     "motivations": [
+      "problem_solving",
+      "data"
+     ],
+     "preferences": "physical -2, audience -1"
+    },
+    {
+     "id": "intl.intelligence_analysis",
+     "distinct": "Analyzes threats for policymakers instead of building cases for court.",
+     "responsibilities": "Intelligence reports and briefings",
+     "skills": [
+      "structured_analytic_techniques",
+      "writing"
+     ],
+     "motivations": [
+      "ideas",
+      "curiosity"
+     ],
+     "preferences": "desk-based, long horizon"
+    }
+   ],
+   "question_ids": [
+    "firstresp.qx1",
+    "firstresp.qx3"
+   ],
+   "fit_patterns": [
+    {
+     "id": "firstresp.federal_agent",
+     "pattern": "Picks the months-long investigation of the burglary ring and the federal badge with relocation"
+    },
+    {
+     "id": "firstresp.patrol_officer",
+     "pattern": "Picks catching the suspect at the scene"
+    },
+    {
+     "id": "accounting.forensic_accounting",
+     "pattern": "Wants to follow the money without carrying a gun"
+    },
+    {
+     "id": "intl.intelligence_analysis",
+     "pattern": "Wants to analyze threats rather than make arrests"
+    }
+   ]
+  },
+  {
+   "id": "firstresp.cx4",
+   "name": "Disaster readiness: emergency management vs. public health preparedness vs. 911 dispatch",
+   "members": [
+    "firstresp.emergency_management",
+    "health.emergency_preparedness",
+    "firstresp.dispatch_911"
+   ],
+   "common": "All work behind the scenes to make an emergency response go smoothly, using plans, protocols and coordination.",
+   "differences": [
+    {
+     "id": "firstresp.emergency_management",
+     "distinct": "Plans for every kind of disaster across a whole county or state, runs the EOC and secures FEMA recovery money.",
+     "responsibilities": "All-hazards plans, exercises, EOC, FEMA reimbursement and mitigation grants",
+     "skills": [
+      "emergency_planning",
+      "risk_assessment",
+      "grant_writing"
+     ],
+     "motivations": [
+      "social_impact",
+      "problem_solving"
+     ],
+     "preferences": "breadth +2, collab +2, pace -1"
+    },
+    {
+     "id": "health.emergency_preparedness",
+     "distinct": "Plans the medical and public-health response: outbreaks, mass vaccination and hospital surge.",
+     "responsibilities": "Health department and hospital preparedness plans and drills",
+     "skills": [
+      "emergency_planning",
+      "health_systems"
+     ],
+     "motivations": [
+      "helping",
+      "social_impact"
+     ],
+     "preferences": "health-system setting"
+    },
+    {
+     "id": "firstresp.dispatch_911",
+     "distinct": "Handles each emergency live from the console, call by call.",
+     "responsibilities": "Call-taking and radio dispatch",
+     "skills": [
+      "emergency_call_taking",
+      "scheduling_dispatch"
+     ],
+     "motivations": [
+      "helping"
+     ],
+     "preferences": "pace +2, horizon +2, schedule -2"
+    }
+   ],
+   "question_ids": [
+    "firstresp.qx2",
+    "firstresp.qx3"
+   ],
+   "fit_patterns": [
+    {
+     "id": "firstresp.emergency_management",
+     "pattern": "Picks the EOC seat deciding on shelters and evacuations, and planning for disasters that may not happen this year"
+    },
+    {
+     "id": "health.emergency_preparedness",
+     "pattern": "Picks running the mass vaccination site or hospital surge plan"
+    },
+    {
+     "id": "firstresp.dispatch_911",
+     "pattern": "Picks taking the flood of 911 calls"
     }
    ]
   }
@@ -2929,6 +4945,253 @@
     "stability"
    ],
    "why": "Schedule is one of the biggest real differences between these jobs and a common reason people quit."
+  },
+  {
+   "id": "firstresp.qx1",
+   "stage": "refine",
+   "prompt": "A man is arrested for a string of burglaries. Which part of his case do you want to handle?",
+   "choices": [
+    {
+     "id": "a",
+     "label": "Catch him leaving the house after the 911 call and make the arrest",
+     "effects": {
+      "firstresp.patrol_officer": 3,
+      "firstresp.federal_agent": -1
+     },
+     "dims": {
+      "horizon": 2,
+      "variability": 2
+     },
+     "motivations": [
+      "adventure"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "Spend months proving he is part of a larger ring: records, interviews, a search warrant and testifying at trial",
+     "effects": {
+      "firstresp.federal_agent": 3,
+      "firstresp.patrol_officer": -1
+     },
+     "dims": {
+      "horizon": -2,
+      "mode": 1
+     },
+     "motivations": [
+      "problem_solving"
+     ]
+    },
+    {
+     "id": "c",
+     "label": "Run the jail housing unit where he waits for trial: counts, meals, keeping the peace",
+     "effects": {
+      "firstresp.corrections": 3,
+      "firstresp.federal_agent": -1
+     },
+     "dims": {
+      "structure": -2,
+      "autonomy": -2
+     },
+     "motivations": [
+      "security"
+     ]
+    },
+    {
+     "id": "d",
+     "label": "Write the report that tells the judge about his history and needs, then supervise him on probation for two years",
+     "effects": {
+      "firstresp.probation_parole": 3,
+      "firstresp.corrections": -1
+     },
+     "dims": {
+      "horizon": -1,
+      "audience": 2
+     },
+     "motivations": [
+      "helping",
+      "understanding_people"
+     ]
+    }
+   ],
+   "differentiates": [
+    "firstresp.patrol_officer",
+    "firstresp.federal_agent",
+    "firstresp.corrections",
+    "firstresp.probation_parole"
+   ],
+   "dimensions": [
+    "horizon",
+    "structure",
+    "autonomy"
+   ],
+   "follow_up": {
+    "c": [
+     "firstresp.qx3"
+    ],
+    "d": [
+     "firstresp.qx3"
+    ]
+   },
+   "why": "Follows one case through the justice system to separate arresting, investigating, holding and supervising."
+  },
+  {
+   "id": "firstresp.qx2",
+   "stage": "refine",
+   "prompt": "A hurricane will hit your county in three days. Which role do you want?",
+   "choices": [
+    {
+     "id": "a",
+     "label": "In the emergency operations center with every department at the table, deciding when to open shelters and recommend evacuations",
+     "effects": {
+      "firstresp.emergency_management": 3,
+      "firstresp.ems_field": -1
+     },
+     "dims": {
+      "collab": 2,
+      "physical": -1
+     },
+     "motivations": [
+      "problem_solving",
+      "social_impact"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "At the 911 console taking hundreds of calls and sending units where they are needed most",
+     "effects": {
+      "firstresp.dispatch_911": 3,
+      "firstresp.emergency_management": -1
+     },
+     "dims": {
+      "pace": 2,
+      "horizon": 2
+     },
+     "motivations": [
+      "helping"
+     ]
+    },
+    {
+     "id": "c",
+     "label": "On the fire engine or rescue boat, pulling people out of flooded homes",
+     "effects": {
+      "firstresp.municipal_firefighter": 3,
+      "firstresp.dispatch_911": -1
+     },
+     "dims": {
+      "physical": 2
+     },
+     "motivations": [
+      "adventure"
+     ]
+    },
+    {
+     "id": "d",
+     "label": "Six months later, walking the damage and building the case for millions in FEMA rebuilding money",
+     "effects": {
+      "firstresp.emergency_management": 2,
+      "firstresp.municipal_firefighter": -1
+     },
+     "dims": {
+      "pace": -1,
+      "horizon": -1
+     },
+     "motivations": [
+      "tangible"
+     ]
+    }
+   ],
+   "differentiates": [
+    "firstresp.emergency_management",
+    "firstresp.dispatch_911",
+    "firstresp.municipal_firefighter"
+   ],
+   "dimensions": [
+    "physical",
+    "pace",
+    "horizon"
+   ],
+   "why": "Separates the coordinator and recovery role of emergency management from responding to the same disaster on the console or in the field."
+  },
+  {
+   "id": "firstresp.qx3",
+   "stage": "refine",
+   "prompt": "Which of these job setups sounds best to you?",
+   "choices": [
+    {
+     "id": "a",
+     "label": "Mostly weekdays: a caseload of 60 people you meet in the office, visit at home and drug test",
+     "effects": {
+      "firstresp.probation_parole": 3,
+      "firstresp.corrections": -1
+     },
+     "dims": {
+      "schedule": 1,
+      "audience": 2
+     },
+     "motivations": [
+      "helping"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "12-hour shifts inside a secure facility with a tight team and plenty of overtime pay",
+     "effects": {
+      "firstresp.corrections": 3,
+      "firstresp.emergency_management": -1
+     },
+     "dims": {
+      "schedule": -2,
+      "structure": -2
+     },
+     "motivations": [
+      "security",
+      "money"
+     ]
+    },
+    {
+     "id": "c",
+     "label": "A federal badge, cases that last years and a move to wherever the agency sends you",
+     "effects": {
+      "firstresp.federal_agent": 3,
+      "firstresp.dispatch_911": -1
+     },
+     "dims": {
+      "horizon": -2
+     },
+     "motivations": [
+      "status",
+      "problem_solving"
+     ]
+    },
+    {
+     "id": "d",
+     "label": "Writing plans and running drills for disasters that may not come this year, then leading the response when one does",
+     "effects": {
+      "firstresp.emergency_management": 3,
+      "firstresp.patrol_officer": -1
+     },
+     "dims": {
+      "pace": -1,
+      "breadth": 2
+     },
+     "motivations": [
+      "social_impact"
+     ]
+    }
+   ],
+   "differentiates": [
+    "firstresp.probation_parole",
+    "firstresp.corrections",
+    "firstresp.federal_agent",
+    "firstresp.emergency_management"
+   ],
+   "dimensions": [
+    "schedule",
+    "structure",
+    "horizon",
+    "pace"
+   ],
+   "why": "Compares the everyday setup of the four added careers: weekday caseload, locked-facility shifts, relocating federal investigator and long-horizon planner."
   }
  ],
  "new_skills": [
@@ -2955,6 +5218,12 @@
    "name": "Emergency call-taking",
    "category": "technical",
    "definition": "Answering 911 calls: pinning down location and what is happening in seconds, following a scripted protocol (emergency medical, fire or police dispatch cards), coaching callers through CPR or bleeding control, and entering the incident into computer-aided dispatch (CAD)"
+  },
+  {
+   "id": "custody_security",
+   "name": "Custody and facility security",
+   "category": "operational",
+   "definition": "Running secure custody in jails, prisons and detention centers: headcounts, cell and body searches, contraband detection, key and tool control, movement and escort procedures, and safe use of restraints."
   }
  ],
  "sources": [
@@ -3167,6 +5436,176 @@
    "published": "2023-07",
    "scope": "US",
    "type": "publication"
+  },
+  {
+   "id": "x1",
+   "title": "Probation Officers and Correctional Treatment Specialists (Occupational Outlook Handbook)",
+   "publisher": "U.S. Bureau of Labor Statistics",
+   "url": "https://www.bls.gov/ooh/community-and-social-service/probation-officers-and-correctional-treatment-specialists.htm",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "government"
+  },
+  {
+   "id": "x2",
+   "title": "National Wages 21-1092.00 - Probation Officers and Correctional Treatment Specialists",
+   "publisher": "O*NET OnLine (BLS wage data)",
+   "url": "https://www.onetonline.org/link/localwages/21-1092.00",
+   "accessed": "2026-12-06",
+   "published": "",
+   "scope": "US",
+   "type": "government"
+  },
+  {
+   "id": "x3",
+   "title": "Correctional Officers and Bailiffs (Occupational Outlook Handbook)",
+   "publisher": "U.S. Bureau of Labor Statistics",
+   "url": "https://www.bls.gov/OOH/protective-service/correctional-officers.htm",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "government"
+  },
+  {
+   "id": "x4",
+   "title": "National Wages 33-3012.00 - Correctional Officers and Jailers",
+   "publisher": "O*NET OnLine (BLS 2025 wage data)",
+   "url": "https://www.onetonline.org/link/localwages/33-3012.00",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "government"
+  },
+  {
+   "id": "x5",
+   "title": "Correctional Officer Staffing in Federal Prisons: Background and Issues (R48826)",
+   "publisher": "Congressional Research Service (via EveryCRSReport)",
+   "url": "https://www.everycrsreport.com/reports/R48826.html",
+   "accessed": "2026-12-06",
+   "published": "2026-01",
+   "scope": "US",
+   "type": "government"
+  },
+  {
+   "id": "x6",
+   "title": "Senate Hearing 118-531",
+   "publisher": "U.S. Senate (GovInfo)",
+   "url": "https://www.govinfo.gov/content/pkg/CHRG-118shrg57957/html/CHRG-118shrg57957.htm",
+   "accessed": "2026-12-06",
+   "published": "",
+   "scope": "US",
+   "type": "government"
+  },
+  {
+   "id": "x7",
+   "title": "MDOC Employee Recruitment and Retention Challenges and Overtime (January 2026)",
+   "publisher": "Michigan House Fiscal Agency",
+   "url": "https://www.house.mi.gov/HFA/PDF/FiscalSnapshot/MDOC_Employee_Recruitment_and_Retention_Challenges_and_Overtime_Jan2026.pdf",
+   "accessed": "2026-12-06",
+   "published": "2026-01",
+   "scope": "US",
+   "type": "government"
+  },
+  {
+   "id": "x8",
+   "title": "NC prisons face dire staffing crisis",
+   "publisher": "North Carolina Health News",
+   "url": "https://www.northcarolinahealthnews.org/2026/02/05/nc-prisons-face-dire-staffing-crisis/",
+   "accessed": "2026-12-06",
+   "published": "2026-02",
+   "scope": "US",
+   "type": "publication"
+  },
+  {
+   "id": "x9",
+   "title": "National Wages 33-3021.00 - Detectives and Criminal Investigators",
+   "publisher": "O*NET OnLine (BLS wage data)",
+   "url": "https://www.onetonline.org/link/localwages/33-3021.00",
+   "accessed": "2026-12-06",
+   "published": "",
+   "scope": "US",
+   "type": "government"
+  },
+  {
+   "id": "x10",
+   "title": "Detectives and Criminal Investigators Salary",
+   "publisher": "Wagedex",
+   "url": "https://wagedex.com/jobs/detectives-and-criminal-investigators",
+   "accessed": "2026-12-06",
+   "published": "",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "x11",
+   "title": "DEA Special Agent announcement BA2023-1",
+   "publisher": "Drug Enforcement Administration",
+   "url": "https://www.dea.gov/sites/default/files/2022-12/BA2023-1.pdf",
+   "accessed": "2026-12-06",
+   "published": "2022-12",
+   "scope": "US",
+   "type": "employer_posting"
+  },
+  {
+   "id": "x12",
+   "title": "Criminal Investigator (Treasury Enforcement Agent), 1811 qualification standard",
+   "publisher": "U.S. Office of Personnel Management",
+   "url": "https://www.opm.gov/policy-data-oversight/classification-qualifications/general-schedule-qualification-standards/1800/criminal-investigator-treasury-enforcement-agent-1811/",
+   "accessed": "2026-12-06",
+   "published": "",
+   "scope": "US",
+   "type": "government"
+  },
+  {
+   "id": "x13",
+   "title": "Police and Detectives (Occupational Outlook Handbook)",
+   "publisher": "U.S. Bureau of Labor Statistics",
+   "url": "https://www.bls.gov/OOH/protective-service/police-and-detectives.htm",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "government"
+  },
+  {
+   "id": "x14",
+   "title": "Emergency Management Directors (Occupational Outlook Handbook)",
+   "publisher": "U.S. Bureau of Labor Statistics",
+   "url": "https://www.bls.gov/ooh/management/emergency-management-directors.htm",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "government"
+  },
+  {
+   "id": "x15",
+   "title": "Average Emergency Management Specialist Salary",
+   "publisher": "Payscale",
+   "url": "https://www.payscale.com/research/US/Job=Emergency_Management_Specialist/Salary",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "x16",
+   "title": "Emergency Management Specialist - Director's Office (Broward County, Plantation, FL)",
+   "publisher": "CareerBuilder",
+   "url": "https://www.careerbuilder.com/job-details/emergency-management-specialist-director-s-office-plantation-fl--e9ba905e-1ae3-4064-8482-2704cb8346c2",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "US",
+   "type": "employer_posting"
+  },
+  {
+   "id": "x17",
+   "title": "Emergency Management Specialist (Response), FEMA, Washington, DC",
+   "publisher": "CareerBuilder",
+   "url": "https://www.careerbuilder.com/job-details/emergency-management-specialist-response-washington-dc--86c2282a-8d5f-4d6d-bfce-d3143f280377",
+   "accessed": "2026-12-06",
+   "published": "",
+   "scope": "US",
+   "type": "employer_posting"
   }
  ]
 }
