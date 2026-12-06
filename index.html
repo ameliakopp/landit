@@ -4935,7 +4935,7 @@ function cpView(q,a){
   if(jT(a)==="A"&&!a.k_field&&a._ts&&m.id===a._ts){const top=R.ranked[0],same=top===m;
     return {kick:"Your fit for this role",pct:rolePct(R,m,fp),h:inF+(same?`Confirmed: <b>${esc(m.p.name.toLowerCase())}</b> is your strongest match.`:`<b>${esc(cap1(m.p.name.toLowerCase()))}</b> fits. <b>${esc(top.p.name.toLowerCase())}</b> might fit you even better.`),long:true,terms:roleTerms(same?m.p:top.p),img:isrc(k2),alt:IMG[gimg(k2)],
       yes:same?done:`Stick with ${m.p.name.toLowerCase()}`,altQ:same?"Which sounds more like you?":"Want to switch?",key:"k_role",alts:R.ranked.filter(x=>x!==m).slice(0,3).map(x=>({v:x.id,l:x.p.name,pct:rolePct(R,x,fp)}))}}
-  return {kick:"Your role match",pct:rolePct(R,m,fp),h:`${inF}We think <b>${esc(m.p.name.toLowerCase())}</b> is your best fit.`,long:true,terms:roleTerms(m.p),img:isrc(k2),alt:IMG[gimg(k2)],
+  return {kick:"Your role match",pct:rolePct(R,m,fp),h:`${inF}<b>${esc(titleCase(m.p.name.replace(/\s*\(.*\)\s*$/,"")))}</b> is your best fit.`,long:true,terms:roleTerms(m.p),img:isrc(k2),alt:IMG[gimg(k2)],
     yes:done,altQ:"Which sounds more like you?",key:"k_role",alts:R.ranked.filter(x=>x!==m).slice(0,3).map(x=>({v:x.id,l:x.p.name,pct:rolePct(R,x,fp)}))}}
 /* ---------- the journey: every student does all 3 checkpoints. What they came in with sets the order and the content.
    A  a specific role:  hirable quiz (full) -> career diagnostic (is it really you?) -> specific diagnostic (around that role)
