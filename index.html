@@ -398,6 +398,7 @@ a.door{text-decoration:none}
 .jres-in{max-width:520px;width:100%;text-align:left}.jres-in .t1{margin:18px 0 8px}.jres-in .stack{margin-top:26px}
 .qp-n b{font-weight:700;color:var(--ink)}
 button.door{font:inherit;cursor:pointer}
+.cal-l{margin:10px 0 0;font-size:14px;color:var(--mute)}
 .pf-note{margin:-4px 0 10px;font-size:13.5px;color:var(--blue);font-weight:600}
 .door-sub{display:block;font-size:13.5px;font-weight:500;opacity:.75;margin-top:2px}
 /* careers explorer */
@@ -2660,7 +2661,19 @@ function lineScore(t){t=String(t||"").trim().toLowerCase();if(!t||/^(idk|i don.?
   const w=t.split(/\s+/).length;let n=w>=3?1:0;if(ROLE_WORDS.test(t))n++;if(w>=7&&/because|since|so that|\bi (love|like|enjoy)|\bat (a|an)\b|compan|startup|brand|agency|team|industry|\bin (tech|media|fashion|finance|health|sports)/.test(t))n++;
   if(/something in|maybe|kind of|sort of|anything|\bor\b|not sure/.test(t))n--;return clamp(n,0,3)}
 const DIMS=[{k:"cla",n:"Career Clarity",q:"Do you know what to apply for?",fix:"Get clear on what you’re going for",d:"Knowing the job, what it takes and where it fits you"},{k:"art",n:"Resume & LinkedIn",q:"Do your resume, cover letter and LinkedIn back you up?",fix:"Make your resume, cover letter and LinkedIn prove it",d:"Your resume, cover letter and LinkedIn"},{k:"str",n:"Application Strategy",q:"Are you applying the smart way?",fix:"Apply smarter, not more",d:"Targeted applications, timing and a strong “why”"},{k:"net",n:"Networking",q:"Do you know people who can get you in?",fix:"Meet people in your field",d:"People who can tell you about the job or refer you"}];
-const DIM_W={cla:.3,art:.3,str:.2,net:.2};
+const DIM_W={cla:.3,art:.3,str:.2,net:.2},DIM_W0={...DIM_W};
+/* outcome learning: every score is logged anonymously with what really happened (applications sent, interviews got).
+   Once enough people have applied, the four weights lean toward the areas that actually separate people who got
+   interviews from people who didn't (bounded: no area moves more than ±50% of its starting weight). */
+const CAL_MIN=200,CAL_BAND_MIN=30;
+function sidOf(){if(!S.sid){S.sid=Array.from(crypto.getRandomValues(new Uint8Array(8)),b=>b.toString(36).padStart(2,"0")).join("").slice(0,16)}return S.sid}
+function applyCal(){Object.assign(DIM_W,DIM_W0);const c=S.cal;if(!c||!c.lift||(c.n||0)<CAL_MIN)return;
+  const w={};let t=0;Object.keys(DIM_W0).forEach(k=>{const l=+c.lift[k]||0;w[k]=DIM_W0[k]*(1+Math.max(-.5,Math.min(.5,l*4)));t+=w[k]});Object.keys(w).forEach(k=>DIM_W[k]=w[k]/t)}
+function outcomeLog(kind,a,R){if(!sb||DEV_PREVIEW||!R)return;const d=R.dims||{};let pr=null;try{pr=specPick()}catch(e){}
+  sb.rpc("outcome_log",{p:{sid:sidOf(),kind,score:Math.round(R.score),cla:Math.round(d.cla),art:Math.round(d.art),str:Math.round(d.str),net:Math.round(d.net),field:(targetDir(a)||{}).id||null,role:pr?pr.id:null,apps:a.c_apps||null,replies:a.c_reply||null}}).then(()=>{},()=>{})}
+function calLoad(){if(!sb||DEV_PREVIEW||(S.cal&&S.cal.at===TODAY))return;sb.rpc("outcome_calibration").then(({data,error})=>{if(error||!data)return;S.cal={...data,at:TODAY};applyCal();save()},()=>{})}
+function calLine(score){const c=S.cal;if(!c||!c.bands)return"";const b=c.bands.find(x=>score>=x.lo&&score<x.lo+20);if(!b||b.n<CAL_BAND_MIN)return"";
+  return `<p class="cal-l">People who scored ${b.lo}–${Math.min(100,b.lo+19)} and applied got interviews ${Math.round(b.rate*100)}% of the time.</p>`}
 const STAGE=[null,
   {n:"Developing your foundation",line:"Start with the basics: a clear target, a resume that shows it, and one person to talk to."},
   {n:"Building your fit",line:"Some pieces are in place. Close the biggest gaps before you apply."},
@@ -3579,13 +3592,13 @@ function qBack(k){const d=S.draft[k];if(!d.stack.length){const c=S.answers.caree
     if(J)return go("start");go(S.profile?"me":"home");return}d.i=d.stack.pop();d.react=null;save();render();window.scrollTo(0,0)}
 function finishQuiz(k){const a=S.draft[k].a;
   if(k==="arch"&&a._recal){const r=a._recal,o=S.answers.arch||{},from=Math.round(readiness(o).dims[r]);delete a._recal;["_j","_short"].forEach(x=>{if(o[x]!=null)a[x]=o[x]});
-    S.answers.arch=a;const R=readiness(a);S.results.arch={...(S.results.arch||{}),score:R.score,stage:R.stage,dims:R.dims};
+    S.answers.arch=a;const R=readiness(a);S.results.arch={...(S.results.arch||{}),score:R.score,stage:R.stage,dims:R.dims};outcomeLog("recal",a,R);
     Object.keys(S.stepsDone||{}).forEach(x=>{if(x.startsWith(r+":"))delete S.stepsDone[x]});UI.recal={k:r,from,to:Math.round(R.dims[r])};S.draft.arch={i:0,a:{},stack:[]};save();go("me");setTimeout(()=>{const e=document.getElementById("plan");if(e)e.scrollIntoView({block:"start"});recalAnim()},60);return}S.answers[k]=a;const J=a._j&&S.journey&&S.journey.t===a._j?S.journey:null;
   if(J){J.done=J.done||{};if(k==="arch")J.done.hire=1;else if(!isTrack(a)){J.done.field=1;J.done.role=1}}
   if(J&&isTrack(a))S.journey=null; // med, law, fellowships and grad school keep their own path
   if(J&&jDone())inviteLog("finish");
   {const p=S.profile||(S.profile={});if(isTrack(a)){p.track=a.c_track;p.sub=trackSub(a)}else if(!isTrack(a)&&k==="arch"){p.track=null;p.sub=null}}
-  if(k==="arch"){const p=S.profile||(S.profile={});if(a.c_resfile==="none"){p.noResume=true}if(a.c_covfile==="none"){delete p.cover;delete p.coverText}if(p.name)p.first=p.name.split(" ")[0];p.done=true;const R=readiness(a);S.results.arch={score:R.score,stage:R.stage,dims:R.dims,at:new Date().toISOString().slice(0,10)};S.stepsDone={};
+  if(k==="arch"){const p=S.profile||(S.profile={});if(a.c_resfile==="none"){p.noResume=true}if(a.c_covfile==="none"){delete p.cover;delete p.coverText}if(p.name)p.first=p.name.split(" ")[0];p.done=true;const R=readiness(a);S.results.arch={score:R.score,stage:R.stage,dims:R.dims,at:new Date().toISOString().slice(0,10)};outcomeLog(S.checkins&&S.checkins.length&&S.checkins.slice(-1)[0].retake?"retake":"quiz",a,R);S.stepsDone={};
     // type A did the hirable quiz first: on to the career diagnostic
     if(J&&J.t==="A"&&!isTrack(a)){S.draft[k]={i:0,a:{},stack:[]};save();return jToCareerA()}
     // B and C: who they know went into the hirable quiz; the career report reads it too
@@ -4382,7 +4395,7 @@ function board(name,all,areas,demo,plan,bud){const now=demo?new Date("2026-11-24
   if(!demo)return `${S.path&&PATHS[S.path]?`<a class="ppl-a pth-sug pth-dash" href="#path-${S.path}"><span class="ppl-i">${PATHS[S.path].em}</span><b>Your ${PATHS[S.path].t.toLowerCase()} plan</b><i>→</i></a>`:""}
     <section class="hb"><div class="hb-top"><div class="hb-l"><h1 class="hb-h">Hi ${esc(((S.profile||{}).first||(S.profile||{}).name||"there").split(" ")[0])}</h1><p class="ns-you">${YOU_ARE[readyBand(all)]}</p></div>
       <div class="hb-rc">${roleTag()}<div class="hb-r"><b class="hb-n">${all}<small>%</small></b><span>hirable</span></div></div></div>
-      <div class="hb-bar" role="progressbar" aria-valuenow="${all}" aria-valuemin="0" aria-valuemax="100" aria-label="Hirable score"><i style="width:${all}%"></i></div></section>
+      <div class="hb-bar" role="progressbar" aria-valuenow="${all}" aria-valuemin="0" aria-valuemax="100" aria-label="Hirable score"><i style="width:${all}%"></i></div>${calLine(all)}</section>
     ${areaSys(areas)}
     ${reportTabs()}
     <a class="ppl-a pth-sug ex-link" href="#careers"><span class="ppl-i">⌕</span><b>Explore all careers</b><i>→</i></a>
@@ -5416,6 +5429,7 @@ function sendFriend(){const url=inviteUrl();if(navigator.share)return navigator.
 async function shareCopy(){const url=inviteUrl();try{await navigator.clipboard.writeText(url);fxPill("✓ Link copied")}catch(e){const t=document.createElement("textarea");t.value=url;document.body.appendChild(t);t.select();try{document.execCommand("copy");fxPill("✓ Link copied")}catch(e2){prompt("Copy your link",url)}t.remove()}}
 function inviteStats(){if(!sb||!S.invite)return;sb.rpc("invite_stats",{p_code:S.invite.code}).then(({data})=>{const r=Array.isArray(data)?data[0]:data;if(!r)return;const n=+r.started||0,o=+r.opened||0;UI.invStats=n?`${n} friend${n>1?"s":""} started`:o?`${o} opened your link`:"";if(UI.share){const el=$(".shr-link");if(el)el.textContent=inviteUrl().replace(/^https?:\/\//,"")+(UI.invStats?" · "+UI.invStats:"")}},()=>{})}
 
+try{applyCal();calLoad()}catch(e){}
 render();
 </script>
 </body>
