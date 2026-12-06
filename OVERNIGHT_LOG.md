@@ -1,6 +1,7 @@
 # Overnight log
 
-## Where things stand (summary)
+## Where things stand (summary, final for tonight)
+- **Loop stopped:** goal 1 is done (everything passes, including after merging the pay helper). Goal 2 is blocked until the job boards are allowed (checked again at the end of the night; still refused). Nothing else can move tonight.
 - **Tests:** everything passes; nothing needed fixing:
   - unit tests: 55 of 55
   - journeys A, B and C at phone and desktop widths, plus the cloud-restore journey
