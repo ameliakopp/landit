@@ -1723,9 +1723,23 @@ a{color:inherit}
 .crs .gap-top .nw{white-space:nowrap}
 .crs .crs-kick{font-size:clamp(20px,2.4vw,26px)!important;font-weight:600!important;letter-spacing:-.01em!important;text-transform:none!important;margin:0 0 30px!important;display:flex;align-items:baseline;gap:10px}
 .cgd{margin-bottom:16px}
-main.truth2.t2-split>h1.gap-top{font-size:30px!important;line-height:1.1!important;margin-bottom:12px!important}
-@media (min-width:900px){main.dsk-score.t2-split>h1.gap-top{font-size:44px!important;margin-bottom:32px!important}main.t2-split>.t2-note{grid-column:1}}
-.rd-note.t2-note{margin-top:clamp(56px,9vh,96px)!important;font-size:12.5px;opacity:.85}
+main.truth2.t2-split>h1.gap-top{font-size:30px!important;line-height:1.1!important;margin-bottom:36px!important}
+main.truth2.t2-split>.t2btn{margin-top:44px!important}
+@media (min-width:900px){main.dsk-score.t2-split>h1.gap-top{font-size:44px!important;margin-bottom:64px!important}main.t2-split>.gap{margin-bottom:0!important}main.t2-split>.t2btn{margin-top:72px!important}}
+.crs .crs-kick{margin-bottom:48px!important}
+.crs .gap-top{margin-bottom:52px!important}
+.crs-fit{font-size:18px!important;line-height:1.75!important}
+.crs-hero{margin-bottom:48px!important}
+.crs-role{display:flex;width:100%;box-sizing:border-box;margin:0 0 72px;padding:22px 26px;border-radius:18px;font-size:18px;gap:14px}
+.crs-role>span:nth-child(2){flex:1}.crs-role i{font-size:20px}
+@media (max-width:640px){.crs-role{padding:18px 18px;font-size:16.5px;margin-bottom:48px}}
+.ind-c{display:flex;flex-wrap:wrap;gap:10px;padding:4px 0 6px}
+.ind-c span{padding:10px 16px;border-radius:999px;background:rgba(13,14,20,.05);font-weight:600;font-size:15.5px}
+.ind-e span{background:none;border:1.5px solid var(--line);font-weight:500}
+.ind-h{margin:18px 0 8px;font-weight:700;font-size:15px;color:var(--mute)}
+a.tlk-go{text-decoration:none;white-space:nowrap}
+.rd-note.t2-note{display:block;box-sizing:border-box;width:100%;max-width:1180px;margin:16px auto 0!important;padding:0 24px 20px;font-size:12.5px;opacity:.85;text-align:center}
+@media (min-width:900px){.rd-note.t2-note{padding:0 48px 24px;margin-top:0!important;text-align:left}main.dsk-score.t2-split{min-height:calc(100vh - 230px)!important;padding-bottom:0!important}}
 .brg{min-height:78vh;display:flex;flex-direction:column;justify-content:center;max-width:1080px;margin:0 auto;padding:0 clamp(20px,5vw,40px);gap:28px}
 .brg-fig{margin:0;border-radius:8px;overflow:hidden;box-shadow:var(--clip);animation:brgin .5s ease both}.brg-fig img{display:block;width:100%;height:clamp(220px,46vw,420px);object-fit:cover}
 @media (min-width:900px){.brg.has-img{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:56px}.brg.has-img .brg-fig{order:2}}
@@ -3822,8 +3836,8 @@ function vResArch(){const R=archR0();if(!R)return go("home"),"";const a=S.answer
     <h1 class="gap-top">${H}</h1>
     ${self!=null?`<div class="gap"><div><span>You think</span><b>${self}<small>%</small></b></div><div class="gap-mid">→</div><div class="real"><span>Reality</span><b>${R.score}<small>%</small></b></div></div>`:`${ring(R.score,"hirable")}`}
     <a class="btn t2btn" href="#why">See why →</a>
-    <p class="rd-note t2-note">${READY_NOTE}</p>
-  </main>`)}
+  </main>
+  <p class="rd-note t2-note">${READY_NOTE}</p>`)}
 const VCOL={y:"#0D0E14",a:"#0D0E14",n:"#0D0E14",x:"#0D0E14"};
 function dotbar(v,n){n=n||34;const on=Math.round(n*v/100),c=["#0D0E14"];return `<div class="dbar">${Array.from({length:n},(_,i)=>`<i style="${i<on?`background:${c[Math.min(c.length-1,Math.floor(i/n*c.length))]}`:""}"${i===on-1?' class="me"':""}></i>`).join("")}</div>`}
 function donut(v,c){const r=15,C=2*Math.PI*r;return `<svg class="dn" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="${r}" fill="none" stroke="rgba(13,14,20,.08)" stroke-width="5"/><circle cx="20" cy="20" r="${r}" fill="none" stroke="${VCOL[c]}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${(C*v/100).toFixed(1)} ${C.toFixed(1)}"${v?"":" opacity=\"0\""} transform="rotate(-90 20 20)"/></svg>`}
@@ -3852,16 +3866,39 @@ function peopleBlock(){const L=peopleSearches();if(!L.length)return"";
   return `<h2 class="sech">People to reach out to</h2><div class="ppl">${L.map(x=>`<a class="ppl-a" href="${x.url}" target="_blank" rel="noopener"><span class="ppl-i">in</span><b>${esc(x.l)}</b><i>↗</i></a>`).join("")}</div>
     <p class="ppl-n">Opens LinkedIn search. Pick 2 people, then send the message from the step above.</p>`}
 /* career result: three LinkedIn people searches near the student, each with a cold message to copy */
+function resCity(C){const cv=[].concat((S.answers.arch||{}).c_city||[],C.a.c_city||[]);return cv.map(v=>(CITIES.find(c=>c[0]===v)||[])[1]).find(x=>x&&!/remote|anywhere/i.test(x))||""}
 function talkBlock(C,f1){const d=C.m1.d,p=S.profile||{},full=(ROLE_TITLES[d.id]||[d.t+" Intern"])[0],role=full.replace(/ (Intern|Summer Analyst|Fellow)$/,""),school=p.school?p.school.split(",")[0].trim():"";
-  const cv=[].concat((S.answers.arch||{}).c_city||[],C.a.c_city||[]),city=cv.map(v=>(CITIES.find(c=>c[0]===v)||[])[1]).find(x=>x&&!/remote|anywhere/i.test(x))||"";
+  const city=resCity(C);
   const yr=p.grad?(+p.grad-YEAR<=0?"recent grad":["senior","junior","sophomore","freshman"][Math.min(3,Math.max(0,+p.grad-YEAR-1))]):"student",me=`${yr}${school?" at "+school:""}`;
   const rec=`Hi [Name], I’m a ${me} interested in ${f1} internships at [Company]. I’d love to know what you look for in candidates and when applications usually open. Thank you for your time!`;
   const L=[{t:`Works in ${f1}${city?" · "+city:""}`,s:"Doing the job now",q:`${role}${city?" "+city:""}`,m:chatMsg(d.t)},
     school?{t:`${school} alum in ${f1}`,s:"Went to your school",q:`${school} ${role}`,m:chatMsg(d.t)}:{t:`Started as ${/^[aeiou]/i.test(full)?"an":"a"} ${full.toLowerCase()}`,s:"Did the internship you want",q:full,m:chatMsg(d.t)},
     {t:`Recruiter for ${f1}${city?" · "+city:""}`,s:"Hires for this field",q:`recruiter ${role}${city?" "+city:""}`,m:rec}];
-  return `<details class="more tlk"><summary>People to talk to<span>On LinkedIn in ${esc(f1)}${city?" near "+esc(city):""}</span></summary><div class="more-in">
+  return `<details class="more tlk"><summary>People to talk to in ${esc(f1)}<span>On LinkedIn${city?" near "+esc(city):""}</span></summary><div class="more-in">
     ${L.map(x=>`<div class="tlk-r"><span class="ppl-i">in</span><div class="tlk-t"><b>${esc(x.t)}</b><small>${esc(x.s)}</small></div><button class="tlk-go" data-act="outreach" data-u="${esc("https://www.linkedin.com/search/results/people/?keywords="+encodeURIComponent(x.q))}" data-m="${esc(x.m)}">Send cold outreach</button></div>`).join("")}
     <p class="tlk-n">Each button copies a short message and opens LinkedIn. Pick someone, fill in [Name] and [Company], and send it.</p></div></details>`}
+/* open roles: internship and entry-level searches for the top field */
+function jobsBlock(C,f1){const d=C.m1.d,full=(ROLE_TITLES[d.id]||[d.t+" Intern"])[0],role=full.replace(/ (Intern|Summer Analyst|Fellow)$/,""),city=resCity(C),E=encodeURIComponent,loc=city?"&location="+E(city):"";
+  const L=[["in","Internships on LinkedIn",full,`https://www.linkedin.com/jobs/search/?keywords=${E(role)}&f_E=1${loc}`],
+    ["in","Entry-level on LinkedIn",role+" · new grad",`https://www.linkedin.com/jobs/search/?keywords=${E(role)}&f_E=2${loc}`],
+    ["🤝","Handshake","Posted for students at your school",`https://app.joinhandshake.com/stu/postings?query=${E(role)}`],
+    ["🔎","Indeed",role+" entry level",`https://www.indeed.com/jobs?q=${E(role+" entry level")}${city?"&l="+E(city):""}`]];
+  return `<details class="more tlk"><summary>Open ${esc(f1)} roles<span>Internships and entry-level${city?" near "+esc(city):""}</span></summary><div class="more-in">
+    ${L.map(([i,t,s2,u])=>`<div class="tlk-r"><span class="ppl-i">${i}</span><div class="tlk-t"><b>${esc(t)}</b><small>${esc(s2)}</small></div><a class="tlk-go" href="${esc(u)}" target="_blank" rel="noopener">See roles ↗</a></div>`).join("")}</div></details>`}
+/* where people in the top field work, from the career research files */
+function indBlock(C,f1){const id=C.m1.d.id;if(!CDB){if(!CDB_ERR&&CE())cdbLoad().then(()=>{if(route()==="r-career")render()},()=>{});return""}
+  const F=CDB.fields[id];if(!F||!F.ind||!F.ind.length)return"";
+  return `<details class="more tlk ind"><summary>Common industries<span>Where ${esc(f1)} people work</span></summary><div class="more-in">
+    <div class="ind-c">${F.ind.map(x=>`<span>${esc(x)}</span>`).join("")}</div>
+    ${F.emp&&F.emp.length?`<p class="ind-h">Companies that hire</p><div class="ind-c ind-e">${F.emp.map(x=>`<span>${esc(x)}</span>`).join("")}</div>`:""}</div></details>`}
+/* the other top fields plus the specific roles surfaced from O*NET */
+function otherBlock(C){const{R}=C,o=R.M.slice(1,4),pk=PATH_FIELD[C.m1.d.id];if(!o.length)return"";
+  return `<details class="more cgd"><summary>Other roles to look into<span>${esc(o.slice(0,2).map(x=>x.d.t).join(", "))}${o.length>2?" and more":""}</span></summary><div class="more-in">
+    ${o.map(x=>`<div class="cg-r"><span>${esc(x.d.t)}</span><b>${x.pct}%</b><i><em style="width:${x.pct}%"></em></i></div>`).join("")}
+    ${rolesBlock(R.M,flatPairs(C.a))}
+    <a class="ppl-a pth-sug" href="#compare"><span class="ppl-i">⚖︎</span><b>Torn between options? Compare them side by side</b><i>→</i></a>
+    ${pk?`<a class="ppl-a pth-sug" href="#path-${pk}"><span class="ppl-i">${PATHS[pk].em}</span><b>Thinking about ${PATHS[pk].t.toLowerCase()} instead? See how to prepare</b><i>→</i></a>`:""}
+    ${R.M.slice(0,3).some(x=>isPoli(x.d.id))?orgsBlock():""}</div></details>`}
 function intlBlock(){const a=S.answers.arch||{},p=S.profile||{},nyu=/\bNYU\b|New York University/i.test(p.school||"");if(!isIntl(a))return"";
   const L=[["Interstride","Find employers that sponsor and international-friendly jobs.","https://www.interstride.com"],["USCIS H-1B Employer Data Hub","See which companies have filed H-1B petitions.","https://www.uscis.gov/tools/reports-and-studies/h-1b-employer-data-hub"],
     [nyu?"NYU Office of Global Services":"Your international student office",`The people to ask about ${authName(a)}.`,""],...(nyu?[["Violet Network","NYU alumni worldwide, open to mentoring students.",""]]:[])];
@@ -4102,17 +4139,15 @@ function vResCareer(){const C=careerCtx();if(!C)return go("home"),"";if(isTrack(
     <section class="crs-hero">
       <div class="crs-txt"><p class="kick crs-kick">Your top match <b>${m1.pct}%</b></p>
         <h1 class="gap-top${f1.length>15?' long':''}">You’re built for<br><span class="nw"><b>${esc(f1)}</b>.</span></h1>
-        <p class="crs-fit">${fit}</p>${bestRole()}</div>
+        <p class="crs-fit">${fit}</p></div>
       <figure class="crs-fig"><img src="${isrc(mk)}" alt="${esc(IMG[mk])}"></figure>
     </section>
+    ${bestRole()}
     ${fitBlock(C.a,careerFit(C),true)}
-    ${careerGlance(R)}
     ${talkBlock(C,f1)}
-    <details class="more"><summary>Specific roles we surfaced<span>Plus other options</span></summary><div class="more-in">
-    ${rolesBlock(R.M,flatPairs(C.a))}
-    <a class="ppl-a pth-sug" href="#compare"><span class="ppl-i">⚖︎</span><b>Torn between options? Compare them side by side</b><i>→</i></a>
-    ${pk?`<a class="ppl-a pth-sug" href="#path-${pk}"><span class="ppl-i">${PATHS[pk].em}</span><b>Thinking about ${PATHS[pk].t.toLowerCase()} instead? See how to prepare</b><i>→</i></a>`:""}
-    ${R.M.slice(0,3).some(x=>isPoli(x.d.id))?orgsBlock():""}</div></details>
+    ${jobsBlock(C,f1)}
+    ${indBlock(C,f1)}
+    ${otherBlock(C)}
     ${(()=>{const d=tgt||m1.d,n=TRADE_HEAD[d.id]||d.t.toLowerCase();return `<section class="crs-next"><h2>See how hirable you are now for ${/^[aeiou]/i.test(n)?"an":"a"} <b>${esc(n)}</b> role</h2><p>10 quick questions. We use your resume to skip what it already answers.</p><button class="btn" data-act="pickgo" data-v="${d.id}">See how hirable I am →</button></section>`})()}
   </main>`,{tabs:"me"})}
 /* the pause between the career quiz and the readiness quiz */

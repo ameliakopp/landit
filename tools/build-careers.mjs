@@ -93,10 +93,17 @@ if (CHECK) process.exit(errors.length ? 1 : 0);
 if (errors.length) { console.log("Not writing outputs: fix errors first."); process.exit(1); }
 
 /* ---------- compact index for the app ---------- */
+// Common industries and employers across a field's specializations, most frequent first (for the results page).
+function topInd(specs) {
+  const tally = (lists, key) => { const m = new Map(); lists.forEach((L, si) => (L || []).forEach((x, i) => { const n = String(typeof x === "string" ? x : (x && x.name) || "").replace(/\s*\(.*?\)\s*/g, " ").trim(); if (!n) return; const k = key(n); const e = m.get(k) || { n, c: 0, o: si * 10 + i }; e.c++; m.set(k, e); })); return [...m.values()].sort((a, b) => b.c - a.c || a.o - b.o).map(e => e.n); };
+  const ind = tally(specs.map(p => p.industries), n => n.toLowerCase().split(/[\s,&]+/)[0]).slice(0, 6);
+  const emp = tally(specs.map(p => p.employers), n => n.toLowerCase()).slice(0, 8);
+  return ind.length ? { ind, emp } : {};
+}
 const fields = {}, profiles = [], questions = [], clusters = [];
 for (const d of docs) {
   const j = d.j;
-  if (j.field_id !== "_cross") fields[j.field_id] = { title: j.field_title, family: j.family, isNew: !!j.is_new_family, n: (j.specializations || []).length, ...(j.is_new_family ? { adj: j.adjacent_fields || [] } : {}) };
+  if (j.field_id !== "_cross") fields[j.field_id] = { title: j.field_title, family: j.family, isNew: !!j.is_new_family, n: (j.specializations || []).length, ...(j.is_new_family ? { adj: j.adjacent_fields || [] } : {}), ...topInd(j.specializations || []) };
   for (const p of j.specializations || []) {
     const pay = p.pay || {}, txt = JSON.stringify([p.work && p.work.environment, p.experience]).toLowerCase();
     profiles.push({
