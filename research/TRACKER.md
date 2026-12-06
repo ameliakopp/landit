@@ -17,14 +17,14 @@ Status ladder: discovered → researched (file exists) → structured (passes sc
 | consult | Consulting | validated, integrated | 8 | 7 / 1 / 0 | 33 | 0.58 | 6 |
 | finance | Investment banking & finance | validated, integrated | 8 | 6 / 2 / 0 | 32 | 0.57 | 6 |
 | swe | Software engineering | validated, integrated | 7 | 7 / 0 / 0 | 28 | 0.63 | 6 |
-| events | Event & experiential marketing | discovered | – | – | – | – | – |
-| comms | Communications & PR | discovered | – | – | – | – | – |
-| journal | Editorial & journalism | discovered | – | – | – | – | – |
-| people | People & HR | discovered | – | – | – | – | – |
-| ops | Operations | discovered | – | – | – | – | – |
-| sales | Sales & business development | discovered | – | – | – | – | – |
-| program | Program & community work | discovered | – | – | – | – | – |
-| sustain | Sustainability | discovered | – | – | – | – | – |
+| events | Event & experiential marketing | validated, integrated | 7 | 3 / 4 / 0 | 26 | 0.59 | 6 |
+| comms | Communications & PR | validated, integrated | 7 | 4 / 3 / 0 | 41 | 0.59 | 6 |
+| journal | Editorial & journalism | validated, integrated | 7 | 7 / 0 / 0 | 38 | 0.60 | 6 |
+| people | People & HR | validated, integrated | 7 | 7 / 0 / 0 | 27 | 0.68 | 5 |
+| ops | Operations | validated, integrated | 7 | 5 / 2 / 0 | 36 | 0.59 | 7 |
+| sales | Sales & business development | validated, integrated | 8 | 6 / 2 / 0 | 38 | 0.61 | 7 |
+| program | Program & community work | validated, integrated | 7 | 7 / 0 / 0 | 28 | 0.66 | 6 |
+| sustain | Sustainability | validated, integrated | 6 | 4 / 2 / 0 | 31 | 0.55 | 6 |
 | research | Research & strategy | discovered | – | – | – | – | – |
 | strategy | Business strategy | discovered | – | – | – | – | – |
 | vc | Venture capital & startups | discovered | – | – | – | – | – |
@@ -33,7 +33,7 @@ Status ladder: discovered → researched (file exists) → structured (passes sc
 | recruit | Recruiting & talent | discovered | – | – | – | – | – |
 | creator | Creator & influencer marketing | discovered | – | – | – | – | – |
 
-Totals: 24 app fields; 9 research files; 66 specialization profiles; 53 questions; 26 clusters.
+Totals: 24 app fields; 17 research files; 122 specialization profiles; 102 questions; 45 clusters.
 
 ## Warnings
 
