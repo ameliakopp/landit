@@ -38,16 +38,24 @@ Status ladder: discovered → researched (file exists) → structured (passes sc
 | id | title | status | specializations | pay sourced / estimated / insufficient | sources | avg confidence | questions |
 |---|---|---|---|---|---|---|---|
 | accounting | Accounting & audit | validated, integrated | 7 | 6 / 1 / 0 | 19 | 0.64 | 6 |
+| advocacy | Advocacy & organizing | validated, integrated | 6 | 4 / 2 / 0 | 43 | 0.64 | 6 |
 | ai | AI & machine learning | validated, integrated | 6 | 5 / 1 / 0 | 34 | 0.53 | 6 |
+| auto | Auto mechanic | validated, integrated | 6 | 4 / 2 / 0 | 24 | 0.63 | 6 |
 | campaign | Political campaigns | validated, integrated | 7 | 5 / 2 / 0 | 38 | 0.60 | 6 |
 | edu | Education & learning design | validated, integrated | 8 | 8 / 0 / 0 | 24 | 0.64 | 6 |
+| elec | Electrician | validated, integrated | 6 | 2 / 4 / 0 | 33 | 0.64 | 6 |
 | hardware | Hardware & mechanical engineering | validated, integrated | 7 | 7 / 0 / 0 | 29 | 0.61 | 6 |
 | health | Healthcare & public health | validated, integrated | 6 | 4 / 2 / 0 | 42 | 0.62 | 5 |
+| hvac | HVAC technician | validated, integrated | 6 | 5 / 1 / 0 | 27 | 0.62 | 6 |
+| intl | International affairs | validated, integrated | 6 | 3 / 3 / 0 | 33 | 0.55 | 6 |
 | legal | Law & legal | validated, integrated | 7 | 7 / 0 / 0 | 22 | 0.69 | 6 |
 | legis | Legislative & government offices | validated, integrated | 7 | 5 / 2 / 0 | 22 | 0.63 | 6 |
+| plumb | Plumber | validated, integrated | 6 | 4 / 2 / 0 | 36 | 0.62 | 6 |
+| polcomms | Political communications | validated, integrated | 7 | 7 / 0 / 0 | 32 | 0.61 | 6 |
+| polling | Polling & political data | validated, integrated | 5 | 4 / 1 / 0 | 38 | 0.63 | 6 |
 | supply | Supply chain & logistics | validated, integrated | 7 | 5 / 2 / 0 | 44 | 0.62 | 6 |
 
-Totals: 24 app fields; 33 research files; 231 specialization profiles; 196 questions; 87 clusters.
+Totals: 24 app fields; 41 research files; 279 specialization profiles; 244 questions; 106 clusters.
 
 ## Warnings
 
