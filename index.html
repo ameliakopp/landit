@@ -1737,8 +1737,25 @@ main.truth2.t2-split>.t2btn{margin-top:44px!important}
 .ns-tag{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;background:rgba(13,14,20,.05);font-weight:600;font-size:15px;max-width:280px;text-align:center;line-height:1.3}
 .ns-tag i{font-style:normal;color:#7C5CFF}.ns-tag b{font-weight:600;color:var(--mute);white-space:nowrap}
 main.ns .ns-hi .ns-you{font-size:clamp(18px,2vw,22px)!important;font-weight:600!important;color:var(--ink)!important;margin-top:14px!important}
-main.ns .ns-plan{margin-top:56px!important}
-main.ns .ns-areas{margin-top:72px!important;width:100%}
+main.ns .ns-plan{margin-top:40px!important}
+main.ns .ns-areas{margin-top:44px!important;width:100%}
+main.ns .rsum h2.sech{margin:0 0 20px!important}
+.hb{width:100%;margin:8px 0 0}
+.hb-top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+main.ns .hb-h{margin:0!important;font:600 clamp(40px,5vw,60px)/1 "Inter",system-ui,sans-serif!important;letter-spacing:-.03em!important;text-align:left!important;text-transform:none!important}
+main.ns .hb .ns-you{margin:10px 0 0!important}
+.hb-r{display:flex;align-items:baseline;gap:8px}
+.hb-n{font:800 clamp(40px,5vw,56px)/1 "Inter",system-ui,sans-serif;letter-spacing:-.04em}.hb-n small{font-size:.45em;color:var(--mute);margin-left:2px}
+.hb-r span{font-weight:600;color:var(--mute);font-size:17px}
+.hb-bar{height:14px;border-radius:999px;background:rgba(13,14,20,.08);margin:20px 0 0;overflow:hidden}
+.hb-bar i{display:block;height:100%;border-radius:999px;background:var(--blue)}
+.hb .ns-tag{margin-top:16px}
+.rs-rings{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:8px}
+.rs-r{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.rs-r svg{width:min(100%,128px);height:auto}
+.rs-r text{font:800 24px "Inter",system-ui,sans-serif;fill:var(--ink);letter-spacing:-.02em}
+.rs-r span{font-weight:600;font-size:15px;line-height:1.3}
+@media (max-width:600px){.rs-rings{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}.hb-bar{height:12px}}
 main.ns .rsum .btn.rs-retake{display:inline-flex!important;width:auto!important;max-width:max-content;align-self:flex-start;margin:28px 0 0!important;padding:15px 28px!important}
 @media (max-width:600px){main.ns .rsum .btn.rs-retake{width:100%!important;max-width:none;justify-content:center}}
 .ind-c{display:flex;flex-wrap:wrap;gap:10px;padding:4px 0 6px}
@@ -3947,7 +3964,10 @@ const STK_BG={cla:"#E3E7FD",art:"#E3E7FD",str:"#E3E7FD",net:"#DDE2FD"};
 function areaActs(k,R){return areaPairs(k,S.answers.arch||{},S.profile||{}).pairs.map(x=>x.fix)}
 function board(name,all,areas,demo,plan,bud){const now=demo?new Date("2026-11-24T12:00:00"):new Date(),day=now.toLocaleDateString("en-US",{weekday:"long"}),date=now.toLocaleDateString("en-US",{day:"numeric",month:"long"});
   if(!demo)return `${S.path&&PATHS[S.path]?`<a class="ppl-a pth-sug pth-dash" href="#path-${S.path}"><span class="ppl-i">${PATHS[S.path].em}</span><b>Your ${PATHS[S.path].t.toLowerCase()} plan</b><i>→</i></a>`:""}
-    <div class="ns-hero"><div class="ns-ringbox ns-ya"><div class="ns-hi"><h1 class="ns-youare">Hi ${esc(((S.profile||{}).first||(S.profile||{}).name||"there").split(" ")[0])}</h1><p class="ns-you">${YOU_ARE[readyBand(all)]}</p></div><div class="ns-sc">${ring(all,"hirable")}${roleTag()}</div></div></div>
+    <section class="hb"><div class="hb-top"><div class="hb-l"><h1 class="hb-h">Hi ${esc(((S.profile||{}).first||(S.profile||{}).name||"there").split(" ")[0])}</h1><p class="ns-you">${YOU_ARE[readyBand(all)]}</p></div>
+      <div class="hb-r"><b class="hb-n">${all}<small>%</small></b><span>hirable</span></div></div>
+      <div class="hb-bar" role="progressbar" aria-valuenow="${all}" aria-valuemin="0" aria-valuemax="100" aria-label="Hirable score"><i style="width:${all}%"></i></div>
+      ${roleTag()}</section>
     <div class="ns-mid ns-plan">${plan?planBlock(plan):""}</div>
     <div class="ns-right ns-areas">${resultSummary(all,areas)}</div>`;
   return `<div class="ns-left"><p class="ns-d"><b>${day}</b><span>${date}</span></p>
@@ -3976,7 +3996,7 @@ function resultSummary(all,areas){const a=S.answers.arch||{},p=S.profile||{},J=j
       <div class="rs-b"><h3>Skills to develop</h3>${dev.length?`<div class="rs-chips rs-dev">${dev.map(r=>`<span>${esc(r.label)}</span>`).join("")}</div>`:`<p class="rs-e">You can show all of their top skills.</p>`}</div>
       <div class="rs-b rs-w"><h3>Missing qualifications</h3>${miss.length?li(miss):`<p class="rs-e">None that you told us about.</p>`}</div></div>`}
   return `<section class="rsum"><h2 class="sech ns-gl">Most recent results${J?` for ${esc(jobRole(a))} at ${esc(coName(a))}`:""}</h2>
-    <div class="rs-areas">${areas.map(x=>`<div class="rs-a"><span>${esc(x.n)}</span><b>${x.pr}%</b><i><em style="width:${x.pr}%"></em></i></div>`).join("")}</div>
+    <div class="rs-rings">${areas.map(x=>{const R=52,C=2*Math.PI*R;return `<div class="rs-r"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="${R}" fill="none" stroke="rgba(13,14,20,.08)" stroke-width="10"/><circle cx="60" cy="60" r="${R}" fill="none" stroke="var(--blue)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${(C*x.pr/100).toFixed(1)} ${C.toFixed(1)}"${x.pr?"":' opacity="0"'} transform="rotate(-90 60 60)"/><text x="60" y="60" text-anchor="middle" dominant-baseline="central">${x.pr}%</text></svg><span>${esc(x.n)}</span></div>`}).join("")}</div>
     <button class="btn rs-retake" data-act="begin" data-k="arch">Retake the diagnostic →</button>
     ${job}
 </section>`}
