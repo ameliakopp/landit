@@ -374,6 +374,15 @@ body{line-height:1.55}
 .door em{font-style:normal;font-size:15px;color:var(--mute);line-height:1.4}
 .door i{font-style:normal;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--glass2);flex:none;font-size:17px}
 .door.main{background:var(--ink);color:#FFFFFF;border-color:transparent}
+a.door{text-decoration:none}
+.stq{max-width:760px;width:100%;margin:0 auto;padding-bottom:60px}
+.stq-back{align-self:flex-start;padding-left:0}
+.stq-h{text-align:left;margin:10px 0 26px;max-width:none}
+.stq-g{display:grid;grid-template-columns:1fr 1fr;gap:16px;width:100%}
+.stq-c{display:flex;flex-direction:column;gap:12px;padding:0;border:0;background:none;text-align:left;cursor:pointer;font:inherit;color:var(--ink)}
+.stq-c img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;border-radius:6px;border:1.5px solid var(--line);transition:transform .15s}
+.stq-c:hover img,.stq-c:focus-visible img{transform:translateY(-3px)}
+.stq-c b{font-weight:700;font-size:clamp(16px,4.4vw,20px);letter-spacing:-.02em}
 .door.main em{color:rgba(255,255,255,.62)}
 .door.main i{background:#FFFFFF;color:var(--ink)}
 .nw{white-space:nowrap}.hook{text-wrap:balance}
@@ -3396,11 +3405,18 @@ function vHome(){const ra=S.results.arch,rc=S.results.career;
       <h1 class="t1 hook">How <b>hirable</b><br>are you?</h1>
       </div></section>
     <div class="doors">
-      <button class="door main" data-act="begin" data-k="arch"><span><b>I’m applying for a specific role</b></span><i>→</i></button>
-      <button class="door" data-act="begin" data-k="career"><span><b>I don’t know what role to apply for</b></span><i>→</i></button>
+      <a class="door main" href="#start"><span><b>Start</b></span><i>→</i></a>
     </div>
         <p class="tiny foot-note">A free tool for students</p>
   </main>`)}
+/* first question: which path */
+function vStart(){return shell(`<main class="screen anim-in stq">
+    <a class="txt stq-back" href="#home">← Back</a>
+    <h1 class="t1 stq-h">Do you know what role you’re applying for?</h1>
+    <div class="stq-g">
+      <button class="stq-c" data-act="begin" data-k="arch"><img src="img/q/have-plan.jpg" alt="A man in a suit at his desk, fingers steepled, totally in control"><b>I have a plan</b></button>
+      <button class="stq-c" data-act="begin" data-k="career"><img src="img/q/figure-out.jpg" alt="A man in a suit holding his head in his hands"><b>I need to figure it out</b></button>
+    </div></main>`)}
 function vAbout(){return `<div class="aboutpg"><div class="ab-glow" aria-hidden="true"></div>
   <header class="top">${WORD.replace('href="#about"','href="#home"')}<span></span></header>
   <main class="ab-main anim-in">
@@ -4150,7 +4166,7 @@ function render0(){const r=route();let html;
   else if(r==="join")html=vJoin();else if(r==="setup")html=vSetup();
   else if(r==="q-arch"||r==="q-career")html=vQuiz(r.slice(2));
   else if(r==="dev-careers")html=vDevCareers();else if(r==="spec")html=vSpec();else if(r==="spec-r")html=vSpecR();else if(r.startsWith("spec-r-"))html=vSpecR(r.slice(7));else if(r.startsWith("spec-"))html=vSpec(r.slice(5));else if(r.startsWith("sp-"))html=vSpecP(r.slice(3));else if(r==="r-arch")html=vResArch();else if(r==="r-career")html=vResCareer();else if(r==="r-career2")html=vResCareer2();else if(r==="r-career3")html=vResCareer3();
-  else if(r==="next")html=vNext();else if(r==="paths")html=vPaths();else if(r==="compare")html=vCompare();else if(r.startsWith("path-"))html=vPath(r.slice(5));else if(r==="me")html=vMe();else if(r==="why")html=vWhy();else if(r==="steps")html=vSteps();else if(r==="about")html=vAbout();else if(r==="breakdown")html=vBreak();else if(r.startsWith("area-"))html=vArea(r.slice(5));else html=vHome();
+  else if(r==="next")html=vNext();else if(r==="paths")html=vPaths();else if(r==="compare")html=vCompare();else if(r.startsWith("path-"))html=vPath(r.slice(5));else if(r==="me")html=vMe();else if(r==="why")html=vWhy();else if(r==="steps")html=vSteps();else if(r==="about")html=vAbout();else if(r==="breakdown")html=vBreak();else if(r.startsWith("area-"))html=vArea(r.slice(5));else if(r==="start")html=vStart();else html=vHome();
   const vk=UI.loading?"load":r+(r.startsWith("q-")&&S.draft[r.slice(2)]?":"+S.draft[r.slice(2)].i:"");document.body.classList.toggle("still",UI.lastView===vk);UI.lastView=vk;
   const same=UI.lastView===vk&&document.body.classList.contains("still"),y0=window.scrollY;
   const ae=document.activeElement,keep=ae&&ae.id&&/^(pf-|qz-text|au-|help-|paste)/.test(ae.id)?[ae.id,ae.selectionStart]:null;
