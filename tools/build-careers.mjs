@@ -7,6 +7,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
+import { createRequire } from "node:module";
 import { validateField } from "./validate-field.mjs";
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
@@ -117,6 +118,29 @@ const index = {
   skills: Object.fromEntries([...skillIds.values()].filter(s => usedSkills.has(s.id)).map(s => [s.id, s.name])),
   mots: Object.fromEntries(motT.map(m => [m.id, m.name])),
 };
+/* ---------- matching data for reading job postings (data/careers-match.json) ---------- */
+// Per profile: normalized title cores and its most distinctive terms (TF-IDF over the research text:
+// titles, responsibilities, day-to-day, projects, tools, KPIs). Used by job-engine.js classify().
+{
+  const JE = createRequire(import.meta.url)("../job-engine.js");
+  const docsT = [];
+  for (const d of docs) for (const p of d.j.specializations || []) {
+    const w = p.work || {}, T = p.titles || {};
+    const text = [p.name, ...(T.entry || []), ...(T.common || []), ...(T.alternative || []), w.description, ...(w.responsibilities || []), ...(w.day_to_day || []), ...(w.projects || []), ...(w.tools || []), ...(w.kpis || []), ...(p.skills || []).map(s => s.usage || "")].join(" \n ");
+    const tf = {}; JE.grams(text).forEach(g => tf[g] = (tf[g] || 0) + 1);
+    docsT.push({ p, f: d.j.field_id, tf, titles: [...new Set([p.name, ...(T.entry || []), ...(T.common || []), ...(T.alternative || [])].map(JE.titleCore).filter(Boolean))] });
+  }
+  // Title cores shared by 3+ profiles (e.g. plain "marketing") don't tell specializations apart: drop them.
+  const tcount = {}; docsT.forEach(x => x.titles.forEach(t => tcount[t] = (tcount[t] || 0) + 1));
+  docsT.forEach(x => { x.titles = x.titles.filter(t => tcount[t] < 3); });
+  const df = {}; docsT.forEach(x => Object.keys(x.tf).forEach(t => df[t] = (df[t] || 0) + 1));
+  const N = docsT.length;
+  const profilesM = docsT.map(x => {
+    const terms = Object.entries(x.tf).map(([t, n]) => [t, (1 + Math.log(n)) * Math.log(1 + N / df[t]) * (t.includes(" ") ? 1.3 : 1)]).sort((a, b) => b[1] - a[1]).slice(0, 60);
+    return { id: x.p.id, f: x.f, name: x.p.name, titles: x.titles, terms: Object.fromEntries(terms.map(([t, w]) => [t, Math.round(w * 100) / 100])) };
+  });
+  fs.writeFileSync(P("data/careers-match.json"), JSON.stringify({ schema: 1, profiles: profilesM }));
+}
 const body = JSON.stringify(index);
 index.v = crypto.createHash("sha1").update(body).digest("hex").slice(0, 10);
 fs.writeFileSync(P("data/careers-index.json"), JSON.stringify(index));
