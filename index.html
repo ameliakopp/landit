@@ -398,6 +398,7 @@ a.door{text-decoration:none}
 .jres-in{max-width:520px;width:100%;text-align:left}.jres-in .t1{margin:18px 0 8px}.jres-in .stack{margin-top:26px}
 .qp-n b{font-weight:700;color:var(--ink)}
 button.door{font:inherit;cursor:pointer}
+.pf-note{margin:-4px 0 10px;font-size:13.5px;color:var(--blue);font-weight:600}
 .door-sub{display:block;font-size:13.5px;font-weight:500;opacity:.75;margin-top:2px}
 /* careers explorer */
 .ex{max-width:1080px;margin:0 auto}.ex-h{margin:clamp(20px,5vw,40px) 0 8px!important;text-align:left!important}.ex-sub{color:var(--mute);margin:0 0 20px;font-size:16px}
@@ -3432,7 +3433,7 @@ const QUIZ={
       {id:"c_cos3",kind:"text",short:true,when:a=>a.c_mode==="type",l:"Which specific companies are you interested in?",ph:"e.g. Glossier, Spotify, Nike"},
       {id:"c_open",kind:"one",when:a=>!jobOf(a),l:"When do applications usually open for this?",opts:o(["early","July–October"],["mid","August–December"],["late","November–March"],["idk","No idea"])}]},
     {id:"q_where",sec:"Your fit",kind:"combo",q:a=>jobOf(a)?"Location and work authorization.":"Where, when and pay.",parts:[
-      {id:"c_visa",kind:"one",l:"Will you need a visa to work in the US?",opts:o(["no","No, I’m a US citizen or resident"],["f1","Yes, I’m on an F-1"],["j1","Yes, I’m on a J-1"],["other","Yes, another visa"])},
+      {id:"c_visa",kind:"one",when:a=>!(a._pf&&a._pf.c_visa===2),l:"Will you need a visa to work in the US?",opts:o(["no","No, I’m a US citizen or resident"],["f1","Yes, I’m on an F-1"],["j1","Yes, I’m on a J-1"],["other","Yes, another visa"])},
       {id:"c_locok",kind:"one",when:a=>!!jobOf(a)&&!!jobOf(a).location,l:a=>`This role is based in ${jobOf(a).location}. Does that work for you?`,opts:o(["yes","Yes"],["remote","Only if I could work remotely"],["no","No"])},
       {id:"c_city",kind:"many",when:a=>!jobOf(a),l:"Where do you want to work? Pick all that apply.",opts:CITIES.map(([v,l])=>({v,l}))},
       {id:"c_when",kind:"one",when:a=>!jobOf(a),l:"When do you want to start?",opts:()=>[...TARGETS().map(t=>({v:t.v,l:t.l})),{v:"unsure",l:"Not sure"}]},
@@ -3553,6 +3554,16 @@ const REC={art:["c_resfile","c_lishot","c_covfile","c_exp","c_liup","c_liconn","
   str:["c_recent","c_why","c_whyco","c_news","c_open","c_auth","c_sponsorq","c_sponsor","c_apps","c_reply","c_month","c_route","c_more","c_cofind","c_dl","c_re"],
   net:["c_insider","c_rolechat","c_ref2","c_people","c_chat","c_ref"]};
 const recOk=(a,id)=>!a._recal||REC[a._recal].includes(id);
+/* answers the resume already gives: filled in once (marked in a._pf so the screen says so), never over the student's own answer.
+   Work authorization stated plainly on the resume skips that question outright. */
+const WORK_OK_RX=/\b(u\.?\s?s\.?\s+citizen(ship)?|us citizen|permanent resident|green card holder|authorized to work in the (u\.?\s?s\.?|united states)( without sponsorship)?)\b/i;
+function resumeText(){const p=S.profile||{};return [p.resumeText||"",...(p.experience||[]).map(x=>[x.title,x.company,...(x.bullets||[])].join(" "))].join(" ")}
+function resumePrefill(k,a){const p=S.profile||{};if(!(p.resumeText||(p.experience||[]).length))return;const pf=a._pf||(a._pf={}),put=(id,v)=>{if(a[id]==null&&v!=null&&!(Array.isArray(v)&&!v.length)){a[id]=v;pf[id]=1}};
+  if(k==="arch"){if(a.c_visa==null&&WORK_OK_RX.test(resumeText())){a.c_visa="no";pf.c_visa=2}
+    try{if(a.c_have==null&&jobOf(a))put("c_have",fitReqs(a).filter(r=>r.resume).map(r=>r.id))}catch(e){}}
+  if(k==="career"&&a.q_tried==null){const T=exNorm((p.experience||[]).map(x=>x.title+" "+(x.bullets||[]).join(" ")).join(" "));
+    try{const hits=topSoFar(a,5).filter(d=>{const w=exNorm(d.t).split(" ").filter(x=>x.length>4);return w.length&&w.some(x=>new RegExp("\\b"+x).test(T))}).map(d=>d.id);put("q_tried",hits)}catch(e){}}
+  if(!Object.keys(pf).length)delete a._pf}
 function partsOf(q,a){return (q.parts||[]).filter(x=>(!x.when||x.when(a))&&recOk(a,x.id)).map(x=>x.make?Object.assign({},x,x.make(a)):x)}
 function shownParts(q,a){const ps=partsOf(q,a),out=[];for(const x of ps){out.push(x);if(!x.optional&&!hasAns(x,a[x.id]))break}return out}
 function comboOk(q,a){return partsOf(q,a).every(x=>x.optional||hasAns(x,a[x.id]))}
@@ -4132,13 +4143,13 @@ const TRACK_IMG={med:"scrubs",law:"suits",fellow:"un",grad:"designteam"};
 function resultFig(main,extra,why){return `<section class="resfig"><figure class="rf-main"><img src="${isrc(main)}" alt="${esc(IMG[main])}"></figure>
   <div class="rf-txt"><p class="kick">Why this picture</p><p class="rf-why">${esc(IMG_WHY[main]||"")}</p>${why?`<p class="rf-you">${why}</p>`:""}</div></section>`}
 function scoreMeme(v){return v>=90?["partyhat","Almost there. One last push."]:v<25?["slump","Your job search right now. We’re about to fix that."]:v<50?["panic","Close, but not there yet. Here’s why."]:v<65?["clap","So close. Just a few things to fix."]:["stanley","Future you. Let’s make it real."]}
-function vQuiz(k){const Q=QUIZ[k];let d=S.draft[k];if(!d){startQuiz(k);d=S.draft[k]}if(d.i>=Q.qs.length)d.i=0;if(Q.qs[d.i].id==="q_li"&&d.a.c_lilink==null&&(S.profile||{}).linkedinUrl)d.a.c_lilink=S.profile.linkedinUrl;
+function vQuiz(k){const Q=QUIZ[k];let d=S.draft[k];if(!d){startQuiz(k);d=S.draft[k]}if(d.i>=Q.qs.length)d.i=0;resumePrefill(k,d.a);if(Q.qs[d.i].id==="q_li"&&d.a.c_lilink==null&&(S.profile||{}).linkedinUrl)d.a.c_lilink=S.profile.linkedinUrl;
   if(Q.qs[d.i].kind==="checkpoint")return vCheckpoint(k,Q.qs[d.i],d.a);
   const q=Q.qs[d.i],a=d.a,vis=qVisible(k,a),idx=vis.indexOf(q),N=vis.length,ok=qOk(q,a),last=idx===N-1,V=x=>typeof x==="function"?x(a):x;
   const hint=q.kind==="combo"?(partsOf(q,a).length>1?`${partsOf(q,a).length} quick ones`:"Be honest"):q.kind==="many"?(q.max?`Pick up to ${q.max}`:"Pick all that apply"):q.kind==="one"?"Pick one":q.kind==="rate"?"Gut reaction":q.kind==="pairs"?"This or that":q.optional?"Optional":"In your own words";
   const left=Math.max(1,Math.round((N-idx)*(k==="arch"?.4:.22)));
   const sp=q.kind==="combo"?shownParts(q,a):[],prevN=(UI.partsShown||(UI.partsShown={}))[q.id]||1;if(q.kind==="combo")UI.partsShown[q.id]=sp.length;
-  const body=q.kind==="combo"?sp.map((x,pi)=>`<div class="part${pi>=prevN?" pop":""}">${x.l?`<p class="plabel">${esc(V(x.l))}${x.kind==="many"&&x.max?` <span>${(a[x.id]||[]).length}/${x.max}</span>`:""}</p>`:""}${ctl(x,a[x.id],a,x.id)}</div>`).join(""):ctl(q,a[q.id],a,null);
+  const body=q.kind==="combo"?sp.map((x,pi)=>`<div class="part${pi>=prevN?" pop":""}">${x.l?`<p class="plabel">${esc(V(x.l))}${x.kind==="many"&&x.max?` <span>${(a[x.id]||[]).length}/${x.max}</span>`:""}</p>`:""}${a._pf&&a._pf[x.id]?`<p class="pf-note">✦ Filled in from your resume. Change anything that’s off.</p>`:""}${ctl(x,a[x.id],a,x.id)}</div>`).join(""):ctl(q,a[q.id],a,null);
   const cnt=q.kind==="many"&&q.max?`<span class="cnt">${(a[q.id]||[]).length} of ${q.max}</span>`:"";
   const fig=qFig(k,q,idx),qt=String(V(q.q)||""),lng=qt.length>70?" long":"";
   return shell(`${qBar(k)}<main class="screen qz-body anim-in qz-${k}${fig?"":" nofig"}${lng}" data-q="${q.id}"><div class="qz-l">${qSection(k,q,vis,idx)}
