@@ -1723,6 +1723,9 @@ a{color:inherit}
 .crs .gap-top .nw{white-space:nowrap}
 .crs .crs-kick{font-size:clamp(20px,2.4vw,26px)!important;font-weight:600!important;letter-spacing:-.01em!important;text-transform:none!important;margin:0 0 30px!important;display:flex;align-items:baseline;gap:10px}
 .cgd{margin-bottom:16px}
+main.truth2.t2-split>h1.gap-top{font-size:30px!important;line-height:1.1!important;margin-bottom:12px!important}
+@media (min-width:900px){main.dsk-score.t2-split>h1.gap-top{font-size:44px!important;margin-bottom:32px!important}main.t2-split>.t2-note{grid-column:1}}
+.rd-note.t2-note{margin-top:clamp(56px,9vh,96px)!important;font-size:12.5px;opacity:.85}
 .brg{min-height:78vh;display:flex;flex-direction:column;justify-content:center;max-width:1080px;margin:0 auto;padding:0 clamp(20px,5vw,40px);gap:28px}
 .brg-fig{margin:0;border-radius:8px;overflow:hidden;box-shadow:var(--clip);animation:brgin .5s ease both}.brg-fig img{display:block;width:100%;height:clamp(220px,46vw,420px);object-fit:cover}
 @media (min-width:900px){.brg.has-img{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:56px}.brg.has-img .brg-fig{order:2}}
@@ -3818,8 +3821,8 @@ function vResArch(){const R=archR0();if(!R)return go("home"),"";const a=S.answer
     <figure class="memefig big t2-fig"><img src="${isrc(SM[0])}" alt="${esc(IMG[SM[0]])}"></figure>
     <h1 class="gap-top">${H}</h1>
     ${self!=null?`<div class="gap"><div><span>You think</span><b>${self}<small>%</small></b></div><div class="gap-mid">→</div><div class="real"><span>Reality</span><b>${R.score}<small>%</small></b></div></div>`:`${ring(R.score,"hirable")}`}
-    <p class="rd-note">${READY_NOTE}</p>
     <a class="btn t2btn" href="#why">See why →</a>
+    <p class="rd-note t2-note">${READY_NOTE}</p>
   </main>`)}
 const VCOL={y:"#0D0E14",a:"#0D0E14",n:"#0D0E14",x:"#0D0E14"};
 function dotbar(v,n){n=n||34;const on=Math.round(n*v/100),c=["#0D0E14"];return `<div class="dbar">${Array.from({length:n},(_,i)=>`<i style="${i<on?`background:${c[Math.min(c.length-1,Math.floor(i/n*c.length))]}`:""}"${i===on-1?' class="me"':""}></i>`).join("")}</div>`}
