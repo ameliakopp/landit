@@ -204,7 +204,8 @@
       });
       match.profiles.forEach((p, i) => {
         researched.add(p.f);
-        const ts = Math.max(0, ...p.titles.map(c => c && tCore ? (c === tCore ? 1 : (c.includes(" ") && tCore.includes(c)) || (tCore.includes(" ") && c.includes(tCore)) ? 0.8 : jacc(c, tCore)) : 0));
+        // title match, weighted down when many profiles share that title (tw from the build)
+        const ts = Math.max(0, ...p.titles.map((c, j) => (c && tCore ? (c === tCore ? 1 : (c.includes(" ") && tCore.includes(c)) || (tCore.includes(" ") && c.includes(tCore)) ? 0.8 : jacc(c, tCore)) : 0) * (p.tw ? p.tw[j] : 1)));
         const text = maxSim ? sims[i] / maxSim : 0;
         const why = Object.keys(p.terms).filter(t => tf[t] && t.includes(" ")).slice(0, 4);
         cands.push({ id: p.id, field: p.f, name: p.name, score: 2.5 * ts + 2 * text, title: ts, text, why });

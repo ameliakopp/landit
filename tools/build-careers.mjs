@@ -130,14 +130,19 @@ const index = {
     const tf = {}; JE.grams(text).forEach(g => tf[g] = (tf[g] || 0) + 1);
     docsT.push({ p, f: d.j.field_id, tf, titles: [...new Set([p.name, ...(T.entry || []), ...(T.common || []), ...(T.alternative || [])].map(JE.titleCore).filter(Boolean))] });
   }
-  // Title cores shared by 3+ profiles (e.g. plain "marketing") don't tell specializations apart: drop them.
+  // Shared title cores tell specializations apart less. One-word cores shared by 3+ profiles (plain "marketing")
+  // and any core shared by 7+ are dropped; the rest keep a weight that falls as more profiles share them
+  // ("brand marketing" still says brand, even if three brand profiles use it).
   const tcount = {}; docsT.forEach(x => x.titles.forEach(t => tcount[t] = (tcount[t] || 0) + 1));
-  docsT.forEach(x => { x.titles = x.titles.filter(t => tcount[t] < 3); });
+  docsT.forEach(x => {
+    x.titles = x.titles.filter(t => !(tcount[t] >= 3 && !t.includes(" ")) && tcount[t] < 7);
+    x.tw = x.titles.map(t => Math.round(100 / (1 + 0.25 * (tcount[t] - 1))) / 100);
+  });
   const df = {}; docsT.forEach(x => Object.keys(x.tf).forEach(t => df[t] = (df[t] || 0) + 1));
   const N = docsT.length;
   const profilesM = docsT.map(x => {
     const terms = Object.entries(x.tf).map(([t, n]) => [t, (1 + Math.log(n)) * Math.log(1 + N / df[t]) * (t.includes(" ") ? 1.3 : 1)]).sort((a, b) => b[1] - a[1]).slice(0, 60);
-    return { id: x.p.id, f: x.f, name: x.p.name, titles: x.titles, terms: Object.fromEntries(terms.map(([t, w]) => [t, Math.round(w * 100) / 100])) };
+    return { id: x.p.id, f: x.f, name: x.p.name, titles: x.titles, tw: x.tw, terms: Object.fromEntries(terms.map(([t, w]) => [t, Math.round(w * 100) / 100])) };
   });
   fs.writeFileSync(P("data/careers-match.json"), JSON.stringify({ schema: 1, profiles: profilesM }));
 }
