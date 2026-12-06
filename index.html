@@ -1638,6 +1638,12 @@ a{color:inherit}
 .cg{max-width:none!important;margin:0 0 18px!important}
 .cg-r{display:grid;grid-template-columns:1fr auto;gap:6px 12px;padding:12px 0;border-bottom:1.5px solid var(--line)}
 .cg-r:last-child{border-bottom:0}
+.tlk-sub{margin:0 0 10px;color:var(--mute);font-size:15px}
+.tlk-r{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1.5px solid var(--line)}
+.tlk-t{flex:1;min-width:0}.tlk-t b{display:block;font-weight:700;font-size:16px}.tlk-t small{display:block;color:var(--mute);font-size:13.5px;margin-top:2px}
+.tlk-go{flex:none;font:inherit;font-weight:600;font-size:14px;padding:10px 14px;border-radius:999px;border:0;background:#0D0E14;color:#fff;cursor:pointer}
+.tlk-n{margin:14px 0 0;color:var(--mute);font-size:13.5px}
+@media (max-width:480px){.tlk-r{flex-wrap:wrap}.tlk-go{margin-left:44px;width:calc(100% - 44px)}}
 .cg-r span{font-weight:700;font-size:16px}
 .cg-r b{font-family:"Inter",sans-serif;font-weight:800;font-size:17px;color:rgba(13,14,20,.5)}
 .cg-r i{grid-column:1/-1;height:10px;background:#ECECEF;display:block}
@@ -3696,6 +3702,17 @@ function peopleSearches(){const a=S.answers.arch||{},p=S.profile||{},d=targetDir
 function peopleBlock(){const L=peopleSearches();if(!L.length)return"";
   return `<h2 class="sech">People to reach out to</h2><div class="ppl">${L.map(x=>`<a class="ppl-a" href="${x.url}" target="_blank" rel="noopener"><span class="ppl-i">in</span><b>${esc(x.l)}</b><i>↗</i></a>`).join("")}</div>
     <p class="ppl-n">Opens LinkedIn search. Pick 2 people, then send the message from the step above.</p>`}
+/* career result: three LinkedIn people searches near the student, each with a cold message to copy */
+function talkBlock(C,f1){const d=C.m1.d,p=S.profile||{},full=(ROLE_TITLES[d.id]||[d.t+" Intern"])[0],role=full.replace(/ (Intern|Summer Analyst|Fellow)$/,""),school=p.school?p.school.split(",")[0].trim():"";
+  const cv=[].concat((S.answers.arch||{}).c_city||[],C.a.c_city||[]),city=cv.map(v=>(CITIES.find(c=>c[0]===v)||[])[1]).find(x=>x&&!/remote|anywhere/i.test(x))||"";
+  const yr=p.grad?(+p.grad-YEAR<=0?"recent grad":["senior","junior","sophomore","freshman"][Math.min(3,Math.max(0,+p.grad-YEAR-1))]):"student",me=`${yr}${school?" at "+school:""}`;
+  const rec=`Hi [Name], I’m a ${me} interested in ${f1} internships at [Company]. I’d love to know what you look for in candidates and when applications usually open. Thank you for your time!`;
+  const L=[{t:`Works in ${f1}${city?" · "+city:""}`,s:"Doing the job now",q:`${role}${city?" "+city:""}`,m:chatMsg(d.t)},
+    school?{t:`${school} alum in ${f1}`,s:"Went to your school",q:`${school} ${role}`,m:chatMsg(d.t)}:{t:`Started as ${/^[aeiou]/i.test(full)?"an":"a"} ${full.toLowerCase()}`,s:"Did the internship you want",q:full,m:chatMsg(d.t)},
+    {t:`Recruiter for ${f1}${city?" · "+city:""}`,s:"Hires for this field",q:`recruiter ${role}${city?" "+city:""}`,m:rec}];
+  return `<section class="glance tlk"><h2 class="sech">People to talk to</h2><p class="tlk-sub">People on LinkedIn in ${esc(f1)}${city?" near "+esc(city):""}.</p>
+    ${L.map(x=>`<div class="tlk-r"><span class="ppl-i">in</span><div class="tlk-t"><b>${esc(x.t)}</b><small>${esc(x.s)}</small></div><button class="tlk-go" data-act="outreach" data-u="${esc("https://www.linkedin.com/search/results/people/?keywords="+encodeURIComponent(x.q))}" data-m="${esc(x.m)}">Send cold outreach</button></div>`).join("")}
+    <p class="tlk-n">Each button copies a short message and opens LinkedIn. Pick someone, fill in [Name] and [Company], and send it.</p></section>`}
 function intlBlock(){const a=S.answers.arch||{},p=S.profile||{},nyu=/\bNYU\b|New York University/i.test(p.school||"");if(!isIntl(a))return"";
   const L=[["Interstride","Find employers that sponsor and international-friendly jobs.","https://www.interstride.com"],["USCIS H-1B Employer Data Hub","See which companies have filed H-1B petitions.","https://www.uscis.gov/tools/reports-and-studies/h-1b-employer-data-hub"],
     [nyu?"NYU Office of Global Services":"Your international student office",`The people to ask about ${authName(a)}.`,""],...(nyu?[["Violet Network","NYU alumni worldwide, open to mentoring students.",""]]:[])];
@@ -3943,6 +3960,7 @@ function vResCareer(){const C=careerCtx();if(!C)return go("home"),"";if(isTrack(
     ${specCta()}
     ${fitBlock(C.a,careerFit(C))}
     ${careerGlance(R)}
+    ${talkBlock(C,f1)}
     <details class="more"><summary>More for you<span>Specific roles, other options</span></summary><div class="more-in">
     ${rolesBlock(R.M,flatPairs(C.a))}
     <a class="ppl-a pth-sug" href="#compare"><span class="ppl-i">⚖︎</span><b>Torn between options? Compare them side by side</b><i>→</i></a>
@@ -4168,6 +4186,7 @@ const ACT={
   pickdir:el=>{const p=S.profile||(S.profile={});p.target=el.dataset.v;save();toast("Saved as your target.");render()},
   more:()=>{UI.more=true;render()},
   copytpl:el=>{const d=el.closest(".tpl");UI.tplOpen=d.dataset.k;const t=d.querySelector("p").innerText;try{navigator.clipboard.writeText(t).then(()=>toast("Copied. Fill in the [brackets], then send."),()=>toast("Select the text to copy it."))}catch(e){toast("Select the text to copy it.")}},
+  outreach:el=>{const u=el.dataset.u,m=el.dataset.m;window.open(u,"_blank","noopener");try{navigator.clipboard.writeText(m).then(()=>toast("Message copied. Pick someone on LinkedIn and paste it in."),()=>toast("Opened LinkedIn. Copy the message from the result page."))}catch(e){toast("Opened LinkedIn.")}},
   copymsg:()=>{const t=($("#chatmsg")||{}).innerText||"";try{navigator.clipboard.writeText(t).then(()=>toast("Copied. Paste it into LinkedIn."),()=>toast("Select the text to copy it."))}catch(e){toast("Select the text to copy it.")}},
   edit:()=>{UI.edit=true;render()},
   mic:el=>{const id=el.dataset.for;if(UI.mic&&UI.mic.id===id){micStop();render()}else micStart(id)},
