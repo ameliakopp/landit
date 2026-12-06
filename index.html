@@ -424,7 +424,7 @@ button.door{font:inherit;cursor:pointer}
 .shr-link{margin:12px 0 0;text-align:center;font-size:13px;color:rgba(13,14,20,.55);word-break:break-all}
 .hb-share{width:100%!important;justify-content:center;margin-top:16px!important}
 .hb-share i,.shr-act .btn i,.t2share i{font-style:normal}
-.t2share{margin-top:10px}
+.t2share{margin-top:10px}.t2send{display:block;margin:14px auto 0;font:inherit;font-weight:600;font-size:15px;text-decoration:underline;text-underline-offset:3px;background:none;border:0;cursor:pointer;color:var(--ink)}
 .inv{max-width:760px;margin:0 auto;display:grid;gap:26px;align-items:center}
 @media(min-width:760px){.inv{grid-template-columns:1fr 1fr}}
 .inv-fig{margin:0}.inv-fig img{width:100%;max-width:360px;display:block;border-radius:8px;border:1.5px solid var(--line)}
@@ -4081,7 +4081,7 @@ function vResArch(){const R=archR0();if(!R)return go("home"),"";const a=S.answer
     <h1 class="gap-top">${H}</h1>
     ${self!=null?`<div class="gap"><div><span>You think</span><b>${self}<small>%</small></b></div><div class="gap-mid">→</div><div class="real"><span>Reality</span><b>${R.score}<small>%</small></b></div></div>`:`${ring(R.score,"hirable")}`}
     <a class="btn t2btn" href="#why">See why →</a>
-    ${shareReady()?`<button class="btn glass t2share" data-act="share">Share my era <i>↗</i></button>`:""}
+    ${shareReady()?`<button class="btn glass t2share" data-act="share">Share my era <i>↗</i></button><button class="txt t2send" data-act="sendf">Send the quiz to a friend</button>`:""}
   </main>
   <p class="rd-note t2-note">${READY_NOTE}</p>`)}
 const VCOL={y:"#0D0E14",a:"#0D0E14",n:"#0D0E14",x:"#0D0E14"};
@@ -4651,6 +4651,7 @@ const ACT={
   shth:el=>{const s=UI.share,n=SH_THEMES.length;s.th=el.dataset.i!=null?+el.dataset.i:(s.th+(+el.dataset.d)+n)%n;render();shareDraw()},
   shtog:el=>{const s=UI.share,k=el.dataset.k;if(k==="name")s.name=!s.name;else{const on=Object.values(s.on).filter(Boolean).length;if(s.on[k]&&on<=1)return fxPill("Keep at least one");s.on[k]=!s.on[k]}render();shareDraw()},
   shshare:()=>shareSend(),
+  sendf:()=>sendFriend(),
   shdl:()=>shareDl(),
   shcopy:()=>shareCopy(),
   jretake:()=>{UI.stq=null;go("start")},
@@ -5122,12 +5123,12 @@ function inviteLog(kind){const r=S.ref;if(!r||!r.code||(r.logged||{})[kind]||!sb
   try{history.replaceState(null,"",location.pathname+"#invite")}catch(e){location.hash="invite"}})();
 function vInvite(){const r=S.ref;if(!r)return go("home"),"";
   if(UI.invName===undefined){UI.invName=null;if(sb)sb.rpc("invite_name",{p_code:r.code}).then(({data})=>{UI.invName=data||"";if(route()==="invite")render()},()=>{UI.invName=""})}
-  const nm=UI.invName?esc(UI.invName):"Your friend";
+  const nm=UI.invName?esc(UI.invName):"A friend";
   return shell(`<main class="screen anim-in inv">
     <figure class="inv-fig"><img src="img/q/dream-job.jpg" alt="A phone screen: Dream Job is calling you"></figure>
-    <div class="inv-t"><h1 class="t1"><b>${nm}</b> found their career fit.<br>Find yours.</h1>
-      <p class="t2">A free 5-minute quiz. Your best-fit role and how hirable you are for it.</p>
-      <a class="btn inv-go" href="#start">Find my fit <i>→</i></a></div></main>`)}
+    <div class="inv-t"><h1 class="t1"><b>${nm}</b> sent you this.<br>How hirable are you?</h1>
+      <p class="t2">A free 5-minute quiz. Find the role that fits you and how ready you are to land it.</p>
+      <a class="btn inv-go" href="#start">Take the quiz <i>→</i></a></div></main>`)}
 
 /* ---------- drawing the card ---------- */
 let QR_P=null;
@@ -5219,6 +5220,8 @@ function shareSend(){const s=UI.share;if(!s)return;if(!s.blob)return fxPill("One
   if(navigator.share)return navigator.share({title:"Find your career fit",text:"Find your career fit →",url}).catch(()=>{});
   shareDl();toast("Image saved. Post it from your photos.")}
 function shareDl(){const s=UI.share;if(!s||!s.blob)return fxPill("One sec…");const u=URL.createObjectURL(s.blob),a=document.createElement("a");a.href=u;a.download=`hirable-${s.fmt}.png`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
+/* just the link, for a friend to take the quiz */
+function sendFriend(){const url=inviteUrl();if(navigator.share)return navigator.share({title:"How hirable are you?",text:"Take this quiz. 5 minutes →",url}).catch(e=>{if(!e||e.name!=="AbortError")shareCopy()});shareCopy()}
 async function shareCopy(){const url=inviteUrl();try{await navigator.clipboard.writeText(url);fxPill("✓ Link copied")}catch(e){const t=document.createElement("textarea");t.value=url;document.body.appendChild(t);t.select();try{document.execCommand("copy");fxPill("✓ Link copied")}catch(e2){prompt("Copy your link",url)}t.remove()}}
 function inviteStats(){if(!sb||!S.invite)return;sb.rpc("invite_stats",{p_code:S.invite.code}).then(({data})=>{const r=Array.isArray(data)?data[0]:data;if(!r)return;const n=+r.started||0,o=+r.opened||0;UI.invStats=n?`${n} friend${n>1?"s":""} started`:o?`${o} opened your link`:"";if(UI.share){const el=$(".shr-link");if(el)el.textContent=inviteUrl().replace(/^https?:\/\//,"")+(UI.invStats?" · "+UI.invStats:"")}},()=>{})}
 

@@ -241,6 +241,10 @@ async function share(pg, type, errs) {
   const sh = await pg.evaluate(() => window.__shared);
   check(sh && sh.files[0] === "hirable-square.png:image/png" && sh.text.includes(url), `${tag}: Share sends the image to the share sheet (${JSON.stringify(sh)})`);
   await pg.locator('[data-act="shclose"]').click();
+  await pg.evaluate(() => { window.__shared = null; });
+  await pg.locator('[data-act="sendf"]').click(); await pg.waitForTimeout(200);
+  const sf = await pg.evaluate(() => window.__shared);
+  check(sf && !sf.files.length && sf.text && /\?i=/.test(await pg.evaluate(() => inviteUrl())), `${tag}: Send the quiz to a friend shares just the link`);
   check(await pg.locator(".shr").count() === 0, `${tag}: sheet closes`);
   // a friend opens the link in another browser
   const code = url.split("?i=")[1];
@@ -249,9 +253,9 @@ async function share(pg, type, errs) {
   await fr.route("**/supabase.min.js", r => r.fulfill({ contentType: "text/javascript", body: SB_STUB }));
   await fr.route("**/sw.js", r => r.abort());
   await fr.goto(url.replace(/^https?:\/\/[^/]+/, `http://localhost:${port}`));
-  await fr.waitForFunction(() => /found their career fit/.test(document.body.textContent) && /Maya/.test(document.body.textContent), null, { timeout: 8000 }).catch(() => {});
+  await fr.waitForFunction(() => /sent you this/.test(document.body.textContent) && /Maya/.test(document.body.textContent), null, { timeout: 8000 }).catch(() => {});
   const land = (await fr.locator("main").textContent()).replace(/\s+/g, " ").trim();
-  check(/^Maya found their career fit\. ?Find yours\./.test(land) && await fr.evaluate(() => location.hash) === "#invite", `${tag}: invite page ("${land.slice(0, 60)}")`);
+  check(/^Maya sent you this\. ?How hirable are you\?/.test(land) && await fr.evaluate(() => location.hash) === "#invite", `${tag}: invite page ("${land.slice(0, 60)}")`);
   if (type === "C") await fr.screenshot({ path: path.join(root, "tests/out/share-invite.png") });
   await fr.locator(".inv-go").click();
   await fr.locator(".stq-c").first().waitFor({ timeout: 5000 }).catch(() => {});
