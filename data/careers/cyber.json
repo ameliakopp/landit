@@ -1,0 +1,3928 @@
+{
+ "schema": 1,
+ "field_id": "cyber",
+ "field_title": "Cybersecurity",
+ "family": "Technology & engineering",
+ "is_new_family": false,
+ "researched_at": "2026-12-06",
+ "researcher_notes": "Split by what the work is judged on and its daily rhythm: real-time alert triage (SOC), post-breach investigation (DFIR), attacker research and warning (CTI), authorized attacking (pentest/red team), securing software with developers (AppSec/product security), building and running defensive controls (security engineering, covering cloud, network, identity and vulnerability management), and audits/policy/risk (GRC). Merged: network security, cloud security, IAM and vulnerability management engineers into one security engineering profile (same build-and-operate work with different technology; titles listed as alternatives); red teaming into pentesting (longer, stealthier version of the same craft); detection engineering and threat hunting are treated as senior SOC paths, not separate profiles. AI security is noted as an emerging direction inside AppSec, pentesting and GRC rather than its own profile because search evidence for distinct entry-level roles was not gathered. The app's intern titles map as: SOC Analyst Intern -> soc_analysis; Security Analyst Intern -> soc_analysis or grc; IT Security Intern -> security_engineering. All BLS figures are for SOC 15-1212 (all security analysts); specialty pay ranges come from salary databases whose methods and samples differ widely, noted per profile. Search budget limited senior-level pay and named employers.",
+ "specializations": [
+  {
+   "id": "cyber.soc_analysis",
+   "name": "Security operations (SOC) analysis",
+   "parent_field": "cyber",
+   "subcategory": "Monitoring and triaging security alerts",
+   "status": "established",
+   "summary": "You watch a company's security alerts, decide fast which ones are real attacks and which are false alarms, and kick off the response when something is real.",
+   "titles": {
+    "entry": [
+     "SOC Analyst Intern",
+     "SOC Analyst I (Tier 1)",
+     "Security Analyst Intern",
+     "Junior SOC Analyst"
+    ],
+    "common": [
+     "SOC Analyst",
+     "Security Operations Analyst",
+     "Cybersecurity Analyst"
+    ],
+    "alternative": [
+     "Security Monitoring Analyst",
+     "MDR Analyst",
+     "Detection Analyst",
+     "Cyber Defense Analyst",
+     "Vulnerability Management Analyst (at some companies)"
+    ]
+   },
+   "industries": [
+    "Managed security service providers (MSSP/MDR)",
+    "Banks and insurance",
+    "Healthcare systems",
+    "Government and defense contractors",
+    "Large enterprises",
+    "Universities"
+   ],
+   "employers": [],
+   "seniority": [
+    {
+     "level": "entry",
+     "title": "SOC Analyst I (Tier 1)",
+     "years": "0-2"
+    },
+    {
+     "level": "mid",
+     "title": "SOC Analyst II/III (Tier 2-3)",
+     "years": "2-5"
+    },
+    {
+     "level": "senior",
+     "title": "Senior SOC Analyst / Detection Engineer / Threat Hunter",
+     "years": "5-8"
+    },
+    {
+     "level": "lead",
+     "title": "SOC Manager",
+     "years": "8+"
+    }
+   ],
+   "progression": "Intern -> Tier 1 SOC analyst -> Tier 2/3 analyst -> detection engineer, threat hunter or incident responder -> SOC manager",
+   "related": [
+    "cyber.incident_response",
+    "cyber.threat_intel",
+    "cyber.security_engineering",
+    "swe.devops_sre"
+   ],
+   "education": {
+    "typical": "Bachelor's in cybersecurity, IT or computer science is common, but hiring managers weigh hands-on skills and certifications heavily; IT help-desk experience is a common way in",
+    "certifications": [
+     "CompTIA Security+",
+     "CompTIA CySA+",
+     "Blue Team Level 1 (BTL1)",
+     "Splunk Core Certified User"
+    ],
+    "pathways": [
+     "Security or IT internship",
+     "IT help desk or service desk job, then move to the SOC",
+     "Home lab (Security Onion, Splunk free tier, Wazuh) plus TryHackMe/LetsDefend practice",
+     "University SOC or student security team"
+    ]
+   },
+   "new_grad_access": "high",
+   "work": {
+    "description": "A security operations center (SOC) is the team that watches a company's computers, accounts and network for signs of attack, often 24/7. As an analyst you work a queue of alerts from tools like a SIEM (Splunk, Microsoft Sentinel) and endpoint detection software (CrowdStrike Falcon, Microsoft Defender). For each alert you decide in minutes: is this a real attack, a misconfigured tool, or an employee doing something normal? You look up the user, the device, the IP address and the file, write down what you found in a ticket, and either close it or escalate it to a senior analyst or incident responder. Most alerts are false positives, so the skill is triaging fast without missing the real one.",
+    "responsibilities": [
+     "Triage SIEM and EDR alerts and decide which are real",
+     "Investigate suspicious logins, phishing emails and malware detections",
+     "Escalate confirmed incidents with clear notes and evidence",
+     "Contain simple threats by following playbooks (isolate a laptop, reset a password, block a domain)",
+     "Tune noisy detection rules with senior analysts"
+    ],
+    "day_to_day": [
+     "Pick up an alert that a user logged in from Ohio and then Russia 10 minutes later, check VPN logs and decide if the account is compromised",
+     "Open a reported phishing email in a sandbox, pull the sender domain and links, and block them for the whole company",
+     "Run a Splunk or KQL query to see which other laptops talked to a suspicious IP address",
+     "Isolate an infected laptop in CrowdStrike and hand the ticket to the incident response team",
+     "Write a shift handoff note so the next analyst knows what is still open"
+    ],
+    "weekly": [
+     "Review false-positive trends and suggest rule tuning",
+     "Shift rotation and handoff meetings",
+     "Read new threat advisories and check whether they apply",
+     "Practice labs or training time (at well-run SOCs)"
+    ],
+    "projects": [
+     "Write a playbook for handling a new type of phishing attack",
+     "Build a dashboard showing which detection rules create the most noise",
+     "Automate a repetitive lookup with a SOAR tool or a Python script"
+    ],
+    "problems_solved": [
+     "Is this alert a real attack or noise?",
+     "How far has a suspicious login or malware infection spread?",
+     "How do we stop an attack in its first hour?"
+    ],
+    "stakeholders": [
+     "Other SOC analysts and the shift lead",
+     "Incident responders",
+     "IT help desk and system administrators",
+     "Employees whose accounts are flagged",
+     "Clients (at an MSSP)"
+    ],
+    "collaboration": "You work alone on each alert but inside a shift team, handing off cases to Tier 2 and incident response and asking IT to fix or reset things. At an MSSP you also message client contacts about what you found.",
+    "environment": "Desk work in a SOC room or remotely; many SOCs run 24/7 shifts (days, nights, weekends), often 8- or 12-hour rotations. Teams of 5-30 analysts split by tier.",
+    "tools": [
+     "Splunk, Microsoft Sentinel, Google SecOps or QRadar (SIEM)",
+     "CrowdStrike Falcon, Microsoft Defender for Endpoint, SentinelOne (EDR)",
+     "SOAR tools (Splunk SOAR, Tines, Cortex XSOAR)",
+     "VirusTotal and URL sandboxes",
+     "Wireshark",
+     "ServiceNow or Jira ticketing",
+     "Linux and Windows command line",
+     "AI assistants built into SIEM/EDR tools"
+    ],
+    "kpis": [
+     "Mean time to detect and respond (MTTD/MTTR)",
+     "Alerts closed per shift",
+     "Escalation accuracy (real incidents not missed)",
+     "False-positive rate of rules you tune",
+     "SLA compliance (at MSSPs)"
+    ],
+    "strategic_vs_exec": "Almost all execution at Tier 1: work the queue by playbook. By Tier 3 you design detections, hunt for threats nobody alerted on and decide what the SOC should watch for.",
+    "entry_vs_senior": "Juniors triage alerts and follow playbooks; seniors write detection rules, hunt proactively, mentor and lead major incidents."
+   },
+   "skills": [
+    {
+     "id": "security_ops",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Triage alerts in a SIEM and EDR and decide what is real"
+    },
+    {
+     "id": "computer_networking",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Read IPs, ports, DNS and firewall logs to see where traffic went"
+    },
+    {
+     "id": "linux_admin",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Navigate Linux and Windows hosts and logs from the command line"
+    },
+    {
+     "id": "attention_to_detail",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Spot the one odd field in a log line that turns a false alarm into a real attack"
+    },
+    {
+     "id": "composure_under_pressure",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Keep triaging calmly when 200 alerts land at once"
+    },
+    {
+     "id": "writing",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Write ticket notes and handoffs another analyst can act on"
+    },
+    {
+     "id": "sql",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Query logs with SPL or KQL, which work like SQL"
+    },
+    {
+     "id": "python",
+     "importance": 1,
+     "essential": false,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Automate lookups and enrichment"
+    },
+    {
+     "id": "threat_analysis",
+     "importance": 2,
+     "essential": false,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Recognize attacker techniques (MITRE ATT&CK) behind an alert"
+    },
+    {
+     "id": "diagnostics",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Rule out benign explanations step by step"
+    }
+   ],
+   "differentiating_skills": [
+    "security_ops",
+    "composure_under_pressure",
+    "attention_to_detail"
+   ],
+   "motivations": {
+    "primary": [
+     "problem_solving",
+     "security",
+     "helping"
+    ],
+    "secondary": [
+     "mastery",
+     "variety"
+    ],
+    "why_rewarding": "You are the first line of defense: when you catch a real attack early, you stop a company from losing data or money.",
+    "drawn_to": "Students who like puzzles under time pressure, enjoy digging through logs, and want a concrete, hireable first job in security.",
+    "not_for": "People who hate repetitive work, night or weekend shifts, or high-volume queues where most items turn out to be nothing."
+   },
+   "dims": {
+    "collab": 1,
+    "structure": -1,
+    "mode": 2,
+    "level": 2,
+    "pace": 2,
+    "variability": 0,
+    "audience": -1,
+    "autonomy": -1,
+    "breadth": 0,
+    "horizon": 2,
+    "stability": -1,
+    "competition": -1,
+    "schedule": -2,
+    "location": -1,
+    "physical": -2
+   },
+   "experience": {
+    "stressors": [
+     "High alert volume and the fear of missing the one real attack",
+     "Night and weekend shifts",
+     "Understaffed teams"
+    ],
+    "frustrations": [
+     "Most alerts are false positives",
+     "Repetitive copy-paste lookups",
+     "Little say over which tools are bought"
+    ],
+    "burnout_risk": "high",
+    "hours": "40 per week on 8- or 12-hour shifts; many SOCs rotate nights and weekends",
+    "work_life": "Shifts end when they end (no homework), but rotating schedules can be hard on sleep and social life; daytime-only SOCs exist at some enterprises.",
+    "loves": [
+     "Catching a real intrusion",
+     "Learning fast from constant exposure",
+     "Clear progression into higher tiers"
+    ],
+    "dislikes": [
+     "Alert fatigue",
+     "Night shifts",
+     "Feeling like a ticket-closing machine"
+    ]
+   },
+   "pay": {
+    "region": "US",
+    "currency": "USD",
+    "entry": {
+     "low": 57761,
+     "high": 80000
+    },
+    "mid": {
+     "low": null,
+     "high": null
+    },
+    "senior": {
+     "low": null,
+     "high": null
+    },
+    "median": 129180,
+    "median_basis": "BLS OOH May 2025 median for SOC 15-1212 Information security analysts ($129,180; May 2024 was $124,910). This covers all security analysts, most with more experience; it overstates what Tier 1 SOC analysts earn.",
+    "confidence": "sourced",
+    "source_ids": [
+     "s1",
+     "s3",
+     "s4",
+     "s5",
+     "s6",
+     "s7"
+    ],
+    "structure": "Base salary; shift differentials for nights/weekends at some employers; overtime for hourly MSSP roles",
+    "variability": "low",
+    "factors": [
+     "Tier level",
+     "Regulated industry (finance, healthcare pay more)",
+     "Security clearance",
+     "Metro area",
+     "Night-shift differential"
+    ],
+    "geography": "Higher in DC-area defense/government hubs, New York and the Bay Area; MSSP roles in lower-cost cities pay toward the low end.",
+    "notes": "Entry range runs from ZipRecruiter's entry-level SOC average ($57,761, Sep 2026) to iSecJobs' 2025 entry-level median ($80,000, n=70). Other entry figures: Payscale junior SOC entry-level average $61,068; KORE1 Tier 1 base $58K-$75K; Salary.com SOC analyst average $75,886 (Apr 2025). No reliable source found for Tier 2/3 or SOC manager pay."
+   },
+   "outlook": {
+    "demand": "mixed",
+    "projection": {
+     "pct": 21,
+     "period": "2025-2035",
+     "basis": "BLS OOH projection for SOC 15-1212 Information security analysts (all security specialties combined; not specialty-specific)",
+     "source_id": "s1"
+    },
+    "trends": [
+     "SOCs are adding AI assistants and automation to triage alerts",
+     "Managed detection and response (MDR) providers absorb SOC work for smaller companies",
+     "Shift from Tier 1 queue work toward detection engineering"
+    ],
+    "emerging": [
+     "Detection engineering (writing and testing detections as code)",
+     "AI-assisted triage"
+    ],
+    "ai_exposure": "high",
+    "ai_notes": "Alert enrichment, summaries and first-pass triage are exactly what AI SOC tools automate. In a 2025 ISC2 survey, 52% of security professionals said AI will reduce the need for entry-level staff. Judgment on ambiguous alerts and response stays human.",
+    "stability": "Security monitoring is required in regulated industries, but Tier 1 headcount is the most exposed to automation.",
+    "advancement": "Fast if you learn detection writing, scripting and incident response; Tier 1 is often a 1-2 year stepping stone.",
+    "future_specializations": [
+     "Detection engineer",
+     "Threat hunter",
+     "SOC automation engineer"
+    ]
+   },
+   "confidence": 0.7,
+   "missing": [
+    "pay.mid",
+    "pay.senior",
+    "employers"
+   ],
+   "claims": [
+    {
+     "text": "BLS projects information security analyst employment to grow 21% from 2025 to 2035, much faster than average, with about 14,100 openings a year",
+     "source_id": "s1",
+     "kind": "verified"
+    },
+    {
+     "text": "In ISC2's 2025 hiring survey, 89% of hiring managers would consider entry-level candidates with only entry-level security certifications, and 84% use skills-based assessments for entry and junior applicants",
+     "source_id": "s27",
+     "kind": "verified"
+    },
+    {
+     "text": "A survey of nearly 500 SOC professionals found 71% experience some level of burnout",
+     "source_id": "s30",
+     "kind": "verified"
+    },
+    {
+     "text": "Half of respondents to Tines' 2023 Voice of the SOC survey said their team is understaffed",
+     "source_id": "s31",
+     "kind": "verified"
+    },
+    {
+     "text": "A 2025 survey of 282 security leaders reported alerts take about 70 minutes to fully investigate and 56 minutes pass before anyone acts on an alert",
+     "source_id": "s32",
+     "kind": "verified"
+    },
+    {
+     "text": "Analyst note completeness drops over long shifts (Cloud Security Alliance benchmark, vendor-run)",
+     "source_id": "s33",
+     "kind": "common_pattern"
+    },
+    {
+     "text": "52% of security professionals surveyed by ISC2 in 2025 say AI will significantly or somewhat reduce the need for entry-level staff",
+     "source_id": "s28",
+     "kind": "verified"
+    },
+    {
+     "text": "Tier 1 SOC analyst roles are among the most common first security jobs; regulated-sector employers pay toward the top of the entry band",
+     "source_id": "s8",
+     "kind": "common_pattern"
+    }
+   ],
+   "researched_at": "2026-12-06"
+  },
+  {
+   "id": "cyber.incident_response",
+   "name": "Incident response and digital forensics (DFIR)",
+   "parent_field": "cyber",
+   "subcategory": "Investigating and cleaning up breaches",
+   "status": "established",
+   "summary": "When a company has actually been hacked, you investigate what the attacker did, collect the digital evidence, kick them out and help the company recover.",
+   "titles": {
+    "entry": [
+     "DFIR Analyst I",
+     "Digital Forensics Analyst I",
+     "Incident Response Analyst I",
+     "Cyber Incident Response Intern"
+    ],
+    "common": [
+     "Incident Responder",
+     "DFIR Consultant",
+     "Digital Forensics Examiner",
+     "Incident Response Analyst"
+    ],
+    "alternative": [
+     "CSIRT Analyst",
+     "Forensic Analyst",
+     "Breach Response Consultant",
+     "Computer Forensic Investigator"
+    ]
+   },
+   "industries": [
+    "Incident response consulting firms",
+    "Cybersecurity vendors' services arms",
+    "Big Four and law-firm-retained forensics",
+    "Large enterprises with in-house CSIRTs",
+    "Law enforcement and federal agencies",
+    "Cyber insurance panels"
+   ],
+   "employers": [],
+   "seniority": [
+    {
+     "level": "entry",
+     "title": "DFIR Analyst / Associate Consultant",
+     "years": "0-2"
+    },
+    {
+     "level": "mid",
+     "title": "Incident Responder / DFIR Consultant",
+     "years": "2-5"
+    },
+    {
+     "level": "senior",
+     "title": "Senior Consultant / IR Lead",
+     "years": "5-8"
+    },
+    {
+     "level": "lead",
+     "title": "IR Practice Lead / Director",
+     "years": "8+"
+    }
+   ],
+   "progression": "SOC analyst or DFIR associate -> incident responder -> senior consultant leading engagements -> IR manager or practice director",
+   "related": [
+    "cyber.soc_analysis",
+    "cyber.threat_intel",
+    "accounting.forensic_accounting",
+    "legal.ediscovery"
+   ],
+   "education": {
+    "typical": "Bachelor's in cybersecurity, computer science or digital forensics; most responders start in a SOC or IT role first",
+    "certifications": [
+     "GIAC GCIH",
+     "GIAC GCFA",
+     "GIAC GCFE",
+     "CompTIA CySA+"
+    ],
+    "pathways": [
+     "SOC analyst for 1-3 years, then move to IR",
+     "Digital forensics degree program or law-enforcement forensics lab internship",
+     "Entry-level analyst at an IR consulting firm",
+     "CTF forensics challenges and memory-analysis practice"
+    ]
+   },
+   "new_grad_access": "low",
+   "work": {
+    "description": "Incident responders are called in after an attack is confirmed: ransomware has locked servers, or a company finds an attacker has been inside its network for months. You collect evidence (disk images, memory captures, logs from cloud accounts and EDR), build a timeline of exactly what the attacker touched, and figure out how they got in. You then work with IT to kick the attacker out and close the hole, and write a report that lawyers, executives, regulators and insurers rely on. In consulting, you may juggle several client breaches at once; in-house, you lead the company's own response plan and run practice drills.",
+    "responsibilities": [
+     "Collect and preserve forensic evidence from laptops, servers and cloud accounts",
+     "Build an attack timeline and find the initial point of entry",
+     "Contain and remove the attacker with IT and security engineering",
+     "Write incident reports for executives, lawyers and insurers",
+     "Run tabletop exercises and maintain the incident response plan"
+    ],
+    "day_to_day": [
+     "Pull a memory image from an infected server and run Volatility to find the malicious process",
+     "Parse Windows event logs and EDR telemetry into a timeline in a spreadsheet or Timesketch",
+     "Join a client call with their CIO and outside lawyer to report what you know so far and what you do not",
+     "Search Microsoft 365 audit logs for every mailbox an attacker accessed",
+     "Write the 'root cause' section of a breach report"
+    ],
+    "weekly": [
+     "Status updates to clients or leadership during an active case",
+     "Review open cases with the IR lead",
+     "Practice forensics on lab images",
+     "Update response playbooks after a case closes"
+    ],
+    "projects": [
+     "Ransomware investigation across 400 servers",
+     "Business email compromise case: trace a fake wire-transfer request",
+     "Annual tabletop exercise with executives",
+     "Build a forensic collection script for the company's laptops"
+    ],
+    "problems_solved": [
+     "How did the attacker get in, and are they still here?",
+     "What data did they take, and do we have to notify customers?",
+     "How do we get operations back without letting them back in?"
+    ],
+    "stakeholders": [
+     "Client or company executives",
+     "Outside legal counsel",
+     "Cyber insurers",
+     "IT and security engineering teams",
+     "Law enforcement (sometimes)"
+    ],
+    "collaboration": "Intense teamwork during a live incident, with daily calls across IT, legal and leadership; quieter solo analysis of evidence between calls.",
+    "environment": "Mostly remote or office, with occasional on-site work at a client during big breaches; consulting roles involve a utilization target and on-call rotations.",
+    "tools": [
+     "EDR consoles (CrowdStrike, SentinelOne, Microsoft Defender)",
+     "Volatility (memory forensics)",
+     "KAPE, Velociraptor",
+     "Magnet AXIOM, EnCase, FTK",
+     "Timesketch or Excel timelines",
+     "Splunk/Elastic",
+     "Python and PowerShell",
+     "Microsoft 365 and AWS/Azure audit logs"
+    ],
+    "kpis": [
+     "Time to contain",
+     "Accuracy of root-cause findings",
+     "Report quality and defensibility",
+     "Billable utilization (consulting)",
+     "Client satisfaction / repeat retainer business"
+    ],
+    "strategic_vs_exec": "Hands-on technical investigation early; leads decide containment strategy, manage the client relationship and set what goes in the final report.",
+    "entry_vs_senior": "Juniors collect and parse evidence and draft report sections under supervision; seniors run the case, talk to lawyers and executives and decide when the attacker is truly out."
+   },
+   "skills": [
+    {
+     "id": "digital_forensics",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Image disks and memory and recover artifacts that show attacker activity"
+    },
+    {
+     "id": "investigation",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Build an evidence-backed timeline of what happened"
+    },
+    {
+     "id": "security_ops",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Use EDR and SIEM data to scope an attack"
+    },
+    {
+     "id": "linux_admin",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Work on compromised Linux and Windows hosts from the command line"
+    },
+    {
+     "id": "root_cause",
+     "importance": 3,
+     "essential": true,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Find the true initial entry point, not just the first thing you noticed"
+    },
+    {
+     "id": "writing",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Write breach reports that hold up with lawyers and insurers"
+    },
+    {
+     "id": "composure_under_pressure",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Think clearly on a call with an executive whose company is offline"
+    },
+    {
+     "id": "computer_networking",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Trace lateral movement and data exfiltration across the network"
+    },
+    {
+     "id": "python",
+     "importance": 2,
+     "essential": false,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Script log parsing and evidence collection"
+    },
+    {
+     "id": "integrity",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Handle evidence and confidential breach details with strict discretion"
+    }
+   ],
+   "differentiating_skills": [
+    "digital_forensics",
+    "investigation",
+    "root_cause"
+   ],
+   "motivations": {
+    "primary": [
+     "problem_solving",
+     "curiosity",
+     "helping"
+    ],
+    "secondary": [
+     "adventure",
+     "mastery"
+    ],
+    "why_rewarding": "It is detective work with real stakes: you reconstruct a crime from digital traces and help a company get back on its feet.",
+    "drawn_to": "Students who love mysteries, forensics CTF challenges and deep technical digging, and who stay calm when others panic.",
+    "not_for": "People who need predictable hours, dislike writing long reports, or do not want to be on call."
+   },
+   "dims": {
+    "collab": 1,
+    "structure": 1,
+    "mode": 2,
+    "level": 1,
+    "pace": 1,
+    "variability": 2,
+    "audience": 0,
+    "autonomy": 1,
+    "breadth": 0,
+    "horizon": 1,
+    "stability": -1,
+    "competition": -1,
+    "schedule": -1,
+    "location": 0,
+    "physical": -1
+   },
+   "experience": {
+    "stressors": [
+     "Live breaches with executives and lawyers waiting",
+     "On-call rotations and surprise weekend cases",
+     "Utilization targets in consulting"
+    ],
+    "frustrations": [
+     "Missing logs that make the full story unknowable",
+     "Clients who do not fix what you recommend",
+     "Long reports after the exciting part is over"
+    ],
+    "burnout_risk": "high",
+    "hours": "40-45 in quiet periods; 60+ during an active major breach; on-call rotations",
+    "work_life": "Spiky: calm weeks of lab work and reports, then intense stretches when a big incident lands.",
+    "loves": [
+     "Solving the mystery of how the attacker got in",
+     "Seeing a company recover",
+     "Constant learning from new attacker techniques"
+    ],
+    "dislikes": [
+     "Unpredictable schedule",
+     "High-pressure client calls",
+     "Documentation burden"
+    ]
+   },
+   "pay": {
+    "region": "US",
+    "currency": "USD",
+    "entry": {
+     "low": 69452,
+     "high": 77472
+    },
+    "mid": {
+     "low": 100000,
+     "high": 150000
+    },
+    "senior": {
+     "low": null,
+     "high": null
+    },
+    "median": 129180,
+    "median_basis": "BLS OOH May 2025 median for SOC 15-1212 Information security analysts ($129,180; May 2024 was $124,910). BLS does not publish a DFIR-only figure.",
+    "confidence": "sourced",
+    "source_ids": [
+     "s1",
+     "s9",
+     "s10",
+     "s11"
+    ],
+    "structure": "Base salary; consulting firms add annual bonus and sometimes on-call or overtime pay",
+    "variability": "medium",
+    "factors": [
+     "Consulting vs in-house",
+     "Certifications (GIAC)",
+     "Security clearance",
+     "Experience leading cases"
+    ],
+    "geography": "Salary.com lists the Bay Area as the highest-paying region; many IR consulting roles are remote, which narrows geographic gaps.",
+    "notes": "Entry range uses Salary.com's DFIR analyst median (~$69,452 in 2025) and average ($77,472, May 2026). Mid range is ZipRecruiter's figure for experienced DFIR professionals ($100,000-$150,000+). Forensic Focus advertised-salary data (job postings, all levels) shows digital forensics roles at $92K-$154K (median $122K) and incident response roles at $125K-$177K (median $149K). Glassdoor's $99,296 average rests on only 11 salaries."
+   },
+   "outlook": {
+    "demand": "growing",
+    "projection": {
+     "pct": 21,
+     "period": "2025-2035",
+     "basis": "BLS OOH projection for SOC 15-1212 Information security analysts (all security specialties combined; not specialty-specific)",
+     "source_id": "s1"
+    },
+    "trends": [
+     "Ransomware and business email compromise drive steady demand",
+     "Cyber insurers require and pay for IR firms",
+     "Most investigations now include cloud and SaaS logs, not just laptops"
+    ],
+    "emerging": [
+     "Cloud forensics",
+     "Incident response for AI systems"
+    ],
+    "ai_exposure": "medium",
+    "ai_notes": "AI speeds up log parsing, timeline building and report drafting, but deciding what evidence means, and standing behind it with lawyers, stays human.",
+    "stability": "Breaches keep happening regardless of the economy, though consulting demand can swing with insurance markets.",
+    "advancement": "Strong; experienced responders who can lead client engagements are scarce.",
+    "future_specializations": [
+     "Cloud incident response",
+     "OT/ICS incident response"
+    ]
+   },
+   "confidence": 0.6,
+   "missing": [
+    "pay.senior",
+    "employers"
+   ],
+   "claims": [
+    {
+     "text": "BLS projects information security analyst employment to grow 21% from 2025 to 2035, much faster than average, with about 14,100 openings a year",
+     "source_id": "s1",
+     "kind": "verified"
+    },
+    {
+     "text": "In ISC2's 2025 hiring survey, 89% of hiring managers would consider entry-level candidates with only entry-level security certifications, and 84% use skills-based assessments for entry and junior applicants",
+     "source_id": "s27",
+     "kind": "verified"
+    },
+    {
+     "text": "Advertised US salaries for incident response roles typically fall between $125K and $177K, median $149K (job-posting data, all levels)",
+     "source_id": "s11",
+     "kind": "verified"
+    },
+    {
+     "text": "Experienced DFIR professionals can earn $100,000 to $150,000 or more",
+     "source_id": "s10",
+     "kind": "verified"
+    },
+    {
+     "text": "Most incident responders move into IR after time in a SOC or IT role rather than straight from school",
+     "kind": "inference"
+    },
+    {
+     "text": "IR consulting combines quiet lab/report periods with intense, unpredictable breach work and on-call rotations",
+     "kind": "common_pattern"
+    }
+   ],
+   "researched_at": "2026-12-06"
+  },
+  {
+   "id": "cyber.threat_intel",
+   "name": "Cyber threat intelligence",
+   "parent_field": "cyber",
+   "subcategory": "Researching attackers and warning defenders",
+   "status": "established",
+   "summary": "You research the hacking groups and criminal gangs that target your company or country and write briefings that tell defenders and leaders what is coming next.",
+   "titles": {
+    "entry": [
+     "Threat Intelligence Analyst I",
+     "Junior Cyber Threat Analyst",
+     "Cyber Intelligence Analyst (entry)"
+    ],
+    "common": [
+     "Cyber Threat Intelligence (CTI) Analyst",
+     "Threat Intelligence Analyst",
+     "Cyber Intelligence Analyst"
+    ],
+    "alternative": [
+     "Threat Researcher",
+     "Cyber Threat Analyst",
+     "Intelligence Analyst, Cyber",
+     "Dark Web Analyst"
+    ]
+   },
+   "industries": [
+    "Defense and government contractors",
+    "Federal intelligence and defense agencies",
+    "Banks and large enterprises",
+    "Cybersecurity vendors (threat research teams)",
+    "Information sharing organizations (ISACs)"
+   ],
+   "employers": [
+    "Leidos",
+    "Peraton"
+   ],
+   "seniority": [
+    {
+     "level": "entry",
+     "title": "CTI Analyst I",
+     "years": "0-2"
+    },
+    {
+     "level": "mid",
+     "title": "CTI Analyst",
+     "years": "2-5"
+    },
+    {
+     "level": "senior",
+     "title": "Senior / Principal Threat Intelligence Analyst",
+     "years": "5-10"
+    },
+    {
+     "level": "lead",
+     "title": "Threat Intelligence Manager",
+     "years": "8+"
+    }
+   ],
+   "progression": "SOC analyst or intelligence analyst -> CTI analyst -> senior/principal analyst -> CTI team lead or manager",
+   "related": [
+    "intl.intelligence_analysis",
+    "cyber.soc_analysis",
+    "cyber.incident_response",
+    "intl.political_risk"
+   ],
+   "education": {
+    "typical": "Bachelor's in cybersecurity, computer science, international relations or intelligence studies; government roles often require a security clearance",
+    "certifications": [
+     "GIAC GCTI",
+     "CompTIA Security+ (required for many DoD contractor roles)"
+    ],
+    "pathways": [
+     "Intelligence studies or IR degree plus technical security skills",
+     "Military intelligence service",
+     "SOC analyst who specializes in threat research",
+     "Internship at a defense contractor or government agency (clearance sponsorship)"
+    ]
+   },
+   "new_grad_access": "low",
+   "work": {
+    "description": "Threat intelligence analysts study the attackers instead of the alerts. You track specific hacking groups (ransomware gangs, state-backed espionage teams): what tools they use, which industries they hit, and how their attacks unfold. You collect information from vendor reports, malware samples, dark web forums, government advisories and your own company's incidents, then turn it into products people can act on: indicators the SOC can block, detection ideas, and short briefings for executives on which threats matter this quarter. The core skill is analysis and writing, judging how confident you are, not just collecting data.",
+    "responsibilities": [
+     "Track threat actors and campaigns relevant to your organization",
+     "Write intelligence reports and executive briefings",
+     "Feed indicators and attacker techniques to the SOC and detection engineers",
+     "Answer requests from leadership (for example, are we exposed to the new ransomware campaign in the news?)",
+     "Map attacker behavior to MITRE ATT&CK"
+    ],
+    "day_to_day": [
+     "Read overnight government advisories and vendor reports and flag the two that matter to your company",
+     "Pull indicators from a new ransomware report into a threat intel platform and push them to the SIEM",
+     "Monitor a criminal forum for mentions of your company's name or leaked employee credentials",
+     "Write a one-page brief for the CISO on a new phishing campaign aimed at your industry, with a confidence level",
+     "Map a threat group's techniques to MITRE ATT&CK and check which ones the SOC can detect"
+    ],
+    "weekly": [
+     "Weekly threat briefing for the security team",
+     "Share and receive intel with an industry ISAC",
+     "Review intelligence requirements with stakeholders",
+     "Update threat actor profiles"
+    ],
+    "projects": [
+     "Quarterly threat landscape report for leadership",
+     "Build a profile of the top five groups targeting your sector",
+     "Set up automated collection from new sources"
+    ],
+    "problems_solved": [
+     "Who is likely to attack us, and how?",
+     "Which of thousands of security news items actually matter to us?",
+     "What should the SOC look for that it is not looking for now?"
+    ],
+    "stakeholders": [
+     "CISO and security leadership",
+     "SOC and detection engineers",
+     "Incident responders",
+     "Risk and fraud teams",
+     "ISAC peers and government partners"
+    ],
+    "collaboration": "Mostly independent research and writing, with regular briefings to leadership and close handoffs to SOC and IR teams.",
+    "environment": "Office or remote at enterprises and vendors; cleared government and contractor roles are often on-site in secure facilities (SCIFs). Small teams of 2-10.",
+    "tools": [
+     "Threat intelligence platforms (MISP, Recorded Future, ThreatConnect)",
+     "MITRE ATT&CK",
+     "VirusTotal",
+     "Maltego and OSINT tools",
+     "Splunk or Sentinel for hunting",
+     "Python for collection",
+     "Word and PowerPoint for briefings"
+    ],
+    "kpis": [
+     "Intelligence requirements answered",
+     "Indicators/detections adopted by the SOC",
+     "Timeliness of warnings",
+     "Leadership feedback on briefings"
+    ],
+    "strategic_vs_exec": "Unusually strategic for an entry security role: you influence what leadership and the SOC prioritize, though juniors do much of the collection and indicator work.",
+    "entry_vs_senior": "Juniors collect, process and summarize reports; seniors set intelligence requirements, make attribution and forecasting judgments and brief executives."
+   },
+   "skills": [
+    {
+     "id": "threat_analysis",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Understand attacker groups, their tools and their targets"
+    },
+    {
+     "id": "structured_analytic_techniques",
+     "importance": 2,
+     "essential": true,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Weigh competing explanations and state confidence levels"
+    },
+    {
+     "id": "writing",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Write short, clear briefs that busy leaders act on"
+    },
+    {
+     "id": "research_methods",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Collect and evaluate sources, including OSINT and dark web"
+    },
+    {
+     "id": "synthesis",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Turn dozens of reports into one 'so what' for your company"
+    },
+    {
+     "id": "security_ops",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Turn intel into indicators and detections the SOC can use"
+    },
+    {
+     "id": "regional_expertise",
+     "importance": 1,
+     "essential": false,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Understand the geopolitics behind state-backed groups"
+    },
+    {
+     "id": "python",
+     "importance": 1,
+     "essential": false,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Automate collection and parsing"
+    },
+    {
+     "id": "public_speaking",
+     "importance": 2,
+     "essential": false,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Brief executives in a few minutes"
+    }
+   ],
+   "differentiating_skills": [
+    "structured_analytic_techniques",
+    "synthesis",
+    "regional_expertise"
+   ],
+   "motivations": {
+    "primary": [
+     "curiosity",
+     "ideas",
+     "influence"
+    ],
+    "secondary": [
+     "understanding_people",
+     "social_impact"
+    ],
+    "why_rewarding": "You get to understand the 'who and why' behind attacks and warn people before damage happens.",
+    "drawn_to": "Students who like current events, geopolitics, research and writing as much as technology.",
+    "not_for": "People who want to build or break systems hands-on, or who dislike writing and ambiguity."
+   },
+   "dims": {
+    "collab": 0,
+    "structure": 2,
+    "mode": 1,
+    "level": -1,
+    "pace": -1,
+    "variability": 1,
+    "audience": 0,
+    "autonomy": 1,
+    "breadth": 1,
+    "horizon": -1,
+    "stability": -2,
+    "competition": -1,
+    "schedule": 0,
+    "location": -1,
+    "physical": -2
+   },
+   "experience": {
+    "stressors": [
+     "Being wrong about an attribution or warning",
+     "Pressure to explain breaking news to executives quickly"
+    ],
+    "frustrations": [
+     "Drowning in low-quality vendor reports",
+     "Intel that never gets acted on",
+     "Clearance requirements and on-site work for government roles"
+    ],
+    "burnout_risk": "medium",
+    "hours": "40-45; spikes when a major campaign or vulnerability makes news",
+    "work_life": "Mostly regular hours; less on-call than SOC or IR roles.",
+    "loves": [
+     "Research and investigation",
+     "Seeing a warning prevent an attack",
+     "Mix of technology and world events"
+    ],
+    "dislikes": [
+     "Hard-to-measure impact",
+     "Clearance bureaucracy",
+     "Repetitive indicator processing"
+    ]
+   },
+   "pay": {
+    "region": "US",
+    "currency": "USD",
+    "entry": {
+     "low": null,
+     "high": null
+    },
+    "mid": {
+     "low": 77523,
+     "high": 141000
+    },
+    "senior": {
+     "low": null,
+     "high": null
+    },
+    "median": 129180,
+    "median_basis": "BLS OOH May 2025 median for SOC 15-1212 Information security analysts ($129,180; May 2024 was $124,910). BLS does not separate threat intelligence analysts.",
+    "confidence": "sourced",
+    "source_ids": [
+     "s1",
+     "s12",
+     "s13",
+     "s14"
+    ],
+    "structure": "Base salary; clearance premiums at government contractors",
+    "variability": "medium",
+    "factors": [
+     "Security clearance level",
+     "Government contractor vs commercial",
+     "Experience",
+     "DC-area location"
+    ],
+    "geography": "Highest concentration and pay around Washington DC/Northern Virginia defense hubs; commercial CTI roles are more often remote.",
+    "notes": "Sources disagree widely and sample sizes are small. Low end is Salary.com's generic Cyber Threat Analyst average ($77,523, May 2026); Salary.com employer data for Cyber Intelligence Analyst shows about $118K-$141K at defense contractors such as Leidos and Peraton; The Ladders lists a $127,833 average. No reliable entry-level-only or senior-only figure found."
+   },
+   "outlook": {
+    "demand": "stable",
+    "projection": {
+     "pct": 21,
+     "period": "2025-2035",
+     "basis": "BLS OOH projection for SOC 15-1212 Information security analysts (all security specialties combined; not specialty-specific)",
+     "source_id": "s1"
+    },
+    "trends": [
+     "Ransomware and state-backed espionage keep CTI teams busy",
+     "Vendors increasingly sell finished intelligence, so in-house teams focus on tailoring it",
+     "More use of AI to summarize and translate reports"
+    ],
+    "emerging": [
+     "AI-assisted intelligence collection and summarization"
+    ],
+    "ai_exposure": "high",
+    "ai_notes": "AI is good at summarizing reports, translating forum posts and extracting indicators, the junior collection work. Judging relevance and confidence and briefing leaders stays human.",
+    "stability": "Steady in government and large enterprises; commercial CTI teams are small and can be cut in budget squeezes.",
+    "advancement": "Moderate; teams are small, so moving up often means moving to a vendor, government or a manager role.",
+    "future_specializations": [
+     "AI threat intelligence",
+     "Fraud and cybercrime intelligence"
+    ]
+   },
+   "confidence": 0.5,
+   "missing": [
+    "pay.entry",
+    "pay.senior"
+   ],
+   "claims": [
+    {
+     "text": "BLS projects information security analyst employment to grow 21% from 2025 to 2035, much faster than average, with about 14,100 openings a year",
+     "source_id": "s1",
+     "kind": "verified"
+    },
+    {
+     "text": "In ISC2's 2025 hiring survey, 89% of hiring managers would consider entry-level candidates with only entry-level security certifications, and 84% use skills-based assessments for entry and junior applicants",
+     "source_id": "s27",
+     "kind": "verified"
+    },
+    {
+     "text": "Employer-reported pay for Cyber Intelligence Analysts at defense and government contractors such as Leidos and Peraton averages roughly $118,000-$141,000",
+     "source_id": "s13",
+     "kind": "verified"
+    },
+    {
+     "text": "The Ladders lists an average of $127,833 for cyber threat intelligence analysts",
+     "source_id": "s14",
+     "kind": "verified"
+    },
+    {
+     "text": "Government and contractor CTI roles often require a security clearance and on-site work",
+     "kind": "common_pattern"
+    },
+    {
+     "text": "CTI is mostly research and writing for leaders and the SOC, so it suits people with both technical and analytic/writing strengths",
+     "kind": "inference"
+    }
+   ],
+   "researched_at": "2026-12-06"
+  },
+  {
+   "id": "cyber.offensive_security",
+   "name": "Penetration testing and red teaming",
+   "parent_field": "cyber",
+   "subcategory": "Authorized hacking to find weaknesses first",
+   "status": "established",
+   "summary": "Companies pay you to hack them, legally and with permission, so you can find the holes in their websites, networks and offices before real attackers do, then write up how to fix them.",
+   "titles": {
+    "entry": [
+     "Penetration Tester Intern",
+     "Associate Penetration Tester",
+     "Junior Penetration Tester",
+     "Security Consultant I"
+    ],
+    "common": [
+     "Penetration Tester",
+     "Security Consultant",
+     "Offensive Security Engineer"
+    ],
+    "alternative": [
+     "Ethical Hacker",
+     "Red Team Operator",
+     "Pentester",
+     "Application Penetration Tester",
+     "Adversary Emulation Specialist"
+    ]
+   },
+   "industries": [
+    "Security consulting firms",
+    "Big Four and IT consulting",
+    "Banks and large tech companies (internal red teams)",
+    "Government and defense contractors",
+    "Bug bounty platforms (freelance)"
+   ],
+   "employers": [],
+   "seniority": [
+    {
+     "level": "entry",
+     "title": "Associate Penetration Tester",
+     "years": "0-2"
+    },
+    {
+     "level": "mid",
+     "title": "Penetration Tester / Security Consultant",
+     "years": "2-5"
+    },
+    {
+     "level": "senior",
+     "title": "Senior Consultant / Red Team Operator",
+     "years": "5-8"
+    },
+    {
+     "level": "lead",
+     "title": "Principal / Red Team Lead / Practice Manager",
+     "years": "8+"
+    }
+   ],
+   "progression": "IT, SOC or developer role (or CTF-heavy student) -> associate pentester -> pentester -> senior consultant or red team operator -> principal or practice lead",
+   "related": [
+    "cyber.application_security",
+    "cyber.security_engineering",
+    "swe.backend"
+   ],
+   "education": {
+    "typical": "Bachelor's in computer science or cybersecurity is common but not required; employers care most about demonstrated hacking skill",
+    "certifications": [
+     "OSCP (Offensive Security Certified Professional)",
+     "PNPT",
+     "eJPT (entry)",
+     "Burp Suite Certified Practitioner",
+     "GIAC GPEN"
+    ],
+    "pathways": [
+     "Capture-the-flag (CTF) competitions and Hack The Box/TryHackMe rankings",
+     "Bug bounty findings",
+     "IT or SOC job first, then switch",
+     "Internship at a security consulting firm"
+    ]
+   },
+   "new_grad_access": "low",
+   "work": {
+    "description": "Penetration testers are hired to attack a client's systems within agreed rules, usually over one- or two-week engagements. You might test a bank's mobile app, try to break into a company's internal network from one plugged-in laptop, or send fake phishing emails. You use tools like Burp Suite, Nmap and Metasploit but most findings come from manual creativity: chaining small mistakes into a big break-in. Then comes the part clients actually pay for: a written report that explains each finding, proves it with screenshots and tells developers and IT exactly how to fix it. Red teams go further, running longer stealthy campaigns that test whether the defenders notice.",
+    "responsibilities": [
+     "Plan and scope tests with clients (what is in bounds)",
+     "Test web apps, APIs, networks, cloud setups and people (phishing) for weaknesses",
+     "Prove impact safely without breaking production",
+     "Write reports with risk ratings and clear fixes",
+     "Present findings to client technical teams and managers"
+    ],
+    "day_to_day": [
+     "Review the scope document and rules of engagement before touching anything",
+     "Intercept a web app's traffic in Burp Suite and change a user ID to see if you can read someone else's account",
+     "Scan an internal network with Nmap and try default passwords on what you find",
+     "Take screenshots and notes of each step as evidence while you test",
+     "Write up a finding: what you did, why it matters and how to fix it"
+    ],
+    "weekly": [
+     "Kickoff and readout calls with clients",
+     "Switch to a new engagement every one to two weeks",
+     "Peer review of a teammate's report",
+     "Research time for new techniques"
+    ],
+    "projects": [
+     "Two-week external network and web app test for a bank",
+     "Internal assume-breach test reaching domain admin",
+     "Phishing campaign against a company's staff",
+     "Multi-month red team exercise against a company's SOC"
+    ],
+    "problems_solved": [
+     "How would a real attacker break in, and how far could they get?",
+     "Which weaknesses actually matter and which are theoretical?",
+     "Does the company's SOC notice an attack in progress?"
+    ],
+    "stakeholders": [
+     "Client security and IT teams",
+     "Client developers",
+     "Engagement managers",
+     "Compliance teams who need a pentest report (for PCI or SOC 2)"
+    ],
+    "collaboration": "Testing is mostly solo or in pairs; communication peaks at kickoffs, readouts and report reviews with the client.",
+    "environment": "Remote-friendly consulting or in-house team; occasional on-site physical or internal tests; utilization targets at consulting firms.",
+    "tools": [
+     "Burp Suite",
+     "Nmap",
+     "Metasploit",
+     "BloodHound",
+     "Kali Linux",
+     "Python and Bash",
+     "Cobalt Strike or Sliver (red teams)",
+     "Report templates in Word or a reporting platform"
+    ],
+    "kpis": [
+     "Findings quality and severity",
+     "Report delivered on time",
+     "Billable utilization",
+     "Client satisfaction / repeat engagements"
+    ],
+    "strategic_vs_exec": "Mostly hands-on execution; seniors scope engagements, design red team campaigns and advise clients on priorities.",
+    "entry_vs_senior": "Juniors run standard test methodologies, find common vulnerabilities and draft reports; seniors find complex chained attacks, lead engagements and handle client relationships."
+   },
+   "skills": [
+    {
+     "id": "penetration_testing",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Find and safely exploit weaknesses in apps and networks"
+    },
+    {
+     "id": "computer_networking",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Map and attack networks, services and protocols"
+    },
+    {
+     "id": "linux_admin",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Live in Kali Linux and the command line"
+    },
+    {
+     "id": "python",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Write quick exploit and automation scripts"
+    },
+    {
+     "id": "writing",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Write reports that explain risk and fixes to developers and managers"
+    },
+    {
+     "id": "web_frontend",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Understand how web apps, cookies and JavaScript work in order to attack them"
+    },
+    {
+     "id": "threat_analysis",
+     "importance": 2,
+     "essential": false,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Emulate real attacker techniques"
+    },
+    {
+     "id": "curiosity_learning",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Keep learning new tools and attack techniques constantly"
+    },
+    {
+     "id": "initiative",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Keep trying new angles when the obvious attacks fail"
+    },
+    {
+     "id": "integrity",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Stay strictly inside scope and handle client secrets responsibly"
+    }
+   ],
+   "differentiating_skills": [
+    "penetration_testing",
+    "initiative",
+    "web_frontend"
+   ],
+   "motivations": {
+    "primary": [
+     "problem_solving",
+     "competition",
+     "mastery"
+    ],
+    "secondary": [
+     "adventure",
+     "variety"
+    ],
+    "why_rewarding": "It is puzzle-solving against a real target: the moment an attack chain works is a genuine thrill, and every engagement is different.",
+    "drawn_to": "Students who play CTFs, love figuring out how things break and like proving it.",
+    "not_for": "People who dislike writing reports, constant self-study, or deadline-driven client work."
+   },
+   "dims": {
+    "collab": -1,
+    "structure": 1,
+    "mode": 1,
+    "level": 1,
+    "pace": 1,
+    "variability": 2,
+    "audience": 1,
+    "autonomy": 1,
+    "breadth": 0,
+    "horizon": 1,
+    "stability": 0,
+    "competition": 0,
+    "schedule": 1,
+    "location": 1,
+    "physical": -2
+   },
+   "experience": {
+    "stressors": [
+     "Report deadlines at the end of each engagement",
+     "Pressure to find something serious",
+     "Keeping skills current"
+    ],
+    "frustrations": [
+     "Report writing takes a large share of time",
+     "Clients who never fix findings",
+     "Repetitive compliance-driven tests"
+    ],
+    "burnout_risk": "medium",
+    "hours": "40-50; longer near report deadlines; some night testing to avoid disrupting clients",
+    "work_life": "Remote-friendly and project-based; utilization targets can push hours up.",
+    "loves": [
+     "Getting in",
+     "Variety of targets",
+     "Respect for hard-earned skills"
+    ],
+    "dislikes": [
+     "Report grind",
+     "Scoping restrictions",
+     "Same findings over and over"
+    ]
+   },
+   "pay": {
+    "region": "US",
+    "currency": "USD",
+    "entry": {
+     "low": null,
+     "high": null
+    },
+    "mid": {
+     "low": 122132,
+     "high": 143000
+    },
+    "senior": {
+     "low": null,
+     "high": null
+    },
+    "median": 129180,
+    "median_basis": "BLS OOH May 2025 median for SOC 15-1212 Information security analysts ($129,180; May 2024 was $124,910). O*NET classifies penetration testers separately (15-1299.04) but this search did not return a BLS wage for that group.",
+    "confidence": "sourced",
+    "source_ids": [
+     "s1",
+     "s15",
+     "s16",
+     "s17"
+    ],
+    "structure": "Base salary; consulting bonuses tied to utilization; bug bounties as optional side income",
+    "variability": "medium",
+    "factors": [
+     "OSCP and other hands-on certs",
+     "Consulting vs in-house",
+     "Clearance",
+     "Specialty (web, cloud, red team)"
+    ],
+    "geography": "Largely remote, so pay varies more by employer than location; DC-area cleared roles pay a premium.",
+    "notes": "Mid range runs from Indeed's average base ($122,132) to Glassdoor's average total pay ($143,000, July 2025, as reported by Coursera). Payscale's mid-career average is $125,165. No reliable entry-level-only figure found; sources disagree widely."
+   },
+   "outlook": {
+    "demand": "growing",
+    "projection": {
+     "pct": 21,
+     "period": "2025-2035",
+     "basis": "BLS OOH projection for SOC 15-1212 Information security analysts (all security specialties combined; not specialty-specific)",
+     "source_id": "s1"
+    },
+    "trends": [
+     "Compliance rules (PCI DSS, SOC 2, cyber insurance) require regular pentests",
+     "Growth of continuous and automated testing platforms",
+     "More cloud and API testing"
+    ],
+    "emerging": [
+     "Testing AI and LLM applications",
+     "Continuous automated red teaming"
+    ],
+    "ai_exposure": "medium",
+    "ai_notes": "AI helps with recon, scanning and drafting reports; creative attack chaining and judging real business impact remain human strengths.",
+    "stability": "Compliance-driven demand is steady, but entry-level openings are few and competitive.",
+    "advancement": "Strong for skilled testers; seniors move into red team leadership or open their own consultancy.",
+    "future_specializations": [
+     "AI red teaming",
+     "Cloud penetration testing",
+     "OT/ICS testing"
+    ]
+   },
+   "confidence": 0.55,
+   "missing": [
+    "pay.entry",
+    "pay.senior",
+    "employers"
+   ],
+   "claims": [
+    {
+     "text": "BLS projects information security analyst employment to grow 21% from 2025 to 2035, much faster than average, with about 14,100 openings a year",
+     "source_id": "s1",
+     "kind": "verified"
+    },
+    {
+     "text": "In ISC2's 2025 hiring survey, 89% of hiring managers would consider entry-level candidates with only entry-level security certifications, and 84% use skills-based assessments for entry and junior applicants",
+     "source_id": "s27",
+     "kind": "verified"
+    },
+    {
+     "text": "Practitioners describe the pentest report as the tangible product clients pay for",
+     "source_id": "s35",
+     "kind": "common_pattern"
+    },
+    {
+     "text": "Testers are advised to write methodology and findings during the engagement rather than reconstructing them afterward",
+     "source_id": "s34",
+     "kind": "common_pattern"
+    },
+    {
+     "text": "A typical pentest day mixes scoping review, recon, manual testing, evidence capture and reporting",
+     "source_id": "s36",
+     "kind": "common_pattern"
+    },
+    {
+     "text": "Entry-level pentest roles are scarce and usually go to candidates with demonstrated skills (CTFs, certifications) or prior IT/SOC experience",
+     "kind": "inference"
+    }
+   ],
+   "researched_at": "2026-12-06"
+  },
+  {
+   "id": "cyber.application_security",
+   "name": "Application and product security",
+   "parent_field": "cyber",
+   "subcategory": "Making software secure as it is built",
+   "status": "established",
+   "summary": "You work with software developers to find and fix security bugs in apps before they ship, through code review, security testing and building safe-by-default tools.",
+   "titles": {
+    "entry": [
+     "Application Security Engineer I",
+     "Security Software Engineer (new grad)",
+     "Product Security Intern"
+    ],
+    "common": [
+     "Application Security Engineer",
+     "Product Security Engineer",
+     "Security Software Engineer"
+    ],
+    "alternative": [
+     "AppSec Engineer",
+     "Software Security Engineer",
+     "DevSecOps Engineer",
+     "Secure Code Reviewer"
+    ]
+   },
+   "industries": [
+    "Tech and SaaS",
+    "Banking and fintech",
+    "E-commerce",
+    "Healthcare tech",
+    "Security tool vendors"
+   ],
+   "employers": [
+    "Google",
+    "Meta",
+    "Microsoft",
+    "Cisco"
+   ],
+   "seniority": [
+    {
+     "level": "entry",
+     "title": "Application Security Engineer I / Security SWE",
+     "years": "0-2"
+    },
+    {
+     "level": "mid",
+     "title": "Application Security Engineer",
+     "years": "2-5"
+    },
+    {
+     "level": "senior",
+     "title": "Senior / Staff Product Security Engineer",
+     "years": "5-10"
+    },
+    {
+     "level": "lead",
+     "title": "Head of Application Security",
+     "years": "10+"
+    }
+   ],
+   "progression": "Software engineer or security intern -> AppSec engineer -> senior/staff product security engineer -> AppSec lead or security architect",
+   "related": [
+    "swe.backend",
+    "cyber.offensive_security",
+    "cyber.security_engineering",
+    "swe.qa_automation"
+   ],
+   "education": {
+    "typical": "Bachelor's in computer science; most AppSec engineers can write production code, and many started as software engineers",
+    "certifications": [
+     "Burp Suite Certified Practitioner",
+     "OSWE",
+     "GIAC GWEB"
+    ],
+    "pathways": [
+     "Software engineering internship plus security electives",
+     "Security intern on a product security team",
+     "Bug bounty findings in web apps",
+     "Start as a developer, then move to the security team"
+    ]
+   },
+   "new_grad_access": "medium",
+   "work": {
+    "description": "Application security engineers sit between the security team and the developers. You review designs for new features and ask how they could be abused (threat modeling), read code looking for bugs like injection or broken access control, run and tune scanning tools in the build pipeline, and triage reports from bug bounty hunters. The best AppSec work is building things: a secure login library, a check that blocks secrets from being committed, guardrails that make the safe way the easy way for hundreds of developers. Success means fewer vulnerabilities shipped without slowing teams down.",
+    "responsibilities": [
+     "Threat-model new features and services with engineering teams",
+     "Review code and pull requests for security bugs",
+     "Run and tune SAST, DAST and dependency scanners in CI/CD",
+     "Triage bug bounty and pentest findings and help developers fix them",
+     "Build secure-by-default libraries and guardrails"
+    ],
+    "day_to_day": [
+     "Read a pull request that adds file uploads and point out that it does not check file types",
+     "Triage a bug bounty report claiming an account takeover, reproduce it and set a severity",
+     "Tune a Semgrep rule that is flagging hundreds of false positives",
+     "Join a design review for a new payments API and list how it could be abused",
+     "Upgrade a vulnerable open-source library across dozens of services"
+    ],
+    "weekly": [
+     "Office hours for developers with security questions",
+     "Review the vulnerability backlog with engineering managers",
+     "Design reviews for upcoming features",
+     "Bug bounty triage rotation"
+    ],
+    "projects": [
+     "Roll out secret scanning across every repository",
+     "Build a shared authorization library for all services",
+     "Run a security training on the OWASP Top 10 for new engineers",
+     "Threat-model the company's new AI feature"
+    ],
+    "problems_solved": [
+     "How could this feature be abused?",
+     "How do we stop the same class of bug from happening again?",
+     "How do we fix 500 vulnerability alerts without blocking every team?"
+    ],
+    "stakeholders": [
+     "Software engineers and their managers",
+     "Product managers",
+     "Bug bounty researchers",
+     "Security engineering and SOC",
+     "Compliance teams"
+    ],
+    "collaboration": "Heavy: you advise, review and persuade developers daily, and also write code and tooling of your own.",
+    "environment": "Office, hybrid or remote at software companies; small security team supporting many engineering teams.",
+    "tools": [
+     "Burp Suite",
+     "Semgrep, CodeQL, Snyk, Checkmarx (code and dependency scanning)",
+     "GitHub/GitLab and CI pipelines",
+     "Python, Go, Java or JavaScript",
+     "Threat modeling templates",
+     "HackerOne or Bugcrowd (bug bounty)",
+     "Jira"
+    ],
+    "kpis": [
+     "Critical vulnerabilities shipped to production",
+     "Time to fix vulnerabilities",
+     "Scanner false-positive rate",
+     "Adoption of secure libraries",
+     "Bug bounty response time"
+    ],
+    "strategic_vs_exec": "Mix of hands-on review and tooling with strategic influence over how the company builds software; seniors set security standards across engineering.",
+    "entry_vs_senior": "Juniors triage scanner and bounty findings and review code; seniors lead threat models for critical systems and design company-wide guardrails."
+   },
+   "skills": [
+    {
+     "id": "secure_code_review",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Spot injection, access control and auth bugs in code and designs"
+    },
+    {
+     "id": "software_dev",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Write code and tooling, and understand how developers work"
+    },
+    {
+     "id": "penetration_testing",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Test web apps and APIs with Burp Suite to confirm a bug is real"
+    },
+    {
+     "id": "version_control",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Review pull requests and work in Git-based pipelines"
+    },
+    {
+     "id": "infrastructure_automation",
+     "importance": 2,
+     "essential": false,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Put security scanners into CI/CD pipelines"
+    },
+    {
+     "id": "system_design",
+     "importance": 2,
+     "essential": false,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Threat-model how services, APIs and data stores fit together"
+    },
+    {
+     "id": "persuasion",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Convince busy developers to fix a bug now"
+    },
+    {
+     "id": "teaching_explaining",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Explain vulnerabilities and fixes in developer terms"
+    },
+    {
+     "id": "threat_analysis",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Think like an attacker about a feature"
+    }
+   ],
+   "differentiating_skills": [
+    "secure_code_review",
+    "software_dev",
+    "persuasion"
+   ],
+   "motivations": {
+    "primary": [
+     "building",
+     "problem_solving",
+     "influence"
+    ],
+    "secondary": [
+     "mastery",
+     "helping"
+    ],
+    "why_rewarding": "You fix whole classes of bugs at once and make the safe way the easy way for every developer at the company.",
+    "drawn_to": "Students who like coding and also like breaking things, and who enjoy teaching others.",
+    "not_for": "People who do not want to read and write code, or who dislike negotiating with other teams."
+   },
+   "dims": {
+    "collab": 2,
+    "structure": 1,
+    "mode": 2,
+    "level": 0,
+    "pace": 1,
+    "variability": 1,
+    "audience": 1,
+    "autonomy": 1,
+    "breadth": 0,
+    "horizon": 0,
+    "stability": -1,
+    "competition": -1,
+    "schedule": 1,
+    "location": 2,
+    "physical": -2
+   },
+   "experience": {
+    "stressors": [
+     "Being seen as the team that slows releases",
+     "A critical bug found in production",
+     "Huge vulnerability backlogs"
+    ],
+    "frustrations": [
+     "Scanner noise",
+     "Developers deprioritizing security fixes",
+     "Too few AppSec engineers per developer"
+    ],
+    "burnout_risk": "medium",
+    "hours": "40-45; occasional urgent work when a critical vulnerability is reported",
+    "work_life": "Similar to software engineering: mostly regular hours, remote-friendly, rare emergencies.",
+    "loves": [
+     "Building secure tools",
+     "Hacking your own company's apps",
+     "Being the expert developers ask"
+    ],
+    "dislikes": [
+     "Nagging teams about fixes",
+     "Compliance checkbox work",
+     "False positives"
+    ]
+   },
+   "pay": {
+    "region": "US",
+    "currency": "USD",
+    "entry": {
+     "low": 91400,
+     "high": 226000
+    },
+    "mid": {
+     "low": 138117,
+     "high": 148366
+    },
+    "senior": {
+     "low": 172529,
+     "high": null
+    },
+    "median": 129180,
+    "median_basis": "BLS OOH May 2025 median for SOC 15-1212 Information security analysts ($129,180; May 2024 was $124,910). BLS does not separate application security engineers; many are counted as software developers instead.",
+    "confidence": "sourced",
+    "source_ids": [
+     "s1",
+     "s18",
+     "s19",
+     "s20",
+     "s21",
+     "s22"
+    ],
+    "structure": "Base salary plus bonus; stock is a large share at big tech companies",
+    "variability": "high",
+    "factors": [
+     "Big tech vs other employers (stock)",
+     "Coding depth",
+     "Metro area",
+     "Level"
+    ],
+    "geography": "Highest at Bay Area, Seattle and New York tech companies; remote roles common.",
+    "notes": "Entry range is total compensation for entry-level security software engineers on Levels.fyi company pages: about $91.4K at Cisco (Grade 4) up to about $192K at Google (L3) and $226K at Meta (E3); these are self-reported, big-tech-heavy and not a national benchmark. Mid range runs from ZipRecruiter's AppSec average ($138,117, Aug 2026) to Indeed's average ($148,366, June 2026); senior low is Indeed's senior AppSec average ($172,529). Payscale and Salary.com report lower base-only averages (~$97K)."
+   },
+   "outlook": {
+    "demand": "growing",
+    "projection": {
+     "pct": 21,
+     "period": "2025-2035",
+     "basis": "BLS OOH projection for SOC 15-1212 Information security analysts (all security specialties combined; not specialty-specific)",
+     "source_id": "s1"
+    },
+    "trends": [
+     "'Shift left': security checks moved into developer pipelines",
+     "Software supply chain security (open-source dependencies, SBOMs)",
+     "AI-generated code increases review volume"
+    ],
+    "emerging": [
+     "Securing LLM and AI features (prompt injection, data leakage)"
+    ],
+    "ai_exposure": "medium",
+    "ai_notes": "AI code scanners and AI-written fixes take over some triage and simple fixes, while AI-written code creates more to review; threat modeling and design judgment stay human.",
+    "stability": "Strong at software-heavy companies; tied to tech hiring cycles.",
+    "advancement": "Good; staff-level product security engineers and architects are in demand.",
+    "future_specializations": [
+     "AI/LLM application security",
+     "Software supply chain security"
+    ]
+   },
+   "confidence": 0.6,
+   "missing": [
+    "pay.senior.high"
+   ],
+   "claims": [
+    {
+     "text": "BLS projects information security analyst employment to grow 21% from 2025 to 2035, much faster than average, with about 14,100 openings a year",
+     "source_id": "s1",
+     "kind": "verified"
+    },
+    {
+     "text": "In ISC2's 2025 hiring survey, 89% of hiring managers would consider entry-level candidates with only entry-level security certifications, and 84% use skills-based assessments for entry and junior applicants",
+     "source_id": "s27",
+     "kind": "verified"
+    },
+    {
+     "text": "Indeed reports an average application security engineer salary of $148,366 and $172,529 for senior roles (June 2026)",
+     "source_id": "s18",
+     "kind": "verified"
+    },
+    {
+     "text": "Entry-level security software engineer total compensation on Levels.fyi is about $192K at Google L3 and $226K at Meta E3",
+     "source_id": "s20",
+     "kind": "verified"
+    },
+    {
+     "text": "AppSec engineers typically come from software development and spend much of their time advising and persuading developers",
+     "kind": "common_pattern"
+    }
+   ],
+   "researched_at": "2026-12-06"
+  },
+  {
+   "id": "cyber.security_engineering",
+   "name": "Security engineering (cloud, network and identity)",
+   "parent_field": "cyber",
+   "subcategory": "Building and running the defenses",
+   "status": "established",
+   "summary": "You build and run the defenses themselves: locking down cloud accounts, controlling who can log in to what, setting up firewalls and security tools, and making sure known holes get patched.",
+   "titles": {
+    "entry": [
+     "Security Engineer I",
+     "IT Security Intern",
+     "Associate Security Engineer",
+     "Vulnerability Management Analyst"
+    ],
+    "common": [
+     "Security Engineer",
+     "Cloud Security Engineer",
+     "Information Security Engineer"
+    ],
+    "alternative": [
+     "Network Security Engineer",
+     "Identity and Access Management (IAM) Engineer",
+     "Infrastructure Security Engineer",
+     "Security Administrator",
+     "Vulnerability Management Engineer"
+    ]
+   },
+   "industries": [
+    "Tech and SaaS",
+    "Banks and insurance",
+    "Healthcare",
+    "Government and defense contractors",
+    "Retail and e-commerce",
+    "Universities"
+   ],
+   "employers": [],
+   "seniority": [
+    {
+     "level": "entry",
+     "title": "Security Engineer I / Security Administrator",
+     "years": "0-2"
+    },
+    {
+     "level": "mid",
+     "title": "Security Engineer / Cloud Security Engineer",
+     "years": "2-5"
+    },
+    {
+     "level": "senior",
+     "title": "Senior Security Engineer",
+     "years": "5-8"
+    },
+    {
+     "level": "lead",
+     "title": "Security Architect / Staff Security Engineer",
+     "years": "8+"
+    }
+   ],
+   "progression": "IT, systems or cloud admin (or security intern) -> security engineer -> senior / cloud security engineer -> security architect or security engineering manager",
+   "related": [
+    "swe.devops_sre",
+    "cyber.application_security",
+    "cyber.soc_analysis",
+    "cyber.grc"
+   ],
+   "education": {
+    "typical": "Bachelor's in computer science, IT or cybersecurity; many come from IT, network or cloud administration",
+    "certifications": [
+     "CompTIA Security+",
+     "AWS Certified Security - Specialty",
+     "Microsoft SC-300 / AZ-500",
+     "CCNA (network-focused roles)",
+     "CISSP (later career)"
+    ],
+    "pathways": [
+     "IT or security internship",
+     "Help desk or sysadmin job, then security",
+     "Cloud certification plus a home lab with AWS/Azure free tiers",
+     "Student IT security team at a university"
+    ]
+   },
+   "new_grad_access": "medium",
+   "work": {
+    "description": "Security engineers build and maintain the controls that keep attackers out. In the cloud, you set rules so storage buckets are never public and every account needs multi-factor login. In identity, you manage single sign-on (Okta, Entra ID) and make sure people lose access when they leave. On the network side, you manage firewalls and VPNs. You also run vulnerability management: scanning thousands of machines with tools like Tenable or Qualys and chasing teams to patch the critical holes. Increasingly the work is code: Terraform, Python and automation that apply security settings everywhere at once.",
+    "responsibilities": [
+     "Configure and maintain security tools (EDR, firewalls, email security, SSO/MFA)",
+     "Harden cloud accounts in AWS, Azure or GCP",
+     "Run vulnerability scanning and drive patching",
+     "Automate security controls with code",
+     "Support the SOC and incident responders with fixes during incidents"
+    ],
+    "day_to_day": [
+     "Write a Terraform rule that blocks anyone from creating a public S3 bucket",
+     "Review a cloud security posture alert that 40 virtual machines have open SSH ports and work with owners to close them",
+     "Remove access for 15 departing employees in Okta and fix a broken automated offboarding flow",
+     "Pull the weekly Tenable scan, sort critical vulnerabilities by internet exposure and open tickets for the owners",
+     "Roll out an EDR agent update to 2,000 laptops and troubleshoot the 30 that failed"
+    ],
+    "weekly": [
+     "Vulnerability review meeting with IT and engineering",
+     "Change-review board for firewall and access changes",
+     "Access reviews for sensitive systems",
+     "Tune tools with the SOC"
+    ],
+    "projects": [
+     "Roll out phishing-resistant MFA (security keys) company-wide",
+     "Move firewall rules into code",
+     "Set up guardrails for a new AWS organization",
+     "Replace the VPN with zero-trust access"
+    ],
+    "problems_solved": [
+     "How do we make the secure configuration the default everywhere?",
+     "Who has access to what, and should they?",
+     "Which of 10,000 vulnerabilities do we fix first?"
+    ],
+    "stakeholders": [
+     "IT and cloud/platform teams",
+     "SOC analysts",
+     "Software engineers",
+     "GRC and auditors",
+     "Tool vendors"
+    ],
+    "collaboration": "Project-based work with IT, cloud and engineering teams; you often need other teams to make changes, so negotiation matters.",
+    "environment": "Office, hybrid or remote; security teams of 3-30 depending on company size; some on-call for tool outages and incidents.",
+    "tools": [
+     "AWS, Azure, GCP",
+     "Terraform",
+     "Okta or Microsoft Entra ID",
+     "Palo Alto or Fortinet firewalls",
+     "Tenable, Qualys or Rapid7 (vulnerability scanning)",
+     "Wiz or Prisma Cloud (cloud security posture)",
+     "CrowdStrike or Microsoft Defender",
+     "Python, PowerShell, Bash"
+    ],
+    "kpis": [
+     "Critical vulnerabilities past due",
+     "Percent of accounts with MFA",
+     "Cloud misconfigurations open",
+     "Time to remove departed users' access",
+     "Tool coverage across devices"
+    ],
+    "strategic_vs_exec": "Mostly building and operating; seniors and architects choose which controls and tools the company invests in.",
+    "entry_vs_senior": "Juniors run scans, process access requests and maintain tools; seniors design security architecture, automate at scale and lead big rollouts."
+   },
+   "skills": [
+    {
+     "id": "cloud",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Secure AWS, Azure or GCP accounts and services"
+    },
+    {
+     "id": "identity_access_mgmt",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Run SSO, MFA and access reviews so the right people have the right access"
+    },
+    {
+     "id": "computer_networking",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Design and manage firewalls, VPNs and network segments"
+    },
+    {
+     "id": "infrastructure_automation",
+     "importance": 2,
+     "essential": true,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "Apply security settings everywhere with Terraform and pipelines"
+    },
+    {
+     "id": "linux_admin",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Harden and troubleshoot Linux servers"
+    },
+    {
+     "id": "python",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Automate access, scanning and reporting tasks"
+    },
+    {
+     "id": "security_ops",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Keep EDR and logging tools working for the SOC"
+    },
+    {
+     "id": "risk_assessment",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Prioritize vulnerabilities by real exposure"
+    },
+    {
+     "id": "systems_thinking",
+     "importance": 2,
+     "essential": false,
+     "level": "advanced",
+     "trainable": true,
+     "usage": "See how one change affects thousands of systems"
+    },
+    {
+     "id": "stakeholder_mgmt",
+     "importance": 2,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Get other teams to patch and change configurations"
+    }
+   ],
+   "differentiating_skills": [
+    "identity_access_mgmt",
+    "cloud",
+    "infrastructure_automation"
+   ],
+   "motivations": {
+    "primary": [
+     "building",
+     "security",
+     "problem_solving"
+    ],
+    "secondary": [
+     "mastery",
+     "tangible"
+    ],
+    "why_rewarding": "You build the locks and walls; every control you roll out quietly blocks attacks you never see.",
+    "drawn_to": "Students who like setting up systems, cloud labs and automation, and want a builder role in security.",
+    "not_for": "People who want constant excitement or investigation, or who dislike chasing other teams to make changes."
+   },
+   "dims": {
+    "collab": 1,
+    "structure": 0,
+    "mode": 2,
+    "level": 1,
+    "pace": 0,
+    "variability": 0,
+    "audience": -1,
+    "autonomy": 0,
+    "breadth": 1,
+    "horizon": -1,
+    "stability": -1,
+    "competition": -1,
+    "schedule": 0,
+    "location": 1,
+    "physical": -2
+   },
+   "experience": {
+    "stressors": [
+     "A tool change that breaks logins for the whole company",
+     "Critical vulnerability emergencies (patch everything this week)",
+     "On-call for security tools"
+    ],
+    "frustrations": [
+     "Teams that will not patch",
+     "Endless vulnerability backlogs",
+     "Tool sprawl"
+    ],
+    "burnout_risk": "medium",
+    "hours": "40-45; occasional after-hours change windows and emergency patching",
+    "work_life": "Mostly regular hours and remote-friendly; maintenance windows and big vulnerability news can mean late nights.",
+    "loves": [
+     "Building and automating",
+     "Visible improvements (MFA everywhere)",
+     "Breadth of technology"
+    ],
+    "dislikes": [
+     "Patch chasing",
+     "Being blamed for friction",
+     "Legacy systems"
+    ]
+   },
+   "pay": {
+    "region": "US",
+    "currency": "USD",
+    "entry": {
+     "low": null,
+     "high": null
+    },
+    "mid": {
+     "low": 136485,
+     "high": 140052
+    },
+    "senior": {
+     "low": null,
+     "high": null
+    },
+    "median": 129180,
+    "median_basis": "BLS OOH May 2025 median for SOC 15-1212 Information security analysts ($129,180; May 2024 was $124,910). Security engineers are often counted under this SOC or under network/computer systems administrators; BLS does not publish a security-engineer-only figure.",
+    "confidence": "sourced",
+    "source_ids": [
+     "s1",
+     "s23",
+     "s24"
+    ],
+    "structure": "Base salary plus bonus; stock at tech companies",
+    "variability": "medium",
+    "factors": [
+     "Cloud specialization",
+     "Industry (tech and finance pay more)",
+     "Certifications",
+     "Metro area"
+    ],
+    "geography": "Highest in Bay Area, Seattle, New York and DC; many roles are remote or hybrid.",
+    "notes": "Mid range is the 2025 cloud security engineer average base from Payscale ($136,485; its base range is $77K-$144K) to Built In ($140,052; average total compensation $166,163). Salary.com reports a much lower $93,037 (Apr 2025) and Glassdoor $168,516 (June 2026). No source found specifically for entry-level or senior security engineers; general (non-cloud) security engineers likely earn somewhat less."
+   },
+   "outlook": {
+    "demand": "growing",
+    "projection": {
+     "pct": 21,
+     "period": "2025-2035",
+     "basis": "BLS OOH projection for SOC 15-1212 Information security analysts (all security specialties combined; not specialty-specific)",
+     "source_id": "s1"
+    },
+    "trends": [
+     "Cloud migration moves security work into code",
+     "Identity is the new perimeter: SSO, MFA and zero trust",
+     "Vulnerability volumes keep rising"
+    ],
+    "emerging": [
+     "Securing AI agents' access and identities",
+     "Exposure management platforms"
+    ],
+    "ai_exposure": "medium",
+    "ai_notes": "AI helps write policies-as-code and prioritize vulnerabilities; designing controls and changing real systems safely stays human.",
+    "stability": "Strong: every organization needs these controls, and regulations and insurers require them.",
+    "advancement": "Good; path to security architect, staff engineer or management.",
+    "future_specializations": [
+     "Cloud security architecture",
+     "Identity security engineering",
+     "AI agent security"
+    ]
+   },
+   "confidence": 0.6,
+   "missing": [
+    "pay.entry",
+    "pay.senior",
+    "employers"
+   ],
+   "claims": [
+    {
+     "text": "BLS projects information security analyst employment to grow 21% from 2025 to 2035, much faster than average, with about 14,100 openings a year",
+     "source_id": "s1",
+     "kind": "verified"
+    },
+    {
+     "text": "In ISC2's 2025 hiring survey, 89% of hiring managers would consider entry-level candidates with only entry-level security certifications, and 84% use skills-based assessments for entry and junior applicants",
+     "source_id": "s27",
+     "kind": "verified"
+    },
+    {
+     "text": "Payscale reports a 2025 average cloud security engineer salary of $136,485 with a base range of $77K-$144K",
+     "source_id": "s23",
+     "kind": "verified"
+    },
+    {
+     "text": "Built In reports a cloud security engineer average of $140,052 and average total compensation of $166,163",
+     "source_id": "s24",
+     "kind": "verified"
+    },
+    {
+     "text": "Many security engineers move in from IT, sysadmin or cloud operations roles",
+     "kind": "common_pattern"
+    },
+    {
+     "text": "In ISC2's 2025 survey, 90% of hiring managers would consider candidates with only previous IT work experience",
+     "source_id": "s27",
+     "kind": "verified"
+    }
+   ],
+   "researched_at": "2026-12-06"
+  },
+  {
+   "id": "cyber.grc",
+   "name": "Governance, risk and compliance (GRC)",
+   "parent_field": "cyber",
+   "subcategory": "Security policy, audits and risk",
+   "status": "established",
+   "summary": "You make sure a company's security meets the rules and promises it has made: you run security audits, keep track of risks, write policies and answer customers' security questionnaires.",
+   "titles": {
+    "entry": [
+     "GRC Analyst I",
+     "IT Security Compliance Intern",
+     "IT Audit Associate",
+     "Security Compliance Analyst"
+    ],
+    "common": [
+     "GRC Analyst",
+     "Security Compliance Analyst",
+     "IT Risk Analyst",
+     "Cyber Risk Analyst"
+    ],
+    "alternative": [
+     "Information Security Analyst (GRC)",
+     "IT Auditor",
+     "Third-Party Risk Analyst",
+     "Security Assurance Analyst",
+     "Cyber Risk Consultant"
+    ]
+   },
+   "industries": [
+    "SaaS and tech",
+    "Banks and insurance",
+    "Healthcare",
+    "Big Four and advisory firms",
+    "Government and defense contractors"
+   ],
+   "employers": [],
+   "seniority": [
+    {
+     "level": "entry",
+     "title": "GRC Analyst I / IT Audit Associate",
+     "years": "0-2"
+    },
+    {
+     "level": "mid",
+     "title": "GRC Analyst / Senior Analyst",
+     "years": "2-5"
+    },
+    {
+     "level": "senior",
+     "title": "GRC Manager / Cyber Risk Manager",
+     "years": "5-10"
+    },
+    {
+     "level": "lead",
+     "title": "Director of GRC / CISO",
+     "years": "10+"
+    }
+   ],
+   "progression": "IT audit associate or GRC analyst -> senior analyst -> GRC or risk manager -> director of GRC -> CISO (some)",
+   "related": [
+    "accounting.internal_audit",
+    "legal.compliance",
+    "consult.technology",
+    "cyber.security_engineering"
+   ],
+   "education": {
+    "typical": "Bachelor's in information systems, cybersecurity, accounting or business; deep coding is not required but technical literacy is",
+    "certifications": [
+     "CompTIA Security+",
+     "CISA",
+     "ISO 27001 Lead Implementer/Auditor",
+     "CRISC (later)",
+     "CISSP (later)"
+    ],
+    "pathways": [
+     "IT audit or risk advisory internship at a Big Four firm",
+     "Compliance intern at a SaaS company preparing for SOC 2",
+     "Information systems or accounting degree with security electives",
+     "Move from IT or audit into security GRC"
+    ]
+   },
+   "new_grad_access": "high",
+   "work": {
+    "description": "GRC analysts handle the rules side of security. A SaaS company selling to banks must prove its security through a SOC 2 audit; you collect the evidence (screenshots, access reviews, policy approvals), walk auditors through how each control works and track fixes for anything that failed. You keep a risk register: a list of the company's biggest security risks, who owns them and what is being done. You map controls to frameworks like NIST CSF, ISO 27001 or HIPAA, write and update security policies, review vendors before the company shares data with them, and answer long security questionnaires from customers. The work is more documents, spreadsheets and meetings than terminals.",
+    "responsibilities": [
+     "Run the yearly SOC 2, ISO 27001 or similar audit cycle",
+     "Maintain the risk register and run risk assessments",
+     "Write and update security policies and standards",
+     "Review third-party vendors' security",
+     "Answer customer security questionnaires and support sales deals"
+    ],
+    "day_to_day": [
+     "Collect evidence that every new hire finished security training and upload it to Vanta or Drata for the auditor",
+     "Fill out a 250-question security questionnaire for a bank customer, chasing engineers for answers",
+     "Run a quarterly access review: send managers lists of who has access to production and record their approvals",
+     "Score a new vendor's security from their SOC 2 report and decide if extra controls are needed",
+     "Map one control (for example, encryption at rest) to SOC 2, ISO 27001 and NIST CSF requirements in a spreadsheet"
+    ],
+    "weekly": [
+     "Remediation tracking with control owners",
+     "Risk committee or security leadership updates",
+     "Auditor check-ins during audit season",
+     "Policy exception reviews"
+    ],
+    "projects": [
+     "First SOC 2 Type II audit for a startup",
+     "ISO 27001 certification",
+     "Build a third-party risk program",
+     "Gap assessment against a new regulation"
+    ],
+    "problems_solved": [
+     "Can we prove to customers and auditors that we are secure?",
+     "What are our biggest security risks and who owns them?",
+     "Can we trust this vendor with our data?"
+    ],
+    "stakeholders": [
+     "Auditors",
+     "Engineering and IT control owners",
+     "Legal and privacy teams",
+     "Sales teams (customer questionnaires)",
+     "Executives and the board"
+    ],
+    "collaboration": "Very collaborative: most of the job is coordinating evidence and fixes with other teams and explaining requirements in plain language.",
+    "environment": "Office, hybrid or remote; regular business hours; small GRC teams inside security, or client teams at advisory firms.",
+    "tools": [
+     "Vanta, Drata or AuditBoard (compliance automation)",
+     "ServiceNow GRC or Archer",
+     "Excel/Google Sheets",
+     "Jira",
+     "Confluence or SharePoint for policies",
+     "NIST CSF, ISO 27001, SOC 2, PCI DSS, HIPAA frameworks"
+    ],
+    "kpis": [
+     "Audit findings / exceptions",
+     "On-time evidence collection",
+     "Risks with owners and treatment plans",
+     "Questionnaire turnaround time",
+     "Vendor reviews completed"
+    ],
+    "strategic_vs_exec": "Juniors execute audits and evidence collection; managers decide risk appetite and advise leadership on priorities.",
+    "entry_vs_senior": "Juniors gather evidence, track remediation and fill out questionnaires; seniors design control programs, own the risk register and present to executives and the board."
+   },
+   "skills": [
+    {
+     "id": "compliance",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Translate SOC 2, ISO 27001 and NIST requirements into concrete controls"
+    },
+    {
+     "id": "security_frameworks",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Map controls across frameworks so one fix satisfies several audits"
+    },
+    {
+     "id": "risk_assessment",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Rate and track security risks in a risk register"
+    },
+    {
+     "id": "audit_testing",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Test controls and prepare evidence for auditors"
+    },
+    {
+     "id": "writing",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Write policies and questionnaire answers that are accurate and clear"
+    },
+    {
+     "id": "stakeholder_mgmt",
+     "importance": 3,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Get engineers and managers to provide evidence and fix gaps on time"
+    },
+    {
+     "id": "organization",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Track hundreds of controls, deadlines and owners"
+    },
+    {
+     "id": "spreadsheets",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Build control matrices and trackers"
+    },
+    {
+     "id": "attention_to_detail",
+     "importance": 2,
+     "essential": true,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Catch gaps before the auditor does"
+    },
+    {
+     "id": "computer_networking",
+     "importance": 1,
+     "essential": false,
+     "level": "entry",
+     "trainable": true,
+     "usage": "Understand the technical controls well enough to judge them"
+    }
+   ],
+   "differentiating_skills": [
+    "security_frameworks",
+    "compliance",
+    "stakeholder_mgmt"
+   ],
+   "motivations": {
+    "primary": [
+     "security",
+     "helping",
+     "achievement"
+    ],
+    "secondary": [
+     "influence",
+     "people"
+    ],
+    "why_rewarding": "You turn security into something the business can prove and plan around, and your work directly unblocks big customer deals.",
+    "drawn_to": "Students who like organizing, writing and working with people, and want into security without heavy coding.",
+    "not_for": "People who want hands-on hacking or building, or who find documentation and audits tedious."
+   },
+   "dims": {
+    "collab": 2,
+    "structure": -1,
+    "mode": 1,
+    "level": -1,
+    "pace": -1,
+    "variability": -1,
+    "audience": 1,
+    "autonomy": -1,
+    "breadth": 1,
+    "horizon": -1,
+    "stability": -2,
+    "competition": -2,
+    "schedule": 0,
+    "location": 1,
+    "physical": -2
+   },
+   "experience": {
+    "stressors": [
+     "Audit deadlines",
+     "Chasing busy teams for evidence",
+     "Big deals waiting on your questionnaire answers"
+    ],
+    "frustrations": [
+     "Checkbox compliance that does not improve real security",
+     "Repetitive evidence requests",
+     "Being seen as paperwork"
+    ],
+    "burnout_risk": "low",
+    "hours": "40-45; busier during audit season",
+    "work_life": "Among the most predictable security roles: business hours, little on-call, remote-friendly.",
+    "loves": [
+     "Clear structure",
+     "Seeing a clean audit report",
+     "Working across the business"
+    ],
+    "dislikes": [
+     "Spreadsheet-heavy work",
+     "Distance from hands-on technology",
+     "Repetition"
+    ]
+   },
+   "pay": {
+    "region": "US",
+    "currency": "USD",
+    "entry": {
+     "low": 58928,
+     "high": 72510
+    },
+    "mid": {
+     "low": 72510,
+     "high": 117498
+    },
+    "senior": {
+     "low": null,
+     "high": null
+    },
+    "median": 129180,
+    "median_basis": "BLS OOH May 2025 median for SOC 15-1212 Information security analysts ($129,180; May 2024 was $124,910). GRC analysts fall within this SOC but BLS does not publish a GRC-only figure.",
+    "confidence": "sourced",
+    "source_ids": [
+     "s1",
+     "s25",
+     "s26"
+    ],
+    "structure": "Base salary plus modest bonus; advisory firms have set level-based pay",
+    "variability": "low",
+    "factors": [
+     "Industry (finance and SaaS pay more)",
+     "CISA/ISO certifications",
+     "Advisory vs in-house",
+     "Metro area"
+    ],
+    "geography": "Higher in New York, the Bay Area and DC; many roles are remote.",
+    "notes": "Entry range is the lower part of Salary.com's GRC analyst data (typical range starts at $58,928; average $72,510, Mar 2025). Mid range runs from that average to iSecJobs' 2025 median ($117,498, 107 self-reported salaries). Sources disagree widely; Glassdoor shows higher figures on very few submissions. No reliable senior/manager figure found."
+   },
+   "outlook": {
+    "demand": "growing",
+    "projection": {
+     "pct": 21,
+     "period": "2025-2035",
+     "basis": "BLS OOH projection for SOC 15-1212 Information security analysts (all security specialties combined; not specialty-specific)",
+     "source_id": "s1"
+    },
+    "trends": [
+     "More SaaS companies need SOC 2 and ISO 27001 to sell to enterprises",
+     "New rules: SEC cyber disclosure, state privacy laws, CMMC for defense contractors",
+     "Compliance automation tools take over evidence collection"
+    ],
+    "emerging": [
+     "AI governance and AI risk management (for example ISO 42001)"
+    ],
+    "ai_exposure": "high",
+    "ai_notes": "Compliance platforms and AI already auto-collect evidence and draft questionnaire answers; judgment on risk, auditor negotiation and policy decisions remain human.",
+    "stability": "Steady: regulation and customer demands keep growing.",
+    "advancement": "Clear path to risk manager and director; a common route to CISO for people with business skills.",
+    "future_specializations": [
+     "AI governance",
+     "Privacy engineering and compliance",
+     "CMMC compliance"
+    ]
+   },
+   "confidence": 0.6,
+   "missing": [
+    "pay.senior",
+    "employers"
+   ],
+   "claims": [
+    {
+     "text": "BLS projects information security analyst employment to grow 21% from 2025 to 2035, much faster than average, with about 14,100 openings a year",
+     "source_id": "s1",
+     "kind": "verified"
+    },
+    {
+     "text": "In ISC2's 2025 hiring survey, 89% of hiring managers would consider entry-level candidates with only entry-level security certifications, and 84% use skills-based assessments for entry and junior applicants",
+     "source_id": "s27",
+     "kind": "verified"
+    },
+    {
+     "text": "GRC analyst postings describe gathering SOC 2 evidence, control walkthroughs, tracking remediation, maintaining the risk register, policy upkeep, vendor reviews and quarterly access reviews",
+     "source_id": "s37",
+     "kind": "common_pattern"
+    },
+    {
+     "text": "Salary.com reports a GRC analyst average of $72,510 with most between $58,928 and $104,106 (Mar 2025)",
+     "source_id": "s25",
+     "kind": "verified"
+    },
+    {
+     "text": "iSecJobs reports a 2025 GRC analyst median of $117,498 from 107 self-reported salaries",
+     "source_id": "s26",
+     "kind": "verified"
+    },
+    {
+     "text": "GRC is one of the more accessible security entry points for people without heavy coding skills",
+     "kind": "inference"
+    }
+   ],
+   "researched_at": "2026-12-06"
+  }
+ ],
+ "clusters": [
+  {
+   "id": "cyber.c1",
+   "name": "Defensive operations: catching, investigating and anticipating attacks",
+   "members": [
+    "cyber.soc_analysis",
+    "cyber.incident_response",
+    "cyber.threat_intel"
+   ],
+   "common": "All three are 'blue team' roles that deal with real attackers, use SIEM/EDR data and MITRE ATT&CK, and often share one team; students often think of them as one 'security analyst' job.",
+   "differences": [
+    {
+     "id": "cyber.soc_analysis",
+     "distinct": "Watches the alert queue live and decides fast what is real",
+     "responsibilities": "Alert triage, first containment, escalation",
+     "skills": [
+      "security_ops",
+      "attention_to_detail",
+      "composure_under_pressure"
+     ],
+     "motivations": [
+      "problem_solving",
+      "security"
+     ],
+     "preferences": "Fast-paced, structured playbooks, shift schedule, short horizon"
+    },
+    {
+     "id": "cyber.incident_response",
+     "distinct": "Takes confirmed breaches and reconstructs exactly what the attacker did",
+     "responsibilities": "Forensics, timelines, containment, breach reports",
+     "skills": [
+      "digital_forensics",
+      "investigation",
+      "root_cause"
+     ],
+     "motivations": [
+      "curiosity",
+      "adventure"
+     ],
+     "preferences": "Highly variable, ambiguous, on-call spikes, deep investigation"
+    },
+    {
+     "id": "cyber.threat_intel",
+     "distinct": "Researches attacker groups and writes warnings before attacks happen",
+     "responsibilities": "Actor tracking, briefs, indicator feeds",
+     "skills": [
+      "structured_analytic_techniques",
+      "synthesis",
+      "writing"
+     ],
+     "motivations": [
+      "ideas",
+      "influence"
+     ],
+     "preferences": "Deliberate, more strategic, research and writing, regular hours"
+    }
+   ],
+   "question_ids": [
+    "cyber.q1",
+    "cyber.q2",
+    "cyber.q3",
+    "cyber.q5"
+   ],
+   "fit_patterns": [
+    {
+     "id": "cyber.soc_analysis",
+     "pattern": "Picks the live alert, shift work and quick decisions; enjoys volume and speed"
+    },
+    {
+     "id": "cyber.incident_response",
+     "pattern": "Picks rebuilding the attack timeline and is fine with unpredictable, intense weeks"
+    },
+    {
+     "id": "cyber.threat_intel",
+     "pattern": "Picks researching who the attacker is and writing the brief; likes world events and analysis"
+    }
+   ]
+  },
+  {
+   "id": "cyber.c2",
+   "name": "Builders and breakers",
+   "members": [
+    "cyber.offensive_security",
+    "cyber.application_security",
+    "cyber.security_engineering"
+   ],
+   "common": "Hands-on technical roles that either attack systems or build their defenses; all need strong networking, Linux and scripting, and people move between them.",
+   "differences": [
+    {
+     "id": "cyber.offensive_security",
+     "distinct": "Attacks client systems with permission and writes the report",
+     "responsibilities": "Pentests, red team exercises, findings reports",
+     "skills": [
+      "penetration_testing",
+      "initiative",
+      "writing"
+     ],
+     "motivations": [
+      "competition",
+      "mastery"
+     ],
+     "preferences": "Project-based, high variety, more solo, client-facing readouts"
+    },
+    {
+     "id": "cyber.application_security",
+     "distinct": "Works inside the software process to stop bugs from shipping",
+     "responsibilities": "Code review, threat modeling, scanners in CI, secure libraries",
+     "skills": [
+      "secure_code_review",
+      "software_dev",
+      "persuasion"
+     ],
+     "motivations": [
+      "building",
+      "influence"
+     ],
+     "preferences": "Most collaborative with developers; remote-friendly; coding-heavy"
+    },
+    {
+     "id": "cyber.security_engineering",
+     "distinct": "Builds and runs the company's defensive controls across cloud, identity and network",
+     "responsibilities": "Cloud guardrails, SSO/MFA, firewalls, vulnerability management",
+     "skills": [
+      "cloud",
+      "identity_access_mgmt",
+      "infrastructure_automation"
+     ],
+     "motivations": [
+      "building",
+      "security"
+     ],
+     "preferences": "Steady project work, behind the scenes, generalist across infrastructure"
+    }
+   ],
+   "question_ids": [
+    "cyber.q1",
+    "cyber.q4",
+    "cyber.q6"
+   ],
+   "fit_patterns": [
+    {
+     "id": "cyber.offensive_security",
+     "pattern": "Picks breaking in, CTFs and proving impact; tolerates report writing"
+    },
+    {
+     "id": "cyber.application_security",
+     "pattern": "Picks reviewing code and teaching developers; likes writing software"
+    },
+    {
+     "id": "cyber.security_engineering",
+     "pattern": "Picks automating guardrails and setting up cloud/identity systems"
+    }
+   ]
+  },
+  {
+   "id": "cyber.c3",
+   "name": "Technical controls vs policy and proof",
+   "members": [
+    "cyber.grc",
+    "cyber.security_engineering",
+    "cyber.soc_analysis"
+   ],
+   "common": "These are the three most common first jobs titled 'information security analyst'; postings blur them, but one is about documents and audits, one about configuring systems, and one about watching alerts.",
+   "differences": [
+    {
+     "id": "cyber.grc",
+     "distinct": "Proves security to auditors and customers through evidence, policies and risk tracking",
+     "responsibilities": "Audits, risk register, policies, questionnaires",
+     "skills": [
+      "compliance",
+      "security_frameworks",
+      "stakeholder_mgmt"
+     ],
+     "motivations": [
+      "achievement",
+      "helping"
+     ],
+     "preferences": "People-facing, structured, predictable hours, least coding"
+    },
+    {
+     "id": "cyber.security_engineering",
+     "distinct": "Changes the systems themselves",
+     "responsibilities": "Configure tools, cloud, identity and patching",
+     "skills": [
+      "cloud",
+      "identity_access_mgmt"
+     ],
+     "motivations": [
+      "building"
+     ],
+     "preferences": "Hands-on technical, behind the scenes"
+    },
+    {
+     "id": "cyber.soc_analysis",
+     "distinct": "Watches for attacks in real time",
+     "responsibilities": "Triage alerts on shifts",
+     "skills": [
+      "security_ops"
+     ],
+     "motivations": [
+      "problem_solving"
+     ],
+     "preferences": "Fast-paced, shift-based"
+    }
+   ],
+   "question_ids": [
+    "cyber.q1",
+    "cyber.q3",
+    "cyber.q4"
+   ],
+   "fit_patterns": [
+    {
+     "id": "cyber.grc",
+     "pattern": "Picks questionnaires, audits, policy and the regulator report; prefers predictable hours"
+    },
+    {
+     "id": "cyber.security_engineering",
+     "pattern": "Picks writing the script or rule that fixes the problem everywhere"
+    },
+    {
+     "id": "cyber.soc_analysis",
+     "pattern": "Picks being on shift when the alert fires"
+    }
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "cyber.q1",
+   "stage": "refine",
+   "prompt": "First week on a security team, your mentor offers you a starter project. Which do you pick?",
+   "choices": [
+    {
+     "id": "a",
+     "label": "Sit with a senior analyst on the live alert queue and work through 20 alerts together",
+     "effects": {
+      "cyber.soc_analysis": 3,
+      "cyber.incident_response": 1,
+      "cyber.grc": -1
+     },
+     "dims": {
+      "pace": 1
+     },
+     "motivations": [
+      "problem_solving"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "Try to break into a test copy of the company's website and write up how you got in",
+     "effects": {
+      "cyber.offensive_security": 3,
+      "cyber.application_security": 1,
+      "cyber.grc": -1
+     },
+     "dims": {
+      "variability": 1
+     },
+     "motivations": [
+      "competition"
+     ]
+    },
+    {
+     "id": "c",
+     "label": "Write the script that automatically shuts off accounts when someone leaves the company",
+     "effects": {
+      "cyber.security_engineering": 3,
+      "cyber.application_security": 1,
+      "cyber.incident_response": -1
+     },
+     "motivations": [
+      "building"
+     ]
+    },
+    {
+     "id": "d",
+     "label": "Answer a big customer's 200-question security questionnaire, finding proof for each answer",
+     "effects": {
+      "cyber.grc": 3,
+      "cyber.offensive_security": -2
+     },
+     "dims": {
+      "audience": 1,
+      "structure": -1
+     },
+     "motivations": [
+      "achievement"
+     ]
+    },
+    {
+     "id": "e",
+     "label": "Read hacker forum posts and write a one-page brief on a ransomware gang targeting your industry",
+     "effects": {
+      "cyber.threat_intel": 3,
+      "cyber.incident_response": 1,
+      "cyber.security_engineering": -1
+     },
+     "dims": {
+      "level": -1
+     },
+     "motivations": [
+      "curiosity"
+     ]
+    }
+   ],
+   "differentiates": [
+    "cyber.soc_analysis",
+    "cyber.offensive_security",
+    "cyber.security_engineering",
+    "cyber.grc",
+    "cyber.threat_intel"
+   ],
+   "dimensions": [
+    "pace",
+    "level",
+    "audience"
+   ],
+   "follow_up": {
+    "b": [
+     "cyber.q4"
+    ],
+    "e": [
+     "cyber.q2"
+    ]
+   },
+   "why": "Each starter project is the signature task of a different specialization: alert triage, pentesting, security automation, compliance evidence, threat research."
+  },
+  {
+   "id": "cyber.q2",
+   "stage": "refine",
+   "prompt": "At 2 a.m. a laptop in accounting starts talking to a strange server overseas. Which part of the response do you want to own?",
+   "choices": [
+    {
+     "id": "a",
+     "label": "Be the one on shift who spots the alert and decides in 15 minutes whether it is real",
+     "effects": {
+      "cyber.soc_analysis": 3,
+      "cyber.incident_response": 1,
+      "cyber.threat_intel": -1
+     },
+     "dims": {
+      "pace": 2,
+      "horizon": 2
+     },
+     "motivations": [
+      "problem_solving"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "Image the laptop the next morning and rebuild, minute by minute, what the attacker did",
+     "effects": {
+      "cyber.incident_response": 3,
+      "cyber.soc_analysis": 1,
+      "cyber.grc": -1
+     },
+     "dims": {
+      "pace": -1,
+      "structure": 1
+     },
+     "motivations": [
+      "curiosity"
+     ]
+    },
+    {
+     "id": "c",
+     "label": "Figure out which hacking group uses that server and what they usually do next",
+     "effects": {
+      "cyber.threat_intel": 3,
+      "cyber.incident_response": 1,
+      "cyber.security_engineering": -1
+     },
+     "dims": {
+      "level": -1
+     },
+     "motivations": [
+      "ideas"
+     ]
+    },
+    {
+     "id": "d",
+     "label": "Change the settings on all 5,000 laptops so this exact attack cannot work again",
+     "effects": {
+      "cyber.security_engineering": 3,
+      "cyber.application_security": 1,
+      "cyber.soc_analysis": -1
+     },
+     "dims": {
+      "level": 1
+     },
+     "motivations": [
+      "building"
+     ]
+    },
+    {
+     "id": "e",
+     "label": "Write the summary for executives and decide whether the company has to report it to regulators",
+     "effects": {
+      "cyber.grc": 3,
+      "cyber.offensive_security": -1
+     },
+     "dims": {
+      "audience": 1,
+      "level": -1
+     },
+     "motivations": [
+      "influence"
+     ]
+    }
+   ],
+   "differentiates": [
+    "cyber.soc_analysis",
+    "cyber.incident_response",
+    "cyber.threat_intel",
+    "cyber.security_engineering",
+    "cyber.grc"
+   ],
+   "dimensions": [
+    "pace",
+    "horizon",
+    "level",
+    "audience"
+   ],
+   "why": "One incident, five jobs: real-time triage, forensic reconstruction, attacker research, hardening, and compliance/reporting."
+  },
+  {
+   "id": "cyber.q3",
+   "stage": "refine",
+   "prompt": "Which work rhythm sounds best for your first two years?",
+   "choices": [
+    {
+     "id": "a",
+     "label": "Set 12-hour shifts three or four days a week, a steady stream of cases, nothing to take home",
+     "effects": {
+      "cyber.soc_analysis": 3,
+      "cyber.application_security": -1,
+      "cyber.grc": -1
+     },
+     "dims": {
+      "schedule": -2,
+      "pace": 1
+     },
+     "motivations": [
+      "security"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "A new client every two weeks: test their systems, then spend days writing the report",
+     "effects": {
+      "cyber.offensive_security": 3,
+      "cyber.application_security": 1,
+      "cyber.soc_analysis": -1
+     },
+     "dims": {
+      "variability": 2,
+      "schedule": 1
+     },
+     "motivations": [
+      "variety"
+     ]
+    },
+    {
+     "id": "c",
+     "label": "Calm weeks of lab work, then a breach hits and you work 14-hour days until it is solved",
+     "effects": {
+      "cyber.incident_response": 3,
+      "cyber.threat_intel": 1,
+      "cyber.grc": -1
+     },
+     "dims": {
+      "variability": 2,
+      "schedule": -1
+     },
+     "motivations": [
+      "adventure"
+     ]
+    },
+    {
+     "id": "d",
+     "label": "Business hours with a predictable yearly cycle: audit season, policy reviews, quarterly risk updates",
+     "effects": {
+      "cyber.grc": 3,
+      "cyber.threat_intel": 1,
+      "cyber.offensive_security": -2
+     },
+     "dims": {
+      "variability": -1,
+      "pace": -1
+     },
+     "motivations": [
+      "security"
+     ]
+    },
+    {
+     "id": "e",
+     "label": "Two-week sprints with an engineering team, shipping security features and fixes",
+     "effects": {
+      "cyber.security_engineering": 2,
+      "cyber.application_security": 2,
+      "cyber.incident_response": -1
+     },
+     "dims": {
+      "collab": 1
+     },
+     "motivations": [
+      "building"
+     ]
+    }
+   ],
+   "differentiates": [
+    "cyber.soc_analysis",
+    "cyber.offensive_security",
+    "cyber.incident_response",
+    "cyber.grc",
+    "cyber.security_engineering",
+    "cyber.application_security"
+   ],
+   "dimensions": [
+    "schedule",
+    "variability",
+    "pace"
+   ],
+   "why": "Schedule and rhythm differ sharply across security roles (shifts vs engagements vs on-call spikes vs audit cycles vs sprints) and are a frequent cause of poor fit."
+  },
+  {
+   "id": "cyber.q4",
+   "stage": "refine",
+   "prompt": "A developer ships code that accidentally writes customer passwords into a log file. What do you want to do about it?",
+   "choices": [
+    {
+     "id": "a",
+     "label": "Catch it in code review, show the developer why it is dangerous and pair on the fix",
+     "effects": {
+      "cyber.application_security": 3,
+      "cyber.security_engineering": 1,
+      "cyber.threat_intel": -1
+     },
+     "dims": {
+      "collab": 1,
+      "audience": 1
+     },
+     "motivations": [
+      "helping"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "Build an automatic check into the pipeline so nobody can ever ship this again",
+     "effects": {
+      "cyber.security_engineering": 3,
+      "cyber.application_security": 1,
+      "cyber.grc": -1
+     },
+     "dims": {
+      "horizon": -1
+     },
+     "motivations": [
+      "building"
+     ]
+    },
+    {
+     "id": "c",
+     "label": "Search the logs to find out whether anyone already stole those passwords",
+     "effects": {
+      "cyber.incident_response": 2,
+      "cyber.soc_analysis": 2,
+      "cyber.application_security": -1
+     },
+     "dims": {
+      "mode": 1
+     },
+     "motivations": [
+      "curiosity"
+     ]
+    },
+    {
+     "id": "d",
+     "label": "Decide whether customers or regulators must be told, and document the risk",
+     "effects": {
+      "cyber.grc": 3,
+      "cyber.offensive_security": -1
+     },
+     "dims": {
+      "level": -1
+     },
+     "motivations": [
+      "influence"
+     ]
+    },
+    {
+     "id": "e",
+     "label": "Show how an attacker could combine this with another bug to take over accounts",
+     "effects": {
+      "cyber.offensive_security": 3,
+      "cyber.application_security": 1,
+      "cyber.grc": -1
+     },
+     "dims": {
+      "mode": 1
+     },
+     "motivations": [
+      "competition"
+     ]
+    }
+   ],
+   "differentiates": [
+    "cyber.application_security",
+    "cyber.security_engineering",
+    "cyber.incident_response",
+    "cyber.soc_analysis",
+    "cyber.grc",
+    "cyber.offensive_security"
+   ],
+   "dimensions": [
+    "collab",
+    "level",
+    "mode"
+   ],
+   "why": "Separates working with developers (AppSec), automating controls (security engineering), investigating (SOC/IR), governing (GRC) and attacking (offensive)."
+  },
+  {
+   "id": "cyber.q5",
+   "stage": "refine",
+   "prompt": "Which finished piece of work would you be proudest to show a friend?",
+   "choices": [
+    {
+     "id": "a",
+     "label": "A report proving you took over a company's whole network, and every hole got fixed",
+     "effects": {
+      "cyber.offensive_security": 3,
+      "cyber.grc": -1
+     },
+     "motivations": [
+      "mastery"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "A brief that warned leaders about an attack two weeks before it hit your industry",
+     "effects": {
+      "cyber.threat_intel": 3,
+      "cyber.grc": 1,
+      "cyber.soc_analysis": -1
+     },
+     "dims": {
+      "level": -1,
+      "horizon": -1
+     },
+     "motivations": [
+      "influence"
+     ]
+    },
+    {
+     "id": "c",
+     "label": "A detection rule you wrote that caught a real intruder on its first day",
+     "effects": {
+      "cyber.soc_analysis": 2,
+      "cyber.incident_response": 1,
+      "cyber.security_engineering": 1
+     },
+     "dims": {
+      "horizon": 1
+     },
+     "motivations": [
+      "problem_solving"
+     ]
+    },
+    {
+     "id": "d",
+     "label": "A clean audit report with zero exceptions that let sales close a huge deal",
+     "effects": {
+      "cyber.grc": 3,
+      "cyber.offensive_security": -1
+     },
+     "dims": {
+      "audience": 1
+     },
+     "motivations": [
+      "achievement"
+     ]
+    },
+    {
+     "id": "e",
+     "label": "A secure login library that 300 developers use without thinking about it",
+     "effects": {
+      "cyber.application_security": 3,
+      "cyber.security_engineering": 1,
+      "cyber.soc_analysis": -1
+     },
+     "dims": {
+      "horizon": -1
+     },
+     "motivations": [
+      "building"
+     ]
+    },
+    {
+     "id": "f",
+     "label": "A breach report that explained exactly how the attackers got in and held up with the lawyers",
+     "effects": {
+      "cyber.incident_response": 3,
+      "cyber.threat_intel": 1,
+      "cyber.application_security": -1
+     },
+     "dims": {
+      "mode": 1
+     },
+     "motivations": [
+      "curiosity"
+     ]
+    }
+   ],
+   "differentiates": [
+    "cyber.offensive_security",
+    "cyber.threat_intel",
+    "cyber.soc_analysis",
+    "cyber.grc",
+    "cyber.application_security",
+    "cyber.incident_response"
+   ],
+   "dimensions": [
+    "horizon",
+    "level"
+   ],
+   "why": "Each deliverable is what that specialization is judged on, so it shows which outcome a student finds meaningful."
+  },
+  {
+   "id": "cyber.q6",
+   "stage": "refine",
+   "prompt": "You have a free summer to get ready for a security job. How do you spend it?",
+   "choices": [
+    {
+     "id": "a",
+     "label": "Build a home lab with Splunk or Security Onion and practice spotting attacks in the logs",
+     "effects": {
+      "cyber.soc_analysis": 2,
+      "cyber.incident_response": 2,
+      "cyber.grc": -1
+     },
+     "motivations": [
+      "mastery"
+     ]
+    },
+    {
+     "id": "b",
+     "label": "Grind Hack The Box machines and study for the OSCP",
+     "effects": {
+      "cyber.offensive_security": 3,
+      "cyber.application_security": 1,
+      "cyber.grc": -1
+     },
+     "dims": {
+      "collab": -1
+     },
+     "motivations": [
+      "competition"
+     ]
+    },
+    {
+     "id": "c",
+     "label": "Earn an AWS security certification and lock down your own cloud account with Terraform",
+     "effects": {
+      "cyber.security_engineering": 3,
+      "cyber.application_security": 1
+     },
+     "motivations": [
+      "building"
+     ]
+    },
+    {
+     "id": "d",
+     "label": "Build a web app, then attack it yourself and fix every OWASP Top 10 bug you find",
+     "effects": {
+      "cyber.application_security": 3,
+      "cyber.offensive_security": 1,
+      "cyber.threat_intel": -1
+     },
+     "motivations": [
+      "building"
+     ]
+    },
+    {
+     "id": "e",
+     "label": "Learn the NIST and ISO 27001 frameworks and intern helping a startup get ready for its first SOC 2 audit",
+     "effects": {
+      "cyber.grc": 3,
+      "cyber.offensive_security": -1
+     },
+     "dims": {
+      "collab": 1
+     },
+     "motivations": [
+      "achievement"
+     ]
+    },
+    {
+     "id": "f",
+     "label": "Read every major threat report, follow geopolitics and practice open-source investigation",
+     "effects": {
+      "cyber.threat_intel": 3,
+      "cyber.incident_response": 1,
+      "cyber.security_engineering": -1
+     },
+     "dims": {
+      "structure": 1
+     },
+     "motivations": [
+      "curiosity"
+     ]
+    }
+   ],
+   "differentiates": [
+    "cyber.soc_analysis",
+    "cyber.incident_response",
+    "cyber.offensive_security",
+    "cyber.security_engineering",
+    "cyber.application_security",
+    "cyber.grc",
+    "cyber.threat_intel"
+   ],
+   "dimensions": [
+    "collab",
+    "structure"
+   ],
+   "why": "How a student chooses to practice reveals which kind of work they find intrinsically interesting."
+  }
+ ],
+ "new_skills": [
+  {
+   "id": "penetration_testing",
+   "name": "Penetration testing",
+   "category": "technical",
+   "definition": "Legally attacking web apps, networks and cloud systems within an agreed scope (Burp Suite, Nmap, Metasploit) to find and prove security weaknesses"
+  },
+  {
+   "id": "digital_forensics",
+   "name": "Digital forensics",
+   "category": "technical",
+   "definition": "Collecting and analyzing disk, memory, log and cloud evidence (Volatility, KAPE, EnCase) to reconstruct what happened on a computer system"
+  },
+  {
+   "id": "secure_code_review",
+   "name": "Secure code review and threat modeling",
+   "category": "technical",
+   "definition": "Reviewing source code and software designs for security flaws such as injection and broken access control, and modeling how a feature could be abused"
+  },
+  {
+   "id": "linux_admin",
+   "name": "Linux and command-line administration",
+   "category": "technical",
+   "definition": "Working in Linux (and Windows) from the command line: navigating file systems, reading logs, managing users, processes and services"
+  },
+  {
+   "id": "identity_access_mgmt",
+   "name": "Identity and access management",
+   "category": "technical",
+   "definition": "Running single sign-on, multi-factor authentication, access provisioning and access reviews (Okta, Microsoft Entra ID) so people have only the access they need"
+  },
+  {
+   "id": "security_frameworks",
+   "name": "Security control frameworks",
+   "category": "knowledge",
+   "definition": "Working knowledge of security standards and audits such as NIST CSF, ISO 27001, SOC 2, PCI DSS and HIPAA, and mapping controls across them"
+  }
+ ],
+ "sources": [
+  {
+   "id": "s1",
+   "title": "Information Security Analysts (Occupational Outlook Handbook)",
+   "publisher": "U.S. Bureau of Labor Statistics",
+   "url": "https://www.bls.gov/ooh/Computer-and-Information-Technology/Information-Security-Analysts.htm",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "government"
+  },
+  {
+   "id": "s2",
+   "title": "National Wages: 15-1212.00 Information Security Analysts (BLS 2024 wage data)",
+   "publisher": "O*NET OnLine",
+   "url": "https://www.onetonline.org/link/localwages/15-1212.00",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "US",
+   "type": "government"
+  },
+  {
+   "id": "s3",
+   "title": "Entry Level SOC Analyst Salary",
+   "publisher": "ZipRecruiter",
+   "url": "https://www.ziprecruiter.com/Salaries/Entry-Level-Soc-Analyst-Salary",
+   "accessed": "2026-12-06",
+   "published": "2026-09",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s4",
+   "title": "Salary for Entry-level / Junior SOC Analyst in United States during 2025",
+   "publisher": "iSecJobs",
+   "url": "https://isecjobs.com/salaries/salary-for-entry-level-junior-soc-analyst-in-united-states-during-2025",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s5",
+   "title": "SOC Analyst Salary in the United States",
+   "publisher": "Salary.com",
+   "url": "https://salary.com/research/salary/listing/soc-analyst-salary",
+   "accessed": "2026-12-06",
+   "published": "2025-04",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s6",
+   "title": "Average Entry-Level Junior SOC Analyst Salary",
+   "publisher": "Payscale",
+   "url": "https://www.payscale.com/research/US/Job=Junior_SOC_Analyst/Salary/0475a379/Entry-Level",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s7",
+   "title": "SOC Analyst Salary Guide",
+   "publisher": "KORE1",
+   "url": "https://www.kore1.com/soc-analyst-salary-guide/",
+   "accessed": "2026-12-06",
+   "published": "2026-09",
+   "scope": "US",
+   "type": "industry_research"
+  },
+  {
+   "id": "s8",
+   "title": "Best entry level cyber security jobs in 2026: what they pay and how to get them",
+   "publisher": "TryHackMe",
+   "url": "https://tryhackme.com/resources/blog/best-entry-level-cyber-security-jobs-in-2026-what-they-pay-and-how-to-get-them",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "publication"
+  },
+  {
+   "id": "s9",
+   "title": "DFIR Analyst Salary in the United States",
+   "publisher": "Salary.com",
+   "url": "https://www.salary.com/research/salary/offering/dfir-analyst-salary",
+   "accessed": "2026-12-06",
+   "published": "2026-05",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s10",
+   "title": "DFIR Analyst Salary",
+   "publisher": "ZipRecruiter",
+   "url": "https://www.ziprecruiter.com/Jobs/Dfir-Analyst-Salary",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s11",
+   "title": "DFIR Salary Explorer (advertised salaries)",
+   "publisher": "Forensic Focus",
+   "url": "https://www.forensicfocus.com/dfir-salary-explorer/",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "industry_research"
+  },
+  {
+   "id": "s12",
+   "title": "Cyber Threat Analyst Salary in the United States",
+   "publisher": "Salary.com",
+   "url": "https://www.salary.com/research/salary/listing/cyber-threat-analyst-salary",
+   "accessed": "2026-12-06",
+   "published": "2026-05",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s13",
+   "title": "Cyber Intelligence Analyst Salary (by company)",
+   "publisher": "Salary.com",
+   "url": "https://www.salary.com/research/salary/position/cyber-intelligence-analyst-salary",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s14",
+   "title": "Cyber Threat Intelligence Analyst Salary",
+   "publisher": "The Ladders",
+   "url": "https://www.theladders.com/salary/cyber-threat-intelligence-analyst-salary",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s15",
+   "title": "Penetration Tester Salary",
+   "publisher": "Coursera (citing Glassdoor, July 2025)",
+   "url": "https://coursera.org/articles/penetration-tester-salary",
+   "accessed": "2026-12-06",
+   "published": "2025-07",
+   "scope": "US",
+   "type": "publication"
+  },
+  {
+   "id": "s16",
+   "title": "Penetration Tester Salaries in the United States",
+   "publisher": "Indeed",
+   "url": "https://www.indeed.com/salaries/Penetration-Tester-Salaries",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s17",
+   "title": "Average Mid-Career Penetration Tester Salary",
+   "publisher": "Payscale",
+   "url": "https://www.payscale.com/research/US/Job=Penetration_Tester/Salary/ae69efce/Mid-Career",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s18",
+   "title": "Application Security Engineer Salaries in the United States",
+   "publisher": "Indeed",
+   "url": "https://www.indeed.com/salaries/application-security-engineer-Salaries",
+   "accessed": "2026-12-06",
+   "published": "2026-06",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s19",
+   "title": "Application Security Engineer Salary",
+   "publisher": "ZipRecruiter",
+   "url": "https://www.ziprecruiter.com/Salaries/Application-Security-Engineer-Salary",
+   "accessed": "2026-12-06",
+   "published": "2026-08",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s20",
+   "title": "Google Security Software Engineer Salaries",
+   "publisher": "Levels.fyi",
+   "url": "https://www.levels.fyi/fil-ph/companies/google/salaries/software-engineer/title/security-software-engineer",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s21",
+   "title": "Meta Security Software Engineer Salaries",
+   "publisher": "Levels.fyi",
+   "url": "https://www.levels.fyi/companies/meta/salaries/software-engineer/title/security-software-engineer",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s22",
+   "title": "Cisco Security Software Engineer Salaries",
+   "publisher": "Levels.fyi",
+   "url": "https://www.levels.fyi/en-gb/companies/cisco/salaries/software-engineer/title/security-software-engineer",
+   "accessed": "2026-12-06",
+   "published": "2026",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s23",
+   "title": "Average Cloud Security Engineer Salary",
+   "publisher": "Payscale",
+   "url": "https://www.payscale.com/research/US/Job=Cloud_Security_Engineer/Salary",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s24",
+   "title": "Cloud Security Engineer salary in US",
+   "publisher": "Built In",
+   "url": "https://builtin.com/salaries/us/cloud-security-engineer",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s25",
+   "title": "GRC Analyst Salary in the United States",
+   "publisher": "Salary.com",
+   "url": "https://www.salary.com/research/salary/position/grc-analyst-salary",
+   "accessed": "2026-12-06",
+   "published": "2025-03",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s26",
+   "title": "GRC Analyst Salary in 2025",
+   "publisher": "iSecJobs",
+   "url": "https://isecjobs.com/salaries/grc-analyst-salary-in-2025",
+   "accessed": "2026-12-06",
+   "published": "2025",
+   "scope": "US",
+   "type": "salary_database"
+  },
+  {
+   "id": "s27",
+   "title": "ISC2 Research: Organizations Must Amend Early Career Hiring Practices (2025 Cybersecurity Hiring Trends)",
+   "publisher": "ISC2",
+   "url": "https://www.isc2.org/Insights/2025/06/ISC2-Research-Organizations-Must-Amend-Early-Career-Hiring-Practices",
+   "accessed": "2026-12-06",
+   "published": "2025-06",
+   "scope": "US",
+   "type": "association"
+  },
+  {
+   "id": "s28",
+   "title": "ISC2 Research: Cybersecurity Teams Cautious on AI Adoption",
+   "publisher": "ISC2",
+   "url": "https://www.isc2.org/insights/2025/07/isc2-research-cybersecurity-teams-cautious-on-ai-adoption",
+   "accessed": "2026-12-06",
+   "published": "2025-07",
+   "scope": "US",
+   "type": "association"
+  },
+  {
+   "id": "s29",
+   "title": "ISC2 Publishes 2025 Cybersecurity Workforce Study",
+   "publisher": "ISC2",
+   "url": "https://www.isc2.org/Insights/2025/12/ISC2-publishes-2025-cybersecurity-workforce-study",
+   "accessed": "2026-12-06",
+   "published": "2025-12",
+   "scope": "US",
+   "type": "association"
+  },
+  {
+   "id": "s30",
+   "title": "New survey finds 71% of SOC is burnt out",
+   "publisher": "Check Point (Avanan) blog",
+   "url": "https://emailsecurity.checkpoint.com/blog/new-survey-finds-71-of-soc-is-burnt-out",
+   "accessed": "2026-12-06",
+   "published": "",
+   "scope": "US",
+   "type": "industry_research"
+  },
+  {
+   "id": "s31",
+   "title": "Voice of the SOC 2023",
+   "publisher": "Tines",
+   "url": "https://www.tines.com/reports/voice-of-the-soc-2023/",
+   "accessed": "2026-12-06",
+   "published": "2023",
+   "scope": "US",
+   "type": "industry_research"
+  },
+  {
+   "id": "s32",
+   "title": "The State of AI in the SOC 2025: Insights",
+   "publisher": "The Hacker News",
+   "url": "https://thehackernews.com/2025/09/the-state-of-ai-in-soc-2025-insights.html",
+   "accessed": "2026-12-06",
+   "published": "2025-09",
+   "scope": "US",
+   "type": "publication"
+  },
+  {
+   "id": "s33",
+   "title": "SOC Analyst Fatigue: What Our Data Says About Sustaining Investigation Speed and Quality",
+   "publisher": "Cloud Security Alliance",
+   "url": "https://cloudsecurityalliance.org/articles/soc-analyst-fatigue-what-our-data-says-about-sustaining-investigation-speed-and-quality",
+   "accessed": "2026-12-06",
+   "published": "2025-10",
+   "scope": "US",
+   "type": "industry_research"
+  },
+  {
+   "id": "s34",
+   "title": "How to write a quality penetration testing report",
+   "publisher": "TechTarget",
+   "url": "https://www.techtarget.com/cybersecurity/tip/How-to-write-a-quality-penetration-testing-report?amp=1",
+   "accessed": "2026-12-06",
+   "published": "",
+   "scope": "US",
+   "type": "publication"
+  },
+  {
+   "id": "s35",
+   "title": "Life Of: A Pen Test Report Writer",
+   "publisher": "Infosecurity Magazine",
+   "url": "https://www.infosecurity-magazine.com/interviews/life-pen-test-report/",
+   "accessed": "2026-12-06",
+   "published": "",
+   "scope": "US",
+   "type": "publication"
+  },
+  {
+   "id": "s36",
+   "title": "A day in the life of a pentester",
+   "publisher": "SANS Internet Storm Center",
+   "url": "https://isc.sans.edu/diary/20157",
+   "accessed": "2026-12-06",
+   "published": "",
+   "scope": "US",
+   "type": "publication"
+  },
+  {
+   "id": "s37",
+   "title": "What is a GRC analyst?",
+   "publisher": "Wiz Academy",
+   "url": "https://wiz.io/academy/cloud-careers/what-is-a-grc-analyst",
+   "accessed": "2026-12-06",
+   "published": "",
+   "scope": "US",
+   "type": "publication"
+  }
+ ]
+}
