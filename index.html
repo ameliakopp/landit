@@ -1903,6 +1903,7 @@ main.ns.rpt:not(.pf-ns){display:flex!important;flex-direction:column;align-items
 .crs .gap-top .nw{white-space:nowrap}
 .cpx .gap-top{line-height:1.14!important}
 .cpx .gap-top b{display:inline!important;background:none!important;color:var(--blue)!important;-webkit-text-fill-color:var(--blue)!important;padding:0!important;transform:none!important;margin:0!important;box-shadow:none!important}
+.cpx .gap-top .cp-or{display:block;margin-top:12px;font-size:17px;font-weight:600;letter-spacing:-.01em;color:var(--mute)}
 .cpx .gap-top .cp-in{display:block;font-size:18px;font-weight:600!important;letter-spacing:0!important;line-height:1.3;color:var(--mute);margin:0 0 16px}
 .crs .crs-kick{font-size:clamp(20px,2.4vw,26px)!important;font-weight:600!important;letter-spacing:-.01em!important;text-transform:none!important;margin:0 0 30px!important;display:flex;align-items:baseline;gap:10px}
 .cgd{margin-bottom:16px}
@@ -3471,7 +3472,7 @@ const QUIZ={
     {id:"k_vs1",kind:"combo",intro:a=>({h:"Now let’s <b>narrow it down</b>.",img:"img/q/figure-out.jpg"}),q:"Which would you rather do?",sub:"This or that.",when:a=>vsPairs(a).length>=3,parts:[{id:"vs1",kind:"pairs",wide:true,pairs:[],make:a=>({pairs:vsPairs(a).slice(0,3)})}]},
     {id:"k_vs2",kind:"combo",q:"A few more.",sub:"Go with your gut.",when:a=>vsPairs(a).length>=6,parts:[{id:"vs2",kind:"pairs",wide:true,pairs:[],make:a=>({pairs:vsPairs(a).slice(3,6)})}]},
     {id:"k_cp1",kind:"checkpoint",cp:1,when:a=>!isTrack(a)&&!!cpTop(a),intro:a=>{const t=cpTop(a);return t?{h:a._j==="A"?`Checking your fit for <b>${esc(fHead(t.d))}</b>…`:`Based on your answers, we think you’re built for <b>${esc(fHead(t.d))}</b>.`,ms:2800}:null}},
-    ...[1,2,3,4,5,6,7].map(n=>({id:"k_sp"+n,kind:"one",intro:n>1?null:a=>{const b=spBase(a);if(!b)return null;const t=a._j==="A"&&!a.k_field&&jSpec(a._ts);return {h:t?`Now, is <b>${esc(t.name.toLowerCase())}</b> your best role?`:`Now let’s find your exact role in <b>${esc(lcw(fTitle(b.field)))}</b>.`,ms:2200}},cols:1,q:a=>(spAt(a,n).q||{}).p||"",sub:"Pick one.",when:a=>!!spAt(a,n).q,opts:a=>spOpts(a,n)})),
+    ...[1,2,3,4,5,6,7,8].map(n=>({id:"k_sp"+n,kind:"one",intro:n>1?null:a=>{const b=spBase(a);if(!b)return null;const t=a._j==="A"&&!a.k_field&&jSpec(a._ts);return {h:t?`Now, is <b>${esc(t.name.toLowerCase())}</b> your best role?`:`Now let’s find your exact role in <b>${esc(lcw(fTitle(b.field)))}</b>.`,ms:2200}},cols:1,q:a=>(spAt(a,n).q||{}).p||"",sub:"Pick one.",when:a=>!!spAt(a,n).q,opts:a=>spOpts(a,n)})),
     {id:"k_cp2",kind:"checkpoint",cp:2,when:a=>!isTrack(a)&&!!cp2Data(a),intro:()=>({h:"Narrowing it down…",ms:1600})},
   ]},
 };
@@ -4999,8 +5000,10 @@ function cpView(q,a){
   if(jT(a)==="A"&&!a.k_field&&a._ts&&m.id===a._ts){const top=R.ranked[0],same=top===m;
     return {kick:"Your fit for this role",pct:rolePct(R,m,fp),h:inF+(same?`Confirmed: <b>${esc(m.p.name.toLowerCase())}</b> is your strongest match.`:`<b>${esc(cap1(m.p.name.toLowerCase()))}</b> fits. <b>${esc(top.p.name.toLowerCase())}</b> might fit you even better.`),long:true,terms:roleTerms(same?m.p:top.p),img:isrc(k2),alt:IMG[gimg(k2)],
       yes:same?done:`Stick with ${m.p.name.toLowerCase()}`,altQ:same?"Which sounds more like you?":"Want to switch?",key:"k_role",alts:R.ranked.filter(x=>x!==m).slice(0,3).map(x=>({v:x.id,l:x.p.name,pct:rolePct(R,x,fp)}))}}
-  return {kick:"Your role match",pct:rolePct(R,m,fp),h:`${inF}<b>${esc(titleCase(m.p.name.replace(/\s*\(.*\)\s*$/,"")))}</b> is your best fit.`,long:true,terms:roleTerms(m.p),img:isrc(k2),alt:IMG[gimg(k2)],
-    yes:done,altQ:"Which sounds more like you?",key:"k_role",alts:R.ranked.filter(x=>x!==m).slice(0,3).map(x=>({v:x.id,l:x.p.name,pct:rolePct(R,x,fp)}))}}
+  // a close call stays a close call: name the runner-up instead of pretending we're sure
+  const cl=R.close&&m===R.primary&&!a.k_role?R.close:null,nm=x=>esc(titleCase(x.p.name.replace(/\s*\(.*\)\s*$/,"")));
+  return {kick:"Your role match",pct:rolePct(R,m,fp),h:`${inF}<b>${nm(m)}</b> is your best fit.${cl?`<span class="cp-or">Close second: ${nm(cl)}</span>`:""}`,long:true,terms:roleTerms(m.p),img:isrc(k2),alt:IMG[gimg(k2)],
+    yes:done,altQ:cl?"Close call. Which sounds more like you?":"Which sounds more like you?",key:"k_role",alts:R.ranked.filter(x=>x!==m).slice(0,3).map(x=>({v:x.id,l:x.p.name,pct:rolePct(R,x,fp)}))}}
 /* ---------- the journey: every student does all 3 checkpoints. What they came in with sets the order and the content.
    A  a specific role:  hirable quiz (full) -> career diagnostic (is it really you?) -> specific diagnostic (around that role)
    B  just the area:    career diagnostic (inside that area) -> specific diagnostic -> hirable quiz (full)
@@ -5087,7 +5090,7 @@ function bestRole(){const sp=S.spec;if(!sp||!sp.quiz||!sp.st||!CE())return"";if(
 function specNew(only){const a=S.answers.career||{},st=CE().start(CDB,specFieldsFor(),CE().studentFromAnswers(flatPairs(a)),only?{fields:[only],noScreen:true}:{noScreen:true});S.spec={st,only:only||null,v:CDB.v,at:new Date().toISOString().slice(0,10)};save();return S.spec}
 function specCur(only){let sp=S.spec;if(!sp||!sp.st||(only&&sp.only!==only)||(!only&&sp.only))sp=specNew(only);
   // drop answers to questions that no longer exist after a data update
-  const Q=new Set(CDB.questions.map(q=>q.id)),P=new Set(CDB.profiles.map(p=>p.id));if(sp.st.asked.some(q=>!Q.has(q)&&q!==CE().SCREEN_ID)||sp.st.cands.some(c=>!P.has(c))){sp=specNew(sp.only)}return sp}
+  const Q=new Set(CDB.questions.map(q=>q.id)),P=new Set(CDB.profiles.map(p=>p.id));if(sp.st.asked.some(q=>!Q.has(q)&&!(CE().isDynamic?CE().isDynamic(q):q===CE().SCREEN_ID))||sp.st.cands.some(c=>!P.has(c))){sp=specNew(sp.only)}return sp}
 const fTitle=f=>(CDB&&CDB.fields[f]&&CDB.fields[f].title)||((DIRS.find(d=>d.id===f)||{}).t)||f;
 function vSpec(only){if(!CE())return shell(`<main class="screen center"><h1>Something didn’t load</h1><p class="kick">Refresh the page to try again.</p></main>`);if(!CDB)return specWait();
   if(!only&&!S.results.career)return go("home"),"";

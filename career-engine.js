@@ -90,11 +90,43 @@
     const fs = (st.fields || []).concat(st.adj || []).filter(f => index.fields[f]);
     if (fs.length < 2) return null;
     return { id: SCREEN_ID, f: null, stage: "screen", p: "Which of these sounds closest to the work you want?",
-      ch: fs.map(f => ({ id: f, l: index.fields[f].title, e: Object.fromEntries(st.cands.filter(id => id.split(".")[0] === f).map(id => [id, SCREEN_EFFECT])) })) };
+      ch: fs.map(f => ({ id: f, l: index.fields[f].title, e: Object.fromEntries(st.cands.filter(id => { const p = byId(index)[id]; return p && (p.f === f || (p.a || []).includes(f)); }).map(id => [id, SCREEN_EFFECT])) })) };
   }
-  const getQ = (index, st, qid) => qid === SCREEN_ID ? screenQ(index, st) : qById(index)[qid];
-  // The screen doesn't count toward the question limit, so a multi-field session gets as many field questions as a single-field one.
-  const maxQ = (index, st) => MAX_Q + (st.asked.includes(SCREEN_ID) || screenQ(index, st) ? 1 : 0);
+  // Kind-of-work question (family -> function -> specialization): when the leaders span 3+ functions, ask which kind
+  // of work first. Built from the shared taxonomy (index.functions), so every area gets it without new research.
+  // Each choice moves every candidate in that function equally, so it never reorders careers inside a function.
+  const FN_ID = "screen.functions", FN_EFFECT = 1.5;
+  function fnQ(index, st, lead) {
+    if (!index.functions || st.asked.includes(FN_ID)) return null;
+    const P = byId(index), fns = [];
+    // every kind of work in play, leaders first, so the student's own is always on the list (max 6 tiles)
+    // only the area that's leading (the one they picked on the field screen, or the top career's): mixing two
+    // areas' kinds of work makes too many tiles, and a student's own kind of work would fall off the list
+    const F = st.answers[SCREEN_ID] || (st.fields.length === 1 ? st.fields[0] : P[lead[0]] && P[lead[0]].f), inF = id => P[id] && (P[id].f === F || (P[id].a || []).includes(F));
+    lead.concat(st.cands).filter(inF).forEach(id => { const fn = P[id].fn; if (fn && index.functions[fn] && !fns.includes(fn)) fns.push(fn); });
+    if (fns.length < 3 || fns.length > 7) return null;
+    return { id: FN_ID, f: null, stage: "screen", p: "Which kind of work pulls you most?",
+      ch: fns.map(fn => ({ id: fn, l: index.functions[fn].name, sub: index.functions[fn].desc, e: Object.fromEntries(st.cands.filter(id => P[id].fn === fn).map(id => [id, FN_EFFECT])) })) };
+  }
+  // Look-alike question: when the top two are careers that sound the same (a documented look-alike pair, or any
+  // cluster with a "what makes it different" line for both), ask straight which one, using those lines.
+  const LX = "lx:", LX_EFFECT = 2;
+  function lxQ(index, st, r) {
+    if (r.length < 2) return null;
+    const a = r[0].id, b = r[1].id;
+    const c = (index.clusters || []).filter(c => c.dx && c.dx[a] && c.dx[b]).sort((x, y) => (y.kind === "lookalike") - (x.kind === "lookalike"))[0];
+    if (!c || st.asked.includes(LX + c.id)) return null;
+    return { id: LX + c.id, f: null, stage: "refine", p: "These two sound alike. Which one is more you?", ch: [a, b].map(id => ({ id, l: c.dx[id], e: { [id]: LX_EFFECT } })) };
+  }
+  // Questions built on the fly are kept on the session, so the one a student answered is the one that is scored.
+  const keep = (st, q) => { if (q && q.id !== SCREEN_ID) (st.xq = st.xq || {})[q.id] = q; return q; };
+  const isDynamic = qid => qid === SCREEN_ID || qid === FN_ID || String(qid).startsWith(LX);
+  const isMeta = qid => qid === SCREEN_ID || qid === FN_ID;
+  const getQ = (index, st, qid) => qid === SCREEN_ID ? screenQ(index, st) : isDynamic(qid) ? (st.xq || {})[qid] : qById(index)[qid];
+  // The field and kind-of-work screens don't count toward the question limit.
+  const maxQ = (index, st) => MAX_Q + (st.asked.includes(SCREEN_ID) || screenQ(index, st) ? 1 : 0) + (st.asked.includes(FN_ID) ? 1 : 0);
+  // A career cross-listed in another area (profile.a) gets that area's prior too, whichever is higher.
+  const fpOf = (st, p) => { let v = st.fieldPrior[p.f]; (p.a || []).forEach(a => { const x = st.fieldPrior[a]; if (x != null && (v == null || x > v)) v = x; }); return v || 0; };
 
   // fieldScores: [{id, pct}] from the existing career match (best first). Returns per-field prior in about -1..2.
   function fieldPrior(fieldScores) {
@@ -128,7 +160,8 @@
       adj.forEach(x => { fp[x.f] = x.p; });
     }
     const all = fields.concat(adj.map(x => x.f));
-    const cands = index.profiles.filter(p => all.includes(p.f)).map(p => p.id).sort();
+    // a career cross-listed in an area in play (profile.a) is a candidate there too
+    const cands = index.profiles.filter(p => all.includes(p.f) || (p.a || []).some(a => all.includes(a))).map(p => p.id).sort();
     const st = { v: 1, fields, adj: adj.map(x => x.f), cands, fieldPrior: fp, student: student || studentFromAnswers({}), asked: [], answers: {} };
     // noScreen: skip the "which field" opener (the app asks its own this-or-that questions instead).
     // pre: {profileId: {v, l}} head starts from those this-or-that picks.
@@ -140,7 +173,7 @@
   /* ---------- 3. scoring ---------- */
   function partsFor(index, st, p) {
     const parts = [], s = st.student, P = byId(index);
-    const fp = st.fieldPrior[p.f] || 0;
+    const fp = fpOf(st, p);
     if (fp) parts.push({ kind: "field", v: W.field * fp, label: `Your career match ranked ${index.fields[p.f] ? index.fields[p.f].title.toLowerCase() : p.f} highly` });
     DIMS.forEach((k, i) => {
       const sv = s.dims[k], wt = s.wt[k];
@@ -192,14 +225,16 @@
       const p = P[id], parts = partsFor(index, st, p);
       const total = parts.reduce((s, x) => s + x.v, 0);
       return { id, p, total: Math.round(total * 1000) / 1000, parts };
-    }).sort((a, b) => b.total - a.total || (st.fieldPrior[b.p.f] || 0) - (st.fieldPrior[a.p.f] || 0) || (a.id < b.id ? -1 : 1));
+    }).sort((a, b) => b.total - a.total || fpOf(st, b.p) - fpOf(st, a.p) || (a.id < b.id ? -1 : 1));
   }
 
   /* ---------- 4. adaptive question choice ---------- */
   function relevantQuestions(index, st) {
     const C = new Set(st.cands);
     const sq = !st.asked.includes(SCREEN_ID) && screenQ(index, st);
-    return (sq ? [sq] : []).concat(index.questions.filter(q => !st.asked.includes(q.id) && q.ch.some(c => Object.keys(c.e).some(id => C.has(id)))));
+    // only questions from areas in play: a career cross-listed here doesn't drag in its home area's questions
+    const inPlay = q => !q.f || st.fieldPrior[q.f] != null;
+    return (sq ? [sq] : []).concat(index.questions.filter(q => !st.asked.includes(q.id) && inPlay(q) && q.ch.some(c => Object.keys(c.e).some(id => C.has(id)))));
   }
   // How strongly would this question separate the current leaders? Mean over choices of the spread of effects
   // among the top candidates, plus a bonus for separating #1 and #2.
@@ -224,12 +259,21 @@
     return pick(index, st);
   }
   function pick(index, st) {
-    const r = rank(index, st), top = r.slice(0, Math.min(TOP_K, r.length)).map(x => x.id);
-    if (top.length < 2) return null;
+    const r = rank(index, st);
+    if (r.length < 2) return null;
+    // the leaders: top K, plus anyone tied with #K (an alphabetical cut would hide them from every question)
+    const cut = r[Math.min(TOP_K, r.length) - 1].total - 1e-9;
+    const top = r.filter((x, i) => i < TOP_K || x.total >= cut).slice(0, 12).map(x => x.id);
     const last = st.asked[st.asked.length - 1], lq = last && getQ(index, st, last), lc = last && st.answers[last];
     const fu = new Set(lq && lc && lq.fu && lq.fu[lc] ? lq.fu[lc] : []);
     // With more than one field in play, open with the field screen: it settles the biggest question first.
     if (!st.asked.length) { const sq = screenQ(index, st); if (sq) return sq; }
+    // Then, if the leaders are different kinds of work, settle the kind of work before the details.
+    if (!st.asked.some(q => !isMeta(q))) { const fq = fnQ(index, st, r.slice(0, 8).map(x => x.id)); if (fq) return keep(st, fq); }
+    // Two look-alikes neck and neck at the top: ask the question that tells them apart.
+    // Only once real answers have narrowed it down (2+), and the two are still close.
+    const said = st.asked.filter(q => st.answers[q] != null && !isMeta(q)).length;
+    if (said >= 2 && r[0].total - r[1].total < STOP_MARGIN / 2) { const lq = lxQ(index, st, r); if (lq) return keep(st, lq); }
     let best = null, bi = -1;
     relevantQuestions(index, st).forEach(q => {
       let x = info(index, st, q, top);
@@ -248,7 +292,7 @@
     if (st.cands.length < 2) return true;
     if (st.asked.length >= maxQ(index, st)) return true;
     const r = rank(index, st);
-    const answered = st.asked.filter(q => st.answers[q] != null && q !== SCREEN_ID).length;
+    const answered = st.asked.filter(q => st.answers[q] != null && !isMeta(q)).length;
     if (answered >= MIN_Q && r[0].total - r[1].total >= STOP_MARGIN) return true;
     return pick(index, st) == null;
   }
@@ -256,7 +300,7 @@
   /* ---------- 5. confidence + explanation ---------- */
   function confidence(index, st, r) {
     r = r || rank(index, st);
-    const answered = st.asked.filter(q => st.answers[q] != null && q !== SCREEN_ID).length, skipped = st.asked.filter(q => q !== SCREEN_ID).length - answered;
+    const answered = st.asked.filter(q => st.answers[q] != null && !isMeta(q)).length, skipped = st.asked.filter(q => !isMeta(q)).length - answered;
     const margin = r.length > 1 ? r[0].total - r[1].total : 99;
     let level = margin >= 3 && answered >= 3 ? "high" : (margin >= 1.5 && answered >= 2) || answered >= 4 ? "medium" : "low";
     if (r[0] && r[0].p.conf < 0.5 && level === "high") level = "medium";
@@ -315,10 +359,12 @@
     const rest = r.slice(1);
     const alt = rest.find(x => primary && x.p.f !== primary.p.f && primary.total - x.total <= 3);
     const secondary = [rest[0], alt].filter(Boolean).filter((x, i, a) => a.indexOf(x) === i).slice(0, 2);
-    return { ranked: r, primary, secondary, confidence: conf };
+    // Uncertainty stays visible: when #2 is close, say it is between the two.
+    const close = r[1] && primary && primary.total - r[1].total < 1.5 ? r[1] : null;
+    return { ranked: r, primary, secondary, close, confidence: conf };
   }
 
-  const api = { DIMS, W, SCREEN_ID, MAX_Q, maxQ, MIN_Q, STOP_MARGIN, studentFromAnswers, fieldPrior, start, rank, next, answer, undo, stop, confidence, explain, result, dimWord };
+  const api = { DIMS, W, SCREEN_ID, FN_ID, isDynamic, getQ, MAX_Q, maxQ, MIN_Q, STOP_MARGIN, studentFromAnswers, fieldPrior, start, rank, next, answer, undo, stop, confidence, explain, result, dimWord };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.CareerEngine = api;
 })(typeof window !== "undefined" ? window : globalThis);
