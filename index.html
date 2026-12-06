@@ -454,7 +454,8 @@ main.qz-body.nofig:has(.tiles.boxes) .qz-l,main.qz-body.nofig:has(.tiles.boxes) 
 .shr-link{margin:12px 0 0;text-align:center;font-size:13px;color:rgba(13,14,20,.55);word-break:break-all}
 .hb-share{width:100%!important;justify-content:center;margin-top:16px!important}
 .hb-share i,.shr-act .btn i,.t2share i{font-style:normal}
-.t2share{margin-top:10px}.t2send{display:block;margin:14px auto 0;font:inherit;font-weight:600;font-size:15px;text-decoration:underline;text-underline-offset:3px;background:none;border:0;cursor:pointer;color:var(--ink)}
+.t2share{margin-top:10px}
+.hb-share-end{margin:28px 0 8px!important}.t2send{display:block;margin:14px auto 0;font:inherit;font-weight:600;font-size:15px;text-decoration:underline;text-underline-offset:3px;background:none;border:0;cursor:pointer;color:var(--ink)}
 .inv{max-width:760px;margin:0 auto;display:grid;gap:26px;align-items:center}
 @media(min-width:760px){.inv{grid-template-columns:1fr 1fr}}
 .inv-fig{margin:0}.inv-fig img{width:100%;max-width:360px;display:block;border-radius:8px;border:1.5px solid var(--line)}
@@ -4315,11 +4316,11 @@ function board(name,all,areas,demo,plan,bud){const now=demo?new Date("2026-11-24
   if(!demo)return `${S.path&&PATHS[S.path]?`<a class="ppl-a pth-sug pth-dash" href="#path-${S.path}"><span class="ppl-i">${PATHS[S.path].em}</span><b>Your ${PATHS[S.path].t.toLowerCase()} plan</b><i>→</i></a>`:""}
     <section class="hb"><div class="hb-top"><div class="hb-l"><h1 class="hb-h">Hi ${esc(((S.profile||{}).first||(S.profile||{}).name||"there").split(" ")[0])}</h1><p class="ns-you">${YOU_ARE[readyBand(all)]}</p></div>
       <div class="hb-rc">${roleTag()}<div class="hb-r"><b class="hb-n">${all}<small>%</small></b><span>hirable</span></div></div></div>
-      <div class="hb-bar" role="progressbar" aria-valuenow="${all}" aria-valuemin="0" aria-valuemax="100" aria-label="Hirable score"><i style="width:${all}%"></i></div>
-      ${shareReady()?`<button class="btn hb-share" data-act="sendf"><span>Send the quiz to a friend</span><i>↗</i></button>`:""}</section>
+      <div class="hb-bar" role="progressbar" aria-valuenow="${all}" aria-valuemin="0" aria-valuemax="100" aria-label="Hirable score"><i style="width:${all}%"></i></div></section>
     ${areaSys(areas)}
     ${reportTabs()}
-    <button class="txt rpt-retake" data-act="${S.journey?"jretake":"begin"}" data-k="arch">Retake the diagnostic</button>`;
+    <button class="txt rpt-retake" data-act="${S.journey?"jretake":"begin"}" data-k="arch">Retake the diagnostic</button>
+    ${shareReady()?`<button class="btn hb-share hb-share-end" data-act="sendf"><span>Send the quiz to a friend</span><i>↗</i></button>`:""}`;
   return `<div class="ns-left"><p class="ns-d"><b>${day}</b><span>${date}</span></p>
     <div class="ns-scorerow"><div class="ns-big">${all}<small>%</small></div>${bud||""}</div>
     <p class="ns-l">${name?esc(name)+"’s":"Your"} hirable score</p>${bud?bud.replace('class="buddy','class="buddy bud-m'):""}</div>
