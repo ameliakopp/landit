@@ -54,6 +54,7 @@ const ANS = {
   c_kgood: "Turning messy survey data into a clear story", dream: "skip", qnot: "skip",
 };
 // questions about the same thing: at most one id from each group may be asked in a whole journey
+if (process.env.LINE) ANS.c_line = process.env.LINE;
 const SAME = [["k_move", "c_city", "c_locok"], ["q_people", "c_people"], ["c_g"], ["c_track"], ["c_resfile"], ["c_lishot"], ["c_mode"], ["c_line"], ["c_when"], ["c_cotype", "c_kenv"]];
 const STAGE = q => q.startsWith("q_") ? "hire" : /^k_(sp\d|cp2)$/.test(q) ? "role" : "field";
 const ORDER = { A: ["hire", "field", "role"], B: ["field", "role", "hire"], C: ["field", "role", "hire"] };
@@ -88,6 +89,8 @@ async function run(type, width) {
   pg.on("pageerror", e => errs.push(e.message));
   await pg.route("**/supabase.min.js", r => r.fulfill({ contentType: "text/javascript", body: SB_STUB }));
   await pg.route("**/sw.js", r => r.abort());
+  // SLOW=1: the career data arrives late, like on a slow phone. The checkpoints must wait for it, not get skipped.
+  if (process.env.SLOW) await pg.route("**/data/careers-index.json", async r => { await new Promise(ok => setTimeout(ok, 6000)); r.continue(); });
   await pg.goto(`http://localhost:${port}/#start`);
   await pg.locator(".stq-c").first().waitFor({ timeout: 8000 });
   if (width === 390 && type === "A") await pg.screenshot({ path: path.join(root, "tests/out/journey-start.png") });
@@ -114,12 +117,13 @@ async function run(type, width) {
     chips.push([q, chip.trim()]);
     if (!heads[q]) heads[q] = (await pg.evaluate(() => ((document.querySelector(".qq,.cpx h1") || {}).textContent || "").trim()));
     if (await pg.locator(".cpx").count()) {
-      if (width === 390) await pg.screenshot({ path: path.join(root, `tests/out/journey-${type}-${q}.png`) });
+      if (width === 390 || process.env.SHOTS) await pg.screenshot({ path: path.join(root, `tests/out/journey-${type}-${q}${width === 390 ? "" : "-" + width}.png`) });
       heads[q + ":kick"] = (await pg.locator(".crs-kick").textContent()).trim();
       await pg.locator(".cp-foot button.go").click();
       await pg.waitForTimeout(400);
       continue;
     }
+    if (process.env.SHOTS && await pg.locator("main.qz-body.long").count()) await pg.screenshot({ path: path.join(root, `tests/out/long-${type}-${q}-${width}.png`) });
     const done = new Set();
     for (let round = 0; round < 40; round++) {
       if ((await pg.evaluate(() => (document.querySelector(".qz-body") || {}).dataset?.q || null)) !== q) break;
@@ -176,6 +180,10 @@ async function run(type, width) {
   const twice = SAME.filter(g => g.filter(x => asked.includes(x)).length > 1);
   check(!twice.length, `${tag}: no two questions about the same thing${twice.length ? " (" + twice.map(g => g.join("/")).join(", ") + ")" : ""}`);
   const st = await pg.evaluate(() => ({ j: S.journey, done: jDone(), tgt: (S.profile || {}).target, top: (S.results.career || {}).top, pick: (S.results.career || {}).pick, role: (() => { try { const p = specPick(); return p && p.p.id } catch (e) { return null } })(), arch: S.answers.arch }));
+  const famFieldsOk = x => !!x.areaOk;
+  st.areaOk = await pg.evaluate(() => { const a = S.answers.career || {}; return !!(a._areaF && a._areaF.includes(S.results.career.pick)); });
+  check(["k_cp1", "k_cp2"].every(x => seen.includes(x)), `${tag}: both checkpoints shown (${seen.filter(x => /k_cp/.test(x)).join(", ")})`);
+  check(/^A specific role in /.test(heads.k_cp2 || ""), `${tag}: role checkpoint says it's a role inside the field ("${(heads.k_cp2 || "").slice(0, 60)}")`);
   check(st.done, `${tag}: journey marked complete (${JSON.stringify(st.j && st.j.done)})`);
   if (type === "B") {
     const fields = await pg.evaluate(() => famFields("marketing"));
@@ -186,9 +194,12 @@ async function run(type, width) {
     if (type === "B") check(/^Your role: /.test(heads.q_target || "") && !asked.includes("c_mode") && !asked.includes("c_line"), `${tag}: hirable quiz names the role and doesn't ask for it again ("${heads.q_target}")`);
     if (type === "C") check(/Do you know anyone in /.test(heads.q_s3 || ""), `${tag}: network question names the field ("${heads.q_s3}")`);
   } else {
-    check(/Your fit/.test(heads["k_cp1:kick"] || ""), `${tag}: checkpoint 2 checks the role they picked ("${heads["k_cp1:kick"]}" / "${heads.k_cp1}")`);
-    check(st.pick === "brand", `${tag}: their target field carried into the career diagnostic (${st.pick})`);
-    check(/consumer insights|fits/i.test(heads.k_cp2 || ""), `${tag}: checkpoint 3 is built around their role ("${heads.k_cp2}")`);
+    if (process.env.LINE) check(/^Your field match/.test(heads["k_cp1:kick"] || "") && famFieldsOk(st), `${tag}: "${process.env.LINE}" is treated as the whole area (${st.pick})`);
+    else {
+      check(/Your fit/.test(heads["k_cp1:kick"] || ""), `${tag}: checkpoint 2 checks the role they picked ("${heads["k_cp1:kick"]}" / "${heads.k_cp1}")`);
+      check(st.pick === "brand", `${tag}: their target field carried into the career diagnostic (${st.pick})`);
+      check(/consumer insights|fits/i.test(heads.k_cp2 || ""), `${tag}: checkpoint 3 is built around their role ("${heads.k_cp2}")`);
+    }
   }
   if (width === 1280) await pg.screenshot({ path: path.join(root, `tests/out/journey-${type}-results.png`), fullPage: false });
   if (width === 390) await share(pg, type, errs);
