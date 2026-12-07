@@ -2422,6 +2422,8 @@ main.trx .trx-next{display:grid;grid-template-columns:1fr;gap:14px}main.trx .trx
 .spx{gap:0}.spx .sp-back{align-self:flex-start;padding-left:0}
 .sp-sec{font-size:14px;color:var(--mute);margin:0 0 10px}
 .sp-skip{margin-top:14px;align-self:flex-start;padding-left:2px}
+.sp-ph{margin:8px 0 14px}.sp-ph img{display:block;width:100%;max-width:640px;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:16px;background:#eef0fb}
+.sp-ph figcaption{font-size:12px;color:#666;margin-top:6px}.sp-ph figcaption a{color:inherit}
 .sp-h{font-size:clamp(30px,6vw,44px);line-height:1.05;margin:4px 0 6px;letter-spacing:-.02em}
 .sp-in{color:var(--mute);margin:0 0 14px;font-size:15px}
 .sp-sum{font-size:17px;line-height:1.5;margin:0 0 18px;max-width:640px}
@@ -5269,6 +5271,10 @@ function vCareers(fam){if(!CDB)return specWait("Loading careers");
 document.addEventListener("change",e=>{if(e.target.id!=="ex-ind")return;UI.exind={f:e.target.dataset.f,v:e.target.value||null};const st=window.scrollY;render();window.scrollTo(0,st)});
 document.addEventListener("click",e=>{const a=e.target.closest("[data-jump]");if(!a)return;e.preventDefault();const t=document.getElementById(a.dataset.jump);if(t)t.scrollIntoView({behavior:"smooth",block:"start"})});
 document.addEventListener("input",e=>{if(e.target.id!=="ex-q")return;UI.exq=e.target.value;const r=document.getElementById("ex-r"),f=document.querySelector(".ex-fams");if(r)r.innerHTML=exSearch(UI.exq);if(f)f.classList.toggle("hide",UI.exq.trim().length>1)});
+/* role photos: img/r/<id>.jpg (sources in img/r/manifest.csv). CC BY-SA photos must show their credit. */
+const RCRED={"aviation.air_traffic_control":["Petar Marjanovic","https://commons.wikimedia.org/wiki/File:Air_traffic_controller_Skyguide_at_Airport_Zurich.jpg","CC BY-SA 3.0","https://creativecommons.org/licenses/by-sa/3.0/"],
+  "translate.localization":["Bhavabhuthi","https://commons.wikimedia.org/wiki/File:Telugu_Localization_Meetup_22.jpg","CC BY-SA 4.0","https://creativecommons.org/licenses/by-sa/4.0/"]};
+function spPhoto(id){const c=RCRED[id];return `<figure class="sp-ph"><img src="img/r/${esc(id)}.jpg" alt="" width="1200" height="900" onerror="this.parentNode&&this.parentNode.remove()">${c?`<figcaption>Photo: <a href="${esc(c[1])}" target="_blank" rel="noopener">${esc(c[0])}</a>, <a href="${esc(c[3])}" target="_blank" rel="noopener">${esc(c[2])}</a></figcaption>`:""}</figure>`}
 function vSpecP(id){if(!CDB)return specWait();const p=CDB.profiles.find(x=>x.id===id);if(!p)return go("spec-r"),"";const F=CFILE[p.f];
   if(!F){cfileLoad(p.f).then(render,()=>{toast("Couldn’t load this profile. Check your connection.");render()});return shell(`<main class="screen center"><div class="orb busy"></div><span class="loadpill"><i></i>Loading ${esc(p.name)}</span></main>`)}
   const P=F.specializations.find(x=>x.id===id);if(!P)return go("spec-r"),"";const W=P.work||{},E=P.experience||{},Y=P.pay||{},O=P.outlook||{},M=P.motivations||{},T=P.titles||{},src=Object.fromEntries((F.sources||[]).map(s=>[s.id,s]));
@@ -5281,6 +5287,7 @@ function vSpecP(id){if(!CDB)return specWait();const p=CDB.profiles.find(x=>x.id=
   return shell(`<main class="screen anim-in spx spp">
     <a class="txt sp-back" href="${back}">← Back</a>
     ${(()=>{const ix=CDB.profiles.find(x=>x.id===id)||{},fn=CDB.functions[ix.fn],fm=fn&&CDB.families.find(f=>f.id===fn.fam);return `<p class="kick">${fm?`<a href="#careers-${esc(fm.id)}">${esc(fm.name)}</a> › ${esc(fn.name)}`:esc(F.field_title)}${P.status==="emerging"?` · <em>emerging</em>`:""}</p>`})()}
+    ${spPhoto(id)}
     <h1 class="sp-h">${esc(P.name)}</h1><p class="sp-sum">${esc(P.summary)}</p>
     ${(()=>{const L=exLook(id);return L.length?`<section class="sp-box ex-vs"><h2>Not the same as</h2>${L.slice(0,3).map(x=>`<div class="ex-vsr"><p><b>This role:</b> ${esc(x.me)}</p><p><a href="#sp-${esc(x.p.id)}"><b>${esc(x.p.name)}:</b></a> ${esc(x.them)}</p></div>`).join("")}</section>`:""})()}
     ${DW.length?`<div class="sp-chips">${DW.map(w=>`<span class="sp-tag">${esc(w)}</span>`).join("")}</div>`:""}
