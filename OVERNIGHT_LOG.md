@@ -1,56 +1,79 @@
-# Overnight log
+# Jobs database log
 
-## Where things stand (summary, final for tonight)
-- **Loop stopped:** goal 1 is done (everything passes, including after merging the pay helper). Goal 2 is blocked until the job boards are allowed (checked again at the end of the night; still refused). Nothing else can move tonight.
-- **Tests:** everything passes; nothing needed fixing:
-  - unit tests: 55 of 55
-  - journeys A, B and C at phone and desktop widths, plus the cloud-restore journey
-  - readiness, careers explorer and live jobs
-- **Jobs database:** the collector is built and tested on saved sample data, but **0 jobs are collected**. This container's network blocks every job board (Greenhouse, Lever and Ashby all fail to resolve). Opening them needs a network change only you can approve.
-- **Branch:** all work is on `claude/overnight-jobs`. Nothing was pushed to `main` or deployed.
-- **Pay helper merged into this branch:**
-  - 0 profiles with missing pay (was 4); 421 sourced, 118 estimated.
-  - All 10 flagged data issues fixed. The validator now shows only the 10 known coverage gaps.
-  - The new pay figures came from web search summaries, not the BLS or salary pages, because those sites are blocked here. Each pay note says so.
-  - One merge conflict in `data/careers/sports.json`: both sides had added sources, so I kept both.
-  - The helper also added `www.bls.gov` and `api.bls.gov` to the `landit` environment's allowed hosts; it says it did this itself. Worth a check, since environment changes normally ask you first.
+## Where things stand (2026-12-07)
+- **Jobs database: 512 live jobs** in `data/jobs.json`:
+  - from 56 companies across 105 public job boards
+  - covering 117 of the app's 547 roles, in 40 of its 77 fields
+  - every apply link checked today; no duplicates, no expired listings
+- **Tests:** all pass: 55 unit tests, every journey at phone and desktop widths, readiness, careers explorer and live jobs.
+- **Branch:** everything is on `claude/overnight-jobs`. Nothing went to `main` and nothing was deployed. The app doesn't read `data/jobs.json` yet (see the questions at the bottom).
+- **Network (you said yes):** I added the public Greenhouse, Lever and Ashby job-board hosts to the `landit` environment: 3 API hosts and 4 job-page hosts.
+- **Pay helper (merged overnight):**
+  - 0 profiles with missing pay (421 sourced, 118 estimated).
+  - All 10 data warnings fixed.
+  - Its new pay figures come from web search summaries, because the BLS and salary sites block scripts.
 
-## Fixed
-- No failing tests to fix.
-- Bug in my own new code: the early-career filter dropped "Associate Product Manager, New Grad" because the title contains "Manager". Fixed. "Manager" or "Lead" now counts as early career when the title also says intern, new grad, associate, junior, entry or apprentice.
+## Jobs per field
+| Field | Jobs | Field | Jobs | Field | Jobs |
+|---|---|---|---|---|---|
+| Software engineering | 130 | Supply chain | 10 | Events | 3 |
+| Operations | 55 | People/HR | 10 | Film | 3 |
+| Hardware engineering | 32 | Legal | 9 | Civil engineering | 3 |
+| Veterinary | 31 | Social media | 9 | Brand, partnerships, strategy, comms, sales | 3 each |
+| AI | 30 | IT support | 9 | Policy, visual design, creator, music | 2 each |
+| Recruiting | 28 | Engineering | 8 | VC, growth, program, fashion, agency, HVAC | 1 each |
+| Medicine | 23 | Cybersecurity | 7 | | |
+| Data | 20 | Journalism | 6 | | |
+| UX/design | 14 | Games | 6 | | |
+| Product management | 12 | Lab science | 4 | | |
+| Finance | 11 | | | | |
+| Accounting | 10 | | | | |
 
-## Jobs added, per role category
-None yet. The network block is explained above.
+**Fields with 0 jobs (37):**
+- advocacy, agri, arch, auto, aviation, bank, beauty, campaign, construct, consult, edu
+- elec, firstresp, fitness, fundraise, geo, health, hosp, insure, intl, legis, manufact
+- military, museum, nursing, planning, plumb, polcomms, polling, realestate, research
+- socwork, sports, sustain, teaching, translate, wealth
 
-What's ready:
-- **`tools/collect-jobs.mjs`** reads public Greenhouse, Lever and Ashby boards only. It never logs in and never touches LinkedIn or Indeed.
-- **Which jobs it keeps:** internships and entry-level jobs only. Every job needs a title, a company and an https link.
-- **Role labels:** each job is labeled with one of the app's 547 roles by the existing posting classifier, using the title plus the full job description. Low-confidence labels are skipped.
-- **Fields per job:**
-  - title, company, location or remote, role, function, field
-  - season (e.g. "Summer 2027", or "season not stated")
-  - opens (the board's publish date), closes (only when the posting states a deadline)
-  - apply link, source, date added
-- **Clean-up:**
-  - Duplicates (same company + title + location, or the same link) are dropped.
-  - Listings past their deadline are dropped.
-  - A job that disappears from a board it can reach is dropped as expired.
-  - Every apply link is checked live, including Greenhouse's "job closed" redirect.
-- **Safety:**
-  - If no board is reachable, it leaves `data/jobs.json` untouched.
-  - Boards it can't reach keep their existing jobs.
-- **Commands:**
-  - Run: `node tools/collect-jobs.mjs`
-  - Show which roles have the fewest jobs: `node tools/collect-jobs.mjs --coverage`
-- **Boards to read:** `data/jobs/boards.json` lists 48 boards. The board names come from memory, so the first run will show which are wrong; bad ones are reported and skipped. Most of these boards are tech companies, so marketing, finance, design and engineering roles will fill first. Nursing, teaching and law will stay nearly empty, because those employers mostly use Workday or their own sites, which have no public feed.
-- **Test:** `tests/jobs.test.mjs` (2 tests, saved sample data).
+Most of these fields hire through Workday, government portals or their own sites, which have no public feed (see below).
 
-## Couldn't do / double-check
-- **Job boards are blocked here** (DNS fails for boards-api.greenhouse.io, api.lever.co and api.ashbyhq.com). Asking for a network change means an approval prompt, and nobody was awake, so I didn't ask. I also didn't put in jobs from web-search results, because I couldn't check that their links work, which breaks your quality rule.
-- **Posting reader, title only:** given only "Software Engineering Intern, Summer 2027", it guesses campus recruiting, with low confidence. With a job description it gets it right. The collector always passes the description, so this doesn't affect the jobs database. But if a student pastes only a job title into the specific-internship path, they could get the wrong role. I didn't change it, because it's part of the quiz flow.
-- **Decision:** "when applications open" = the date the board first published the job. Most boards don't give a close date, so `closes` is usually empty.
+**Seasons:**
+- Internships: 164 with a stated season (e.g. "Summer 2027") and 112 "season not stated".
+- Full-time entry-level jobs: 236.
+- **Close dates:** none of the boards give one, so `closes` is empty for every job. `opens` is the date the board first published the job.
 
-## Questions for the morning
-1. Can I add `boards-api.greenhouse.io`, `api.lever.co` and `api.ashbyhq.com` to this environment's network? Then I can run the collector and fill the database.
-2. Or would you rather it run on GitHub's servers on a schedule (a weekly GitHub Action that commits `data/jobs.json`)? It needs no network change, but it does commit to `main`, so I didn't add it.
-3. For nursing, teaching, law and government roles: should I look for employers in those fields that use Greenhouse, Lever or Ashby? Or would you accept a source like USAJOBS? Its API needs a free key, which I didn't sign up for.
+## What I fixed in the collector
+Before committing, I read through every job it kept. That found:
+
+- **"Internal" and "International" counted as internships.** A missing word boundary let in jobs like "Internal Controls Specialist II". Fixed.
+- **Wrong role labels.** Long company descriptions outvoted the title ("Software Engineer Intern" was labeled sales engineering). Fixed:
+  - When a title names a kind of work, the label must be in that function.
+  - The most specific title match wins ("Sales Development" goes to sales, not film development).
+- **Industry roles given to generic jobs:**
+  - **Examples:** a fintech "Applied Scientist" labeled computational biology, a Pinterest "UX Research" labeled campaign research, a "Collections Analyst" labeled museum collections.
+  - **Fix:** a role tied to one industry now needs the description to mention that industry at least 3 times.
+- **Program titles.** Jobs like "General Summer Internship" or "Fellowship" were pulled to HR or recruiting by the boilerplate about the internship program. Fix:
+  - Titles that name only a program are skipped.
+  - HR and recruiting labels need the title to say so.
+- **Jobs that aren't for students.** Now excluded:
+  - executive assistants
+  - physicians
+  - nurse practitioners and physician assistants, except new-grad and post-graduate programs
+  - per-diem and relief shifts
+- **Entry-level titles in non-tech fields.** "Assistant…" and "Coordinator…" now count as entry level, which is how media, events, fashion and veterinary jobs are titled.
+- **http links.** Some boards publish `http://` links; they're upgraded to https.
+- **Links on company sites.** Many apply links are on the company's own site (e.g. stripe.com), which this machine can't reach.
+  - For those, the check uses the job's own entry in the board API, which answers 200 while the job is open and 404 once it closes.
+  - Each job records which check it passed (`linkCheck`: "direct" for 281 jobs, "board" for 231).
+- **Boards that answer 404** (7 of the first list) are marked `inactive` instead of being deleted.
+
+## Known limits / double-check
+- **The specific role within the right function is sometimes off.** Examples: a Patreon "Product Design Intern" labeled creator partnerships, some veterinary assistants labeled animal shelter work, frontend internships labeled embedded systems. Each job records `labelBy` ("title+description" or "description") and `confidence`.
+- **Coverage skews to tech.** Greenhouse, Lever and Ashby are mostly used by tech, media and startups. Nursing, teaching, trades and government jobs need other sources (questions below).
+- **Locations are as the company wrote them.** Some say "In-Office", and the city then appears only in the title.
+- **Posting reader, title only:** given only the title "Software Engineering Intern, Summer 2027", the app's posting reader guesses campus recruiting. It needs the job description to get it right. I didn't change it, because it's part of the quiz flow.
+
+## Questions for you
+1. **Show these jobs in the app?** I can make the "Open roles" tab show matching jobs from `data/jobs.json` first, before the live board fetch and the search links. That changes the app, so I held off.
+2. **Keep it fresh?** Run `NODE_USE_ENV_PROXY=1 node tools/collect-jobs.mjs` here any time. Or I can add a weekly GitHub Action that runs it and commits to `main`.
+3. **Nursing, teaching and government:** USAJOBS has a free public API that needs a key (you'd sign up, not me). Hospital and school-district jobs mostly sit on Workday, which has no public feed I'm allowed to use.
