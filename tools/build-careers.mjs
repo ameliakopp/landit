@@ -230,7 +230,9 @@ fs.writeFileSync(P("data/careers-index.json"), JSON.stringify(index));
   const dir = P("data/careers-q"); fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true });
   Object.entries(qs).forEach(([f, L]) => fs.writeFileSync(path.join(dir, f + ".json"), JSON.stringify(L)));
   const { questions, ...core } = index;
-  fs.writeFileSync(P("data/careers-core.json"), JSON.stringify({ ...core, questions: [], qf: Object.keys(qs).sort() }));
+  // ph: roles that have a photo in img/r/ (the quiz shows it on answer tiles)
+  const ph = index.profiles.map(p => p.id).filter(id => fs.existsSync(P("img/r/" + id + ".jpg"))).sort();
+  fs.writeFileSync(P("data/careers-core.json"), JSON.stringify({ ...core, questions: [], qf: Object.keys(qs).sort(), ph }));
 }
 if (added.length) fs.writeFileSync(P("data/taxonomy/skills.json"), JSON.stringify(skillsDoc, null, 1) + "\n");
 

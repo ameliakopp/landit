@@ -119,8 +119,10 @@ test("a specialization in the second-ranked field is reachable when two fields a
 
 test("the core file plus every area's question file rebuild the full index", () => {
   const core = JSON.parse(fs.readFileSync(path.join(root, "data/careers-core.json"), "utf8"));
-  const { questions, qf, ...rest } = core, { questions: allQ, ...want } = I;
+  const { questions, qf, ph, ...rest } = core, { questions: allQ, ...want } = I;
   assert.deepEqual(rest, want);
+  // every role photo the core lists is a real file
+  ph.forEach(id => assert.ok(fs.existsSync(path.join(root, `img/r/${id}.jpg`)), id));
   const got = new Map();
   qf.forEach(f => JSON.parse(fs.readFileSync(path.join(root, `data/careers-q/${f}.json`), "utf8")).forEach(q => got.set(q.id, q)));
   assert.equal(got.size, allQ.length);

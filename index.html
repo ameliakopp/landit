@@ -156,6 +156,18 @@ a.tl:hover,button.tl:hover{background:var(--glass2)}
 .qq{font-weight:400;font-size:clamp(28px,7vw,38px);line-height:1.14;letter-spacing:-.03em;margin:0;text-wrap:balance}
 .react{font-size:14.5px;margin:0;padding:7px 14px;border-radius:999px;background:var(--glass);border:1px solid var(--edge);color:var(--mute);align-self:flex-start;animation:fade .6s var(--ease) both}
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ptile{display:flex;flex-direction:column;text-align:left;padding:0;border-radius:16px;border:1.5px solid var(--edge);background:#fff;overflow:hidden;cursor:pointer;color:var(--ink);font:inherit;transition:border-color .25s,box-shadow .25s,transform .2s}
+.ptile:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(13,14,20,.1)}
+.ptile-i{display:block;aspect-ratio:4/3;background:#2E4AF0}.ptile-i img{display:block;width:100%;height:100%;object-fit:cover}
+.ptile-l{display:block;padding:12px 14px 14px;font-size:15.5px;line-height:1.3;font-weight:500}
+.ptile[aria-pressed="true"]{border-color:#2E4AF0;box-shadow:0 0 0 3px #2E4AF0}
+.ptile[aria-pressed="true"] .ptile-l{background:#2E4AF0;color:#fff}
+.pic-skip{margin-top:12px;grid-template-columns:1fr!important}
+main.qz-body:has(.pics) .qz-l,main.qz-body:has(.pics) .qz-r{grid-column:1/-1}
+.pics{max-width:760px}.pics.p6{max-width:1040px}.pic-skip{max-width:760px}
+@media(min-width:900px){.pics.p6{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.pics{gap:10px}.ptile-l{font-size:14px;padding:10px 11px 12px}}
 .tiles.one-col{grid-template-columns:1fr}
 .tile{position:relative;text-align:left;border-radius:22px;border:1px solid var(--edge);background:var(--glass);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);padding:15px 17px 17px;min-height:90px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;font-size:16px;line-height:1.28;color:var(--ink);transition:background .35s var(--ease),color .35s var(--ease),box-shadow .45s var(--ease),transform .25s var(--ease),border-color .35s}
 .tiles.one-col .tile{min-height:0;flex-direction:row;align-items:center;justify-content:flex-start;gap:14px;padding:18px 20px}
@@ -2409,6 +2421,14 @@ main.trx .trx-next{display:grid;grid-template-columns:1fr;gap:14px}main.trx .trx
 @media (min-width:860px){main.trx .trx-next{grid-template-columns:1.4fr 1fr;align-items:center}}
 .devc{max-width:1200px}.devc h2{margin:28px 0 10px;font-size:18px}.dvc-n{font-size:14px;opacity:.5;font-weight:500}
 .dvc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.dvr-nav{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 18px}.dvr-nav a{font-size:13px;padding:5px 10px;border-radius:999px;background:#F0F0F0;color:#0D0E14;text-decoration:none}.dvr-nav small{color:#2E4AF0;font-weight:600}
+.dvf{scroll-margin-top:60px;margin-top:28px;width:100%;align-self:stretch}.dvr-grid,.dvr-nav{width:100%}.dvf h3{margin:18px 0 8px;font-size:17px}
+.dvr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.dvr{border:1px solid rgba(0,0,0,.1);border-radius:12px;padding:8px;background:#fff;display:flex;flex-direction:column;gap:3px}
+.dvr-i{display:block;aspect-ratio:4/3;border-radius:8px;overflow:hidden;background:#2E4AF0}.dvr-i img{width:100%;height:100%;object-fit:cover;display:block}
+.dvr-i span{display:flex;height:100%;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:600}
+.dvr h4{margin:4px 0 0;font-size:14.5px;line-height:1.25}.dvr h4 a{color:inherit;text-decoration:none}.dvr h4 em{font-size:11px;color:#2E4AF0;font-style:normal}
+.dvc-fields{margin-top:36px}.dvc-fields summary{cursor:pointer;list-style:none}.dvc-fields summary h2{display:inline}
 .dvc{border:1px solid rgba(0,0,0,.1);border-radius:14px;padding:10px;background:#fff;display:flex;flex-direction:column;gap:4px}
 .dvc-img{display:flex;gap:6px;height:170px}.dvc-img figure{margin:0;flex:1;position:relative;min-width:0}.dvc-img img{width:100%;height:100%;object-fit:cover;border-radius:9px;display:block}
 .dvc-img figcaption{position:absolute;left:6px;bottom:6px;font-size:11px;background:rgba(0,0,0,.55);color:#fff;padding:2px 6px;border-radius:6px}
@@ -4001,7 +4021,10 @@ function skillBox(q,v,pid){const id="qz-text"+(pid?"-"+pid:""),P=pid?` data-pid=
   (has?(UI.sksug?(sg.length?`<p class="sk-h">From your experience</p><div class="sk-sug">${sg.map(x=>`<button class="sk-chip" data-act="skpick"${P} data-v="${esc(x)}" aria-pressed="${v===x}">${esc(x)}</button>`).join("")}</div>`:`<p class="sk-h">We couldn’t find much on your resume yet. Type it in your own words.</p>`)
     :`<button class="sk-btn" data-act="sksug"><span aria-hidden="true">✦</span> Get suggestions based on your past experience</button>`)
    :`<p class="sk-h">Add your resume in <a href="#setup">your profile</a> to get suggestions.</p>`)}
+function picTiles(L){return `<div class="pics${L.length>4?" p6":""}">${L.map(x=>`<button class="ptile" data-act="${x.act}"${x.P||""}${x.q?` data-q="${esc(x.q)}"`:""} data-v="${esc(x.v)}" aria-pressed="${!!x.on}"><span class="ptile-i">${x.img?`<img src="${esc(x.img)}" alt="" loading="lazy" onerror="this.remove()">`:""}</span><span class="ptile-l">${esc(x.l)}</span></button>`).join("")}</div>`}
 function ctl(q,v,a,pid){if(q.kind==="job")return jobCtl(a);const opts=typeof q.opts==="function"?q.opts(a):q.opts,P=pid?` data-pid="${pid}"`:"",mini=!!pid;
+  if(q.kind==="one"&&opts.some(x=>x.img)){const pic=opts.filter(x=>!x.skip),sk=opts.filter(x=>x.skip);
+    return picTiles(pic.map(x=>({v:x.v,l:x.l,img:x.img,on:v===x.v,act:"one",P})))+(sk.length?`<div class="tiles mini pic-skip">${sk.map(x=>`<button class="tile" data-act="one" data-v="${esc(x.v)}"${P} aria-pressed="${v===x.v}"><span>${esc(x.l)}</span></button>`).join("")}</div>`:"")}
   if(q.kind==="one"||q.kind==="many"){const sel=x=>q.kind==="one"?v===x:(v||[]).includes(x),one=!mini&&(q.cols===1||opts.some(x=>x.l.length>30)),box=one&&!q.desc&&opts.length>=4&&opts.some(x=>x.l.length>40);
     return `<div class="tiles${box?" boxes":one?" one-col":""}${mini?" mini":""}${q.desc?" tdesc":""}">${opts.map((x,i)=>`<button class="tile" data-act="${q.kind}" data-v="${esc(x.v)}"${P} aria-pressed="${sel(x.v)}">${mini?"":`<span class="k">${String(i+1).padStart(2,"0")}</span>`}<span>${esc(x.l)}${x.d?`<small class="t-d">${esc(x.d)}</small>`:""}</span></button>`).join("")}</div>`}
   if(q.kind==="slider"){const val=v==null?50:+v;return `<div class="slide"><div class="slide-n"><b id="sl-n">${v==null?"?":val}</b><small>%</small></div><p class="slide-l" id="sl-l">${esc(v==null?"Drag to answer":selfLabel(val))}</p><input type="range" min="0" max="100" step="1" value="${val}" data-slider${P} aria-label="How ready you think you are"><div class="slide-ends"><span>Not at all</span><span>Fully ready</span></div></div>`}
@@ -5013,7 +5036,7 @@ function devJourney(a){const Q=x=>DEV_Q.get(x),qs=QUIZ.career.qs,seen=Object.fro
   if(!location.hash)location.hash=Q("cp")?"q-career":Q("handoff")?"q-arch":"me"}
 
 /* DEV ONLY: every career field on one page, with both photos and a link to its result page */
-function vDevCareers(){if(!DEV_ON)return shell(`<main class="screen"><h1>Dev mode is off</h1><p>Open <code>?devmode=on</code> on this site to turn it on for your browser.</p></main>`);
+function vDevCareers(){if(!DEV_ON)return shell(`<main class="screen"><h1>Dev mode is off</h1><p>Open <code>?devmode=on</code> on this site to turn it on for your browser.</p></main>`);if(!CDB)return specWait("Loading roles");
   const base=location.pathname,src=(k,g)=>{const o=S.profile&&S.profile.g;S.profile=S.profile||{};S.profile.g=g;const u=isrc(k);S.profile.g=o;return u},groups={};
   DIRS.forEach(d=>{const g=(d.ind&&d.ind[0])||"other";(groups[g]=groups[g]||[]).push(d)});
   const card=d=>{const k=FIELD_IMG[d.id],w=k?src(k,"w"):"",m=k?src(k,"m"):"",real=k&&IFILE[k];
@@ -5028,9 +5051,21 @@ function vDevCareers(){if(!DEV_ON)return shell(`<main class="screen"><h1>Dev mod
     <p class="dvc-sub">Previews use sample answers and save nothing. Leave the preview link to get your real data back.</p>
     <h2>The journey</h2><ol class="dvj">${J.map(([t,d,u],i)=>`<li><a href="${u}"><span>${i+1}</span><b>${t}</b><small>${d}</small></a></li>`).join("")}</ol>
     <p class="dvc-sub">Reports for each career sample: ${Object.entries(DEV_SAMPLES.career).map(([i,x])=>`<a href="${devLinks(i).rep}">${esc(x.label)}</a>`).join(" · ")}. Each card below opens the journey with that field on top.</p>
-    <h2>All careers <span class="dvc-n">${DIRS.length}</span></h2>
-    <p class="dvc-sub">Each card shows the photo women and men see.</p>
-    ${Object.entries(groups).map(([g,L])=>`<h2>${esc(g.charAt(0).toUpperCase()+g.slice(1))}</h2><div class="dvc-grid">${L.map(card).join("")}</div>`).join("")}</main>`)}
+    ${devRoles()}
+    <details class="dvc-fields"><summary><h2>Field cover photos <span class="dvc-n">${DIRS.length}</span></h2></summary>
+    <p class="dvc-sub">The photo women and men see for each broad field.</p>
+    ${Object.entries(groups).map(([g,L])=>`<h3>${esc(g.charAt(0).toUpperCase()+g.slice(1))}</h3><div class="dvc-grid">${L.map(card).join("")}</div>`).join("")}</details></main>`)}
+/* DEV: every role, organised the way the career database is: area (family) → kind of work (function) → role */
+function devRoles(){const P=CDB.profiles,ph=new Set(CDB.ph||[]),fns=CDB.functions,byFn={};P.forEach(p=>(byFn[p.fn]=byFn[p.fn]||[]).push(p));
+  const fams=CDB.families.map(f=>({f,L:Object.keys(fns).filter(k=>fns[k].fam===f.id&&byFn[k])})).filter(x=>x.L.length),n=P.length,np=P.filter(p=>!ph.has(p.id)).length;
+  const role=p=>{const L=devLinks("2",p.f);return `<article class="dvr"><a class="dvr-i" href="#sp-${esc(p.id)}">${ph.has(p.id)?`<img src="img/r/${esc(p.id)}.jpg" alt="" loading="lazy">`:`<span>No photo yet</span>`}</a>
+    <h4><a href="#sp-${esc(p.id)}">${esc(p.name)}</a>${p.status==="emerging"?` <em>emerging</em>`:""}</h4><p class="dvc-sub">${esc(p.id)} · ${esc(fTitle(p.f))}</p>
+    <p class="dvc-go"><a href="${L.cp1}">CP1</a> · <a href="${L.cp2}">CP2</a> · <a href="${L.rep}">Report</a></p></article>`};
+  return `<h2>All roles <span class="dvc-n">${n}</span></h2>
+    <p class="dvc-sub">Grouped by area, then kind of work. ${fams.length} areas · ${Object.keys(byFn).length} kinds of work · ${n-np} with a photo, ${np} still need one. Tap a role to open its page. CP1/CP2/Report open the journey with that role’s field on top.</p>
+    <nav class="dvr-nav">${fams.map(({f,L})=>`<a href="#" data-act="devjump" data-to="dvf-${esc(f.id)}">${esc(f.name)} <small>${L.reduce((t,k)=>t+byFn[k].length,0)}</small></a>`).join("")}</nav>
+    ${fams.map(({f,L})=>`<section class="dvf" id="dvf-${esc(f.id)}"><h2>${esc(f.name)} <span class="dvc-n">${L.reduce((t,k)=>t+byFn[k].length,0)} roles</span></h2>
+      ${L.map(k=>`<h3>${esc(fns[k].name)} <span class="dvc-n">${byFn[k].length}</span></h3><div class="dvr-grid">${byFn[k].map(role).join("")}</div>`).join("")}</section>`).join("")}`}
 /* ---------- career intelligence: specialization match (data from data/careers-index.json, engine in career-engine.js) ---------- */
 let CDB=null,CDB_P=null,CDB_ERR=false;const CFILE={},CFILE_P={};
 /* load speed: a core file first (fields, roles, look-alikes), then only the questions for the user's area (data/careers-q/<field>.json) */
@@ -5077,7 +5112,12 @@ const spSplit=v=>{const i=String(v).lastIndexOf("|");return [String(v).slice(0,i
 function spAt(a,n){const b=spBase(a);if(!b)return {};const st=CE().start(CDB,b.fs,b.student,{fields:[b.field],noScreen:true,pre:b.pre});
   for(let i=1;i<=n;i++){const q=CE().next(CDB,st);if(!q)return {st};if(i===n)return {st,q};const v=a["k_sp"+i];if(v==null)return {st};const[qid,cid]=spSplit(v);if(qid!==q.id)return {st};CE().answer(st,qid,cid)}
   return {st}}
-function spOpts(a,n){const q=spAt(a,n).q;if(!q)return [];const v=a["k_sp"+n];if(v!=null&&spSplit(v)[0]!==q.id)delete a["k_sp"+n];return [...q.ch.map(c=>({v:q.id+"|"+c.id,l:c.l})),{v:q.id+"|",l:"Not sure"}]}
+/* a role photo for each answer: the role it names, else the role it moves most (no photo used twice in one question) */
+function chImgs(q){const ph=new Set((CDB&&CDB.ph)||[]);if(!ph.size)return {};const P=CDB.profiles,used=new Set(),out={};
+  q.ch.forEach(c=>{const e=Object.entries(c.e||{}).filter(([,w])=>w>0).sort((x,y)=>y[1]-x[1]).map(([id])=>id);
+    const L=[c.id,...e,...P.filter(p=>p.fn===c.id||p.f===c.id).map(p=>p.id)],id=L.find(id=>ph.has(id)&&!used.has(id));
+    if(id){used.add(id);out[c.id]="img/r/"+id+".jpg"}});return out}
+function spOpts(a,n){const q=spAt(a,n).q;if(!q)return [];const v=a["k_sp"+n];if(v!=null&&spSplit(v)[0]!==q.id)delete a["k_sp"+n];const im=chImgs(q);return [...q.ch.map(c=>({v:q.id+"|"+c.id,l:c.l,img:im[c.id]})),{v:q.id+"|",l:"Not sure",skip:true}]}
 /* final state after the quiz, saved as S.spec so the best-fit role page works */
 function spFinal(a){const b=spBase(a);if(!b)return null;const st=CE().start(CDB,b.fs,b.student,{fields:[b.field],noScreen:true,pre:b.pre});
   for(let i=1;i<=7;i++){const q=CE().next(CDB,st),v=a["k_sp"+i];if(!q||v==null)break;const[qid,cid]=spSplit(v);if(qid!==q.id)break;CE().answer(st,qid,cid)}
@@ -5211,7 +5251,7 @@ function vSpec(only){if(!CE())return shell(`<main class="screen center"><h1>Some
   return shell(`<div class="qprog"><span class="qp-n">Question ${n} of up to ${mq}</span><span class="qp-bar"><i style="width:${Math.max(2,pct)}%"></i></span><b class="qp-pct">${pct}%</b></div>
     <main class="screen qz-body anim-in spq" data-q="${esc(q.id)}"><div class="qz-l"><p class="sp-sec">Narrowing down · ${esc(st.fields.map(fTitle).join(", "))}</p>
       <div class="qhead"><h1 class="qq">${esc(q.p)}</h1><p class="qsub">Pick the one you’d actually want. There’s no right answer.</p></div></div>
-      <div class="qz-r"><p class="qz-pick">Choose your answer</p><div class="tiles boxes">${q.ch.map((c,i)=>`<button class="tile" data-act="spans" data-q="${esc(q.id)}" data-v="${esc(c.id)}"><span class="k">${String(i+1).padStart(2,"0")}</span><span>${esc(c.l)}</span></button>`).join("")}</div>
+      <div class="qz-r"><p class="qz-pick">Choose your answer</p>${(()=>{const im=chImgs(q);return picTiles(q.ch.map(c=>({v:c.id,q:q.id,l:c.l,img:im[c.id],act:"spans"})))})()}
       <button class="txt sp-skip" data-act="spans" data-q="${esc(q.id)}" data-v="">Not sure, skip this one</button></div></main>`,
     {top:`<button class="circ" data-act="spback" aria-label="Back">←</button><span class="chipc">${tot-n+1>1?"About "+Math.max(1,Math.round((tot-n+1)*.25))+" min":"Almost done"}</span><button class="circ" data-act="spexit" aria-label="Close">×</button>`})}
 const CONF_L={high:"Strong match",medium:"Likely match",low:"Early read"};
@@ -5316,6 +5356,7 @@ Object.assign(ACT,{
   spexit:()=>go("r-career"),
   navback:()=>{let h=NAV.stack.pop();while(h!=null&&(/^#q-/.test(h)||h===location.hash))h=NAV.stack.pop();if(h!=null){NAV.skip=true;location.hash=h}else go("home")},
   spredo:()=>{const o=S.spec&&S.spec.only;S.spec=null;save();go(o?"spec-"+o:"spec")},
+  devjump:(el,e)=>{e&&e.preventDefault();const t=document.getElementById(el.dataset.to);if(t)t.scrollIntoView({behavior:"smooth"})},
   spretry:()=>{CDB_ERR=false;if(UI.cwait){UI.cwait=0;return qNext("career")}render()},
 });
 /* "Skip to results" button on quiz screens, dev mode only */
