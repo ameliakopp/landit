@@ -21,7 +21,13 @@ export const EARLY = /\b(intern|internship|co-?op|new grad(uate)?|graduate (prog
 export const SENIOR = /\b(senior|sr\.?|staff|principal|director|head of|vp|vice president|chief)\b/i;
 // "Manager" or "Lead" is fine in an early-career title ("Associate Product Manager, New Grad"), not otherwise
 const MID = /\b(manager|lead|architect)\b/i, ENTRY_WORD = /\b(intern|new grad|associate|junior|entry|apprentice|rotational)\b/i;
-export const isEarly = t => EARLY.test(t) && !SENIOR.test(t) && (!MID.test(t) || ENTRY_WORD.test(t));
+// Assistant and coordinator are the usual entry titles in media, fashion, events and agencies ("Assistant Editor",
+// "Marketing Coordinator"), but not "Assistant Director", "Assistant General Counsel" or "Assistant Professor"
+const ENTRY_TITLE = /\b(assistant|coordinator)\b/i, NOT_ENTRY = /\b(assistant (general counsel|professor|controller|treasurer|principal|superintendent|store (leader|manager))|executive (&|and|\/)? ?(personal )?assistant|executive operations partner)\b/i;
+// licensed clinical jobs (physician assistant, nurse practitioner) and per-diem or relief shifts are not student jobs,
+// unless the posting is a new-grad or post-graduate program
+const NOT_STUDENT = /\b(physicians?|nurse practitioner|per[- ]?diem|relief|casual (employee|provider))\b/i, GRAD_PROGRAM = /\b(new grad\w*|post[- ]?graduate|residency|fellowship program)\b/i;
+export const isEarly = t => !(NOT_STUDENT.test(t) && !GRAD_PROGRAM.test(t)) && (EARLY.test(t) || (ENTRY_TITLE.test(t) && !NOT_ENTRY.test(t))) && !SENIOR.test(t) && (!MID.test(t) || ENTRY_WORD.test(t));
 const strip = h => String(h || "").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/<[^>]+>/g, "\n").replace(/&nbsp;/g, " ").replace(/\n\s*\n+/g, "\n").trim();
 
 export function boardUrl(b) {
@@ -72,7 +78,8 @@ export const DOMAIN = { games: /\b(video ?games?|gam(e|es|ing) (studio|engine|de
   legis: /\b(legislat\w*|congress\w*|senat\w*|lawmakers?)\b/gi, music: /\b(music|artists?|record labels?|songs?|tours?)\b/gi, film: /\b(films?|movies?|studios?|television|screen\w*)\b/gi,
   realestate: /\b(real estate|propert(y|ies)|leasing|tenants?)\b/gi, sports: /\b(sports?|athlet\w*|leagues?|teams? operations)\b/gi, fashion: /\b(fashion|apparel|garments?|runway|designers? collections?)\b/gi,
   medicine: /\b(patients?|clinic\w*|physicians?|hospitals?)\b/gi, nursing: /\b(patients?|nurs\w*|clinic\w*|hospitals?)\b/gi, vet: /\b(animals?|veterinar\w*|pets?)\b/gi,
-  health: /\b(patients?|clinical|healthcare|health care|hospitals?|medical)\b/gi, hosp: /\b(hotels?|hospitality|restaurants?|guests?|resorts?)\b/gi, aviation: /\b(aircraft|aviation|flight|airlines?)\b/gi, auto: /\b(vehicles?|automotive|dealerships?)\b/gi, museum: /\b(museums?|exhibit\w*|archiv\w*|curat\w*|galler(y|ies))\b/gi,
+  health: /\b(patients?|clinical|healthcare|health care|hospitals?|medical)\b/gi,
+  fitness: /\b(gyms?|fitness|personal train\w*|strength|athlet\w*|workouts?)\b/gi, hosp: /\b(hotels?|hospitality|restaurants?|guests?|resorts?)\b/gi, aviation: /\b(aircraft|aviation|flight|airlines?)\b/gi, auto: /\b(vehicles?|automotive|dealerships?)\b/gi, museum: /\b(museums?|exhibit\w*|archiv\w*|curat\w*|galler(y|ies))\b/gi,
   agri: /\b(farms?|farming|agricultur\w*|crops?|livestock|food production)\b/gi, planning: /\b(urban|zoning|land use|city planning|municipal\w*|transit|housing)\b/gi,
   vc: /\b(venture capital|vc fund|portfolio compan\w*|limited partners|startups? (we|our) invest)\b/gi };
 const inDomain = (f, text) => !DOMAIN[f] || (String(text).match(DOMAIN[f]) || []).length >= 3;
