@@ -2427,7 +2427,7 @@ main.trx .trx-next{display:grid;grid-template-columns:1fr;gap:14px}main.trx .trx
 .dvr{border:1px solid rgba(0,0,0,.1);border-radius:12px;padding:8px;background:#fff;display:flex;flex-direction:column;gap:3px}
 .dvr-i{display:block;aspect-ratio:4/3;border-radius:8px;overflow:hidden;background:#2E4AF0}.dvr-i img{width:100%;height:100%;object-fit:cover;display:block}
 .dvr-i span{display:flex;height:100%;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:600}
-.dvr h4{margin:4px 0 0;font-size:14.5px;line-height:1.25}.dvr h4 a{color:inherit;text-decoration:none}.dvr h4 em{font-size:11px;color:#2E4AF0;font-style:normal}
+.dvr-cp{font-weight:600}.dvr-more{font-size:12px}.dvr h4{margin:4px 0 0;font-size:14.5px;line-height:1.25}.dvr h4 a{color:inherit;text-decoration:none}.dvr h4 em{font-size:11px;color:#2E4AF0;font-style:normal}
 .dvc-fields{margin-top:36px}.dvc-fields summary{cursor:pointer;list-style:none}.dvc-fields summary h2{display:inline}
 .dvc{border:1px solid rgba(0,0,0,.1);border-radius:14px;padding:10px;background:#fff;display:flex;flex-direction:column;gap:4px}
 .dvc-img{display:flex;gap:6px;height:170px}.dvc-img figure{margin:0;flex:1;position:relative;min-width:0}.dvc-img img{width:100%;height:100%;object-fit:cover;border-radius:9px;display:block}
@@ -5012,7 +5012,7 @@ function devSkipQuiz(){if(!DEV_ON)return;
     if(!location.hash)location.hash="r-"+k}}
   devBar(k,n)}
 /* DEV: links to every stop of the journey, for a career sample (n) and an optional field on top */
-function devLinks(n,field){const b=location.pathname+"?skipQuiz=true&quiz=career&result="+(n||"2")+(field?"&field="+encodeURIComponent(field):"");
+function devLinks(n,field,role){const b=location.pathname+"?skipQuiz=true&quiz=career&result="+(n||"2")+(field?"&field="+encodeURIComponent(field):"")+(role?"&role="+encodeURIComponent(role):"");
   return {cp1:b+"&cp=1#q-career",cp2:b+"&cp=2#q-career",hq:b+"&handoff=1#q-arch",rep:b+"&ready=2#me"}}
 function devBar(k,n){const base=location.pathname,bar=document.createElement("div"),Q=x=>DEV_Q.get(x),f=Q("field"),cur=DEV_PREVIEW&&k==="career"?n:"2",L=devLinks(cur,f),
     mode=!DEV_PREVIEW?"":k==="arch"?"score"+n:Q("cp")?"cp"+Q("cp"):Q("handoff")?"hq":Q("ready")?"rep"+n:"",on=x=>mode===x?' class="on"':"";bar.className="devbar";
@@ -5023,7 +5023,12 @@ function devBar(k,n){const base=location.pathname,bar=document.createElement("di
 /* DEV: tap through the this-or-that and role questions with the first choice */
 function devCareerFill(a){const P=vsPairs(a),F0=vsFields(a)[0],pf=id=>(CDB.profiles.find(p=>p.id===id)||{}).f;a.vs1={};a.vs2={};
   P.forEach((p,i)=>{(i<3?a.vs1:a.vs2)[p[0]]=pf(p[3])===F0&&pf(p[1])!==F0?p[3]:p[1]});
-  for(let i=1;i<=7;i++){const o=spOpts(a,i);if(!o.length)break;a["k_sp"+i]=o[0].v}return a}
+  /* role=<id>: answer each role question toward that role, then show it at checkpoint 2 */
+  const R=DEV_Q.get("role"),rp=R&&CDB.profiles.find(p=>p.id===R);
+  for(let i=1;i<=7;i++){const o=spOpts(a,i);if(!o.length)break;let v=o[0].v;
+    if(rp){const q=spAt(a,i).q,sc=c=>c.id===R||c.id===rp.fn||c.id===rp.f?99:((c.e||{})[R]||0),b=q.ch.slice().sort((x,y)=>sc(y)-sc(x))[0];v=b&&sc(b)>0?q.id+"|"+b.id:q.id+"|"}
+    a["k_sp"+i]=v}
+  if(rp)a.k_role=R;return a}
 /* DEV: open a stop of the new journey with a career sample: cp=1|2 a checkpoint, handoff=1 the hirable quiz, ready=N the report */
 function devJourney(a){const Q=x=>DEV_Q.get(x),qs=QUIZ.career.qs,seen=Object.fromEntries(qs.filter(q=>q.intro).map(q=>[q.id,1]));
   const at=id=>{const i=qs.findIndex(q=>q.id===id),vis=qVisible("career",a).map(q=>qs.indexOf(q)).filter(j=>j<i);S.draft.career={i,a,stack:vis,seen}};
@@ -5058,11 +5063,11 @@ function vDevCareers(){if(!DEV_ON)return shell(`<main class="screen"><h1>Dev mod
 /* DEV: every role, organised the way the career database is: area (family) → kind of work (function) → role */
 function devRoles(){const P=CDB.profiles,ph=new Set(CDB.ph||[]),fns=CDB.functions,byFn={};P.forEach(p=>(byFn[p.fn]=byFn[p.fn]||[]).push(p));
   const fams=CDB.families.map(f=>({f,L:Object.keys(fns).filter(k=>fns[k].fam===f.id&&byFn[k])})).filter(x=>x.L.length),n=P.length,np=P.filter(p=>!ph.has(p.id)).length;
-  const role=p=>{const L=devLinks("2",p.f);return `<article class="dvr"><a class="dvr-i" href="#sp-${esc(p.id)}">${ph.has(p.id)?`<img src="img/r/${esc(p.id)}.jpg" alt="" loading="lazy">`:`<span>No photo yet</span>`}</a>
+  const role=p=>{const L=devLinks("2",p.f,p.id);return `<article class="dvr"><a class="dvr-i" href="#sp-${esc(p.id)}">${ph.has(p.id)?`<img src="img/r/${esc(p.id)}.jpg" alt="" loading="lazy">`:`<span>No photo yet</span>`}</a>
     <h4><a href="#sp-${esc(p.id)}">${esc(p.name)}</a>${p.status==="emerging"?` <em>emerging</em>`:""}</h4><p class="dvc-sub">${esc(p.id)} · ${esc(fTitle(p.f))}</p>
-    <p class="dvc-go"><a href="${L.cp1}">CP1</a> · <a href="${L.cp2}">CP2</a> · <a href="${L.rep}">Report</a></p></article>`};
+    <p class="dvc-go"><a class="dvr-cp" href="${L.cp2}">Checkpoint 2 →</a></p><p class="dvc-go dvr-more"><a href="${L.cp1}">CP1</a> · <a href="${L.rep}">Report</a></p></article>`};
   return `<h2>All roles <span class="dvc-n">${n}</span></h2>
-    <p class="dvc-sub">Grouped by area, then kind of work. ${fams.length} areas · ${Object.keys(byFn).length} kinds of work · ${n-np} with a photo, ${np} still need one. Tap a role to open its page. CP1/CP2/Report open the journey with that role’s field on top.</p>
+    <p class="dvc-sub">Grouped by area, then kind of work. ${fams.length} areas · ${Object.keys(byFn).length} kinds of work · ${n-np} with a photo, ${np} still need one. Tap a role to open its page. “Checkpoint 2” opens the role checkpoint with that exact role as the match.</p>
     <nav class="dvr-nav">${fams.map(({f,L})=>`<a href="#" data-act="devjump" data-to="dvf-${esc(f.id)}">${esc(f.name)} <small>${L.reduce((t,k)=>t+byFn[k].length,0)}</small></a>`).join("")}</nav>
     ${fams.map(({f,L})=>`<section class="dvf" id="dvf-${esc(f.id)}"><h2>${esc(f.name)} <span class="dvc-n">${L.reduce((t,k)=>t+byFn[k].length,0)} roles</span></h2>
       ${L.map(k=>`<h3>${esc(fns[k].name)} <span class="dvc-n">${byFn[k].length}</span></h3><div class="dvr-grid">${byFn[k].map(role).join("")}</div>`).join("")}</section>`).join("")}`}
