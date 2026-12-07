@@ -2361,6 +2361,7 @@ ol.pl5 li.pl5-now p{margin-bottom:18px}
 .tiles.tdesc .tile span{display:flex;flex-direction:column;gap:3px;font-weight:600}
 .tiles.tdesc .t-d{font-size:13px;font-weight:400;color:#8A8D96;line-height:1.35}
 .tiles.tdesc .tile[aria-pressed="true"] .t-d{color:rgba(255,255,255,.8)}
+.tile small.t-d{display:block;margin-top:4px;font-size:13px;font-weight:400;opacity:.75;line-height:1.35}
 @media (max-width:520px){.tiles.tdesc{grid-template-columns:1fr}}
 
 .why .why-r b{color:#4A63E8!important;opacity:.9}
@@ -3443,10 +3444,9 @@ const QUIZ={
     {id:"q_track",sec:"What you want",kind:"combo",when:a=>!a._from,q:"What are you going for?",parts:trackParts(false)},
     {id:"q_self",sec:"Gut check",kind:"combo",q:a=>isTrack(a)?`How ready are you to apply for ${lcw(subShort(a))||TRACKS[a.c_track].t}?`:"How ready are you to land an internship right now?",parts:[{id:"c_self",kind:"slider"}],
       react:a=>+a.c_self>=60?"Noted. Let’s see if the answers agree.":"Noted. Let’s see where you really are."},
-    {id:"q_target",sec:"What you want",kind:"combo",q:a=>a._from?(jRoleId()?`Your role: ${jRoleName(a)}.`:`Your field: ${jRoleName(a)}.`):"What are you going for?",sub:a=>{if(a._from)return "Two quick ones about it.";const x=((S.profile||{}).experience||[])[0];return x&&x.title?`Your resume says ${x.title}${x.company?" at "+x.company:""}.`:""},parts:[
-      {id:"c_mode",kind:"one",when:a=>!a._from,l:"Pick one",opts:o(["spec","A specific internship"],["type","A type of role"])},
-      {id:"c_link",kind:"url",when:a=>a.c_mode==="spec",none:"No link. I’ll paste the description",l:"Paste the link to the posting",ph:"e.g. jobs.lever.co/spotify/…"},
-      {id:"c_jobread",kind:"job",when:a=>a.c_mode==="spec"&&(linkOk(a.c_link)||a.c_link==="none")},
+    {id:"q_target",sec:"What you want",kind:"combo",q:a=>a._from?(jRoleId()?`Your role: ${jRoleName(a)}.`:`Your field: ${jRoleName(a)}.`):"How specific is your goal?",sub:a=>{if(a._from)return "Two quick ones about it.";const x=((S.profile||{}).experience||[])[0];return x&&x.title?`Your resume says ${x.title}${x.company?" at "+x.company:""}.`:""},parts:[
+      {id:"c_mode",kind:"one",cols:1,when:a=>!a._from,l:"Pick one",opts:[{v:"spec",l:"One exact job I’m applying to",d:"e.g. Marketing Intern, Summer 2027, at Spotify"},{v:"type",l:"A kind of role, any company",d:"e.g. marketing internships"}]},
+      {id:"c_jobread",kind:"job",when:a=>a.c_mode==="spec",l:"Paste the job description"},
       {id:"c_jobtype",kind:"one",cols:1,desc:true,when:a=>!!jobOf(a)&&!UI.jdPaste,l:a=>{const t=jobType(a);return t&&a.c_jobtype!=="other"?`From the responsibilities, this reads as ${t.name.toLowerCase()} work. Is that right?`:"What kind of role is this?"},
         opts:a=>{const C=((jobOf(a)||{}).cls||{}).cands||[];return [...C.slice(0,3).map(c=>({v:candKey(c),l:c.name})),{v:"other",l:"Something else"}]}},
       {id:"c_co",kind:"text",short:true,when:a=>!!jobOf(a)&&!jobOf(a).company,l:"We couldn’t find the company name in it. Which company?",ph:"e.g. Spotify"},
