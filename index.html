@@ -2427,7 +2427,9 @@ main.trx .trx-next{display:grid;grid-template-columns:1fr;gap:14px}main.trx .trx
 .dvr{border:1px solid rgba(0,0,0,.1);border-radius:12px;padding:8px;background:#fff;display:flex;flex-direction:column;gap:3px}
 .dvr-i{display:block;aspect-ratio:4/3;border-radius:8px;overflow:hidden;background:#2E4AF0}.dvr-i img{width:100%;height:100%;object-fit:cover;display:block}
 .dvr-i span{display:flex;height:100%;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:600}
-.dvr-cp{font-weight:600}.dvr-more{font-size:12px}.dvr h4{margin:4px 0 0;font-size:14.5px;line-height:1.25}.dvr h4 a{color:inherit;text-decoration:none}.dvr h4 em{font-size:11px;color:#2E4AF0;font-style:normal}
+.dvr-go{display:flex;flex-direction:column;gap:2px;margin-top:auto}.dvr-go a{font-size:13.5px}
+.dvfn{border-bottom:1px solid rgba(0,0,0,.08)}.dvfn>summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;padding:4px 0}.dvfn>summary::-webkit-details-marker{display:none}
+.dvfn>summary::after{content:"+";font-size:22px;color:#2E4AF0;font-weight:500}.dvfn[open]>summary::after{content:"–"}.dvfn[open]>.dvr-grid{padding:4px 0 16px}.dvfn h3{margin:10px 0!important}.dvr h4{margin:4px 0 0;font-size:14.5px;line-height:1.25}.dvr h4 a{color:inherit;text-decoration:none}.dvr h4 em{font-size:11px;color:#2E4AF0;font-style:normal}
 .dvc-fields{margin-top:36px}.dvc-fields summary{cursor:pointer;list-style:none}.dvc-fields summary h2{display:inline}
 .dvc{border:1px solid rgba(0,0,0,.1);border-radius:14px;padding:10px;background:#fff;display:flex;flex-direction:column;gap:4px}
 .dvc-img{display:flex;gap:6px;height:170px}.dvc-img figure{margin:0;flex:1;position:relative;min-width:0}.dvc-img img{width:100%;height:100%;object-fit:cover;border-radius:9px;display:block}
@@ -3437,11 +3439,11 @@ function vResTrack(a){const T=TRACKS[a.c_track],s=trackSub(a),sl=subShort(a),k=T
 const STAGES=[["early","First or second year"],["junior","Third year"],["senior","Final year"],["grad","Graduated recently"]];
 const QUIZ={
   arch:{n:"01",title:"Where do you actually stand?",short:"Readiness",qs:[
-    {id:"q_up",sec:"Start here",kind:"combo",when:a=>!(a._from&&a.c_resfile!=null&&a.c_lishot!=null),q:"First, your resume and LinkedIn.",sub:"We read them so you skip questions they already answer.",parts:[{id:"c_resfile",kind:"file",doc:"resume",l:"Your resume (PDF)",none:"I don’t have one yet"},{id:"c_lishot",kind:"file",doc:"li",l:"A screenshot of your LinkedIn profile",none:"I don’t have a LinkedIn"}]},
+    {id:"q_up",sec:"Start here",kind:"combo",when:a=>!a._from,q:"First, your resume and LinkedIn.",sub:"We read them so you skip questions they already answer.",parts:[{id:"c_resfile",kind:"file",doc:"resume",l:"Your resume (PDF)",none:"I don’t have one yet"},{id:"c_lishot",kind:"file",doc:"li",l:"A screenshot of your LinkedIn profile",none:"I don’t have a LinkedIn"}]},
     {id:"q_track",sec:"What you want",kind:"combo",when:a=>!a._from,q:"What are you going for?",parts:trackParts(false)},
     {id:"q_self",sec:"Gut check",kind:"combo",q:a=>isTrack(a)?`How ready are you to apply for ${lcw(subShort(a))||TRACKS[a.c_track].t}?`:"How ready are you to land an internship right now?",parts:[{id:"c_self",kind:"slider"}],
       react:a=>+a.c_self>=60?"Noted. Let’s see if the answers agree.":"Noted. Let’s see where you really are."},
-    {id:"q_target",sec:"What you want",kind:"combo",q:a=>a._from?`Your role: ${jRoleName(a)}.`:"What are you going for?",sub:a=>{if(a._from)return "Two quick ones about it.";const x=((S.profile||{}).experience||[])[0];return x&&x.title?`Your resume says ${x.title}${x.company?" at "+x.company:""}.`:""},parts:[
+    {id:"q_target",sec:"What you want",kind:"combo",q:a=>a._from?(jRoleId()?`Your role: ${jRoleName(a)}.`:`Your field: ${jRoleName(a)}.`):"What are you going for?",sub:a=>{if(a._from)return "Two quick ones about it.";const x=((S.profile||{}).experience||[])[0];return x&&x.title?`Your resume says ${x.title}${x.company?" at "+x.company:""}.`:""},parts:[
       {id:"c_mode",kind:"one",when:a=>!a._from,l:"Pick one",opts:o(["spec","A specific internship"],["type","A type of role"])},
       {id:"c_link",kind:"url",when:a=>a.c_mode==="spec",none:"No link. I’ll paste the description",l:"Paste the link to the posting",ph:"e.g. jobs.lever.co/spotify/…"},
       {id:"c_jobread",kind:"job",when:a=>a.c_mode==="spec"&&(linkOk(a.c_link)||a.c_link==="none")},
@@ -3648,7 +3650,7 @@ function finishQuiz(k){const a=S.draft[k].a;
 function careerDone(a){const m=careerResult(flatPairs(a));S.results.career={top:m.map(x=>({id:x.d.id,pct:x.pct,loves:x.loves,likes:x.likes,rb:x.rb})),at:new Date().toISOString().slice(0,10)};
   try{const st=CDB&&CE()?spFinal(a):null;if(st)S.spec={st,only:null,v:CDB.v,at:S.results.career.at,quiz:true,pick:a.k_role||null};else if(S.spec&&S.spec.quiz)S.spec=null}catch(e){console.warn(e)}
   if(!isTrack(a)){const t=cpTop(a),rc=S.results.career;rc.pick=t?t.d.id:m[0].d.id;if(t){const f=rc.top.find(x=>x.id===t.d.id);if(f)f.pct=t.pct}
-    try{const D=cp2Data(a);if(D)rc.rolePct=rolePct(D.R,D.m,D.fp)}catch(e){}}
+    try{const D=cp2Data(a);if(D){rc.rolePct=rolePct(D.R,D.m,D.fp);rc.role=D.m.id}}catch(e){}}
   return m}
 
 /* ---------- resume analysis: strengths and gaps a recruiter would spot ---------- */
@@ -5051,8 +5053,7 @@ function vDevCareers(){if(!DEV_ON)return shell(`<main class="screen"><h1>Dev mod
       <p class="dvc-sub">${PAY_L[PAY_BAND[d.id]??1]} · hours ${HOURS[d.id]||1}/3${FIELD_EXP[d.id]?" · "+FIELD_EXP[d.id]:""}</p>
       <p class="dvc-sk">${(FIELD_SKILLS[d.id]||[]).map(esc).join(", ")}</p>
       <p class="dvc-go">${(L=>`<a href="${L.cp1}">Checkpoint 1</a> · <a href="${L.cp2}">Checkpoint 2</a> · <a href="${L.rep}">Report</a>`)(devLinks("2",d.id))}</p></article>`};
-  const L=devLinks("2"),J=[["Career quiz","Gut check, then what you like",base+"#start"],["Checkpoint 1","“You’re built for…” the field",L.cp1],["Checkpoint 2","Your strongest role",L.cp2],
-    ["Hirable quiz","Picks up right after the handoff",L.hq],["Score","Your guess vs. your real score",base+"?skipQuiz=true&quiz=arch&result=2#r-arch"],["Report","4 areas + plan, then tabs",L.rep]];
+  const L=devLinks("2"),J=[["Quiz","From the start",base+"#start"],["Score","Your guess vs. your real score",base+"?skipQuiz=true&quiz=arch&result=2#r-arch"],["Report","4 areas + plan, then tabs",L.rep]];
   return shell(`<main class="screen devc"><h1>Dev</h1>
     <p class="dvc-sub">Previews use sample answers and save nothing. Leave the preview link to get your real data back.</p>
     <h2>The journey</h2><ol class="dvj">${J.map(([t,d,u],i)=>`<li><a href="${u}"><span>${i+1}</span><b>${t}</b><small>${d}</small></a></li>`).join("")}</ol>
@@ -5066,12 +5067,12 @@ function devRoles(){const P=CDB.profiles,ph=new Set(CDB.ph||[]),fns=CDB.function
   const fams=CDB.families.map(f=>({f,L:Object.keys(fns).filter(k=>fns[k].fam===f.id&&byFn[k])})).filter(x=>x.L.length),n=P.length,np=P.filter(p=>!ph.has(p.id)).length;
   const role=p=>{const L=devLinks("2",p.f,p.id);return `<article class="dvr"><a class="dvr-i" href="#sp-${esc(p.id)}">${ph.has(p.id)?`<img src="img/r/${esc(p.id)}.jpg" alt="" loading="lazy">`:`<span>No photo yet</span>`}</a>
     <h4><a href="#sp-${esc(p.id)}">${esc(p.name)}</a>${p.status==="emerging"?` <em>emerging</em>`:""}</h4><p class="dvc-sub">${esc(p.id)} · ${esc(fTitle(p.f))}</p>
-    <p class="dvc-go"><a class="dvr-cp" href="${L.cp2}">Checkpoint 2 →</a></p><p class="dvc-go dvr-more"><a href="${L.cp1}">CP1</a> · <a href="${L.rep}">Report</a></p></article>`};
+    <p class="dvc-go dvr-go"><a href="${L.cp1}">Checkpoint 1</a><a href="${L.cp2}">Checkpoint 2</a><a href="${L.rep}">Report</a></p></article>`};
   return `<h2>All roles <span class="dvc-n">${n}</span></h2>
-    <p class="dvc-sub">Grouped by area, then kind of work. ${fams.length} areas · ${Object.keys(byFn).length} kinds of work · ${n-np} with a photo, ${np} still need one. Tap a role to open its page. “Checkpoint 2” opens the role checkpoint with that exact role as the match.</p>
+    <p class="dvc-sub">Grouped by area, then kind of work. ${fams.length} areas · ${Object.keys(byFn).length} kinds of work · ${n-np} with a photo, ${np} still need one. Tap a kind of work to open it, and a role to open its page. Checkpoint 1, Checkpoint 2 and Report open with that exact role as the match.</p>
     <nav class="dvr-nav">${fams.map(({f,L})=>`<a href="#" data-act="devjump" data-to="dvf-${esc(f.id)}">${esc(f.name)} <small>${L.reduce((t,k)=>t+byFn[k].length,0)}</small></a>`).join("")}</nav>
     ${fams.map(({f,L})=>`<section class="dvf" id="dvf-${esc(f.id)}"><h2>${esc(f.name)} <span class="dvc-n">${L.reduce((t,k)=>t+byFn[k].length,0)} roles</span></h2>
-      ${L.map(k=>`<h3>${esc(fns[k].name)} <span class="dvc-n">${byFn[k].length}</span></h3><div class="dvr-grid">${byFn[k].map(role).join("")}</div>`).join("")}</section>`).join("")}`}
+      ${L.map(k=>`<details class="dvfn"><summary><h3>${esc(fns[k].name)} <span class="dvc-n">${byFn[k].length}</span></h3></summary><div class="dvr-grid">${byFn[k].map(role).join("")}</div></details>`).join("")}</section>`).join("")}`}
 /* ---------- career intelligence: specialization match (data from data/careers-index.json, engine in career-engine.js) ---------- */
 let CDB=null,CDB_P=null,CDB_ERR=false;const CFILE={},CFILE_P={};
 /* load speed: a core file first (fields, roles, look-alikes), then only the questions for the user's area (data/careers-q/<field>.json) */
@@ -5219,7 +5220,8 @@ function vJResume(){const n=jNext(),t=S.journey.t;return shell(`<main class="scr
     <div class="jres-in">${jSteps(n.stage,t)}<h1 class="t1">Finish checkpoint ${jNum(n.stage,t)} of 3.</h1><p class="t2">Your results unlock after all 3.</p>
     <div class="stack"><button class="btn" data-act="jgo">Keep going <i>→</i></button></div></div></main>`)}
 /* what the hirable quiz needs from the checkpoints before it */
-function jRoleName(a){try{const pr=specPick();if(pr)return pr.p.name}catch(e){}const d=targetDir(a);return d?d.t:"this role"}
+function jRoleId(){try{const pr=specPick();if(pr)return pr.id}catch(e){}const r=(S.results.career||{}).role;return r&&CDB&&CDB.profiles.some(p=>p.id===r)?r:null}
+function jRoleName(a){const r=jRoleId();if(r)return CDB.profiles.find(p=>p.id===r).name.replace(/\s*\(.*\)\s*$/,"");const d=targetDir(a);return d?d.t:"this role"}
 function jFieldName(a){const F=lineFam(a);if(F)return F.name.toLowerCase();const d=targetDir(a);return d?fHead(d):"this field"}
 function jCoType(a){if(!a._from)return null;const e=((S.answers.career||{}).c_kenv||{}).e1;return e==="corp"?"big company":e==="startup"?"small startup":null}
 function vCheckpoint(k,q,a){const V=cpView(q,a);if(!V&&!CDB&&!CDB_ERR)return specWait("Narrowing it down");if(!V){setTimeout(()=>qNext(k),0);return shell(`<main class="screen center"></main>`)}const open=UI.cpAlt===q.id;
