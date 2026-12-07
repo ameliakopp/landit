@@ -5316,9 +5316,11 @@ function vCareers(fam){if(!CDB)return specWait("Loading careers");
 document.addEventListener("change",e=>{if(e.target.id!=="ex-ind")return;UI.exind={f:e.target.dataset.f,v:e.target.value||null};const st=window.scrollY;render();window.scrollTo(0,st)});
 document.addEventListener("click",e=>{const a=e.target.closest("[data-jump]");if(!a)return;e.preventDefault();const t=document.getElementById(a.dataset.jump);if(t)t.scrollIntoView({behavior:"smooth",block:"start"})});
 document.addEventListener("input",e=>{if(e.target.id!=="ex-q")return;UI.exq=e.target.value;const r=document.getElementById("ex-r"),f=document.querySelector(".ex-fams");if(r)r.innerHTML=exSearch(UI.exq);if(f)f.classList.toggle("hide",UI.exq.trim().length>1)});
-/* role photos: img/r/<id>.jpg (sources in img/r/manifest.csv). CC BY-SA photos must show their credit. */
+/* role photos: img/r/<id>.jpg (sources in img/r/manifest.csv). CC BY / BY-SA photos must show their credit. */
 const RCRED={"aviation.air_traffic_control":["Petar Marjanovic","https://commons.wikimedia.org/wiki/File:Air_traffic_controller_Skyguide_at_Airport_Zurich.jpg","CC BY-SA 3.0","https://creativecommons.org/licenses/by-sa/3.0/"],
-  "translate.localization":["Bhavabhuthi","https://commons.wikimedia.org/wiki/File:Telugu_Localization_Meetup_22.jpg","CC BY-SA 4.0","https://creativecommons.org/licenses/by-sa/4.0/"]};
+  "translate.localization":["Bhavabhuthi","https://commons.wikimedia.org/wiki/File:Telugu_Localization_Meetup_22.jpg","CC BY-SA 4.0","https://creativecommons.org/licenses/by-sa/4.0/"],
+  "firstresp.corrections":["Harrison Keely","https://commons.wikimedia.org/wiki/File:Two_sheriff%27s_department_officers_talk_inside_a_detention_center_jail_in_the_United_States.jpg","CC BY 4.0","https://creativecommons.org/licenses/by/4.0/"],
+  "games.game_design":["Kevin Payravi","https://commons.wikimedia.org/wiki/File:WikiGameJam_SF_2025_-_Playtesting_3.jpg","CC BY-SA 4.0","https://creativecommons.org/licenses/by-sa/4.0/"]};
 function spPhoto(id){const c=RCRED[id];return `<figure class="sp-ph"><img src="img/r/${esc(id)}.jpg" alt="" width="1200" height="900" onerror="this.parentNode&&this.parentNode.remove()">${c?`<figcaption>Photo: <a href="${esc(c[1])}" target="_blank" rel="noopener">${esc(c[0])}</a>, <a href="${esc(c[3])}" target="_blank" rel="noopener">${esc(c[2])}</a></figcaption>`:""}</figure>`}
 function vSpecP(id){if(!CDB)return specWait();const p=CDB.profiles.find(x=>x.id===id);if(!p)return go("spec-r"),"";const F=CFILE[p.f];
   if(!F){cfileLoad(p.f).then(render,()=>{toast("Couldn’t load this profile. Check your connection.");render()});return shell(`<main class="screen center"><div class="orb busy"></div><span class="loadpill"><i></i>Loading ${esc(p.name)}</span></main>`)}
