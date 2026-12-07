@@ -2443,6 +2443,7 @@ main.trx .trx-next{display:grid;grid-template-columns:1fr;gap:14px}main.trx .trx
 .sp-sec{font-size:14px;color:var(--mute);margin:0 0 10px}
 .sp-skip{margin-top:14px;align-self:flex-start;padding-left:2px}
 .sp-ph{margin:8px 0 14px}.sp-ph img{display:block;width:100%;max-width:640px;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:16px;background:#eef0fb}
+.cp-cred{font-size:12px;color:#666;margin-top:6px}.cp-cred a{color:inherit}
 .sp-ph figcaption{font-size:12px;color:#666;margin-top:6px}.sp-ph figcaption a{color:inherit}
 .sp-h{font-size:clamp(30px,6vw,44px);line-height:1.05;margin:4px 0 6px;letter-spacing:-.02em}
 .sp-in{color:var(--mute);margin:0 0 14px;font-size:15px}
@@ -5120,7 +5121,7 @@ function spAt(a,n){const b=spBase(a);if(!b)return {};const st=CE().start(CDB,b.f
 /* a role photo for each answer: the role it names, else the role it moves most (no photo used twice in one question) */
 function chImgs(q){const ph=new Set((CDB&&CDB.ph)||[]);if(!ph.size)return {};const P=CDB.profiles,used=new Set(),out={};
   q.ch.forEach(c=>{const e=Object.entries(c.e||{}).filter(([,w])=>w>0).sort((x,y)=>y[1]-x[1]).map(([id])=>id);
-    const L=[c.id,...e,...P.filter(p=>p.fn===c.id||p.f===c.id).map(p=>p.id)],id=L.find(id=>ph.has(id)&&!used.has(id));
+    const L=[c.id,...e,...P.filter(p=>p.fn===c.id||p.f===c.id).map(p=>p.id)],id=L.find(id=>ph.has(id)&&!used.has(id)&&!RCRED[id]);
     if(id){used.add(id);out[c.id]="img/r/"+id+".jpg"}});return out}
 function spOpts(a,n){const q=spAt(a,n).q;if(!q)return [];const v=a["k_sp"+n];if(v!=null&&spSplit(v)[0]!==q.id)delete a["k_sp"+n];const im=chImgs(q);return [...q.ch.map(c=>({v:q.id+"|"+c.id,l:c.l,img:im[c.id]})),{v:q.id+"|",l:"Not sure",skip:true}]}
 /* final state after the quiz, saved as S.spec so the best-fit role page works */
@@ -5148,15 +5149,15 @@ function cpView(q,a){
         yes:close?"Yep, keep going":`Stick with ${me}`,altQ:"Which sounds more like you?",key:"k_field",alts:L.map(x=>({v:x.d.id,l:x.d.t,pct:x.pct}))}}
     return {kick:"Your field match",pct:t.pct,h:`You’re built for<br><span class="nw"><b>${esc(fHead(t.d))}</b>.</span>`,long:fHead(t.d).length>15,terms,img:isrc(FIELD_IMG[t.d.id]||"lobby"),alt:IMG[gimg(FIELD_IMG[t.d.id]||"lobby")],
       yes:"Yep, keep going",altQ:"Which sounds more like you?",key:"k_field",alts:L.map(x=>({v:x.d.id,l:x.d.t,pct:x.pct}))}}
-  const D=cp2Data(a);if(!D)return null;const{R,m,fp}=D,f=m.p.f,k0=FIELD_IMG[f]||"lobby",g=(S.profile||{}).g,k2=(GALT[k0]||[]).find(x=>IFILE[x]&&(!GTAG[x]||GTAG[x]===g))||k0;
+  const D=cp2Data(a);if(!D)return null;const{R,m,fp}=D,f=m.p.f,k0=FIELD_IMG[f]||"lobby",g=(S.profile||{}).g,k2=(GALT[k0]||[]).find(x=>IFILE[x]&&(!GTAG[x]||GTAG[x]===g))||k0;const rph=new Set(CDB.ph||[]).has(m.id),rimg=rph?"img/r/"+m.id+".jpg":isrc(k2),ralt=rph?m.p.name:IMG[gimg(k2)],rcred=rph?RCRED[m.id]:null;
   const done=jT(a)==="A"?"Yep. Show my results":"Yep. Now, am I hirable?",inF=`<span class="cp-in">A specific role in ${esc(lcw(fTitle(f)))}</span>`;
   // type A: confirm the role they came in with, or point to a nearby one that fits better
   if(jT(a)==="A"&&!a.k_field&&a._ts&&m.id===a._ts){const top=R.ranked[0],same=top===m;
-    return {kick:"Your fit for this role",pct:rolePct(R,m,fp),h:inF+(same?`Confirmed: <b>${esc(m.p.name.toLowerCase())}</b> is your strongest match.`:`<b>${esc(cap1(m.p.name.toLowerCase()))}</b> fits. <b>${esc(top.p.name.toLowerCase())}</b> might fit you even better.`),long:true,terms:roleTerms(same?m.p:top.p),img:isrc(k2),alt:IMG[gimg(k2)],
+    return {kick:"Your fit for this role",pct:rolePct(R,m,fp),h:inF+(same?`Confirmed: <b>${esc(m.p.name.toLowerCase())}</b> is your strongest match.`:`<b>${esc(cap1(m.p.name.toLowerCase()))}</b> fits. <b>${esc(top.p.name.toLowerCase())}</b> might fit you even better.`),long:true,terms:roleTerms(same?m.p:top.p),img:rimg,alt:ralt,cred:rcred,
       yes:same?done:`Stick with ${m.p.name.toLowerCase()}`,altQ:same?"Which sounds more like you?":"Want to switch?",key:"k_role",alts:R.ranked.filter(x=>x!==m).slice(0,3).map(x=>({v:x.id,l:x.p.name,pct:rolePct(R,x,fp)}))}}
   // a close call stays a close call: name the runner-up instead of pretending we're sure
   const cl=R.close&&m===R.primary&&!a.k_role?R.close:null,nm=x=>esc(titleCase(x.p.name.replace(/\s*\(.*\)\s*$/,"")));
-  return {kick:"Your role match",pct:rolePct(R,m,fp),h:`${inF}<b>${nm(m)}</b> is your best fit.${cl?`<span class="cp-or">Close second: ${nm(cl)}</span>`:""}`,long:true,terms:roleTerms(m.p),img:isrc(k2),alt:IMG[gimg(k2)],
+  return {kick:"Your role match",pct:rolePct(R,m,fp),h:`${inF}<b>${nm(m)}</b> is your best fit.${cl?`<span class="cp-or">Close second: ${nm(cl)}</span>`:""}`,long:true,terms:roleTerms(m.p),img:rimg,alt:ralt,cred:rcred,
     yes:done,altQ:cl?"Close call. Which sounds more like you?":"Which sounds more like you?",key:"k_role",alts:R.ranked.filter(x=>x!==m).slice(0,3).map(x=>({v:x.id,l:x.p.name,pct:rolePct(R,x,fp)}))}}
 /* ---------- the journey: every student does all 3 checkpoints. What they came in with sets the order and the content.
    A  a specific role:  hirable quiz (full) -> career diagnostic (is it really you?) -> specific diagnostic (around that role)
@@ -5230,7 +5231,7 @@ function vCheckpoint(k,q,a){const V=cpView(q,a);if(!V&&!CDB&&!CDB_ERR)return spe
         ${V.terms.length?`<div class="cp-terms">${V.terms.map(t=>`<span>${esc(t)}</span>`).join("")}</div>`:""}
         <p class="cp-ask">Sound like you?</p>
         ${open?`<div class="cp-alts"><p class="cp-q">${V.altQ}</p>${V.alts.map(x=>`<button class="cp-alt" data-act="cppick" data-k="${V.key}" data-v="${esc(x.v)}"><span>${esc(x.l)}</span><b>${x.pct}%</b></button>`).join("")}</div>`:""}</div>
-      <figure class="crs-fig"><img src="${V.img}" alt="${esc(V.alt||"")}"></figure>
+      <figure class="crs-fig"><img src="${V.img}" alt="${esc(V.alt||"")}">${V.cred?`<figcaption class="cp-cred">Photo: <a href="${esc(V.cred[1])}" target="_blank" rel="noopener">${esc(V.cred[0])}</a>, <a href="${esc(V.cred[3])}" target="_blank" rel="noopener">${esc(V.cred[2])}</a></figcaption>`:""}</figure>
     </section>
   </main>
   <div class="qfoot qz-foot cp-foot"><div class="in">${V.alts.length?`<button class="cp-no" data-act="cpalt" aria-expanded="${open}">${open?"Never mind":"Not quite"}</button>`:"<span></span>"}<button class="go" data-act="qnext">${V.yes}<i>→</i></button></div></div>`,
