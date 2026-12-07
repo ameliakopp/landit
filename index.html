@@ -403,6 +403,10 @@ button.door{font:inherit;cursor:pointer}
 .lj-r{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:11px 12px;margin-bottom:6px;border:1.5px solid rgba(13,14,20,.1);border-radius:12px;color:inherit;text-decoration:none}
 .lj-r b{font-size:15px;font-weight:600}.lj-r small{grid-row:2;font-size:13px;color:rgba(13,14,20,.55)}.lj-r i{grid-row:1/3;grid-column:2;align-self:center;font-style:normal;color:#2E4AF0}
 .lj-r:hover{border-color:#2E4AF0}
+.sj-more{margin:2px 0 10px}.sj-more summary{cursor:pointer;font-size:14px;font-weight:600;color:#2E4AF0;padding:6px 2px;list-style:none}.sj-more summary::-webkit-details-marker{display:none}
+.sj-more[open] summary{margin-bottom:6px}
+.more .sj-more>summary::after{margin-left:6px;font-size:16px}.more .sj-more:not([open])>summary::after{content:"+"}
+
 
 .cal-l{margin:10px 0 0;font-size:14px;color:var(--mute)}
 .pf-note{margin:-4px 0 10px;font-size:13.5px;color:var(--blue);font-weight:600}
@@ -4275,7 +4279,9 @@ function jobsBlock(C,f1){const d=C.m1.d,full=(ROLE_TITLES[d.id]||[d.t+" Intern"]
     ["in","Entry-level on LinkedIn",role+" · new grad",`https://www.linkedin.com/jobs/search/?keywords=${E(role)}&f_E=2${loc}`],
     ["🤝","Handshake","Posted for students at your school",`https://app.joinhandshake.com/stu/postings?query=${E(role)}`],
     ["🔎","Indeed",role+" entry level",`https://www.indeed.com/jobs?q=${E(role+" entry level")}${city?"&l="+E(city):""}`]];
+  let pk=null;try{const x=specPick();if(x&&x.p&&x.p.f===d.id)pk=x.id}catch(e){}
   return `<details class="more tlk jobs" data-role="${esc(role)}" data-city="${esc(city||"")}"><summary>Open ${esc(f1)} roles<span>Internships and entry-level${city?" near "+esc(city):""}</span></summary><div class="more-in">
+    <div class="sj" data-field="${esc(d.id)}" data-spec="${esc(pk||"")}" data-city="${esc(city||"")}">${savedJobs(d.id,pk,city)}</div>
     <div class="lj" aria-live="polite"></div>
     ${L.map(([i,t,s2,u])=>`<div class="tlk-r"><span class="ppl-i">${i}</span><div class="tlk-t"><b>${esc(t)}</b><small>${esc(s2)}</small></div><a class="tlk-go" href="${esc(u)}" target="_blank" rel="noopener">See roles ↗</a></div>`).join("")}</div></details>`}
 /* where people in the top field work, from the career research files */
@@ -5452,6 +5458,20 @@ function inviteStats(){if(!sb||!S.invite)return;sb.rpc("invite_stats",{p_code:S.
 
 try{applyCal();calLoad()}catch(e){}
 
+/* saved openings: data/jobs.json, collected from public job boards by tools/collect-jobs.mjs (links checked when collected).
+   The student's exact role first, then the rest of their field; near their city or remote first. Hidden once the data is 3+ weeks old. */
+let JOBS=null,JOBS_P=null;const JOBS_MAX_AGE=21*864e5;
+function jobsLoad(){return JOBS_P||(JOBS_P=fetch("data/jobs.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(j=>{JOBS=j&&Array.isArray(j.jobs)?j:{jobs:[]};
+  document.querySelectorAll(".sj").forEach(el=>{el.innerHTML=savedJobs(el.dataset.field,el.dataset.spec||null,el.dataset.city)})}).catch(()=>{JOBS={jobs:[]}}))}
+function jobsPick(field,spec,city,now){if(!JOBS||!JOBS.updated||now-Date.parse(JOBS.updated)>JOBS_MAX_AGE)return [];const cty=(city||"").toLowerCase().split(",")[0].trim();
+  const near=j=>!cty||(j.location+" "+j.title).toLowerCase().includes(cty)?2:j.remote?1:0;
+  return JOBS.jobs.filter(j=>j.field===field).map(j=>({j,s:(spec&&j.role===spec?100:0)+near(j)*10+(/\d{4}/.test(j.season)?2:0)}))
+    .sort((a,b)=>b.s-a.s||String(b.j.opens||"").localeCompare(String(a.j.opens||""))).map(x=>x.j)}
+function jobRow(j){const where=j.location&&j.location!=="Not stated"?j.location:"";return `<a class="lj-r" href="${esc(j.apply)}" target="_blank" rel="noopener"><b>${esc(j.title)}</b><small>${esc(j.company)}${where?" · "+esc(where):""}${/\d{4}/.test(j.season)?" · "+esc(j.season):""}</small><i>↗</i></a>`}
+function savedJobs(field,spec,city){if(!JOBS){jobsLoad();return""}const L=jobsPick(field,spec,city,Date.now());if(!L.length)return"";
+  const top=L.slice(0,5),rest=L.slice(5),d=new Date(JOBS.updated+"T12:00:00");
+  return `<p class="lj-k">Open now · checked ${d.toLocaleDateString("en-US",{month:"short",day:"numeric"})}</p>${top.map(jobRow).join("")}
+    ${rest.length?`<details class="sj-more"><summary>${rest.length} more</summary>${rest.map(jobRow).join("")}</details>`:""}`}
 /* live openings: public job boards (Greenhouse, Lever, Ashby) read straight from the browser.
    Only a company's board name goes out, never anything about the user. Falls back to the search links. */
 const LJ_BOARDS=[["Airbnb","gh","airbnb"],["Stripe","gh","stripe"],["Figma","gh","figma"],["Discord","gh","discord"],["Robinhood","gh","robinhood"],["Coinbase","gh","coinbase"],["Dropbox","gh","dropbox"],["Pinterest","gh","pinterest"],["Reddit","gh","reddit"],["Lyft","gh","lyft"],["Databricks","gh","databricks"],["Cloudflare","gh","cloudflare"],["Duolingo","gh","duolingo"],["Squarespace","gh","squarespace"],["Instacart","gh","instacart"],["Roblox","gh","roblox"],["Asana","gh","asana"],["Affirm","gh","affirm"],["Datadog","gh","datadog"],["MongoDB","gh","mongodb"],["Twilio","gh","twilio"],["Warby Parker","gh","warbyparker"],["Glossier","gh","glossier"],["Peloton","gh","peloton"],["Anthropic","gh","anthropic"],["Palantir","lv","palantir"],["Plaid","lv","plaid"],["Notion","ab","notion"],["Ramp","ab","ramp"],["Linear","ab","linear"]];
@@ -5470,8 +5490,8 @@ function ljPick(all,role,city){const W=ljWords(role);if(!W.length)return[];const
 async function liveJobs(el){const box=el.querySelector(".lj");if(!box||box.dataset.on)return;box.dataset.on=1;const role=el.dataset.role,city=el.dataset.city,key="lj:"+role+"|"+city;
   let all=null;try{const c=JSON.parse(sessionStorage.getItem(key)||"null");if(c&&Date.now()-c.at<36e5)all=c.all}catch(e){}
   if(!all){box.innerHTML=`<p class="lj-st">Checking live openings…</p>`;all=(await Promise.all(LJ_BOARDS.map(ljBoard))).flat();try{sessionStorage.setItem(key,JSON.stringify({at:Date.now(),all:all.filter(x=>LJ_EARLY.test(x.t))}))}catch(e){}}
-  const P=ljPick(all,role,city);
-  box.innerHTML=P.list.length?`<p class="lj-k">Live now${P.near?city?" near "+esc(city)+" or remote":"":""}</p>${P.list.map(x=>`<a class="lj-r" href="${esc(x.u)}" target="_blank" rel="noopener"><b>${esc(x.t)}</b><small>${esc(x.co)}${x.l?" · "+esc(x.l):""}</small><i>↗</i></a>`).join("")}<p class="lj-k">More places to look</p>`:`<p class="lj-st">No live ${esc(role)} internships on the boards we check right now. These searches cover everywhere:</p>`}
+  const shown=new Set([...el.querySelectorAll(".sj a")].map(a=>a.href)),P=ljPick(all.filter(x=>!shown.has(x.u)),role,city);
+  box.innerHTML=P.list.length?`<p class="lj-k">Live now${P.near?city?" near "+esc(city)+" or remote":"":""}</p>${P.list.map(x=>`<a class="lj-r" href="${esc(x.u)}" target="_blank" rel="noopener"><b>${esc(x.t)}</b><small>${esc(x.co)}${x.l?" · "+esc(x.l):""}</small><i>↗</i></a>`).join("")}<p class="lj-k">More places to look</p>`:shown.size?`<p class="lj-k">More places to look</p>`:`<p class="lj-st">No live ${esc(role)} internships on the boards we check right now. These searches cover everywhere:</p>`}
 document.addEventListener("toggle",e=>{const el=e.target;if(el.matches&&el.matches("details.jobs")&&el.open)liveJobs(el)},true);
 
 render();
