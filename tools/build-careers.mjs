@@ -232,7 +232,10 @@ fs.writeFileSync(P("data/careers-index.json"), JSON.stringify(index));
   const { questions, ...core } = index;
   // ph: roles that have a photo in img/r/ (the quiz shows it on answer tiles)
   const ph = index.profiles.map(p => p.id).filter(id => fs.existsSync(P("img/r/" + id + ".jpg"))).sort();
-  fs.writeFileSync(P("data/careers-core.json"), JSON.stringify({ ...core, questions: [], qf: Object.keys(qs).sort(), ph }));
+  // cph: answer photos (img/c/<question>.<choice>.jpg) and kind-of-work photos (img/fn/<function>.jpg) that exist
+  const ls = d => fs.existsSync(P(d)) ? fs.readdirSync(P(d)).filter(f => f.endsWith(".jpg")).map(f => f.slice(0, -4)).sort() : [];
+  const cph = { c: ls("img/c"), fn: ls("img/fn") };
+  fs.writeFileSync(P("data/careers-core.json"), JSON.stringify({ ...core, questions: [], qf: Object.keys(qs).sort(), ph, cph }));
 }
 if (added.length) fs.writeFileSync(P("data/taxonomy/skills.json"), JSON.stringify(skillsDoc, null, 1) + "\n");
 

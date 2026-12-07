@@ -5119,9 +5119,11 @@ const spSplit=v=>{const i=String(v).lastIndexOf("|");return [String(v).slice(0,i
 function spAt(a,n){const b=spBase(a);if(!b)return {};const st=CE().start(CDB,b.fs,b.student,{fields:[b.field],noScreen:true,pre:b.pre});
   for(let i=1;i<=n;i++){const q=CE().next(CDB,st);if(!q)return {st};if(i===n)return {st,q};const v=a["k_sp"+i];if(v==null)return {st};const[qid,cid]=spSplit(v);if(qid!==q.id)return {st};CE().answer(st,qid,cid)}
   return {st}}
-/* a role photo for each answer: the role it names, else the role it moves most (no photo used twice in one question) */
-function chImgs(q){const ph=new Set((CDB&&CDB.ph)||[]);if(!ph.size)return {};const P=CDB.profiles,used=new Set(),out={};
-  q.ch.forEach(c=>{const e=Object.entries(c.e||{}).filter(([,w])=>w>0).sort((x,y)=>y[1]-x[1]).map(([id])=>id);
+/* a photo for each answer: its own (img/c, img/fn) when there is one, else the role it names or moves most (no photo used twice in one question) */
+function chImgs(q){const ph=new Set((CDB&&CDB.ph)||[]);if(!CDB)return {};const P=CDB.profiles,used=new Set(),out={};
+  const C=CDB.cph||{},cs=new Set(C.c||[]),fs=new Set(C.fn||[]);
+  q.ch.forEach(c=>{if(cs.has(q.id+"."+c.id)){out[c.id]="img/c/"+q.id+"."+c.id+".jpg";return}if(fs.has(c.id)){out[c.id]="img/fn/"+c.id+".jpg";return}
+    const e=Object.entries(c.e||{}).filter(([,w])=>w>0).sort((x,y)=>y[1]-x[1]).map(([id])=>id);
     const L=[c.id,...e,...P.filter(p=>p.fn===c.id||p.f===c.id).map(p=>p.id)],id=L.find(id=>ph.has(id)&&!used.has(id)&&!RCRED[id]);
     if(id){used.add(id);out[c.id]="img/r/"+id+".jpg"}});return out}
 function spOpts(a,n){const q=spAt(a,n).q;if(!q)return [];const v=a["k_sp"+n];if(v!=null&&spSplit(v)[0]!==q.id)delete a["k_sp"+n];const im=chImgs(q);return [...q.ch.map(c=>({v:q.id+"|"+c.id,l:c.l,img:im[c.id]})),{v:q.id+"|",l:"Not sure",skip:true}]}
