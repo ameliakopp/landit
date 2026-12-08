@@ -164,6 +164,9 @@ a.tl:hover,button.tl:hover{background:var(--glass2)}
 .ptile[aria-pressed="true"]{border-color:#2E4AF0;box-shadow:0 0 0 3px #2E4AF0}
 .ptile[aria-pressed="true"] .ptile-l{background:#2E4AF0;color:#fff}
 .pic-skip{margin-top:12px;grid-template-columns:1fr!important}
+.ptile-i{position:relative}.ptile-cr{position:absolute;left:6px;bottom:6px;right:6px;font-size:10.5px;line-height:1.25;color:#fff;background:rgba(0,0,0,.55);padding:2px 6px;border-radius:5px;width:fit-content;max-width:calc(100% - 12px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pic-cr{margin:10px 0 0;font-size:12.5px}.pic-cr a{color:#666}
+.crd-l{list-style:none;padding:0;margin:16px 0;display:grid;gap:10px}.crd-l li{display:flex;gap:12px;align-items:center;font-size:14px}.crd-l img{width:96px;height:72px;object-fit:cover;border-radius:8px;flex:none}
 main.qz-body:has(.pics) .qz-l,main.qz-body:has(.pics) .qz-r{grid-column:1/-1}
 .pics{max-width:760px}.pics.p6{max-width:1040px}.pic-skip{max-width:760px}
 @media(min-width:900px){.pics.p6{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -4026,7 +4029,14 @@ function skillBox(q,v,pid){const id="qz-text"+(pid?"-"+pid:""),P=pid?` data-pid=
   (has?(UI.sksug?(sg.length?`<p class="sk-h">From your experience</p><div class="sk-sug">${sg.map(x=>`<button class="sk-chip" data-act="skpick"${P} data-v="${esc(x)}" aria-pressed="${v===x}">${esc(x)}</button>`).join("")}</div>`:`<p class="sk-h">We couldn’t find much on your resume yet. Type it in your own words.</p>`)
     :`<button class="sk-btn" data-act="sksug"><span aria-hidden="true">✦</span> Get suggestions based on your past experience</button>`)
    :`<p class="sk-h">Add your resume in <a href="#setup">your profile</a> to get suggestions.</p>`)}
-function picTiles(L){return `<div class="pics${L.length>4?" p6":""}">${L.map(x=>`<button class="ptile" data-act="${x.act}"${x.P||""}${x.q?` data-q="${esc(x.q)}"`:""} data-v="${esc(x.v)}" aria-pressed="${!!x.on}"><span class="ptile-i">${x.img?`<img src="${esc(x.img)}" alt="" loading="lazy" onerror="this.remove()">`:""}</span><span class="ptile-l">${esc(x.l)}</span></button>`).join("")}</div>`}
+/* photo credits for CC BY / CC BY-SA photos: role photos (RCRED) and quiz photos (careers-core.json ccred, from img/credits/*.csv) */
+function ccUrl(l){const m=/CC BY(-SA)? (\d\.\d)/i.exec(l||"");return m?`https://creativecommons.org/licenses/by${m[1]?"-sa":""}/${m[2]}/`:/CC0/i.test(l||"")?"https://creativecommons.org/publicdomain/zero/1.0/":""}
+function imgCred(src){const k=String(src||"").replace(/^img\//,"").replace(/\.jpg$/,"");const c=CDB&&CDB.ccred&&CDB.ccred[k];if(c)return {by:c[0],src:c[1],lic:c[2],url:ccUrl(c[2])};
+  const r=k.startsWith("r/")&&RCRED[k.slice(2)];return r?{by:r[0],src:r[1],lic:r[2],url:r[3]}:null}
+function picTiles(L){const cr=L.some(x=>x.img&&imgCred(x.img));return `<div class="pics${L.length>4?" p6":""}">${L.map(x=>{const c=x.img&&imgCred(x.img);return `<button class="ptile" data-act="${x.act}"${x.P||""}${x.q?` data-q="${esc(x.q)}"`:""} data-v="${esc(x.v)}" aria-pressed="${!!x.on}"><span class="ptile-i">${x.img?`<img src="${esc(x.img)}" alt="" loading="lazy" onerror="this.remove()">`:""}${c?`<small class="ptile-cr">Photo: ${esc(c.by)} · ${esc(c.lic)}</small>`:""}</span><span class="ptile-l">${esc(x.l)}</span></button>`}).join("")}</div>${cr?`<p class="pic-cr"><a href="${location.pathname}#credits" target="_blank" rel="noopener">Photo credits and licenses ↗</a></p>`:""}`}
+function vCredits(){if(!CDB)return specWait("Loading credits");const L=[...Object.keys(RCRED).map(id=>["img/r/"+id+".jpg"]),...Object.keys(CDB.ccred||{}).map(k=>["img/"+k+".jpg"])].map(([f])=>({f,c:imgCred(f)})).filter(x=>x.c);
+  return shell(`<main class="screen crd"><h1>Photo credits</h1><p class="dvc-sub">These photos are used under Creative Commons licenses. All other photos are from Unsplash or Pexels (free to use) or are in the public domain.</p>
+    <ul class="crd-l">${L.map(x=>`<li><img src="${esc(x.f)}" alt="" loading="lazy"><span>Photo by <a href="${esc(x.c.src)}" target="_blank" rel="noopener">${esc(x.c.by)}</a>, ${x.c.url?`<a href="${esc(x.c.url)}" target="_blank" rel="noopener">${esc(x.c.lic)}</a>`:esc(x.c.lic)}</span></li>`).join("")}</ul></main>`)}
 function ctl(q,v,a,pid){if(q.kind==="job")return jobCtl(a);const opts=typeof q.opts==="function"?q.opts(a):q.opts,P=pid?` data-pid="${pid}"`:"",mini=!!pid;
   if(q.kind==="one"&&opts.some(x=>x.img)){const pic=opts.filter(x=>!x.skip),sk=opts.filter(x=>x.skip);
     return picTiles(pic.map(x=>({v:x.v,l:x.l,img:x.img,on:v===x.v,act:"one",P})))+(sk.length?`<div class="tiles mini pic-skip">${sk.map(x=>`<button class="tile" data-act="one" data-v="${esc(x.v)}"${P} aria-pressed="${v===x.v}"><span>${esc(x.l)}</span></button>`).join("")}</div>`:"")}
@@ -4826,7 +4836,7 @@ function render0(){const r=route();let html;
   else if(r==="invite")html=vInvite();
   else if(jNext()&&["me","why","steps","next","breakdown","r-arch","r-career"].includes(r))html=vJResume();
   else if(r==="careers")html=vCareers();else if(r.startsWith("careers-"))html=vCareers(r.slice(8));
-  else if(r==="dev-careers")html=vDevCareers();else if(r==="spec")html=vSpec();else if(r==="spec-r")html=vSpecR();else if(r.startsWith("spec-r-"))html=vSpecR(r.slice(7));else if(r.startsWith("spec-"))html=vSpec(r.slice(5));else if(r.startsWith("sp-"))html=vSpecP(r.slice(3));else if(r==="r-arch")html=vResArch();else if(r==="r-career")html=vCareerHub();else if(r==="r-career2")html=vResCareer2();else if(r==="r-career3")html=vResCareer3();
+  else if(r==="dev-careers")html=vDevCareers();else if(r==="credits")html=vCredits();else if(r==="spec")html=vSpec();else if(r==="spec-r")html=vSpecR();else if(r.startsWith("spec-r-"))html=vSpecR(r.slice(7));else if(r.startsWith("spec-"))html=vSpec(r.slice(5));else if(r.startsWith("sp-"))html=vSpecP(r.slice(3));else if(r==="r-arch")html=vResArch();else if(r==="r-career")html=vCareerHub();else if(r==="r-career2")html=vResCareer2();else if(r==="r-career3")html=vResCareer3();
   else if(r==="next")html=vNext();else if(r==="paths")html=vPaths();else if(r==="compare")html=vCompare();else if(r.startsWith("path-"))html=vPath(r.slice(5));else if(r==="me")html=vMe();else if(r==="why")html=vWhy();else if(r==="steps")html=vSteps();else if(r==="about")html=vAbout();else if(r==="breakdown")html=vBreak();else if(r.startsWith("area-"))html=vArea(r.slice(5));else if(r==="start")html=vStart();else html=vHome();
   const vk=UI.loading?"load":r+(r.startsWith("q-")&&S.draft[r.slice(2)]?":"+S.draft[r.slice(2)].i:"");document.body.classList.toggle("still",UI.lastView===vk);UI.lastView=vk;
   const same=UI.lastView===vk&&document.body.classList.contains("still"),y0=window.scrollY;

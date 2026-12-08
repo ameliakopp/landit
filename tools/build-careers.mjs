@@ -235,7 +235,18 @@ fs.writeFileSync(P("data/careers-index.json"), JSON.stringify(index));
   // cph: answer photos (img/c/<question>.<choice>.jpg) and kind-of-work photos (img/fn/<function>.jpg) that exist
   const ls = d => fs.existsSync(P(d)) ? fs.readdirSync(P(d)).filter(f => f.endsWith(".jpg")).map(f => f.slice(0, -4)).sort() : [];
   const cph = { c: ls("img/c"), fn: ls("img/fn") };
-  fs.writeFileSync(P("data/careers-core.json"), JSON.stringify({ ...core, questions: [], qf: Object.keys(qs).sort(), ph, cph }));
+  // ccred: quiz photos whose license needs a visible credit (needs_credit = yes in img/credits/*.csv)
+  const csvRows = t => { const out = []; let row = [], f = "", q = false; t = t.replace(/^\uFEFF/, "");
+    for (let i = 0; i < t.length; i++) { const c = t[i];
+      if (q) { if (c === '"') { if (t[i + 1] === '"') { f += '"'; i++ } else q = false } else f += c }
+      else if (c === '"') q = true; else if (c === ",") { row.push(f); f = "" } else if (c === "\n" || c === "\r") { if (c === "\r" && t[i + 1] === "\n") i++; row.push(f); out.push(row); row = []; f = "" } else f += c }
+    if (f || row.length) { row.push(f); out.push(row) }
+    const [h, ...r] = out; return r.filter(x => x.length > 1).map(x => Object.fromEntries(h.map((k, i) => [k, x[i] || ""]))) };
+  const ccred = {};
+  (fs.existsSync(P("img/credits")) ? fs.readdirSync(P("img/credits")).filter(f => f.endsWith(".csv")).sort() : []).forEach(f =>
+    csvRows(fs.readFileSync(P("img/credits/" + f), "utf8")).forEach(r => { if (String(r.needs_credit).trim().toLowerCase() !== "yes") return;
+      const key = r.file.replace(/^img\//, "").replace(/\.jpg$/, ""); ccred[key] = [r.photographer || r.credit, r.credit_url || r.source_page, r.license] }));
+  fs.writeFileSync(P("data/careers-core.json"), JSON.stringify({ ...core, questions: [], qf: Object.keys(qs).sort(), ph, cph, ccred }));
 }
 if (added.length) fs.writeFileSync(P("data/taxonomy/skills.json"), JSON.stringify(skillsDoc, null, 1) + "\n");
 
