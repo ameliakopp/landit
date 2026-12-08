@@ -923,6 +923,8 @@ html,body{background:#FFFFFF;color:#0D0E14}
 .truth2 .gap{margin:auto 0;gap:6px}
 .truth2 .gap b{font-size:clamp(84px,24vw,128px)}
 .truth2 .t2btn{max-width:420px;margin-top:auto}
+.t2-k{margin:0 0 10px;font-size:15px;font-weight:600;color:#2E4AF0;text-transform:none}.t2-hl{display:block}.t2-h em{font-style:normal;color:#2E4AF0;font-size:inherit;font-weight:inherit;letter-spacing:inherit}@media(max-width:899px){.truth2 h1.t2-h{font-size:clamp(30px,8.5vw,40px)!important;line-height:1.1!important}}
+.t2-sub{margin:22px 0 0;font-size:17px;color:var(--mute,#5b5e68);line-height:1.45}
 /* readiness tiles: bigger, warmer, % inside ring */
 .bk2 .rt2{background:#FBFBFB;border:1px solid rgba(13,14,20,.05);border-radius:26px;padding:20px 20px 22px;gap:10px;box-shadow:0 1px 2px rgba(13,14,20,.03)}
 .rt2 .t2-h b{font-size:19px;font-weight:500;letter-spacing:-.01em}
@@ -1610,10 +1612,10 @@ main.qz-body .memefig{width:min(100%,380px)}main.qz-body .memefig img{height:cla
   .qz-r .part:first-of-type .plabel{margin-top:0}
   body:has(.qz-body) .qfoot .in{max-width:1180px}}
 @media (min-width:900px){
-  main.t2-split{display:grid!important;grid-template-columns:1.25fr .75fr;grid-template-areas:"h f" "g f" "b f";column-gap:56px;row-gap:0;align-content:center;min-height:calc(100vh - 140px);align-items:start;justify-items:start;text-align:left;padding-top:40px!important;max-width:1180px!important}
-  main.dsk-score.t2-split>h1.gap-top{grid-area:h;margin:0 0 40px!important;font-size:60px!important;line-height:1.05!important;max-width:560px}
+  main.t2-split{display:grid!important;grid-template-columns:1.25fr .75fr;grid-template-areas:"k f" "h f" "g f" "s f" "b f";column-gap:56px;row-gap:0;align-content:center;min-height:calc(100vh - 140px);align-items:start;justify-items:start;text-align:left;padding-top:40px!important;max-width:1180px!important}
+  main.dsk-score.t2-split>h1.gap-top{grid-area:h;margin:0 0 32px!important;font-size:48px!important;line-height:1.08!important;max-width:620px}
   main.t2-split>.gap,main.t2-split>.ring,main.t2-split>div:not(.t2-fig){grid-area:g;justify-self:start}
-  main.t2-split>.t2btn{grid-area:b}
+  main.t2-split>.t2btn{grid-area:b}main.t2-split>.t2-k{grid-area:k}main.t2-split>.t2-sub{grid-area:s}
   main.t2-split>.t2-fig{grid-area:f;align-self:center;justify-self:end;margin:0!important;width:min(100%,440px)!important}
   main.t2-split>.t2-fig img{height:auto!important;aspect-ratio:auto}}
 /* memes: no polaroid frame, just the image */
@@ -4251,15 +4253,22 @@ function traitCard(d,a,v,href){v=Math.max(0,Math.min(100,Math.round(v)));const[L
 function archGlance(R,a){return `<section class="glance"><h2 class="sech">Your results at a glance</h2><div class="traits">${DIMS.map(d=>traitCard(d,a,R.dims[d.k])).join("")}</div>
   <a class="btn t2btn gl-go" href="#me">See how to fix it →</a></section>`}
 function careerGlance(R){return `<details class="more cgd"><summary>Your top matches<span>${esc(R.M[0].d.t)} and ${Math.min(3,R.M.length-1)} more</span></summary><div class="more-in">${R.M.slice(0,4).map((x,i)=>`<div class="cg-r${i?"":" top"}"><span>${esc(x.d.t)}</span><b>${x.pct}%</b><i><em style="width:${x.pct}%"></em></i></div>`).join("")}</div></details>`}
+/* score page: the exact role and the broad field the score is for */
+function scoreTarget(a){const J=jobOf(a);if(J&&(J.short||J.title))return {role:(J.short||J.title)+(J.company?" at "+J.company:""),field:""};
+  if(!CDB&&!CDB_ERR){cdbLoad().then(render,()=>{});return {}}
+  const r=jRoleId(),p=r&&CDB.profiles.find(x=>x.id===r),fn=p&&CDB.functions[p.fn],fm=fn&&CDB.families.find(f=>f.id===fn.fam);
+  if(p)return {role:p.name.replace(/\s*\(.*\)\s*$/,"").toLowerCase(),field:fm?fm.name.toLowerCase():""};
+  const d=targetDir(a);return {role:"",field:d?fHead(d):""}}
 function vResArch(){const R=archR0();if(!R)return go("home"),"";const a=S.answers.arch,self=a.c_self!=null?+a.c_self:null,
   H=["","Developing your foundation.<br>Start with the basics.","Building your fit.<br>Some gaps to close.","Strong candidate potential.<br>A few gaps stand out.","Almost ready.<br>A few final touches.","Ready to apply.<br>Everything we check is in place."][readyBand(R.score)];
   const SM=self!=null?[gapMeme(self,R.score)]:scoreMeme(R.score),SK=gimg(SM[0]),SF=IFOC[SK];
   return shell(`<main class="screen center truth2 anim-in dsk-score t2-split">
     <figure class="memefig big t2-fig"><img src="${isrc(SM[0])}" alt="${esc(IMG[SK])}"${SF?` style="object-position:${SF}"`:""}></figure>
-    <h1 class="gap-top">${H}</h1>
+    <p class="kick t2-k">Your hirability</p>
+    <h1 class="gap-top t2-h">${(()=>{const T=scoreTarget(a);return `<span class="t2-hl">${T.role||T.field?`For ${T.role?`<em>${esc(T.role)}</em>`:""}${T.role&&T.field?" in ":""}${T.field?`<em>${esc(T.field)}</em>`:""}, you’re ${R.score}% hirable.`:`You’re ${R.score}% hirable.`}</span>`})()}</h1>
     ${self!=null?`<div class="gap"><div><span>You think</span><b>${self}<small>%</small></b></div><div class="gap-mid">→</div><div class="real"><span>Reality</span><b>${R.score}<small>%</small></b></div></div>`:`${ring(R.score,"hirable")}`}
+    <p class="t2-sub">${H.replace("<br>"," ")}</p>
     <a class="btn t2btn" href="#why">See why →</a>
-    ${shareReady()?`<button class="btn glass t2share" data-act="sendf">Send the quiz to a friend <i>↗</i></button>`:""}
   </main>
   <p class="rd-note t2-note">${READY_NOTE}</p>`)}
 const VCOL={y:"#0D0E14",a:"#0D0E14",n:"#0D0E14",x:"#0D0E14"};
@@ -5020,7 +5029,7 @@ function devLinks(n,field,role){const b=location.pathname+"?skipQuiz=true&quiz=c
 function devBar(k,n){const base=location.pathname,bar=document.createElement("div"),Q=x=>DEV_Q.get(x),f=Q("field"),cur=DEV_PREVIEW&&k==="career"?n:"2",L=devLinks(cur,f),
     mode=!DEV_PREVIEW?"":k==="arch"?"score"+n:Q("cp")?"cp"+Q("cp"):Q("handoff")?"hq":Q("ready")?"rep"+n:"",on=x=>mode===x?' class="on"':"";bar.className="devbar";
   bar.innerHTML=`<b>DEV</b><a href="${base}#dev-careers">Journey</a><a href="${L.cp1}"${on("cp1")}>Checkpoint 1</a><a href="${L.cp2}"${on("cp2")}>Checkpoint 2</a><a href="${L.hq}"${on("hq")}>Hirable quiz</a>
-    ${Object.entries(DEV_SAMPLES.arch).map(([i,x])=>`<a href="${base}?skipQuiz=true&quiz=arch&result=${i}#r-arch"${on("score"+i)}>Score ${i}: ${esc(x.label)}</a>`).join("")}
+    ${Object.entries(DEV_SAMPLES.arch).slice(0,1).map(([i,x])=>`<a href="${base}?skipQuiz=true&quiz=arch&result=${i}#r-arch"${on("score"+i)}>Score ${i}: ${esc(x.label)}</a>`).join("")}
     <a href="${base}?skipQuiz=true&quiz=arch&result=2&checkin=1#me">Check-in</a><a href="${base}#home">Real data</a><a href="${base}?devmode=off#home">Turn off</a>`;
   document.body.appendChild(bar);document.body.classList.add("has-devbar")}
 /* DEV: tap through the this-or-that and role questions with the first choice */
@@ -5209,7 +5218,7 @@ function jToCareerA(){const h=S.answers.arch||{},a={_j:"A",c_track:"job"};["c_g"
   S.draft.career={i:jFirst("career",a),a,stack:[]};save();if(typeof cdbLoad==="function")cdbLoad().catch(()=>{});
   if(!a._ts&&h.c_mode!=="spec")cmatchLoad().then(()=>{if(S.draft.career&&S.draft.career.a===a){fill();save()}});
   const d=a._tf&&DIRS.find(x=>x.id===a._tf),nm=jobOf(h)?jobRole(h):F?F.name.toLowerCase():lineRole(h)||(d?fHead(d):"this role");
-  bridge(`Now, is <b>${esc(nm)}</b> really you?`,"Checkpoint 2: your fit. Then your exact role.",()=>go("q-career"),3000,d?fimg(d.id):null)}
+  bridge(`Now let’s test whether <b>${esc(nm)}</b> is really your best fit.`,"Checkpoint 2: a few questions on what you like, then your exact role.",()=>go("q-career"),3000,d?fimg(d.id):null)}
 const lineRole=h=>{const l=String(h.c_line||"").split(/,|\bbecause\b|\bsince\b|\bat\b/i)[0].trim();return l&&l.length<46?lcw(l):""};
 /* type A, after the last checkpoint: the score reveal */
 function jFinal(){const ha=S.answers.arch;if(!ha)return go("me");UI.loadSteps=loadSteps("arch",ha);UI.said=saidQuotes("arch",ha);save();UI.loading="arch";render();setTimeout(()=>{UI.loading=null;go("r-arch")},Math.max(4,(UI.said||[]).length)*1500+900)}

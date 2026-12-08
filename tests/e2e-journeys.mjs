@@ -288,7 +288,9 @@ async function checkin(pg, type) {
 // the Share button on the results, the share sheet, and the invite link opened by a friend in another browser
 async function share(pg, type, errs) {
   const tag = `${type} share`;
-  await pg.evaluate(() => { S.profile = S.profile || {}; S.profile.first = "Maya"; save(); render(); });
+  // the score page has no share button; it sits at the end of the report
+  await pg.evaluate(() => { S.profile = S.profile || {}; S.profile.first = "Maya"; save(); location.hash = "me"; render(); });
+  await pg.waitForTimeout(300);
   check(await pg.locator('[data-act="share"]').count() === 0, `${tag}: no era card for now`);
   const btn = pg.locator('[data-act="sendf"]').first();
   if (await btn.count()) { await btn.scrollIntoViewIfNeeded(); await pg.screenshot({ path: path.join(root, `tests/out/share-${type}-button.png`) }); }
