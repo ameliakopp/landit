@@ -3555,7 +3555,7 @@ const QUIZ={
     {id:"k_dream",kind:"combo",when:a=>a._j!=="A",q:"Any job you’ve always been curious about?",sub:"Even if it feels random. We’ll factor it in.",parts:[{id:"dream",kind:"text",optional:true,ph:"e.g. Working at a music label"}]},
     {id:"k_vs1",kind:"combo",intro:a=>({h:"Now let’s <b>narrow it down</b>.",img:"img/q/figure-out.jpg"}),q:"Which would you rather do?",sub:"This or that.",when:a=>vsPairs(a).length>=3,parts:[{id:"vs1",kind:"pairs",wide:true,pairs:[],make:a=>({pairs:vsPairs(a).slice(0,3)})}]},
     {id:"k_vs2",kind:"combo",q:"A few more.",sub:"Go with your gut.",when:a=>vsPairs(a).length>=6,parts:[{id:"vs2",kind:"pairs",wide:true,pairs:[],make:a=>({pairs:vsPairs(a).slice(3,6)})}]},
-    {id:"k_cp1",kind:"checkpoint",cp:1,when:a=>!isTrack(a)&&!!cpTop(a),intro:a=>{const t=cpTop(a);return t?{h:a._j==="A"?`Checking your fit for <b>${esc(fHead(t.d))}</b>…`:`Based on your answers, we think you’re built for <b>${esc(fHead(t.d))}</b>.`,ms:2800}:null}},
+    {id:"k_cp1",kind:"checkpoint",cp:1,when:a=>!isTrack(a)&&!!cpTop(a),intro:a=>{const t=cpTop(a);return t?{h:a._j==="A"?`Checking your fit for <b>${esc(fHead(t.d))}</b>…`:`Based on your answers, we think you’re built for <b>${esc(fArea(t.d))}</b>.`,ms:2800}:null}},
     ...[1,2,3,4,5,6,7,8].map(n=>({id:"k_sp"+n,kind:"one",intro:n>1?null:a=>{const b=spBase(a);if(!b)return null;const t=a._j==="A"&&!a.k_field&&jSpec(a._ts);return {h:t?`Now, is <b>${esc(t.name.toLowerCase())}</b> your best role?`:`Now let’s find your exact role in <b>${esc(lcw(fTitle(b.field)))}</b>.`,ms:2200}},cols:1,q:a=>(spAt(a,n).q||{}).p||"",sub:"Pick one.",when:a=>!!spAt(a,n).q,opts:a=>spOpts(a,n)})),
     {id:"k_cp2",kind:"checkpoint",cp:2,when:a=>!isTrack(a)&&!!cp2Data(a),intro:()=>({h:"Narrowing it down…",ms:1600})},
   ]},
@@ -4658,7 +4658,7 @@ function whyMatch(C){const{a,R,m1}=C,w=flatPairs(a),d=m1.d,sc=qScore(w,d),lc=x=>
   return `<details class="why"><summary><span class="why-pl" aria-hidden="true">+</span>Why you got this</summary><div class="why-in">
     ${rows.map(([h,t])=>`<div class="why-r"><b>${h}</b><p>${t}</p></div>`).join("")}
     <p class="why-n">Your ${m1.pct}% compares ${DIRS.length} fields using what you bring, the work you rated and what you want.</p></div></details>`}
-function vResCareer(){const C=careerCtx();if(!C)return go("home"),"";if(isTrack(C.a))return vResTrack(C.a);const{R,m1,pick}=C,f1=TRADE_HEAD[m1.d.id]||m1.d.t.toLowerCase(),tgt=pick&&(DIRS.find(d=>d.id===pick)||m1.d);
+function vResCareer(){const C=careerCtx();if(!C)return go("home"),"";if(isTrack(C.a))return vResTrack(C.a);const{R,m1,pick}=C,f1=fArea(m1.d),tgt=pick&&(DIRS.find(d=>d.id===pick)||m1.d);
   const mk=FIELD_IMG[m1.d.id]||"lobby",fit=m1.loves.length?`You’d love to ${esc(m1.loves[0])}${m1.loves[1]?`, and ${esc(m1.loves[1])}`:""}.`:esc(cWhy(m1)),pk=PATH_FIELD[m1.d.id];
   return shell(`<main class="screen anim-in crx cr1 crs">${checkinBlock()}
     <div class="cr-top">${cPager(1)}<button class="txt cr-retake" data-act="begin" data-k="career">Retake quiz</button></div>
@@ -4777,7 +4777,7 @@ function mxInput(t){const M=mxInit(),k=t.dataset.mx.split(":"),v=t.value;
   if(k[0]==="non")M.non[+k[1]]=v;else if(k[0]==="gap")M.gaps[+k[1]][+k[2]]=v;else if(k[0]==="fac")M.facs[+k[1]][0]=v;else if(k[0]==="w")M.facs[+k[1]][1]=+v;else if(k[0]==="opt")M.opts[+k[1]]=v;else if(k[0]==="sc")M.sc[k[1]+":"+k[2]]=+v;
   save();const T=mxTotals(M),V=T.filter((_,i)=>M.opts[i]),best=V.filter(n=>n===Math.max(...V)).length===1?Math.max(...V):-1;T.forEach((n,i)=>{const c=document.querySelector(`[data-out="${i}"]`);if(c)c.textContent=n;const r=document.querySelector(`[data-row="${i}"]`);if(r)r.classList.toggle("mx-best",!!M.opts[i]&&n===best)});
   const r=document.getElementById("mx-res");if(r)r.innerHTML=mxVerdict(M,T)}
-function vNext(){const rc=S.results.career,p=S.profile||{},t=p.target&&DIRS.find(d=>d.id===p.target)||(rc&&DIRS.find(d=>d.id===rc.top[0].id));const f=t?t.t.toLowerCase():"your field";
+function vNext(){const rc=S.results.career,p=S.profile||{},t=p.target&&DIRS.find(d=>d.id===p.target)||(rc&&DIRS.find(d=>d.id===rc.top[0].id));const f=t?fArea(t):"your field";
   return shell(`<main class="screen anim-in nx">
     <figure class="memefig"><img src="${isrc("michael")}" alt="${esc(IMG.michael)}"></figure>
     <p class="kick">Step 2 of 2</p>
@@ -5152,6 +5152,7 @@ function spFinal(a){const b=spBase(a);if(!b)return null;const st=CE().start(CDB,
   return st.asked.length?st:null}
 /* ---------- checkpoints inside the career quiz: first the field, then the exact role ---------- */
 const fHead=d=>TRADE_HEAD[d.id]||lcw(d.t);
+const fArea=d=>{const f=d&&CDB&&CDB.fields[d.id];return f&&f.family?f.family.replace(/\b[A-Z](?=[a-z])/g,c=>c.toLowerCase()):fHead(d)};
 const cpList=memo1(a=>isTrack(a)?[]:careerResult(flatPairs(a),a._tf?99:6),/^(k_sp\d|k_field|k_role)$/);
 function cpTop(a){const L=cpList(a);if(!L.length)return null;const H=cdbHave();return (a.k_field&&L.find(x=>x.d.id===a.k_field))||(a._tf&&L.find(x=>x.d.id===a._tf&&(!H||H.has(x.d.id))))||(H&&L.find(x=>H.has(x.d.id)))||L[0]}
 /* a role's match %: the field match, nudged by how far the role sits behind the top role and how sure we are */
@@ -5167,9 +5168,9 @@ function cpView(q,a){
   if(q.cp===1){const t=cpTop(a);if(!t)return null;const H=cdbHave(),L=cpList(a).filter(x=>x!==t&&(!H||H.has(x.d.id))).slice(0,3);
     const terms=[...t.loves.map(cap1),...t.likes.map(cap1)].slice(0,3);
     if(a._j==="A"&&a._tf===t.d.id&&!a.k_field){const best=cpList(a).find(x=>!H||H.has(x.d.id)),close=!best||best===t||best.pct-t.pct<=5,me=fHead(t.d);
-      return {kick:"Your fit",pct:t.pct,h:close?`You’re built for<br><span class="nw"><b>${esc(me)}</b>.</span>`:`You fit <b>${esc(me)}</b>. Your answers lean <b>${esc(fHead(best.d))}</b>.`,long:!close||me.length>15,terms,img:isrc(FIELD_IMG[t.d.id]||"lobby"),alt:IMG[gimg(FIELD_IMG[t.d.id]||"lobby")],
+      return {kick:"Your fit",pct:t.pct,h:close?`You’re built for<br><span class="nw"><b>${esc(fArea(t.d))}</b>.</span>`:`You fit <b>${esc(me)}</b>. Your answers lean <b>${esc(fHead(best.d))}</b>.`,long:!close||(close?fArea(t.d):me).length>15,terms,img:isrc(FIELD_IMG[t.d.id]||"lobby"),alt:IMG[gimg(FIELD_IMG[t.d.id]||"lobby")],
         yes:close?"Yep, keep going":`Stick with ${me}`,altQ:"Which sounds more like you?",key:"k_field",alts:L.map(x=>({v:x.d.id,l:x.d.t,pct:x.pct}))}}
-    return {kick:"Your field match",pct:t.pct,h:`You’re built for<br><span class="nw"><b>${esc(fHead(t.d))}</b>.</span>`,long:fHead(t.d).length>15,terms,img:isrc(FIELD_IMG[t.d.id]||"lobby"),alt:IMG[gimg(FIELD_IMG[t.d.id]||"lobby")],
+    return {kick:"Your field match",pct:t.pct,h:`You’re built for<br><span class="nw"><b>${esc(fArea(t.d))}</b>.</span>`,long:fArea(t.d).length>15,terms,img:isrc(FIELD_IMG[t.d.id]||"lobby"),alt:IMG[gimg(FIELD_IMG[t.d.id]||"lobby")],
       yes:"Yep, keep going",altQ:"Which sounds more like you?",key:"k_field",alts:L.map(x=>({v:x.d.id,l:x.d.t,pct:x.pct}))}}
   const D=cp2Data(a);if(!D)return null;const{R,m,fp}=D,f=m.p.f,k0=FIELD_IMG[f]||"lobby",g=(S.profile||{}).g,k2=(GALT[k0]||[]).find(x=>IFILE[x]&&(!GTAG[x]||GTAG[x]===g))||k0;const rph=new Set(CDB.ph||[]).has(m.id),rimg=rph?"img/r/"+m.id+".jpg":isrc(k2),ralt=rph?m.p.name:IMG[gimg(k2)],rcred=rph?RCRED[m.id]:null;
   const done=jT(a)==="A"?"Yep. Show my results":"Yep. Now, am I hirable?",inF=`<span class="cp-in">A specific role in ${esc(lcw(fTitle(f)))}</span>`;
