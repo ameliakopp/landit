@@ -2574,6 +2574,36 @@ main.trx .trx-next{display:grid;grid-template-columns:1fr;gap:14px}main.trx .trx
 .qz-body .tiles.n5{gap:9px!important}
 .qz-body.long .qhead{margin-bottom:28px!important}
 .qz-body.long .qq{font-size:23px!important}
+.qz-body{padding-top:clamp(8px,3vh,28px)!important}
+.qz-body .qhead{margin-bottom:clamp(18px,6vh,56px)!important}
+.qz-body.long .qhead{margin-bottom:clamp(14px,3.5vh,28px)!important}
+@media(max-width:899px){.cpx .crs-fig img{max-height:22vh;object-fit:cover}.cp-foot .go{min-width:0!important;padding:16px 20px!important}.cp-foot .in{gap:8px!important}}
+/* Students page, new look: light headings, plain bordered boxes */
+.adm h1{font-weight:400!important;letter-spacing:-.01em!important;font-size:34px!important;margin:8px 0 4px!important}
+.adm-back a{opacity:1!important;color:#6B7080!important;font-size:15px!important}
+.adm-tiles>div{border:2px solid #ECEDF1!important;border-radius:14px!important;padding:16px!important;gap:6px!important}
+.adm-tiles small{font-size:13px!important;opacity:1!important;color:#6B7080!important}
+.adm-tiles b{font-size:28px!important;font-weight:500!important;letter-spacing:-.01em!important}
+.adm-tiles>div:nth-child(n+3) b{font-size:18px!important;font-weight:500!important;line-height:1.25!important}
+.adm-tiles span{font-size:13px!important;opacity:1!important;color:#6B7080!important}
+.adm-tools{display:grid!important;grid-template-columns:1fr auto auto;gap:8px!important;margin:6px 0 14px!important}
+.adm-tools #adm-q{grid-column:1/-1;min-width:0!important;border:2px solid #ECEDF1!important;border-radius:14px!important;font-size:16px!important;padding:14px 16px!important}
+.adm-tools select{width:100%!important;border:2px solid #ECEDF1!important;border-radius:14px!important;font-size:15px!important;padding:12px 14px!important;background:#fff}
+.adm-b{border:2px solid #ECEDF1;border-radius:14px;background:#fff;color:var(--ink);font:inherit;font-size:15px;padding:0 16px;min-width:52px;cursor:pointer}
+.adm-b:active{background:#EEF1FE}
+.adm-row{border:2px solid #ECEDF1!important;border-radius:14px!important;margin:0 0 10px!important}.adm-row.on{border-color:var(--blue)!important}
+.adm-sum b{font-weight:500!important}
+.adm-wk{font-size:14px}
+@media(max-width:800px){
+  .adm-sum{grid-template-columns:1fr auto!important;grid-template-areas:"who sc" "fit fit" "wk cp";row-gap:6px!important;padding:14px 16px!important}
+  .adm-who{grid-area:who}.adm-sc{grid-area:sc;text-align:right;align-items:flex-end}.adm-fit{grid-area:fit;flex-direction:row!important;gap:6px;align-items:baseline}
+  .adm-fit b{font-size:14px;font-weight:400!important;color:#6B7080}.adm-fit small{display:none}
+  .adm-wk{grid-area:wk;flex-direction:row!important;gap:6px;align-items:baseline;font-size:13px;color:var(--ink)}.adm-wk small{font-size:13px!important}
+  .adm-cp{grid-area:cp;justify-content:flex-end}
+  .adm-who b{font-size:17px}.adm-sc b{font-size:20px!important}
+}
+.devc h1{font-weight:400!important;letter-spacing:-.01em!important}.devc h2{font-weight:500!important}
+.adm-link{border-radius:14px!important}.adm-link b,.adm-link strong{font-weight:500}
 </style>
 </head>
 <body>
@@ -5237,11 +5267,11 @@ function cpView(q,a){
     const terms=[...t.loves.map(cap1),...t.likes.map(cap1)].slice(0,3);
     if(a._j==="A"&&a._tf===t.d.id&&!a.k_field){const best=cpList(a).find(x=>!H||H.has(x.d.id)),close=!best||best===t||best.pct-t.pct<=5,me=fHead(t.d);
       return {kick:"Your fit",pct:t.pct,h:close?`You’re built for<br><span class="nw"><b>${esc(fArea(t.d))}</b>.</span>`:`You fit <b>${esc(me)}</b>. Your answers lean <b>${esc(fHead(best.d))}</b>.`,long:!close||(close?fArea(t.d):me).length>15,terms,img:isrc(FIELD_IMG[t.d.id]||"lobby"),alt:IMG[gimg(FIELD_IMG[t.d.id]||"lobby")],
-        yes:close?"Yep, keep going":`Stick with ${me}`,altQ:"Which sounds more like you?",key:"k_field",alts:L.map(x=>({v:x.d.id,l:x.d.t,pct:x.pct}))}}
+        yes:close?"Yes, next":`Stick with ${me}`,altQ:"Which sounds more like you?",key:"k_field",alts:L.map(x=>({v:x.d.id,l:x.d.t,pct:x.pct}))}}
     return {kick:"Your field match",pct:t.pct,h:`You’re built for<br><span class="nw"><b>${esc(fArea(t.d))}</b>.</span>`,long:fArea(t.d).length>15,terms,img:isrc(FIELD_IMG[t.d.id]||"lobby"),alt:IMG[gimg(FIELD_IMG[t.d.id]||"lobby")],
       yes:"Yep, keep going",altQ:"Which sounds more like you?",key:"k_field",alts:L.map(x=>({v:x.d.id,l:x.d.t,pct:x.pct}))}}
   const D=cp2Data(a);if(!D)return null;const{R,m,fp}=D,f=m.p.f,k0=FIELD_IMG[f]||"lobby",g=(S.profile||{}).g,k2=(GALT[k0]||[]).find(x=>IFILE[x]&&(!GTAG[x]||GTAG[x]===g))||k0;const rph=new Set(CDB.ph||[]).has(m.id),rimg=rph?"img/r/"+m.id+".jpg":isrc(k2),ralt=rph?m.p.name:IMG[gimg(k2)],rcred=rph?RCRED[m.id]:null;
-  const done=jT(a)==="A"?"Yep. Show my results":"Yep. Now, am I hirable?",inF=`<span class="cp-in">A specific role in ${esc(fArea({id:f}))}</span>`;
+  const done=jT(a)==="A"?"Yes, see results":"Yes, next",inF=`<span class="cp-in">A specific role in ${esc(fArea({id:f}))}</span>`;
   // type A: confirm the role they came in with, or point to a nearby one that fits better
   if(jT(a)==="A"&&!a.k_field&&a._ts&&m.id===a._ts){const top=R.ranked[0],same=top===m;
     return {kick:"Your fit for this role",pct:rolePct(R,m,fp),h:inF+(same?`Confirmed: <b>${esc(m.p.name.toLowerCase())}</b> is your strongest match.`:`<b>${esc(cap1(m.p.name.toLowerCase()))}</b> fits. <b>${esc(top.p.name.toLowerCase())}</b> might fit you even better.`),long:true,terms:roleTerms(same?m.p:top.p),img:rimg,alt:ralt,cred:rcred,
@@ -5423,7 +5453,7 @@ function admRow(x){const s=x.state||{},p=s.profile||{},r=s.results||{},A=s.answe
   const dn=j.done||{},done=[dn.field||rc.top,dn.role||rc.role,dn.hire||ra.score!=null].filter(Boolean).length;
   const think=a.c_self!=null&&!isNaN(a.c_self)?+a.c_self:null,score=ra.score!=null?Math.round(ra.score):null;
   return {id:x.id,name:p.name||p.first||x.first_name||"",email:x.email||p.email||"",school:p.school||"",major:p.major||"",grad:p.grad||"",
-    path:ADM_PATH[j.t]||"",area:fl?fl.family:"",field:fl?fl.title:(pick||""),fpct:fp?fp.pct:null,role,rpct:rc.rolePct!=null?Math.round(rc.rolePct):null,
+    path:ADM_PATH[j.t]||"",area:fl?fl.family:(j.area&&CDB&&(CDB.families.find(f=>f.id===j.area)||{}).name)||"",field:fl?fl.title:(pick||""),fpct:fp?fp.pct:null,role,rpct:rc.rolePct!=null?Math.round(rc.rolePct):null,
     think,score,gap:think!=null&&score!=null?think-score:null,dims,weak,done,upd:x.updated_at||"",created:x.created_at||"",s}}
 function admRows(){if(!admRows.c||admRows.c.d!==ADM.data)admRows.c={d:ADM.data,rows:((ADM.data||{}).students||[]).map(admRow)};return admRows.c.rows}
 const admPct=(n,d)=>d?Math.round(100*n/d):0,admAvg=L=>L.length?Math.round(L.reduce((x,y)=>x+y,0)/L.length):null;
@@ -5479,7 +5509,7 @@ function vDevStudents(){if(!DEV_ON)return shell(`<main class="screen"><h1>Dev mo
     ${N?"":`<p class="dvc-sub">No students yet. They show up here once they sign up and take the quiz.</p>`}
     <div class="adm-tools"><input class="in" id="adm-q" placeholder="Search name, email, school, area or role" value="${esc(ADM.q)}">
       <select class="in" id="adm-sort">${[["upd","Last active"],["score","Lowest score"],["gap","Biggest gap"],["name","Name"]].map(([v,l])=>`<option value="${v}"${ADM.sort===v?" selected":""}>${l}</option>`).join("")}</select>
-      <button class="btn glass" data-act="admcsv">Download CSV</button><button class="btn glass" data-act="admreload">Refresh</button></div>
+      <button class="adm-b" data-act="admcsv">CSV</button><button class="adm-b" data-act="admreload" aria-label="Refresh">↻</button></div>
     <div class="adm-list" id="adm-rows">${N?admTable():""}</div>
   </main>`)}
 Object.assign(ACT,{admopen:el=>{ADM.open=ADM.open===el.dataset.v?null:el.dataset.v;const b=document.getElementById("adm-rows");if(b)b.innerHTML=admTable();else render()},
