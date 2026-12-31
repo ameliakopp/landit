@@ -2655,7 +2655,7 @@ main.rpt .hbk,main.rpt .stand{margin:36px 0 8px}
 /* the hirable check form */
 .fm{max-width:560px;margin:0 auto;padding:clamp(4px,1.5vh,20px) 0 92px}
 .fm-card{border:2px solid #ECEDF1;border-radius:18px;padding:18px 16px 12px;background:#FAFAFB}
-.fm .fm-h{font-size:22px;font-weight:500!important;letter-spacing:-.01em;margin:0 0 14px}
+.fm .fm-h{font-size:22px;font-weight:400!important;letter-spacing:-.01em;margin:0 0 14px}
 .ff{margin:0 0 12px}
 .ff-l{display:block;font-size:15px;line-height:1.35;color:var(--ink);margin:0 0 5px}.ff-l i{color:var(--blue);font-style:normal;margin-left:3px}
 .ff-i{display:flex;align-items:center;width:100%;box-sizing:border-box;height:46px;padding:0 14px;border:2px solid #E3E5EA;border-radius:12px;background:#fff;font:inherit;font-size:17px;color:var(--ink);-webkit-appearance:none;appearance:none;margin:0}
@@ -2670,6 +2670,33 @@ select.ff-i{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.
 .h2-b .h2-alt{margin-top:0!important}.more-cm{width:100%;background:none;font:inherit;font-size:16px;cursor:pointer;text-align:left;margin-top:12px}
 .qfoot .qnav,.qfoot .qnav .circ,.qfoot .go{pointer-events:auto!important}
 .stand .sm-box{max-width:620px}
+
+/* spacing pass: form side margins, results header stacked, even gaps */
+.fm{padding-left:20px!important;padding-right:20px!important}
+main.rpt .hb-top{flex-direction:column!important;align-items:flex-start!important;gap:6px!important}
+main.rpt .hb-h{font-size:28px!important;line-height:1.2!important;color:var(--mute)}
+main.rpt .hb-rc{margin-top:0!important;width:auto!important;align-items:flex-start!important}
+main.rpt .hb-n{font-size:64px!important;font-weight:500!important}
+main.rpt .hb-bar{margin-top:16px!important;height:10px!important}
+main.rpt .hbk,main.rpt .stand{margin:44px 0 0!important}
+main.rpt .hbk .sech,main.rpt .stand .sech{margin:0 0 14px!important}
+main.rpt .stand .hbk-s{margin:-6px 0 14px}
+main.rpt .more-a{margin-top:40px}
+/* score page */
+.sc3{max-width:440px;margin:0 auto;text-align:center;gap:0!important}
+.sc3 .sc3-k{font:400 18px/1.4 "Inter",system-ui,sans-serif!important;letter-spacing:0!important;color:var(--mute);margin:0 0 6px!important;text-transform:none!important}.sc3-k b{color:var(--ink);font-weight:500}
+.sc3-n{font:500 112px/1 "Inter",system-ui,sans-serif;letter-spacing:-.05em;color:var(--blue);margin:0 0 28px}.sc3-n small{font-size:.4em;letter-spacing:0;margin-left:4px}
+.sc3-cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;margin:0 0 22px}
+.sc3-cmp div{border:2px solid #ECEDF1;border-radius:14px;padding:14px 12px;display:flex;flex-direction:column;gap:4px}
+.sc3-cmp span{font-size:14px;color:var(--mute)}.sc3-cmp b{font-size:28px;font-weight:500;letter-spacing:-.02em}
+.sc3-cmp .on{border-color:var(--blue);background:#EEF1FE}.sc3-cmp .on b{color:var(--blue)}
+.sc3-sub{font-size:17px;line-height:1.45;margin:0 0 28px;color:var(--ink)}
+.sc3-go{width:100%;max-width:360px}
+.sc3-note{font-size:12px!important;color:var(--mute);margin:22px 0 0!important;max-width:360px}
+/* loading */
+.loadv2 .ld3-h{font:400 30px/1.2 "Inter",system-ui,sans-serif!important;letter-spacing:-.02em;margin:0 0 8px!important;text-transform:none!important}
+.ld3-s{font-size:16px;color:var(--mute);margin:0}
+.ld3-bar{margin-top:28px!important;max-width:280px;width:100%;height:6px!important}.ld3-bar i{background:var(--blue)!important}
 </style>
 </head>
 <body>
@@ -3810,7 +3837,8 @@ function finishQuiz(k){const a=S.draft[k].a;
       if(!J){const fv=fState().v;if(!fv.role||fv.unsure){fv.role=nm.charAt(0).toUpperCase()+nm.slice(1);fv.unsure=false}save();
         return bridge(`Your best match: <b>${esc(nm)}</b>.`,S.results.arch?"It’s on your results.":"Now, how hirable are you for it?",()=>{if(S.results.arch)go("more");else{fStart(false);go("check")}},2600,d?fimg(d.id):null)}
       bridge(`Now, how hirable are you for <b>${esc(nm)}</b>?`,J&&J.t==="C"?"Last checkpoint. 3 quick ones.":"Last checkpoint. We skip what we already know.",()=>go("q-arch"),3000,d?fimg(d.id):null);return}}
-  UI.loadSteps=loadSteps(k,a);UI.said=saidQuotes(k,a);S.draft[k]={i:0,a:{},stack:[]};save();UI.loading=k;render();setTimeout(()=>{UI.loading=null;go("r-"+k)},Math.max(4,(UI.said||[]).length)*1500+900)}
+  UI.loadSteps=loadSteps(k,a);UI.said=saidQuotes(k,a);S.draft[k]={i:0,a:{},stack:[]};save();UI.loading=k;render();setTimeout(()=>{UI.loading=null;go("r-"+k)},LOAD_MS)}
+const LOAD_MS=2200;
 
 /* career quiz results: field matches, the role picked at the checkpoints, and the specialization state */
 function careerDone(a){const m=careerResult(flatPairs(a));S.results.career={top:m.map(x=>({id:x.d.id,pct:x.pct,loves:x.loves,likes:x.likes,rb:x.rb})),at:new Date().toISOString().slice(0,10)};
@@ -4381,10 +4409,9 @@ const FORM=[
   {id:"cos",k:"text",l:"Top companies (up to 3)",ph:"e.g. Spotify, Nike, Glossier"},
   {id:"when",k:"sel",l:"When do you want to start?",req:1,o:()=>[...TARGETS().map(t=>[t.v,t.l]),["unsure","Not sure"]]},
   {id:"city",k:"sel",l:"Where?",req:1,o:CITIES}]},
- {t:"Your experience",k:"art",f:[
-  {id:"resume",k:"file",l:"Resume (PDF)",alt:"nores",altL:"I don’t have one yet"},
-  {id:"jobs",k:"num",l:"Internships or jobs so far",req:1,min:0,max:30,ph:"e.g. 1"},
-  {id:"li",k:"sel",l:"Is your LinkedIn up to date?",req:1,o:[["yes","Yes"],["mostly","Mostly"],["no","Not really"],["none","I don’t have one"]]}]},
+ {t:"Resume & LinkedIn",k:"art",f:[
+  {id:"resume",k:"file",doc:"resume",l:"Resume (PDF)",req:1,alt:"nores",altL:"I don’t have one yet"},
+  {id:"li",k:"file",doc:"li",l:"LinkedIn (screenshot of your profile)",req:1,alt:"noli",altL:"I don’t have one yet"}]},
  {t:"Your people",k:"net",f:[
   {id:"people",k:"num",l:"People in your field you’ve talked to lately",req:1,min:0,max:999,ph:"e.g. 2"},
   {id:"chats",k:"num",l:"Coffee chats you’ve had",req:1,min:0,max:999,ph:"e.g. 1"},
@@ -4395,18 +4422,25 @@ const FORM=[
   {id:"how",k:"sel",l:"Next month, you’ll…",req:1,o:[["all","Keep applying to everything"],["tweak","Apply a lot, better resume"],["narrow","Narrow down, apply less"],["people","Talk to people, then apply"]]}]}];
 function fState(){const d=S.draft||(S.draft={});return d.form||(d.form={p:0,v:{}})}
 function fVal(id){const v=fState().v;if(id==="first"&&v.first==null)return (S.profile||{}).first||"";return v[id]}
-function fFilled(x){const v=fState().v;if(x.alt&&v[x.alt])return true;if(x.k==="file")return !!(S.profile||{}).resume;const y=fVal(x.id);if(y==null||String(y).trim()==="")return false;return x.k!=="num"||(!isNaN(+y)&&+y>=x.min&&+y<=x.max)}
+function fFilled(x){const v=fState().v,p=S.profile||{};if(x.alt&&v[x.alt])return true;if(x.k==="file")return x.doc==="li"?!!(p.li&&!p.li.none):!!p.resume;const y=fVal(x.id);if(y==null||String(y).trim()==="")return false;return x.k!=="num"||(!isNaN(+y)&&+y>=x.min&&+y<=x.max)}
 function fPageOk(i){return FORM[i].f.every(x=>!x.req||fFilled(x))}
 function fStart(fresh){const st=fState();st.p=0;st.recal=null;st.done=0;if(fresh)st.v={};S.journey=null;save()}
 function vCheck(){const st=fState(),i=Math.max(0,Math.min(st.p||0,FORM.length-1)),P=FORM[i],v=st.v,pr=UI.parse||{},p=S.profile||{},last=st.recal||i===FORM.length-1,pc=st.recal?100:Math.round(100*i/FORM.length);
   const fld=x=>{const val=fVal(x.id),dis=x.alt&&v[x.alt]?" disabled":"",lab=`<label class="ff-l" for="ff-${x.id}">${esc(x.l)}${x.req?`<i aria-hidden="true">*</i>`:""}</label>`;let c;
     if(x.k==="sel"){const O=typeof x.o==="function"?x.o():x.o;c=`<select class="ff-i" id="ff-${x.id}" data-ff="${x.id}"${dis}><option value="">Choose</option>${O.map(([a,b])=>`<option value="${a}"${val===a?" selected":""}>${esc(b)}</option>`).join("")}</select>`}
-    else if(x.k==="file")c=`<label class="ff-i ff-file${p.resume?" ok":""}" id="ff-${x.id}"><input type="file" accept="application/pdf,.pdf" data-resume hidden${dis}><span>${pr.busy?"Reading…":p.resume?"✓ "+esc(p.resume.name):"Upload PDF"}</span></label>${pr.err?`<small class="ff-err">${esc(pr.err)}</small>`:""}`;
+    else if(x.k==="file"){const li=x.doc==="li",st=li?(UI.fileSt||{}).fli||{}:pr,has=li?p.li&&!p.li.none:p.resume,nm=has&&(li?p.li.file:p.resume.name);
+      c=`<label class="ff-i ff-file${has?" ok":""}" id="ff-${x.id}"><input type="file" accept="${li?"image/*":"application/pdf,.pdf"}" ${li?"data-lifile":"data-resume"} hidden${dis}><span>${st.busy?"Reading…":has?"✓ "+esc(nm||"Added"):li?"Upload screenshot":"Upload PDF"}</span></label>${st.err?`<small class="ff-err">${esc(st.err)}</small>`:""}`}
     else c=`<input class="ff-i" id="ff-${x.id}" data-ff="${x.id}" type="${x.k==="num"?"number":"text"}"${x.k==="num"?` inputmode="numeric" min="${x.min}" max="${x.max}"`:""} placeholder="${esc(x.ph||"")}" value="${esc(val==null?"":String(val))}" autocomplete="off"${dis}>`;
     return `<div class="ff">${lab}${c}${x.alt?`<label class="ff-ck"><input type="checkbox" data-ff="${x.alt}"${v[x.alt]?" checked":""}><span>${esc(x.altL)}</span></label>`:""}</div>`};
   return shell(`<div class="qprog qprog2"><span class="qp-bar"><i style="width:${Math.max(2,pc)}%"></i></span><b class="qp-pc">${pc}%</b></div>
     <main class="screen fm anim-in" data-p="${i}"><section class="fm-card"><h1 class="fm-h">${esc(P.t)}</h1>${P.f.map(fld).join("")}<p class="fm-req">* Required</p></section></main>
     <div class="qfoot qz-foot"><div class="in"><span class="qnav"><button class="circ" data-act="fback" aria-label="Back">←</button><button class="circ" data-act="qexit" aria-label="Close">×</button></span><button class="go" data-act="fnext" ${fPageOk(i)?"":"disabled"}>${st.recal?"Update my score":last?"See where I stand":"Next"}<i>→</i></button></div></div>`,{bare:true})}
+async function handleLiForm(file){if(!file)return;const st=UI.fileSt||(UI.fileSt={});
+  if(!/^image\//.test(file.type)){st.fli={err:"That’s not an image. Upload a screenshot (PNG or JPG)."};render();return}
+  st.fli={busy:true};render();
+  try{const r=parseLi(await ocrText(file)),p=S.profile||(S.profile={});p.li=Object.assign({file:file.name,at:new Date().toISOString().slice(0,10)},r);st.fli={};save()}catch(er){st.fli={err:er.message||"Couldn’t read that screenshot."}}
+  render()}
+document.addEventListener("change",e=>{if(e.target&&e.target.matches&&e.target.matches("[data-lifile]"))handleLiForm(e.target.files[0])});
 function fSet(t){const st=fState(),id=t.dataset.ff;st.v[id]=t.type==="checkbox"?t.checked:t.value;save();
   if(t.type==="checkbox")FORM[st.p].f.forEach(x=>{if(x.alt===id)document.querySelectorAll(`#ff-${x.id},#ff-${x.id} input`).forEach(el=>el.disabled=t.checked)});
   const b=document.querySelector('[data-act="fnext"]');if(b)b.disabled=!fPageOk(st.p)}
@@ -4415,8 +4449,9 @@ function fSet(t){const st=fState(),id=t.dataset.ff;st.v[id]=t.type==="checkbox"?
 function fAnswers(){const v=fState().v,n=id=>Math.max(0,Math.round(+v[id]||0)),b=(x,T)=>T.find(t=>x<=t[0])[1],p=S.profile||{},a={_form:1,c_self:Math.min(100,n("self"))};
   if(v.unsure)a.c_mode="unsure";else{a.c_mode="type";a.c_line=String(v.role||"").trim();a.c_cos3=String(v.cos||"").trim()}
   if(v.when)a.c_when=v.when;if(v.city)a.c_city=[v.city];
-  a.c_resfile=p.resume&&!v.nores?"ok":"none";if(a.c_resfile==="none")a.c_exp=n("jobs")>=1?"real":"none";
-  a.c_liup=v.li;a.c_ref=v.ref;a.c_month=v.how;
+  a.c_resfile=p.resume&&!v.nores?"ok":"none";
+  if(v.noli||!(p.li&&!p.li.none))a.c_lishot="none";else a.c_lishot="ok";
+  a.c_ref=v.ref;a.c_month=v.how;
   a.c_people=b(n("people"),[[0,"0"],[2,"1"],[5,"3"],[1e9,"6"]]);a.c_chat=b(n("chats"),[[0,"never"],[1,"once"],[4,"few"],[1e9,"lots"]]);
   const ap=n("apps");a.c_apps=b(ap,[[0,"0"],[10,"1"],[50,"11"],[100,"51"],[200,"101"],[1e9,"200"]]);a.c_recent=b(ap,[[0,"0"],[3,"1"],[20,"4"],[1e9,"20"]]);if(ap>0)a.c_reply=b(n("ints"),[[0,"0"],[2,"1"],[1e9,"3"]]);
   return a}
@@ -4441,11 +4476,11 @@ function handoffArch(fid){const c=S.answers.career||{},p=S.profile||(S.profile={
   let role="";try{const pr=specPick();if(pr&&pr.p.f===fid)role=pr.p.name}catch(e){}
   if(d)a.c_line=d.t+(role?`, especially ${role.toLowerCase()}`:"");
   const qs=QUIZ.arch.qs;let i=0;while(i<qs.length&&qs[i].when&&!qs[i].when(a))i++;S.draft.arch={i,a,stack:[],seen:{}};save();return d}
-function vLoading(k){const q=UI.said||[],p=S.profile||{},T=Math.max(4,q.length)*1500+900;
+function vLoading(k){const p=S.profile||{},T=LOAD_MS;
   return `${amb}<div class="app"><main class="screen center loadv2" style="--T:${T}ms">
-    <figure class="${k==="arch"?"memefig":"indfig n1"} ldfig"><img src="${isrc(k==="arch"?"cattype":"typing")}" alt=""></figure>
-    <h1 class="t1" style="font-size:clamp(32px,8vw,44px);margin:28px 0 8px">${p.first?`Hang tight, ${esc(p.first)}.`:"Hang tight."}</h1>
-    <div class="lbar" style="margin-top:34px"><i></i></div>
+    <h1 class="ld3-h">${p.first?`Hang tight, ${esc(p.first)}.`:"Hang tight."}</h1>
+    <p class="ld3-s">${k==="arch"?"Working out your score":"Finding your matches"}</p>
+    <div class="lbar ld3-bar"><i></i></div>
   </main></div>`}
 
 function archR0(){const a=S.answers.arch;if(!a)return null;const R=readiness(a);R.weak=DIMS.slice().sort((x,y)=>R.dims[x.k]-R.dims[y.k])[0];return R}
@@ -4469,18 +4504,17 @@ function scoreTarget(a){const J=jobOf(a);if(J&&(J.short||J.title))return {role:(
   const r=jRoleId(),p=r&&CDB.profiles.find(x=>x.id===r),fn=p&&CDB.functions[p.fn],fm=fn&&CDB.families.find(f=>f.id===fn.fam);
   if(p)return {role:p.name.replace(/\s*\(.*\)\s*$/,"").toLowerCase(),field:fm?fm.name.toLowerCase():""};
   const d=targetDir(a);return {role:"",field:d?fHead(d):""}}
-function vResArch(){const R=archR0();if(!R)return go("home"),"";const a=S.answers.arch,self=a.c_self!=null?+a.c_self:null,
-  H=["","Developing your foundation.<br>Start with the basics.","Building your fit.<br>Some gaps to close.","Strong candidate potential.<br>A few gaps stand out.","Almost ready.<br>A few final touches.","Ready to apply.<br>Everything we check is in place."][readyBand(R.score)];
-  const SM=self!=null?[gapMeme(self,R.score)]:scoreMeme(R.score),SK=gimg(SM[0]),SF=IFOC[SK];
-  return shell(`<main class="screen center truth2 anim-in dsk-score t2-split">
-    <figure class="memefig big t2-fig"><img src="${isrc(SM[0])}" alt="${esc(IMG[SK])}"${SF?` style="object-position:${SF}"`:""}></figure>
-    <p class="kick t2-k">Your hirability</p>
-    <h1 class="gap-top t2-h">${(()=>{const T=scoreTarget(a);return `<span class="t2-hl">${T.role||T.field?`For ${T.role?`<em>${esc(T.role)}</em>`:""}${T.role&&T.field?" in ":""}${T.field?`<em>${esc(T.field)}</em>`:""}, you’re ${R.score}% hirable.`:`You’re ${R.score}% hirable.`}</span>`})()}</h1>
-    ${self!=null?`<div class="gap"><div><span>You think</span><b>${self}<small>%</small></b></div><div class="gap-mid">→</div><div class="real"><span>Reality</span><b>${R.score}<small>%</small></b></div></div>`:`${ring(R.score,"hirable")}`}
-    <p class="t2-sub">${H.replace("<br>"," ")}</p>
-    <a class="btn t2btn" href="#why">See why →</a>
-  </main>
-  <p class="rd-note t2-note">${READY_NOTE}</p>`)}
+function vResArch(){const R=archR0();if(!R)return go("home"),"";const a=S.answers.arch,self=a.c_self!=null?+a.c_self:null,T=scoreTarget(a),
+  H=["","Developing your foundation. Start with the basics.","Building your fit. Some gaps to close.","Strong candidate potential. A few gaps stand out.","Almost ready. A few final touches.","Ready to apply. Everything we check is in place."][readyBand(R.score)],
+  tg=T.role||T.field?` for <b>${esc(T.role||T.field)}</b>`:"";
+  return shell(`<main class="screen center sc3 anim-in">
+    <h1 class="sc3-k">Your hirable score${tg}</h1>
+    <div class="sc3-n">${R.score}<small>%</small></div>
+    ${self!=null?`<div class="sc3-cmp"><div><span>You thought</span><b>${self}%</b></div><div class="on"><span>Reality</span><b>${R.score}%</b></div></div>`:""}
+    <p class="sc3-sub">${H}</p>
+    <a class="btn t2btn sc3-go" href="#why">See why <i aria-hidden="true">→</i></a>
+    <p class="rd-note sc3-note">${READY_NOTE}</p>
+  </main>`)}
 const VCOL={y:"#0D0E14",a:"#0D0E14",n:"#0D0E14",x:"#0D0E14"};
 function dotbar(v,n){n=n||34;const on=Math.round(n*v/100),c=["#0D0E14"];return `<div class="dbar">${Array.from({length:n},(_,i)=>`<i style="${i<on?`background:${c[Math.min(c.length-1,Math.floor(i/n*c.length))]}`:""}"${i===on-1?' class="me"':""}></i>`).join("")}</div>`}
 function donut(v,c){const r=15,C=2*Math.PI*r;return `<svg class="dn" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="${r}" fill="none" stroke="rgba(13,14,20,.08)" stroke-width="5"/><circle cx="20" cy="20" r="${r}" fill="none" stroke="${VCOL[c]}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${(C*v/100).toFixed(1)} ${C.toFixed(1)}"${v?"":" opacity=\"0\""} transform="rotate(-90 20 20)"/></svg>`}
