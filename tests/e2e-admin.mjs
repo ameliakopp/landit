@@ -73,9 +73,9 @@ for (const width of [1280, 390]) {
   await pg.route("**/supabase.min.js", r => r.fulfill({ contentType: "text/javascript", body: stub(true) }));
   ADMIN = true;
   await pg.goto(`http://localhost:${port}/?devmode=on#dev-careers`);
-  await pg.locator(".adm-link").waitFor({ timeout: 15000 });
+  await pg.locator('a[href="#dev-students"]').waitFor({ timeout: 15000 });
   check(true, `@${width}: dev page links to Students`);
-  await pg.locator(".adm-link").click();
+  await pg.locator('a[href="#dev-students"]').click();
   await pg.locator(".adm-row").first().waitFor({ timeout: 15000 });
   const t = await pg.evaluate(() => [...document.querySelectorAll(".adm-tiles>div")].map(d => d.innerText.replace(/\s+/g, " ")));
   check(t.length === 4 && /Students 4/.test(t[0]) && /Avg hirable score \d+%/.test(t[1]) && /Weakest area (Networking|Application Strategy|Career Clarity|Resume & LinkedIn)/.test(t[2]) && /Top industry Marketing/.test(t[3]), `@${width}: 4 boxes (${t.join(" | ")})`);
