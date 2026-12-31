@@ -2069,6 +2069,8 @@ main.qz-body.long .qq{font-size:34px!important;line-height:1.22!important;letter
 main.qz-body.nofig.long .qz-l>.qhead{grid-column:1/-1}
 @media(max-width:899px){main.qz-body.long .qq{font-size:26px!important;line-height:1.25!important}}
 }
+/* long questions on phones: smaller so the answers stay in view */
+@media(max-width:899px){main.qz-body.long .qq{font-size:24px!important;line-height:1.25!important;letter-spacing:-.02em!important}}
 .why{margin:-14px 0 30px;max-width:46ch}
 .why summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:15px;color:var(--ink)}
 .why summary::-webkit-details-marker{display:none}
@@ -3532,7 +3534,7 @@ const QUIZ={
       {id:"c_kgood",kind:"text",short:true,sug:true,ph:"e.g. Turning messy data into a clear story"}]},
     {id:"k_env",kind:"combo",q:"Where do you do your best work?",sub:"Pick the one that’s more you.",parts:[
       {id:"c_kenv",kind:"pairs",pairs:[["e1","corp","Big company","startup","Small startup"],["e2","mission","Mission-driven","biz","Business and growth"],["e3","collab","Collaborative team","heads","Heads-down, on my own"],["e4","remote","Remote or flexible","office","In the office"]]}]},
-    {id:"k_strong",kind:"combo",q:"What role do you play on a team?",sub:"Think about your last group project, club or job. Pick the one that’s more you.",parts:[
+    {id:"k_strong",kind:"combo",q:"What role do you play on a team?",sub:"Think of your last group project, club or job.",parts:[
       {id:"pairs3",kind:"pairs",pairs:[...ROLE_PAIRS,QPAIRS[2],QPAIRS[0]]}]},
     {id:"k_energy",kind:"combo",q:"What gives you energy?",sub:a=>{const n=nicheOf(a);return n?`Picked for ${n.name}, ${n.src==="resume"?"based on your resume":"based on what you’re going for"}.`:"Pick everything that sounds like you."},parts:[
       {id:"sat",kind:"many",l:"On a free Saturday, you’re most likely…",opts:satOpts},
@@ -4073,7 +4075,7 @@ function qPct(k){const d=S.draft[k],a=d.a,vis=qVisible(k,a),q=QUIZ[k].qs[d.i],id
   return Math.min(100,Math.round(100*(idx+f*.95)/N))}
 function qBar(k){const d=S.draft[k],vis=qVisible(k,d.a),idx=vis.indexOf(QUIZ[k].qs[d.i]),p=qPct(k),t=jT(d.a);
   if(t){const st=jStageOf(k,QUIZ[k].qs[d.i]),V=vis.filter(q=>q.kind!=="checkpoint"&&jStageOf(k,q)===st),i=V.indexOf(QUIZ[k].qs[d.i]);
-    return `<div class="qprog"><span class="qp-n"><b>Checkpoint ${jNum(st,t)} of 3</b>${i>=0?` · ${i+1} of ${V.length}`:""}</span><span class="qp-bar"><i style="width:${Math.max(2,p)}%"></i></span><b class="qp-pct">${p}%</b></div>`}
+    return `<div class="qprog"><span class="qp-n"><b>Checkpoint ${jNum(st,t)} of 3</b> · ${{hire:"How hirable",field:t==="A"?"Your fit":"Your field",role:"Your role"}[st]}</span><span class="qp-bar"><i style="width:${Math.max(2,p)}%"></i></span><b class="qp-pct">${p}%</b></div>`}
   return `<div class="qprog"><span class="qp-n">Question ${idx+1} of ${vis.length}</span><span class="qp-bar"><i style="width:${Math.max(2,p)}%"></i></span><b class="qp-pct">${p}%</b></div>`}
 /* ---------- quiz imagery: every image lives here, so any one can be swapped in seconds ----------
    career quiz = real industry photos (clean photo cards); readiness quiz = memes (tilted polaroids) */
@@ -4150,7 +4152,7 @@ function qFig(k,q,idx){const f=QIMG[q.id];if(!f)return"";
   return `<figure class="indfig n1"><img src="${isrc(f.i[0])}" alt="${esc(IMG[f.i[0]])}"></figure>`}
 /* section breaks: a small chapter label when the section changes */
 const CSEC={k_vs1:"Part 5 · Your best-fit role",k_track:"Part 1 · Your path",k_self:"Part 1 · You",k_energy:"Part 2 · What you love",rate1:"Part 3 · Try on some jobs",k_want:"Part 4 · What you want"};
-function qSection(k,q,vis,idx){const sec=k==="arch"?q.sec:CSEC[q.id]?CSEC[q.id].split(" · ")[1]:null,prev=idx>0?(k==="arch"?vis[idx-1].sec:null):null;
+function qSection(k,q,vis,idx){return "";const sec=k==="arch"?q.sec:CSEC[q.id]?CSEC[q.id].split(" · ")[1]:null,prev=idx>0?(k==="arch"?vis[idx-1].sec:null):null;
   if(k==="arch"){if(!sec||sec===prev)return"";const n=[...new Set(vis.map(x=>x.sec))].indexOf(sec)+1;return `<p class="qsec"><span>Part ${n}</span>${esc(sec)}</p>`}
   return CSEC[q.id]?`<p class="qsec"><span>${CSEC[q.id].split(" · ")[0]}</span>${CSEC[q.id].split(" · ")[1]}</p>`:""}
 /* results imagery */
@@ -4219,10 +4221,10 @@ function vQuiz(k){const Q=QUIZ[k];let d=S.draft[k];if(!d){startQuiz(k);d=S.draft
   const fig=qFig(k,q,idx),qt=String(V(q.q)||""),lng=qt.length>70?" long":"";
   return shell(`${qBar(k)}<main class="screen qz-body anim-in qz-${k}${fig?"":" nofig"}${lng}" data-q="${q.id}"><div class="qz-l">${qSection(k,q,vis,idx)}
       ${k==="arch"&&jobOf(a)&&!["q_track","q_target"].includes(q.id)?`<p class="jobchip">Your application: <b>${esc(jobRole(a))}</b> at <b>${esc(coName(a))}</b>${jobPay(jobOf(a))?` · ${esc(jobPay(jobOf(a)))}`:""}</p>`:""}
-      <div class="qhead"><h1 class="qq">${esc(qt)}</h1>${q.sub?`<p class="qsub">${esc(V(q.sub))}</p>`:""}</div>${fig}</div>
+      <div class="qhead"><h1 class="qq">${esc(qt)}</h1>${q.sub&&!/^(Pick one|Pick the one that’s more you|This or that|Go with your gut)\.?$/.test(V(q.sub))?`<p class="qsub">${esc(V(q.sub))}</p>`:""}</div>${fig}</div>
       <div class="qz-r"><p class="qz-pick">Choose your answer</p>${body}</div></main>
-    <div class="qfoot qz-foot"><div class="in">${cnt}<button class="go" data-act="qnext" ${!ok&&!q.optional?"disabled":""}>${!ok&&q.optional?"Skip":last?(k==="arch"&&a._recal?"Update my score":k==="arch"&&jT(a)==="A"?"Next checkpoint":"Show me the truth"):"Next"}<i>→</i></button></div></div>`,
-    {top:`<button class="circ" data-act="qback" aria-label="Back">←</button><span class="chipc">${left} min left</span><button class="circ" data-act="qexit" aria-label="Close">×</button>`}).replace(WORD,"")}
+    <div class="qfoot qz-foot"><div class="in">${cnt}<button class="go" data-act="qnext" ${!ok&&!q.optional?"disabled":""}>${!ok&&q.optional?"Skip":last&&k!=="career"?(k==="arch"&&a._recal?"Update my score":k==="arch"&&jT(a)==="A"?"Next checkpoint":"Show me the truth"):"Next"}<i>→</i></button></div></div>`,
+    {top:`<button class="circ" data-act="qback" aria-label="Back">←</button><span class="chipc"></span><button class="circ" data-act="qexit" aria-label="Close">×</button>`}).replace(WORD,"")}
 function selfLabel(v){return v>=85?"“I’m basically ready.”":v>=65?"“I’m pretty close.”":v>=40?"“I’m getting there.”":v>=20?"“I’m behind.”":"“I haven’t started.”"}
 
 /* coach transitions: a short loading screen between stages ("Now let's determine your hirability for…") */
@@ -4892,7 +4894,7 @@ const ACT={
     try{const r=el.querySelector("i").getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2)}catch(e){}try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}
     qNext(k);if(UI.loading||route()!=="q-"+k||!S.draft[k]||S.draft[k].i>=qs.length)return;
     const ns=qs[S.draft[k].i].sec,N=before.length;
-    if(cs&&ns&&cs!==ns&&cs!=="Gut check"&&cs!=="Last one")fxPill("✓ "+cs+" done");else if(N>6&&bi+1===Math.floor(N/2))fxPill("Halfway there");else if(N>6&&bi+1===N-2)fxPill("Almost done")},
+    },
   qback:()=>{const k=route().slice(2);qBack(k)},
   qexit:()=>go(S.profile&&S.profile.done?"me":"home"),
   stage:el=>{const i=+el.dataset.i,v=el.dataset.v==="1",d=S.stageDone||(S.stageDone={});d[i]=v;
@@ -5173,14 +5175,14 @@ function cpView(q,a){
     return {kick:"Your field match",pct:t.pct,h:`You’re built for<br><span class="nw"><b>${esc(fArea(t.d))}</b>.</span>`,long:fArea(t.d).length>15,terms,img:isrc(FIELD_IMG[t.d.id]||"lobby"),alt:IMG[gimg(FIELD_IMG[t.d.id]||"lobby")],
       yes:"Yep, keep going",altQ:"Which sounds more like you?",key:"k_field",alts:L.map(x=>({v:x.d.id,l:x.d.t,pct:x.pct}))}}
   const D=cp2Data(a);if(!D)return null;const{R,m,fp}=D,f=m.p.f,k0=FIELD_IMG[f]||"lobby",g=(S.profile||{}).g,k2=(GALT[k0]||[]).find(x=>IFILE[x]&&(!GTAG[x]||GTAG[x]===g))||k0;const rph=new Set(CDB.ph||[]).has(m.id),rimg=rph?"img/r/"+m.id+".jpg":isrc(k2),ralt=rph?m.p.name:IMG[gimg(k2)],rcred=rph?RCRED[m.id]:null;
-  const done=jT(a)==="A"?"Yep. Show my results":"Yep. Now, am I hirable?",inF=`<span class="cp-in">A specific role in ${esc(lcw(fTitle(f)))}</span>`;
+  const done=jT(a)==="A"?"Yep. Show my results":"Yep. Now, am I hirable?",inF=`<span class="cp-in">A specific role in ${esc(fArea({id:f}))}</span>`;
   // type A: confirm the role they came in with, or point to a nearby one that fits better
   if(jT(a)==="A"&&!a.k_field&&a._ts&&m.id===a._ts){const top=R.ranked[0],same=top===m;
     return {kick:"Your fit for this role",pct:rolePct(R,m,fp),h:inF+(same?`Confirmed: <b>${esc(m.p.name.toLowerCase())}</b> is your strongest match.`:`<b>${esc(cap1(m.p.name.toLowerCase()))}</b> fits. <b>${esc(top.p.name.toLowerCase())}</b> might fit you even better.`),long:true,terms:roleTerms(same?m.p:top.p),img:rimg,alt:ralt,cred:rcred,
       yes:same?done:`Stick with ${m.p.name.toLowerCase()}`,altQ:same?"Which sounds more like you?":"Want to switch?",key:"k_role",alts:R.ranked.filter(x=>x!==m).slice(0,3).map(x=>({v:x.id,l:x.p.name,pct:rolePct(R,x,fp)}))}}
   // a close call stays a close call: name the runner-up instead of pretending we're sure
   const cl=R.close&&m===R.primary&&!a.k_role?R.close:null,nm=x=>esc(titleCase(x.p.name.replace(/\s*\(.*\)\s*$/,"")));
-  return {kick:"Your role match",pct:rolePct(R,m,fp),h:`${inF}<b>${nm(m)}</b> is your best fit.${cl?`<span class="cp-or">Close second: ${nm(cl)}</span>`:""}`,long:true,terms:roleTerms(m.p),img:rimg,alt:ralt,cred:rcred,
+  return {kick:"Your role match",pct:rolePct(R,m,fp),h:`${inF}<b>${nm(m)}</b> is your best fit.`,long:true,terms:roleTerms(m.p),img:rimg,alt:ralt,cred:rcred,
     yes:done,altQ:cl?"Close call. Which sounds more like you?":"Which sounds more like you?",key:"k_role",alts:R.ranked.filter(x=>x!==m).slice(0,3).map(x=>({v:x.id,l:x.p.name,pct:rolePct(R,x,fp)}))}}
 /* ---------- the journey: every student does all 3 checkpoints. What they came in with sets the order and the content.
    A  a specific role:  hirable quiz (full) -> career diagnostic (is it really you?) -> specific diagnostic (around that role)
@@ -5252,7 +5254,7 @@ function vCheckpoint(k,q,a){const V=cpView(q,a);if(!V&&!CDB&&!CDB_ERR)return spe
     <section class="crs-hero cp-hero">
       <div class="crs-txt"><p class="kick crs-kick">${V.kick} <b>${V.pct}%</b></p>
         <h1 class="gap-top${V.long?" long":""}">${V.h}</h1>
-        ${V.terms.length?`<div class="cp-terms">${V.terms.map(t=>`<span>${esc(t)}</span>`).join("")}</div>`:""}
+        
         <p class="cp-ask">Sound like you?</p>
         ${open?`<div class="cp-alts"><p class="cp-q">${V.altQ}</p>${V.alts.map(x=>`<button class="cp-alt" data-act="cppick" data-k="${V.key}" data-v="${esc(x.v)}"><span>${esc(x.l)}</span><b>${x.pct}%</b></button>`).join("")}</div>`:""}</div>
       <figure class="crs-fig"><img src="${V.img}" alt="${esc(V.alt||"")}">${V.cred?`<figcaption class="cp-cred">Photo: <a href="${esc(V.cred[1])}" target="_blank" rel="noopener">${esc(V.cred[0])}</a>, <a href="${esc(V.cred[3])}" target="_blank" rel="noopener">${esc(V.cred[2])}</a></figcaption>`:""}</figure>
@@ -5283,7 +5285,7 @@ function vSpec(only){if(!CE())return shell(`<main class="screen center"><h1>Some
       <div class="qhead"><h1 class="qq">${esc(q.p)}</h1><p class="qsub">Pick the one you’d actually want. There’s no right answer.</p></div></div>
       <div class="qz-r"><p class="qz-pick">Choose your answer</p>${(()=>{const im=chImgs(q);return picTiles(q.ch.map(c=>({v:c.id,q:q.id,l:c.l,img:im[c.id],act:"spans"})))})()}
       <button class="txt sp-skip" data-act="spans" data-q="${esc(q.id)}" data-v="">Not sure, skip this one</button></div></main>`,
-    {top:`<button class="circ" data-act="spback" aria-label="Back">←</button><span class="chipc">${tot-n+1>1?"About "+Math.max(1,Math.round((tot-n+1)*.25))+" min":"Almost done"}</span><button class="circ" data-act="spexit" aria-label="Close">×</button>`})}
+    {top:`<button class="circ" data-act="spback" aria-label="Back">←</button><span class="chipc"></span><button class="circ" data-act="spexit" aria-label="Close">×</button>`})}
 const CONF_L={high:"Strong match",medium:"Likely match",low:"Early read"};
 const money=v=>v==null?"?":"$"+(v>=1000?Math.round(v/1000)+"k":v);
 const range=r=>r&&r.low!=null&&r.high!=null?`${money(r.low)}–${money(r.high)}`:r&&r.low!=null?`${money(r.low)}+`:null;

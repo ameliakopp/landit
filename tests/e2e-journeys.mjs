@@ -116,6 +116,7 @@ async function run(type, width) {
     if (process.env.DEBUG) console.log("  screen", q, await pg.evaluate(() => location.hash));
     const chip = await pg.evaluate(() => ((document.querySelector(".qp-n b") || document.querySelector(".chipc")) || {}).textContent || "");
     chips.push([q, chip.trim()]);
+    if (process.env.ALL && width === 390) { await pg.waitForTimeout(500); await pg.screenshot({ path: path.join(root, `tests/out/all-${type}-${String(step).padStart(2, "0")}-${q}.png`) }); }
     if (!heads[q]) heads[q] = (await pg.evaluate(() => ((document.querySelector(".qq,.cpx h1") || {}).textContent || "").trim()));
     if (await pg.locator(".cpx").count()) {
       if (width === 390 || process.env.SHOTS) await pg.screenshot({ path: path.join(root, `tests/out/journey-${type}-${q}${width === 390 ? "" : "-" + width}.png`) });

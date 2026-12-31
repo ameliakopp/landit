@@ -36,7 +36,7 @@ for (const field of samples) {
       await pg.evaluate(() => { location.hash = "spec"; });
       // The "which field" opener is gone: the first question is always a real specialization question.
       await step("no field screen", async () => {
-        await pg.locator(".spq .tile").first().waitFor({ timeout: 8000 });
+        await pg.locator(".spq .tile, .spq .ptile").first().waitFor({ timeout: 8000 });
         const qid = await pg.locator(".spq").getAttribute("data-q");
         if (qid === "screen.fields") throw new Error("field screen still shown");
       });
@@ -45,8 +45,8 @@ for (const field of samples) {
         await pg.waitForTimeout(150);
         const h = await pg.evaluate(() => location.hash);
         if (h.startsWith("#spec-r")) break;
-        await step(`question ${n + 1}`, () => pg.locator(".spq .tile").first().waitFor({ timeout: 8000 }));
-        if (n % 3 === 2) await pg.locator(".sp-skip").click(); else await pg.locator(".spq .tile").nth(n % 2).click();
+        await step(`question ${n + 1}`, () => pg.locator(".spq .tile, .spq .ptile").first().waitFor({ timeout: 8000 }));
+        if (n % 3 === 2) await pg.locator(".sp-skip").click(); else await pg.locator(".spq .tile, .spq .ptile").nth(n % 2).click();
         n++;
       }
       await step("results page", () => pg.locator(".spr .sp-h").waitFor({ timeout: 8000 }));
