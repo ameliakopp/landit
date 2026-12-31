@@ -2834,6 +2834,8 @@ main.home2{flex:1 0 auto;display:flex!important;flex-direction:column!important;
 .home2 .h2-b{gap:0!important;width:100%}
 .home2 .h2-b .h2-cm,.home2 .h2-b .h2-alt{margin-top:22px!important;font-size:14px}
 @media (max-width:600px){main.home2{padding-bottom:calc(64px + env(safe-area-inset-bottom))!important}}
+.stand .sm-box{max-width:none!important;width:100%}
+.stand .sm-box{border:0!important;padding:0!important}
 </style>
 </head>
 <body>
@@ -4897,18 +4899,17 @@ function peersGet(){if(UI.peers)return UI.peers;
   UI.peers={list:[],loading:true};const done=L=>{UI.peers={list:L};planSwap()};
   sb.rpc("score_spread").then(({data,error})=>done(!error&&Array.isArray(data)?data.map(Number).filter(v=>v>=0&&v<=100):[]),()=>done([]));return UI.peers}
 function standMap(all,H){const P=peersGet(),L=P.list.length>300?P.list.filter((_,i)=>i%Math.ceil(P.list.length/300)===0):P.list,n=P.list.length,enough=n>=5,
-    W=340,x0=14,x1=326,X=v=>x0+(x1-x0)*v/100,cy=104,r=4,gap=2*r+1.5,top=34,bot=174,placed=[],dots=[];
+    W=innerWidth>=800?Math.round(Math.min(1100,innerWidth-160)*0.62):340,x0=14,x1=W-14,X=v=>x0+(x1-x0)*v/100,cy=104,r=4,gap=2*r+1.5,top=34,bot=174,placed=[],dots=[];
   L.slice().sort((a,b)=>a-b).forEach(v=>{const x=X(v);let y=cy;for(let k=0;k<40;k++){const o=(k%2?1:-1)*Math.ceil(k/2)*gap,yy=cy+o;if(yy<top+r||yy>bot-r)continue;if(!placed.some(p=>Math.abs(p[0]-x)<gap&&Math.abs(p[1]-yy)<gap)){y=yy;break}}placed.push([x,y]);dots.push(`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="#C9CCD6"/>`)});
   const ahead=enough?Math.round(100*P.list.filter(v=>v<all).length/n):null,yx=X(all),to=H&&H.g>0?H.to:null,tx=to!=null?X(to):null;
   const zone=(a,b,t,f)=>`<rect x="${X(a)}" y="${top}" width="${X(b)-X(a)}" height="${bot-top}" fill="${f}"/><text x="${(X(a)+X(b))/2}" y="22" class="sm-z">${t}</text>`;
   const svg=`<svg class="sm-svg" viewBox="0 0 ${W} 214" role="img" aria-label="Your hirable score is ${all}%${ahead!=null?`, ahead of ${ahead}% of students`:""}">
     <rect x="${x0}" y="${top}" width="${x1-x0}" height="${bot-top}" fill="#F6F7F9"/>${zone(75,100,all<68?"Ready":"","#E9EDFD")}
     ${dots.join("")}
-    ${tx!=null?`<line x1="${yx}" y1="${cy}" x2="${tx-11}" y2="${cy}" stroke="#2E4AF0" stroke-width="2" stroke-dasharray="3 4"/><circle cx="${tx}" cy="${cy}" r="13" fill="#fff"/><circle cx="${tx}" cy="${cy}" r="9" fill="#fff" stroke="#2E4AF0" stroke-width="2.5" stroke-dasharray="4 3"/><text x="${Math.min(x1-2,Math.max(x0+40,tx))}" y="${bot+14}" class="sm-f sm-g">If fixed · ${to}%</text>`:""}
-    <line x1="${yx}" y1="${top}" x2="${yx}" y2="${bot}" stroke="#2E4AF0" stroke-width="2" stroke-dasharray="2 4"/>
+    ${false?`<line x1="${yx}" y1="${cy}" x2="${tx-11}" y2="${cy}" stroke="#2E4AF0" stroke-width="2" stroke-dasharray="3 4"/><circle cx="${tx}" cy="${cy}" r="13" fill="#fff"/><circle cx="${tx}" cy="${cy}" r="9" fill="#fff" stroke="#2E4AF0" stroke-width="2.5" stroke-dasharray="4 3"/><text x="${Math.min(x1-2,Math.max(x0+40,tx))}" y="${bot+14}" class="sm-f sm-g">If fixed · ${to}%</text>`:""}
     <circle cx="${yx}" cy="${cy}" r="16" fill="#fff" stroke="#2E4AF0" stroke-opacity=".3" stroke-width="2"/><circle cx="${yx}" cy="${cy}" r="9" fill="#2E4AF0" stroke="#fff" stroke-width="2.5"/>
     <text x="${Math.min(x1-24,Math.max(x0+24,yx))}" y="22" class="sm-f">You · ${all}%</text>
-    ${[0,25,50,75,100].map(v=>`<text x="${X(v)}" y="${bot+(tx==null?34:34)}" class="sm-t">${v}</text>`).join("")}
+    ${[0,100].map(v=>`<text x="${X(v)+(v?-8:8)}" y="${bot+24}" class="sm-t">${v}%</text>`).join("")}
   </svg>`;
   return `<section class="stand" id="stand"><h2 class="sech">Where you stand</h2>
     <p class="hbk-s">${ahead!=null?`You’re ahead of <b>${ahead}%</b> of students${P.sample?"":" who took Hirable"}.`:`You’re at <b>${all}%</b>. The blue dot is you.`}</p>
@@ -5344,6 +5345,7 @@ function render0(){const r=route();let html;
 
 function fitHP(){const w=document.querySelector(".pf-scr");if(w)w.style.setProperty("--k",w.getBoundingClientRect().width/390)}
 addEventListener("resize",()=>fitHP());
+let SM_W=innerWidth>=800;addEventListener("resize",()=>{const w=innerWidth>=800;if(w!==SM_W||w){SM_W=w;clearTimeout(UI.smT);UI.smT=setTimeout(()=>{if(document.querySelector(".sm-svg")&&/^#(me|why)$/.test(location.hash))planSwap()},250)}});
 function fitHook(){fitHP();const h=document.querySelector(".home .hook .fit");if(!h)return;const H=h.parentElement;H.style.fontSize="";
   const go=()=>{const one=innerWidth>=700,target=Math.min(innerWidth*(one?.6:.78),one?820:9999),cur=parseFloat(getComputedStyle(H).fontSize),w=one?h.getBoundingClientRect().width:Math.max(...[...h.querySelectorAll(".ln")].map(x=>x.getBoundingClientRect().width));if(w>0)H.style.fontSize=Math.min(one?160:90,cur*target/w)+"px"};
   go();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(go)}
