@@ -2554,6 +2554,26 @@ main.trx .trx-next{display:grid;grid-template-columns:1fr;gap:14px}main.trx .trx
 .qz-body .tiles .tile span,.qz-body .plabel{font-weight:400!important}
 .cp-n{font-size:14px;color:#6B7080;margin:0 0 10px;text-align:center}
 .qprog2{display:flex;align-items:center;gap:12px}.qprog2 .qp-bar{flex:1}.qprog2 .qp-pc{font-size:14px;font-weight:600;color:#6B7080;min-width:38px;text-align:right}
+.qdots{display:flex;gap:6px;justify-content:center;margin-top:22px}.qdots i{width:7px;height:7px;border-radius:50%;background:#E3E4E9}.qdots i.d{background:#9AA6F7}.qdots i.c{background:var(--blue);width:20px;border-radius:4px}
+.one-rate .rate-row{display:flex;flex-direction:column;gap:14px;border:0!important;padding:0!important;background:none!important;box-shadow:none!important}
+.one-rate .rate-row b{font-size:20px;font-weight:500;line-height:1.35;color:var(--ink)}
+.one-rate .rate-b{display:flex!important;flex-direction:column!important;gap:12px!important}
+.one-rate .rate-b button{width:100%;text-align:left;padding:18px 20px!important;border:2px solid #ECEDF1!important;border-radius:14px!important;background:#fff!important;color:var(--ink)!important;font-size:17px!important;font-weight:400!important;box-shadow:none!important}
+.one-rate .rate-b button[aria-pressed=true]{border-color:var(--blue)!important;background:#EEF1FE!important}
+.qz-body .pairs .pair{display:flex!important;flex-direction:column!important;gap:12px!important;align-items:stretch!important}
+.qz-body .pairs .pair>span{display:none!important}
+.qz-body .pairs .tile{width:100%!important;max-width:none!important;text-align:left!important;justify-content:flex-start!important;padding:18px 20px!important;border:2px solid #ECEDF1!important;border-radius:14px!important;background:#fff!important;color:var(--ink)!important;font-size:17px!important;font-weight:400!important;box-shadow:none!important;min-height:0!important}
+.qz-body .pairs .tile[aria-pressed=true]{border-color:var(--blue)!important;background:#EEF1FE!important}
+/* spacing: question up top, answers lower, nothing extra */
+.home2{gap:64px!important}.h2-alt{margin-top:-40px!important}
+.qz-body .qsub{display:none!important}
+.qz-body{padding-top:28px!important}
+.qz-body .qhead{margin-bottom:56px!important}
+@media(max-width:899px){.qz-body .qz-r{margin-top:0!important}}
+.qz-body .tiles.n5 .tile,.qz-body .tiles.many8 .tile{padding:13px 16px!important;font-size:16px!important;line-height:1.3!important}
+.qz-body .tiles.n5{gap:9px!important}
+.qz-body.long .qhead{margin-bottom:28px!important}
+.qz-body.long .qq{font-size:23px!important}
 </style>
 </head>
 <body>
@@ -4045,7 +4065,7 @@ function skillBox(q,v,pid){const id="qz-text"+(pid?"-"+pid:""),P=pid?` data-pid=
   return micWrap(`<input class="in" id="${id}" data-qtext${P} value="${esc(v||"")}" placeholder="${esc(q.ph||"")}" autocomplete="off">`,id)+
   (has?(UI.sksug?(sg.length?`<p class="sk-h">From your experience</p><div class="sk-sug">${sg.map(x=>`<button class="sk-chip" data-act="skpick"${P} data-v="${esc(x)}" aria-pressed="${v===x}">${esc(x)}</button>`).join("")}</div>`:`<p class="sk-h">We couldn’t find much on your resume yet. Type it in your own words.</p>`)
     :`<button class="sk-btn" data-act="sksug"><span aria-hidden="true">✦</span> Get suggestions based on your past experience</button>`)
-   :`<p class="sk-h">Add your resume in <a href="#setup">your profile</a> to get suggestions.</p>`)}
+   :"")}
 /* photo credits for CC BY / CC BY-SA photos: role photos (RCRED) and quiz photos (careers-core.json ccred, from img/credits/*.csv) */
 function ccUrl(l){const m=/CC BY(-SA)? (\d\.\d)/i.exec(l||"");return m?`https://creativecommons.org/licenses/by${m[1]?"-sa":""}/${m[2]}/`:/CC0/i.test(l||"")?"https://creativecommons.org/publicdomain/zero/1.0/":""}
 function imgCred(src){const k=String(src||"").replace(/^img\//,"").replace(/\.jpg$/,"");const c=CDB&&CDB.ccred&&CDB.ccred[k];if(c)return {by:c[0],src:c[1],lic:c[2],url:ccUrl(c[2])};
@@ -4058,7 +4078,7 @@ function ctl(q,v,a,pid){if(q.kind==="job")return jobCtl(a);const opts=typeof q.o
   if(q.kind==="one"&&opts.some(x=>x.img)){const pic=opts.filter(x=>!x.skip),sk=opts.filter(x=>x.skip);
     return picTiles(pic.map(x=>({v:x.v,l:x.l,img:x.img,on:v===x.v,act:"one",P})))+(sk.length?`<div class="tiles mini pic-skip">${sk.map(x=>`<button class="tile" data-act="one" data-v="${esc(x.v)}"${P} aria-pressed="${v===x.v}"><span>${esc(x.l)}</span></button>`).join("")}</div>`:"")}
   if(q.kind==="one"||q.kind==="many"){const sel=x=>q.kind==="one"?v===x:(v||[]).includes(x),one=!mini&&(q.cols===1||opts.some(x=>x.l.length>30)),box=one&&!q.desc&&opts.length>=4&&opts.some(x=>x.l.length>40);
-    return `<div class="tiles${box?" boxes":one?" one-col":""}${mini?" mini":""}${opts.length>6&&!opts.some(x=>x.l.length>22)?" many8":""}${q.desc?" tdesc":""}">${opts.map((x,i)=>`<button class="tile" data-act="${q.kind}" data-v="${esc(x.v)}"${P} aria-pressed="${sel(x.v)}">${mini?"":`<span class="k">${String(i+1).padStart(2,"0")}</span>`}<span>${esc(x.l)}${x.d?`<small class="t-d">${esc(x.d)}</small>`:""}</span></button>`).join("")}</div>`}
+    return `<div class="tiles${box?" boxes":one?" one-col":""}${mini?" mini":""}${opts.length>4&&!opts.some(x=>x.l.length>22)?" many8":opts.length>=5?" n5":""}${q.desc?" tdesc":""}">${opts.map((x,i)=>`<button class="tile" data-act="${q.kind}" data-v="${esc(x.v)}"${P} aria-pressed="${sel(x.v)}">${mini?"":`<span class="k">${String(i+1).padStart(2,"0")}</span>`}<span>${esc(x.l)}${x.d?`<small class="t-d">${esc(x.d)}</small>`:""}</span></button>`).join("")}</div>`}
   if(q.kind==="slider"){const val=v==null?50:+v;return `<div class="slide"><div class="slide-n"><b id="sl-n">${v==null?"?":val}</b><small>%</small></div><p class="slide-l" id="sl-l">${esc(v==null?"Drag to answer":selfLabel(val))}</p><input type="range" min="0" max="100" step="1" value="${val}" data-slider${P} aria-label="How ready you think you are"><div class="slide-ends"><span>Not at all</span><span>Fully ready</span></div></div>`}
   if(q.kind==="url"){const vv=v==="none"?"":v,co=q.none?"":postingCompany(vv),sr=q.none?"":slugRole(vv);return `<input class="in qlink" type="url" inputmode="url" autocomplete="off" id="qz-text${pid?"-"+pid:""}" data-qtext${P} value="${esc(vv||"")}" placeholder="${esc(q.ph||"Paste a link")}">${co||sr?`<p class="tiny" style="margin:8px 2px 0">Got it: <b style="color:var(--ink);font-weight:500">${esc([sr,co].filter(Boolean).join(" at "))}</b></p>`:""}${q.none?`<div class="tiles mini" style="margin-top:10px"><button class="tile" data-act="one" data-pid="${pid}" data-v="none" aria-pressed="${v==="none"}"><span>${esc(q.none)}</span></button></div>`:""}`}
   if(q.kind==="file"&&q.doc==="li"){const L=(S.profile||{}).li,has=L&&!L.none&&v!=="none",st=(UI.fileSt||{})[pid]||{},cn=L&&L.conns!=null?`${L.conns>=500?"500+":L.conns} connections`:"";
@@ -4221,6 +4241,14 @@ const TRACK_IMG={med:"scrubs",law:"suits",fellow:"un",grad:"designteam"};
 function resultFig(main,extra,why){return `<section class="resfig"><figure class="rf-main"><img src="${isrc(main)}" alt="${esc(IMG[main])}"></figure>
   <div class="rf-txt"><p class="kick">Why this picture</p><p class="rf-why">${esc(IMG_WHY[main]||"")}</p>${why?`<p class="rf-you">${why}</p>`:""}</div></section>`}
 function scoreMeme(v){return v>=90?["partyhat","Almost there. One last push."]:v<25?["slump","Your job search right now. We’re about to fix that."]:v<50?["panic","Close, but not there yet. Here’s why."]:v<65?["clap","So close. Just a few things to fix."]:["stanley","Future you. Let’s make it real."]}
+/* one thing at a time: each sub-question, "this or that" row and task to rate is its own step, so a phone never scrolls */
+function qItems(q,a){if(q.kind==="rate")return taskList(q,a).map(t=>({t}));if(q.kind!=="combo")return [{x:q,top:true}];
+  const out=[];for(const x of shownParts(q,a)){if(x.kind==="pairs")(x.pairs||[]).forEach(pr=>out.push({x,pr}));else out.push({x})}return out}
+function itemDone(it,q,a){if(it.t)return !!(a[q.id]||{})[it.t];if(it.pr)return !!(a[it.x.id]||{})[it.pr[0]];if(it.top)return qOk(q,a);return !!it.x.optional||hasAns(it.x,a[it.x.id])}
+function qStep(q,a){const I=qItems(q,a);let st=UI.qstep;if(!st||st.q!==q.id){let i=I.findIndex(it=>!itemDone(it,q,a));if(i<0)i=I.length-1;st=UI.qstep={q:q.id,i}}if(st.i>I.length-1)st.i=I.length-1;if(st.i<0)st.i=0;return {I,i:st.i,it:I[st.i],last:st.i>=I.length-1}}
+function autoStep(){const r=route();if(!r.startsWith("q-"))return;const k=r.slice(2),d=S.draft[k];if(!d)return;const q=QUIZ[k].qs[d.i];if(!q||q.kind==="checkpoint")return;const S0=qStep(q,d.a),it=S0.it;if(!it||S0.last)return;
+  const kind=it.t?"rate":it.pr?"pair":it.x.kind;if(!["rate","pair","one"].includes(kind)||!itemDone(it,q,d.a))return;const tok=UI.qstep.tok=(UI.qstep.tok||0)+1;
+  setTimeout(()=>{if(UI.qstep&&UI.qstep.tok===tok&&UI.qstep.q===q.id){UI.qstep.i++;render()}},260)}
 function pickLbl(q,sp){const x=q.kind==="combo"?(sp.length===1&&!sp[0].l?sp[0]:null):q;if(!x)return "";const t={one:"Choose one",many:x.max?`Pick ${x.max}`:"Pick all that apply",pairs:"Pick one in each row",rate:"Tap one for each"}[x.kind];return t?`<p class="qz-pick">${t}</p>`:""}
 function vQuiz(k){const Q=QUIZ[k];let d=S.draft[k];if(!d){startQuiz(k);d=S.draft[k]}if(d.i>=Q.qs.length)d.i=0;
   if(k==="career"&&/^k_(sp\d|cp2)$/.test(Q.qs[d.i].id)&&(!CDB||!cqHas(cqState())))return specWait("Finding your matches");resumePrefill(k,d.a);if(Q.qs[d.i].id==="q_li"&&d.a.c_lilink==null&&(S.profile||{}).linkedinUrl)d.a.c_lilink=S.profile.linkedinUrl;
@@ -4229,14 +4257,18 @@ function vQuiz(k){const Q=QUIZ[k];let d=S.draft[k];if(!d){startQuiz(k);d=S.draft
   const hint=q.kind==="combo"?(partsOf(q,a).length>1?`${partsOf(q,a).length} quick ones`:"Be honest"):q.kind==="many"?(q.max?`Pick up to ${q.max}`:"Pick all that apply"):q.kind==="one"?"Pick one":q.kind==="rate"?"Gut reaction":q.kind==="pairs"?"This or that":q.optional?"Optional":"In your own words";
   const left=Math.max(1,Math.round((N-idx)*(k==="arch"?.4:.22)));
   const sp=q.kind==="combo"?shownParts(q,a):[],prevN=(UI.partsShown||(UI.partsShown={}))[q.id]||1;if(q.kind==="combo")UI.partsShown[q.id]=sp.length;
-  const body=q.kind==="combo"?sp.map((x,pi)=>`<div class="part${pi>=prevN?" pop":""}">${x.l?`<p class="plabel">${esc(V(x.l))}${x.kind==="many"&&x.max?` <span>${(a[x.id]||[]).length}/${x.max}</span>`:""}</p>`:""}${a._pf&&a._pf[x.id]?`<p class="pf-note">✦ Filled in from your resume. Change anything that’s off.</p>`:""}${ctl(x,a[x.id],a,x.id)}</div>`).join(""):ctl(q,a[q.id],a,null);
+  const ST=qStep(q,a),it=ST.it,partH=x=>`<div class="part pop">${x.l?`<p class="plabel">${esc(V(x.l))}${x.kind==="many"&&x.max?` <span>${(a[x.id]||[]).length}/${x.max}</span>`:""}</p>`:""}${a._pf&&a._pf[x.id]?`<p class="pf-note">✦ Filled in from your resume. Change anything that’s off.</p>`:""}${ctl(x,a[x.id],a,x.id)}</div>`;
+  const cur=a[q.id]||{},body=it.t?`<div class="rate one-rate"><div class="rate-row"><b>${esc(QT[it.t][1])}</b><div class="rate-b">${[["love","Love it"],["maybe","Maybe"],["no","No"]].map(([x,l])=>`<button data-act="rate" data-t="${it.t}" data-v="${x}" aria-pressed="${cur[it.t]===x}">${l}</button>`).join("")}</div></div></div>`
+    :it.pr?partH(Object.assign({},it.x,{pairs:[it.pr]})):it.top?ctl(q,a[q.id],a,null):partH(it.x);
+  const dots=ST.I.length>1?`<div class="qdots">${ST.I.map((_,j)=>`<i class="${j<ST.i?"d":j===ST.i?"c":""}"></i>`).join("")}</div>`:"";
+  const stepOk=it.top?ok:itemDone(it,q,a);
   const cnt=q.kind==="many"&&q.max?`<span class="cnt">${(a[q.id]||[]).length} of ${q.max}</span>`:"";
-  const fig="",qt=String(V(q.q)||""),lng=qt.length>70?" long":"";
+  const fig="",qt=String(V(q.q)||""),lng=qt.length>45?" long":"";
   return shell(`${qBar(k)}<main class="screen qz-body anim-in qz-${k}${fig?"":" nofig"}${lng}" data-q="${q.id}"><div class="qz-l">${qSection(k,q,vis,idx)}
       ${k==="arch"&&jobOf(a)&&!["q_track","q_target"].includes(q.id)?`<p class="jobchip">Your application: <b>${esc(jobRole(a))}</b> at <b>${esc(coName(a))}</b>${jobPay(jobOf(a))?` · ${esc(jobPay(jobOf(a)))}`:""}</p>`:""}
       <div class="qhead"><h1 class="qq">${esc(qt)}</h1>${q.sub&&!/^(Pick one|Pick the one that’s more you|This or that|Go with your gut)\.?$/.test(V(q.sub))?`<p class="qsub">${esc(V(q.sub))}</p>`:""}</div>${fig}</div>
-      <div class="qz-r">${pickLbl(q,sp)}${body}</div></main>
-    <div class="qfoot qz-foot"><div class="in"><span class="qnav"><button class="circ" data-act="qback" aria-label="Back">←</button><button class="circ" data-act="qexit" aria-label="Close">×</button></span>${cnt}<button class="go" data-act="qnext" ${!ok&&!q.optional?"disabled":""}>${!ok&&q.optional?"Skip":last&&k!=="career"?(k==="arch"&&a._recal?"Update my score":k==="arch"&&jT(a)==="A"?"Next checkpoint":"Show me the truth"):"Next"}<i>→</i></button></div></div>`,
+      <div class="qz-r">${it.t?`<p class="qz-pick">Would you enjoy it?</p>`:it.pr?`<p class="qz-pick">Pick one</p>`:it.top?pickLbl(q,sp):!it.x.l?pickLbl(q,[it.x]):""}${body}${dots}</div></main>
+    <div class="qfoot qz-foot"><div class="in"><span class="qnav"><button class="circ" data-act="qback" aria-label="Back">←</button><button class="circ" data-act="qexit" aria-label="Close">×</button></span>${cnt}${!ST.last?`<button class="go" data-act="qstep" ${stepOk?"":"disabled"}>Next<i>→</i></button>`:`<button class="go" data-act="qnext" ${!ok&&!q.optional?"disabled":""}>${!ok&&q.optional?"Skip":last&&k!=="career"?(k==="arch"&&a._recal?"Update my score":k==="arch"&&jT(a)==="A"?"Next checkpoint":"Show me the truth"):"Next"}<i>→</i></button>`}</div></div>`,
     {bare:true})}
 function selfLabel(v){return v>=85?"“I’m basically ready.”":v>=65?"“I’m pretty close.”":v>=40?"“I’m getting there.”":v>=20?"“I’m behind.”":"“I haven’t started.”"}
 
@@ -4874,7 +4906,7 @@ addEventListener("resize",()=>fitHook());
 /* ---------- events ---------- */
 const ACT={
   sksug:()=>{UI.sksug=true;render()},
-  skpick:el=>{const k=route().slice(2),d=S.draft[k],q=QUIZ[k].qs[d.i],pid=el.dataset.pid||q.id;d.a[pid]=el.dataset.v;save();render()},
+  skpick:el=>{const k=route().slice(2),d=S.draft[k],q=QUIZ[k].qs[d.i],pid=el.dataset.pid||q.id;d.a[pid]=el.dataset.v;save();render();autoStep()},
   begin:el=>{const k=el.dataset.k;startQuiz(k)},
   jt:el=>{const t=el.dataset.t;if(t==="B"){UI.stq="area";render();window.scrollTo(0,0);return}UI.stq=null;jStart(t)},
   jarea:el=>{UI.stq=null;jStart("B",el.dataset.f)},
@@ -4899,17 +4931,18 @@ const ACT={
   setupdone:()=>{const p=S.profile||(S.profile={});if(!p.resume)p.noResume=true;if(p.name)p.first=p.name.split(" ")[0];p.done=true;
     if(p.grad&&!(S.draft.arch&&S.draft.arch.stack.length)){const y=+p.grad-YEAR;S.draft.arch={i:0,a:{c_stage:y<=0?"grad":y===1?"senior":y===2?"junior":"early"},stack:[]}}
     const n=S.pending||"q-arch";S.pending=null;save();startQuiz(n.slice(2))},
-  one:el=>{const k=route().slice(2),d=S.draft[k],q=QUIZ[k].qs[d.i],pid=el.dataset.pid||q.id;if(pid==="c_g")(S.profile||(S.profile={})).g=el.dataset.v;if(pid==="c_track"||pid==="c_sub"||pid==="d_sub")["rate1_t","rate2_t","rate3_t","rate1","rate2","rate3"].forEach(x=>delete d.a[x]),part=q.kind==="combo"?q.parts.find(x=>x.id===pid):q;d.a[pid]=el.dataset.v;save();render()},
+  one:el=>{const k=route().slice(2),d=S.draft[k],q=QUIZ[k].qs[d.i],pid=el.dataset.pid||q.id;if(pid==="c_g")(S.profile||(S.profile={})).g=el.dataset.v;if(pid==="c_track"||pid==="c_sub"||pid==="d_sub")["rate1_t","rate2_t","rate3_t","rate1","rate2","rate3"].forEach(x=>delete d.a[x]),part=q.kind==="combo"?q.parts.find(x=>x.id===pid):q;d.a[pid]=el.dataset.v;save();render();autoStep()},
   many:el=>{const k=route().slice(2),d=S.draft[k],q=QUIZ[k].qs[d.i],pid=el.dataset.pid||q.id,part=q.kind==="combo"?q.parts.find(x=>x.id===pid):q;const a=Array.isArray(d.a[pid])?d.a[pid]:(d.a[pid]=[]),v=el.dataset.v,j=a.indexOf(v);if(j>=0)a.splice(j,1);else{a.push(v);if(part.max&&a.length>part.max)a.shift()}if(pid==="c_kenv"){const u=a.indexOf("unsure");if(v==="unsure"&&j<0)a.splice(0,a.length,"unsure");else if(u>=0&&a.length>1)a.splice(u,1)}save();render()},
-  pair:el=>{const k=route().slice(2),d=S.draft[k],q=QUIZ[k].qs[d.i],pid=el.dataset.pid||q.id,part=q.kind==="combo"?q.parts.find(x=>x.id===pid):q;const c=d.a[pid]||(d.a[pid]={});c[el.dataset.p]=el.dataset.v;if(pid==="pairs3")applyRole(d.a);save();render()},
-  rate:el=>{const k=route().slice(2),d=S.draft[k],q=QUIZ[k].qs[d.i],cur=d.a[q.id]||(d.a[q.id]={});cur[el.dataset.t]=el.dataset.v;save();render()},
+  pair:el=>{const k=route().slice(2),d=S.draft[k],q=QUIZ[k].qs[d.i],pid=el.dataset.pid||q.id,part=q.kind==="combo"?q.parts.find(x=>x.id===pid):q;const c=d.a[pid]||(d.a[pid]={});c[el.dataset.p]=el.dataset.v;if(pid==="pairs3")applyRole(d.a);save();render();autoStep()},
+  rate:el=>{const k=route().slice(2),d=S.draft[k],q=QUIZ[k].qs[d.i],cur=d.a[q.id]||(d.a[q.id]={});cur[el.dataset.t]=el.dataset.v;save();render();autoStep()},
   qnext:el=>{const k0=route().slice(2),bad=depthFail(k0);if(bad){const box=document.getElementById("qz-text-"+bad);if(box){box.classList.remove("shake");void box.offsetWidth;box.classList.add("shake");let pop=box.parentElement.querySelector(".dpop");if(!pop){pop=document.createElement("div");pop.className="dpop";box.insertAdjacentElement("afterend",pop)}(UI.nudged||(UI.nudged={}))[k0+":"+bad]=1;const qs_=DEPTH_MSG[bad].replace(/^Give more detail:\s*/,"").split("?").map(x=>x.trim()).filter(Boolean);pop.innerHTML=`<b>Add a little more. Answer one:</b><ul>${qs_.map(q=>`<li>${esc(q)}?</li>`).join("")}</ul><span>Or just write “I don’t know”, or tap Next again to skip.</span>`;box.scrollIntoView({behavior:"smooth",block:"center"});try{navigator.vibrate&&navigator.vibrate([20,40,20])}catch(e){}}return}
     const k=route().slice(2),d=S.draft[k],qs=QUIZ[k].qs,before=qVisible(k,d.a),bi=before.indexOf(qs[d.i]),cs=qs[d.i].sec;
     try{const r=el.querySelector("i").getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2)}catch(e){}try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}
     qNext(k);if(UI.loading||route()!=="q-"+k||!S.draft[k]||S.draft[k].i>=qs.length)return;
     const ns=qs[S.draft[k].i].sec,N=before.length;
     },
-  qback:()=>{const k=route().slice(2);qBack(k)},
+  qback:()=>{const k=route().slice(2);if(UI.qstep&&UI.qstep.i>0){const d=S.draft[k],q=d&&QUIZ[k].qs[d.i];if(q&&UI.qstep.q===q.id){UI.qstep.i--;UI.qstep.tok=0;render();return}}UI.qstep=null;qBack(k)},
+  qstep:()=>{if(UI.qstep){UI.qstep.i++;UI.qstep.tok=0}render();window.scrollTo(0,0)},
   qexit:()=>go(S.profile&&S.profile.done?"me":"home"),
   stage:el=>{const i=+el.dataset.i,v=el.dataset.v==="1",d=S.stageDone||(S.stageDone={});d[i]=v;
     if(v){(S.dayLog||(S.dayLog={}))[TODAY]=1;UI.hop=1;for(let j=0;j<i;j++)if(d[j]===false)delete d[j];toast(i===3?"You applied. Huge. 🎉":"Step done. On to the next one.")}else{Object.keys(d).forEach(k=>{if(+k>i)delete d[k]})}
@@ -4963,7 +4996,7 @@ document.addEventListener("input",e=>{const t=e.target;
   else if(t.dataset.xp!=null){S.profile.experience[+t.dataset.xp][t.dataset.f]=t.value;save()}
   else if(t.matches("[data-qtext]")){const k=route().slice(2),d=S.draft[k],q=QUIZ[k].qs[d.i];d.a[t.dataset.pid||q.id]=t.value;if((t.dataset.pid||q.id)==="c_lilink"&&liClean(t.value))(S.profile||(S.profile={})).linkedinUrl=liClean(t.value);if(t.dataset.pid==="c_jd")jdTyped(d.a);save();footSync(k);if(q.kind==="combo"){clearTimeout(UI.revT);UI.revT=setTimeout(()=>{if(route()==="q-"+k&&(t.type==="url"||shownParts(q,d.a).length!==(UI.partsShown||{})[q.id]))render()},700)}}});
 document.addEventListener("input",e=>{if(e.target.matches("[data-slider]")){const k=route().slice(2),d=S.draft[k],q=QUIZ[k].qs[d.i],v=+e.target.value;d.a[e.target.dataset.pid||q.id]=v;save();$("#sl-n").textContent=v;$("#sl-l").textContent=selfLabel(v);footSync(k)}});
-function footSync(k){{const p=qPct(k),bi=$(".qp-bar i"),bn=$(".qp-pct,.qp-pc");if(bi)bi.style.width=Math.max(2,p)+"%";if(bn)bn.textContent=p+"%"}const d=S.draft[k],q=QUIZ[k].qs[d.i],ok=qOk(q,d.a),b=$(".qz-foot .go");if(!b)return;const last=qVisible(k,d.a).indexOf(q)===qVisible(k,d.a).length-1;b.disabled=!ok&&!q.optional;b.innerHTML=(!ok&&q.optional?"Skip":last?"Show me the truth":"Next")+"<i>→</i>"}
+function footSync(k){{const p=qPct(k),bi=$(".qp-bar i"),bn=$(".qp-pct,.qp-pc");if(bi)bi.style.width=Math.max(2,p)+"%";if(bn)bn.textContent=p+"%"}const d=S.draft[k],q=QUIZ[k].qs[d.i],ok=qOk(q,d.a),b=$(".qz-foot .go");if(!b)return;if(b.dataset.act==="qstep"){const T=qStep(q,d.a);b.disabled=!itemDone(T.it,q,d.a);return}const last=qVisible(k,d.a).indexOf(q)===qVisible(k,d.a).length-1;b.disabled=!ok&&!q.optional;b.innerHTML=(!ok&&q.optional?"Skip":last?"Show me the truth":"Next")+"<i>→</i>"}
 document.addEventListener("input",e=>{if(e.target.matches&&e.target.matches("[data-mx]"))mxInput(e.target)});
 document.addEventListener("change",e=>{if(e.target.matches("[data-avatar]"))handleAvatar(e.target.files[0]);if(e.target.matches("[data-resume]"))handleResume(e.target.files[0]);if(e.target.matches("[data-qfile]"))handleQFile(e.target.files[0],e.target.dataset.qfile,e.target.dataset.pid)});
 async function handleQFile(file,doc,pid){if(!file)return;const k=route().slice(2),d=S.draft[k];UI.fileSt=UI.fileSt||{};
@@ -5162,7 +5195,7 @@ function chImgs(q){const ph=new Set((CDB&&CDB.ph)||[]);if(!CDB)return {};const P
     const e=Object.entries(c.e||{}).filter(([,w])=>w>0).sort((x,y)=>y[1]-x[1]).map(([id])=>id);
     const L=[c.id,...e,...P.filter(p=>p.fn===c.id||p.f===c.id).map(p=>p.id)],id=L.find(id=>ph.has(id)&&!used.has(id)&&!RCRED[id]);
     if(id){used.add(id);out[c.id]="img/r/"+id+".jpg"}});return out}
-function spOpts(a,n){const q=spAt(a,n).q;if(!q)return [];const v=a["k_sp"+n];if(v!=null&&spSplit(v)[0]!==q.id)delete a["k_sp"+n];const im=chImgs(q);return [...q.ch.map(c=>({v:q.id+"|"+c.id,l:c.l,img:im[c.id]})),{v:q.id+"|",l:"Not sure",skip:true}]}
+function spOpts(a,n){const q=spAt(a,n).q;if(!q)return [];const v=a["k_sp"+n];if(v!=null&&spSplit(v)[0]!==q.id)delete a["k_sp"+n];return [...q.ch.map(c=>({v:q.id+"|"+c.id,l:c.l})),{v:q.id+"|",l:"Not sure"}]}
 /* final state after the quiz, saved as S.spec so the best-fit role page works */
 function spFinal(a){const b=spBase(a);if(!b)return null;const st=CE().start(CDB,b.fs,b.student,{fields:[b.field],noScreen:true,pre:b.pre});
   for(let i=1;i<=7;i++){const q=CE().next(CDB,st),v=a["k_sp"+i];if(!q||v==null)break;const[qid,cid]=spSplit(v);if(qid!==q.id)break;CE().answer(st,qid,cid)}

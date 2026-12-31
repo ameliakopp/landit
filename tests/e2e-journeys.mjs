@@ -132,12 +132,13 @@ async function run(type, width) {
     for (let round = 0; round < 40; round++) {
       if ((await pg.evaluate(() => (document.querySelector(".qz-body") || {}).dataset?.q || null)) !== q) break;
       const parts = await scan(pg);
-      const p = parts.find(x => !done.has(x.pid));
-      if (!p) break;
-      done.add(p.pid);
+      const keyOf = x => x.pid + (x.pairs ? ":" + x.pairs.map(r => r.p).join(",") : "") + (x.rate ? ":" + x.rate.map(r => r.t).join(",") : "");
+      const p = parts.find(x => !done.has(keyOf(x)));
+      if (!p) { const st = pg.locator('.qz-foot button.go[data-act="qstep"]'); if (await st.count() && await st.isEnabled()) { await st.click(); await pg.waitForTimeout(300); continue; } break; }
+      done.add(keyOf(p));
       const v = ANS[p.pid];
       const fresh = !(p.pressed || p.filled || (p.pairs && p.pairs.every(x => x.done)) || (p.rate && p.rate.every(x => x.done)));
-      if (fresh && p.kind !== "top" && p.kind !== "rate") asked.push(p.pid);
+      if (fresh && p.kind !== "top" && p.kind !== "rate" && !asked.includes(p.pid)) asked.push(p.pid);
       if (!fresh && v === undefined) continue;
       if (v === "skip" || (v === undefined && /optional/i.test(p.lab || ""))) continue;
       if (p.kind === "top") { await pg.locator(".qz-r > .tiles .tile").first().click(); }
@@ -157,7 +158,7 @@ async function run(type, width) {
         await pg.locator(`[data-pid="${p.pid}"]`).first().fill(String(v ?? "I organized a 200-person career night for my club, which meant planning the budget, booking speakers and running the sign-ups."));
         await pg.waitForTimeout(900);
       }
-      await pg.waitForTimeout(200);
+      await pg.waitForTimeout(p.kind === "pair" || p.kind === "rate" || p.kind === "one" || p.kind === "top" ? 450 : 200);
     }
     if (width === 390 && ["q_s1", "q_s2", "q_s3", "q_target", "k_up", "k_self"].includes(q)) await pg.screenshot({ path: path.join(root, `tests/out/journey-${type}-${q}.png`) });
     const go = pg.locator(".qz-foot button.go");
