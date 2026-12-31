@@ -4882,8 +4882,11 @@ function holdSel(areas,all){const L=holdList(areas);if(!L.length)return null;con
 function holdBack(areas,all){const tc=taskCtx(),dn=S.stepsDone||{},jt=UI.justTicked,H=holdSel(areas,all);UI.justTicked=null;
   const hd=`<h2 class="sech">Score breakdown</h2><p class="hbk-k">Our experts judge hirability on 4 areas.</p>`;
   if(!H)return `<section class="hbk" id="plan">${hd}<p class="hbk-s">Nothing big. Keep going.</p></section>`;
-  const {z,L,g,to}=H,fixed=z.pairs.every(y=>dn[y.fix.key]);
-  return `<section class="hbk" id="plan">${hd}    <div class="hbk-ch" role="tablist">${L.map(x=>`<button class="hbk-c${x.k===z.k?" on":""}" data-act="hbk" data-k="${x.k}" role="tab" aria-selected="${x.k===z.k}">${esc(x.n)}${x===L[0]&&!fixed?`<i class="hbk-dot" aria-label="Recommended"></i>`:""}</button>`).join("")}</div>
+  const {L}=H,A=[...L,...areas.filter(x=>!x.pairs.length)],z=A.find(x=>x.k===UI.hbk)||L[0],g=holdGain(z),ok=!z.pairs.length,fixed=!ok&&z.pairs.every(y=>dn[y.fix.key]);
+  if(ok)return `<section class="hbk" id="plan">${hd}    <div class="hbk-ch" role="tablist">${A.map(x=>`<button class="hbk-c${x.k===z.k?" on":""}" data-act="hbk" data-k="${x.k}" role="tab" aria-selected="${x.k===z.k}">${esc(x.n)}${x===L[0]?`<i class="hbk-dot" aria-label="Recommended"></i>`:""}</button>`).join("")}</div>
+    <div class="hbk-p" data-k="${z.k}"><div class="hbk-top"><p class="hbk-n"><span class="hbk-tag">Strong</span></p></div>
+      <p class="hbk-do">Nothing is holding you back here. Keep it up.</p></div></section>`;
+  return `<section class="hbk" id="plan">${hd}    <div class="hbk-ch" role="tablist">${A.map(x=>`<button class="hbk-c${x.k===z.k?" on":""}" data-act="hbk" data-k="${x.k}" role="tab" aria-selected="${x.k===z.k}">${esc(x.n)}${x===L[0]&&!fixed?`<i class="hbk-dot" aria-label="Recommended"></i>`:""}</button>`).join("")}</div>
     <div class="hbk-p" data-k="${z.k}">
       <div class="hbk-top"><p class="hbk-n">${fixed?`<span class="hbk-tag">Fixed</span>`:`${z===L[0]?`<span class="hbk-rec">Recommended area of focus</span>`:""}<span class="hbk-tag" title="Fix these to gain ${g} points">+${g}%</span>`}</p></div>
       <div class="hbk-g">${fixed?"":`<div class="hbk-xp"><p class="hbk-xh">Our experts say you’re getting passed over because:</p><ol>${z.pairs.map(y=>`<li>${esc(String(y.gap).replace(/\.$/,""))}</li>`).join("")}</ol></div>`}
