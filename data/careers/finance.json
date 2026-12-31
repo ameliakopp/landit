@@ -3242,11 +3242,11 @@
   {
    "id": "finance.q1",
    "stage": "refine",
-   "prompt": "Your summer internship lets you pick one project for your final week. Which do you choose?",
+   "prompt": "Pick your last-week project.",
    "choices": [
     {
      "id": "a",
-     "label": "Build the valuation model and pitch deck for a client deciding whether to sell their company",
+     "label": "Value a company for a possible sale",
      "effects": {
       "finance.investment_banking": 3,
       "finance.private_equity": 1,
@@ -3261,7 +3261,7 @@
     },
     {
      "id": "b",
-     "label": "Write a report on whether Nike stock is a buy, to be sent to investors",
+     "label": "Say if a stock is a buy",
      "effects": {
       "finance.equity_research": 3,
       "finance.buy_side_investing": 1,
@@ -3276,7 +3276,7 @@
     },
     {
      "id": "c",
-     "label": "Sit on the trading floor quoting prices to clients as the market moves",
+     "label": "Quote prices to clients on a trading desk",
      "effects": {
       "finance.sales_trading": 3,
       "finance.equity_research": -1,
@@ -3291,7 +3291,7 @@
     },
     {
      "id": "d",
-     "label": "Test whether a pattern in 10 years of price data predicts next-day returns",
+     "label": "Test if price data predicts returns",
      "effects": {
       "finance.quant_research": 3,
       "finance.risk_management": 1,
@@ -3306,7 +3306,7 @@
     },
     {
      "id": "e",
-     "label": "Build next year's budget for a company's marketing department and track spending against it",
+     "label": "Build and track a company budget",
      "effects": {
       "finance.corporate_finance": 3,
       "finance.risk_management": 1,
@@ -3343,11 +3343,11 @@
   {
    "id": "finance.q2",
    "stage": "refine",
-   "prompt": "A client needs a revised model by 8am Monday, and your friends' trip is this weekend. Which job would you rather have?",
+   "prompt": "Weekend deadline vs a trip. Which job?",
    "choices": [
     {
      "id": "a",
-     "label": "One where you cancel the trip because deals like this are the point, and the pay reflects it",
+     "label": "Skip the trip: big deals, big pay",
      "effects": {
       "finance.investment_banking": 2,
       "finance.private_equity": 2,
@@ -3363,7 +3363,7 @@
     },
     {
      "id": "b",
-     "label": "One where Friday at 6pm usually means done, even if pay is lower",
+     "label": "Done Friday at 6, lower pay",
      "effects": {
       "finance.corporate_finance": 3,
       "finance.risk_management": 2,
@@ -3379,7 +3379,7 @@
     },
     {
      "id": "c",
-     "label": "One where the day is intense but ends when the market closes and weekends are free",
+     "label": "Intense days, but weekends free",
      "effects": {
       "finance.sales_trading": 2,
       "finance.quant_research": 1,
@@ -3406,11 +3406,11 @@
   {
    "id": "finance.q3",
    "stage": "refine",
-   "prompt": "You did months of research. Which result would feel like the biggest win?",
+   "prompt": "Which result feels like the biggest win?",
    "choices": [
     {
      "id": "a",
-     "label": "A fund manager tells you your published report changed their mind",
+     "label": "My report changed an investor's mind",
      "effects": {
       "finance.equity_research": 3,
       "finance.sales_trading": 1
@@ -3424,7 +3424,7 @@
     },
     {
      "id": "b",
-     "label": "The stock you argued for is in the fund and up 30%",
+     "label": "My stock pick is up 30%",
      "effects": {
       "finance.buy_side_investing": 3,
       "finance.quant_research": 1,
@@ -3439,7 +3439,7 @@
     },
     {
      "id": "c",
-     "label": "A company you helped buy is worth twice as much five years later",
+     "label": "A company we bought doubled in value",
      "effects": {
       "finance.private_equity": 3,
       "finance.corporate_finance": 1,
@@ -3454,7 +3454,7 @@
     },
     {
      "id": "d",
-     "label": "The bank avoided a big loss because you flagged a risky position before the market fell",
+     "label": "I flagged a risk before a big loss",
      "effects": {
       "finance.risk_management": 3,
       "finance.quant_research": 1,
@@ -3489,11 +3489,11 @@
   {
    "id": "finance.q4",
    "stage": "refine",
-   "prompt": "You have three months to get really good at one thing. What do you pick?",
+   "prompt": "Three months to master one thing. Which?",
    "choices": [
     {
      "id": "a",
-     "label": "Python and statistics for testing ideas on huge data sets",
+     "label": "Python and stats on big data",
      "effects": {
       "finance.quant_research": 3,
       "finance.risk_management": 2,
@@ -3508,7 +3508,7 @@
     },
     {
      "id": "b",
-     "label": "Excel three-statement and buyout models, plus sharp PowerPoint",
+     "label": "Excel models and sharp slides",
      "effects": {
       "finance.investment_banking": 2,
       "finance.private_equity": 2,
@@ -3521,7 +3521,7 @@
     },
     {
      "id": "c",
-     "label": "Reading annual reports and grilling company managers to see if their story holds up",
+     "label": "Reading reports, grilling managers",
      "effects": {
       "finance.equity_research": 2,
       "finance.buy_side_investing": 2
@@ -3535,7 +3535,7 @@
     },
     {
      "id": "d",
-     "label": "Thinking fast with live numbers and talking clients through what the market is doing",
+     "label": "Fast numbers and talking to clients",
      "effects": {
       "finance.sales_trading": 3,
       "finance.equity_research": -1
@@ -3566,11 +3566,11 @@
   {
    "id": "finance.q5",
    "stage": "refine",
-   "prompt": "In your ideal work week, who do you spend the most time with?",
+   "prompt": "Who do you want to work with most?",
    "choices": [
     {
      "id": "a",
-     "label": "A company's own marketing and operations managers, helping them hit their budget",
+     "label": "Managers inside one company",
      "effects": {
       "finance.corporate_finance": 3,
       "finance.investment_banking": -1
@@ -3584,7 +3584,7 @@
     },
     {
      "id": "b",
-     "label": "Outside clients like CEOs and fund managers whom you pitch and advise",
+     "label": "CEOs and fund managers as clients",
      "effects": {
       "finance.investment_banking": 2,
       "finance.sales_trading": 2,
@@ -3600,7 +3600,7 @@
     },
     {
      "id": "c",
-     "label": "A small investment team debating which investments to make",
+     "label": "A small investing team",
      "effects": {
       "finance.buy_side_investing": 2,
       "finance.private_equity": 2,
@@ -3615,7 +3615,7 @@
     },
     {
      "id": "d",
-     "label": "Traders and regulators, making sure risk rules are followed",
+     "label": "Traders and regulators",
      "effects": {
       "finance.risk_management": 3,
       "finance.sales_trading": -1
@@ -3642,11 +3642,11 @@
   {
    "id": "finance.q6",
    "stage": "refine",
-   "prompt": "You are convinced a company is undervalued. What do you most want to do next?",
+   "prompt": "A company is undervalued. What next?",
    "choices": [
     {
      "id": "a",
-     "label": "Publish your call and defend it on calls with 50 investors",
+     "label": "Publish your call and defend it",
      "effects": {
       "finance.equity_research": 3,
       "finance.buy_side_investing": -1
@@ -3660,7 +3660,7 @@
     },
     {
      "id": "b",
-     "label": "Convince your portfolio manager to quietly put $50 million into it",
+     "label": "Get your fund to buy in",
      "effects": {
       "finance.buy_side_investing": 3,
       "finance.equity_research": -1
@@ -3674,7 +3674,7 @@
     },
     {
      "id": "c",
-     "label": "Buy the whole company and fix how it is run",
+     "label": "Buy the company and fix it",
      "effects": {
       "finance.private_equity": 3,
       "finance.investment_banking": 1
@@ -3688,7 +3688,7 @@
     },
     {
      "id": "d",
-     "label": "Help the company raise money from investors at a better price",
+     "label": "Help it raise money at a better price",
      "effects": {
       "finance.investment_banking": 3,
       "finance.private_equity": -1

@@ -3618,11 +3618,11 @@
   {
    "id": "itsupport.q1",
    "stage": "refine",
-   "prompt": "It's 9 a.m. Monday at a 300-person company and four problems land at once. Which one do you grab?",
+   "prompt": "Monday 9 a.m., four problems. Which do you grab?",
    "choices": [
     {
      "id": "a",
-     "label": "A sales manager on the phone, panicking because Outlook won't open before a client call",
+     "label": "Help a panicking user fix Outlook",
      "effects": {
       "itsupport.service_desk": 3,
       "itsupport.desktop_field": 1,
@@ -3638,7 +3638,7 @@
     },
     {
      "id": "b",
-     "label": "Twelve new hires start tomorrow and their laptops are still in boxes",
+     "label": "Set up new hires' laptops",
      "effects": {
       "itsupport.desktop_field": 3,
       "itsupport.service_desk": 1,
@@ -3653,7 +3653,7 @@
     },
     {
      "id": "c",
-     "label": "The file server is at 95% full and last night's backup failed",
+     "label": "Fix the full server and backup",
      "effects": {
       "itsupport.sysadmin": 3,
       "itsupport.cloud_ops": 1,
@@ -3668,7 +3668,7 @@
     },
     {
      "id": "d",
-     "label": "Wi-Fi on the second floor keeps dropping and the switch logs show errors",
+     "label": "Fix the dropping Wi-Fi",
      "effects": {
       "itsupport.network_admin": 3,
       "itsupport.noc": 1,
@@ -3683,7 +3683,7 @@
     },
     {
      "id": "e",
-     "label": "The customer database slowed to a crawl overnight and a backup job failed",
+     "label": "Fix the slow database",
      "effects": {
       "itsupport.database_administration": 3,
       "itsupport.service_desk": -1
@@ -3712,11 +3712,11 @@
   {
    "id": "itsupport.q2",
    "stage": "refine",
-   "prompt": "Two offers pay about the same. Which schedule and setting would you actually take?",
+   "prompt": "Which schedule would you take?",
    "choices": [
     {
      "id": "a",
-     "label": "Three 12-hour overnight shifts a week watching dashboards, with quiet hours to study for a cert",
+     "label": "Overnight shifts watching dashboards",
      "effects": {
       "itsupport.noc": 3,
       "itsupport.cloud_ops": 1,
@@ -3731,7 +3731,7 @@
     },
     {
      "id": "b",
-     "label": "Monday-Friday 8-5 walking a hospital campus fixing workstations and printers",
+     "label": "Weekdays fixing hospital computers",
      "effects": {
       "itsupport.desktop_field": 3,
       "itsupport.service_desk": 1,
@@ -3748,7 +3748,7 @@
     },
     {
      "id": "c",
-     "label": "Hybrid office job with one on-call week a month for server or network outages",
+     "label": "Hybrid with on-call weeks",
      "effects": {
       "itsupport.sysadmin": 2,
       "itsupport.network_admin": 2,
@@ -3760,7 +3760,7 @@
     },
     {
      "id": "d",
-     "label": "Fully remote, solving technical cases from customers by chat and phone",
+     "label": "Fully remote customer support",
      "effects": {
       "itsupport.cloud_ops": 3,
       "itsupport.service_desk": 1,
@@ -3789,11 +3789,11 @@
   {
    "id": "itsupport.q3",
    "stage": "refine",
-   "prompt": "You have $100 and a free month to build IT skills. What do you spend it on?",
+   "prompt": "$100 and a month to learn IT. Spend it on?",
    "choices": [
     {
      "id": "a",
-     "label": "Used Cisco switches off eBay to build a home lab with VLANs, aiming for the CCNA",
+     "label": "A home network lab",
      "effects": {
       "itsupport.network_admin": 3,
       "itsupport.noc": 1
@@ -3804,7 +3804,7 @@
     },
     {
      "id": "b",
-     "label": "An AWS account: host a site on a cloud server, break it on purpose, fix it, and study for an AWS cert",
+     "label": "Cloud practice on AWS",
      "effects": {
       "itsupport.cloud_ops": 3,
       "itsupport.sysadmin": 1
@@ -3815,7 +3815,7 @@
     },
     {
      "id": "c",
-     "label": "An old mini PC running Windows Server and Active Directory, plus a PowerShell script that creates 50 users",
+     "label": "A Windows Server home lab",
      "effects": {
       "itsupport.sysadmin": 3,
       "itsupport.desktop_field": 1
@@ -3826,7 +3826,7 @@
     },
     {
      "id": "d",
-     "label": "A CompTIA A+ voucher, and volunteering at the library's tech help night",
+     "label": "An A+ cert and helping at the library",
      "effects": {
       "itsupport.service_desk": 2,
       "itsupport.desktop_field": 2,
@@ -3841,7 +3841,7 @@
     },
     {
      "id": "e",
-     "label": "Install PostgreSQL, load a million-row dataset, then practice backups, restores and speeding up slow queries",
+     "label": "Database practice",
      "effects": {
       "itsupport.database_administration": 3,
       "itsupport.desktop_field": -1
@@ -3868,11 +3868,11 @@
   {
    "id": "itsupport.q4",
    "stage": "refine",
-   "prompt": "At 2 a.m. an alert fires: the company website is down. What role do you want in that moment?",
+   "prompt": "The website goes down at 2 a.m. Your role?",
    "choices": [
     {
      "id": "a",
-     "label": "First to see it: confirm it's real, open the incident ticket and page the right engineer within five minutes",
+     "label": "Spot it and page the right person",
      "effects": {
       "itsupport.noc": 3,
       "itsupport.service_desk": 1
@@ -3886,7 +3886,7 @@
     },
     {
      "id": "b",
-     "label": "The one logged into the server reading logs until you find what crashed",
+     "label": "Dig through server logs",
      "effects": {
       "itsupport.sysadmin": 2,
       "itsupport.cloud_ops": 2,
@@ -3901,7 +3901,7 @@
     },
     {
      "id": "c",
-     "label": "Tracing the traffic hop by hop to find the bad route or firewall rule",
+     "label": "Trace the network traffic",
      "effects": {
       "itsupport.network_admin": 3
      },
@@ -3914,7 +3914,7 @@
     },
     {
      "id": "d",
-     "label": "Asleep. You'd rather handle the flood of calls at 8 a.m. and explain to everyone what happened in plain English",
+     "label": "Asleep, then explain it at 8 a.m.",
      "effects": {
       "itsupport.service_desk": 3,
       "itsupport.desktop_field": 1,
@@ -3947,11 +3947,11 @@
   {
    "id": "itsupport.q5",
    "stage": "refine",
-   "prompt": "At your six-month review, which result would you most want to point to?",
+   "prompt": "Which six-month win do you want?",
    "choices": [
     {
      "id": "a",
-     "label": "94% satisfaction across 1,800 tickets and the lowest reopen rate on the team",
+     "label": "Happiest users on the team",
      "effects": {
       "itsupport.service_desk": 3,
       "itsupport.network_admin": -1
@@ -3962,7 +3962,7 @@
     },
     {
      "id": "b",
-     "label": "Refreshed 400 laptops over summer break with zero lost files",
+     "label": "400 laptops swapped, no lost files",
      "effects": {
       "itsupport.desktop_field": 3,
       "itsupport.cloud_ops": -1
@@ -3973,7 +3973,7 @@
     },
     {
      "id": "c",
-     "label": "Moved the company's file shares and servers to the cloud and cut the server bill by 30%",
+     "label": "Moved servers to the cloud",
      "effects": {
       "itsupport.cloud_ops": 2,
       "itsupport.sysadmin": 2,
@@ -3985,7 +3985,7 @@
     },
     {
      "id": "d",
-     "label": "Zero unplanned network outages and a redesigned guest Wi-Fi",
+     "label": "Zero network outages",
      "effects": {
       "itsupport.network_admin": 3,
       "itsupport.noc": 1
@@ -3996,7 +3996,7 @@
     },
     {
      "id": "e",
-     "label": "Caught three outages before customers noticed and wrote runbooks that halved alert-handling time",
+     "label": "Caught outages before customers",
      "effects": {
       "itsupport.noc": 3,
       "itsupport.sysadmin": 1,
@@ -4008,7 +4008,7 @@
     },
     {
      "id": "f",
-     "label": "Every database restore test passed and the slowest report now runs in 2 seconds instead of 40",
+     "label": "Fast reports and solid backups",
      "effects": {
       "itsupport.database_administration": 3,
       "itsupport.desktop_field": -1
@@ -4036,11 +4036,11 @@
   {
    "id": "itsupport.q6",
    "stage": "refine",
-   "prompt": "A teacher says the projector, laptop and printer 'all stopped working' ten minutes before class. What do you do?",
+   "prompt": "A teacher's tech stopped working. What do you do?",
    "choices": [
     {
      "id": "a",
-     "label": "Walk over, reseat the cable, swap the adapter and have them running in five minutes",
+     "label": "Walk over and fix it fast",
      "effects": {
       "itsupport.desktop_field": 3,
       "itsupport.service_desk": 1,
@@ -4056,7 +4056,7 @@
     },
     {
      "id": "b",
-     "label": "Fix it remotely while talking them through it, then write a how-to so other teachers can fix it themselves",
+     "label": "Fix it remotely and write a how-to",
      "effects": {
       "itsupport.service_desk": 3,
       "itsupport.desktop_field": -1
@@ -4070,7 +4070,7 @@
     },
     {
      "id": "c",
-     "label": "Notice 15 similar tickets this week, trace them to a bad driver update, and push a fix to every machine",
+     "label": "Find the bad update and fix all",
      "effects": {
       "itsupport.sysadmin": 3,
       "itsupport.desktop_field": 1,
@@ -4085,7 +4085,7 @@
     },
     {
      "id": "d",
-     "label": "Check whether the classroom's network port or Wi-Fi access point is the common cause",
+     "label": "Check the network or Wi-Fi",
      "effects": {
       "itsupport.network_admin": 2,
       "itsupport.noc": 1,
@@ -4111,11 +4111,11 @@
   {
    "id": "itsupport.qx1",
    "stage": "refine",
-   "prompt": "A hospital is moving its appointment-booking system from its own server room into the cloud. Which part do you want?",
+   "prompt": "A hospital moves to the cloud. Your part?",
    "choices": [
     {
      "id": "a",
-     "label": "Decide the design: which cloud services, how it connects back to the hospital network, how it survives an outage, and what it costs per month; then defend it at the architecture review",
+     "label": "Design the setup and defend it",
      "effects": {
       "itsupport.solutions_architecture": 3,
       "itsupport.cloud_ops": 1,
@@ -4131,7 +4131,7 @@
     },
     {
      "id": "b",
-     "label": "Once it is live, run the cloud accounts: set up access, backups and monitoring, and handle the tickets when something breaks",
+     "label": "Run the cloud accounts after",
      "effects": {
       "itsupport.cloud_ops": 3,
       "itsupport.sysadmin": 1,
@@ -4146,7 +4146,7 @@
     },
     {
      "id": "c",
-     "label": "Build and test the encrypted link between the hospital network and the cloud, and the firewall rules on both sides",
+     "label": "Build the secure network link",
      "effects": {
       "itsupport.network_admin": 3,
       "itsupport.noc": 1
@@ -4157,7 +4157,7 @@
     },
     {
      "id": "d",
-     "label": "Write the Terraform and deployment pipeline that create everything automatically, and be on call the night it goes live",
+     "label": "Automate the setup with code",
      "effects": {
       "swe.devops_sre": 3,
       "itsupport.cloud_ops": 1,
@@ -4188,11 +4188,11 @@
   {
    "id": "itsupport.qx2",
    "stage": "refine",
-   "prompt": "A year into the job, which compliment would mean the most to you?",
+   "prompt": "Which compliment would mean the most?",
    "choices": [
     {
      "id": "a",
-     "label": "\"Your design settled a two-month argument, and the option you picked cut the cloud bill 35% without a single outage.\"",
+     "label": "\"Your design cut the cloud bill\"",
      "effects": {
       "itsupport.solutions_architecture": 3,
       "itsupport.cloud_ops": 1,
@@ -4208,7 +4208,7 @@
     },
     {
      "id": "b",
-     "label": "\"You closed 600 cloud support cases this year, and customers rated you the most helpful on the team.\"",
+     "label": "\"Customers rated you most helpful\"",
      "effects": {
       "itsupport.cloud_ops": 3,
       "itsupport.service_desk": 1,
@@ -4220,7 +4220,7 @@
     },
     {
      "id": "c",
-     "label": "\"Your demo and proof of concept are why we won the biggest deal of the quarter.\"",
+     "label": "\"Your demo won the big deal\"",
      "effects": {
       "sales.sales_engineering": 3,
       "itsupport.solutions_architecture": -1
@@ -4234,7 +4234,7 @@
     },
     {
      "id": "d",
-     "label": "\"Not one unplanned network outage all year.\"",
+     "label": "\"Zero network outages all year\"",
      "effects": {
       "itsupport.network_admin": 3,
       "itsupport.noc": 1
@@ -4245,7 +4245,7 @@
     },
     {
      "id": "e",
-     "label": "\"Every person who called with a problem got it fixed the same day.\"",
+     "label": "\"Everyone got fixed the same day\"",
      "effects": {
       "itsupport.service_desk": 3,
       "itsupport.desktop_field": 1,
@@ -4276,11 +4276,11 @@
   {
    "id": "itsupport.q7",
    "stage": "refine",
-   "prompt": "The online store gets slow every day at noon and orders are timing out. What do you want to dig into?",
+   "prompt": "The online store slows at noon. Dig into?",
    "choices": [
     {
      "id": "a",
-     "label": "The database: find the query that is hogging the server, add the right index and make sure last night's backup actually restores",
+     "label": "The database",
      "effects": {
       "itsupport.database_administration": 3,
       "itsupport.service_desk": -1,
@@ -4296,7 +4296,7 @@
     },
     {
      "id": "b",
-     "label": "The servers: CPU, memory and disk on every machine, then patch and reboot the bad one",
+     "label": "The servers",
      "effects": {
       "itsupport.sysadmin": 3,
       "itsupport.database_administration": -1
@@ -4310,7 +4310,7 @@
     },
     {
      "id": "c",
-     "label": "The network: trace where traffic is being dropped between the store and the servers",
+     "label": "The network",
      "effects": {
       "itsupport.network_admin": 3,
       "itsupport.database_administration": -1
@@ -4321,7 +4321,7 @@
     },
     {
      "id": "d",
-     "label": "The cloud setup: autoscaling rules and the monitoring alerts that should have fired",
+     "label": "The cloud setup and alerts",
      "effects": {
       "itsupport.cloud_ops": 3,
       "itsupport.database_administration": -1

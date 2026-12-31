@@ -84,7 +84,7 @@ async function scan(pg) {
 
 async function run(type, width) {
   const tag = `${type} @${width}`;
-  const pg = await browser.newPage({ viewport: { width, height: 900 } });
+  const pg = await browser.newPage({ viewport: { width, height: process.env.FIT && width === 390 ? 664 : 900 } });
   if (process.env.NET) pg.on("request", r => { if (/\/data\//.test(r.url())) console.log("NET", r.url().replace(/^.*\/data\//, "data/")); });
   const errs = [];
   pg.on("pageerror", e => errs.push(e.message));
@@ -114,8 +114,9 @@ async function run(type, width) {
     lastKey = key;
     if (!seen.includes(q)) seen.push(q);
     if (process.env.DEBUG) console.log("  screen", q, await pg.evaluate(() => location.hash));
-    const chip = await pg.evaluate(() => ((document.querySelector(".qp-n b") || document.querySelector(".chipc")) || {}).textContent || "");
+    const chip = await pg.evaluate(() => { const e = document.querySelector("[data-cp]"); return e ? e.dataset.cp : ((document.querySelector(".qp-n b") || document.querySelector(".chipc")) || {}).textContent || ""; });
     chips.push([q, chip.trim()]);
+    if (process.env.FIT && width === 390) { await pg.waitForTimeout(400); const o = await pg.evaluate(() => { const f = document.querySelector(".qfoot"); const fh = f ? f.getBoundingClientRect().height : 0; const m = document.querySelector("main"); const bottom = m ? [...m.querySelectorAll("*")].reduce((x, e) => Math.max(x, e.getBoundingClientRect().bottom + scrollY), 0) : 0; return Math.round(bottom - (innerHeight - fh)); }); if (o > 0) console.log(`  OVER ${type} ${q} +${o}px`); }
     if (process.env.ALL && width === 390) { await pg.waitForTimeout(500); await pg.screenshot({ path: path.join(root, `tests/out/all-${type}-${String(step).padStart(2, "0")}-${q}.png`) }); }
     if (!heads[q]) heads[q] = (await pg.evaluate(() => ((document.querySelector(".qq,.cpx h1") || {}).textContent || "").trim()));
     if (await pg.locator(".cpx").count()) {
@@ -382,7 +383,7 @@ async function resume() {
   await pg.goto(`http://localhost:${port}/`);
   await pg.locator('[data-act="jgo"]').waitFor({ timeout: 8000 }).catch(() => {});
   const door = ((await pg.locator('[data-act="jgo"]').textContent().catch(() => "")) || "").replace(/\s+/g, " ").trim();
-  check(/Keep going/.test(door) && /Checkpoint 1 of 3/.test(door), `resume: home says where they left off ("${door}")`);
+  check(/Keep going/.test(door), `resume: home offers Keep going ("${door}")`);
   await pg.locator('[data-act="jgo"]').click(); await pg.waitForTimeout(600);
   const now = await pg.evaluate(() => document.querySelector(".qz-body")?.dataset.q);
   check(was.n > 0 && now === was.q, `resume: Keep going reopens the same question (${was.q} → ${now}, ${was.n} answers kept)`);

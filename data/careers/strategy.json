@@ -2971,11 +2971,11 @@
   {
    "id": "strategy.q1",
    "stage": "refine",
-   "prompt": "The CEO gives your team one question to answer before next month's board meeting. Which one do you want?",
+   "prompt": "The CEO gives you one question. Which one?",
    "choices": [
     {
      "id": "a",
-     "label": "Where should we be in five years, and which of our four businesses should get more money?",
+     "label": "Where should we be in five years?",
      "effects": {
       "strategy.corporate_strategy": 3,
       "strategy.strategy_ops": -1,
@@ -2991,7 +2991,7 @@
     },
     {
      "id": "b",
-     "label": "Should we buy a 40-person AI startup for $300M, or build the feature ourselves?",
+     "label": "Should we buy a startup or build it?",
      "effects": {
       "strategy.corp_dev": 3,
       "strategy.corporate_strategy": 1,
@@ -3006,7 +3006,7 @@
     },
     {
      "id": "c",
-     "label": "If we raise the Pro plan from $12 to $15 a month, how many customers leave and what happens to revenue?",
+     "label": "What happens if we raise prices?",
      "effects": {
       "strategy.pricing": 3,
       "strategy.strategic_finance": 1,
@@ -3022,7 +3022,7 @@
     },
     {
      "id": "d",
-     "label": "Our biggest rival just launched a cheaper product. What exactly is in it, and which of our customers are switching?",
+     "label": "Why are customers moving to a rival?",
      "effects": {
       "strategy.market_intelligence": 3,
       "strategy.corp_dev": -1
@@ -3056,11 +3056,11 @@
   {
    "id": "strategy.q2",
    "stage": "refine",
-   "prompt": "It's Monday at 9am and your calendar is open. Which to-do list would you most like to work through?",
+   "prompt": "Monday morning. Which to-do list do you want?",
    "choices": [
     {
      "id": "a",
-     "label": "Load last month's actual spending into the cash model and flag that our runway just dropped from 24 to 20 months",
+     "label": "Update the cash model and flag risks",
      "effects": {
       "strategy.strategic_finance": 3,
       "strategy.corporate_strategy": -1,
@@ -3076,7 +3076,7 @@
     },
     {
      "id": "b",
-     "label": "Run the sales team's weekly business review, chase three teams for their numbers, then unblock the Mexico launch",
+     "label": "Run sales reviews and unblock a launch",
      "effects": {
       "strategy.strategy_ops": 3,
       "strategy.chief_of_staff": 1,
@@ -3092,7 +3092,7 @@
     },
     {
      "id": "c",
-     "label": "Sit in the founder's staff meeting, send the follow-ups, then set up a hiring process nobody owns yet",
+     "label": "Help the founder and fix loose ends",
      "effects": {
       "strategy.chief_of_staff": 3,
       "strategy.strategy_ops": 1,
@@ -3109,7 +3109,7 @@
     },
     {
      "id": "d",
-     "label": "Read five competitor earnings-call transcripts and update the guide sales reps use when a rival comes up",
+     "label": "Study competitors for the sales team",
      "effects": {
       "strategy.market_intelligence": 2,
       "strategy.corporate_strategy": 1,
@@ -3140,11 +3140,11 @@
   {
    "id": "strategy.q3",
    "stage": "refine",
-   "prompt": "It's a year from now. Which result would make you proudest?",
+   "prompt": "A year from now, what makes you proudest?",
    "choices": [
     {
      "id": "a",
-     "label": "The company you modeled and argued for was acquired, and its team just joined yours",
+     "label": "A company you pushed us to buy joined us",
      "effects": {
       "strategy.corp_dev": 3,
       "strategy.strategy_ops": -1
@@ -3159,7 +3159,7 @@
     },
     {
      "id": "b",
-     "label": "The price test you designed added $4M in revenue without more customers cancelling",
+     "label": "Your price test grew revenue",
      "effects": {
       "strategy.pricing": 3,
       "strategy.corp_dev": -1
@@ -3174,7 +3174,7 @@
     },
     {
      "id": "c",
-     "label": "Leadership adopted your three-year plan and moved 20% of the budget to the business you recommended",
+     "label": "Leaders adopted your three-year plan",
      "effects": {
       "strategy.corporate_strategy": 2,
       "strategy.strategic_finance": 1
@@ -3189,7 +3189,7 @@
     },
     {
      "id": "d",
-     "label": "You personally got a stalled launch over the finish line in six weeks",
+     "label": "You got a stuck launch out the door",
      "effects": {
       "strategy.strategy_ops": 2,
       "strategy.chief_of_staff": 2,
@@ -3221,11 +3221,11 @@
   {
    "id": "strategy.q4",
    "stage": "refine",
-   "prompt": "Two offers land on the same day. Which setup do you pick?",
+   "prompt": "Two offers land. Which setup do you pick?",
    "choices": [
     {
      "id": "a",
-     "label": "A 40-person startup where you report to the founder and your job changes every month",
+     "label": "A startup where your job keeps changing",
      "effects": {
       "strategy.chief_of_staff": 3,
       "strategy.strategic_finance": 1,
@@ -3242,7 +3242,7 @@
     },
     {
      "id": "b",
-     "label": "A Fortune 500 headquarters on a strategy team of eight, with one big planning cycle a year",
+     "label": "A strategy team at a huge company",
      "effects": {
       "strategy.corporate_strategy": 3,
       "strategy.chief_of_staff": -1
@@ -3258,7 +3258,7 @@
     },
     {
      "id": "c",
-     "label": "A remote-friendly analyst seat where you go deep on one topic with a big dataset",
+     "label": "A remote analyst role, deep in data",
      "effects": {
       "strategy.pricing": 2,
       "strategy.market_intelligence": 2,
@@ -3276,7 +3276,7 @@
     },
     {
      "id": "d",
-     "label": "A deals team that is calm for weeks, then works nights for ten days before a signing",
+     "label": "A deals team with intense crunch times",
      "effects": {
       "strategy.corp_dev": 2,
       "strategy.strategic_finance": 1,
@@ -3310,11 +3310,11 @@
   {
    "id": "strategy.q5",
    "stage": "refine",
-   "prompt": "A teammate's model says the company will hit $50M in revenue next year. What do you check first?",
+   "prompt": "A revenue forecast looks big. What do you check?",
    "choices": [
     {
      "id": "a",
-     "label": "Whether each month ties to real bookings and cash, and what happens if our biggest deal slips a quarter",
+     "label": "If it ties to real deals and cash",
      "effects": {
       "strategy.strategic_finance": 3,
       "strategy.pricing": 1
@@ -3328,7 +3328,7 @@
     },
     {
      "id": "b",
-     "label": "Which customer segments and regions drive the number, and whether sales has enough reps to deliver it",
+     "label": "Which customers drive it",
      "effects": {
       "strategy.strategy_ops": 2,
       "strategy.corporate_strategy": 1
@@ -3339,7 +3339,7 @@
     },
     {
      "id": "c",
-     "label": "Whether the market is even that big: how many buyers exist and what share we can realistically win",
+     "label": "If the market is even that big",
      "effects": {
       "strategy.corporate_strategy": 2,
       "strategy.market_intelligence": 1,
@@ -3354,7 +3354,7 @@
     },
     {
      "id": "d",
-     "label": "Whether our price assumptions still hold if a competitor undercuts us by 20%",
+     "label": "If our prices hold up against rivals",
      "effects": {
       "strategy.pricing": 2,
       "strategy.market_intelligence": 2,
@@ -3384,11 +3384,11 @@
   {
    "id": "strategy.q6",
    "stage": "refine",
-   "prompt": "Leadership approved your recommendation. What do you want your role to be now?",
+   "prompt": "Your plan got approved. What's your role now?",
    "choices": [
     {
      "id": "a",
-     "label": "Hand it off to the business team and start on the next big question",
+     "label": "Hand it off and start the next question",
      "effects": {
       "strategy.corporate_strategy": 2,
       "strategy.market_intelligence": 1,
@@ -3404,7 +3404,7 @@
     },
     {
      "id": "b",
-     "label": "Own the rollout: set targets, run the weekly check-in and fix whatever breaks",
+     "label": "Own the rollout",
      "effects": {
       "strategy.strategy_ops": 3,
       "strategy.chief_of_staff": 1,
@@ -3421,7 +3421,7 @@
     },
     {
      "id": "c",
-     "label": "Track whether it actually pays off: build the tracker tying it to revenue and cost every month",
+     "label": "Track whether it pays off",
      "effects": {
       "strategy.strategic_finance": 2,
       "strategy.pricing": 2
@@ -3435,7 +3435,7 @@
     },
     {
      "id": "d",
-     "label": "Negotiate the partnership or acquisition it requires with the other company",
+     "label": "Negotiate the deal it needs",
      "effects": {
       "strategy.corp_dev": 3,
       "strategy.market_intelligence": -1

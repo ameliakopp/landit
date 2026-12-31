@@ -3309,11 +3309,11 @@
   {
    "id": "sales.q1",
    "stage": "refine",
-   "prompt": "It's your first month on a software company's sales team. Which block on your calendar would you most want to keep?",
+   "prompt": "First month in sales. Which task do you keep?",
    "choices": [
     {
      "id": "a",
-     "label": "Two hours of back-to-back calls to people who've never heard of us, trying to book three meetings",
+     "label": "Cold calls to book meetings",
      "effects": {
       "sales.sales_development": 3,
       "sales.sports_ticket_sales": 1,
@@ -3329,7 +3329,7 @@
     },
     {
      "id": "b",
-     "label": "Leading a pricing call where the buyer wants 20% off and you decide what to trade",
+     "label": "Lead a pricing negotiation",
      "effects": {
       "sales.account_executive": 3,
       "sales.account_management": 1,
@@ -3345,7 +3345,7 @@
     },
     {
      "id": "c",
-     "label": "Walking a new customer's team through setup so they actually use what they bought",
+     "label": "Help a new customer get set up",
      "effects": {
       "sales.customer_success": 3,
       "sales.account_management": 1,
@@ -3360,7 +3360,7 @@
     },
     {
      "id": "d",
-     "label": "Fixing the dashboard that shows which deals will close this quarter",
+     "label": "Fix the deals forecast dashboard",
      "effects": {
       "sales.sales_operations": 3,
       "sales.sales_development": -2,
@@ -3391,11 +3391,11 @@
   {
    "id": "sales.q2",
    "stage": "refine",
-   "prompt": "A big customer's contract renews in 60 days and their logins dropped 30% this quarter. What do you do first?",
+   "prompt": "A big customer is using us less. First move?",
    "choices": [
     {
      "id": "a",
-     "label": "Find which teams stopped logging in, call their leads and set up a retraining session",
+     "label": "Call the teams and set up retraining",
      "effects": {
       "sales.customer_success": 3,
       "sales.account_management": 1
@@ -3410,7 +3410,7 @@
     },
     {
      "id": "b",
-     "label": "Get time with the person who signs the renewal and work out a deal: a longer term in exchange for holding the price",
+     "label": "Negotiate the renewal deal",
      "effects": {
       "sales.account_management": 3,
       "sales.account_executive": 1,
@@ -3425,7 +3425,7 @@
     },
     {
      "id": "c",
-     "label": "Build a risk score across all customers so the next drop gets caught a month earlier",
+     "label": "Build a risk score for all customers",
      "effects": {
       "sales.sales_operations": 3,
       "sales.customer_success": 1,
@@ -3442,7 +3442,7 @@
     },
     {
      "id": "d",
-     "label": "Check whether their setup is broken: review how it connects to their systems and rebuild it",
+     "label": "Check if their setup is broken",
      "effects": {
       "sales.sales_engineering": 3,
       "sales.customer_success": 1
@@ -3471,11 +3471,11 @@
   {
    "id": "sales.q3",
    "stage": "refine",
-   "prompt": "Pick the Tuesday you'd rather have.",
+   "prompt": "Pick your Tuesday.",
    "choices": [
     {
      "id": "a",
-     "label": "In your car visiting eight grocery stores, checking shelves and talking a manager into a holiday display",
+     "label": "Visit grocery stores and pitch displays",
      "effects": {
       "sales.field_sales_cpg": 3,
       "sales.sales_operations": -2,
@@ -3493,7 +3493,7 @@
     },
     {
      "id": "b",
-     "label": "Calling fans from the team office with your sales class, then staying for tonight's game",
+     "label": "Call fans, then stay for the game",
      "effects": {
       "sales.sports_ticket_sales": 3,
       "sales.sales_development": 1,
@@ -3510,7 +3510,7 @@
     },
     {
      "id": "c",
-     "label": "At home on video calls, demoing software and answering a buyer's technical questions",
+     "label": "Demo software on video calls",
      "effects": {
       "sales.sales_engineering": 2,
       "sales.account_executive": 2,
@@ -3526,7 +3526,7 @@
     },
     {
      "id": "d",
-     "label": "Heads-down building next year's territory map and commission plan in a spreadsheet",
+     "label": "Plan territories in a spreadsheet",
      "effects": {
       "sales.sales_operations": 3,
       "sales.sports_ticket_sales": -2,
@@ -3564,11 +3564,11 @@
   {
    "id": "sales.q4",
    "stage": "refine",
-   "prompt": "You have two job offers for the same kind of sales work. Which do you sign?",
+   "prompt": "Two sales offers. Which do you sign?",
    "choices": [
     {
      "id": "a",
-     "label": "$45k base plus uncapped commission: a great year could double it, a bad one won't",
+     "label": "Low base, big uncapped commission",
      "effects": {
       "sales.account_executive": 2,
       "sales.sports_ticket_sales": 2,
@@ -3587,7 +3587,7 @@
     },
     {
      "id": "b",
-     "label": "$75k salary with a small bonus and no personal quota",
+     "label": "Steady salary, no personal quota",
      "effects": {
       "sales.sales_operations": 2,
       "sales.customer_success": 2,
@@ -3603,7 +3603,7 @@
     },
     {
      "id": "c",
-     "label": "A higher base with a bonus tied to your team's deals and your customers renewing",
+     "label": "Higher base, team-based bonus",
      "effects": {
       "sales.account_management": 2,
       "sales.sales_engineering": 2,
@@ -3635,11 +3635,11 @@
   {
    "id": "sales.q5",
    "stage": "refine",
-   "prompt": "Your manager will pay for one training course this year. Which do you pick?",
+   "prompt": "Pick one training course.",
    "choices": [
     {
      "id": "a",
-     "label": "Cold calling: getting a stranger from 'who is this?' to a booked meeting in 30 seconds",
+     "label": "Cold calling",
      "effects": {
       "sales.sales_development": 3,
       "sales.sports_ticket_sales": 2,
@@ -3655,7 +3655,7 @@
     },
     {
      "id": "b",
-     "label": "Running a six-month deal with eight decision-makers and a tough procurement team",
+     "label": "Running big, complex deals",
      "effects": {
       "sales.account_executive": 3,
       "sales.sales_engineering": 1,
@@ -3672,7 +3672,7 @@
     },
     {
      "id": "c",
-     "label": "Cloud architecture and APIs, so you can explain how the product plugs into anything",
+     "label": "Cloud tech and APIs",
      "effects": {
       "sales.sales_engineering": 3,
       "sales.sales_operations": 1,
@@ -3688,7 +3688,7 @@
     },
     {
      "id": "d",
-     "label": "Coaching and change management, so customers' teams actually adopt new tools",
+     "label": "Coaching customers to adopt tools",
      "effects": {
       "sales.customer_success": 2,
       "sales.account_management": 2
@@ -3703,7 +3703,7 @@
     },
     {
      "id": "e",
-     "label": "Reading store scan data to find which products and shelves move the most volume",
+     "label": "Reading store sales data",
      "effects": {
       "sales.field_sales_cpg": 3,
       "sales.sales_operations": 1
@@ -3733,11 +3733,11 @@
   {
    "id": "sales.q6",
    "stage": "refine",
-   "prompt": "Next summer you can sell one of these. Which would you be most excited to pitch?",
+   "prompt": "Which would you most want to sell?",
    "choices": [
     {
      "id": "a",
-     "label": "Season-ticket plans and group nights for a pro or minor-league team",
+     "label": "Season tickets for a sports team",
      "effects": {
       "sales.sports_ticket_sales": 3,
       "sales.sales_development": -1
@@ -3751,7 +3751,7 @@
     },
     {
      "id": "b",
-     "label": "A new energy drink to grocery stores, gas stations and campus bars across three counties",
+     "label": "A new energy drink to stores",
      "effects": {
       "sales.field_sales_cpg": 3,
       "sales.sales_engineering": -1
@@ -3767,7 +3767,7 @@
     },
     {
      "id": "c",
-     "label": "Software that saves companies hundreds of hours, sold to their managers over Zoom",
+     "label": "Software, sold over Zoom",
      "effects": {
       "sales.sales_development": 2,
       "sales.account_executive": 2,
@@ -3783,7 +3783,7 @@
     },
     {
      "id": "d",
-     "label": "Honestly, I'd rather help the people who already bought it get the most out of it",
+     "label": "I'd rather help existing customers",
      "effects": {
       "sales.customer_success": 2,
       "sales.account_management": 2,
@@ -3819,11 +3819,11 @@
   {
    "id": "sales.q7",
    "stage": "refine",
-   "prompt": "The team is in last place and 2,000 season-ticket holders are deciding whether to renew. What part do you take?",
+   "prompt": "Fans may not renew. Which part is yours?",
    "choices": [
     {
      "id": "a",
-     "label": "Call each of your 150 members, invite them to a practice and save as many renewals as you can",
+     "label": "Call members and save renewals",
      "effects": {
       "sales.sports_ticket_sales": 3,
       "sales.account_management": 2
@@ -3838,7 +3838,7 @@
     },
     {
      "id": "b",
-     "label": "Pull attendance and resale data to rank who is most likely to leave and build the call list",
+     "label": "Find who's likely to leave in the data",
      "effects": {
       "sales.sales_operations": 3,
       "sales.sports_ticket_sales": -1
@@ -3853,7 +3853,7 @@
     },
     {
      "id": "c",
-     "label": "Forget renewals: go find new buyers, like local companies that want a group night",
+     "label": "Find new buyers like local companies",
      "effects": {
       "sales.sales_development": 2,
       "sales.sports_ticket_sales": 2,

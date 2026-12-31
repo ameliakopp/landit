@@ -2812,11 +2812,11 @@
   {
    "id": "accounting.q1",
    "stage": "refine",
-   "prompt": "It's the last week of your accounting internship and you can pick one project. Which do you choose?",
+   "prompt": "Pick your last-week project.",
    "choices": [
     {
      "id": "a",
-     "label": "Go to a client's warehouse and check whether the inventory on their books is really on the shelves",
+     "label": "Check a client's inventory is really there",
      "effects": {
       "accounting.external_audit": 3,
       "accounting.internal_audit": 1,
@@ -2831,7 +2831,7 @@
     },
     {
      "id": "b",
-     "label": "Work out how a family's new rental property and side business change the taxes they owe",
+     "label": "Work out a family's taxes",
      "effects": {
       "accounting.tax": 3,
       "accounting.corporate_accounting": -1
@@ -2845,7 +2845,7 @@
     },
     {
      "id": "c",
-     "label": "Close the books for the month: match bank statements to the ledger and post the adjusting entries",
+     "label": "Close the books for the month",
      "effects": {
       "accounting.corporate_accounting": 3,
       "accounting.external_audit": -1,
@@ -2860,7 +2860,7 @@
     },
     {
      "id": "d",
-     "label": "Go through three years of bank records to see whether an employee was quietly stealing",
+     "label": "Find out if an employee was stealing",
      "effects": {
       "accounting.forensic_accounting": 3,
       "accounting.internal_audit": 1,
@@ -2875,7 +2875,7 @@
     },
     {
      "id": "e",
-     "label": "Help a city figure out whether its parks department will run out of money before the year ends",
+     "label": "Help a city keep its parks budget afloat",
      "effects": {
       "accounting.budget_analysis": 3,
       "accounting.corporate_accounting": 1,
@@ -2908,11 +2908,11 @@
   {
    "id": "accounting.q2",
    "stage": "refine",
-   "prompt": "Two offers pay about the same. Which work rhythm do you take?",
+   "prompt": "Which work rhythm do you want?",
    "choices": [
     {
      "id": "a",
-     "label": "60+ hour weeks from January to April, then lighter summers and extra time off",
+     "label": "Crazy tax season, chill summers",
      "effects": {
       "accounting.external_audit": 2,
       "accounting.tax": 2,
@@ -2928,7 +2928,7 @@
     },
     {
      "id": "b",
-     "label": "The same monthly cycle: a crunch the first week after each month ends, normal hours otherwise",
+     "label": "Same crunch every month-end",
      "effects": {
       "accounting.corporate_accounting": 3,
       "accounting.external_audit": -1,
@@ -2943,7 +2943,7 @@
     },
     {
      "id": "c",
-     "label": "On the road two or three weeks a month at different banks, home on weekends",
+     "label": "On the road weekdays, home weekends",
      "effects": {
       "accounting.financial_examination": 3,
       "accounting.internal_audit": 1,
@@ -2958,7 +2958,7 @@
     },
     {
      "id": "d",
-     "label": "A steady 40-hour government week, with one busy stretch when the annual budget is due",
+     "label": "Steady 40-hour government week",
      "effects": {
       "accounting.budget_analysis": 3,
       "accounting.financial_examination": 1,
@@ -2973,7 +2973,7 @@
     },
     {
      "id": "e",
-     "label": "Unpredictable: quiet weeks, then all-nighters when a court deadline hits",
+     "label": "Quiet weeks, then court-deadline all-nighters",
      "effects": {
       "accounting.forensic_accounting": 3,
       "accounting.corporate_accounting": -1
@@ -3005,11 +3005,11 @@
   {
    "id": "accounting.q3",
    "stage": "refine",
-   "prompt": "You find a $40,000 payment to a vendor nobody recognizes. What do you want to do next?",
+   "prompt": "A $40k payment to a mystery vendor. Next?",
    "choices": [
     {
      "id": "a",
-     "label": "Pull every payment to that vendor, find whose bank account it went to and build a timeline",
+     "label": "Follow the money and build a timeline",
      "effects": {
       "accounting.forensic_accounting": 3,
       "accounting.internal_audit": 1
@@ -3023,7 +3023,7 @@
     },
     {
      "id": "b",
-     "label": "Figure out which approval step failed and design a fix so it can't happen again",
+     "label": "Find the broken approval step and fix it",
      "effects": {
       "accounting.internal_audit": 3,
       "accounting.financial_examination": 1,
@@ -3038,7 +3038,7 @@
     },
     {
      "id": "c",
-     "label": "Decide whether it's big enough to change the financial statements and write it up for the partner",
+     "label": "Decide if it changes the financials",
      "effects": {
       "accounting.external_audit": 3,
       "accounting.corporate_accounting": 1
@@ -3052,7 +3052,7 @@
     },
     {
      "id": "d",
-     "label": "Work out how it should be recorded and fix the entry before the month closes",
+     "label": "Record it right before month-end",
      "effects": {
       "accounting.corporate_accounting": 3,
       "accounting.forensic_accounting": -1
@@ -3066,7 +3066,7 @@
     },
     {
      "id": "e",
-     "label": "Check whether it can be deducted and what it does to the company's tax bill",
+     "label": "Check what it does to the tax bill",
      "effects": {
       "accounting.tax": 3,
       "accounting.internal_audit": -1
@@ -3092,11 +3092,11 @@
   {
    "id": "accounting.q4",
    "stage": "refine",
-   "prompt": "Who would you most like to be sitting across the table from in a big meeting?",
+   "prompt": "Who do you want across the table?",
    "choices": [
     {
      "id": "a",
-     "label": "A company's CFO who needs your team's sign-off before releasing results to investors",
+     "label": "A CFO who needs your sign-off",
      "effects": {
       "accounting.external_audit": 3,
       "accounting.financial_examination": 1
@@ -3110,7 +3110,7 @@
     },
     {
      "id": "b",
-     "label": "A bank CEO who has to fix the problems you found or face penalties",
+     "label": "A bank CEO who must fix what you found",
      "effects": {
       "accounting.financial_examination": 3,
       "accounting.internal_audit": 1,
@@ -3125,7 +3125,7 @@
     },
     {
      "id": "c",
-     "label": "Managers in your own company whose processes you just reviewed",
+     "label": "Managers whose processes you reviewed",
      "effects": {
       "accounting.internal_audit": 3,
       "accounting.corporate_accounting": 1
@@ -3139,7 +3139,7 @@
     },
     {
      "id": "d",
-     "label": "A prosecutor or lawyer building a case from your findings",
+     "label": "A prosecutor building a case",
      "effects": {
       "accounting.forensic_accounting": 3,
       "accounting.budget_analysis": -1
@@ -3150,7 +3150,7 @@
     },
     {
      "id": "e",
-     "label": "Agency directors and legislators deciding how much money a program gets",
+     "label": "Lawmakers deciding a program's budget",
      "effects": {
       "accounting.budget_analysis": 3,
       "accounting.forensic_accounting": -1
@@ -3164,7 +3164,7 @@
     },
     {
      "id": "f",
-     "label": "A business owner asking how to legally pay less tax next year",
+     "label": "An owner who wants to pay less tax",
      "effects": {
       "accounting.tax": 3,
       "accounting.financial_examination": -1
@@ -3191,11 +3191,11 @@
   {
    "id": "accounting.q5",
    "stage": "refine",
-   "prompt": "Your employer gives you a free week of training. Which course do you sign up for?",
+   "prompt": "Pick a free week of training.",
    "choices": [
     {
      "id": "a",
-     "label": "This year's tax law changes and how to apply them to real returns",
+     "label": "This year's tax law changes",
      "effects": {
       "accounting.tax": 3,
       "accounting.financial_examination": -1
@@ -3209,7 +3209,7 @@
     },
     {
      "id": "b",
-     "label": "How to rate a bank's health: capital, loan losses and liquidity",
+     "label": "How to rate a bank's health",
      "effects": {
       "accounting.financial_examination": 3,
       "accounting.corporate_accounting": -1
@@ -3220,7 +3220,7 @@
     },
     {
      "id": "c",
-     "label": "Writing queries to test every transaction a company made instead of a small sample",
+     "label": "Data queries to test every transaction",
      "effects": {
       "accounting.internal_audit": 2,
       "accounting.external_audit": 2,
@@ -3235,7 +3235,7 @@
     },
     {
      "id": "d",
-     "label": "Fraud examination and how to present evidence in court",
+     "label": "Fraud exams and evidence in court",
      "effects": {
       "accounting.forensic_accounting": 3,
       "accounting.corporate_accounting": -1
@@ -3246,7 +3246,7 @@
     },
     {
      "id": "e",
-     "label": "Automating the month-end close in NetSuite and BlackLine",
+     "label": "Automating the month-end close",
      "effects": {
       "accounting.corporate_accounting": 3,
       "accounting.budget_analysis": -1
@@ -3260,7 +3260,7 @@
     },
     {
      "id": "f",
-     "label": "How government appropriations and fiscal-year budgets work",
+     "label": "How government budgets work",
      "effects": {
       "accounting.budget_analysis": 3,
       "accounting.tax": -1
@@ -3288,11 +3288,11 @@
   {
    "id": "accounting.q6",
    "stage": "refine",
-   "prompt": "A year from now, which result would make you proudest?",
+   "prompt": "Which win would make you proudest?",
    "choices": [
     {
      "id": "a",
-     "label": "Your team signed the audit opinion on a public company's annual report on time",
+     "label": "Signed a public company's audit on time",
      "effects": {
       "accounting.external_audit": 3,
       "accounting.tax": -1
@@ -3306,7 +3306,7 @@
     },
     {
      "id": "b",
-     "label": "You found a tax credit that saved a client $200,000",
+     "label": "Found a tax credit that saved a client big",
      "effects": {
       "accounting.tax": 3
      },
@@ -3316,7 +3316,7 @@
     },
     {
      "id": "c",
-     "label": "You helped cut the monthly close from 8 days to 4",
+     "label": "Cut the monthly close in half",
      "effects": {
       "accounting.corporate_accounting": 3,
       "accounting.forensic_accounting": -1
@@ -3327,7 +3327,7 @@
     },
     {
      "id": "d",
-     "label": "The board adopted a control fix you recommended",
+     "label": "The board adopted your control fix",
      "effects": {
       "accounting.internal_audit": 3,
       "accounting.budget_analysis": -1
@@ -3338,7 +3338,7 @@
     },
     {
      "id": "e",
-     "label": "Money you traced was recovered for fraud victims",
+     "label": "Got money back for fraud victims",
      "effects": {
       "accounting.forensic_accounting": 3,
       "accounting.corporate_accounting": -1
@@ -3349,7 +3349,7 @@
     },
     {
      "id": "f",
-     "label": "A bank you examined fixed risky lending before it got into trouble",
+     "label": "A bank fixed risky loans after your exam",
      "effects": {
       "accounting.financial_examination": 3,
       "accounting.external_audit": -1
@@ -3360,7 +3360,7 @@
     },
     {
      "id": "g",
-     "label": "A program you built the budget case for got fully funded",
+     "label": "Your budget case got a program funded",
      "effects": {
       "accounting.budget_analysis": 3,
       "accounting.external_audit": -1

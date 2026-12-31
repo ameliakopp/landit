@@ -2546,11 +2546,11 @@
   {
    "id": "planning.q1",
    "stage": "refine",
-   "prompt": "A developer wants to build a 120-unit apartment building on an empty lot near downtown. Which piece of the job do you grab?",
+   "prompt": "A new apartment building is planned. Your part?",
    "choices": [
     {
      "id": "a",
-     "label": "Check the site plan against the zoning code (height, setbacks, parking) and write the report recommending approval with conditions",
+     "label": "Check it against the zoning rules",
      "effects": {
       "planning.current_planning": 3,
       "planning.long_range": -1,
@@ -2566,7 +2566,7 @@
     },
     {
      "id": "b",
-     "label": "Write the traffic, noise and creek sections of the environmental review the project legally needs",
+     "label": "Write its environmental review",
      "effects": {
       "planning.environmental": 3,
       "planning.transportation": 1,
@@ -2581,7 +2581,7 @@
     },
     {
      "id": "c",
-     "label": "Work out whether federal HOME money can make 30 of the units affordable, and what rents would be allowed",
+     "label": "Fund some of the units as affordable",
      "effects": {
       "planning.housing_community_dev": 3,
       "planning.economic_development": 1,
@@ -2593,7 +2593,7 @@
     },
     {
      "id": "d",
-     "label": "Pitch a tax break to council and line up a grocery store to fill the ground floor",
+     "label": "Pitch a tax break, land a grocery store",
      "effects": {
       "planning.economic_development": 3,
       "planning.housing_community_dev": -1,
@@ -2631,11 +2631,11 @@
   {
    "id": "planning.q2",
    "stage": "refine",
-   "prompt": "Your city is writing its plan for the next 20 years. Which week of work sounds best?",
+   "prompt": "Your city is planning 20 years out. Best week?",
    "choices": [
     {
      "id": "a",
-     "label": "Run three evening workshops and sort 1,400 resident comments into what people actually want",
+     "label": "Run workshops and sort resident comments",
      "effects": {
       "planning.long_range": 3,
       "planning.housing_community_dev": 1,
@@ -2651,7 +2651,7 @@
     },
     {
      "id": "b",
-     "label": "Run the regional travel model to see how a new rail line changes commute times in 2050",
+     "label": "Model how a new rail line changes commutes",
      "effects": {
       "planning.transportation": 3,
       "planning.long_range": 1,
@@ -2667,7 +2667,7 @@
     },
     {
      "id": "c",
-     "label": "Map every parcel in GIS and calculate how many homes today's zoning allows",
+     "label": "Map how many homes zoning allows",
      "effects": {
       "planning.long_range": 2,
       "planning.current_planning": 1,
@@ -2682,7 +2682,7 @@
     },
     {
      "id": "d",
-     "label": "Interview 20 business owners about why they would expand here or leave",
+     "label": "Ask business owners why they'd stay or go",
      "effects": {
       "planning.economic_development": 3,
       "planning.transportation": -1
@@ -2714,11 +2714,11 @@
   {
    "id": "planning.q3",
    "stage": "refine",
-   "prompt": "Which deadline would you rather have hanging over you?",
+   "prompt": "Which deadline would you rather have?",
    "choices": [
     {
      "id": "a",
-     "label": "State law says you must decide each permit within 30 days, and you have 15 open cases",
+     "label": "15 permits to decide in 30 days",
      "effects": {
       "planning.current_planning": 3,
       "planning.long_range": -2
@@ -2733,7 +2733,7 @@
     },
     {
      "id": "b",
-     "label": "A 400-page impact report due to a client Friday, and a weak chapter could get the project sued",
+     "label": "A huge impact report due Friday",
      "effects": {
       "planning.environmental": 3,
       "planning.housing_community_dev": -1
@@ -2747,7 +2747,7 @@
     },
     {
      "id": "c",
-     "label": "A federal report showing how every grant dollar was spent, due 90 days after the year ends",
+     "label": "A grant spending report for the feds",
      "effects": {
       "planning.housing_community_dev": 3,
       "planning.economic_development": -1
@@ -2761,7 +2761,7 @@
     },
     {
      "id": "d",
-     "label": "No hard deadline: a plan that takes two years and only counts if elected officials vote it in",
+     "label": "A two-year plan that needs a vote",
      "effects": {
       "planning.long_range": 2,
       "planning.transportation": 2,
@@ -2792,11 +2792,11 @@
   {
    "id": "planning.q4",
    "stage": "refine",
-   "prompt": "Who would you most want on your calendar tomorrow?",
+   "prompt": "Who's on your calendar tomorrow?",
    "choices": [
     {
      "id": "a",
-     "label": "A homeowner at the counter asking if they can build a backyard cottage",
+     "label": "A homeowner who wants a backyard cottage",
      "effects": {
       "planning.current_planning": 3,
       "planning.economic_development": -1
@@ -2810,7 +2810,7 @@
     },
     {
      "id": "b",
-     "label": "A company executive choosing between your county and one in another state for a new plant",
+     "label": "A company picking where to build a plant",
      "effects": {
       "planning.economic_development": 3,
       "planning.environmental": -2
@@ -2824,7 +2824,7 @@
     },
     {
      "id": "c",
-     "label": "A nonprofit director, for an on-site review of the files behind their city grant",
+     "label": "A nonprofit whose grant files you check",
      "effects": {
       "planning.housing_community_dev": 3,
       "planning.current_planning": -1
@@ -2835,7 +2835,7 @@
     },
     {
      "id": "d",
-     "label": "A biologist and a state reviewer, to settle how a project will protect a wetland",
+     "label": "A biologist, to protect a wetland",
      "effects": {
       "planning.environmental": 3,
       "planning.economic_development": -1
@@ -2849,7 +2849,7 @@
     },
     {
      "id": "e",
-     "label": "The transit agency's data analyst, to decide which bus routes to add or cut",
+     "label": "A transit analyst, to plan bus routes",
      "effects": {
       "planning.transportation": 3,
       "planning.current_planning": -1
@@ -2878,11 +2878,11 @@
   {
    "id": "planning.q5",
    "stage": "refine",
-   "prompt": "Pick the internship task you'd volunteer for.",
+   "prompt": "Pick the internship task.",
    "choices": [
     {
      "id": "a",
-     "label": "Clean a year of bus boarding counts and map the busiest stops",
+     "label": "Map the busiest bus stops",
      "effects": {
       "planning.transportation": 2,
       "planning.long_range": 1
@@ -2896,7 +2896,7 @@
     },
     {
      "id": "b",
-     "label": "Draft a memo on why a new bike path won't harm historic sites or wildlife",
+     "label": "Write why a bike path is safe for wildlife",
      "effects": {
       "planning.environmental": 2,
       "planning.transportation": 1
@@ -2907,7 +2907,7 @@
     },
     {
      "id": "c",
-     "label": "Use Census data to write the housing needs chapter: who pays too much rent, and where",
+     "label": "Use Census data to find rent burden",
      "effects": {
       "planning.housing_community_dev": 2,
       "planning.long_range": 2
@@ -2918,7 +2918,7 @@
     },
     {
      "id": "d",
-     "label": "Build a profile of an empty factory site for business recruiters: acreage, power, nearby workers",
+     "label": "Pitch an empty factory site to businesses",
      "effects": {
       "planning.economic_development": 2,
       "planning.current_planning": -1
@@ -2929,7 +2929,7 @@
     },
     {
      "id": "e",
-     "label": "Shadow a reviewer and mark up building plans for zoning problems",
+     "label": "Mark up building plans for zoning issues",
      "effects": {
       "planning.current_planning": 2,
       "planning.environmental": -1
@@ -2958,11 +2958,11 @@
   {
    "id": "planning.q6",
    "stage": "refine",
-   "prompt": "In ten years, what would you most like to point to and say 'I did that'?",
+   "prompt": "In ten years, what did you do?",
    "choices": [
     {
      "id": "a",
-     "label": "A neighborhood that changed because the plan and zoning I wrote allowed it",
+     "label": "Changed a neighborhood through zoning",
      "effects": {
       "planning.long_range": 3,
       "planning.current_planning": 1
@@ -2977,7 +2977,7 @@
     },
     {
      "id": "b",
-     "label": "A bus network or bike route thousands of people use every day",
+     "label": "Built a bus or bike route people use",
      "effects": {
       "planning.transportation": 3
      },
@@ -2987,7 +2987,7 @@
     },
     {
      "id": "c",
-     "label": "Five hundred families living in affordable homes I helped fund",
+     "label": "Helped fund 500 affordable homes",
      "effects": {
       "planning.housing_community_dev": 3,
       "planning.economic_development": -1
@@ -2998,7 +2998,7 @@
     },
     {
      "id": "d",
-     "label": "A plant with 300 jobs that picked our town because of the deal I put together",
+     "label": "Brought a 300-job plant to town",
      "effects": {
       "planning.economic_development": 3,
       "planning.environmental": -1
@@ -3012,7 +3012,7 @@
     },
     {
      "id": "e",
-     "label": "A creek that's still clean because a project changed after my review",
+     "label": "Kept a creek clean with my review",
      "effects": {
       "planning.environmental": 3,
       "planning.economic_development": -2

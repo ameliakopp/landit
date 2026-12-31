@@ -3749,11 +3749,11 @@
   {
    "id": "agri.q1",
    "stage": "refine",
-   "prompt": "A snack company's new peanut protein bar is in trouble two weeks before launch. Which problem do you grab?",
+   "prompt": "A snack bar launch is in trouble. Grab what?",
    "choices": [
     {
      "id": "a",
-     "label": "Bars go rock-hard after a month: rework the recipe and test which version stays soft",
+     "label": "Fix the recipe so bars stay soft",
      "effects": {
       "agri.food_product_dev": 3,
       "agri.food_safety_quality": -1,
@@ -3768,7 +3768,7 @@
     },
     {
      "id": "b",
-     "label": "A customer found a piece of metal in one: trace the lot, hold the pallets and find the source",
+     "label": "Trace a metal piece back to its source",
      "effects": {
       "agri.food_safety_quality": 3,
       "agri.food_product_dev": -1
@@ -3782,7 +3782,7 @@
     },
     {
      "id": "c",
-     "label": "This year's peanut crop has mold problems: go to the growers and figure out what went wrong in the field",
+     "label": "Visit growers about moldy peanuts",
      "effects": {
       "agri.agronomy": 2,
       "agri.ag_extension": 1,
@@ -3797,7 +3797,7 @@
     },
     {
      "id": "d",
-     "label": "The bar-forming machine keeps jamming: redesign the part that's failing",
+     "label": "Redesign the jamming machine part",
      "effects": {
       "agri.ag_engineering": 3,
       "agri.food_product_dev": -1
@@ -3834,11 +3834,11 @@
   {
    "id": "agri.q2",
    "stage": "refine",
-   "prompt": "It's July and a farmer's corn has yellow patches across one field. What part of fixing it do you want?",
+   "prompt": "A farmer's corn has yellow patches. Your part?",
    "choices": [
     {
      "id": "a",
-     "label": "Pull soil and leaf samples, read the lab results and write exactly what to apply",
+     "label": "Test the soil and say what to apply",
      "effects": {
       "agri.agronomy": 3,
       "agri.ag_sales": -1
@@ -3852,7 +3852,7 @@
     },
     {
      "id": "b",
-     "label": "Show the farmer your company's product and the trial data that proves it pays, and close the order",
+     "label": "Sell the farmer the fix",
      "effects": {
       "agri.ag_sales": 3,
       "agri.ag_extension": -2
@@ -3867,7 +3867,7 @@
     },
     {
      "id": "c",
-     "label": "Use it as a teaching case at a field day for 40 farmers next week",
+     "label": "Teach it at a farmer field day",
      "effects": {
       "agri.ag_extension": 3,
       "agri.ag_sales": -1
@@ -3881,7 +3881,7 @@
     },
     {
      "id": "d",
-     "label": "Work out whether treating it is worth it with this year's grain prices and the farm's budget",
+     "label": "Work out if treating it pays off",
      "effects": {
       "agri.farm_management": 3,
       "agri.agronomy": 1
@@ -3895,7 +3895,7 @@
     },
     {
      "id": "e",
-     "label": "Build a sensor-and-drone system so problems like this get spotted automatically next year",
+     "label": "Build drones that spot it next time",
      "effects": {
       "agri.ag_engineering": 2,
       "agri.agronomy": 1,
@@ -3931,11 +3931,11 @@
   {
    "id": "agri.q3",
    "stage": "refine",
-   "prompt": "Picture a normal Tuesday at 10 a.m. a year after graduation. Where would you rather be?",
+   "prompt": "A normal Tuesday at 10 a.m. Where are you?",
    "choices": [
     {
      "id": "a",
-     "label": "In a barn checking on 2,000 pigs and figuring out why one room is growing slower",
+     "label": "In a barn checking on the pigs",
      "effects": {
       "agri.animal_science": 3,
       "agri.farm_management": 1,
@@ -3951,7 +3951,7 @@
     },
     {
      "id": "b",
-     "label": "In a test kitchen and lab with a counter full of prototypes",
+     "label": "In a test kitchen with prototypes",
      "effects": {
       "agri.food_product_dev": 2,
       "agri.food_safety_quality": 1,
@@ -3966,7 +3966,7 @@
     },
     {
      "id": "c",
-     "label": "In your truck between farm visits, phone buzzing with grower questions",
+     "label": "In your truck between farm visits",
      "effects": {
       "agri.ag_sales": 2,
       "agri.agronomy": 2,
@@ -3982,7 +3982,7 @@
     },
     {
      "id": "d",
-     "label": "At a desk with a CAD model open, heading to the test track this afternoon",
+     "label": "At a desk with a CAD model open",
      "effects": {
       "agri.ag_engineering": 3,
       "agri.farm_management": -1,
@@ -4013,11 +4013,11 @@
   {
    "id": "agri.q4",
    "stage": "refine",
-   "prompt": "At the end of the year, which result would make you proudest?",
+   "prompt": "Which year-end win would make you proudest?",
    "choices": [
     {
      "id": "a",
-     "label": "Hitting 115% of your territory's sales target and winning two big farms from a competitor",
+     "label": "Beat your sales target",
      "effects": {
       "agri.ag_sales": 3,
       "agri.ag_extension": -2
@@ -4031,7 +4031,7 @@
     },
     {
      "id": "b",
-     "label": "Your plant passed its food safety audit with zero major findings and no recalls",
+     "label": "Your plant aced its food safety audit",
      "effects": {
       "agri.food_safety_quality": 3,
       "agri.ag_sales": -1
@@ -4045,7 +4045,7 @@
     },
     {
      "id": "c",
-     "label": "Thirty farmers in your county changed how they manage nitrogen after your program",
+     "label": "Farmers changed how they farm after you",
      "effects": {
       "agri.ag_extension": 3,
       "agri.ag_sales": -1
@@ -4059,7 +4059,7 @@
     },
     {
      "id": "d",
-     "label": "Feed cost per pound of gain dropped 4% across the sites you oversee",
+     "label": "Cut feed costs across your sites",
      "effects": {
       "agri.animal_science": 3,
       "agri.food_product_dev": -1
@@ -4073,7 +4073,7 @@
     },
     {
      "id": "e",
-     "label": "The farm made money in a bad price year because of how you planned and marketed the crop",
+     "label": "The farm made money in a bad year",
      "effects": {
       "agri.farm_management": 3,
       "agri.food_safety_quality": -1
@@ -4103,11 +4103,11 @@
   {
    "id": "agri.q5",
    "stage": "refine",
-   "prompt": "Your phone rings at 2 a.m. Which call would you actually be OK getting?",
+   "prompt": "Which 2 a.m. call would you be OK getting?",
    "choices": [
     {
      "id": "a",
-     "label": "A barn's ventilation failed in a heat wave and you need to get there now",
+     "label": "A barn's fans died in a heat wave",
      "effects": {
       "agri.animal_science": 2,
       "agri.farm_management": 2,
@@ -4123,7 +4123,7 @@
     },
     {
      "id": "b",
-     "label": "The night shift's sanitation swab came back positive and someone has to decide whether to hold product",
+     "label": "A food safety test came back positive",
      "effects": {
       "agri.food_safety_quality": 3,
       "agri.food_product_dev": -1
@@ -4137,7 +4137,7 @@
     },
     {
      "id": "c",
-     "label": "Honestly, none: I want work where nothing needs me at 2 a.m.",
+     "label": "None, I want no 2 a.m. calls",
      "effects": {
       "agri.ag_engineering": 2,
       "agri.food_product_dev": 1,
@@ -4169,11 +4169,11 @@
   {
    "id": "agri.q6",
    "stage": "refine",
-   "prompt": "Which school project would you volunteer to do again?",
+   "prompt": "Which school project would you redo?",
    "choices": [
     {
      "id": "a",
-     "label": "Invent a new flavor and run a blind taste test with your classmates",
+     "label": "Invent a flavor and run a taste test",
      "effects": {
       "agri.food_product_dev": 3,
       "agri.farm_management": -1
@@ -4187,7 +4187,7 @@
     },
     {
      "id": "b",
-     "label": "Teach a hands-on lesson about where food comes from to a room of fifth graders",
+     "label": "Teach fifth graders where food comes from",
      "effects": {
       "agri.ag_extension": 3,
       "agri.ag_engineering": -1
@@ -4201,7 +4201,7 @@
     },
     {
      "id": "c",
-     "label": "Build and test a working prototype in the engineering shop",
+     "label": "Build and test a prototype",
      "effects": {
       "agri.ag_engineering": 2,
       "agri.ag_extension": -1
@@ -4215,7 +4215,7 @@
     },
     {
      "id": "d",
-     "label": "Run the budget and fundraising for a club and convince local businesses to sponsor it",
+     "label": "Run a club's budget and get sponsors",
      "effects": {
       "agri.farm_management": 2,
       "agri.ag_sales": 2,
@@ -4245,11 +4245,11 @@
   {
    "id": "agri.qx1",
    "stage": "refine",
-   "prompt": "A landowner calls about 300 acres of woods, pasture and cropland. Which part of the job do you want?",
+   "prompt": "A landowner calls about their land. Your part?",
    "choices": [
     {
      "id": "a",
-     "label": "Measure the timber, mark which trees to cut, and plan a prescribed burn to lower the wildfire risk",
+     "label": "Manage the woods and plan a burn",
      "effects": {
       "agri.forestry_conservation": 3,
       "agri.food_product_dev": -1
@@ -4264,7 +4264,7 @@
     },
     {
      "id": "b",
-     "label": "Figure out why the corn yielded 20% less this year and what to apply next spring",
+     "label": "Figure out why the corn yield dropped",
      "effects": {
       "agri.agronomy": 3,
       "agri.forestry_conservation": -1
@@ -4278,7 +4278,7 @@
     },
     {
      "id": "c",
-     "label": "Run a workshop for 30 landowners on soil-health practices and the cost-share programs that pay for them",
+     "label": "Teach landowners about soil health",
      "effects": {
       "agri.ag_extension": 3,
       "agri.forestry_conservation": 1
@@ -4292,7 +4292,7 @@
     },
     {
      "id": "d",
-     "label": "Work out whether renting the pasture for cattle or planting hay makes more money this year",
+     "label": "Work out cattle vs hay for profit",
      "effects": {
       "agri.farm_management": 3,
       "agri.forestry_conservation": -1
@@ -4321,11 +4321,11 @@
   {
    "id": "agri.qx2",
    "stage": "refine",
-   "prompt": "Which first job would you actually take?",
+   "prompt": "Which first job would you take?",
    "choices": [
     {
      "id": "a",
-     "label": "Seasonal park ranger in a national forest: lead campfire talks, patrol trails, and join a fire crew if a fire starts",
+     "label": "Park ranger in a national forest",
      "effects": {
       "agri.forestry_conservation": 3,
       "agri.food_safety_quality": -2
@@ -4340,7 +4340,7 @@
     },
     {
      "id": "b",
-     "label": "Quality technician in a food plant near a city, with steady day-shift hours",
+     "label": "Quality tech in a food plant",
      "effects": {
       "agri.food_safety_quality": 2,
       "agri.food_product_dev": 1,
@@ -4355,7 +4355,7 @@
     },
     {
      "id": "c",
-     "label": "Extension assistant in a county office, planning 4-H events and farmer field days",
+     "label": "Extension assistant in a county office",
      "effects": {
       "agri.ag_extension": 2
      },
@@ -4368,7 +4368,7 @@
     },
     {
      "id": "d",
-     "label": "Herd manager trainee on a large dairy",
+     "label": "Herd manager trainee on a dairy",
      "effects": {
       "agri.animal_science": 2,
       "agri.forestry_conservation": -1

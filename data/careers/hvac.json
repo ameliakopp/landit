@@ -2481,11 +2481,11 @@
   {
    "id": "hvac.q1",
    "stage": "refine",
-   "prompt": "It's your first summer at an HVAC company and you get to choose which truck you ride in. Which one?",
+   "prompt": "Your first HVAC summer. Which truck?",
    "choices": [
     {
      "id": "a",
-     "label": "The service van: six house calls a day figuring out why people's AC quit, then explaining the fix to them",
+     "label": "Service: fix home AC calls",
      "effects": {
       "hvac.residential_service": 3,
       "hvac.installer": -1
@@ -2499,7 +2499,7 @@
     },
     {
      "id": "b",
-     "label": "The install truck: a three-person crew ripping out an old system and putting in a new heat pump by 5 p.m.",
+     "label": "Install: put in new systems",
      "effects": {
       "hvac.installer": 3,
       "hvac.controls": -1
@@ -2513,7 +2513,7 @@
     },
     {
      "id": "c",
-     "label": "The commercial truck: rooftop units on a hospital and an office tower",
+     "label": "Commercial: big rooftop units",
      "effects": {
       "hvac.commercial_service": 3,
       "hvac.residential_service": -1
@@ -2527,7 +2527,7 @@
     },
     {
      "id": "d",
-     "label": "The refrigeration truck: grocery stores and restaurants whose freezers and ice machines are acting up",
+     "label": "Refrigeration: store freezers",
      "effects": {
       "hvac.refrigeration": 3,
       "hvac.installer": -1
@@ -2557,11 +2557,11 @@
   {
    "id": "hvac.q2",
    "stage": "refine",
-   "prompt": "The top floor of an office building gets too hot every afternoon. Which part of fixing it do you want?",
+   "prompt": "An office's top floor gets too hot. Your fix?",
    "choices": [
     {
      "id": "a",
-     "label": "Go up on the roof, hook up gauges and meters to the rooftop unit, and find the failed part",
+     "label": "Find the broken part on the roof",
      "effects": {
       "hvac.commercial_service": 3,
       "hvac.residential_service": 1
@@ -2575,7 +2575,7 @@
     },
     {
      "id": "b",
-     "label": "Open a laptop, pull a week of temperature logs from the building's control system, and fix the bad schedule or program",
+     "label": "Fix the building's control program",
      "effects": {
       "hvac.controls": 3,
       "hvac.installer": -2
@@ -2590,7 +2590,7 @@
     },
     {
      "id": "c",
-     "label": "You work for that building: log the ticket, check on the tenants, and keep tracking it for weeks until it's solved for good",
+     "label": "Track it until it's solved",
      "effects": {
       "hvac.facilities": 3,
       "hvac.residential_service": -1
@@ -2604,7 +2604,7 @@
     },
     {
      "id": "d",
-     "label": "Rip out the undersized ductwork and install a bigger unit that can actually handle the load",
+     "label": "Install a bigger unit",
      "effects": {
       "hvac.installer": 3,
       "hvac.controls": -1
@@ -2633,11 +2633,11 @@
   {
    "id": "hvac.q3",
    "stage": "refine",
-   "prompt": "Your phone rings at 2 a.m. Which call would you actually want to take?",
+   "prompt": "Your phone rings at 2 a.m. Which call?",
    "choices": [
     {
      "id": "a",
-     "label": "A supermarket's freezer is at 20 degrees and rising with $40,000 of food inside",
+     "label": "A supermarket freezer warming up",
      "effects": {
       "hvac.refrigeration": 3,
       "hvac.facilities": -1
@@ -2651,7 +2651,7 @@
     },
     {
      "id": "b",
-     "label": "A family with a newborn has no heat and it's 15 degrees outside",
+     "label": "A family with no heat",
      "effects": {
       "hvac.residential_service": 3,
       "hvac.controls": -1
@@ -2665,7 +2665,7 @@
     },
     {
      "id": "c",
-     "label": "A hospital chiller tripped and the operating rooms are warming up",
+     "label": "A hospital chiller down",
      "effects": {
       "hvac.commercial_service": 3,
       "hvac.refrigeration": 1
@@ -2676,7 +2676,7 @@
     },
     {
      "id": "d",
-     "label": "None. I'd rather have a steady day shift and not be on call",
+     "label": "None, I want a day shift",
      "effects": {
       "hvac.installer": 2,
       "hvac.facilities": 2,
@@ -2708,11 +2708,11 @@
   {
    "id": "hvac.q4",
    "stage": "refine",
-   "prompt": "At the end of the year, which result would make you proudest?",
+   "prompt": "Which result would make you proudest?",
    "choices": [
     {
      "id": "a",
-     "label": "You signed up 120 families for maintenance plans and earned the biggest commission check in the shop",
+     "label": "Top sales in the shop",
      "effects": {
       "hvac.residential_service": 3,
       "hvac.facilities": -2
@@ -2726,7 +2726,7 @@
     },
     {
      "id": "b",
-     "label": "Your crew put in 200 systems and every one passed inspection the first time",
+     "label": "Every install passed inspection",
      "effects": {
       "hvac.installer": 3
      },
@@ -2739,7 +2739,7 @@
     },
     {
      "id": "c",
-     "label": "The building you look after had almost no comfort complaints and its energy bill dropped 15%",
+     "label": "Your building ran smooth and cheap",
      "effects": {
       "hvac.facilities": 2,
       "hvac.controls": 2,
@@ -2754,7 +2754,7 @@
     },
     {
      "id": "d",
-     "label": "You became the go-to tech for the biggest, most complicated machines in the region",
+     "label": "Go-to tech for big machines",
      "effects": {
       "hvac.commercial_service": 2,
       "hvac.refrigeration": 2
@@ -2781,11 +2781,11 @@
   {
    "id": "hvac.q5",
    "stage": "refine",
-   "prompt": "Your company will pay for one training course this winter. Which do you pick?",
+   "prompt": "Pick one training course this winter.",
    "choices": [
     {
      "id": "a",
-     "label": "Niagara 4 and BACnet: programming the computers that run building HVAC",
+     "label": "Programming building controls",
      "effects": {
       "hvac.controls": 3,
       "hvac.residential_service": -1
@@ -2799,7 +2799,7 @@
     },
     {
      "id": "b",
-     "label": "Brazing, pulling deep vacuum and safely handling the new A2L refrigerants",
+     "label": "Brazing and new refrigerants",
      "effects": {
       "hvac.installer": 2,
       "hvac.refrigeration": 1
@@ -2813,7 +2813,7 @@
     },
     {
      "id": "c",
-     "label": "Supermarket refrigeration racks, case controllers and ice machines",
+     "label": "Supermarket refrigeration",
      "effects": {
       "hvac.refrigeration": 3
      },
@@ -2823,7 +2823,7 @@
     },
     {
      "id": "d",
-     "label": "How to explain repair options to homeowners clearly and honestly",
+     "label": "Explaining repairs to homeowners",
      "effects": {
       "hvac.residential_service": 2,
       "hvac.controls": -1
@@ -2837,7 +2837,7 @@
     },
     {
      "id": "e",
-     "label": "Boiler and chiller plant operation for a license exam",
+     "label": "Boiler and chiller operation",
      "effects": {
       "hvac.facilities": 2,
       "hvac.commercial_service": 2
@@ -2864,11 +2864,11 @@
   {
    "id": "hvac.q6",
    "stage": "refine",
-   "prompt": "Picture a normal Tuesday five years from now. Which one sounds best?",
+   "prompt": "Which normal Tuesday sounds best?",
    "choices": [
     {
      "id": "a",
-     "label": "On your feet all day in attics, basements and backyards",
+     "label": "On your feet in attics and yards",
      "effects": {
       "hvac.installer": 2,
       "hvac.residential_service": 1,
@@ -2883,7 +2883,7 @@
     },
     {
      "id": "b",
-     "label": "Half the day on a laptop, half wiring and testing panels in mechanical rooms",
+     "label": "Half laptop, half wiring panels",
      "effects": {
       "hvac.controls": 3
      },
@@ -2897,7 +2897,7 @@
     },
     {
      "id": "c",
-     "label": "The same campus every day: a shop office, the boiler room, and coworkers you know",
+     "label": "Same campus, same coworkers",
      "effects": {
       "hvac.facilities": 3,
       "hvac.residential_service": -1
@@ -2911,7 +2911,7 @@
     },
     {
      "id": "d",
-     "label": "A different site every call: roofs, back rooms and machine rooms across town",
+     "label": "A new site every call",
      "effects": {
       "hvac.commercial_service": 2,
       "hvac.refrigeration": 2,

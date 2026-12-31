@@ -2841,11 +2841,11 @@
   {
    "id": "vet.q1",
    "stage": "refine",
-   "prompt": "A dog hit by a car is carried into the animal hospital at 6 p.m. Which job do you jump into?",
+   "prompt": "A hurt dog comes in. Which job do you take?",
    "choices": [
     {
      "id": "a",
-     "label": "Look at the x-rays, decide if the leg needs surgery tonight, and talk the family through the cost",
+     "label": "Read the x-rays and decide on surgery",
      "effects": {
       "vet.veterinarian": 3,
       "vet.vet_technician": 1,
@@ -2861,7 +2861,7 @@
     },
     {
      "id": "b",
-     "label": "Get an IV catheter in, start fluids and pain meds, and watch the monitor",
+     "label": "Start the IV, meds and monitoring",
      "effects": {
       "vet.vet_technician": 3,
       "vet.veterinarian": 1,
@@ -2876,7 +2876,7 @@
     },
     {
      "id": "c",
-     "label": "Hold the dog calm and still, then prep the kennel and clean the treatment room",
+     "label": "Hold the dog and clean up the room",
      "effects": {
       "vet.vet_assistant": 3,
       "vet.vet_technician": 1,
@@ -2892,7 +2892,7 @@
     },
     {
      "id": "d",
-     "label": "Honestly, none of these. I'd rather be working with animals somewhere other than a hospital",
+     "label": "None, I'd rather not work in a hospital",
      "effects": {
       "vet.zookeeper": 1,
       "vet.wildlife": 1,
@@ -2932,11 +2932,11 @@
   {
    "id": "vet.q2",
    "stage": "refine",
-   "prompt": "It is 7 a.m. on a summer Saturday. Where would you most want to be starting work?",
+   "prompt": "Saturday, 7 a.m. Where do you start work?",
    "choices": [
     {
      "id": "a",
-     "label": "Hosing out the rhino barn and weighing out produce for 20 animals before the zoo opens",
+     "label": "Cleaning and feeding at the zoo",
      "effects": {
       "vet.zookeeper": 3,
       "vet.animal_trainer": 1,
@@ -2952,7 +2952,7 @@
     },
     {
      "id": "b",
-     "label": "Hiking to a marsh with binoculars and a GPS to count nesting birds",
+     "label": "Counting birds out in a marsh",
      "effects": {
       "vet.wildlife": 3,
       "vet.zookeeper": -1,
@@ -2969,7 +2969,7 @@
     },
     {
      "id": "c",
-     "label": "Setting up a weekend adoption event and briefing 15 volunteers",
+     "label": "Running a pet adoption event",
      "effects": {
       "vet.shelter": 3,
       "vet.wildlife": -1,
@@ -2986,7 +2986,7 @@
     },
     {
      "id": "d",
-     "label": "Running a puppy class for six owners, or a training session with a sea lion",
+     "label": "Training puppies or a sea lion",
      "effects": {
       "vet.animal_trainer": 3,
       "vet.zookeeper": 1
@@ -3000,7 +3000,7 @@
     },
     {
      "id": "e",
-     "label": "Starting a shift in the animal hospital treatment area",
+     "label": "On shift at the animal hospital",
      "effects": {
       "vet.vet_technician": 2,
       "vet.vet_assistant": 2,
@@ -3046,11 +3046,11 @@
   {
    "id": "vet.q3",
    "stage": "refine",
-   "prompt": "A sea lion at the aquarium will not let anyone check a cut on its flipper. You have a month. What do you want to do?",
+   "prompt": "A sea lion won't let you check a cut. Your move?",
    "choices": [
     {
      "id": "a",
-     "label": "Teach it, with fish rewards, step by step to put its flipper on a mat and hold still",
+     "label": "Train it to hold still with rewards",
      "effects": {
       "vet.animal_trainer": 3,
       "vet.zookeeper": 1,
@@ -3066,7 +3066,7 @@
     },
     {
      "id": "b",
-     "label": "Watch it every day, log whether it is eating and swimming normally, and adjust its diet and habitat",
+     "label": "Watch it daily and adjust diet and habitat",
      "effects": {
       "vet.zookeeper": 3,
       "vet.wildlife": 1
@@ -3080,7 +3080,7 @@
     },
     {
      "id": "c",
-     "label": "Decide whether it needs sedation and antibiotics, and pick the drug and dose",
+     "label": "Decide on the drugs and dose",
      "effects": {
       "vet.veterinarian": 3,
       "vet.animal_trainer": -1
@@ -3094,7 +3094,7 @@
     },
     {
      "id": "d",
-     "label": "Set up the anesthesia and monitoring so the vet can treat it safely",
+     "label": "Run the anesthesia so the vet can treat it",
      "effects": {
       "vet.vet_technician": 3,
       "vet.animal_trainer": -1
@@ -3123,11 +3123,11 @@
   {
    "id": "vet.q4",
    "stage": "refine",
-   "prompt": "The county shelter is 30 dogs over capacity this week. Which piece do you take on?",
+   "prompt": "The shelter has 30 extra dogs. Your piece?",
    "choices": [
     {
      "id": "a",
-     "label": "Run a weekend adoption push: photos, bios, social posts and matching families to dogs",
+     "label": "Run an adoption push online",
      "effects": {
       "vet.shelter": 3,
       "vet.animal_trainer": -1
@@ -3143,7 +3143,7 @@
     },
     {
      "id": "b",
-     "label": "Work with the shy, jumpy dogs so they show well and get adopted",
+     "label": "Work with the shy, jumpy dogs",
      "effects": {
       "vet.animal_trainer": 3,
       "vet.shelter": 1
@@ -3157,7 +3157,7 @@
     },
     {
      "id": "c",
-     "label": "Examine the sick dogs and decide which ones can be treated quickly",
+     "label": "Examine and treat the sick dogs",
      "effects": {
       "vet.veterinarian": 3,
       "vet.vet_technician": 1,
@@ -3172,7 +3172,7 @@
     },
     {
      "id": "d",
-     "label": "Keep 30 extra dogs fed, walked and in clean kennels every day",
+     "label": "Keep the dogs fed, walked and clean",
      "effects": {
       "vet.vet_assistant": 2,
       "vet.zookeeper": 2,
@@ -3204,11 +3204,11 @@
   {
    "id": "vet.q5",
    "stage": "refine",
-   "prompt": "You are graduating soon and want to work with animals. Which next four years would you actually sign up for?",
+   "prompt": "Which next four years would you sign up for?",
    "choices": [
     {
      "id": "a",
-     "label": "Four more years of vet school, likely $150K+ in loans, then a starting salary well over $100K",
+     "label": "Vet school: big loans, big salary",
      "effects": {
       "vet.veterinarian": 3,
       "vet.vet_assistant": -1,
@@ -3224,7 +3224,7 @@
     },
     {
      "id": "b",
-     "label": "A 2-year vet tech program and the VTNE, then hands-on medical work right away",
+     "label": "A 2-year vet tech program",
      "effects": {
       "vet.vet_technician": 3,
       "vet.veterinarian": -1
@@ -3239,7 +3239,7 @@
     },
     {
      "id": "c",
-     "label": "Start working with animals now for modest pay and decide on more school later",
+     "label": "Work with animals now, school later",
      "effects": {
       "vet.vet_assistant": 2,
       "vet.shelter": 2,
@@ -3255,7 +3255,7 @@
     },
     {
      "id": "d",
-     "label": "A string of seasonal field jobs in different states, then a master's degree",
+     "label": "Seasonal field jobs, then a master's",
      "effects": {
       "vet.wildlife": 3,
       "vet.zookeeper": 1,
@@ -3271,7 +3271,7 @@
     },
     {
      "id": "e",
-     "label": "An apprenticeship with an experienced trainer, then building my own clients",
+     "label": "Train under a pro, then get my own clients",
      "effects": {
       "vet.animal_trainer": 3,
       "vet.veterinarian": -1
@@ -3303,11 +3303,11 @@
   {
    "id": "vet.q6",
    "stage": "refine",
-   "prompt": "At the end of a project, which result would make you proudest?",
+   "prompt": "Which result would make you proudest?",
    "choices": [
     {
      "id": "a",
-     "label": "A map and population trend from 3 months of my field data that changed a state's management plan",
+     "label": "My field data changed a wildlife plan",
      "effects": {
       "vet.wildlife": 3,
       "vet.shelter": -1,
@@ -3324,7 +3324,7 @@
     },
     {
      "id": "b",
-     "label": "200 animals adopted this quarter through the foster program I built",
+     "label": "200 animals adopted through my program",
      "effects": {
       "vet.shelter": 3,
       "vet.wildlife": -1
@@ -3339,7 +3339,7 @@
     },
     {
      "id": "c",
-     "label": "A rare species born at the zoo because I kept the parents healthy and calm",
+     "label": "A rare baby born at the zoo",
      "effects": {
       "vet.zookeeper": 3,
       "vet.wildlife": 1
@@ -3353,7 +3353,7 @@
     },
     {
      "id": "d",
-     "label": "A service dog I trained placed with a veteran who now leaves the house on his own",
+     "label": "A service dog I trained helps a veteran",
      "effects": {
       "vet.animal_trainer": 3,
       "vet.shelter": 1
@@ -3368,7 +3368,7 @@
     },
     {
      "id": "e",
-     "label": "A diagnosis nobody else caught, and the patient walking out of the hospital",
+     "label": "A diagnosis nobody else caught",
      "effects": {
       "vet.veterinarian": 3,
       "vet.vet_technician": 2,

@@ -2021,11 +2021,11 @@
   {
    "id": "campaign.q1",
    "stage": "refine",
-   "prompt": "Six weeks before Election Day your candidate is down 3 points. You get one free afternoon. What do you do with it?",
+   "prompt": "Your candidate is down. Free afternoon?",
    "choices": [
     {
      "id": "a",
-     "label": "Train 20 new volunteers on the door script and send them out knocking that evening",
+     "label": "Train volunteers to knock doors",
      "effects": {
       "campaign.field_organizing": 3,
       "polling.voter_file_targeting": -1,
@@ -2041,7 +2041,7 @@
     },
     {
      "id": "b",
-     "label": "Sit next to the candidate for four hours of donor calls and log every pledge",
+     "label": "Sit in on donor calls",
      "effects": {
       "campaign.finance": 3,
       "campaign.field_organizing": -1
@@ -2055,7 +2055,7 @@
     },
     {
      "id": "c",
-     "label": "Write and split-test a fundraising email that turns this week's news into donations",
+     "label": "Write a fundraising email",
      "effects": {
       "campaign.digital": 3,
       "campaign.research": -1
@@ -2070,7 +2070,7 @@
     },
     {
      "id": "d",
-     "label": "Pull the voter file and rebuild the list of persuadable voters for next weekend's canvass",
+     "label": "Rebuild the voter target list",
      "effects": {
       "polling.voter_file_targeting": 3,
       "campaign.field_organizing": 1,
@@ -2105,11 +2105,11 @@
   {
    "id": "campaign.q2",
    "stage": "refine",
-   "prompt": "At 9 p.m. an old video of your candidate starts spreading online. Which piece of the response do you want?",
+   "prompt": "An old video goes viral. Your part?",
    "choices": [
     {
      "id": "a",
-     "label": "Write the statement and call reporters back before their deadlines",
+     "label": "Write the statement, call reporters",
      "effects": {
       "polcomms.press_office": 3,
       "polling.voter_file_targeting": -1
@@ -2124,7 +2124,7 @@
     },
     {
      "id": "b",
-     "label": "Dig through old clips and records to find the full context, and anything on the opponent that's worse",
+     "label": "Dig up context and opposition research",
      "effects": {
       "campaign.research": 3,
       "polcomms.press_office": 1,
@@ -2140,7 +2140,7 @@
     },
     {
      "id": "c",
-     "label": "Get a 'stand with us' email and text out to supporters by midnight",
+     "label": "Send a rally email to supporters",
      "effects": {
       "campaign.digital": 3,
       "campaign.finance": 1
@@ -2154,7 +2154,7 @@
     },
     {
      "id": "d",
-     "label": "Rework tomorrow's schedule so the candidate is in front of friendly crowds, and brief the advance team",
+     "label": "Rework the candidate's schedule",
      "effects": {
       "campaign.management_operations": 3,
       "campaign.research": -1
@@ -2183,11 +2183,11 @@
   {
    "id": "campaign.q3",
    "stage": "refine",
-   "prompt": "Your boss will judge you on one number every Monday. Which number do you want it to be?",
+   "prompt": "Which number do you want to own?",
    "choices": [
     {
      "id": "a",
-     "label": "Doors knocked and volunteer shifts filled in your area",
+     "label": "Doors knocked and volunteers",
      "effects": {
       "campaign.field_organizing": 3,
       "polling.voter_file_targeting": -1
@@ -2201,7 +2201,7 @@
     },
     {
      "id": "b",
-     "label": "Dollars raised compared with the monthly finance plan",
+     "label": "Dollars raised",
      "effects": {
       "campaign.finance": 3,
       "polcomms.press_office": -1
@@ -2215,7 +2215,7 @@
     },
     {
      "id": "c",
-     "label": "Email list growth and dollars raised per email sent",
+     "label": "Email list growth",
      "effects": {
       "campaign.digital": 3,
       "campaign.field_organizing": -1
@@ -2229,7 +2229,7 @@
     },
     {
      "id": "d",
-     "label": "Whether every team hit its goals and the campaign stayed on budget",
+     "label": "Teams on goal and on budget",
      "effects": {
       "campaign.management_operations": 3,
       "campaign.research": -1
@@ -2244,7 +2244,7 @@
     },
     {
      "id": "e",
-     "label": "How many of your target voters were actually contacted, by precinct",
+     "label": "Target voters contacted",
      "effects": {
       "polling.voter_file_targeting": 2,
       "campaign.digital": 1
@@ -2273,11 +2273,11 @@
   {
    "id": "campaign.q4",
    "stage": "refine",
-   "prompt": "You finally have a quiet morning at headquarters. Which task do you pick up first?",
+   "prompt": "Quiet morning at HQ. First task?",
    "choices": [
     {
      "id": "a",
-     "label": "Read ten years of the opponent's votes and tax filings and log each finding with its source",
+     "label": "Research the opponent's record",
      "effects": {
       "campaign.research": 3,
       "campaign.management_operations": -1
@@ -2292,7 +2292,7 @@
     },
     {
      "id": "b",
-     "label": "Clean duplicate records in VAN and write a query counting contacts by precinct",
+     "label": "Clean up the voter data",
      "effects": {
       "polling.voter_file_targeting": 3,
       "polcomms.press_office": -1
@@ -2306,7 +2306,7 @@
     },
     {
      "id": "c",
-     "label": "Draft the press release and three talking points for tomorrow's policy rollout",
+     "label": "Draft a press release",
      "effects": {
       "polcomms.press_office": 3,
       "polling.voter_file_targeting": -1
@@ -2320,7 +2320,7 @@
     },
     {
      "id": "d",
-     "label": "Confirm the venue, sound system and route for Saturday's rally",
+     "label": "Lock down rally logistics",
      "effects": {
       "campaign.management_operations": 2,
       "campaign.field_organizing": 1,
@@ -2350,11 +2350,11 @@
   {
    "id": "campaign.q5",
    "stage": "refine",
-   "prompt": "Picture a normal Tuesday in October. Where do you want to be spending most of it?",
+   "prompt": "Where do you spend an October Tuesday?",
    "choices": [
     {
      "id": "a",
-     "label": "In a field office and on doorsteps, talking with people you've never met",
+     "label": "Knocking on doors",
      "effects": {
       "campaign.field_organizing": 3,
       "polling.voter_file_targeting": -2,
@@ -2370,7 +2370,7 @@
     },
     {
      "id": "b",
-     "label": "In a small room with the candidate, on the phone asking people for money",
+     "label": "Calling donors with the candidate",
      "effects": {
       "campaign.finance": 3,
       "campaign.digital": -1
@@ -2384,7 +2384,7 @@
     },
     {
      "id": "c",
-     "label": "At a laptop, maybe from home, writing and testing messages that go to thousands",
+     "label": "Writing messages on a laptop",
      "effects": {
       "campaign.digital": 2,
       "polling.voter_file_targeting": 1,
@@ -2400,7 +2400,7 @@
     },
     {
      "id": "d",
-     "label": "On the road with the candidate, juggling the schedule and the reporters",
+     "label": "On the road with the candidate",
      "effects": {
       "polcomms.press_office": 2,
       "campaign.management_operations": 2,
@@ -2432,11 +2432,11 @@
   {
    "id": "campaign.q6",
    "stage": "refine",
-   "prompt": "The team wants to attack the opponent over a vote on school funding. What part of getting it right do you want?",
+   "prompt": "Attacking a school vote. Your part?",
    "choices": [
     {
      "id": "a",
-     "label": "Find the bill, the roll call and the budget documents to prove exactly what they voted for",
+     "label": "Find proof of how they voted",
      "effects": {
       "campaign.research": 3,
       "campaign.field_organizing": -1
@@ -2450,7 +2450,7 @@
     },
     {
      "id": "b",
-     "label": "Test two versions of the message on a sample of voters and report which one moves more people",
+     "label": "Test which message works",
      "effects": {
       "polling.voter_file_targeting": 2,
       "campaign.digital": 1,
@@ -2465,7 +2465,7 @@
     },
     {
      "id": "c",
-     "label": "Write how the candidate says it in the debate and handle the reporters afterward",
+     "label": "Prep the debate line and press",
      "effects": {
       "polcomms.press_office": 3,
       "polling.voter_file_targeting": -1
@@ -2479,7 +2479,7 @@
     },
     {
      "id": "d",
-     "label": "Teach 50 volunteers how to bring it up naturally at the door",
+     "label": "Train volunteers to bring it up",
      "effects": {
       "campaign.field_organizing": 2,
       "campaign.management_operations": 1,

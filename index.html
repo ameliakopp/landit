@@ -2553,6 +2553,7 @@ main.trx .trx-next{display:grid;grid-template-columns:1fr;gap:14px}main.trx .trx
 @media(min-width:900px){.qz-body .qq,.stq .stq-h{font-size:34px!important}}
 .qz-body .tiles .tile span,.qz-body .plabel{font-weight:400!important}
 .cp-n{font-size:14px;color:#6B7080;margin:0 0 10px;text-align:center}
+.qprog2{display:flex;align-items:center;gap:12px}.qprog2 .qp-bar{flex:1}.qprog2 .qp-pc{font-size:14px;font-weight:600;color:#6B7080;min-width:38px;text-align:right}
 </style>
 </head>
 <body>
@@ -4089,7 +4090,7 @@ function qPct(k){const d=S.draft[k],a=d.a,vis=qVisible(k,a),q=QUIZ[k].qs[d.i],id
   return Math.min(100,Math.round(100*(idx+f*.95)/N))}
 function qBar(k){const d=S.draft[k],vis=qVisible(k,d.a),idx=vis.indexOf(QUIZ[k].qs[d.i]),p=qPct(k),t=jT(d.a);
   if(t){const st=jStageOf(k,QUIZ[k].qs[d.i]),V=vis.filter(q=>q.kind!=="checkpoint"&&jStageOf(k,q)===st),i=V.indexOf(QUIZ[k].qs[d.i]);
-    return `<div class="qprog"><span class="qp-n"><b>Checkpoint ${jNum(st,t)} of 3</b> · ${{hire:"How hirable",field:t==="A"?"Your fit":"Your field",role:"Your role"}[st]}</span><span class="qp-bar"><i style="width:${Math.max(2,p)}%"></i></span><b class="qp-pct">${p}%</b></div>`}
+    return `<div class="qprog qprog2" data-cp="Checkpoint ${jNum(st,t)} of 3"><span class="qp-bar"><i style="width:${Math.max(2,p)}%"></i></span><b class="qp-pc">${p}%</b></div>`}
   return `<div class="qprog"><span class="qp-n">Question ${idx+1} of ${vis.length}</span><span class="qp-bar"><i style="width:${Math.max(2,p)}%"></i></span><b class="qp-pct">${p}%</b></div>`}
 /* ---------- quiz imagery: every image lives here, so any one can be swapped in seconds ----------
    career quiz = real industry photos (clean photo cards); readiness quiz = memes (tilted polaroids) */
@@ -4962,7 +4963,7 @@ document.addEventListener("input",e=>{const t=e.target;
   else if(t.dataset.xp!=null){S.profile.experience[+t.dataset.xp][t.dataset.f]=t.value;save()}
   else if(t.matches("[data-qtext]")){const k=route().slice(2),d=S.draft[k],q=QUIZ[k].qs[d.i];d.a[t.dataset.pid||q.id]=t.value;if((t.dataset.pid||q.id)==="c_lilink"&&liClean(t.value))(S.profile||(S.profile={})).linkedinUrl=liClean(t.value);if(t.dataset.pid==="c_jd")jdTyped(d.a);save();footSync(k);if(q.kind==="combo"){clearTimeout(UI.revT);UI.revT=setTimeout(()=>{if(route()==="q-"+k&&(t.type==="url"||shownParts(q,d.a).length!==(UI.partsShown||{})[q.id]))render()},700)}}});
 document.addEventListener("input",e=>{if(e.target.matches("[data-slider]")){const k=route().slice(2),d=S.draft[k],q=QUIZ[k].qs[d.i],v=+e.target.value;d.a[e.target.dataset.pid||q.id]=v;save();$("#sl-n").textContent=v;$("#sl-l").textContent=selfLabel(v);footSync(k)}});
-function footSync(k){{const p=qPct(k),bi=$(".qp-bar i"),bn=$(".qp-pct");if(bi)bi.style.width=Math.max(2,p)+"%";if(bn)bn.textContent=p+"%"}const d=S.draft[k],q=QUIZ[k].qs[d.i],ok=qOk(q,d.a),b=$(".qz-foot .go");if(!b)return;const last=qVisible(k,d.a).indexOf(q)===qVisible(k,d.a).length-1;b.disabled=!ok&&!q.optional;b.innerHTML=(!ok&&q.optional?"Skip":last?"Show me the truth":"Next")+"<i>→</i>"}
+function footSync(k){{const p=qPct(k),bi=$(".qp-bar i"),bn=$(".qp-pct,.qp-pc");if(bi)bi.style.width=Math.max(2,p)+"%";if(bn)bn.textContent=p+"%"}const d=S.draft[k],q=QUIZ[k].qs[d.i],ok=qOk(q,d.a),b=$(".qz-foot .go");if(!b)return;const last=qVisible(k,d.a).indexOf(q)===qVisible(k,d.a).length-1;b.disabled=!ok&&!q.optional;b.innerHTML=(!ok&&q.optional?"Skip":last?"Show me the truth":"Next")+"<i>→</i>"}
 document.addEventListener("input",e=>{if(e.target.matches&&e.target.matches("[data-mx]"))mxInput(e.target)});
 document.addEventListener("change",e=>{if(e.target.matches("[data-avatar]"))handleAvatar(e.target.files[0]);if(e.target.matches("[data-resume]"))handleResume(e.target.files[0]);if(e.target.matches("[data-qfile]"))handleQFile(e.target.files[0],e.target.dataset.qfile,e.target.dataset.pid)});
 async function handleQFile(file,doc,pid){if(!file)return;const k=route().slice(2),d=S.draft[k];UI.fileSt=UI.fileSt||{};
@@ -5281,7 +5282,7 @@ function jRoleName(a){const r=jRoleId();if(r)return CDB.profiles.find(p=>p.id===
 function jFieldName(a){const F=lineFam(a);if(F)return F.name.toLowerCase();const d=targetDir(a);return d?fHead(d):"this field"}
 function jCoType(a){if(!a._from)return null;const e=((S.answers.career||{}).c_kenv||{}).e1;return e==="corp"?"big company":e==="startup"?"small startup":null}
 function vCheckpoint(k,q,a){const V=cpView(q,a);if(!V&&!CDB&&!CDB_ERR)return specWait("Narrowing it down");if(!V){setTimeout(()=>qNext(k),0);return shell(`<main class="screen center"></main>`)}const open=UI.cpAlt===q.id;
-  return shell(`<main class="screen anim-in crs cpx" data-q="${q.id}"><p class="qp-n cp-n"><b>Checkpoint ${jNum(q.cp===1?"field":"role",jT(a))} of 3</b></p>
+  return shell(`<main class="screen anim-in crs cpx" data-q="${q.id}"><span hidden data-cp="Checkpoint ${jNum(q.cp===1?"field":"role",jT(a))} of 3"></span>
     ${jSteps(q.cp===1?"field":"role",jT(a))}
     <section class="crs-hero cp-hero">
       <div class="crs-txt"><p class="kick crs-kick">${V.kick} <b>${V.pct}%</b></p>

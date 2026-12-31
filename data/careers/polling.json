@@ -1859,11 +1859,11 @@
   {
    "id": "polling.q1",
    "stage": "refine",
-   "prompt": "Three weeks before a governor's race, a new poll shows your side down 4 points. You get one free afternoon. What do you do with it?",
+   "prompt": "Your side is down 4 points. One free afternoon. You...",
    "choices": [
     {
      "id": "a",
-     "label": "Rewrite next week's survey to test which of three arguments moves undecided voters the most",
+     "label": "Test which message moves undecided voters",
      "effects": {
       "polling.campaign_polling": 3,
       "polling.election_data_journalism": -1
@@ -1877,7 +1877,7 @@
     },
     {
      "id": "b",
-     "label": "Pull 40,000 low-turnout supporters from the voter file and cut them into walk lists for Saturday's canvass",
+     "label": "Build walk lists for Saturday's canvass",
      "effects": {
       "polling.voter_file_targeting": 3,
       "research.survey_research": -2
@@ -1892,7 +1892,7 @@
     },
     {
      "id": "c",
-     "label": "Rerun the turnout model with this week's early-vote returns to check if the race really looks like the poll",
+     "label": "Rerun the turnout model with early votes",
      "effects": {
       "polling.political_data_science": 3
      },
@@ -1906,7 +1906,7 @@
     },
     {
      "id": "d",
-     "label": "Write a public explainer on why polls of this race disagree and what the margin of error really means",
+     "label": "Explain why the polls disagree",
      "effects": {
       "polling.election_data_journalism": 3,
       "research.survey_research": 1,
@@ -1941,11 +1941,11 @@
   {
    "id": "polling.q2",
    "stage": "refine",
-   "prompt": "Your survey results just came back and one finding is surprising. What do you want to do next?",
+   "prompt": "Your survey has a surprise. What next?",
    "choices": [
     {
      "id": "a",
-     "label": "Spend the week checking the weighting, question order and past waves before anyone publishes it",
+     "label": "Double-check everything before publishing",
      "effects": {
       "research.survey_research": 3,
       "polling.election_data_journalism": -1
@@ -1960,7 +1960,7 @@
     },
     {
      "id": "b",
-     "label": "Turn it into a two-page memo tonight with a clear recommendation for the client call tomorrow",
+     "label": "Write a memo for tomorrow's client call",
      "effects": {
       "polling.campaign_polling": 3,
       "research.survey_research": -1
@@ -1975,7 +1975,7 @@
     },
     {
      "id": "c",
-     "label": "Make a chart and a 600-word story that goes live by noon",
+     "label": "Make a chart and a story by noon",
      "effects": {
       "polling.election_data_journalism": 3,
       "research.survey_research": -1
@@ -1990,7 +1990,7 @@
     },
     {
      "id": "d",
-     "label": "Feed the answers into a model that predicts support for every voter in the state",
+     "label": "Feed it into a voter prediction model",
      "effects": {
       "polling.political_data_science": 3,
       "polling.voter_file_targeting": 1
@@ -2018,11 +2018,11 @@
   {
    "id": "polling.q3",
    "stage": "refine",
-   "prompt": "Which internship result would you most want to show in a job interview?",
+   "prompt": "Which internship win would you show off?",
    "choices": [
     {
      "id": "a",
-     "label": "A national report on how Americans view an issue, with your charts and your name in the credits",
+     "label": "A national report with my charts",
      "effects": {
       "research.survey_research": 3
      },
@@ -2035,7 +2035,7 @@
     },
     {
      "id": "b",
-     "label": "A Python model that scored 6 million voters, plus a test showing it beat the old one",
+     "label": "A model that scored 6 million voters",
      "effects": {
       "polling.political_data_science": 3,
       "polling.campaign_polling": -1
@@ -2049,7 +2049,7 @@
     },
     {
      "id": "c",
-     "label": "Thirty turf lists in VAN that organizers used every weekend, and a dashboard tracking doors against goal",
+     "label": "Turf lists organizers used every week",
      "effects": {
       "polling.voter_file_targeting": 3,
       "polling.political_data_science": -1
@@ -2063,7 +2063,7 @@
     },
     {
      "id": "d",
-     "label": "A message-testing deck that changed what the candidate said in their TV ad",
+     "label": "A deck that changed a candidate's ad",
      "effects": {
       "polling.campaign_polling": 3,
       "research.survey_research": -1
@@ -2077,7 +2077,7 @@
     },
     {
      "id": "e",
-     "label": "An interactive results map that 50,000 people shared on election night",
+     "label": "An election-night map people shared",
      "effects": {
       "polling.election_data_journalism": 3
      },
@@ -2105,11 +2105,11 @@
   {
    "id": "polling.q4",
    "stage": "refine",
-   "prompt": "It's 11 p.m. on election night. Where do you want to be?",
+   "prompt": "11 p.m. on election night. Where are you?",
    "choices": [
     {
      "id": "a",
-     "label": "On a decision desk, deciding whether the county results are strong enough to call a Senate race on air",
+     "label": "On a decision desk, calling races",
      "effects": {
       "polling.election_data_journalism": 3,
       "polling.political_data_science": 1
@@ -2124,7 +2124,7 @@
     },
     {
      "id": "b",
-     "label": "In the campaign data room, matching flagged mail ballots to voters so volunteers can help fix them tomorrow",
+     "label": "In the data room, helping fix ballots",
      "effects": {
       "polling.voter_file_targeting": 3
      },
@@ -2138,7 +2138,7 @@
     },
     {
      "id": "c",
-     "label": "Asleep. The work you care about is the careful post-election study of who voted and why, published in spring",
+     "label": "Asleep. I do the study in spring",
      "effects": {
       "research.survey_research": 2,
       "polling.political_data_science": 2,
@@ -2154,7 +2154,7 @@
     },
     {
      "id": "d",
-     "label": "On the phone with your client, already explaining what tonight means for their message next cycle",
+     "label": "On the phone telling a client what it means",
      "effects": {
       "polling.campaign_polling": 2
      },
@@ -2183,11 +2183,11 @@
   {
    "id": "polling.q5",
    "stage": "refine",
-   "prompt": "A nonprofit gives your team $20,000 to answer: does texting young voters actually raise turnout? How would you spend it?",
+   "prompt": "Does texting raise youth turnout? How do you test it?",
    "choices": [
     {
      "id": "a",
-     "label": "Randomly split 50,000 young voters into texted and not-texted groups, then compare turnout in the voter file after the election",
+     "label": "Run an experiment and compare turnout",
      "effects": {
       "polling.political_data_science": 3
      },
@@ -2201,7 +2201,7 @@
     },
     {
      "id": "b",
-     "label": "Survey 1,000 young people about how they decide whether to vote and what reminders they notice",
+     "label": "Survey young people on why they vote",
      "effects": {
       "research.survey_research": 2,
       "polling.campaign_polling": 1
@@ -2215,7 +2215,7 @@
     },
     {
      "id": "c",
-     "label": "Build the list of young voters in the target districts and run the texting program so it reaches them on time",
+     "label": "Build the list and run the texts",
      "effects": {
       "polling.voter_file_targeting": 3,
       "research.survey_research": -1
@@ -2229,7 +2229,7 @@
     },
     {
      "id": "d",
-     "label": "After the election, analyze youth turnout by state and publish a story with maps",
+     "label": "Analyze youth turnout and map it",
      "effects": {
       "polling.election_data_journalism": 2,
       "research.survey_research": 1
@@ -2257,11 +2257,11 @@
   {
    "id": "polling.q6",
    "stage": "refine",
-   "prompt": "Whose feedback on your work would you most want to get each week?",
+   "prompt": "Whose feedback do you want each week?",
    "choices": [
     {
      "id": "a",
-     "label": "A campaign manager who paid for answers and needs them by Thursday",
+     "label": "A campaign manager who needs answers",
      "effects": {
       "polling.campaign_polling": 3,
       "research.survey_research": -2
@@ -2276,7 +2276,7 @@
     },
     {
      "id": "b",
-     "label": "An editor who sharpens your story before millions read it",
+     "label": "An editor sharpening my story",
      "effects": {
       "polling.election_data_journalism": 3
      },
@@ -2289,7 +2289,7 @@
     },
     {
      "id": "c",
-     "label": "Field organizers who need clean lists every morning",
+     "label": "Organizers who need clean lists",
      "effects": {
       "polling.voter_file_targeting": 3,
       "polling.political_data_science": -1
@@ -2303,7 +2303,7 @@
     },
     {
      "id": "d",
-     "label": "A methodologist who questions every word of your survey question",
+     "label": "A survey expert questioning every word",
      "effects": {
       "research.survey_research": 3,
       "polling.campaign_polling": -1
@@ -2317,7 +2317,7 @@
     },
     {
      "id": "e",
-     "label": "A senior data scientist reviewing your code and model checks",
+     "label": "A data scientist checking my code",
      "effects": {
       "polling.political_data_science": 2
      },

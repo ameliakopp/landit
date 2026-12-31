@@ -2725,11 +2725,11 @@
   {
    "id": "insure.q1",
    "stage": "refine",
-   "prompt": "A 12-location restaurant chain wants insurance from your company. Which piece of the job do you want?",
+   "prompt": "A restaurant chain wants insurance. Your part?",
    "choices": [
     {
      "id": "a",
-     "label": "Read their five years of past claims and decide if we offer a policy, at what price and with what deductible",
+     "label": "Decide if we cover them and price it",
      "effects": {
       "insure.underwriting": 3,
       "insure.actuarial": 1
@@ -2743,7 +2743,7 @@
     },
     {
      "id": "b",
-     "label": "Visit two of the kitchens and check the grease hoods, fire suppression and slip hazards",
+     "label": "Inspect their kitchens for hazards",
      "effects": {
       "insure.loss_control": 3,
       "insure.claims": 1,
@@ -2759,7 +2759,7 @@
     },
     {
      "id": "c",
-     "label": "Gather the chain's info, send it to eight insurers and put the quotes side by side for the owner",
+     "label": "Shop their policy to insurers",
      "effects": {
       "insure.broker_account_mgmt": 3,
       "insure.agency_sales": 1
@@ -2774,7 +2774,7 @@
     },
     {
      "id": "d",
-     "label": "Use data from thousands of restaurants to set the base rate every restaurant in the state pays",
+     "label": "Set base rates from big data",
      "effects": {
       "insure.actuarial": 3,
       "insure.cat_modeling": 1,
@@ -2790,7 +2790,7 @@
     },
     {
      "id": "e",
-     "label": "Map all 12 locations against flood, wildfire and hurricane zones and estimate the chain’s loss in a worst-case year",
+     "label": "Map their disaster risk",
      "effects": {
       "insure.cat_modeling": 3,
       "insure.underwriting": 1,
@@ -2814,11 +2814,11 @@
   {
    "id": "insure.q2",
    "stage": "refine",
-   "prompt": "A major hurricane just hit Florida. Where do you want to be the next week?",
+   "prompt": "A hurricane just hit. Where do you want to be?",
    "choices": [
     {
      "id": "a",
-     "label": "On the ground, inspecting damaged homes and meeting the families who filed claims",
+     "label": "Inspecting damaged homes",
      "effects": {
       "insure.claims": 3,
       "insure.loss_control": 1,
@@ -2836,7 +2836,7 @@
     },
     {
      "id": "b",
-     "label": "At a desk running the storm through a model to tell executives how much we will likely pay",
+     "label": "Modeling what we'll pay out",
      "effects": {
       "insure.cat_modeling": 3,
       "insure.actuarial": 1
@@ -2852,7 +2852,7 @@
     },
     {
      "id": "c",
-     "label": "Calling every client in the area to help them file and reassure them",
+     "label": "Helping clients file claims",
      "effects": {
       "insure.agency_sales": 2,
       "insure.broker_account_mgmt": 2
@@ -2867,7 +2867,7 @@
     },
     {
      "id": "d",
-     "label": "Deciding whether we should keep writing new home policies near the coast after this",
+     "label": "Deciding if we keep selling there",
      "effects": {
       "insure.underwriting": 3,
       "insure.cat_modeling": 1
@@ -2901,11 +2901,11 @@
   {
    "id": "insure.q3",
    "stage": "refine",
-   "prompt": "Two offers, same company. Which pay setup would you actually sign?",
+   "prompt": "Which pay setup would you sign?",
    "choices": [
     {
      "id": "a",
-     "label": "Low base, uncapped commission on every policy you sell and renew",
+     "label": "Low base, big commission",
      "effects": {
       "insure.agency_sales": 3,
       "insure.broker_account_mgmt": 1,
@@ -2922,7 +2922,7 @@
     },
     {
      "id": "b",
-     "label": "Solid salary plus a raise each time you pass a professional exam",
+     "label": "Salary plus raises for exams",
      "effects": {
       "insure.actuarial": 3,
       "insure.cat_modeling": 1,
@@ -2938,7 +2938,7 @@
     },
     {
      "id": "c",
-     "label": "Salary plus a company car and a territory you plan yourself",
+     "label": "Salary plus a company car",
      "effects": {
       "insure.loss_control": 3,
       "insure.claims": 1
@@ -2953,7 +2953,7 @@
     },
     {
      "id": "d",
-     "label": "Salary plus a bonus based on whether the accounts you handle make money",
+     "label": "Salary plus bonus if accounts profit",
      "effects": {
       "insure.underwriting": 2,
       "insure.broker_account_mgmt": 2
@@ -2967,7 +2967,7 @@
     },
     {
      "id": "e",
-     "label": "Salary plus a bonus when your storm and wildfire loss estimates hold up after a real event",
+     "label": "Salary plus bonus for good forecasts",
      "effects": {
       "insure.cat_modeling": 3,
       "insure.actuarial": -1,
@@ -2992,11 +2992,11 @@
   {
    "id": "insure.q4",
    "stage": "refine",
-   "prompt": "Your manager offers to pay for one training course. Which do you pick?",
+   "prompt": "Pick one training course.",
    "choices": [
     {
      "id": "a",
-     "label": "SQL, Python and GIS for mapping where our insured buildings cluster",
+     "label": "SQL, Python and mapping",
      "effects": {
       "insure.cat_modeling": 3,
       "insure.actuarial": 1,
@@ -3011,7 +3011,7 @@
     },
     {
      "id": "b",
-     "label": "Probability and statistics prep for an actuarial exam",
+     "label": "Stats for actuary exams",
      "effects": {
       "insure.actuarial": 3
      },
@@ -3025,7 +3025,7 @@
     },
     {
      "id": "c",
-     "label": "Xactimate certification for writing property damage estimates",
+     "label": "Writing damage estimates",
      "effects": {
       "insure.claims": 3,
       "insure.loss_control": 1
@@ -3039,7 +3039,7 @@
     },
     {
      "id": "d",
-     "label": "OSHA 30 and fire protection basics so you can spot hazards on a site",
+     "label": "Spotting safety hazards",
      "effects": {
       "insure.loss_control": 3,
       "insure.claims": 1
@@ -3054,7 +3054,7 @@
     },
     {
      "id": "e",
-     "label": "Negotiation and commercial insurance coverage (CPCU courses)",
+     "label": "Negotiation and coverage",
      "effects": {
       "insure.underwriting": 2,
       "insure.broker_account_mgmt": 2,
@@ -3084,11 +3084,11 @@
   {
    "id": "insure.q5",
    "stage": "refine",
-   "prompt": "A business owner is on the phone, angry that their insurance price went up 30%. What part do you want?",
+   "prompt": "A client's price went up and they're mad. Your part?",
    "choices": [
     {
      "id": "a",
-     "label": "Stay on the call, explain why, and go shop their policy with other insurers to find a better deal",
+     "label": "Explain it and shop a better deal",
      "effects": {
       "insure.broker_account_mgmt": 3,
       "insure.agency_sales": 2,
@@ -3105,7 +3105,7 @@
     },
     {
      "id": "b",
-     "label": "Dig into their claims history and decide whether you can justify giving them a credit",
+     "label": "Decide if they get a credit",
      "effects": {
       "insure.underwriting": 3
      },
@@ -3118,7 +3118,7 @@
     },
     {
      "id": "c",
-     "label": "Offer to visit their site and find what keeps causing their losses",
+     "label": "Visit and find what causes losses",
      "effects": {
       "insure.loss_control": 3
      },
@@ -3131,7 +3131,7 @@
     },
     {
      "id": "d",
-     "label": "Skip the call; fix the rating model so price increases are fair across all customers",
+     "label": "Make the pricing model fairer",
      "effects": {
       "insure.actuarial": 2,
       "insure.cat_modeling": 1,
@@ -3162,11 +3162,11 @@
   {
    "id": "insure.q6",
    "stage": "refine",
-   "prompt": "Pick the workday you would least mind doing every week.",
+   "prompt": "Which workday could you do every week?",
    "choices": [
     {
      "id": "a",
-     "label": "40 calls with new leads, three quotes sent, one sale closed",
+     "label": "Sales calls and closing deals",
      "effects": {
       "insure.agency_sales": 3,
       "insure.claims": -1,
@@ -3183,7 +3183,7 @@
     },
     {
      "id": "b",
-     "label": "Driving to four plants and warehouses, then writing up what you saw",
+     "label": "Visiting sites and writing it up",
      "effects": {
       "insure.loss_control": 3,
       "insure.claims": 1
@@ -3198,7 +3198,7 @@
     },
     {
      "id": "c",
-     "label": "15 phone calls with people whose cars were damaged, then settling three claims",
+     "label": "Settling car damage claims",
      "effects": {
       "insure.claims": 3,
       "insure.agency_sales": -1
@@ -3213,7 +3213,7 @@
     },
     {
      "id": "d",
-     "label": "A quiet day cleaning a big dataset and running one long model",
+     "label": "Quiet day with data and models",
      "effects": {
       "insure.actuarial": 2,
       "insure.cat_modeling": 2,
@@ -3229,7 +3229,7 @@
     },
     {
      "id": "e",
-     "label": "Working through ten account files and deciding yes, no or yes-with-conditions on each",
+     "label": "Saying yes or no on accounts",
      "effects": {
       "insure.underwriting": 3,
       "insure.broker_account_mgmt": 1

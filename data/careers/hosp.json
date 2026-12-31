@@ -2513,11 +2513,11 @@
   {
    "id": "hosp.q1",
    "stage": "refine",
-   "prompt": "It's a sold-out Saturday at a 300-room hotel. Which problem do you want on your desk?",
+   "prompt": "Sold-out Saturday at a hotel. Your problem?",
    "choices": [
     {
      "id": "a",
-     "label": "A family's room isn't ready, they're upset in the lobby, and 40 more check-ins are lined up behind them",
+     "label": "Calm an upset guest at check-in",
      "effects": {
       "hosp.hotel_operations": 3,
       "hosp.revenue_management": -1,
@@ -2532,7 +2532,7 @@
     },
     {
      "id": "b",
-     "label": "The hotel restaurant has a 45-minute wait and two servers just called out",
+     "label": "Fix a short-staffed restaurant",
      "effects": {
       "hosp.restaurant_management": 3,
       "hosp.hotel_investment": -1
@@ -2546,7 +2546,7 @@
     },
     {
      "id": "c",
-     "label": "A concert was just announced: decide whether the last 10 rooms should go from $289 to $349",
+     "label": "Set room prices for a concert",
      "effects": {
       "hosp.revenue_management": 3,
       "hosp.hotel_operations": -1
@@ -2560,7 +2560,7 @@
     },
     {
      "id": "d",
-     "label": "A supplier shorted the fish for tonight's 250-person wedding dinner and the menu needs a fix in two hours",
+     "label": "Fix the wedding menu fast",
      "effects": {
       "hosp.culinary_management": 3,
       "hosp.revenue_management": -1
@@ -2595,11 +2595,11 @@
   {
    "id": "hosp.q2",
    "stage": "refine",
-   "prompt": "A company emails asking about 80 rooms and a dinner for its March sales kickoff. Which part do you want to own?",
+   "prompt": "A company wants rooms and a dinner. Your part?",
    "choices": [
     {
      "id": "a",
-     "label": "Call them back today, learn their budget and win it before the hotel across the street does",
+     "label": "Win the booking",
      "effects": {
       "hosp.hotel_sales": 3,
       "hosp.culinary_management": -1
@@ -2614,7 +2614,7 @@
     },
     {
      "id": "b",
-     "label": "Work out whether 80 rooms that week would push out guests paying more, and set the group rate",
+     "label": "Set the group room rate",
      "effects": {
       "hosp.revenue_management": 2,
       "hosp.hotel_sales": 1,
@@ -2629,7 +2629,7 @@
     },
     {
      "id": "c",
-     "label": "Design the dinner menu and price it so the food cost stays under 30%",
+     "label": "Design and price the menu",
      "effects": {
       "hosp.culinary_management": 2,
       "hosp.restaurant_management": 1
@@ -2643,7 +2643,7 @@
     },
     {
      "id": "d",
-     "label": "Plan how the front desk and housekeeping handle 80 people arriving at once",
+     "label": "Plan a smooth group check-in",
      "effects": {
       "hosp.hotel_operations": 2,
       "hosp.hotel_investment": -1
@@ -2672,11 +2672,11 @@
   {
    "id": "hosp.q3",
    "stage": "refine",
-   "prompt": "An owner is deciding whether to spend $12 million renovating a tired 250-room hotel. What would you want to do?",
+   "prompt": "Should an owner renovate a hotel? Your part?",
    "choices": [
     {
      "id": "a",
-     "label": "Build the spreadsheet model: renovation cost vs higher room rates and profit over 10 years",
+     "label": "Build the profit model",
      "effects": {
       "hosp.hotel_investment": 3,
       "hosp.restaurant_management": -1,
@@ -2693,7 +2693,7 @@
     },
     {
      "id": "b",
-     "label": "Study competitor hotels and forecast what rates the new rooms could charge",
+     "label": "Forecast new room rates",
      "effects": {
       "hosp.revenue_management": 2,
       "hosp.hotel_investment": 1
@@ -2707,7 +2707,7 @@
     },
     {
      "id": "c",
-     "label": "Keep the hotel running and guests happy while two floors are closed for construction",
+     "label": "Keep guests happy during work",
      "effects": {
       "hosp.hotel_operations": 2,
       "hosp.hotel_investment": -1
@@ -2721,7 +2721,7 @@
     },
     {
      "id": "d",
-     "label": "Start selling the new ballroom to companies and couples before it opens",
+     "label": "Pre-sell the new ballroom",
      "effects": {
       "hosp.hotel_sales": 2,
       "hosp.hotel_operations": -1
@@ -2750,11 +2750,11 @@
   {
    "id": "hosp.q4",
    "stage": "refine",
-   "prompt": "Your manager gives you one free week to improve something. Which project do you pick?",
+   "prompt": "One free week to improve something. Which?",
    "choices": [
     {
      "id": "a",
-     "label": "Cut food waste by rewriting prep lists and portion sizes",
+     "label": "Cut kitchen food waste",
      "effects": {
       "hosp.culinary_management": 2,
       "hosp.restaurant_management": 1,
@@ -2769,7 +2769,7 @@
     },
     {
      "id": "b",
-     "label": "Retrain the host and server team so tables turn faster on Friday nights",
+     "label": "Train staff to turn tables faster",
      "effects": {
       "hosp.restaurant_management": 3,
       "hosp.revenue_management": -1
@@ -2783,7 +2783,7 @@
     },
     {
      "id": "c",
-     "label": "Build a dashboard showing this year's bookings vs last year, date by date",
+     "label": "Build a bookings dashboard",
      "effects": {
       "hosp.revenue_management": 2,
       "hosp.hotel_investment": 1,
@@ -2799,7 +2799,7 @@
     },
     {
      "id": "d",
-     "label": "Call 30 local companies that used to book rooms here and stopped two years ago",
+     "label": "Win back old business clients",
      "effects": {
       "hosp.hotel_sales": 3,
       "hosp.hotel_investment": -1
@@ -2830,11 +2830,11 @@
   {
    "id": "hosp.q5",
    "stage": "refine",
-   "prompt": "Which first-three-years schedule could you actually live with?",
+   "prompt": "Which schedule could you live with?",
    "choices": [
     {
      "id": "a",
-     "label": "Nights, weekends and holidays on your feet, but you leave work at work when the shift ends",
+     "label": "Nights and weekends on your feet",
      "effects": {
       "hosp.restaurant_management": 2,
       "hosp.culinary_management": 2,
@@ -2851,7 +2851,7 @@
     },
     {
      "id": "b",
-     "label": "Weekday office hours at a laptop, sometimes from home",
+     "label": "Weekday office hours",
      "effects": {
       "hosp.revenue_management": 2,
       "hosp.hotel_investment": 2,
@@ -2869,7 +2869,7 @@
     },
     {
      "id": "c",
-     "label": "Mostly weekdays, plus client dinners, site tours and trade shows, with a bonus when you hit your booking goal",
+     "label": "Weekdays plus client events",
      "effects": {
       "hosp.hotel_sales": 3,
       "hosp.culinary_management": -1
@@ -2883,7 +2883,7 @@
     },
     {
      "id": "d",
-     "label": "A year rotating through every department of a hotel, then moving cities for your first manager job",
+     "label": "Rotating jobs, then moving cities",
      "effects": {
       "hosp.hotel_operations": 3,
       "hosp.hotel_investment": -1
@@ -2914,11 +2914,11 @@
   {
    "id": "hosp.q6",
    "stage": "refine",
-   "prompt": "A year from now, which result would make you proudest?",
+   "prompt": "Which result would make you proudest?",
    "choices": [
     {
      "id": "a",
-     "label": "A food critic singles out the new dish you created",
+     "label": "A critic praises your new dish",
      "effects": {
       "hosp.culinary_management": 3
      },
@@ -2929,7 +2929,7 @@
     },
     {
      "id": "b",
-     "label": "Your hotel's guest satisfaction score climbs to the top of its brand in the region",
+     "label": "Your hotel tops guest ratings",
      "effects": {
       "hosp.hotel_operations": 3
      },
@@ -2939,7 +2939,7 @@
     },
     {
      "id": "c",
-     "label": "You beat your $2 million group-booking goal",
+     "label": "You beat your sales goal",
      "effects": {
       "hosp.hotel_sales": 3
      },
@@ -2949,7 +2949,7 @@
     },
     {
      "id": "d",
-     "label": "Your pricing calls raised revenue per room 6% more than competing hotels",
+     "label": "Your pricing beat competitors",
      "effects": {
       "hosp.revenue_management": 3
      },
@@ -2959,7 +2959,7 @@
     },
     {
      "id": "e",
-     "label": "A hotel you helped analyze sold for $15 million more than the firm paid",
+     "label": "A hotel deal you analyzed paid off",
      "effects": {
       "hosp.hotel_investment": 3
      },
@@ -2969,7 +2969,7 @@
     },
     {
      "id": "f",
-     "label": "Your restaurant hit its labor and food cost targets while sales grew 10%",
+     "label": "Your restaurant hit its cost goals",
      "effects": {
       "hosp.restaurant_management": 3
      },

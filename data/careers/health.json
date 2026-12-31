@@ -3079,11 +3079,11 @@
   {
    "id": "health.q1",
    "stage": "refine",
-   "prompt": "A student at a local high school has measles. Your health department team splits up four jobs. Which one do you take?",
+   "prompt": "A student has measles. Which job do you take?",
    "choices": [
     {
      "id": "a",
-     "label": "Call the family, list everyone the student was near, and chart new cases by day",
+     "label": "Trace contacts and track cases",
      "effects": {
       "health.epidemiology": 3,
       "health.health_data_analytics": 1,
@@ -3098,7 +3098,7 @@
     },
     {
      "id": "b",
-     "label": "Write the letter to parents and run a Q&A session at the school that night",
+     "label": "Talk to parents at the school",
      "effects": {
       "health.health_education": 3,
       "health.emergency_preparedness": 1,
@@ -3113,7 +3113,7 @@
     },
     {
      "id": "c",
-     "label": "Set up a pop-up vaccine clinic by Saturday: location, staff, supplies and sign-in flow",
+     "label": "Set up a vaccine clinic",
      "effects": {
       "health.emergency_preparedness": 3,
       "health.healthcare_admin": 1,
@@ -3129,7 +3129,7 @@
     },
     {
      "id": "d",
-     "label": "Build the dashboard that updates vaccination rates by school every morning",
+     "label": "Build the vaccination dashboard",
      "effects": {
       "health.health_data_analytics": 3,
       "health.epidemiology": 1,
@@ -3165,11 +3165,11 @@
   {
    "id": "health.q2",
    "stage": "refine",
-   "prompt": "Your hospital's emergency room wait times jumped 30% this quarter. Which piece of the fix do you want to own?",
+   "prompt": "ER wait times jumped. Your part of the fix?",
    "choices": [
     {
      "id": "a",
-     "label": "Pull timestamps from the patient records and find exactly which step got slower",
+     "label": "Find which step got slower",
      "effects": {
       "health.health_data_analytics": 3,
       "health.healthcare_admin": 1,
@@ -3185,7 +3185,7 @@
     },
     {
      "id": "b",
-     "label": "Spend a week watching triage, redesign the patient flow, and get doctors and nurses to agree to it",
+     "label": "Redesign patient flow",
      "effects": {
       "health.healthcare_admin": 3,
       "health.clinical_research": -1,
@@ -3200,7 +3200,7 @@
     },
     {
      "id": "c",
-     "label": "Write the plan for when a bus crash sends 40 patients at once, then run the drill",
+     "label": "Plan and drill for mass emergencies",
      "effects": {
       "health.emergency_preparedness": 3,
       "health.healthcare_admin": 1,
@@ -3215,7 +3215,7 @@
     },
     {
      "id": "d",
-     "label": "Enroll patients at the bedside in a study testing whether a new triage tool speeds care",
+     "label": "Run a study on a new triage tool",
      "effects": {
       "health.clinical_research": 3,
       "health.epidemiology": 1,
@@ -3246,11 +3246,11 @@
   {
    "id": "health.q3",
    "stage": "refine",
-   "prompt": "Picture a good Tuesday at work. Which one sounds most like you?",
+   "prompt": "Which good Tuesday sounds like you?",
    "choices": [
     {
      "id": "a",
-     "label": "Seeing four study participants, following each step of the protocol exactly and logging everything",
+     "label": "Running study visits by the book",
      "effects": {
       "health.clinical_research": 3,
       "health.health_education": 1,
@@ -3266,7 +3266,7 @@
     },
     {
      "id": "b",
-     "label": "Headphones on, writing code until the numbers finally match the spec",
+     "label": "Coding until the numbers match",
      "effects": {
       "health.health_data_analytics": 2,
       "health.epidemiology": 2,
@@ -3283,7 +3283,7 @@
     },
     {
      "id": "c",
-     "label": "Teaching a workshop you designed to a room of teenagers or parents",
+     "label": "Teaching a workshop you made",
      "effects": {
       "health.health_education": 3,
       "health.emergency_preparedness": 1,
@@ -3299,7 +3299,7 @@
     },
     {
      "id": "d",
-     "label": "Back-to-back meetings where you fix a staffing gap and decide on a budget request",
+     "label": "Meetings fixing staff and budgets",
      "effects": {
       "health.healthcare_admin": 3,
       "health.emergency_preparedness": 1,
@@ -3331,11 +3331,11 @@
   {
    "id": "health.q4",
    "stage": "refine",
-   "prompt": "A year from now, which result would make you proudest?",
+   "prompt": "Which result would make you proudest?",
    "choices": [
     {
      "id": "a",
-     "label": "Your analysis was cited when the state changed its school vaccine rules",
+     "label": "Your analysis changed state rules",
      "effects": {
       "health.epidemiology": 3,
       "health.health_data_analytics": 1,
@@ -3350,7 +3350,7 @@
     },
     {
      "id": "b",
-     "label": "A clinic you run cut its no-show rate from 20% to 12%",
+     "label": "Your clinic cut missed visits",
      "effects": {
       "health.healthcare_admin": 3,
       "health.health_data_analytics": -1
@@ -3364,7 +3364,7 @@
     },
     {
      "id": "c",
-     "label": "Forty patients finished a drug trial at your site with zero protocol deviations",
+     "label": "A drug trial run with no mistakes",
      "effects": {
       "health.clinical_research": 3,
       "health.health_education": -1
@@ -3378,7 +3378,7 @@
     },
     {
      "id": "d",
-     "label": "When a flood hit, the shelter clinic opened in two hours because of the plan you wrote and drilled",
+     "label": "Your disaster plan worked",
      "effects": {
       "health.emergency_preparedness": 3,
       "health.epidemiology": -1
@@ -3392,7 +3392,7 @@
     },
     {
      "id": "e",
-     "label": "Teens at five schools vaped less after a program you designed and taught",
+     "label": "Fewer teens vaped after your class",
      "effects": {
       "health.health_education": 3,
       "health.health_data_analytics": -1
@@ -3421,11 +3421,11 @@
   {
    "id": "health.q5",
    "stage": "refine",
-   "prompt": "Every job has a catch. Which one would you accept most easily?",
+   "prompt": "Which catch could you live with?",
    "choices": [
     {
      "id": "a",
-     "label": "Being on call some weekends for outbreaks or disasters",
+     "label": "On call some weekends",
      "effects": {
       "health.emergency_preparedness": 2,
       "health.epidemiology": 1,
@@ -3440,7 +3440,7 @@
     },
     {
      "id": "b",
-     "label": "Fixed on-site hours with patient visits starting at 7 a.m.",
+     "label": "Early on-site hours",
      "effects": {
       "health.clinical_research": 2,
       "health.healthcare_admin": 1,
@@ -3456,7 +3456,7 @@
     },
     {
      "id": "c",
-     "label": "Working remotely but staring at SQL and spreadsheets most of the day",
+     "label": "Remote but in data all day",
      "effects": {
       "health.health_data_analytics": 3,
       "health.epidemiology": 1,
@@ -3473,7 +3473,7 @@
     },
     {
      "id": "d",
-     "label": "Lower starting pay and evening community events, but you are out with people",
+     "label": "Lower pay but out with people",
      "effects": {
       "health.health_education": 3,
       "health.healthcare_admin": -1
@@ -3503,11 +3503,11 @@
   {
    "id": "health.qx1",
    "stage": "refine",
-   "prompt": "A hospital's insurance claim for a heart-failure patient was denied. Which part of fixing it do you want to do?",
+   "prompt": "A hospital claim got denied. Your part?",
    "choices": [
     {
      "id": "a",
-     "label": "Read the doctor's notes and discharge summary and find the kidney diagnosis that was documented but never coded",
+     "label": "Find the missing diagnosis code",
      "effects": {
       "health.health_information": 3,
       "health.health_data_analytics": -1
@@ -3522,7 +3522,7 @@
     },
     {
      "id": "b",
-     "label": "Pull a year of denied claims in SQL and chart which diagnoses and insurers get denied most",
+     "label": "Chart which claims get denied",
      "effects": {
       "health.health_data_analytics": 3,
       "health.health_information": -1
@@ -3536,7 +3536,7 @@
     },
     {
      "id": "c",
-     "label": "Redesign the billing office's workflow and staffing so appeals go out within 10 days",
+     "label": "Fix the billing office workflow",
      "effects": {
       "health.healthcare_admin": 3,
       "health.health_information": -1
@@ -3551,7 +3551,7 @@
     },
     {
      "id": "d",
-     "label": "Write the cardiologist a clear, neutral question asking whether the heart failure was acute or chronic, then show the doctors how to document it next time",
+     "label": "Help doctors write better notes",
      "effects": {
       "health.health_information": 2,
       "health.healthcare_admin": -1
@@ -3580,11 +3580,11 @@
   {
    "id": "health.qx2",
    "stage": "refine",
-   "prompt": "Which workday would you actually enjoy?",
+   "prompt": "Which workday would you enjoy?",
    "choices": [
     {
      "id": "a",
-     "label": "At home with headphones, working through a queue of charts, with an accuracy audit at the end of the week",
+     "label": "Coding patient charts from home",
      "effects": {
       "health.health_information": 3,
       "health.health_education": -2,
@@ -3602,7 +3602,7 @@
     },
     {
      "id": "b",
-     "label": "Building a dashboard and answering three data requests from department heads",
+     "label": "Building dashboards for managers",
      "effects": {
       "health.health_data_analytics": 3,
       "health.health_information": -1
@@ -3617,7 +3617,7 @@
     },
     {
      "id": "c",
-     "label": "Running study visits with patients and making sure every form is signed and filed",
+     "label": "Running patient study visits",
      "effects": {
       "health.clinical_research": 3,
       "health.health_information": -1
@@ -3632,7 +3632,7 @@
     },
     {
      "id": "d",
-     "label": "Walking the clinic to fix a scheduling bottleneck and meeting with managers about it",
+     "label": "Fixing clinic scheduling",
      "effects": {
       "health.healthcare_admin": 3,
       "health.health_information": -2

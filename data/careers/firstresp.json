@@ -4483,11 +4483,11 @@
   {
    "id": "firstresp.q1",
    "stage": "refine",
-   "prompt": "It's 2 a.m. and a call comes in for a two-car crash on the highway with someone hurt. Which seat do you want?",
+   "prompt": "2 a.m. highway crash. Which seat?",
    "choices": [
     {
      "id": "a",
-     "label": "In the back of the ambulance, checking the injured driver's breathing and deciding which hospital to go to",
+     "label": "In the ambulance treating the driver",
      "effects": {
       "firstresp.ems_field": 3,
       "firstresp.dispatch_911": -1
@@ -4501,7 +4501,7 @@
     },
     {
      "id": "b",
-     "label": "On the fire engine with the hydraulic tools, cutting the door off to get the trapped driver out",
+     "label": "On the fire engine cutting them out",
      "effects": {
       "firstresp.municipal_firefighter": 3,
       "firstresp.fire_prevention": -1
@@ -4516,7 +4516,7 @@
     },
     {
      "id": "c",
-     "label": "In the patrol car, shutting down lanes, interviewing witnesses and working out who caused it",
+     "label": "In the patrol car working the scene",
      "effects": {
       "firstresp.patrol_officer": 3,
       "firstresp.ems_field": -1
@@ -4530,7 +4530,7 @@
     },
     {
      "id": "d",
-     "label": "At the 911 console, keeping the caller on the line and sending the right units fast",
+     "label": "At 911, sending the right units",
      "effects": {
       "firstresp.dispatch_911": 3,
       "firstresp.wildland_fire": -1
@@ -4566,11 +4566,11 @@
   {
    "id": "firstresp.q2",
    "stage": "refine",
-   "prompt": "You can take one of these jobs next summer. Which one do you pick?",
+   "prompt": "Which summer job do you pick?",
    "choices": [
     {
      "id": "a",
-     "label": "Six months on a crew in the mountains, camping for two weeks at a time and hiking all day with a heavy pack",
+     "label": "Wildfire crew in the mountains",
      "effects": {
       "firstresp.wildland_fire": 3,
       "firstresp.dispatch_911": -2,
@@ -4586,7 +4586,7 @@
     },
     {
      "id": "b",
-     "label": "Riding along at a city fire station on 24-hour shifts, training and cooking with the same crew",
+     "label": "24-hour shifts at a fire station",
      "effects": {
       "firstresp.municipal_firefighter": 2,
       "firstresp.ems_field": 1
@@ -4600,7 +4600,7 @@
     },
     {
      "id": "c",
-     "label": "A daytime job walking through restaurants and warehouses with a tablet, checking exits, alarms and extinguishers",
+     "label": "Daytime fire safety inspections",
      "effects": {
       "firstresp.fire_prevention": 3,
       "firstresp.wildland_fire": -1
@@ -4615,7 +4615,7 @@
     },
     {
      "id": "d",
-     "label": "Night shifts in a quiet operations room with a headset and four screens, handling call after call",
+     "label": "Night shifts taking 911 calls",
      "effects": {
       "firstresp.dispatch_911": 3,
       "firstresp.wildland_fire": -2
@@ -4644,11 +4644,11 @@
   {
    "id": "firstresp.q3",
    "stage": "refine",
-   "prompt": "Every first-response job has a hardest moment. Which one would you rather be the person handling?",
+   "prompt": "Which hardest moment could you handle?",
    "choices": [
     {
      "id": "a",
-     "label": "A man is shouting at you in a parking lot and you have about ten seconds to decide whether to arrest him",
+     "label": "Deciding fast whether to arrest someone",
      "effects": {
       "firstresp.patrol_officer": 3,
       "firstresp.fire_prevention": -1,
@@ -4663,7 +4663,7 @@
     },
     {
      "id": "b",
-     "label": "A patient's breathing is getting worse and you're still 15 minutes from the hospital",
+     "label": "A patient getting worse on the way",
      "effects": {
       "firstresp.ems_field": 3
      },
@@ -4676,7 +4676,7 @@
     },
     {
      "id": "c",
-     "label": "A mother is screaming that her baby isn't breathing and you can only help her by voice over the phone",
+     "label": "Talking a parent through CPR by phone",
      "effects": {
       "firstresp.dispatch_911": 3,
       "firstresp.ems_field": 1
@@ -4690,7 +4690,7 @@
     },
     {
      "id": "d",
-     "label": "Your crew is cutting line on a steep slope in 95-degree heat and the wind just shifted the fire toward you",
+     "label": "Wildfire turning toward your crew",
      "effects": {
       "firstresp.wildland_fire": 3,
       "firstresp.dispatch_911": -1
@@ -4718,11 +4718,11 @@
   {
    "id": "firstresp.q4",
    "stage": "refine",
-   "prompt": "A restaurant burned overnight and nobody was hurt. Which job do you want the next morning?",
+   "prompt": "A restaurant burned. Your job next day?",
    "choices": [
     {
      "id": "a",
-     "label": "Dig through the debris, photograph the burn patterns and figure out where and how it started",
+     "label": "Figure out how the fire started",
      "effects": {
       "firstresp.fire_prevention": 3,
       "firstresp.patrol_officer": 1
@@ -4737,7 +4737,7 @@
     },
     {
      "id": "b",
-     "label": "Clean the hose, refill the air bottles and get the engine back in service for the next call",
+     "label": "Get the engine ready for the next call",
      "effects": {
       "firstresp.municipal_firefighter": 3,
       "firstresp.fire_prevention": -1
@@ -4752,7 +4752,7 @@
     },
     {
      "id": "c",
-     "label": "Interview the owner and neighbors because someone saw a car speed away right before the fire",
+     "label": "Interview witnesses about a suspect",
      "effects": {
       "firstresp.patrol_officer": 3,
       "firstresp.fire_prevention": 1
@@ -4766,7 +4766,7 @@
     },
     {
      "id": "d",
-     "label": "Replay the 911 recordings and unit times to see where the response lost two minutes",
+     "label": "Review 911 calls for slow spots",
      "effects": {
       "firstresp.dispatch_911": 2,
       "firstresp.ems_field": 1
@@ -4795,11 +4795,11 @@
   {
    "id": "firstresp.q5",
    "stage": "refine",
-   "prompt": "Someone offers to pay for six months of training. Which program do you sign up for?",
+   "prompt": "Free training. Which program?",
    "choices": [
     {
      "id": "a",
-     "label": "Paramedic school: cardiac drugs, reading heart rhythms and managing airways",
+     "label": "Paramedic school",
      "effects": {
       "firstresp.ems_field": 3,
       "firstresp.municipal_firefighter": 1
@@ -4813,7 +4813,7 @@
     },
     {
      "id": "b",
-     "label": "Fire academy: ladders, air packs, live-fire training and vehicle rescue",
+     "label": "Fire academy",
      "effects": {
       "firstresp.municipal_firefighter": 3,
       "firstresp.wildland_fire": 1
@@ -4827,7 +4827,7 @@
     },
     {
      "id": "c",
-     "label": "Police academy: criminal law, firearms, defensive tactics and report writing",
+     "label": "Police academy",
      "effects": {
       "firstresp.patrol_officer": 3,
       "firstresp.ems_field": -1
@@ -4841,7 +4841,7 @@
     },
     {
      "id": "d",
-     "label": "Fire code classes, Fire Inspector I certification and reading building plans",
+     "label": "Fire inspector certification",
      "effects": {
       "firstresp.fire_prevention": 3,
       "firstresp.wildland_fire": -1
@@ -4856,7 +4856,7 @@
     },
     {
      "id": "e",
-     "label": "Basic wildland firefighter courses, chainsaw certification and the arduous pack test",
+     "label": "Wildland firefighter training",
      "effects": {
       "firstresp.wildland_fire": 3,
       "firstresp.dispatch_911": -1
@@ -4886,11 +4886,11 @@
   {
    "id": "firstresp.q6",
    "stage": "refine",
-   "prompt": "Which work schedule could you actually live with for the next five years?",
+   "prompt": "Which schedule could you live with?",
    "choices": [
     {
      "id": "a",
-     "label": "24 hours on, 48 off, sleeping at the station with your crew",
+     "label": "24 on, 48 off at the station",
      "effects": {
       "firstresp.municipal_firefighter": 3,
       "firstresp.ems_field": 1
@@ -4904,7 +4904,7 @@
     },
     {
      "id": "b",
-     "label": "12-hour rotating shifts, including nights, weekends and holidays",
+     "label": "12-hour shifts, nights and holidays",
      "effects": {
       "firstresp.dispatch_911": 2,
       "firstresp.patrol_officer": 2,
@@ -4920,7 +4920,7 @@
     },
     {
      "id": "c",
-     "label": "Work very hard and long for six months, then have the off-season free",
+     "label": "Six hard months, then off-season",
      "effects": {
       "firstresp.wildland_fire": 3,
       "firstresp.municipal_firefighter": -1,
@@ -4935,7 +4935,7 @@
     },
     {
      "id": "d",
-     "label": "Mostly Monday-Friday daytime hours, with the occasional late call-out",
+     "label": "Mostly weekday daytime hours",
      "effects": {
       "firstresp.fire_prevention": 3,
       "firstresp.wildland_fire": -2,
@@ -4965,11 +4965,11 @@
   {
    "id": "firstresp.qx1",
    "stage": "refine",
-   "prompt": "A man is arrested for a string of burglaries. Which part of his case do you want to handle?",
+   "prompt": "A burglar is arrested. Your part?",
    "choices": [
     {
      "id": "a",
-     "label": "Catch him leaving the house after the 911 call and make the arrest",
+     "label": "Catch him and make the arrest",
      "effects": {
       "firstresp.patrol_officer": 3,
       "firstresp.federal_agent": -1
@@ -4984,7 +4984,7 @@
     },
     {
      "id": "b",
-     "label": "Spend months proving he is part of a larger ring: records, interviews, a search warrant and testifying at trial",
+     "label": "Investigate the bigger ring for months",
      "effects": {
       "firstresp.federal_agent": 3,
       "firstresp.patrol_officer": -1
@@ -4999,7 +4999,7 @@
     },
     {
      "id": "c",
-     "label": "Run the jail housing unit where he waits for trial: counts, meals, keeping the peace",
+     "label": "Run the jail unit where he waits",
      "effects": {
       "firstresp.corrections": 3,
       "firstresp.federal_agent": -1
@@ -5014,7 +5014,7 @@
     },
     {
      "id": "d",
-     "label": "Write the report that tells the judge about his history and needs, then supervise him on probation for two years",
+     "label": "Supervise him on probation",
      "effects": {
       "firstresp.probation_parole": 3,
       "firstresp.corrections": -1
@@ -5053,11 +5053,11 @@
   {
    "id": "firstresp.qx2",
    "stage": "refine",
-   "prompt": "A hurricane will hit your county in three days. Which role do you want?",
+   "prompt": "A hurricane is coming. Which role?",
    "choices": [
     {
      "id": "a",
-     "label": "In the emergency operations center with every department at the table, deciding when to open shelters and recommend evacuations",
+     "label": "Lead the emergency operations center",
      "effects": {
       "firstresp.emergency_management": 3,
       "firstresp.ems_field": -1
@@ -5073,7 +5073,7 @@
     },
     {
      "id": "b",
-     "label": "At the 911 console taking hundreds of calls and sending units where they are needed most",
+     "label": "Take 911 calls and send units",
      "effects": {
       "firstresp.dispatch_911": 3,
       "firstresp.emergency_management": -1
@@ -5088,7 +5088,7 @@
     },
     {
      "id": "c",
-     "label": "On the fire engine or rescue boat, pulling people out of flooded homes",
+     "label": "Rescue people from flooded homes",
      "effects": {
       "firstresp.municipal_firefighter": 3,
       "firstresp.dispatch_911": -1
@@ -5102,7 +5102,7 @@
     },
     {
      "id": "d",
-     "label": "Six months later, walking the damage and building the case for millions in FEMA rebuilding money",
+     "label": "Win rebuilding money afterward",
      "effects": {
       "firstresp.emergency_management": 2,
       "firstresp.municipal_firefighter": -1
@@ -5131,11 +5131,11 @@
   {
    "id": "firstresp.qx3",
    "stage": "refine",
-   "prompt": "Which of these job setups sounds best to you?",
+   "prompt": "Which job setup sounds best?",
    "choices": [
     {
      "id": "a",
-     "label": "Mostly weekdays: a caseload of 60 people you meet in the office, visit at home and drug test",
+     "label": "Weekdays with a probation caseload",
      "effects": {
       "firstresp.probation_parole": 3,
       "firstresp.corrections": -1
@@ -5150,7 +5150,7 @@
     },
     {
      "id": "b",
-     "label": "12-hour shifts inside a secure facility with a tight team and plenty of overtime pay",
+     "label": "12-hour shifts in a secure facility",
      "effects": {
       "firstresp.corrections": 3,
       "firstresp.emergency_management": -1
@@ -5166,7 +5166,7 @@
     },
     {
      "id": "c",
-     "label": "A federal badge, cases that last years and a move to wherever the agency sends you",
+     "label": "Federal agent, long cases, relocating",
      "effects": {
       "firstresp.federal_agent": 3,
       "firstresp.dispatch_911": -1
@@ -5181,7 +5181,7 @@
     },
     {
      "id": "d",
-     "label": "Writing plans and running drills for disasters that may not come this year, then leading the response when one does",
+     "label": "Planning for and leading disasters",
      "effects": {
       "firstresp.emergency_management": 3,
       "firstresp.patrol_officer": -1

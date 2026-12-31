@@ -2891,11 +2891,11 @@
   {
    "id": "supply.q1",
    "stage": "refine",
-   "prompt": "Monday morning: your biggest customer just doubled next month's order. Which part of the scramble do you take?",
+   "prompt": "A big order just doubled. Which part is yours?",
    "choices": [
     {
      "id": "a",
-     "label": "Figure out whether the jump is real demand or a one-time promotion, and update the forecast before Thursday's planning meeting",
+     "label": "Check if the demand is real",
      "effects": {
       "supply.demand_planning": 3,
       "supply.supply_planning": 1,
@@ -2910,7 +2910,7 @@
     },
     {
      "id": "b",
-     "label": "Work out whether the factory and suppliers can make that much, and which other customers' orders get pushed back",
+     "label": "See if the factory can make enough",
      "effects": {
       "supply.supply_planning": 3,
       "supply.logistics_transportation": 1,
@@ -2925,7 +2925,7 @@
     },
     {
      "id": "c",
-     "label": "Line up extra trucks and delivery appointments so the product actually arrives on time",
+     "label": "Line up trucks to deliver on time",
      "effects": {
       "supply.logistics_transportation": 3,
       "supply.supply_chain_analytics": -1
@@ -2939,7 +2939,7 @@
     },
     {
      "id": "d",
-     "label": "Call two backup suppliers and negotiate the price on the extra raw materials",
+     "label": "Negotiate with backup suppliers",
      "effects": {
       "supply.procurement": 3,
       "supply.demand_planning": -1
@@ -2973,11 +2973,11 @@
   {
    "id": "supply.q2",
    "stage": "refine",
-   "prompt": "Your manager clears your Friday for any project you want. What do you pick?",
+   "prompt": "Free Friday. Which project do you pick?",
    "choices": [
     {
      "id": "a",
-     "label": "Use SQL and Python to test whether closing one warehouse and opening another would cut shipping costs",
+     "label": "Model where our warehouses should be",
      "effects": {
       "supply.supply_chain_analytics": 3,
       "supply.logistics_transportation": 1,
@@ -2993,7 +2993,7 @@
     },
     {
      "id": "b",
-     "label": "Read the new tariff rules and find which of your 400 products now have the wrong tariff code",
+     "label": "Check products for new tariff rules",
      "effects": {
       "supply.trade_compliance": 3,
       "supply.demand_planning": -1
@@ -3008,7 +3008,7 @@
     },
     {
      "id": "c",
-     "label": "Walk store aisles and competitor websites to decide which 10 products to drop and which new brands to add",
+     "label": "Pick which products to drop or add",
      "effects": {
       "supply.retail_buying": 3,
       "supply.demand_planning": 1,
@@ -3024,7 +3024,7 @@
     },
     {
      "id": "d",
-     "label": "Fix the reorder rules so the top 20 items stop running out every month",
+     "label": "Stop top items from running out",
      "effects": {
       "supply.supply_planning": 3,
       "supply.supply_chain_analytics": 1
@@ -3053,11 +3053,11 @@
   {
    "id": "supply.q3",
    "stage": "refine",
-   "prompt": "A supplier emails that their price is going up 12% next month. What do you do first?",
+   "prompt": "A supplier raises prices 12%. First move?",
    "choices": [
     {
      "id": "a",
-     "label": "Pull three years of spend data and the commodity price index, then get on a call to push back",
+     "label": "Use the data and push back on price",
      "effects": {
       "supply.procurement": 3,
       "supply.retail_buying": 1,
@@ -3073,7 +3073,7 @@
     },
     {
      "id": "b",
-     "label": "Check whether making it in another country would lower the tariff, and whether the origin paperwork would hold up",
+     "label": "Check if another country cuts tariffs",
      "effects": {
       "supply.trade_compliance": 3,
       "supply.procurement": 1
@@ -3087,7 +3087,7 @@
     },
     {
      "id": "c",
-     "label": "Decide whether to raise the shelf price, swap in a cheaper brand or accept a lower margin",
+     "label": "Decide on shelf price or a cheaper brand",
      "effects": {
       "supply.retail_buying": 3,
       "supply.demand_planning": 1,
@@ -3102,7 +3102,7 @@
     },
     {
      "id": "d",
-     "label": "Model how the increase changes the cost to serve every customer and product",
+     "label": "Model how it changes our costs",
      "effects": {
       "supply.supply_chain_analytics": 2,
       "supply.supply_planning": 1,
@@ -3132,11 +3132,11 @@
   {
    "id": "supply.q4",
    "stage": "refine",
-   "prompt": "It's 4 p.m. and something has gone wrong. Which problem would you rather be handed?",
+   "prompt": "Something broke at 4pm. Which problem is yours?",
    "choices": [
     {
      "id": "a",
-     "label": "A truck carrying a retailer's holiday order broke down in Ohio, and it's due at 6 a.m.",
+     "label": "A delivery truck broke down",
      "effects": {
       "supply.logistics_transportation": 3,
       "supply.trade_compliance": -1,
@@ -3152,7 +3152,7 @@
     },
     {
      "id": "b",
-     "label": "Customs is holding a container because the paperwork lists the wrong country of origin",
+     "label": "Customs is holding a shipment",
      "effects": {
       "supply.trade_compliance": 2,
       "supply.logistics_transportation": 1
@@ -3166,7 +3166,7 @@
     },
     {
      "id": "c",
-     "label": "A new product is selling three times the forecast in the Southeast, and stores will be empty by Saturday",
+     "label": "A new product is selling out",
      "effects": {
       "supply.supply_planning": 2,
       "supply.demand_planning": 1,
@@ -3181,7 +3181,7 @@
     },
     {
      "id": "d",
-     "label": "None of these. You'd rather spend a month figuring out why these fires keep happening",
+     "label": "None, I'd rather fix why it keeps happening",
      "effects": {
       "supply.supply_chain_analytics": 3,
       "supply.logistics_transportation": -2
@@ -3210,11 +3210,11 @@
   {
    "id": "supply.q5",
    "stage": "refine",
-   "prompt": "You get five minutes at the monthly leadership meeting. Which slide do you want to present?",
+   "prompt": "Which slide do you want to present?",
    "choices": [
     {
      "id": "a",
-     "label": "Forecast accuracy went from 62% to 71%, and here's where sales' numbers were too optimistic",
+     "label": "Our forecasts got more accurate",
      "effects": {
       "supply.demand_planning": 3,
       "supply.retail_buying": -1
@@ -3228,7 +3228,7 @@
     },
     {
      "id": "b",
-     "label": "We're holding $4M of extra inventory, and here's the plan to cut it without running out",
+     "label": "Our plan to cut extra inventory",
      "effects": {
       "supply.supply_planning": 3,
       "supply.demand_planning": 1
@@ -3242,7 +3242,7 @@
     },
     {
      "id": "c",
-     "label": "My category's quarter: the three new items that are winning and the ones I'm dropping",
+     "label": "My category's winning new products",
      "effects": {
       "supply.retail_buying": 3,
       "supply.trade_compliance": -1
@@ -3256,7 +3256,7 @@
     },
     {
      "id": "d",
-     "label": "We saved $380K by re-bidding 40 freight lanes and dropping two late carriers",
+     "label": "We saved big on shipping",
      "effects": {
       "supply.logistics_transportation": 2,
       "supply.procurement": 1
@@ -3270,7 +3270,7 @@
     },
     {
      "id": "e",
-     "label": "Every product launched this quarter cleared customs with zero penalties, and duties dropped 8% from trade-agreement claims",
+     "label": "Every launch cleared customs smoothly",
      "effects": {
       "supply.trade_compliance": 3,
       "supply.retail_buying": -1
@@ -3299,11 +3299,11 @@
   {
    "id": "supply.q6",
    "stage": "refine",
-   "prompt": "Which way would you rather spend most of your workday?",
+   "prompt": "How would you rather spend your day?",
    "choices": [
     {
      "id": "a",
-     "label": "On calls with suppliers' and brands' sales reps, negotiating prices and terms",
+     "label": "Negotiating with suppliers",
      "effects": {
       "supply.procurement": 2,
       "supply.retail_buying": 2,
@@ -3318,7 +3318,7 @@
     },
     {
      "id": "b",
-     "label": "Chasing carriers and warehouse leads to fix late shipments",
+     "label": "Fixing late shipments",
      "effects": {
       "supply.logistics_transportation": 2,
       "supply.supply_planning": 1
@@ -3333,7 +3333,7 @@
     },
     {
      "id": "c",
-     "label": "With headphones on, deep in data, models or regulations",
+     "label": "Deep in data or regulations",
      "effects": {
       "supply.supply_chain_analytics": 2,
       "supply.trade_compliance": 2,
@@ -3349,7 +3349,7 @@
     },
     {
      "id": "d",
-     "label": "Running meetings where sales, marketing and finance argue their way to one number",
+     "label": "Getting teams to agree on a forecast",
      "effects": {
       "supply.demand_planning": 2,
       "supply.supply_planning": 1,

@@ -4011,11 +4011,11 @@
   {
    "id": "swe.q1",
    "stage": "refine",
-   "prompt": "Your internship team gives you one free week to build anything that helps the product. Which project do you pick?",
+   "prompt": "You get one free week to build. Pick a project.",
    "choices": [
     {
      "id": "a",
-     "label": "Redesign how the app stores orders so it handles 10x the traffic without slowing down",
+     "label": "Make the app handle 10x the traffic",
      "effects": {
       "swe.backend": 3,
       "swe.devops_sre": 1,
@@ -4030,7 +4030,7 @@
     },
     {
      "id": "b",
-     "label": "Rebuild the checkout page so it loads in under a second and works with a screen reader",
+     "label": "Make checkout fast and accessible",
      "effects": {
       "swe.frontend": 3,
       "swe.embedded": -1
@@ -4044,7 +4044,7 @@
     },
     {
      "id": "c",
-     "label": "Build a small new feature by yourself, from the database table to the button, and demo it Friday",
+     "label": "Build a small feature end to end",
      "effects": {
       "swe.full_stack": 3,
       "swe.frontend": 1,
@@ -4059,7 +4059,7 @@
     },
     {
      "id": "d",
-     "label": "Write an automated test suite that catches checkout bugs before every release",
+     "label": "Write tests that catch bugs early",
      "effects": {
       "swe.qa_automation": 3,
       "swe.devops_sre": 1,
@@ -4074,7 +4074,7 @@
     },
     {
      "id": "e",
-     "label": "Get the company's new sensor board reading temperature 100 times a second and sending it over Bluetooth",
+     "label": "Code a sensor board to send data",
      "effects": {
       "swe.embedded": 3,
       "swe.qa_automation": 1,
@@ -4110,11 +4110,11 @@
   {
    "id": "swe.q2",
    "stage": "refine",
-   "prompt": "The app went down for 20 minutes last night. Your manager says you can own one part of the follow-up. Which do you take?",
+   "prompt": "The app went down. Which follow-up is yours?",
    "choices": [
     {
      "id": "a",
-     "label": "Dig through the logs and graphs to find exactly what failed, then add an alert so it is caught in 2 minutes next time",
+     "label": "Find what failed and add an alert",
      "effects": {
       "swe.devops_sre": 3,
       "swe.backend": 1,
@@ -4129,7 +4129,7 @@
     },
     {
      "id": "b",
-     "label": "Write the automated test that would have caught the bad change and add it to the release pipeline",
+     "label": "Write a test that would have caught it",
      "effects": {
       "swe.qa_automation": 3,
       "swe.devops_sre": 1
@@ -4143,7 +4143,7 @@
     },
     {
      "id": "c",
-     "label": "Rewrite the slow database query and service code that buckled under the load",
+     "label": "Fix the slow database code",
      "effects": {
       "swe.backend": 3,
       "swe.full_stack": 1,
@@ -4158,7 +4158,7 @@
     },
     {
      "id": "d",
-     "label": "Make the app show a helpful message and keep working from saved data instead of a blank screen",
+     "label": "Keep the app working when it fails",
      "effects": {
       "swe.mobile": 2,
       "swe.frontend": 2,
@@ -4197,11 +4197,11 @@
   {
    "id": "swe.q3",
    "stage": "refine",
-   "prompt": "It's Friday. Which result from your week would make you proudest?",
+   "prompt": "It's Friday. Which win makes you proudest?",
    "choices": [
     {
      "id": "a",
-     "label": "A new feature you can pull up on your phone and show a friend",
+     "label": "A new feature you can show a friend",
      "effects": {
       "swe.mobile": 3,
       "swe.frontend": 1,
@@ -4214,7 +4214,7 @@
     },
     {
      "id": "b",
-     "label": "A graph showing the service's response time dropped 40% after your change",
+     "label": "The service got way faster",
      "effects": {
       "swe.backend": 2,
       "swe.devops_sre": 2,
@@ -4230,7 +4230,7 @@
     },
     {
      "id": "c",
-     "label": "A motor spinning or a light blinking on a circuit board because of code you wrote",
+     "label": "A circuit board running your code",
      "effects": {
       "swe.embedded": 3,
       "swe.full_stack": -1
@@ -4245,7 +4245,7 @@
     },
     {
      "id": "d",
-     "label": "A screen that matches the designer's mockup exactly, with smooth animations",
+     "label": "A screen that matches the design",
      "effects": {
       "swe.frontend": 3,
       "swe.mobile": 1,
@@ -4260,7 +4260,7 @@
     },
     {
      "id": "e",
-     "label": "Five small fixes and features shipped across the whole product, each one asked for by a customer",
+     "label": "Small fixes customers asked for",
      "effects": {
       "swe.full_stack": 3,
       "swe.devops_sre": -1
@@ -4292,11 +4292,11 @@
   {
    "id": "swe.q4",
    "stage": "refine",
-   "prompt": "You get four job offers with the same pay. Which team do you join?",
+   "prompt": "Same pay, four offers. Which team?",
    "choices": [
     {
      "id": "a",
-     "label": "A 12-person startup where you ship to customers every day and do a bit of everything",
+     "label": "A tiny startup that ships daily",
      "effects": {
       "swe.full_stack": 3,
       "swe.frontend": 1,
@@ -4314,7 +4314,7 @@
     },
     {
      "id": "b",
-     "label": "A large tech company team that owns one critical service used by 100 million people",
+     "label": "A big tech team on a huge service",
      "effects": {
       "swe.backend": 2,
       "swe.devops_sre": 2,
@@ -4331,7 +4331,7 @@
     },
     {
      "id": "c",
-     "label": "A car or medical-device company where code ships once a year and must never fail",
+     "label": "A car or medical device company",
      "effects": {
       "swe.embedded": 3,
       "swe.qa_automation": 1,
@@ -4348,7 +4348,7 @@
     },
     {
      "id": "d",
-     "label": "A company whose main product is a phone app with millions of downloads",
+     "label": "A company with a popular phone app",
      "effects": {
       "swe.mobile": 3,
       "swe.frontend": 1
@@ -4380,11 +4380,11 @@
   {
    "id": "swe.q5",
    "stage": "refine",
-   "prompt": "A teammate's new feature 'works on my machine' but fails for others. You have one afternoon. What do you do?",
+   "prompt": "A feature fails for others. What do you do?",
    "choices": [
     {
      "id": "a",
-     "label": "Try to break it on purpose: weird inputs, slow network, two users at once, and write up exactly what fails",
+     "label": "Try to break it and write up bugs",
      "effects": {
       "swe.qa_automation": 3,
       "swe.embedded": 1,
@@ -4399,7 +4399,7 @@
     },
     {
      "id": "b",
-     "label": "Package the app in a container so everyone runs the exact same setup and 'my machine' stops being an excuse",
+     "label": "Package it so setups match",
      "effects": {
       "swe.devops_sre": 3,
       "swe.backend": 1,
@@ -4414,7 +4414,7 @@
     },
     {
      "id": "c",
-     "label": "Sit with them, fix it together and get it shipped today",
+     "label": "Fix it together with your teammate",
      "effects": {
       "swe.full_stack": 3,
       "swe.backend": 1,
@@ -4431,7 +4431,7 @@
     },
     {
      "id": "d",
-     "label": "Check how it behaves on five browsers, phone sizes and old devices",
+     "label": "Test it on browsers and phones",
      "effects": {
       "swe.frontend": 2,
       "swe.mobile": 2,
@@ -4462,11 +4462,11 @@
   {
    "id": "swe.q6",
    "stage": "refine",
-   "prompt": "Which limit sounds most fun to engineer around?",
+   "prompt": "Which limit sounds most fun to beat?",
    "choices": [
     {
      "id": "a",
-     "label": "Only 256 KB of memory, and the battery must last a full year",
+     "label": "Tiny memory and a long battery life",
      "effects": {
       "swe.embedded": 3,
       "swe.mobile": 1,
@@ -4481,7 +4481,7 @@
     },
     {
      "id": "b",
-     "label": "50,000 payments per second, and not a single one can be lost or doubled",
+     "label": "Huge payment volume, zero mistakes",
      "effects": {
       "swe.backend": 3,
       "swe.devops_sre": 1,
@@ -4496,7 +4496,7 @@
     },
     {
      "id": "c",
-     "label": "Users on old Android phones with spotty signal in a subway",
+     "label": "Old phones with bad signal",
      "effects": {
       "swe.mobile": 3,
       "swe.frontend": 1,
@@ -4511,7 +4511,7 @@
     },
     {
      "id": "d",
-     "label": "An interaction the designer wants to feel instant on every screen size",
+     "label": "Feels instant on every screen",
      "effects": {
       "swe.frontend": 3,
       "swe.mobile": 1,
@@ -4526,7 +4526,7 @@
     },
     {
      "id": "e",
-     "label": "The cloud bill has to drop 30% without anything getting slower",
+     "label": "Cut the cloud bill, keep it fast",
      "effects": {
       "swe.devops_sre": 3,
       "swe.backend": 1,
@@ -4557,11 +4557,11 @@
   {
    "id": "swe.qx1",
    "stage": "refine",
-   "prompt": "Your company just launched a public payments API. Which launch-week job is yours?",
+   "prompt": "A new API just launched. Which job is yours?",
    "choices": [
     {
      "id": "a",
-     "label": "Write the getting-started guide and reference pages so a stranger can make a first test payment in five minutes, and test every step yourself",
+     "label": "Write the getting-started guide",
      "effects": {
       "swe.technical_writing": 3,
       "swe.developer_relations": 1,
@@ -4576,7 +4576,7 @@
     },
     {
      "id": "b",
-     "label": "Build a sample store app, livestream building it, answer developers on GitHub and Discord, and bring the top five complaints to the product team",
+     "label": "Build demos and help developers",
      "effects": {
       "swe.developer_relations": 3,
       "swe.technical_writing": 1,
@@ -4592,7 +4592,7 @@
     },
     {
      "id": "c",
-     "label": "Build the API endpoints themselves and make sure they hold up when thousands of developers start calling them",
+     "label": "Build the API itself",
      "effects": {
       "swe.backend": 3,
       "swe.full_stack": 1,
@@ -4607,7 +4607,7 @@
     },
     {
      "id": "d",
-     "label": "Write automated tests that check every code example in the docs still works after each release",
+     "label": "Test that the docs' code still works",
      "effects": {
       "swe.qa_automation": 3,
       "swe.technical_writing": 1,
@@ -4633,11 +4633,11 @@
   {
    "id": "swe.qx2",
    "stage": "refine",
-   "prompt": "Which work week sounds most like you?",
+   "prompt": "Which work week sounds like you?",
    "choices": [
     {
      "id": "a",
-     "label": "Fly to a conference, give a 30-minute talk, run a hands-on workshop for 80 developers and spend two days talking to people at the booth",
+     "label": "Give talks and workshops at a conference",
      "effects": {
       "swe.developer_relations": 3,
       "swe.technical_writing": -1,
@@ -4653,7 +4653,7 @@
     },
     {
      "id": "b",
-     "label": "Headphones on at home: rewrite the install manual for a new network router after testing every step on the real device and interviewing three engineers",
+     "label": "Write a manual after testing it yourself",
      "effects": {
       "swe.technical_writing": 3,
       "swe.embedded": 1,
@@ -4669,7 +4669,7 @@
     },
     {
      "id": "c",
-     "label": "Ship two features through code review and watch them go live",
+     "label": "Ship features and watch them go live",
      "effects": {
       "swe.backend": 2,
       "swe.full_stack": 2,
@@ -4695,11 +4695,11 @@
   {
    "id": "swe.qx3",
    "stage": "refine",
-   "prompt": "Three writing jobs need an owner this week. Which one do you take?",
+   "prompt": "Three writing jobs. Which one is yours?",
    "choices": [
     {
      "id": "a",
-     "label": "The four-word button label and error message a user sees when their card is declined in the app",
+     "label": "The tiny text in the app's buttons",
      "effects": {
       "ux.content_design": 3,
       "swe.technical_writing": -1
@@ -4713,7 +4713,7 @@
     },
     {
      "id": "b",
-     "label": "The 30-page admin guide and API reference explaining every setting, limit and error code",
+     "label": "A full admin guide and API reference",
      "effects": {
       "swe.technical_writing": 3,
       "ux.content_design": -1,
@@ -4728,7 +4728,7 @@
     },
     {
      "id": "c",
-     "label": "A blog post and 10-minute video showing developers how to build something fun with the new feature",
+     "label": "A blog post and video for developers",
      "effects": {
       "swe.developer_relations": 3,
       "ux.content_design": -1

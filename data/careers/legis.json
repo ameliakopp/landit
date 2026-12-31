@@ -1937,11 +1937,11 @@
   {
    "id": "legis.q1",
    "stage": "refine",
-   "prompt": "A bill hits the news and your lawmaker's office gets 400 calls in one day. Which job do you grab?",
+   "prompt": "A bill blows up and calls flood in. Which job?",
    "choices": [
     {
      "id": "a",
-     "label": "Read the bill and write the boss a one-page memo on what it really does",
+     "label": "Write a one-page memo on the bill",
      "effects": {
       "legis.legislative_assistant": 2,
       "legis.nonpartisan_services": 1,
@@ -1957,7 +1957,7 @@
     },
     {
      "id": "b",
-     "label": "Call back the woman whose late Social Security check is the reason she called",
+     "label": "Help a constituent with a late check",
      "effects": {
       "legis.constituent_services": 3,
       "polcomms.press_office": -1
@@ -1971,7 +1971,7 @@
     },
     {
      "id": "c",
-     "label": "Write the boss's statement and the post that goes up in the next 20 minutes",
+     "label": "Write the statement and the post",
      "effects": {
       "polcomms.press_office": 3,
       "legis.nonpartisan_services": -2
@@ -1986,7 +1986,7 @@
     },
     {
      "id": "d",
-     "label": "Keep the phones covered, log every caller, and rework the boss's afternoon around it",
+     "label": "Cover the phones and rework the schedule",
      "effects": {
       "legis.scheduling_operations": 3,
       "legis.legislative_assistant": -1
@@ -2021,11 +2021,11 @@
   {
    "id": "legis.q2",
    "stage": "refine",
-   "prompt": "There's a hearing on drug prices next week. Which piece do you want?",
+   "prompt": "A hearing is next week. Which piece do you want?",
    "choices": [
     {
      "id": "a",
-     "label": "Pick the witnesses and write the questions the chair will ask",
+     "label": "Pick witnesses and write the questions",
      "effects": {
       "legis.committee_staff": 3,
       "legis.legislative_assistant": 1
@@ -2039,7 +2039,7 @@
     },
     {
      "id": "b",
-     "label": "Write a neutral background report that both parties will use",
+     "label": "Write a neutral background report",
      "effects": {
       "legis.nonpartisan_services": 3,
       "polcomms.press_office": -1,
@@ -2054,7 +2054,7 @@
     },
     {
      "id": "c",
-     "label": "Meet with committee staff so your organization's view gets in the record",
+     "label": "Get your organization's view on record",
      "effects": {
       "policy.government_affairs": 3,
       "legis.nonpartisan_services": -2
@@ -2069,7 +2069,7 @@
     },
     {
      "id": "d",
-     "label": "Get the boss to the right room on time with a briefing book in hand",
+     "label": "Get the boss there, briefed and on time",
      "effects": {
       "legis.scheduling_operations": 2,
       "legis.committee_staff": -1
@@ -2095,11 +2095,11 @@
   {
    "id": "legis.q3",
    "stage": "refine",
-   "prompt": "It's Friday. Which result from this week would make you proudest?",
+   "prompt": "Which win this week would make you proudest?",
    "choices": [
     {
      "id": "a",
-     "label": "A family got a passport in time to fly to a funeral because you pushed the agency",
+     "label": "Got a family a passport just in time",
      "effects": {
       "legis.constituent_services": 3,
       "legis.scheduling_operations": -1
@@ -2110,7 +2110,7 @@
     },
     {
      "id": "b",
-     "label": "Your boss's quote led the local evening news",
+     "label": "Your boss's quote led the evening news",
      "effects": {
       "polcomms.press_office": 2
      },
@@ -2123,7 +2123,7 @@
     },
     {
      "id": "c",
-     "label": "Language you wrote made it into an amendment",
+     "label": "Your words made it into an amendment",
      "effects": {
       "legis.legislative_assistant": 2,
       "legis.committee_staff": 1,
@@ -2138,7 +2138,7 @@
     },
     {
      "id": "d",
-     "label": "Fifty meetings happened, nobody was double-booked, and the boss made every flight",
+     "label": "Fifty meetings, zero scheduling mess",
      "effects": {
       "legis.scheduling_operations": 2
      },
@@ -2148,7 +2148,7 @@
     },
     {
      "id": "e",
-     "label": "Members from both parties said your analysis was the one they trusted",
+     "label": "Both parties trusted your analysis",
      "effects": {
       "legis.nonpartisan_services": 2,
       "policy.government_affairs": -1
@@ -2177,11 +2177,11 @@
   {
    "id": "legis.q4",
    "stage": "refine",
-   "prompt": "The lawmaker you work for loses re-election. Which next job sounds best?",
+   "prompt": "Your lawmaker loses. Which next job sounds best?",
    "choices": [
     {
      "id": "a",
-     "label": "A trade association's government affairs team, at a higher salary",
+     "label": "Lobbying for a trade group, more pay",
      "effects": {
       "policy.government_affairs": 3,
       "legis.nonpartisan_services": -2
@@ -2195,7 +2195,7 @@
     },
     {
      "id": "b",
-     "label": "A nonpartisan research office where it doesn't matter who wins",
+     "label": "A nonpartisan research office",
      "effects": {
       "legis.nonpartisan_services": 3,
       "policy.government_affairs": -1,
@@ -2210,7 +2210,7 @@
     },
     {
      "id": "c",
-     "label": "A committee job where you can go deep on one issue",
+     "label": "A committee job, deep on one issue",
      "effects": {
       "legis.committee_staff": 2,
       "legis.legislative_assistant": 1
@@ -2224,7 +2224,7 @@
     },
     {
      "id": "d",
-     "label": "Helping a newly elected member set up their office from scratch",
+     "label": "Setting up a new member's office",
      "effects": {
       "legis.scheduling_operations": 2,
       "legis.constituent_services": 1
@@ -2252,11 +2252,11 @@
   {
    "id": "legis.q5",
    "stage": "refine",
-   "prompt": "You get a quiet afternoon in the office. What do you actually do with it?",
+   "prompt": "A quiet afternoon. What do you do with it?",
    "choices": [
     {
      "id": "a",
-     "label": "Read all 200 pages of an agency report on your issue",
+     "label": "Read a 200-page report on your issue",
      "effects": {
       "legis.committee_staff": 2,
       "legis.nonpartisan_services": 2,
@@ -2272,7 +2272,7 @@
     },
     {
      "id": "b",
-     "label": "Clean up the case tracker so no one waits more than 30 days for a call back",
+     "label": "Clean up the constituent case tracker",
      "effects": {
       "legis.constituent_services": 2,
       "legis.scheduling_operations": 1
@@ -2286,7 +2286,7 @@
     },
     {
      "id": "c",
-     "label": "Draft three posts and pitch a reporter on next week's district visit",
+     "label": "Draft posts and pitch a reporter",
      "effects": {
       "polcomms.press_office": 2
      },
@@ -2299,7 +2299,7 @@
     },
     {
      "id": "d",
-     "label": "Grab coffee with a staffer in another office to learn how their boss will vote",
+     "label": "Coffee with a staffer to learn their votes",
      "effects": {
       "policy.government_affairs": 2,
       "legis.legislative_assistant": 1
@@ -2329,11 +2329,11 @@
   {
    "id": "legis.q6",
    "stage": "refine",
-   "prompt": "Which deadline sounds least painful to you?",
+   "prompt": "Which deadline sounds least painful?",
    "choices": [
     {
      "id": "a",
-     "label": "15 minutes to get a statement out after news breaks",
+     "label": "15 minutes to get a statement out",
      "effects": {
       "polcomms.press_office": 2,
       "legis.scheduling_operations": 1,
@@ -2348,7 +2348,7 @@
     },
     {
      "id": "b",
-     "label": "Two weeks to draft a bill so every word holds up in court",
+     "label": "Two weeks to write a bill that holds up",
      "effects": {
       "legis.nonpartisan_services": 2,
       "legis.committee_staff": 1,
@@ -2363,7 +2363,7 @@
     },
     {
      "id": "c",
-     "label": "Forty open cases, each with its own agency and its own clock",
+     "label": "Forty open cases, each on its own clock",
      "effects": {
       "legis.constituent_services": 2
      },
@@ -2376,7 +2376,7 @@
     },
     {
      "id": "d",
-     "label": "A vote in two hours and the boss needs a recommendation",
+     "label": "Two hours to recommend a vote",
      "effects": {
       "legis.legislative_assistant": 2,
       "policy.government_affairs": 1

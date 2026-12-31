@@ -2891,11 +2891,11 @@
   {
    "id": "hardware.q1",
    "stage": "refine",
-   "prompt": "Your team's new handheld device keeps cracking when dropped, and the next prototype build is in two days. Which part of the fix do you grab?",
+   "prompt": "A new device cracks when dropped. Your fix?",
    "choices": [
     {
      "id": "a",
-     "label": "Redesign the housing in CAD: add ribs, thicken the walls, update the drawing",
+     "label": "Redesign the case in CAD",
      "effects": {
       "hardware.mechanical_design": 3,
       "hardware.simulation_cae": 1,
@@ -2910,7 +2910,7 @@
     },
     {
      "id": "b",
-     "label": "Run a drop simulation on the computer to see exactly where stress peaks before anyone makes a new part",
+     "label": "Simulate the drop on a computer",
      "effects": {
       "hardware.simulation_cae": 3,
       "hardware.mechanical_design": 1,
@@ -2926,7 +2926,7 @@
     },
     {
      "id": "c",
-     "label": "Build a drop rig, drop 30 units, film them in slow motion and log where each one breaks",
+     "label": "Drop-test units and film them",
      "effects": {
       "hardware.test_reliability": 3,
       "hardware.simulation_cae": -1
@@ -2940,7 +2940,7 @@
     },
     {
      "id": "d",
-     "label": "Go to the assembly line and check whether the cracks come from how parts are molded and screwed together",
+     "label": "Check how the factory builds it",
      "effects": {
       "hardware.manufacturing": 3,
       "hardware.test_reliability": 1,
@@ -2975,11 +2975,11 @@
   {
    "id": "hardware.q2",
    "stage": "refine",
-   "prompt": "Which internship project would you be proudest to show at the end of the summer?",
+   "prompt": "Which summer project would you show off?",
    "choices": [
     {
      "id": "a",
-     "label": "A robot arm that picks parts out of a bin using a camera and code you wrote",
+     "label": "A robot arm that picks parts",
      "effects": {
       "hardware.robotics_mechatronics": 3,
       "hardware.electrical_hardware": 1
@@ -2993,7 +2993,7 @@
     },
     {
      "id": "b",
-     "label": "A circuit board you laid out yourself that powered on the first time",
+     "label": "A circuit board you designed",
      "effects": {
       "hardware.electrical_hardware": 3,
       "hardware.robotics_mechatronics": 1,
@@ -3008,7 +3008,7 @@
     },
     {
      "id": "c",
-     "label": "A battery pack prototype that stayed under 45°C during a fast-charge test",
+     "label": "A battery that stays cool charging",
      "effects": {
       "hardware.battery_energy": 3
      },
@@ -3018,7 +3018,7 @@
     },
     {
      "id": "d",
-     "label": "A cheaper bracket design that saved $0.40 a unit across 2 million units",
+     "label": "A cheaper part that saves money",
      "effects": {
       "hardware.mechanical_design": 2,
       "hardware.manufacturing": 2,
@@ -3052,11 +3052,11 @@
   {
    "id": "hardware.q3",
    "stage": "refine",
-   "prompt": "A line builds 1,000 units a day and 6% fail the final test. You are asked to help. Where do you start?",
+   "prompt": "Too many units fail the final test. Start where?",
    "choices": [
     {
      "id": "a",
-     "label": "Spend a shift at the line, timing each station and watching how operators build it",
+     "label": "Watch the line and time each step",
      "effects": {
       "hardware.manufacturing": 3,
       "hardware.simulation_cae": -2
@@ -3071,7 +3071,7 @@
     },
     {
      "id": "b",
-     "label": "Pull the failed units and take them apart to find exactly what broke",
+     "label": "Take failed units apart",
      "effects": {
       "hardware.test_reliability": 3,
       "hardware.electrical_hardware": 1
@@ -3085,7 +3085,7 @@
     },
     {
      "id": "c",
-     "label": "Check whether the parts, at their worst-case sizes, can even fit together, and fix the drawing if not",
+     "label": "Check the parts can even fit",
      "effects": {
       "hardware.mechanical_design": 3,
       "hardware.simulation_cae": 1
@@ -3099,7 +3099,7 @@
     },
     {
      "id": "d",
-     "label": "Set up a camera and robot to inspect every unit automatically so nobody has to",
+     "label": "Automate inspection with a robot",
      "effects": {
       "hardware.robotics_mechatronics": 3,
       "hardware.manufacturing": 1
@@ -3124,11 +3124,11 @@
   {
    "id": "hardware.q4",
    "stage": "refine",
-   "prompt": "It's a normal Tuesday at your first job. Which day sounds best?",
+   "prompt": "Which normal Tuesday sounds best?",
    "choices": [
     {
      "id": "a",
-     "label": "Eight hours at your desk with headphones on, running a heat-flow model and checking the answer makes sense",
+     "label": "At your desk running heat models",
      "effects": {
       "hardware.simulation_cae": 3,
       "hardware.electrical_hardware": 1,
@@ -3144,7 +3144,7 @@
     },
     {
      "id": "b",
-     "label": "Half the day at a lab bench probing a circuit board with an oscilloscope, half updating the schematic",
+     "label": "At a lab bench testing circuits",
      "effects": {
       "hardware.electrical_hardware": 3,
       "hardware.battery_energy": 1
@@ -3158,7 +3158,7 @@
     },
     {
      "id": "c",
-     "label": "Most of the day on the factory floor in safety glasses, talking with operators, techs and suppliers",
+     "label": "On the factory floor with the team",
      "effects": {
       "hardware.manufacturing": 3,
       "hardware.robotics_mechatronics": 1,
@@ -3174,7 +3174,7 @@
     },
     {
      "id": "d",
-     "label": "In a lab running charge tests on battery cells in a heat chamber, then plotting how fast they wear out",
+     "label": "Testing batteries in a lab",
      "effects": {
       "hardware.battery_energy": 3,
       "hardware.test_reliability": 1,
@@ -3203,11 +3203,11 @@
   {
    "id": "hardware.q5",
    "stage": "refine",
-   "prompt": "You get to spend a whole year on one problem. Which one do you pick?",
+   "prompt": "Pick one problem for a whole year.",
    "choices": [
     {
      "id": "a",
-     "label": "Making a battery pack charge in 15 minutes without overheating or wearing out",
+     "label": "Batteries that charge super fast",
      "effects": {
       "hardware.battery_energy": 3,
       "hardware.electrical_hardware": 1
@@ -3218,7 +3218,7 @@
     },
     {
      "id": "b",
-     "label": "Getting a warehouse robot to drive and grab boxes reliably for 20 hours a day",
+     "label": "A reliable warehouse robot",
      "effects": {
       "hardware.robotics_mechatronics": 3,
       "hardware.test_reliability": 1
@@ -3229,7 +3229,7 @@
     },
     {
      "id": "c",
-     "label": "Proving a new e-bike frame will survive 10 years of potholes before it is ever built",
+     "label": "A bike frame that lasts 10 years",
      "effects": {
       "hardware.simulation_cae": 2,
       "hardware.test_reliability": 2,
@@ -3244,7 +3244,7 @@
     },
     {
      "id": "d",
-     "label": "Designing a sleek, waterproof housing for a home device people will touch every day",
+     "label": "A sleek home device case",
      "effects": {
       "hardware.mechanical_design": 3,
       "hardware.battery_energy": -1
@@ -3258,7 +3258,7 @@
     },
     {
      "id": "e",
-     "label": "Cutting the cost to build a heat pump by 20% by changing how the factory puts it together",
+     "label": "Making a product cheaper to build",
      "effects": {
       "hardware.manufacturing": 3,
       "hardware.mechanical_design": 1
@@ -3284,11 +3284,11 @@
   {
    "id": "hardware.q6",
    "stage": "refine",
-   "prompt": "A prototype fails a test the day before a big review. What do you want to be responsible for?",
+   "prompt": "A prototype fails before a big review. Your part?",
    "choices": [
     {
      "id": "a",
-     "label": "Explaining exactly why it failed and writing it up so it never happens again",
+     "label": "Explain why it failed",
      "effects": {
       "hardware.test_reliability": 3,
       "hardware.robotics_mechatronics": -1
@@ -3302,7 +3302,7 @@
     },
     {
      "id": "b",
-     "label": "Coming up with a design change and getting new parts made by Friday",
+     "label": "Design a fix and get new parts",
      "effects": {
       "hardware.mechanical_design": 2,
       "hardware.robotics_mechatronics": 1,
@@ -3319,7 +3319,7 @@
     },
     {
      "id": "c",
-     "label": "Re-running the analysis to show whether it would really fail in use or the test was just too harsh",
+     "label": "Check if the test was too harsh",
      "effects": {
       "hardware.simulation_cae": 3,
       "hardware.test_reliability": 1,
@@ -3334,7 +3334,7 @@
     },
     {
      "id": "d",
-     "label": "Rewiring and reflashing the electronics to rule them out as the cause",
+     "label": "Rule out the electronics",
      "effects": {
       "hardware.electrical_hardware": 2,
       "hardware.robotics_mechatronics": 2
@@ -3348,7 +3348,7 @@
     },
     {
      "id": "e",
-     "label": "Checking the voltage and temperature logs to see if the battery sagged or overheated during the test",
+     "label": "Check the battery data",
      "effects": {
       "hardware.battery_energy": 2,
       "hardware.electrical_hardware": 1

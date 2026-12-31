@@ -4718,11 +4718,11 @@
   {
    "id": "nursing.q1",
    "stage": "refine",
-   "prompt": "A patient on a hospital floor had a rough night. In the morning, which job would you want to take on?",
+   "prompt": "A patient had a rough night. Which job is yours?",
    "choices": [
     {
      "id": "a",
-     "label": "Get him washed, walked to the bathroom, take his vitals and tell the nurse his blood pressure is low",
+     "label": "Wash, walk and check his vitals",
      "effects": {
       "nursing.patient_care_tech": 3,
       "nursing.bedside_rn": 1,
@@ -4738,7 +4738,7 @@
     },
     {
      "id": "b",
-     "label": "Give his 9am meds and a new IV antibiotic while keeping four other patients on track",
+     "label": "Give meds while juggling four patients",
      "effects": {
       "nursing.bedside_rn": 3,
       "nursing.patient_care_tech": -1
@@ -4754,7 +4754,7 @@
     },
     {
      "id": "c",
-     "label": "Figure out why his oxygen keeps dropping and adjust his breathing machine",
+     "label": "Fix his breathing machine settings",
      "effects": {
       "nursing.respiratory_therapy": 3,
       "nursing.bedside_rn": 1,
@@ -4770,7 +4770,7 @@
     },
     {
      "id": "d",
-     "label": "Examine him, order a chest X-ray and decide on a new medication",
+     "label": "Examine him and decide on new meds",
      "effects": {
       "nursing.nurse_practitioner": 3,
       "nursing.patient_care_tech": -2
@@ -4806,11 +4806,11 @@
   {
    "id": "nursing.q2",
    "stage": "refine",
-   "prompt": "A 70-year-old just had a hip replacement and wants to go home to her apartment. Which part of getting her there do you want?",
+   "prompt": "A hip patient wants to go home. Your part?",
    "choices": [
     {
      "id": "a",
-     "label": "Get her walking with a walker, up three stairs, and build her home exercise plan",
+     "label": "Get her walking and build an exercise plan",
      "effects": {
       "nursing.physical_therapy": 3,
       "nursing.occupational_therapy": 0,
@@ -4826,7 +4826,7 @@
     },
     {
      "id": "b",
-     "label": "Work out how she'll shower, get dressed and cook, and pick a shower chair and grab bars for her place",
+     "label": "Plan how she'll shower, dress and cook",
      "effects": {
       "nursing.occupational_therapy": 3,
       "nursing.physical_therapy": 0
@@ -4842,7 +4842,7 @@
     },
     {
      "id": "c",
-     "label": "Manage her pain meds and watch her incision and labs for infection",
+     "label": "Manage pain meds and watch for infection",
      "effects": {
       "nursing.bedside_rn": 2,
       "nursing.nurse_practitioner": 2,
@@ -4857,7 +4857,7 @@
     },
     {
      "id": "d",
-     "label": "Help her move from bed to chair safely, track what she eats and keep her company",
+     "label": "Help her move safely and keep her company",
      "effects": {
       "nursing.patient_care_tech": 3,
       "nursing.nurse_practitioner": -1
@@ -4887,11 +4887,11 @@
   {
    "id": "nursing.q3",
    "stage": "refine",
-   "prompt": "A man collapses at a gym and someone calls 911. Where do you want to be?",
+   "prompt": "A man collapses at a gym. Where do you want to be?",
    "choices": [
     {
      "id": "a",
-     "label": "In the ambulance, first on scene, working it out on the gym floor with your partner",
+     "label": "In the ambulance, first on scene",
      "effects": {
       "firstresp.ems_field": 3,
       "nursing.bedside_rn": -1,
@@ -4907,7 +4907,7 @@
     },
     {
      "id": "b",
-     "label": "In the ER bay when he rolls in, hanging IV drips and rotating through compressions with a team",
+     "label": "In the ER bay with the team",
      "effects": {
       "nursing.bedside_rn": 3,
       "firstresp.ems_field": 1
@@ -4921,7 +4921,7 @@
     },
     {
      "id": "c",
-     "label": "At the head of the bed, managing his airway and setting up the ventilator",
+     "label": "At the head of the bed, on his airway",
      "effects": {
       "nursing.respiratory_therapy": 3,
       "firstresp.ems_field": 1
@@ -4936,7 +4936,7 @@
     },
     {
      "id": "d",
-     "label": "Honestly, in the weeks after: helping him get back to the gym safely",
+     "label": "After: helping him back to the gym",
      "effects": {
       "nursing.physical_therapy": 3,
       "nursing.occupational_therapy": 1,
@@ -4972,11 +4972,11 @@
   {
    "id": "nursing.q4",
    "stage": "refine",
-   "prompt": "You're choosing your route into health care. Which plan would you actually sign up for?",
+   "prompt": "Which route into health care would you take?",
    "choices": [
     {
      "id": "a",
-     "label": "A few-week certificate and start paid patient shifts this semester",
+     "label": "A few-week certificate, work right away",
      "effects": {
       "nursing.patient_care_tech": 3,
       "firstresp.ems_field": 2,
@@ -4991,7 +4991,7 @@
     },
     {
      "id": "b",
-     "label": "A 2-year degree, a license, then straight into a hospital specialty",
+     "label": "A 2-year degree, then a hospital specialty",
      "effects": {
       "nursing.respiratory_therapy": 3,
       "nursing.bedside_rn": 1,
@@ -5003,7 +5003,7 @@
     },
     {
      "id": "c",
-     "label": "A 4-year nursing degree, then a year-long hospital residency",
+     "label": "A 4-year nursing degree and residency",
      "effects": {
       "nursing.bedside_rn": 3,
       "nursing.nurse_practitioner": 1
@@ -5014,7 +5014,7 @@
     },
     {
      "id": "d",
-     "label": "A bachelor's plus 2-3 years of grad school before you treat patients on your own",
+     "label": "Bachelor's plus 2-3 years of grad school",
      "effects": {
       "nursing.physical_therapy": 2,
       "nursing.occupational_therapy": 2,
@@ -5047,11 +5047,11 @@
   {
    "id": "nursing.q5",
    "stage": "refine",
-   "prompt": "It's the end of a long week. Which result would make it feel worth it?",
+   "prompt": "Which result would make the week worth it?",
    "choices": [
     {
      "id": "a",
-     "label": "A stroke patient buttoned her own shirt for the first time",
+     "label": "A stroke patient buttoned her own shirt",
      "effects": {
       "nursing.occupational_therapy": 3,
       "nursing.physical_therapy": 1
@@ -5066,7 +5066,7 @@
     },
     {
      "id": "b",
-     "label": "A soccer player's knee finally bent past 120 degrees after six weeks of work",
+     "label": "An athlete's knee finally bends again",
      "effects": {
       "nursing.physical_therapy": 3,
       "nursing.occupational_therapy": 0
@@ -5081,7 +5081,7 @@
     },
     {
      "id": "c",
-     "label": "You noticed a small change in a patient's vitals that turned out to be early sepsis",
+     "label": "You caught early sepsis from small signs",
      "effects": {
       "nursing.bedside_rn": 3,
       "nursing.patient_care_tech": 1,
@@ -5096,7 +5096,7 @@
     },
     {
      "id": "d",
-     "label": "Your COPD patient came off the ventilator",
+     "label": "Your patient came off the ventilator",
      "effects": {
       "nursing.respiratory_therapy": 3,
       "nursing.bedside_rn": 1
@@ -5110,7 +5110,7 @@
     },
     {
      "id": "e",
-     "label": "Your diabetes patient's blood sugar numbers came down after you changed their meds over three visits",
+     "label": "Your patient's blood sugar came down",
      "effects": {
       "nursing.nurse_practitioner": 3,
       "nursing.patient_care_tech": -1
@@ -5144,7 +5144,7 @@
    "choices": [
     {
      "id": "a",
-     "label": "24 hours at a station, sleeping between calls, never knowing what comes next, then two days off",
+     "label": "24 hours at a station, then two days off",
      "effects": {
       "firstresp.ems_field": 3,
       "nursing.nurse_practitioner": -1,
@@ -5161,7 +5161,7 @@
     },
     {
      "id": "b",
-     "label": "Three 12-hour hospital shifts, sometimes 7pm to 7am, and four days off",
+     "label": "Three 12-hour hospital shifts",
      "effects": {
       "nursing.bedside_rn": 2,
       "nursing.respiratory_therapy": 2,
@@ -5176,7 +5176,7 @@
     },
     {
      "id": "c",
-     "label": "Monday to Friday in a clinic with a booked schedule of appointments",
+     "label": "Monday to Friday in a clinic",
      "effects": {
       "nursing.nurse_practitioner": 2,
       "nursing.physical_therapy": 2,
@@ -5191,7 +5191,7 @@
     },
     {
      "id": "d",
-     "label": "Driving between patients' homes or schools to see them where they live",
+     "label": "Driving to see patients at home or school",
      "effects": {
       "nursing.occupational_therapy": 3,
       "nursing.physical_therapy": 1,
@@ -5223,11 +5223,11 @@
   {
    "id": "nursing.qx1",
    "stage": "refine",
-   "prompt": "A patient arrives in the ER with sharp pain under his right ribs. Which job in his care do you want?",
+   "prompt": "An ER patient has sharp rib pain. Which job?",
    "choices": [
     {
      "id": "a",
-     "label": "Get him on the CT table, run the scan with contrast and check every slice is sharp before the radiologist reads it",
+     "label": "Run his CT scan",
      "effects": {
       "nursing.diagnostic_imaging": 3,
       "nursing.sonography": 1
@@ -5242,7 +5242,7 @@
     },
     {
      "id": "b",
-     "label": "Slide an ultrasound probe under his ribs, hunt for gallstones in real time and measure what you find",
+     "label": "Find gallstones with ultrasound",
      "effects": {
       "nursing.sonography": 3,
       "nursing.diagnostic_imaging": 1
@@ -5257,7 +5257,7 @@
     },
     {
      "id": "c",
-     "label": "Set up the sterile instruments for his gallbladder surgery and hand the surgeon each one before it's asked for",
+     "label": "Hand the surgeon the tools",
      "effects": {
       "nursing.surgical_tech": 3,
       "nursing.patient_care_tech": -1
@@ -5273,7 +5273,7 @@
     },
     {
      "id": "d",
-     "label": "Manage his pain medicine and fluids and watch him closely for the next 12 hours",
+     "label": "Manage his pain and watch him closely",
      "effects": {
       "nursing.bedside_rn": 3,
       "nursing.surgical_tech": -1
@@ -5303,11 +5303,11 @@
   {
    "id": "nursing.qx2",
    "stage": "refine",
-   "prompt": "A 70-year-old is recovering from a stroke. Which part of her recovery do you want to own?",
+   "prompt": "A stroke patient is recovering. Which part is yours?",
    "choices": [
     {
      "id": "a",
-     "label": "Find out whether she can swallow safely, then help her find her words again",
+     "label": "Help her swallow and find her words",
      "effects": {
       "nursing.speech_language_pathology": 3,
       "nursing.occupational_therapy": -1
@@ -5322,7 +5322,7 @@
     },
     {
      "id": "b",
-     "label": "Work out her calories and protein, set her tube-feeding rate and plan meals that control her blood sugar",
+     "label": "Plan her nutrition and tube feeding",
      "effects": {
       "nursing.dietitian": 3,
       "nursing.physical_therapy": -1
@@ -5337,7 +5337,7 @@
     },
     {
      "id": "c",
-     "label": "Get her standing and walking with a walker",
+     "label": "Get her standing and walking",
      "effects": {
       "nursing.physical_therapy": 3,
       "nursing.dietitian": -1
@@ -5351,7 +5351,7 @@
     },
     {
      "id": "d",
-     "label": "Practice getting dressed and making breakfast with one hand",
+     "label": "Practice daily tasks with one hand",
      "effects": {
       "nursing.occupational_therapy": 3,
       "nursing.speech_language_pathology": -1
@@ -5381,11 +5381,11 @@
   {
    "id": "nursing.qx3",
    "stage": "refine",
-   "prompt": "Which version of the workweek sounds most like you?",
+   "prompt": "Which workweek sounds most like you?",
    "choices": [
     {
      "id": "a",
-     "label": "The school calendar with summers off, a caseload of 50 kids and IEP meetings with teachers and parents",
+     "label": "School calendar, working with kids",
      "effects": {
       "nursing.speech_language_pathology": 3,
       "nursing.surgical_tech": -1
@@ -5401,7 +5401,7 @@
     },
     {
      "id": "b",
-     "label": "Weekday daytime hours seeing patients on the floors or by video, with a lot of charting and counseling",
+     "label": "Weekday hours seeing and counseling patients",
      "effects": {
       "nursing.dietitian": 3,
       "nursing.speech_language_pathology": 1
@@ -5416,7 +5416,7 @@
     },
     {
      "id": "c",
-     "label": "Up before dawn for 7 a.m. surgeries, on your feet in a cold OR, with call some nights",
+     "label": "Early surgeries in a cold OR",
      "effects": {
       "nursing.surgical_tech": 3,
       "nursing.dietitian": -1
@@ -5431,7 +5431,7 @@
     },
     {
      "id": "d",
-     "label": "Rotating hospital shifts in a busy imaging department, with trauma call and portable X-rays on every floor",
+     "label": "Busy imaging shifts, trauma X-rays",
      "effects": {
       "nursing.diagnostic_imaging": 3,
       "nursing.respiratory_therapy": 1
@@ -5446,7 +5446,7 @@
     },
     {
      "id": "e",
-     "label": "A calm outpatient ultrasound clinic: a dozen scheduled one-on-one exams a day, weekdays",
+     "label": "Calm ultrasound clinic, weekdays",
      "effects": {
       "nursing.sonography": 3,
       "nursing.diagnostic_imaging": 1

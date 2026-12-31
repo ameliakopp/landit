@@ -2540,11 +2540,11 @@
   {
    "id": "research.q1",
    "stage": "refine",
-   "prompt": "A sparkling-water brand's sales have been flat for six months. You get to run one piece of the research. Which do you pick?",
+   "prompt": "A drink brand's sales are flat. Pick your research.",
    "choices": [
     {
      "id": "a",
-     "label": "Write a 15-minute survey for 1,500 shoppers and find which reasons stop people buying",
+     "label": "Run a big shopper survey",
      "effects": {
       "research.market_research": 3,
       "research.qualitative_research": -1
@@ -2558,7 +2558,7 @@
     },
     {
      "id": "b",
-     "label": "Visit eight people at home and watch how they actually choose drinks",
+     "label": "Watch people choose drinks at home",
      "effects": {
       "research.qualitative_research": 3,
       "research.market_research": -1,
@@ -2574,7 +2574,7 @@
     },
     {
      "id": "c",
-     "label": "Figure out what the three rival brands did on price and promotions this year",
+     "label": "Dig into what rival brands did",
      "effects": {
       "strategy.market_intelligence": 3,
       "research.qualitative_research": -2
@@ -2588,7 +2588,7 @@
     },
     {
      "id": "d",
-     "label": "Check whether the brand's streaming ads actually reached the people they targeted",
+     "label": "Check if the ads reached the right people",
      "effects": {
       "research.media_audience_research": 3,
       "research.survey_research": -1
@@ -2622,11 +2622,11 @@
   {
    "id": "research.q2",
    "stage": "refine",
-   "prompt": "You have a free afternoon at work with nothing due. Which task do you pick up?",
+   "prompt": "Free afternoon. Which task do you pick?",
    "choices": [
     {
      "id": "a",
-     "label": "Clean a messy 4,000-row dataset in Stata or R and reproduce a table from a published paper",
+     "label": "Clean data and redo a published table",
      "effects": {
       "research.policy_research_assistant": 3,
       "research.survey_research": 1,
@@ -2642,7 +2642,7 @@
     },
     {
      "id": "b",
-     "label": "Fix a survey question half the respondents misread, and test two new wordings",
+     "label": "Fix and test a confusing survey question",
      "effects": {
       "research.survey_research": 3,
       "research.market_research": 1
@@ -2656,7 +2656,7 @@
     },
     {
      "id": "c",
-     "label": "Update the one-page cheat sheet sales reps use when a competitor comes up",
+     "label": "Update the sales team's rival cheat sheet",
      "effects": {
       "strategy.market_intelligence": 3,
       "research.policy_research_assistant": -2
@@ -2670,7 +2670,7 @@
     },
     {
      "id": "d",
-     "label": "Read 30 interview transcripts and tag the themes that keep coming up",
+     "label": "Find themes in interview transcripts",
      "effects": {
       "research.qualitative_research": 2,
       "research.policy_research_assistant": 1
@@ -2695,11 +2695,11 @@
   {
    "id": "research.q3",
    "stage": "refine",
-   "prompt": "For the next month, who would you most want to be surveying or interviewing?",
+   "prompt": "Who would you want to survey for a month?",
    "choices": [
     {
      "id": "a",
-     "label": "Cancer doctors and nurses, about how they choose a treatment",
+     "label": "Doctors and nurses",
      "effects": {
       "research.healthcare_market_research": 3,
       "research.media_audience_research": -1
@@ -2710,7 +2710,7 @@
     },
     {
      "id": "b",
-     "label": "A random national sample of adults, about trust in elections",
+     "label": "A random sample of adults",
      "effects": {
       "research.survey_research": 3,
       "strategy.market_intelligence": -2
@@ -2724,7 +2724,7 @@
     },
     {
      "id": "c",
-     "label": "Viewers, about which streaming shows they'd binge next",
+     "label": "Streaming viewers",
      "effects": {
       "research.media_audience_research": 3,
       "research.healthcare_market_research": -1
@@ -2735,7 +2735,7 @@
     },
     {
      "id": "d",
-     "label": "Customers who just picked a competitor over your company",
+     "label": "Customers who picked a rival",
      "effects": {
       "strategy.market_intelligence": 2,
       "research.market_research": 1
@@ -2749,7 +2749,7 @@
     },
     {
      "id": "e",
-     "label": "Nobody. I'd rather analyze data that's already been collected",
+     "label": "Nobody, I'd rather analyze data",
      "effects": {
       "research.policy_research_assistant": 2,
       "research.media_audience_research": 1,
@@ -2779,11 +2779,11 @@
   {
    "id": "research.q4",
    "stage": "refine",
-   "prompt": "Your finding is done. Where would you most like it to end up?",
+   "prompt": "Where should your finding end up?",
    "choices": [
     {
      "id": "a",
-     "label": "In a published report or paper that policymakers and journalists cite",
+     "label": "A report policymakers cite",
      "effects": {
       "research.policy_research_assistant": 3,
       "research.survey_research": 2,
@@ -2798,7 +2798,7 @@
     },
     {
      "id": "b",
-     "label": "In the deck a drug company uses to decide how to launch a new medicine",
+     "label": "A drug company's launch plan",
      "effects": {
       "research.healthcare_market_research": 3,
       "research.market_research": 1
@@ -2809,7 +2809,7 @@
     },
     {
      "id": "c",
-     "label": "In the pitch an ad sales team uses to win a $2 million advertiser",
+     "label": "An ad team's pitch to win a client",
      "effects": {
       "research.media_audience_research": 3,
       "research.policy_research_assistant": -1
@@ -2823,7 +2823,7 @@
     },
     {
      "id": "d",
-     "label": "In tomorrow's sales call, helping a rep beat a rival",
+     "label": "A sales rep's next call",
      "effects": {
       "strategy.market_intelligence": 3,
       "research.survey_research": -2
@@ -2838,7 +2838,7 @@
     },
     {
      "id": "e",
-     "label": "In a client report with segment charts and a clear recommendation",
+     "label": "A client report with clear advice",
      "effects": {
       "research.market_research": 3
      },
@@ -2848,7 +2848,7 @@
     },
     {
      "id": "f",
-     "label": "In a highlight reel of real customer quotes that changes how executives see their customers",
+     "label": "A reel of real customer quotes",
      "effects": {
       "research.qualitative_research": 3,
       "research.policy_research_assistant": -1
@@ -2879,11 +2879,11 @@
   {
    "id": "research.q5",
    "stage": "refine",
-   "prompt": "It's Thursday and a big deadline is Monday. Which kind of crunch could you live with?",
+   "prompt": "Big deadline Monday. Which crunch is OK?",
    "choices": [
     {
      "id": "a",
-     "label": "Back-to-back focus groups in another city, then a client debrief at 10 pm",
+     "label": "Focus groups, then a late client debrief",
      "effects": {
       "research.qualitative_research": 3,
       "research.policy_research_assistant": -2
@@ -2898,7 +2898,7 @@
     },
     {
      "id": "b",
-     "label": "Checking every number in tables before a public release, because errors would be noticed",
+     "label": "Checking every number before release",
      "effects": {
       "research.survey_research": 2,
       "research.policy_research_assistant": 2,
@@ -2914,7 +2914,7 @@
     },
     {
      "id": "c",
-     "label": "Rebuilding the weekly ratings report because the network moved a show's time slot",
+     "label": "Redoing the weekly ratings report",
      "effects": {
       "research.media_audience_research": 2,
       "research.market_research": 1
@@ -2928,7 +2928,7 @@
     },
     {
      "id": "d",
-     "label": "Fitting a client's last-minute questionnaire changes into the field team's timeline",
+     "label": "Fitting in a client's last-minute changes",
      "effects": {
       "research.market_research": 2,
       "research.healthcare_market_research": 2
@@ -2960,11 +2960,11 @@
   {
    "id": "research.q6",
    "stage": "refine",
-   "prompt": "Which topic could you happily read about for the next two years?",
+   "prompt": "Which topic could you read about for years?",
    "choices": [
     {
      "id": "a",
-     "label": "Housing, taxes, schools or criminal justice policy",
+     "label": "Housing, taxes, schools or justice",
      "effects": {
       "research.policy_research_assistant": 3,
       "research.survey_research": 1,
@@ -2977,7 +2977,7 @@
     },
     {
      "id": "b",
-     "label": "How diseases are treated and how new drugs reach patients",
+     "label": "How diseases and new drugs are treated",
      "effects": {
       "research.healthcare_market_research": 3,
       "research.media_audience_research": -1
@@ -2988,7 +2988,7 @@
     },
     {
      "id": "c",
-     "label": "How people feel about the everyday products they buy",
+     "label": "How people feel about what they buy",
      "effects": {
       "research.qualitative_research": 2,
       "research.market_research": 2,
@@ -3000,7 +3000,7 @@
     },
     {
      "id": "d",
-     "label": "Which company is winning a market and why",
+     "label": "Which company is winning and why",
      "effects": {
       "strategy.market_intelligence": 3,
       "research.policy_research_assistant": -1
@@ -3012,7 +3012,7 @@
     },
     {
      "id": "e",
-     "label": "TV, streaming, podcasts and what audiences actually watch",
+     "label": "TV, streaming and podcasts",
      "effects": {
       "research.media_audience_research": 3,
       "research.healthcare_market_research": -1

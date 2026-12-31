@@ -3292,11 +3292,11 @@
   {
    "id": "consult.q1",
    "stage": "refine",
-   "prompt": "Your consulting team has two days left before the client's big presentation. Which piece do you grab?",
+   "prompt": "Two days to the client deadline. Pick one.",
    "choices": [
     {
      "id": "a",
-     "label": "Build the market-sizing model and the three slides that answer 'should they launch in Mexico?'",
+     "label": "Size a new market",
      "effects": {
       "consult.strategy": 3,
       "consult.economic": -1,
@@ -3312,7 +3312,7 @@
     },
     {
      "id": "b",
-     "label": "Rerun the test scripts for the new SAP system so next month's go-live doesn't slip",
+     "label": "Test the new SAP system",
      "effects": {
       "consult.technology": 3,
       "consult.strategy": -1
@@ -3327,7 +3327,7 @@
     },
     {
      "id": "c",
-     "label": "Spend a day in the client's warehouse timing each step of order picking to find where 40 minutes disappear",
+     "label": "Time the warehouse workflow",
      "effects": {
       "consult.operations": 3,
       "consult.health_provider": 1,
@@ -3343,7 +3343,7 @@
     },
     {
      "id": "d",
-     "label": "Re-run the regression on ten years of pricing data that the whole argument depends on, and check it for errors",
+     "label": "Check the pricing statistics",
      "effects": {
       "consult.economic": 3,
       "consult.life_sciences": 1,
@@ -3379,11 +3379,11 @@
   {
    "id": "consult.q2",
    "stage": "refine",
-   "prompt": "You get to own one spreadsheet for a month. Which one?",
+   "prompt": "Which spreadsheet do you want to own?",
    "choices": [
     {
      "id": "a",
-     "label": "A 13-week cash forecast for a retailer that might run out of money before spring",
+     "label": "Cash plan for a struggling retailer",
      "effects": {
       "consult.financial_advisory": 3,
       "consult.sustainability": -1
@@ -3398,7 +3398,7 @@
     },
     {
      "id": "b",
-     "label": "A forecast of how many patients will start a new cancer drug each quarter, by region",
+     "label": "Forecast for a new cancer drug",
      "effects": {
       "consult.life_sciences": 3,
       "consult.health_provider": 1
@@ -3412,7 +3412,7 @@
     },
     {
      "id": "c",
-     "label": "A company's greenhouse-gas inventory across 30 sites and 400 suppliers",
+     "label": "A company's carbon footprint",
      "effects": {
       "consult.sustainability": 3,
       "consult.financial_advisory": -1
@@ -3426,7 +3426,7 @@
     },
     {
      "id": "d",
-     "label": "A hospital's nurse staffing compared with patient volume, hour by hour",
+     "label": "Hospital nurse staffing",
      "effects": {
       "consult.health_provider": 3,
       "consult.operations": 1,
@@ -3455,11 +3455,11 @@
   {
    "id": "consult.q3",
    "stage": "refine",
-   "prompt": "Which group would you most want to be in a room with every week?",
+   "prompt": "Who do you want in the room weekly?",
    "choices": [
     {
      "id": "a",
-     "label": "A CEO and their leadership team arguing about next year's plan",
+     "label": "A CEO and leadership team",
      "effects": {
       "consult.strategy": 3,
       "consult.financial_advisory": 1,
@@ -3475,7 +3475,7 @@
     },
     {
      "id": "b",
-     "label": "Hospital department heads and charge nurses",
+     "label": "Hospital leaders and nurses",
      "effects": {
       "consult.health_provider": 3,
       "consult.life_sciences": -1
@@ -3489,7 +3489,7 @@
     },
     {
      "id": "c",
-     "label": "Attorneys and an economics professor preparing for trial",
+     "label": "Lawyers and an economist",
      "effects": {
       "consult.economic": 3,
       "consult.strategy": -1
@@ -3500,7 +3500,7 @@
     },
     {
      "id": "d",
-     "label": "The client's IT leads and the developers configuring the new system",
+     "label": "IT leads and developers",
      "effects": {
       "consult.technology": 3
      },
@@ -3510,7 +3510,7 @@
     },
     {
      "id": "e",
-     "label": "Pharma brand managers and sales leaders",
+     "label": "Pharma brand and sales leads",
      "effects": {
       "consult.life_sciences": 3,
       "consult.health_provider": -1
@@ -3518,7 +3518,7 @@
     },
     {
      "id": "f",
-     "label": "Plant managers and the head of purchasing",
+     "label": "Plant and purchasing managers",
      "effects": {
       "consult.operations": 3,
       "consult.sustainability": 1,
@@ -3546,11 +3546,11 @@
   {
    "id": "consult.q4",
    "stage": "refine",
-   "prompt": "A year from now, which result would make you proudest?",
+   "prompt": "Which result would make you proudest?",
    "choices": [
     {
      "id": "a",
-     "label": "A company hit its first emissions target and could prove it to auditors",
+     "label": "A company hit its climate goal",
      "effects": {
       "consult.sustainability": 3,
       "consult.financial_advisory": -1
@@ -3564,7 +3564,7 @@
     },
     {
      "id": "b",
-     "label": "A struggling company avoided liquidation because your cash plan bought it time",
+     "label": "You saved a company from collapse",
      "effects": {
       "consult.financial_advisory": 3,
       "consult.sustainability": -1
@@ -3578,7 +3578,7 @@
     },
     {
      "id": "c",
-     "label": "A hospital stopped losing $20M a year to denied insurance claims",
+     "label": "A hospital stopped losing money",
      "effects": {
       "consult.health_provider": 3,
       "consult.operations": 1
@@ -3589,7 +3589,7 @@
     },
     {
      "id": "d",
-     "label": "A court ruling relied on numbers you checked line by line",
+     "label": "A court used your numbers",
      "effects": {
       "consult.economic": 3,
       "consult.technology": -1
@@ -3603,7 +3603,7 @@
     },
     {
      "id": "e",
-     "label": "A new system 5,000 employees log into every day actually works",
+     "label": "A new system that just works",
      "effects": {
       "consult.technology": 3,
       "consult.economic": -1
@@ -3617,7 +3617,7 @@
     },
     {
      "id": "f",
-     "label": "A CEO changed the company's direction based on your recommendation",
+     "label": "A CEO took your advice",
      "effects": {
       "consult.strategy": 3,
       "consult.operations": -1
@@ -3647,11 +3647,11 @@
   {
    "id": "consult.q5",
    "stage": "refine",
-   "prompt": "Which work rhythm could you live with for two years?",
+   "prompt": "Which work rhythm could you live with?",
    "choices": [
     {
      "id": "a",
-     "label": "Fly out Monday, at the client through Thursday, new client and industry every 2-3 months",
+     "label": "Weekly travel, new clients often",
      "effects": {
       "consult.strategy": 2,
       "consult.operations": 2,
@@ -3668,7 +3668,7 @@
     },
     {
      "id": "b",
-     "label": "Mostly at your desk in one office, coding on one case for months, with deadlines set by the court",
+     "label": "Desk work on one court case",
      "effects": {
       "consult.economic": 3,
       "consult.life_sciences": 1,
@@ -3681,7 +3681,7 @@
     },
     {
      "id": "c",
-     "label": "Three-week sprints of very late nights when a deal is live, then quiet stretches",
+     "label": "Intense deal sprints, then calm",
      "effects": {
       "consult.financial_advisory": 3,
       "consult.sustainability": -2
@@ -3696,7 +3696,7 @@
     },
     {
      "id": "d",
-     "label": "Steady 45-hour hybrid weeks with a busy reporting season once a year",
+     "label": "Steady hybrid weeks",
      "effects": {
       "consult.sustainability": 2,
       "consult.life_sciences": 2,
@@ -3712,7 +3712,7 @@
     },
     {
      "id": "e",
-     "label": "Same client for 18 months, rolling a new system out in waves",
+     "label": "One client, long rollout",
      "effects": {
       "consult.technology": 2,
       "consult.health_provider": 1,
@@ -3742,11 +3742,11 @@
   {
    "id": "consult.q6",
    "stage": "refine",
-   "prompt": "Your analysis shows the client's favorite idea won't work. What do you want to do next?",
+   "prompt": "The client's favorite idea won't work. Now?",
    "choices": [
     {
      "id": "a",
-     "label": "Reframe the problem and build the storyline that convinces the CEO to change course",
+     "label": "Convince the CEO to pivot",
      "effects": {
       "consult.strategy": 3,
       "consult.economic": -1
@@ -3760,7 +3760,7 @@
     },
     {
      "id": "b",
-     "label": "Tighten the statistics until the result would survive a hostile expert's cross-examination",
+     "label": "Make the stats bulletproof",
      "effects": {
       "consult.economic": 2,
       "consult.life_sciences": 2,
@@ -3775,7 +3775,7 @@
     },
     {
      "id": "c",
-     "label": "Pilot a better way on one production line or hospital unit and show the before-and-after numbers",
+     "label": "Pilot a better way and show it",
      "effects": {
       "consult.operations": 3,
       "consult.health_provider": 2
@@ -3789,7 +3789,7 @@
     },
     {
      "id": "d",
-     "label": "Build a dashboard so the client can watch the problem themselves every week",
+     "label": "Build a dashboard they can watch",
      "effects": {
       "consult.technology": 2,
       "consult.life_sciences": 1,
@@ -3801,7 +3801,7 @@
     },
     {
      "id": "e",
-     "label": "Put a dollar figure on how much the idea would hurt the company's value",
+     "label": "Show what it would cost them",
      "effects": {
       "consult.financial_advisory": 3,
       "consult.sustainability": -1

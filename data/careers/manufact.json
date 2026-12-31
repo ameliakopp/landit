@@ -2464,11 +2464,11 @@
   {
    "id": "manufact.q1",
    "stage": "refine",
-   "prompt": "Line 3 has missed its daily output target three days in a row. You get to tackle it first. What do you do?",
+   "prompt": "A line keeps missing its target. What do you do?",
    "choices": [
     {
      "id": "a",
-     "label": "Stand at each station with a stopwatch, find the slowest step and rebalance the work",
+     "label": "Time each station and rebalance the work",
      "effects": {
       "manufact.industrial_engineering": 3,
       "manufact.production_supervision": 1,
@@ -2484,7 +2484,7 @@
     },
     {
      "id": "b",
-     "label": "Pull the rejected parts, measure them and chart which dimension keeps drifting",
+     "label": "Measure rejected parts to find the drift",
      "effects": {
       "manufact.quality": 3,
       "manufact.cnc_machining": 1,
@@ -2499,7 +2499,7 @@
     },
     {
      "id": "c",
-     "label": "Check the downtime log, then open up the conveyor gearbox that keeps jamming",
+     "label": "Fix the conveyor gearbox that keeps jamming",
      "effects": {
       "manufact.maintenance": 3,
       "manufact.industrial_engineering": -1
@@ -2513,7 +2513,7 @@
     },
     {
      "id": "d",
-     "label": "Talk to the crew at shift start, move two people around and cover the operator who keeps calling off",
+     "label": "Rework the crew and cover call-offs",
      "effects": {
       "manufact.production_supervision": 3,
       "manufact.industrial_engineering": 1,
@@ -2550,11 +2550,11 @@
   {
    "id": "manufact.q2",
    "stage": "refine",
-   "prompt": "It's Friday afternoon. Which result from your week would you most want to show someone?",
+   "prompt": "Which win from your week would you show off?",
    "choices": [
     {
      "id": "a",
-     "label": "A titanium bracket you set up and cut that measured within half a thousandth of an inch",
+     "label": "A part I cut to near-perfect precision",
      "effects": {
       "manufact.cnc_machining": 3,
       "manufact.quality": 1,
@@ -2571,7 +2571,7 @@
     },
     {
      "id": "b",
-     "label": "A model showing a new layout frees up two forklifts and saves $300K a year",
+     "label": "A layout model that saves $300K a year",
      "effects": {
       "manufact.industrial_engineering": 3,
       "manufact.cnc_machining": -2
@@ -2587,7 +2587,7 @@
     },
     {
      "id": "c",
-     "label": "A week of chip wafers that came through your etch tools with zero problems",
+     "label": "Chip wafers through my tools, zero issues",
      "effects": {
       "manufact.semiconductor_fab": 3,
       "manufact.quality": 1,
@@ -2603,7 +2603,7 @@
     },
     {
      "id": "d",
-     "label": "A week with zero injuries and every shift hitting its number",
+     "label": "Zero injuries and every shift on target",
      "effects": {
       "manufact.production_supervision": 3,
       "manufact.maintenance": 1
@@ -2633,11 +2633,11 @@
   {
    "id": "manufact.q3",
    "stage": "refine",
-   "prompt": "You get four job offers at the same pay. Which daily setup do you take for the next two years?",
+   "prompt": "Which daily setup do you take?",
    "choices": [
     {
      "id": "a",
-     "label": "Gowned head to toe in a cleanroom, 12-hour shifts, three or four days a week",
+     "label": "12-hour shifts in a cleanroom",
      "effects": {
       "manufact.semiconductor_fab": 3,
       "manufact.production_supervision": -1
@@ -2652,7 +2652,7 @@
     },
     {
      "id": "b",
-     "label": "A machine shop where you run your own mill and lathe on a steady day shift",
+     "label": "Running my own mill and lathe",
      "effects": {
       "manufact.cnc_machining": 3,
       "manufact.semiconductor_fab": -1
@@ -2667,7 +2667,7 @@
     },
     {
      "id": "c",
-     "label": "Walking the whole plant with a radio, called to whatever just broke",
+     "label": "Roaming the plant fixing what broke",
      "effects": {
       "manufact.maintenance": 2,
       "manufact.production_supervision": 2,
@@ -2684,7 +2684,7 @@
     },
     {
      "id": "d",
-     "label": "A desk next to the floor: half the day on a laptop, half walking the lines",
+     "label": "Half at a laptop, half on the floor",
      "effects": {
       "manufact.industrial_engineering": 3,
       "manufact.quality": 1,
@@ -2721,11 +2721,11 @@
   {
    "id": "manufact.q4",
    "stage": "refine",
-   "prompt": "A customer says 1 in 200 of your parts won't fit their assembly. Which piece of the fix do you want?",
+   "prompt": "Parts won't fit a customer's product. Your piece?",
    "choices": [
     {
      "id": "a",
-     "label": "Measure 50 parts, run a capability study and write up the root cause report",
+     "label": "Measure parts and find the root cause",
      "effects": {
       "manufact.quality": 3,
       "manufact.industrial_engineering": 1
@@ -2739,7 +2739,7 @@
     },
     {
      "id": "b",
-     "label": "Change the CNC program's tool offsets and set a schedule for swapping worn tools",
+     "label": "Adjust the CNC program and tool swaps",
      "effects": {
       "manufact.cnc_machining": 3,
       "manufact.maintenance": 1
@@ -2753,7 +2753,7 @@
     },
     {
      "id": "c",
-     "label": "Brief the crew, sort every suspect part on the floor and keep orders shipping",
+     "label": "Lead the crew sorting parts, keep shipping",
      "effects": {
       "manufact.production_supervision": 2,
       "manufact.quality": 1,
@@ -2769,7 +2769,7 @@
     },
     {
      "id": "d",
-     "label": "Replace the worn spindle bearing and realign the fixture that's causing the drift",
+     "label": "Replace the worn bearing and realign",
      "effects": {
       "manufact.maintenance": 3,
       "manufact.cnc_machining": 1,
@@ -2799,11 +2799,11 @@
   {
    "id": "manufact.q5",
    "stage": "refine",
-   "prompt": "You're stuck on a problem that has beaten the last shift too. What do you reach for first?",
+   "prompt": "Stuck on a tough problem. What do you grab first?",
    "choices": [
     {
      "id": "a",
-     "label": "The data: control charts and the machine's alarm and sensor logs",
+     "label": "The data and machine logs",
      "effects": {
       "manufact.semiconductor_fab": 3,
       "manufact.quality": 2,
@@ -2833,7 +2833,7 @@
     },
     {
      "id": "c",
-     "label": "The operator who has run that line for 20 years",
+     "label": "The operator with 20 years on the line",
      "effects": {
       "manufact.production_supervision": 3,
       "manufact.semiconductor_fab": -1
@@ -2848,7 +2848,7 @@
     },
     {
      "id": "d",
-     "label": "A spreadsheet or simulation to test fixes before touching anything",
+     "label": "A simulation to test fixes first",
      "effects": {
       "manufact.industrial_engineering": 3,
       "manufact.cnc_machining": -1
@@ -2879,11 +2879,11 @@
   {
    "id": "manufact.q6",
    "stage": "refine",
-   "prompt": "Your plant is adding a second shift next quarter. Which part of the launch do you own?",
+   "prompt": "A second shift is coming. What do you own?",
    "choices": [
     {
      "id": "a",
-     "label": "Hire, train and lead the new 25-person crew",
+     "label": "Hire, train and lead the new crew",
      "effects": {
       "manufact.production_supervision": 3,
       "manufact.industrial_engineering": -1,
@@ -2899,7 +2899,7 @@
     },
     {
      "id": "b",
-     "label": "Calculate how many people, machines and square feet the new shift needs",
+     "label": "Plan the people, machines and space",
      "effects": {
       "manufact.industrial_engineering": 3,
       "manufact.production_supervision": 1
@@ -2914,7 +2914,7 @@
     },
     {
      "id": "c",
-     "label": "Write the maintenance plan so machines survive running 16 hours a day",
+     "label": "Write the maintenance plan",
      "effects": {
       "manufact.maintenance": 3
      },
@@ -2927,7 +2927,7 @@
     },
     {
      "id": "d",
-     "label": "Prove out the part programs on the second set of machines",
+     "label": "Prove out programs on the new machines",
      "effects": {
       "manufact.cnc_machining": 3,
       "manufact.quality": 1
@@ -2941,7 +2941,7 @@
     },
     {
      "id": "e",
-     "label": "Qualify the new deposition chamber so its film thickness matches the first one",
+     "label": "Match the new chamber to the first one",
      "effects": {
       "manufact.semiconductor_fab": 3,
       "manufact.maintenance": 1

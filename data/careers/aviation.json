@@ -3179,11 +3179,11 @@
   {
    "id": "aviation.q1",
    "stage": "refine",
-   "prompt": "A line of thunderstorms is heading for Chicago an hour before 40 departures. Which job do you want in that hour?",
+   "prompt": "Storms are coming. Which job do you want?",
    "choices": [
     {
      "id": "a",
-     "label": "In the cockpit, agreeing a reroute with your captain and deciding whether to load extra fuel",
+     "label": "Pilot: plan the reroute and fuel",
      "effects": {
       "aviation.airline_pilot": 3,
       "aviation.airline_planning_analytics": -1
@@ -3197,7 +3197,7 @@
     },
     {
      "id": "b",
-     "label": "At the radar scope, spacing arrivals around the storm cells and talking to 15 pilots at once",
+     "label": "Air traffic: space planes around storms",
      "effects": {
       "aviation.air_traffic_control": 3,
       "aviation.airline_planning_analytics": -1
@@ -3211,7 +3211,7 @@
     },
     {
      "id": "c",
-     "label": "At the ops center desk, re-planning routes and fuel for 20 flights and deciding which ones to delay",
+     "label": "Ops: re-plan 20 flights",
      "effects": {
       "aviation.flight_dispatch": 3,
       "aviation.flight_attendant": -1
@@ -3225,7 +3225,7 @@
     },
     {
      "id": "d",
-     "label": "Modeling how many cancellations the network can absorb and how to reposition planes for tomorrow",
+     "label": "Model cancellations for tomorrow",
      "effects": {
       "aviation.airline_planning_analytics": 3,
       "aviation.aircraft_maintenance": -1
@@ -3239,7 +3239,7 @@
     },
     {
      "id": "e",
-     "label": "On the airfield, deciding when to pull ground crews in for lightning and keeping the airport open safely",
+     "label": "Keep the airfield open safely",
      "effects": {
       "aviation.airport_operations": 3,
       "aviation.airline_planning_analytics": -1
@@ -3277,11 +3277,11 @@
   {
    "id": "aviation.q2",
    "stage": "refine",
-   "prompt": "You have a free Saturday at a small airport. Which way of spending it would you enjoy most?",
+   "prompt": "A free Saturday at an airport. Doing what?",
    "choices": [
     {
      "id": "a",
-     "label": "Taking a nervous first-time student up and talking them through their first landing",
+     "label": "Teaching a student their first landing",
      "effects": {
       "aviation.flight_instructor": 3,
       "aviation.airline_planning_analytics": -1
@@ -3295,7 +3295,7 @@
     },
     {
      "id": "b",
-     "label": "Helping a mechanic pull the cowling off an engine to find an oil leak",
+     "label": "Helping a mechanic find an oil leak",
      "effects": {
       "aviation.aircraft_maintenance": 3,
       "aviation.flight_attendant": -1
@@ -3309,7 +3309,7 @@
     },
     {
      "id": "c",
-     "label": "Riding along on the airfield inspection, checking runway lights and chasing birds off the runway",
+     "label": "Inspecting runway lights",
      "effects": {
       "aviation.airport_operations": 3,
       "aviation.airline_planning_analytics": -1
@@ -3323,7 +3323,7 @@
     },
     {
      "id": "d",
-     "label": "Volunteering at the air show's guest-help tent, reuniting a lost kid with their parents and calming the crowd",
+     "label": "Helping the crowd at the air show",
      "effects": {
       "aviation.flight_attendant": 3,
       "aviation.air_traffic_control": -1
@@ -3357,11 +3357,11 @@
   {
    "id": "aviation.q3",
    "stage": "refine",
-   "prompt": "Which schedule could you actually live with for your first two years?",
+   "prompt": "Which schedule could you live with?",
    "choices": [
     {
      "id": "a",
-     "label": "Away 3-4 nights a week in hotels, sometimes on call, but days off are truly off",
+     "label": "Nights in hotels, true days off",
      "effects": {
       "aviation.airline_pilot": 2,
       "aviation.flight_attendant": 2,
@@ -3376,7 +3376,7 @@
     },
     {
      "id": "b",
-     "label": "Rotating day, evening and midnight shifts at the same building, never taking work home",
+     "label": "Rotating shifts, no work at home",
      "effects": {
       "aviation.air_traffic_control": 2,
       "aviation.flight_dispatch": 2,
@@ -3391,7 +3391,7 @@
     },
     {
      "id": "c",
-     "label": "Steady night shift in a hangar, home every morning",
+     "label": "Steady nights in a hangar",
      "effects": {
       "aviation.aircraft_maintenance": 3,
       "aviation.flight_attendant": -1
@@ -3403,7 +3403,7 @@
     },
     {
      "id": "d",
-     "label": "Monday to Friday at the airline's headquarters, some days from home",
+     "label": "Monday to Friday at headquarters",
      "effects": {
       "aviation.airline_planning_analytics": 3,
       "aviation.airline_pilot": -2,
@@ -3416,7 +3416,7 @@
     },
     {
      "id": "e",
-     "label": "Your own hours around weather and students, but pay depends on how many hours you fly",
+     "label": "Your own hours, pay varies",
      "effects": {
       "aviation.flight_instructor": 3,
       "aviation.airline_planning_analytics": -1
@@ -3448,11 +3448,11 @@
   {
    "id": "aviation.q4",
    "stage": "refine",
-   "prompt": "A plane is at the gate with a warning light on and 150 passengers waiting. Which part of the problem do you want?",
+   "prompt": "A warning light, 150 waiting. Your part?",
    "choices": [
     {
      "id": "a",
-     "label": "Troubleshooting the fault with the maintenance manual and deciding if it is a part swap or a grounding",
+     "label": "Troubleshoot the fault",
      "effects": {
       "aviation.aircraft_maintenance": 3,
       "aviation.flight_attendant": -1
@@ -3466,7 +3466,7 @@
     },
     {
      "id": "b",
-     "label": "Checking whether the flight can legally go with the item deferred, and how it changes fuel and route",
+     "label": "Check if it can legally fly",
      "effects": {
       "aviation.flight_dispatch": 3,
       "aviation.airport_operations": -1
@@ -3480,7 +3480,7 @@
     },
     {
      "id": "c",
-     "label": "Keeping 150 frustrated passengers calm, informed and in their seats",
+     "label": "Keep passengers calm",
      "effects": {
       "aviation.flight_attendant": 3,
       "aviation.airline_planning_analytics": -2
@@ -3494,7 +3494,7 @@
     },
     {
      "id": "d",
-     "label": "Working out which aircraft swap protects the most connections tonight",
+     "label": "Swap planes to save connections",
      "effects": {
       "aviation.airline_planning_analytics": 2,
       "aviation.flight_dispatch": 1
@@ -3523,11 +3523,11 @@
   {
    "id": "aviation.q5",
    "stage": "refine",
-   "prompt": "Which kind of 'getting better' would feel most satisfying over your first few years?",
+   "prompt": "Which kind of growth sounds best?",
    "choices": [
     {
      "id": "a",
-     "label": "Logging flight hours and ratings until you move from a small plane to a jet",
+     "label": "Flying hours until you fly a jet",
      "effects": {
       "aviation.airline_pilot": 3,
       "aviation.flight_instructor": 1
@@ -3539,7 +3539,7 @@
     },
     {
      "id": "b",
-     "label": "Explaining stalls ten different ways until one finally clicks for each student",
+     "label": "Teaching until it clicks for students",
      "effects": {
       "aviation.flight_instructor": 3,
       "aviation.air_traffic_control": -1
@@ -3553,7 +3553,7 @@
     },
     {
      "id": "c",
-     "label": "Certifying on harder and busier radar positions, with a trainer plugged in beside you",
+     "label": "Certifying on busier radar spots",
      "effects": {
       "aviation.air_traffic_control": 3,
       "aviation.airline_planning_analytics": -1
@@ -3567,7 +3567,7 @@
     },
     {
      "id": "d",
-     "label": "Building a forecast model that predicts which flights will sell out",
+     "label": "Building a model to forecast sales",
      "effects": {
       "aviation.airline_planning_analytics": 3,
       "aviation.flight_attendant": -1
@@ -3581,7 +3581,7 @@
     },
     {
      "id": "e",
-     "label": "Earning your A&P certificate and then the authority to inspect others' work",
+     "label": "Earning your mechanic license",
      "effects": {
       "aviation.aircraft_maintenance": 3,
       "aviation.airline_planning_analytics": -1
@@ -3611,11 +3611,11 @@
   {
    "id": "aviation.q6",
    "stage": "refine",
-   "prompt": "A snowstorm overnight leaves your airport with one runway open at 6 a.m. What do you want to own?",
+   "prompt": "Snowstorm, one runway open. Own what?",
    "choices": [
     {
      "id": "a",
-     "label": "Coordinating the plows, de-icing and runway condition reports with the tower",
+     "label": "Plows, de-icing and runway reports",
      "effects": {
       "aviation.airport_operations": 3,
       "aviation.airline_planning_analytics": -1
@@ -3630,7 +3630,7 @@
     },
     {
      "id": "b",
-     "label": "Deciding which flights to cancel and where crews and aircraft end up by tonight",
+     "label": "Which flights to cancel",
      "effects": {
       "aviation.flight_dispatch": 2,
       "aviation.airline_planning_analytics": 1
@@ -3644,7 +3644,7 @@
     },
     {
      "id": "c",
-     "label": "Working the cabin on the first flight out, with tired, anxious passengers",
+     "label": "The cabin on the first flight",
      "effects": {
       "aviation.flight_attendant": 2,
       "aviation.air_traffic_control": -1
@@ -3658,7 +3658,7 @@
     },
     {
      "id": "d",
-     "label": "Flying the first departure: de-icing timing, a slick runway and a careful takeoff",
+     "label": "Flying the first departure",
      "effects": {
       "aviation.airline_pilot": 2,
       "aviation.flight_instructor": 1
@@ -3669,7 +3669,7 @@
     },
     {
      "id": "e",
-     "label": "In the tower, re-sequencing every departure and arrival onto the one open runway",
+     "label": "Sequencing flights in the tower",
      "effects": {
       "aviation.air_traffic_control": 3,
       "aviation.aircraft_maintenance": -1

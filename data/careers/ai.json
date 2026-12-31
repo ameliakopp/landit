@@ -3049,11 +3049,11 @@
   {
    "id": "ai.q1",
    "stage": "refine",
-   "prompt": "Your AI team gives you one free week to build anything. Which project do you pick?",
+   "prompt": "A free week to build anything. Pick one.",
    "choices": [
     {
      "id": "a",
-     "label": "A model that predicts which songs each user will skip, tested on last month's listening data",
+     "label": "Predict which songs users will skip",
      "effects": {
       "ai.ml_engineering": 3,
       "ai.research_science": 1,
@@ -3068,7 +3068,7 @@
     },
     {
      "id": "b",
-     "label": "A chatbot that answers customer questions from the company's 500 help articles, live for real users by Friday",
+     "label": "A help chatbot live for real users",
      "effects": {
       "ai.ai_engineering": 3,
       "ai.ml_engineering": 1,
@@ -3083,7 +3083,7 @@
     },
     {
      "id": "c",
-     "label": "Test a new training trick from a paper and see if it really beats the published results",
+     "label": "Test a new trick from a research paper",
      "effects": {
       "ai.research_science": 3,
       "ai.ml_engineering": 1,
@@ -3098,7 +3098,7 @@
     },
     {
      "id": "d",
-     "label": "Make everyone's model training jobs run twice as fast on the company's GPU cluster",
+     "label": "Make training jobs run twice as fast",
      "effects": {
       "ai.ml_infrastructure": 3,
       "ai.ml_engineering": 1,
@@ -3113,7 +3113,7 @@
     },
     {
      "id": "e",
-     "label": "Teach a warehouse robot's camera to spot crushed boxes on a conveyor belt",
+     "label": "Teach a robot camera to spot crushed boxes",
      "effects": {
       "ai.computer_vision": 3,
       "ai.ml_engineering": 1,
@@ -3128,7 +3128,7 @@
     },
     {
      "id": "f",
-     "label": "Spend the week trying to trick a chatbot into giving dangerous advice, and write up every trick that worked",
+     "label": "Try to trick a chatbot into bad advice",
      "effects": {
       "ai.evals_safety": 3,
       "ai.ai_engineering": 1,
@@ -3169,11 +3169,11 @@
   {
    "id": "ai.q2",
    "stage": "refine",
-   "prompt": "A model your team launched is misbehaving. Which problem do you want on your desk?",
+   "prompt": "A launched model is misbehaving. Fix what?",
    "choices": [
     {
      "id": "a",
-     "label": "Recommendations got worse after the holidays: find out if user behavior shifted and retrain",
+     "label": "Recommendations got worse, retrain",
      "effects": {
       "ai.ml_engineering": 3,
       "ai.computer_vision": -1
@@ -3187,7 +3187,7 @@
     },
     {
      "id": "b",
-     "label": "The model service runs out of GPU memory at peak traffic and requests time out at 2 a.m.",
+     "label": "The service crashes at peak traffic",
      "effects": {
       "ai.ml_infrastructure": 3,
       "ai.ml_engineering": 1,
@@ -3202,7 +3202,7 @@
     },
     {
      "id": "c",
-     "label": "The support bot confidently cites a refund policy that doesn't exist",
+     "label": "The support bot makes up a policy",
      "effects": {
       "ai.ai_engineering": 2,
       "ai.evals_safety": 2,
@@ -3217,7 +3217,7 @@
     },
     {
      "id": "d",
-     "label": "The delivery robot misreads obstacles in one dim hallway",
+     "label": "A robot misreads a dim hallway",
      "effects": {
       "ai.computer_vision": 3,
       "ai.ml_engineering": 1,
@@ -3232,7 +3232,7 @@
     },
     {
      "id": "e",
-     "label": "Nobody can explain why the model fails on this kind of question, and you want to know why",
+     "label": "Nobody knows why it fails, find out",
      "effects": {
       "ai.research_science": 3,
       "ai.evals_safety": 1,
@@ -3265,11 +3265,11 @@
   {
    "id": "ai.q3",
    "stage": "refine",
-   "prompt": "It's the last day of your summer internship. What do you want to show?",
+   "prompt": "Last day of your internship. Show what?",
    "choices": [
     {
      "id": "a",
-     "label": "A workshop paper draft with experiment tables showing why your idea works",
+     "label": "A research paper draft",
      "effects": {
       "ai.research_science": 3,
       "ai.evals_safety": 1,
@@ -3284,7 +3284,7 @@
     },
     {
      "id": "b",
-     "label": "A feature real users used, with an A/B test showing it lifted engagement 2%",
+     "label": "A feature users loved, with proof",
      "effects": {
       "ai.ml_engineering": 2,
       "ai.ai_engineering": 2,
@@ -3299,7 +3299,7 @@
     },
     {
      "id": "c",
-     "label": "A chart showing training runs got 40% cheaper after your changes",
+     "label": "Training runs that got way cheaper",
      "effects": {
       "ai.ml_infrastructure": 3,
       "ai.ml_engineering": 1
@@ -3313,7 +3313,7 @@
     },
     {
      "id": "d",
-     "label": "A video of a drone following a person through a crowded park using your model",
+     "label": "A drone following a person",
      "effects": {
       "ai.computer_vision": 3,
       "ai.research_science": 1,
@@ -3328,7 +3328,7 @@
     },
     {
      "id": "e",
-     "label": "A list of 30 ways the model fails, plus a test suite that now runs on every new version",
+     "label": "A list of how the model fails",
      "effects": {
       "ai.evals_safety": 3,
       "ai.ai_engineering": 1,
@@ -3364,7 +3364,7 @@
    "choices": [
     {
      "id": "a",
-     "label": "C++ and CUDA: squeeze a model down so it runs in real time on a small onboard computer",
+     "label": "Make a model run fast on a small device",
      "effects": {
       "ai.computer_vision": 3,
       "ai.ml_infrastructure": 1,
@@ -3379,7 +3379,7 @@
     },
     {
      "id": "b",
-     "label": "Whiteboard math, reading papers, and running careful experiments in notebooks",
+     "label": "Math, papers and careful experiments",
      "effects": {
       "ai.research_science": 3,
       "ai.ml_engineering": 1,
@@ -3395,7 +3395,7 @@
     },
     {
      "id": "c",
-     "label": "Python and TypeScript: wire an AI model into an app and ship it to users",
+     "label": "Wire an AI model into an app and ship it",
      "effects": {
       "ai.ai_engineering": 3,
       "ai.ml_engineering": -1,
@@ -3410,7 +3410,7 @@
     },
     {
      "id": "d",
-     "label": "Read hundreds of AI answers, write grading rules, and debate which answers cross the line",
+     "label": "Grade AI answers and set the rules",
      "effects": {
       "ai.evals_safety": 3,
       "ai.ml_engineering": -1,
@@ -3425,7 +3425,7 @@
     },
     {
      "id": "e",
-     "label": "Kubernetes, Terraform and monitoring dashboards that keep the model platform up",
+     "label": "Keep the model platform up and running",
      "effects": {
       "ai.ml_infrastructure": 3,
       "ai.research_science": -2
@@ -3439,7 +3439,7 @@
     },
     {
      "id": "f",
-     "label": "SQL and Python: build features from click logs and train a better ranking model",
+     "label": "Build a better ranking model from data",
      "effects": {
       "ai.ml_engineering": 3,
       "ai.computer_vision": -1
@@ -3471,11 +3471,11 @@
   {
    "id": "ai.q5",
    "stage": "refine",
-   "prompt": "Two days before a big demo, the model gets 85% of test cases right and the goal is 90%. What do you do?",
+   "prompt": "The model's at 85%, demo needs 90%. You?",
    "choices": [
     {
      "id": "a",
-     "label": "Collect and label more examples of exactly the cases it gets wrong, then retrain",
+     "label": "Label more of the cases it misses",
      "effects": {
       "ai.ml_engineering": 2,
       "ai.computer_vision": 2,
@@ -3490,7 +3490,7 @@
     },
     {
      "id": "b",
-     "label": "Try a different model design and run quick experiments to see what moves the number",
+     "label": "Try a new model design",
      "effects": {
       "ai.research_science": 3,
       "ai.ml_engineering": 1,
@@ -3505,7 +3505,7 @@
     },
     {
      "id": "c",
-     "label": "Improve the prompts and retrieval, and add a fallback that hands hard questions to a human",
+     "label": "Fix prompts and add a human fallback",
      "effects": {
       "ai.ai_engineering": 3,
       "ai.research_science": -1
@@ -3519,7 +3519,7 @@
     },
     {
      "id": "d",
-     "label": "Tell the team exactly where it fails and make sure the demo doesn't hide those failures",
+     "label": "Be honest about where it fails",
      "effects": {
       "ai.evals_safety": 3,
       "ai.ai_engineering": 1
@@ -3533,7 +3533,7 @@
     },
     {
      "id": "e",
-     "label": "Get more GPUs scheduled and run training in parallel so the team can try more ideas in time",
+     "label": "Get more GPUs so the team can try more",
      "effects": {
       "ai.ml_infrastructure": 3,
       "ai.ml_engineering": 1,
@@ -3565,11 +3565,11 @@
   {
    "id": "ai.q6",
    "stage": "refine",
-   "prompt": "After graduation you have three offers. Which do you take?",
+   "prompt": "Three offers. Which do you take?",
    "choices": [
     {
      "id": "a",
-     "label": "A paid spot in a professor's lab working toward a PhD on how models learn",
+     "label": "A PhD spot in a professor's lab",
      "effects": {
       "ai.research_science": 3,
       "ai.computer_vision": 1,
@@ -3585,7 +3585,7 @@
     },
     {
      "id": "b",
-     "label": "A five-person startup shipping AI features to customers starting next month",
+     "label": "A tiny startup shipping AI features",
      "effects": {
       "ai.ai_engineering": 3,
       "ai.ml_engineering": 1,
@@ -3600,7 +3600,7 @@
     },
     {
      "id": "c",
-     "label": "A big tech new-grad engineering job on the team that trains and serves recommendation models",
+     "label": "Big tech, recommendation models team",
      "effects": {
       "ai.ml_engineering": 2,
       "ai.ml_infrastructure": 2,
@@ -3615,7 +3615,7 @@
     },
     {
      "id": "d",
-     "label": "An AI lab's safety team that tests every model before it launches",
+     "label": "An AI lab's safety team",
      "effects": {
       "ai.evals_safety": 3,
       "ai.research_science": 1,
@@ -3630,7 +3630,7 @@
     },
     {
      "id": "e",
-     "label": "A robotics company building self-driving forklifts, with weekly warehouse test days",
+     "label": "Robotics: self-driving forklifts",
      "effects": {
       "ai.computer_vision": 3,
       "ai.ml_infrastructure": -1
@@ -3662,11 +3662,11 @@
   {
    "id": "ai.qx1",
    "stage": "refine",
-   "prompt": "An AI lab's new coding model keeps writing buggy code. Which job do you want on the fix?",
+   "prompt": "A coding model writes buggy code. Your job?",
    "choices": [
     {
      "id": "a",
-     "label": "Write 50 hard coding problems with correct, tested solutions for the model to learn from",
+     "label": "Write hard problems with right answers",
      "effects": {
       "ai.ai_training_data": 3,
       "ai.evals_safety": 1,
@@ -3682,7 +3682,7 @@
     },
     {
      "id": "b",
-     "label": "Build a test suite that scores every new model version on these bugs before it ships",
+     "label": "Build tests every new version must pass",
      "effects": {
       "ai.evals_safety": 3,
       "ai.ai_engineering": 1,
@@ -3697,7 +3697,7 @@
     },
     {
      "id": "c",
-     "label": "Change the training method so the model learns from its own failed attempts",
+     "label": "Change how the model trains",
      "effects": {
       "ai.research_science": 3,
       "ai.ml_engineering": 1,
@@ -3712,7 +3712,7 @@
     },
     {
      "id": "d",
-     "label": "Manage the 300 contract coders producing the fixes: guidelines, quality audits and a weekly report to the lab",
+     "label": "Manage the contract coders",
      "effects": {
       "ai.ai_training_data": 2,
       "ai.evals_safety": 1,
@@ -3742,11 +3742,11 @@
   {
    "id": "ai.qx2",
    "stage": "refine",
-   "prompt": "A chatbot gives a subtly wrong answer to a medical question. What do you most want to do next?",
+   "prompt": "A chatbot gets a medical fact wrong. Next?",
    "choices": [
     {
      "id": "a",
-     "label": "Write the correct answer in full, in the required style, so the next version learns it",
+     "label": "Write the correct answer for it to learn",
      "effects": {
       "ai.ai_training_data": 3,
       "ai.evals_safety": -1
@@ -3760,7 +3760,7 @@
     },
     {
      "id": "b",
-     "label": "Add it to a test set and measure how often the model makes this kind of mistake across 500 questions",
+     "label": "Measure how often it makes this mistake",
      "effects": {
       "ai.evals_safety": 3,
       "ai.ml_engineering": 1,
@@ -3775,7 +3775,7 @@
     },
     {
      "id": "c",
-     "label": "Try 20 rephrasings to see whether you can push it into giving dangerous advice",
+     "label": "Try to push it into dangerous advice",
      "effects": {
       "ai.evals_safety": 3,
       "ai.ai_training_data": -1
@@ -3789,7 +3789,7 @@
     },
     {
      "id": "d",
-     "label": "Dig into the training data and model to find out why it learned the wrong fact",
+     "label": "Dig in to find out why it learned it",
      "effects": {
       "ai.research_science": 2,
       "ai.ml_engineering": 2,
@@ -3818,11 +3818,11 @@
   {
    "id": "ai.qx3",
    "stage": "refine",
-   "prompt": "Which first-year work setup could you honestly live with?",
+   "prompt": "Which first-year setup could you live with?",
    "choices": [
     {
      "id": "a",
-     "label": "Fully remote, any hours you like, paid by the hour, but some weeks there is no work and no pay",
+     "label": "Remote and flexible, but pay comes and goes",
      "effects": {
       "ai.ai_training_data": 3,
       "ai.evals_safety": 1,
@@ -3838,7 +3838,7 @@
     },
     {
      "id": "b",
-     "label": "Salaried on an engineering team, with launch deadlines and occasional on-call",
+     "label": "Salaried, with deadlines and on-call",
      "effects": {
       "ai.ml_engineering": 1,
       "ai.ai_engineering": 1,
@@ -3855,7 +3855,7 @@
     },
     {
      "id": "c",
-     "label": "A research role where one project can take a year and may not work out",
+     "label": "Research where a project may not work",
      "effects": {
       "ai.research_science": 2,
       "ai.ai_training_data": -1

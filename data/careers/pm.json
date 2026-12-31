@@ -2874,11 +2874,11 @@
   {
    "id": "pm.q1",
    "stage": "refine",
-   "prompt": "Your product team has two free weeks before planning closes. Which project do you grab?",
+   "prompt": "Two free weeks. Which project do you grab?",
    "choices": [
     {
      "id": "a",
-     "label": "Interview eight people who downloaded the app and quit in the first week, and write up why",
+     "label": "Find out why new users quit the app",
      "effects": {
       "pm.core_product": 3,
       "pm.growth_pm": 1,
@@ -2893,7 +2893,7 @@
     },
     {
      "id": "b",
-     "label": "Run an A/B test on the signup screen and report whether conversion actually moved",
+     "label": "Run an A/B test on the signup screen",
      "effects": {
       "pm.growth_pm": 3,
       "pm.product_ops": -1
@@ -2908,7 +2908,7 @@
     },
     {
      "id": "c",
-     "label": "Map every team the next launch depends on and build the schedule that gets it out on time",
+     "label": "Build the schedule for the next launch",
      "effects": {
       "pm.technical_program": 3,
       "pm.core_product": -1
@@ -2922,7 +2922,7 @@
     },
     {
      "id": "d",
-     "label": "Sit in on calls with three big business customers and figure out what would make them renew",
+     "label": "Learn what keeps big customers renewing",
      "effects": {
       "pm.b2b_saas": 3,
       "pm.technical_platform": -1
@@ -2936,7 +2936,7 @@
     },
     {
      "id": "e",
-     "label": "Decide what the next version of the payments API should look like and write its docs for other engineers",
+     "label": "Design the next payments API",
      "effects": {
       "pm.technical_platform": 3,
       "pm.growth_pm": -1
@@ -2975,11 +2975,11 @@
   {
    "id": "pm.q2",
    "stage": "refine",
-   "prompt": "A feature you helped launch last week is getting complaints. What do you do first?",
+   "prompt": "Your new feature is getting complaints. First move?",
    "choices": [
     {
      "id": "a",
-     "label": "Open the funnel dashboard to see exactly where usage dropped",
+     "label": "Check the data for where usage dropped",
      "effects": {
       "pm.growth_pm": 2,
       "pm.product_ops": 1
@@ -2993,7 +2993,7 @@
     },
     {
      "id": "b",
-     "label": "Call the two biggest customers who complained and hear it from them",
+     "label": "Call the biggest customers who complained",
      "effects": {
       "pm.b2b_saas": 3,
       "pm.core_product": 1,
@@ -3008,7 +3008,7 @@
     },
     {
      "id": "c",
-     "label": "Pull 50 of the worst AI-generated answers and sort them into types of failure",
+     "label": "Sort the worst AI answers by failure",
      "effects": {
       "pm.ai_product": 3,
       "pm.technical_program": -1
@@ -3022,7 +3022,7 @@
     },
     {
      "id": "d",
-     "label": "Find out whether the fix is blocked by another team and get a firm date from them",
+     "label": "Get a firm date from the blocking team",
      "effects": {
       "pm.technical_program": 2,
       "pm.technical_platform": 1,
@@ -3037,7 +3037,7 @@
     },
     {
      "id": "e",
-     "label": "Read the support tickets and rewrite the spec for what the fix should do",
+     "label": "Read tickets and rewrite the fix spec",
      "effects": {
       "pm.core_product": 2,
       "pm.b2b_saas": 1
@@ -3064,11 +3064,11 @@
   {
    "id": "pm.q3",
    "stage": "refine",
-   "prompt": "A year from now, which of these do you most want to be really good at?",
+   "prompt": "What do you want to be great at in a year?",
    "choices": [
     {
      "id": "a",
-     "label": "Writing SQL and reading retention charts without asking an analyst",
+     "label": "SQL and reading retention charts",
      "effects": {
       "pm.growth_pm": 2,
       "pm.product_ops": 1
@@ -3083,7 +3083,7 @@
     },
     {
      "id": "b",
-     "label": "Running user interviews and turning them into a clear feature spec",
+     "label": "User interviews and feature specs",
      "effects": {
       "pm.core_product": 3,
       "pm.b2b_saas": 1
@@ -3097,7 +3097,7 @@
     },
     {
      "id": "c",
-     "label": "Reading API docs and system diagrams well enough to argue with senior engineers",
+     "label": "Holding my own with senior engineers",
      "effects": {
       "pm.technical_platform": 3,
       "pm.technical_program": 1,
@@ -3112,7 +3112,7 @@
     },
     {
      "id": "d",
-     "label": "Building test sets to judge whether an AI model's answers are good enough",
+     "label": "Testing if AI answers are good enough",
      "effects": {
       "pm.ai_product": 3,
       "pm.b2b_saas": -1
@@ -3123,7 +3123,7 @@
     },
     {
      "id": "e",
-     "label": "Setting up tools and processes so 15 product teams plan and launch the same way",
+     "label": "Getting 15 teams to plan the same way",
      "effects": {
       "pm.product_ops": 3,
       "pm.core_product": -1
@@ -3153,11 +3153,11 @@
   {
    "id": "pm.q4",
    "stage": "refine",
-   "prompt": "Who would you rather have as the main 'customer' you serve every week?",
+   "prompt": "Who do you want to serve every week?",
    "choices": [
     {
      "id": "a",
-     "label": "Millions of anonymous app users you mostly see through data",
+     "label": "Millions of app users, seen through data",
      "effects": {
       "pm.growth_pm": 2,
       "pm.core_product": 1,
@@ -3172,7 +3172,7 @@
     },
     {
      "id": "b",
-     "label": "A few hundred companies whose admins email you with requests",
+     "label": "Business customers with requests",
      "effects": {
       "pm.b2b_saas": 3,
       "pm.growth_pm": -1
@@ -3186,7 +3186,7 @@
     },
     {
      "id": "c",
-     "label": "The engineers inside your own company who build on your tools",
+     "label": "Engineers who build on your tools",
      "effects": {
       "pm.technical_platform": 3,
       "pm.core_product": -1
@@ -3200,7 +3200,7 @@
     },
     {
      "id": "d",
-     "label": "The other product managers on your team, whose work you make easier",
+     "label": "Other PMs, by making their work easier",
      "effects": {
       "pm.product_ops": 3,
       "pm.ai_product": -1
@@ -3211,7 +3211,7 @@
     },
     {
      "id": "e",
-     "label": "An executive who is counting on a big launch happening on a specific date",
+     "label": "An exec counting on a launch date",
      "effects": {
       "pm.technical_program": 3,
       "pm.product_ops": -1
@@ -3225,7 +3225,7 @@
     },
     {
      "id": "f",
-     "label": "People trying an AI assistant for the first time and deciding whether to trust it",
+     "label": "First-time users of an AI assistant",
      "effects": {
       "pm.ai_product": 3,
       "pm.technical_program": -1
@@ -3254,11 +3254,11 @@
   {
    "id": "pm.q5",
    "stage": "refine",
-   "prompt": "Every product job has uncertainty. Which kind sounds most fun to work with?",
+   "prompt": "Which kind of unknown sounds fun?",
    "choices": [
     {
      "id": "a",
-     "label": "The AI gives a different answer every time, and you decide when it is good enough to ship",
+     "label": "When is the AI good enough to ship?",
      "effects": {
       "pm.ai_product": 3,
       "pm.product_ops": -1,
@@ -3273,7 +3273,7 @@
     },
     {
      "id": "b",
-     "label": "Nobody knows whether users even want this feature yet",
+     "label": "Do users even want this feature?",
      "effects": {
       "pm.core_product": 3,
       "pm.ai_product": 1
@@ -3287,7 +3287,7 @@
     },
     {
      "id": "c",
-     "label": "Five teams have to finish in the right order and one is already behind",
+     "label": "Five teams, one already behind",
      "effects": {
       "pm.technical_program": 3,
       "pm.ai_product": -1
@@ -3302,7 +3302,7 @@
     },
     {
      "id": "d",
-     "label": "A small change to the pricing page could add 2% revenue or lose it",
+     "label": "Will a pricing tweak win or lose money?",
      "effects": {
       "pm.growth_pm": 2,
       "pm.b2b_saas": 1
@@ -3316,7 +3316,7 @@
     },
     {
      "id": "e",
-     "label": "Ten teams track their work ten different ways and leadership cannot see what is shipping",
+     "label": "Ten teams, no clear view of what ships",
      "effects": {
       "pm.product_ops": 3,
       "pm.growth_pm": -1
@@ -3345,11 +3345,11 @@
   {
    "id": "pm.q6",
    "stage": "refine",
-   "prompt": "Your launch slipped by a week. Which part of the post-mortem do you want to write?",
+   "prompt": "Your launch slipped a week. What do you write up?",
    "choices": [
     {
      "id": "a",
-     "label": "Why the timeline slipped and the new checklist so it never happens again",
+     "label": "Why it slipped and how to prevent it",
      "effects": {
       "pm.product_ops": 2,
       "pm.technical_program": 2,
@@ -3364,7 +3364,7 @@
     },
     {
      "id": "b",
-     "label": "What we learned about users and what we should build next",
+     "label": "What we learned about users",
      "effects": {
       "pm.core_product": 2,
       "pm.ai_product": 1,
@@ -3379,7 +3379,7 @@
     },
     {
      "id": "c",
-     "label": "Which enterprise customers were affected and what we promised them",
+     "label": "Which customers it hit and what we promised",
      "effects": {
       "pm.b2b_saas": 3,
       "pm.technical_platform": -1
@@ -3393,7 +3393,7 @@
     },
     {
      "id": "d",
-     "label": "Which system dependency caused it and how the API should change",
+     "label": "Which system caused it and the API fix",
      "effects": {
       "pm.technical_platform": 3,
       "pm.core_product": -1
@@ -3408,7 +3408,7 @@
     },
     {
      "id": "e",
-     "label": "How many signups the delay cost and how to win them back",
+     "label": "Signups we lost and how to win them back",
      "effects": {
       "pm.growth_pm": 2,
       "pm.product_ops": -1

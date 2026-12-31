@@ -2778,11 +2778,11 @@
   {
    "id": "fundraise.q1",
    "stage": "refine",
-   "prompt": "Your nonprofit is $150,000 short of its goal with six weeks left in the year. Which piece of the push do you take?",
+   "prompt": "You're short of the year's goal. Your part?",
    "choices": [
     {
      "id": "a",
-     "label": "Write the year-end letter and follow-up mailing that go to 8,000 past donors",
+     "label": "Write the year-end donor letter",
      "effects": {
       "fundraise.annual_giving": 3,
       "fundraise.digital_fundraising": 1,
@@ -2797,7 +2797,7 @@
     },
     {
      "id": "b",
-     "label": "Build the Giving Tuesday email series and test two donation-page versions",
+     "label": "Run the Giving Tuesday emails",
      "effects": {
       "fundraise.digital_fundraising": 3,
       "fundraise.annual_giving": 1,
@@ -2812,7 +2812,7 @@
     },
     {
      "id": "c",
-     "label": "Meet six donors who gave $5,000 last year and ask each for $15,000 in person",
+     "label": "Ask big donors in person",
      "effects": {
       "fundraise.major_gifts": 3,
       "fundraise.planned_giving": 1,
@@ -2828,7 +2828,7 @@
     },
     {
      "id": "d",
-     "label": "Write a proposal for a local foundation's December grant deadline",
+     "label": "Write a foundation grant proposal",
      "effects": {
       "fundraise.institutional_giving": 3,
       "fundraise.major_gifts": -1
@@ -2861,11 +2861,11 @@
   {
    "id": "fundraise.q2",
    "stage": "refine",
-   "prompt": "A new name shows up in the database: a retired surgeon who has given $500 online three years in a row. What do you want to do next?",
+   "prompt": "A new donor shows up. What next?",
    "choices": [
     {
      "id": "a",
-     "label": "Dig through property records, stock filings and board seats and write a one-page profile on what she could give",
+     "label": "Research what she could give",
      "effects": {
       "fundraise.prospect_research": 3,
       "fundraise.development_operations": 1,
@@ -2881,7 +2881,7 @@
     },
     {
      "id": "b",
-     "label": "Call to thank her and ask if she'd meet for coffee",
+     "label": "Call to thank her and meet up",
      "effects": {
       "fundraise.major_gifts": 3,
       "fundraise.annual_giving": 1,
@@ -2896,7 +2896,7 @@
     },
     {
      "id": "c",
-     "label": "Ask whether she has thought about including the organization in her will, and explain the options",
+     "label": "Ask about leaving a gift in her will",
      "effects": {
       "fundraise.planned_giving": 3,
       "fundraise.digital_fundraising": -1
@@ -2910,7 +2910,7 @@
     },
     {
      "id": "d",
-     "label": "Check her record is right: merge her duplicate, fix the address, and make sure every receipt went out",
+     "label": "Clean up her donor record",
      "effects": {
       "fundraise.development_operations": 3,
       "fundraise.prospect_research": 1,
@@ -2940,11 +2940,11 @@
   {
    "id": "fundraise.q3",
    "stage": "refine",
-   "prompt": "Which kind of deadline week would you rather have?",
+   "prompt": "Which deadline week would you rather have?",
    "choices": [
     {
      "id": "a",
-     "label": "A 30-page grant application due Friday at 5 p.m. with a budget and six attachments",
+     "label": "A big grant application due Friday",
      "effects": {
       "fundraise.institutional_giving": 3,
       "fundraise.digital_fundraising": -1
@@ -2958,7 +2958,7 @@
     },
     {
      "id": "b",
-     "label": "Giving Tuesday: 24 hours of emails and social posts while you watch the revenue dashboard every hour",
+     "label": "Giving Tuesday, watching the numbers",
      "effects": {
       "fundraise.digital_fundraising": 3,
       "fundraise.annual_giving": 1,
@@ -2973,7 +2973,7 @@
     },
     {
      "id": "c",
-     "label": "Month-end close: every gift entered and matched to the finance office's totals by the 5th",
+     "label": "Month-end: match every gift to finance",
      "effects": {
       "fundraise.development_operations": 3,
       "fundraise.prospect_research": 1,
@@ -2989,7 +2989,7 @@
     },
     {
      "id": "d",
-     "label": "End of quarter: 12 donor visits booked and three big asks to make",
+     "label": "Donor visits and three big asks",
      "effects": {
       "fundraise.major_gifts": 3,
       "fundraise.planned_giving": 1,
@@ -3005,7 +3005,7 @@
     },
     {
      "id": "e",
-     "label": "Estate season: three bequests to settle with donors’ lawyers and two families to walk through gift annuity paperwork",
+     "label": "Settling gifts left in donors' wills",
      "effects": {
       "fundraise.planned_giving": 3,
       "fundraise.major_gifts": -1
@@ -3028,11 +3028,11 @@
   {
    "id": "fundraise.q4",
    "stage": "refine",
-   "prompt": "In five years, what do you want colleagues to come to you for?",
+   "prompt": "What do you want to be known for?",
    "choices": [
     {
      "id": "a",
-     "label": "Explaining to a donor and her lawyer how a charitable gift annuity would pay her income for life",
+     "label": "Explaining gifts that pay income for life",
      "effects": {
       "fundraise.planned_giving": 3,
       "fundraise.major_gifts": 1,
@@ -3048,7 +3048,7 @@
     },
     {
      "id": "b",
-     "label": "Knowing which subject line and default ask will raise 15% more online",
+     "label": "Knowing what makes online giving jump",
      "effects": {
       "fundraise.digital_fundraising": 3,
       "fundraise.annual_giving": 2,
@@ -3063,7 +3063,7 @@
     },
     {
      "id": "c",
-     "label": "Building the model and Salesforce reports that tell gift officers which donors to visit",
+     "label": "Reports that show who to visit",
      "effects": {
       "fundraise.prospect_research": 2,
       "fundraise.development_operations": 2,
@@ -3078,7 +3078,7 @@
     },
     {
      "id": "d",
-     "label": "Being the person who can close a $250,000 gift",
+     "label": "Closing a $250,000 gift",
      "effects": {
       "fundraise.major_gifts": 3,
       "fundraise.planned_giving": 1,
@@ -3093,7 +3093,7 @@
     },
     {
      "id": "e",
-     "label": "Writing the case for support that convinces a foundation to fund a brand-new program for three years",
+     "label": "Pitches that win new foundation grants",
      "effects": {
       "fundraise.institutional_giving": 3,
       "fundraise.annual_giving": 1,
@@ -3124,11 +3124,11 @@
   {
    "id": "fundraise.q5",
    "stage": "refine",
-   "prompt": "First week of your development internship. Which task do you volunteer for?",
+   "prompt": "First internship week. Which task?",
    "choices": [
     {
      "id": "a",
-     "label": "Write 40 thank-you letters and split the spring mailing list by gift size",
+     "label": "Write thank-you letters",
      "effects": {
       "fundraise.annual_giving": 3,
       "fundraise.development_operations": 1
@@ -3142,7 +3142,7 @@
     },
     {
      "id": "b",
-     "label": "Research 20 local family foundations in Candid and rank which ones fit our programs",
+     "label": "Research local foundations",
      "effects": {
       "fundraise.institutional_giving": 2,
       "fundraise.prospect_research": 2,
@@ -3158,7 +3158,7 @@
     },
     {
      "id": "c",
-     "label": "Go with a gift officer to a donor lunch and draft the follow-up note",
+     "label": "Join a donor lunch",
      "effects": {
       "fundraise.major_gifts": 2,
       "fundraise.planned_giving": 1,
@@ -3173,7 +3173,7 @@
     },
     {
      "id": "d",
-     "label": "Clean up 600 duplicate records in Salesforce and build a simple gifts dashboard",
+     "label": "Clean up the donor database",
      "effects": {
       "fundraise.development_operations": 3,
       "fundraise.prospect_research": 1,
@@ -3188,7 +3188,7 @@
     },
     {
      "id": "e",
-     "label": "Help run the gala auction and check in 300 guests",
+     "label": "Help run the gala",
      "effects": {
       "events.nonprofit_events": 3,
       "fundraise.annual_giving": 1,
@@ -3221,11 +3221,11 @@
   {
    "id": "fundraise.q6",
    "stage": "refine",
-   "prompt": "How would you most like your work to be judged at your yearly review?",
+   "prompt": "How do you want your work judged?",
    "choices": [
     {
      "id": "a",
-     "label": "Dollars I personally raised from donors I know by name",
+     "label": "Money I raised from donors I know",
      "effects": {
       "fundraise.major_gifts": 3,
       "fundraise.planned_giving": 2,
@@ -3241,7 +3241,7 @@
     },
     {
      "id": "b",
-     "label": "Response rates, renewal rates and cost per dollar across thousands of donors",
+     "label": "Results across thousands of donors",
      "effects": {
       "fundraise.annual_giving": 3,
       "fundraise.digital_fundraising": 2,
@@ -3256,7 +3256,7 @@
     },
     {
      "id": "c",
-     "label": "Accuracy and speed: every gift receipted within 48 hours with zero errors",
+     "label": "Every gift logged fast, zero errors",
      "effects": {
       "fundraise.development_operations": 3,
       "fundraise.major_gifts": -1
@@ -3270,7 +3270,7 @@
     },
     {
      "id": "d",
-     "label": "Whether my research or proposals changed who we asked and won new funders",
+     "label": "Research that won new funders",
      "effects": {
       "fundraise.prospect_research": 3,
       "fundraise.institutional_giving": 2,

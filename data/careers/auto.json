@@ -2444,11 +2444,11 @@
   {
    "id": "auto.q1",
    "stage": "refine",
-   "prompt": "A customer's car comes in with a check-engine light, a grinding noise when braking, and a cracked front bumper. The shop splits it up. Which part do you take?",
+   "prompt": "A car needs three fixes. Which do you take?",
    "choices": [
     {
      "id": "a",
-     "label": "Pull the wheels, measure the rotors, put on new pads and rotors, and road-test it",
+     "label": "Replace the brakes and road-test it",
      "effects": {
       "auto.general_service": 3,
       "auto.diesel_heavy": 1,
@@ -2464,7 +2464,7 @@
     },
     {
      "id": "b",
-     "label": "Plug in the scan tool, read the live sensor data, and figure out what set the light",
+     "label": "Scan it and find what set the light",
      "effects": {
       "auto.diagnostic_specialist": 3,
       "auto.ev_hybrid": 1,
@@ -2479,7 +2479,7 @@
     },
     {
      "id": "c",
-     "label": "Call the owner, explain all three problems in plain words, and get approval on the estimate",
+     "label": "Explain it all to the owner",
      "effects": {
       "auto.service_advisor": 3,
       "auto.general_service": -1,
@@ -2495,7 +2495,7 @@
     },
     {
      "id": "d",
-     "label": "Replace the bumper cover, match the paint, and recalibrate the radar sensor behind it",
+     "label": "Fix the bumper and match the paint",
      "effects": {
       "auto.collision_repair": 3,
       "auto.diagnostic_specialist": -1
@@ -2530,11 +2530,11 @@
   {
    "id": "auto.q2",
    "stage": "refine",
-   "prompt": "You get four job offers for your first year. Which shop do you pick?",
+   "prompt": "Which first shop do you pick?",
    "choices": [
     {
      "id": "a",
-     "label": "A busy dealership quick lane doing 30 oil changes, tires and inspections a day",
+     "label": "A busy dealership quick lane",
      "effects": {
       "auto.general_service": 3,
       "auto.service_advisor": 1,
@@ -2549,7 +2549,7 @@
     },
     {
      "id": "b",
-     "label": "A trucking fleet yard that runs 24/7, servicing semis, sometimes driving out to breakdowns",
+     "label": "A 24/7 trucking fleet yard",
      "effects": {
       "auto.diesel_heavy": 3,
       "auto.general_service": -1,
@@ -2565,7 +2565,7 @@
     },
     {
      "id": "c",
-     "label": "An EV brand's service center where most diagnosis happens on a laptop",
+     "label": "An EV service center",
      "effects": {
       "auto.ev_hybrid": 3,
       "auto.diagnostic_specialist": 1,
@@ -2580,7 +2580,7 @@
     },
     {
      "id": "d",
-     "label": "A collision shop with a frame machine and a paint booth",
+     "label": "A collision and paint shop",
      "effects": {
       "auto.collision_repair": 3,
       "auto.service_advisor": -1
@@ -2609,11 +2609,11 @@
   {
    "id": "auto.q3",
    "stage": "refine",
-   "prompt": "A car is back for the third time with a stall that only happens sometimes. Nobody has found it. What would you want to do?",
+   "prompt": "A car keeps stalling, no one can tell why. You?",
    "choices": [
     {
      "id": "a",
-     "label": "Take it home with a data logger for a few days and drive it until you catch the fault",
+     "label": "Drive it with a data logger till it fails",
      "effects": {
       "auto.diagnostic_specialist": 3,
       "auto.ev_hybrid": 1,
@@ -2630,7 +2630,7 @@
     },
     {
      "id": "b",
-     "label": "Leave the puzzle to the expert and keep knocking out brake and suspension jobs so the shop stays on schedule",
+     "label": "Skip it, keep knocking out other jobs",
      "effects": {
       "auto.general_service": 2,
       "auto.diesel_heavy": 1,
@@ -2646,7 +2646,7 @@
     },
     {
      "id": "c",
-     "label": "Deal with the frustrated owner: set up a loaner, explain the plan, and keep them updated",
+     "label": "Keep the frustrated owner in the loop",
      "effects": {
       "auto.service_advisor": 3,
       "auto.diagnostic_specialist": -1
@@ -2661,7 +2661,7 @@
     },
     {
      "id": "d",
-     "label": "Check whether a high-voltage or charging fault could be behind the stall on this hybrid",
+     "label": "Check the hybrid's high-voltage system",
      "effects": {
       "auto.ev_hybrid": 3,
       "auto.diagnostic_specialist": 1,
@@ -2691,11 +2691,11 @@
   {
    "id": "auto.q4",
    "stage": "refine",
-   "prompt": "Two shops offer the same starting pay but pay differently after that. Which plan do you sign up for?",
+   "prompt": "Which pay plan do you sign up for?",
    "choices": [
     {
      "id": "a",
-     "label": "Paid per job by the book: the faster and cleaner you work, the more you make",
+     "label": "Paid per job: faster means more",
      "effects": {
       "auto.general_service": 2,
       "auto.collision_repair": 2,
@@ -2711,7 +2711,7 @@
     },
     {
      "id": "b",
-     "label": "A small base plus a percentage of every repair you get customers to approve",
+     "label": "A base plus a cut of what you sell",
      "effects": {
       "auto.service_advisor": 3,
       "auto.collision_repair": -1,
@@ -2728,7 +2728,7 @@
     },
     {
      "id": "c",
-     "label": "Steady hourly pay with overtime and shift differentials at a big fleet",
+     "label": "Steady hourly pay with overtime",
      "effects": {
       "auto.diesel_heavy": 3,
       "auto.ev_hybrid": 1,
@@ -2744,7 +2744,7 @@
     },
     {
      "id": "d",
-     "label": "A top rate for being the person who can fix what nobody else can",
+     "label": "Top rate as the go-to fixer",
      "effects": {
       "auto.diagnostic_specialist": 2,
       "auto.ev_hybrid": 2,
@@ -2776,11 +2776,11 @@
   {
    "id": "auto.q5",
    "stage": "refine",
-   "prompt": "Your employer will pay for one training course this year. Which do you sign up for?",
+   "prompt": "Pick one training course.",
    "choices": [
     {
      "id": "a",
-     "label": "High-voltage EV safety and battery service (ASE xEV)",
+     "label": "EV safety and battery service",
      "effects": {
       "auto.ev_hybrid": 3,
       "auto.diagnostic_specialist": 1,
@@ -2795,7 +2795,7 @@
     },
     {
      "id": "b",
-     "label": "Structural repair, aluminum welding and ADAS calibration (I-CAR)",
+     "label": "Structural repair and sensor calibration",
      "effects": {
       "auto.collision_repair": 3,
       "auto.diagnostic_specialist": -1
@@ -2809,7 +2809,7 @@
     },
     {
      "id": "c",
-     "label": "Diesel emissions systems and air brakes, plus your CDL",
+     "label": "Diesel systems plus your CDL",
      "effects": {
       "auto.diesel_heavy": 3,
       "auto.general_service": -1
@@ -2823,7 +2823,7 @@
     },
     {
      "id": "d",
-     "label": "Advanced electrical and engine-performance diagnosis (ASE A6, A8, L1)",
+     "label": "Advanced electrical diagnosis",
      "effects": {
       "auto.diagnostic_specialist": 3,
       "auto.general_service": 1,
@@ -2838,7 +2838,7 @@
     },
     {
      "id": "e",
-     "label": "Customer communication and selling recommended repairs",
+     "label": "Talking to customers and selling repairs",
      "effects": {
       "auto.service_advisor": 3,
       "auto.general_service": -1
@@ -2868,11 +2868,11 @@
   {
    "id": "auto.q6",
    "stage": "refine",
-   "prompt": "At the end of a good workday, which feeling do you want?",
+   "prompt": "After a good day, which feeling do you want?",
    "choices": [
     {
      "id": "a",
-     "label": "Tired and greasy, with a long list of jobs finished",
+     "label": "Greasy, with lots of jobs done",
      "effects": {
       "auto.general_service": 3,
       "auto.diesel_heavy": 2,
@@ -2888,7 +2888,7 @@
     },
     {
      "id": "b",
-     "label": "Mentally tired from finally cracking one hard problem",
+     "label": "Cracked one hard problem",
      "effects": {
       "auto.diagnostic_specialist": 2,
       "auto.ev_hybrid": 2,
@@ -2904,7 +2904,7 @@
     },
     {
      "id": "c",
-     "label": "Talked to 25 people, sold the work, and the shop's board is full for tomorrow",
+     "label": "Sold the work, tomorrow is full",
      "effects": {
       "auto.service_advisor": 3,
       "auto.diagnostic_specialist": -2
@@ -2920,7 +2920,7 @@
     },
     {
      "id": "d",
-     "label": "Looking at a car that came in wrecked and now looks new",
+     "label": "A wrecked car looks new again",
      "effects": {
       "auto.collision_repair": 3,
       "auto.diesel_heavy": -1
