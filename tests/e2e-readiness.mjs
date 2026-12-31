@@ -147,32 +147,31 @@ async function runPath(name, width) {
   check(await pg.locator(".rd-note").count() > 0, `${tag}: score page says it doesn't predict hiring`);
   if (width === 1280) await pg.screenshot({ path: path.join(root, `tests/out/readiness-${name}-score.png`), fullPage: true });
   await pg.goto(`http://localhost:${port}/#why`);
-  await pg.locator(".asys").waitFor({ timeout: 8000 }).catch(() => {});
+  await pg.locator(".hbk").waitFor({ timeout: 8000 }).catch(() => {});
   const txt = async sel => (await pg.locator(sel).count()) ? (await pg.locator(sel).first().textContent()).replace(/\s+/g, " ") : "";
-  const sum = ((await txt(".asys")) + " " + (await txt(".rtabs"))).trim();
+  let sum = (await txt(".hbk")).trim();
   check(!!sum, `${tag}: results overview renders`);
-  // the plan: 4 columns, names match, 0-3 tasks each, ticking one strikes it through and counts up (scores move only on Recalibrate)
-  const tiles = (await pg.locator(".plc-top b").allTextContents()).map(s => s.trim());
-  check(JSON.stringify(tiles) === JSON.stringify(["Application Strategy", "Career Clarity", "Resume & LinkedIn", "Networking"]), `${tag}: the 4 areas use the plan's names (${tiles.join(", ")})`);
-  const per = await pg.locator(".plc").evaluateAll(cs => cs.map(c => c.querySelectorAll(".plc-ck").length));
-  check(per.every(n => n <= 3) && per.some(n => n > 0), `${tag}: each column has 0 to 3 tasks (${per})`);
-  const nFix = per.reduce((a, b) => a + b, 0);
-  if (nFix) {
-    await pg.evaluate(() => document.querySelectorAll(".plc-tg").forEach(b => { if (getComputedStyle(b).display !== "none" && b.getAttribute("aria-expanded") !== "true") b.click(); }));
-    const hd0 = await pg.locator("#plan .sech").textContent();
-    await pg.locator(".plc-ck").first().click(); await pg.waitForTimeout(300);
-    const hd1 = await pg.locator("#plan .sech").textContent();
-    check(/· 1 of \d+ done/.test(hd1) && /· 0 of/.test(hd0) && (await pg.locator(".plc-l li.done").count()) === 1, `${tag}: ticking a task counts up ("${hd1.trim()}")`);
-    await pg.locator(".plc-ck").first().click(); await pg.waitForTimeout(300);
-    check((await pg.locator(".plc-l li.done").count()) === 0, `${tag}: unticking puts it back`);
-  }
+  // what's holding you back: areas as chips (biggest gain first), score now → if fixed, 1-3 to-dos; ticking one raises the score
+  const NAMES = ["Application Strategy", "Career Clarity", "Resume & LinkedIn", "Networking"];
+  const chipsT = (await pg.locator(".hbk-c").allTextContents()).map(s => s.trim());
+  check(chipsT.length >= 1 && chipsT.every(c => NAMES.includes(c)), `${tag}: blockers use the area names (${chipsT.join(", ")})`);
+  const nTasks = await pg.locator(".hbk-ck").count();
+  check(nTasks >= 1 && nTasks <= 3, `${tag}: 1 to 3 to-dos for the blocker (${nTasks})`);
+  const gainTxt = (await txt(".hbk-n")).trim();
+  check(/^\d+%\s*→\s*\d+%\s*\+\d+$/.test(gainTxt), `${tag}: shows the score now and if fixed ("${gainTxt}")`);
+  const hero0 = await pg.evaluate(() => parseInt(document.querySelector(".hb-n").textContent));
+  await pg.locator(".hbk-ck").first().click(); await pg.waitForTimeout(300);
+  const hero1 = await pg.evaluate(() => parseInt(document.querySelector(".hb-n").textContent));
+  check((await pg.locator(".hbk-l li.done").count()) === 1 && hero1 > hero0, `${tag}: ticking a to-do raises the score (${hero0} → ${hero1})`);
+  await pg.locator(".hbk-ck").first().click(); await pg.waitForTimeout(300);
+  check((await pg.locator(".hbk-l li.done").count()) === 0, `${tag}: unticking puts it back`);
+  if (chipsT.length > 1) { await pg.locator(".hbk-c").nth(1).click(); await pg.waitForTimeout(200); check((await txt(".hbk-c.on")).trim() === chipsT[1], `${tag}: tapping a blocker switches to it`); }
+  check(await pg.locator("#stand svg circle").count() >= 2 && /You · \d+%/.test(await txt("#stand svg")), `${tag}: where-you-stand map shows you`);
   check(await pg.locator('main a[href^="#area-"]').count() === 0, `${tag}: results have no click-through into areas`);
   check(!/See how to fix it/.test(await pg.locator("main").textContent()), `${tag}: no "See how to fix it" links`);
   check(!/Strengths|Areas to improve|Do these next/.test(sum), `${tag}: results are a short summary`);
-  const label = (await pg.locator(".ns-you").textContent().catch(() => "")).trim();
-  check(["You’re developing your foundation.", "You’re building your fit.", "You’re a strong candidate.", "You’re almost ready.", "You’re ready to apply."].includes(label), `${tag}: line under the name "${label}"`);
-  check(await pg.locator(".ns-tag").count() === 1, `${tag}: role tag under the score`);
-  check(await pg.locator(".asys").count() === 1 && await pg.locator(".rtabs").count() === 1, `${tag}: plan and results on one page`);
+  check(await pg.locator(".ns-you").count() === 0 && await pg.locator(".rtabs").count() === 0, `${tag}: results stay short (no extra lines or report tabs)`);
+  check(await pg.locator(".hbk").count() === 1 && await pg.locator(".stand").count() === 1 && await pg.locator('a.more-a[href="#more"]').count() === 1, `${tag}: blockers, map and a "More on" link on one page`);
   await pg.waitForTimeout(900); // let the fade-in finish before the screenshot
   if (width === 1280) await pg.screenshot({ path: path.join(root, `tests/out/readiness-${name}-results.png`), fullPage: true });
   if (width === 390) {
@@ -180,6 +179,9 @@ async function runPath(name, width) {
     check(overflow <= 1, `${tag}: results fit a phone screen (overflow ${overflow}px)`);
   }
 
+  await pg.goto(`http://localhost:${port}/#more`); await pg.locator(".rtabs").waitFor({ timeout: 8000 }).catch(() => {});
+  sum += " " + (await txt(".rtabs"));
+  check(/More on/.test(sum), `${tag}: "More on" page shows the role report`);
   if (name === "spec") {
     check(!!jobCard && /Product Marketing Manager Intern/.test(jobCard) && /TikTok/.test(jobCard) && /\$45–\$50\/hr/.test(jobCard) && /Los Angeles, CA/.test(jobCard),
       `${tag}: posting card shows title, company, location and pay (${(jobCard || "").slice(0, 120)}…)`);
@@ -193,7 +195,7 @@ async function runPath(name, width) {
     check(SPEC_ONLY.every(q => screens.includes(q)) && !TYPE_ONLY.some(q => screens.includes(q)), `${tag}: only specific-role questions (no exploration screens)`);
     check(titles.some(t => /strong fit for Product Marketing Manager Intern at TikTok/.test(t)), `${tag}: "why" question names the role and company`);
     check(/More on Product Marketing Manager Intern at TikTok/.test(sum), `${tag}: results are for this posting`);
-    for (const h of ["Your plan", "Skills you show", "Skills to develop", "Missing qualifications"]) check(sum.includes(h), `${tag}: results show ${h}`);
+    for (const h of ["Skills you show", "Skills to develop", "Missing qualifications"]) check(sum.includes(h), `${tag}: results show ${h}`);
     check(/Positioning and messaging|Go-to-market/i.test(sum), `${tag}: results use the posting's own skills`);
     check(/Pay\b.*\$45–\$50\/hr|\$45–\$50\/hr/.test(await pg.evaluate(() => JSON.stringify(learned(S.answers.arch)))), `${tag}: pay kept in what we learned`);
   } else {

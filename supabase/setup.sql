@@ -135,3 +135,14 @@ create or replace view public.invite_counts as
   left join public.invite_events e on e.code = i.code
   group by i.code, i.user_id, i.first_name;
 revoke all on public.invite_counts from anon, authenticated;
+
+-- "Where you stand" on the results page: every student's hirable score as plain numbers (no names, no ids), minus the caller's own.
+create or replace function public.score_spread()
+returns int[] language sql stable security definer set search_path = public as $$
+  select coalesce(array_agg(round((state->'results'->'arch'->>'score')::numeric)::int), '{}')
+  from public.students
+  where (state->'results'->'arch'->>'score') ~ '^[0-9]+(\.[0-9]+)?$'
+    and id is distinct from auth.uid();
+$$;
+revoke all on function public.score_spread() from public, anon;
+grant execute on function public.score_spread() to authenticated;

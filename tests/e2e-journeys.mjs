@@ -221,32 +221,23 @@ async function run(type, width) {
   await pg.close();
 }
 
-// the plan: 4 columns, tick every task in one, Recalibrate re-asks only that area and gives a new score + fresh list
+// what's holding you back: tick every to-do for one blocker, then "Retake these questions" re-asks only that area and gives a new score + fresh list
 async function plan(pg, type) {
   const tag = `${type} plan`;
   await pg.evaluate(() => { S.checkinSkip = TODAY; UI.ciOff = 1; S.stepsDone = {}; save(); go("me"); render(); });
-  await pg.locator(".pl4").waitFor({ timeout: 5000 }).catch(() => {});
-  const info = await pg.evaluate(() => ({ cols: document.querySelectorAll(".plc").length, rings: document.querySelectorAll("#plan svg").length,
-    junk: !!document.querySelector("#plan .aq-p,#plan .aq-pts,#plan .aq-next,#plan .aq-why"),
-    tall: [...document.querySelectorAll(".plc-ck span")].filter(x => x.getClientRects()[0] && x.getBoundingClientRect().height > 2 * parseFloat(getComputedStyle(x).lineHeight) + 2).length,
-    dis: [...document.querySelectorAll(".plc-re")].map(b => b.disabled), hd: document.querySelector("#plan .sech").textContent }));
-  check(info.cols === 4 && info.rings === 4 && !info.junk && !info.tall, `${tag}: 4 columns, one score each, tasks ≤2 lines (${JSON.stringify(info)})`);
-  await pg.setViewportSize({ width: 1280, height: 900 }); await pg.locator("#plan").scrollIntoViewIfNeeded(); await pg.screenshot({ path: path.join(root, "tests/out/plan-1280.png") });
-  await pg.setViewportSize({ width: 390, height: 900 });
-  const rows = await pg.evaluate(() => [...document.querySelectorAll(".plc")].map(c => Math.round(c.getBoundingClientRect().height)));
-  check(rows.every(h => h < 80) && await pg.locator(".plc-ck:visible").count() === 0, `${tag}: phone shows 4 short rows, lists closed (${rows})`);
-  await pg.locator("#plan").scrollIntoViewIfNeeded(); await pg.screenshot({ path: path.join(root, "tests/out/plan-390-closed.png") });
-  await pg.evaluate(() => document.querySelectorAll(".plc-tg").forEach(b => { if (getComputedStyle(b).display !== "none" && b.getAttribute("aria-expanded") !== "true") b.click(); }));
-  await pg.screenshot({ path: path.join(root, "tests/out/plan-390-open.png") });
-  const k = await pg.evaluate(() => [...document.querySelectorAll(".plc")].find(c => c.querySelector(".plc-ck")).dataset.k);
-  const col = pg.locator(`.plc[data-k="${k}"]`);
-  check(await col.locator(".plc-re").isDisabled(), `${tag}: Recalibrate greyed out until the list is done`);
-  const n = await col.locator(".plc-ck").count();
-  for (let i = 0; i < n; i++) { await pg.locator(`.plc[data-k="${k}"] .plc-ck`).nth(i).click(); await pg.waitForTimeout(150); }
-  const hd = await pg.locator("#plan .sech").textContent();
-  check(new RegExp(`${n} of \\d+ done`).test(hd), `${tag}: count goes up ("${hd.trim()}")`);
-  const re = pg.locator(`.plc[data-k="${k}"] .plc-re`);
-  check(!(await re.isDisabled()), `${tag}: Recalibrate lights up once all ${n} are checked`);
+  await pg.locator(".hbk").waitFor({ timeout: 5000 }).catch(() => {});
+  const info = await pg.evaluate(() => ({ chips: document.querySelectorAll(".hbk-c").length, panels: document.querySelectorAll(".hbk-p").length, map: !!document.querySelector("#stand svg"),
+    hd: (document.querySelector("#plan .sech") || {}).textContent, re: document.querySelectorAll(".hbk-re").length }));
+  check(info.chips >= 1 && info.chips <= 4 && info.panels === 1 && info.map && /holding you back/.test(info.hd) && info.re === 0, `${tag}: blockers, one panel, the map, no retake yet (${JSON.stringify(info)})`);
+  await pg.locator("#plan").scrollIntoViewIfNeeded(); await pg.screenshot({ path: path.join(root, "tests/out/plan-390.png") });
+  const k = await pg.evaluate(() => document.querySelector(".hbk-p").dataset.k);
+  const n = await pg.locator(".hbk-ck").count();
+  const s0 = await pg.evaluate(() => parseInt(document.querySelector(".hb-n").textContent));
+  for (let i = 0; i < n; i++) { await pg.locator(".hbk-ck").nth(i).click(); await pg.waitForTimeout(150); }
+  const s1 = await pg.evaluate(() => parseInt(document.querySelector(".hb-n").textContent));
+  check(s1 > s0 && /Fixed/.test(await pg.locator(".hbk-n").textContent()), `${tag}: ticking all ${n} raises the score (${s0} → ${s1}) and marks it fixed`);
+  const re = pg.locator(`.hbk-p[data-k="${k}"] .hbk-re`);
+  check(await re.count() === 1, `${tag}: "Retake these questions" shows once all ${n} are checked`);
   const before = await pg.evaluate(k => Math.round(readiness(S.answers.arch).dims[k]), k);
   await re.click(); await pg.waitForTimeout(300);
   const pids = new Set();
@@ -265,8 +256,7 @@ async function plan(pg, type) {
     await go.click(); await pg.waitForTimeout(400);
   }
   await pg.waitForTimeout(800);
-  await pg.evaluate(() => document.querySelectorAll(".plc-tg").forEach(b => { if (getComputedStyle(b).display !== "none" && b.getAttribute("aria-expanded") !== "true") b.click(); }));
-  const after = await pg.evaluate(k => ({ h: location.hash, v: Math.round(readiness(S.answers.arch).dims[k]), badge: (document.querySelector(".plc-d") || {}).textContent || "", left: [...document.querySelectorAll(`.plc[data-k="${k}"] .plc-ck`)].filter(b => b.getAttribute("aria-pressed") === "true").length }), k);
+  const after = await pg.evaluate(k => ({ h: location.hash, v: Math.round(readiness(S.answers.arch).dims[k]), badge: (document.querySelector(".plc-d") || {}).textContent || "", left: [...document.querySelectorAll(".hbk-ck")].filter(b => b.getAttribute("aria-pressed") === "true").length }), k);
   const REC = await pg.evaluate(k => REC[k], k), off = [...pids].filter(x => !REC.includes(x));
   check(!off.length && pids.size > 0, `${tag}: re-asked only ${k} questions (${[...pids].join(", ")})`);
   check(after.h === "#me" && after.left === 0 && /→/.test(after.badge), `${tag}: back on the plan, ${before} → ${after.v}, badge "${after.badge}", fresh list ${JSON.stringify(after)}`);

@@ -2620,6 +2620,37 @@ main.rpt .rt-p{border:2px solid #ECEDF1!important;border-radius:14px!important;b
 main.rpt b,main.rpt strong{font-weight:500}
 main.rpt .ns-tag{font-weight:400!important}
 .devbar .dvb-h{flex:none;padding:5px 4px 5px 0}
+
+/* results: what's holding you back + where you stand */
+main.rpt .hbk,main.rpt .stand{margin:36px 0 8px}
+.hbk-s{color:var(--mute);font-size:16px;line-height:1.45;margin:6px 0 18px}.hbk-s b{color:var(--ink);font-weight:600}
+.hbk-ch{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.hbk-c{border:2px solid #ECEDF1;border-radius:999px;padding:10px 16px;background:#fff;font:inherit;font-size:15px;color:var(--ink);cursor:pointer;transition:border-color .15s,background .15s}
+.hbk-c.on{border-color:var(--blue);background:#EEF1FE;color:var(--blue)}
+.hbk-p{position:relative;border-left:3px solid var(--blue);padding:2px 0 2px 18px}
+.hbk-n{display:flex;align-items:center;flex-wrap:wrap;gap:10px 12px;margin:0 0 10px;font-size:36px;line-height:1.1}
+.hbk-from{color:rgba(13,14,20,.45);font-weight:400}.hbk-n i{font-style:normal;color:rgba(13,14,20,.45);font-size:26px}
+.hbk-to{color:var(--blue);font-weight:700}
+.hbk-tag{font-size:14px;font-weight:600;background:#EEF1FE;color:var(--blue);border-radius:8px;padding:5px 10px}
+.hbk-why{font-size:18px;line-height:1.4;margin:0 0 14px}
+.hbk-do{font-size:13px;color:var(--mute);margin:0 0 4px}
+.hbk-l{list-style:none;margin:0;padding:0}
+.hbk-ck{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:none;border:0;padding:8px 0;font:inherit;font-size:16px;line-height:1.4;color:var(--ink);cursor:pointer}
+.hbk-ck i{flex:none;width:22px;height:22px;margin-top:1px;border:2px solid #C9CCD6;border-radius:7px;display:grid;place-items:center;font-style:normal;font-size:13px;color:#fff;transition:background .15s,border-color .15s}
+.hbk-l li.done .hbk-ck i{background:var(--blue);border-color:var(--blue)}.hbk-l li.done span{text-decoration:line-through;color:rgba(13,14,20,.45)}
+.hbk-l li.pop .hbk-ck i{animation:hbkPop .35s ease}@keyframes hbkPop{50%{transform:scale(1.25)}}
+.hbk-re{margin-top:12px}
+.hbk-p .plc-d{display:inline-block;margin:0 0 10px;font-style:normal;font-size:14px;font-weight:600;color:var(--blue);background:#EEF1FE;border-radius:8px;padding:5px 10px;transition:opacity .4s}.hbk-p .plc-d.out{opacity:0}
+.sm-box{border:2px solid #ECEDF1;border-radius:18px;padding:16px 12px 12px}
+.sm-svg{display:block;width:100%;height:auto;overflow:visible}
+.sm-svg .sm-z{font-size:12px;fill:rgba(13,14,20,.55);text-anchor:middle}
+.sm-svg .sm-t{font-size:11px;fill:rgba(13,14,20,.45);text-anchor:middle}
+.sm-svg .sm-f{font-size:12px;fill:#2E4AF0;text-anchor:middle;font-weight:600}
+.sm-k{display:flex;flex-wrap:wrap;gap:6px 16px;margin:10px 4px 0;font-size:13px;color:var(--mute)}.sm-k span{display:inline-flex;align-items:center;gap:6px}
+.sm-k i{width:10px;height:10px;border-radius:50%;display:inline-block}.sm-you{background:#2E4AF0}.sm-fx{border:2px dashed #2E4AF0;width:8px!important;height:8px!important}.sm-o{background:#C9CCD6}
+.sm-cap{font-size:13px;color:var(--mute);margin:10px 2px 0}
+.more-a{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:32px 0 8px;padding:18px 20px;border:2px solid #ECEDF1;border-radius:14px;color:var(--ink);text-decoration:none;font-size:16px}.more-a b{font-weight:600}.more-a i{font-style:normal;color:var(--blue);font-size:20px}
+.sm-svg .sm-g{font-weight:500}
 </style>
 </head>
 <body>
@@ -3743,7 +3774,7 @@ function qBack(k){const d=S.draft[k];if(!d.stack.length){const c=S.answers.caree
 function finishQuiz(k){const a=S.draft[k].a;
   if(k==="arch"&&a._recal){const r=a._recal,o=S.answers.arch||{},from=Math.round(readiness(o).dims[r]);delete a._recal;["_j","_short"].forEach(x=>{if(o[x]!=null)a[x]=o[x]});
     S.answers.arch=a;const R=readiness(a);S.results.arch={...(S.results.arch||{}),score:R.score,stage:R.stage,dims:R.dims};outcomeLog("recal",a,R);
-    Object.keys(S.stepsDone||{}).forEach(x=>{if(x.startsWith(r+":"))delete S.stepsDone[x]});UI.recal={k:r,from,to:Math.round(R.dims[r])};S.draft.arch={i:0,a:{},stack:[]};save();go("me");setTimeout(()=>{const e=document.getElementById("plan");if(e)e.scrollIntoView({block:"start"});recalAnim()},60);return}S.answers[k]=a;const J=a._j&&S.journey&&S.journey.t===a._j?S.journey:null;
+    Object.keys(S.stepsDone||{}).forEach(x=>{if(x.startsWith(r+":"))delete S.stepsDone[x]});UI.hbk=r;UI.recal={k:r,from,to:Math.round(R.dims[r])};S.draft.arch={i:0,a:{},stack:[]};save();go("me");setTimeout(()=>{const e=document.getElementById("plan");if(e)e.scrollIntoView({block:"start"});recalAnim()},60);return}S.answers[k]=a;const J=a._j&&S.journey&&S.journey.t===a._j?S.journey:null;
   if(J){J.done=J.done||{};if(k==="arch")J.done.hire=1;else if(!isTrack(a)){J.done.field=1;J.done.role=1}}
   if(J&&isTrack(a))S.journey=null; // med, law, fellowships and grad school keep their own path
   if(J&&jDone())inviteLog("finish");
@@ -4507,18 +4538,48 @@ function specTask(t,c){c=c||{};const E=c.emp||[],e2=E.slice(0,2).join(" or "),e3
     [/^Comment on 3 posts this week/,E.length&&`Comment on 3 posts from people at ${e2}`]];
   for(const [rx,v] of M)if(rx.test(t)&&v)return v;return t}
 const taskT=t=>String(t).split(/:\s|\s[—–-]\s|\.\s/)[0].replace(/\.$/,"");
-function areaSys(areas){const tc=taskCtx(),dn=S.stepsDone||{},nT=areas.reduce((n,z)=>n+z.pairs.length,0),dT=areas.reduce((n,z)=>n+z.done,0),rc=UI.recal,jt=UI.justTicked;UI.justTicked=null;
-  const col=z=>{const L=z.pairs.map(y=>y.fix),all=L.length&&L.every(f=>dn[f.key]),v=rc&&rc.k===z.k?rc.from:z.v;
-    const op=(UI.plOpen||{})[z.k];return `<div class="plc${op?" open":""}" data-k="${z.k}"><div class="plc-top">${ringSvg(v)}<b>${esc(z.n)}</b><button class="plc-tg" data-act="plcx" data-k="${z.k}" aria-expanded="${!!op}" aria-label="Show to-do list">+</button></div>
-      <ul class="plc-l">${L.length?L.map(f=>{const d=!!dn[f.key];return `<li class="${d?"done":""}${jt===f.key&&d?" pop":""}"><button class="plc-ck" data-act="tick" data-k="${esc(f.key)}" aria-pressed="${d}"><i aria-hidden="true">${d?"✓":""}</i><span>${esc(specTask(taskT(f.t),tc))}</span></button></li>`}).join(""):`<li class="plc-none">Nothing to fix 🎉</li>`}</ul>
-      <button class="plc-re" data-act="recal" data-k="${z.k}" ${all?"":"disabled"}>Recalibrate</button></div>`};
-  return `<section class="asys" id="plan"><div class="asys-hd"><h2 class="sech">Your plan <span class="pl-n">· ${dT} of ${nT} done</span></h2></div>
-    <div class="pl4">${areas.map(col).join("")}</div></section>`}
-function recalAnim(){const r=UI.recal;if(!r)return;const c=document.querySelector(`.plc[data-k="${r.k}"]`);if(!c){UI.recal=null;return}
-  const t=c.querySelector("svg text"),arc=c.querySelectorAll("svg circle")[1],C=2*Math.PI*52,t0=performance.now(),dur=1000,top=c.querySelector(".plc-top");
-  const d=r.to-r.from,b=document.createElement("em");b.className="plc-d";b.textContent=`${r.from} → ${r.to}${d?` · ${d>0?"+":""}${d}`:""}`;top.appendChild(b);
-  const f=now=>{const k=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-k,3),v=Math.round(r.from+d*e);t.textContent=v+"%";arc.setAttribute("stroke-dasharray",`${(C*v/100).toFixed(1)} ${C.toFixed(1)}`);arc.removeAttribute("opacity");if(k<1)requestAnimationFrame(f)};
-  UI.recal=null;setTimeout(()=>requestAnimationFrame(f),350);setTimeout(()=>b.classList.add("out"),3200);setTimeout(()=>b.remove(),3700)}
+/* results: what's holding you back. One area at a time, the biggest gain first: your score now → your score if you fix it, and the to-dos that fix it */
+function holdGain(z){return Math.max(0,Math.round(DIM_W[z.k]*(100-z.prx)))}
+function holdList(areas){return areas.filter(z=>z.pairs.length).sort((x,y)=>holdGain(y)-holdGain(x)||x.v-y.v)}
+function holdSel(areas,all){const L=holdList(areas);if(!L.length)return null;const z=L.find(x=>x.k===UI.hbk)||L[0],g=holdGain(z);return {z,L,g,to:Math.min(100,all+g)}}
+function holdBack(areas,all){const tc=taskCtx(),dn=S.stepsDone||{},jt=UI.justTicked,H=holdSel(areas,all);UI.justTicked=null;
+  const hd=`<h2 class="sech">What’s holding you back?</h2>`;
+  if(!H)return `<section class="hbk" id="plan">${hd}<p class="hbk-s">Nothing big. Keep going.</p></section>`;
+  const {z,L,g,to}=H,fixed=z.pairs.every(y=>dn[y.fix.key]);
+  return `<section class="hbk" id="plan">${hd}    <div class="hbk-ch" role="tablist">${L.map(x=>`<button class="hbk-c${x.k===z.k?" on":""}" data-act="hbk" data-k="${x.k}" role="tab" aria-selected="${x.k===z.k}">${esc(x.n)}</button>`).join("")}</div>
+    <div class="hbk-p" data-k="${z.k}">
+      <p class="hbk-n">${fixed?`<b class="hbk-to">${all}%</b><span class="hbk-tag">Fixed</span>`:`<span class="hbk-from">${all}%</span><i aria-hidden="true">→</i><b class="hbk-to">${to}%</b><span class="hbk-tag">+${g}</span>`}</p>
+      <p class="hbk-why">${esc(AREA_LEAD[z.k][z.v>=75?0:z.v>=45?1:2])}</p>
+      ${fixed?`<p class="hbk-do">Done. Retake these questions to see your new score.</p>`:""}
+      <ul class="hbk-l">${z.pairs.map(y=>{const f=y.fix,d=!!dn[f.key];return `<li class="${d?"done":""}${jt===f.key&&d?" pop":""}"><button class="hbk-ck" data-act="tick" data-k="${esc(f.key)}" aria-pressed="${d}"><i aria-hidden="true">${d?"✓":""}</i><span>${esc(specTask(taskT(f.t),tc))}</span></button></li>`}).join("")}</ul>
+      ${fixed?`<button class="btn hbk-re" data-act="recal" data-k="${z.k}">Retake these questions</button>`:""}
+    </div></section>`}
+/* where you stand: you on the 0-100 hirable scale, other students as dots. Real scores come from score_spread() (supabase/setup.sql): numbers only, no names */
+function peersGet(){if(UI.peers)return UI.peers;
+  if(DEV_PREVIEW){let x=7;const r=()=>(x=(x*16807)%2147483647)/2147483647,L=[];for(let i=0;i<80;i++){const n=(r()+r()+r()+r()-2)*28+56;L.push(Math.max(6,Math.min(97,Math.round(n))))}return UI.peers={list:L,sample:true}}
+  if(!sb||!AUTH.user)return UI.peers={list:[]};
+  UI.peers={list:[],loading:true};const done=L=>{UI.peers={list:L};planSwap()};
+  sb.rpc("score_spread").then(({data,error})=>done(!error&&Array.isArray(data)?data.map(Number).filter(v=>v>=0&&v<=100):[]),()=>done([]));return UI.peers}
+function standMap(all,H){const P=peersGet(),L=P.list.length>300?P.list.filter((_,i)=>i%Math.ceil(P.list.length/300)===0):P.list,n=P.list.length,enough=n>=5,
+    W=340,x0=14,x1=326,X=v=>x0+(x1-x0)*v/100,cy=104,r=4,gap=2*r+1.5,top=34,bot=174,placed=[],dots=[];
+  L.slice().sort((a,b)=>a-b).forEach(v=>{const x=X(v);let y=cy;for(let k=0;k<40;k++){const o=(k%2?1:-1)*Math.ceil(k/2)*gap,yy=cy+o;if(yy<top+r||yy>bot-r)continue;if(!placed.some(p=>Math.abs(p[0]-x)<gap&&Math.abs(p[1]-yy)<gap)){y=yy;break}}placed.push([x,y]);dots.push(`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="#C9CCD6"/>`)});
+  const ahead=enough?Math.round(100*P.list.filter(v=>v<all).length/n):null,yx=X(all),to=H&&H.g>0?H.to:null,tx=to!=null?X(to):null;
+  const zone=(a,b,t,f)=>`<rect x="${X(a)}" y="${top}" width="${X(b)-X(a)}" height="${bot-top}" fill="${f}"/><text x="${(X(a)+X(b))/2}" y="22" class="sm-z">${t}</text>`;
+  const svg=`<svg class="sm-svg" viewBox="0 0 ${W} 214" role="img" aria-label="Your hirable score is ${all}%${ahead!=null?`, ahead of ${ahead}% of students`:""}">
+    <rect x="${x0}" y="${top}" width="${x1-x0}" height="${bot-top}" fill="#F6F7F9"/>${zone(75,100,all<68?"Ready":"","#E9EDFD")}
+    ${dots.join("")}
+    ${tx!=null?`<line x1="${yx}" y1="${cy}" x2="${tx-11}" y2="${cy}" stroke="#2E4AF0" stroke-width="2" stroke-dasharray="3 4"/><circle cx="${tx}" cy="${cy}" r="13" fill="#fff"/><circle cx="${tx}" cy="${cy}" r="9" fill="#fff" stroke="#2E4AF0" stroke-width="2.5" stroke-dasharray="4 3"/><text x="${Math.min(x1-2,Math.max(x0+40,tx))}" y="${bot+14}" class="sm-f sm-g">If fixed · ${to}%</text>`:""}
+    <line x1="${yx}" y1="${top}" x2="${yx}" y2="${bot}" stroke="#2E4AF0" stroke-width="2" stroke-dasharray="2 4"/>
+    <circle cx="${yx}" cy="${cy}" r="16" fill="#fff" stroke="#2E4AF0" stroke-opacity=".3" stroke-width="2"/><circle cx="${yx}" cy="${cy}" r="9" fill="#2E4AF0" stroke="#fff" stroke-width="2.5"/>
+    <text x="${Math.min(x1-24,Math.max(x0+24,yx))}" y="22" class="sm-f">You · ${all}%</text>
+    ${[0,25,50,75,100].map(v=>`<text x="${X(v)}" y="${bot+(tx==null?34:34)}" class="sm-t">${v}</text>`).join("")}
+  </svg>`;
+  return `<section class="stand" id="stand"><h2 class="sech">Where you stand</h2>
+    <p class="hbk-s">${ahead!=null?`You’re ahead of <b>${ahead}%</b> of students${P.sample?"":" who took Hirable"}.`:`You’re at <b>${all}%</b>. The blue dot is you.`}</p>
+    <div class="sm-box">${svg}</div>
+    ${P.sample?`<p class="sm-cap">Sample data in this preview.</p>`:enough||P.loading?"":`<p class="sm-cap">Other students show up here as more finish.</p>`}</section>`}
+function recalAnim(){const r=UI.recal;if(!r)return;UI.recal=null;const c=document.querySelector(`.hbk-p[data-k="${r.k}"]`)||document.getElementById("plan");if(!c)return;
+  const d=r.to-r.from,b=document.createElement("em");b.className="plc-d";b.textContent=`${dimName(DIMS.find(x=>x.k===r.k),S.answers.arch||{})}: ${r.from}% → ${r.to}%${d?` · ${d>0?"+":""}${d}`:""}`;c.prepend(b);setTimeout(()=>b.classList.add("out"),3200);setTimeout(()=>b.remove(),3700)}
 /* the career report below the plan, as tabs: reuses the career page blocks, opened up */
 const openD=h=>String(h||"").replace(/<details class="more/g,'<details open class="intab more');
 function whyTab(C){let h="";const pr=specPick();
@@ -4535,7 +4596,7 @@ function relTab(C){let h="";const pr=specPick(),rc=S.results.career||{};
 function reportTabs(){const C=careerCtx(),a=S.answers.arch||{},T=[],J=jobOf(a);let ttl="";
   if(J)T.push(["post","The posting",postingGrid(a)]);
   if(C&&!isTrack(C.a)){const f1=fHead(C.m1.d),pr=(()=>{try{return specPick()}catch(e){return null}})();ttl=pr?pr.p.name:f1;
-    if(!CDB&&!CDB_ERR&&CE())cdbLoad().then(()=>{if(["me","why"].includes(route()))render()},()=>{});
+    if(!CDB&&!CDB_ERR&&CE())cdbLoad().then(()=>{if(["me","why","more"].includes(route()))render()},()=>{});
     T.push(["why","Why this role",whyTab(C)],["roles","Related roles",relTab(C)],["ind","Industry",openD(indBlock(C,f1))],["people","People",openD(talkBlock(C,f1))],["jobs","Open roles",openD(jobsBlock(C,f1))],["other","Other matches",openD(otherBlock(C,true))])}
   else if(!C){const d=targetDir(a);if(d){const L={m1:{d},a:{}},f1=fHead(d);ttl=f1;T.push(["people","People",openD(talkBlock(L,f1))],["jobs","Open roles",openD(jobsBlock(L,f1))],["ind","Industry",openD(indBlock(L,f1))])}
     T.push(["fit","Find your fit",`<div class="rt-cta"><p>Not sure this is the one? Find the roles that fit you, and why.</p><button class="btn" data-act="begin" data-k="career">Take the career quiz →</button></div>`])}
@@ -4544,14 +4605,16 @@ function reportTabs(){const C=careerCtx(),a=S.answers.arch||{},T=[],J=jobOf(a);l
   return `<section class="rtabs"><h2 class="sech">${ttl?`More on <b>${esc(ttl)}</b>`:"More for you"}</h2>
     <div class="rt-bar" role="tablist" aria-label="Your report">${L.map(t=>`<button class="rt-b${t===on?" on":""}" role="tab" aria-selected="${t===on}" data-act="rtab" data-k="${t[0]}">${t[1]}</button>`).join("")}</div>
     <div class="rt-p" role="tabpanel">${on[2]}</div></section>`}
+function moreTitle(){const a=S.answers.arch||{};if(jobOf(a))return `${jobRole(a)} at ${coName(a)}`;let t="";try{const pr=specPick();if(pr)t=pr.p.name}catch(e){}
+  if(!t){try{const C=careerCtx();if(C&&!isTrack(C.a))t=fHead(C.m1.d)}catch(e){}}if(!t){const d=targetDir(a);if(d)t=fHead(d)}return t?lcw(t):""}
+function vMore(){if(!archR0())return go("home"),"";return shell(`<main class="screen anim-in ns rpt"><p class="adm-back"><a href="#me">← Your results</a></p>${reportTabs()}</main>`,{tabs:"me"})}
 function board(name,all,areas,demo,plan,bud){const now=demo?new Date("2026-11-24T12:00:00"):new Date(),day=now.toLocaleDateString("en-US",{weekday:"long"}),date=now.toLocaleDateString("en-US",{day:"numeric",month:"long"});
   if(!demo)return `${S.path&&PATHS[S.path]?`<a class="ppl-a pth-sug pth-dash" href="#path-${S.path}"><span class="ppl-i">${PATHS[S.path].em}</span><b>Your ${PATHS[S.path].t.toLowerCase()} plan</b><i>→</i></a>`:""}
-    <section class="hb"><div class="hb-top"><div class="hb-l"><h1 class="hb-h">Hi ${esc(((S.profile||{}).first||(S.profile||{}).name||"there").split(" ")[0])}</h1><p class="ns-you">${YOU_ARE[readyBand(all)]}</p></div>
-      <div class="hb-rc">${roleTag()}<div class="hb-r"><b class="hb-n">${all}<small>%</small></b><span>hirable</span></div></div></div>
-      <div class="hb-bar" role="progressbar" aria-valuenow="${all}" aria-valuemin="0" aria-valuemax="100" aria-label="Hirable score"><i style="width:${all}%"></i></div>${calLine(all)}</section>
-    ${areaSys(areas)}
-    ${reportTabs()}
-    <a class="ppl-a pth-sug ex-link" href="#careers"><span class="ppl-i">⌕</span><b>Explore all careers</b><i>→</i></a>
+    <section class="hb"><div class="hb-top"><div class="hb-l"><h1 class="hb-h">Hi ${esc(((S.profile||{}).first||(S.profile||{}).name||"there").split(" ")[0])}</h1></div>
+      <div class="hb-rc"><div class="hb-r"><b class="hb-n">${all}<small>%</small></b><span>hirable</span></div></div></div>
+      <div class="hb-bar" role="progressbar" aria-valuenow="${all}" aria-valuemin="0" aria-valuemax="100" aria-label="Hirable score"><i style="width:${all}%"></i></div></section>
+    ${(H=>holdBack(areas,all)+standMap(all,H))(holdSel(areas,all))}
+    ${(t=>t?`<a class="more-a" href="#more"><span>More on <b>${esc(t)}</b></span><i aria-hidden="true">→</i></a>`:"")(moreTitle())}
     <button class="txt rpt-retake" data-act="${S.journey?"jretake":"begin"}" data-k="arch">Retake the diagnostic</button>
     ${shareReady()?`<button class="btn hb-share hb-share-end" data-act="sendf"><span>Send the quiz to a friend</span><i>↗</i></button>`:""}`;
   return `<div class="ns-left"><p class="ns-d"><b>${day}</b><span>${date}</span></p>
@@ -4712,7 +4775,8 @@ function checkinDue(){const at=[(S.results.arch||{}).at,(S.results.career||{}).a
   return days>=14}
 /* swap one section in place: a full render replays every entrance animation and the page shakes */
 function swapIn(sel,html){const o=document.querySelector(sel),t=document.createElement("div");t.innerHTML=html;const n=t.firstElementChild;if(!o||!n)return render();n.classList.add("still");o.replaceWith(n)}
-function planSwap(){const R=archR0();if(!R||location.hash!=="#me")return render();swapIn("#plan",areaSys(areaModel(R)))}
+function planSwap(){const R=archR0();if(!R||!/^#(me|why)$/.test(location.hash))return render();const areas=areaModel(R),all=Math.round(areas.reduce((n,x)=>n+x.prx*DIM_W[x.k],0));
+  swapIn("#plan",holdBack(areas,all));swapIn("#stand",standMap(all,holdSel(areas,all)));const n=document.querySelector(".hb-n");if(n)n.innerHTML=`${all}<small>%</small>`;const b=document.querySelector(".hb-bar i");if(b)b.style.width=all+"%"}
 function checkinBlock(){if(UI.ciOff||!checkinDue())return"";
   return `<div class="ci-pop" role="dialog" aria-modal="true" aria-labelledby="ci-h"><div class="ci-bg" data-act="ciskip"></div><section class="checkin ci-meme"><button class="ci-x" data-act="ciskip" aria-label="Close">×</button>
     <figure class="ci-fig"><img src="img/q/recal.jpg" alt="A man in a suit at his desk, staring straight at you" onerror="this.parentNode&&this.parentNode.remove()"></figure>
@@ -4928,7 +4992,7 @@ function render0(){const r=route();let html;
   else if(jNext()&&["me","why","steps","next","breakdown","r-arch","r-career"].includes(r))html=vJResume();
   else if(needAcct(r))html=AUTH.checked?vJoin(true):shell(`<main class="screen center"><div class="orb busy"></div></main>`,{bare:true});
   else if(r==="careers")html=vCareers();else if(r.startsWith("careers-"))html=vCareers(r.slice(8));
-  else if(r==="dev-careers"){location.replace("#dev-students");return}else if(r==="dev-students")html=vDevStudents();else if(r==="dev-roles")html=vDevRoles();else if(r==="credits")html=vCredits();else if(r==="spec")html=vSpec();else if(r==="spec-r")html=vSpecR();else if(r.startsWith("spec-r-"))html=vSpecR(r.slice(7));else if(r.startsWith("spec-"))html=vSpec(r.slice(5));else if(r.startsWith("sp-"))html=vSpecP(r.slice(3));else if(r==="r-arch")html=vResArch();else if(r==="r-career")html=vCareerHub();else if(r==="r-career2")html=vResCareer2();else if(r==="r-career3")html=vResCareer3();
+  else if(r==="dev-careers"){location.replace("#dev-students");return}else if(r==="more")html=vMore();else if(r==="dev-students")html=vDevStudents();else if(r==="dev-roles")html=vDevRoles();else if(r==="credits")html=vCredits();else if(r==="spec")html=vSpec();else if(r==="spec-r")html=vSpecR();else if(r.startsWith("spec-r-"))html=vSpecR(r.slice(7));else if(r.startsWith("spec-"))html=vSpec(r.slice(5));else if(r.startsWith("sp-"))html=vSpecP(r.slice(3));else if(r==="r-arch")html=vResArch();else if(r==="r-career")html=vCareerHub();else if(r==="r-career2")html=vResCareer2();else if(r==="r-career3")html=vResCareer3();
   else if(r==="next")html=vNext();else if(r==="paths")html=vPaths();else if(r==="compare")html=vCompare();else if(r.startsWith("path-"))html=vPath(r.slice(5));else if(r==="me")html=vMe();else if(r==="why")html=vWhy();else if(r==="steps")html=vSteps();else if(r==="about"){location.replace("#home");return}else if(r==="breakdown")html=vBreak();else if(r.startsWith("area-"))html=vArea(r.slice(5));else if(r==="start")html=vStart();else html=vHome();
   const vk=UI.loading?"load":r+(r.startsWith("q-")&&S.draft[r.slice(2)]?":"+S.draft[r.slice(2)].i:"");document.body.classList.toggle("still",UI.lastView===vk);UI.lastView=vk;
   const same=UI.lastView===vk&&document.body.classList.contains("still"),y0=window.scrollY;
@@ -5018,7 +5082,8 @@ const ACT={
   edit:()=>{UI.edit=true;render()},
   mic:el=>{const id=el.dataset.for;if(UI.mic&&UI.mic.id===id){micStop();render()}else micStart(id)},
   edit2:()=>{UI.edit=!UI.edit;render()},
-  tick:el=>{const d=S.stepsDone||(S.stepsDone={}),k=el.dataset.k,ak=k.split(":")[0];d[k]=!d[k];if(d[k]){(S.dayLog||(S.dayLog={}))[TODAY]=1;UI.hop=1;UI.justTicked=k}UI.openArea=ak;save();planSwap()},
+  tick:el=>{const d=S.stepsDone||(S.stepsDone={}),k=el.dataset.k,ak=k.split(":")[0];UI.hbk=ak;d[k]=!d[k];if(d[k]){(S.dayLog||(S.dayLog={}))[TODAY]=1;UI.hop=1;UI.justTicked=k}UI.openArea=ak;save();planSwap()},
+  hbk:el=>{UI.hbk=el.dataset.k;planSwap()},
   plcx:el=>{const k=el.dataset.k,o=UI.plOpen||(UI.plOpen={});o[k]=!o[k];const c=el.closest(".plc");c.classList.toggle("open",o[k]);el.setAttribute("aria-expanded",o[k])},
   exind:el=>{UI.exind={f:el.dataset.f,v:el.dataset.v||null};const st=window.scrollY;render();window.scrollTo(0,st)},
   recal:el=>{const k=el.dataset.k,o=S.answers.arch||{},a=JSON.parse(JSON.stringify(o));delete a._j;REC[k].forEach(x=>delete a[x]);a._recal=k;
