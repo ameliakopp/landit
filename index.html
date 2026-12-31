@@ -5157,6 +5157,24 @@ const fHead=d=>TRADE_HEAD[d.id]||lcw(d.t);
 const fArea=d=>{const f=d&&CDB&&CDB.fields[d.id];return f&&f.family?f.family.replace(/\b[A-Z](?=[a-z])/g,c=>c.toLowerCase()):fHead(d)};
 const cpList=memo1(a=>isTrack(a)?[]:careerResult(flatPairs(a),a._tf?99:6),/^(k_sp\d|k_field|k_role)$/);
 function cpTop(a){const L=cpList(a);if(!L.length)return null;const H=cdbHave();return (a.k_field&&L.find(x=>x.d.id===a.k_field))||(a._tf&&L.find(x=>x.d.id===a._tf&&(!H||H.has(x.d.id))))||(H&&L.find(x=>H.has(x.d.id)))||L[0]}
+/* Checkpoint 1 ends as soon as the answers point clearly to one place. Some students need every question, others don't.
+   Rule (tuned by simulating 1,800 students, see research/cp1-stop.md): from the first "try on some jobs" screen on,
+   stop once the leader (area for "no idea", field otherwise) is 25+ points ahead and also led on the screen before. */
+const CP1_LATE=["rate2","rate3","k_want","k_expo","k_dream","k_vs1","k_vs2"],CP1_FROM="rate1",CP1_GAP=25;
+function cp1Lead(x){const H=cdbHave(),L=careerResult(flatPairs(x),99).filter(r=>!H||H.has(r.d.id));if(!L.length)return null;
+  if(x._j&&x._j!=="C")return {k:L[0].d.id,g:L[0].pct-(L[1]?L[1].pct:0)};
+  const m={};L.forEach(r=>{const f=(CDB.fields[r.d.id]||{}).family||r.d.id;if(m[f]==null||r.pct>m[f])m[f]=r.pct});const F=Object.entries(m).sort((p,q)=>q[1]-p[1]);
+  return {k:F[0][0],g:F[0][1]-(F[1]?F[1][1]:0)}}
+/* index of the screen after which Checkpoint 1 has enough, or -1 */
+function cp1StopAt(a){if(isTrack(a)||a.k_field||!cdbReady())return -1;const qs=QUIZ.career.qs,from=qs.findIndex(q=>q.id===CP1_FROM),end=qs.findIndex(q=>q.id==="k_cp1");
+  const key=JSON.stringify(a);if(cp1StopAt.k===key)return cp1StopAt.v;let v=-1;
+  const ids=q=>[q.id,q.id+"_t",...(q.parts||[]).map(x=>x.id)],x=Object.assign({},a);for(let i=from;i<end;i++)ids(qs[i]).forEach(k=>delete x[k]);
+  let prev=cp1Lead(x);
+  for(let i=from;i<end;i++){const q=qs[i],w=q.when0||q.when;if(w&&!w(x))continue;if(!ids(q).some(k=>k in a&&!k.endsWith("_t")))break;
+    ids(q).forEach(k=>{if(k in a)x[k]=a[k]});const L=cp1Lead(x);if(L&&prev&&L.k===prev.k&&L.g>=CP1_GAP){v=i;break}prev=L}
+  cp1StopAt.k=key;cp1StopAt.v=v;return v}
+function cp1Stop(a,id){const at=cp1StopAt(a);return at>=0&&QUIZ.career.qs.findIndex(q=>q.id===id)>at}
+CP1_LATE.forEach(id=>{const q=QUIZ.career.qs.find(x=>x.id===id),w=q.when;q.when0=w;q.when=a=>(!w||w(a))&&!cp1Stop(a,id)});
 /* a role's match %: the field match, nudged by how far the role sits behind the top role and how sure we are */
 function rolePct(R,x,fp){const top=R.ranked[0];if(!top)return fp;const b=x===top?({high:2,medium:1,low:-2}[R.confidence.level]||0):0;return Math.max(40,Math.min(99,Math.round(fp+b-(top.total-x.total)*4)))}
 const cp2Data=memo1(a=>{if(isTrack(a)||!cdbReady())return null;let st;try{st=spFinal(a)}catch(e){return null}if(!st)return null;const R=CE().result(CDB,st);if(!R.ranked.length)return null;
