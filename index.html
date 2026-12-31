@@ -2768,6 +2768,20 @@ main.sc3{flex:1 0 auto;padding-bottom:calc(20px + env(safe-area-inset-bottom))!i
 .sc3 .sc3-note{margin:auto 0 0!important;padding-top:28px}
 @media (max-height:700px){.sc3-ring{width:min(190px,52vw);margin-bottom:18px}.sc3-ring .sc3-n{font-size:64px}.sc3 .sc3-k{margin-bottom:12px!important}.sc3 .sc3-cmp{margin-bottom:16px}}
 @media (prefers-reduced-motion: reduce){.sc3-an .sc3-ring .pr{animation:none}}
+
+/* results: expert framing, recommended area, why + fix */
+.hbk-k{font-size:14px;color:var(--mute);margin:0 0 4px}
+.hbk .sech{margin-top:0!important}
+.hbk-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--blue);margin-left:7px;vertical-align:middle}
+.hbk-top{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px}
+.hbk-top .hbk-n{margin:0}
+.hbk-rec{font-size:12px;font-weight:600;letter-spacing:.02em;color:var(--blue);background:#EEF1FE;border-radius:999px;padding:5px 10px;white-space:nowrap}
+.hbk-g{display:grid;gap:16px;margin-top:16px}
+.hbk-xp{background:#F6F7F9;border-radius:14px;padding:14px 16px}
+.hbk-xh{font-size:13px;font-weight:600;color:var(--mute);margin:0 0 8px;text-transform:none}
+.hbk-xp ol{margin:0;padding-left:20px;display:grid;gap:6px;font-size:15px;line-height:1.4}
+.hbk-fx .hbk-xh:empty{display:none}
+@media (min-width:800px){.hbk-g{grid-template-columns:1fr 1fr;align-items:start}}
 </style>
 </head>
 <body>
@@ -4810,15 +4824,16 @@ function holdGain(z){return Math.max(0,Math.round(DIM_W[z.k]*(100-z.prx)))}
 function holdList(areas){return areas.filter(z=>z.pairs.length).sort((x,y)=>holdGain(y)-holdGain(x)||x.v-y.v)}
 function holdSel(areas,all){const L=holdList(areas);if(!L.length)return null;const z=L.find(x=>x.k===UI.hbk)||L[0],g=holdGain(z);return {z,L,g,to:Math.min(100,all+g)}}
 function holdBack(areas,all){const tc=taskCtx(),dn=S.stepsDone||{},jt=UI.justTicked,H=holdSel(areas,all);UI.justTicked=null;
-  const hd=`<h2 class="sech">What’s holding you back?</h2>`;
+  const hd=`<p class="hbk-k">Our experts score 4 areas of your job search.</p><h2 class="sech">What’s holding you back?</h2>`;
   if(!H)return `<section class="hbk" id="plan">${hd}<p class="hbk-s">Nothing big. Keep going.</p></section>`;
   const {z,L,g,to}=H,fixed=z.pairs.every(y=>dn[y.fix.key]);
-  return `<section class="hbk" id="plan">${hd}    <div class="hbk-ch" role="tablist">${L.map(x=>`<button class="hbk-c${x.k===z.k?" on":""}" data-act="hbk" data-k="${x.k}" role="tab" aria-selected="${x.k===z.k}">${esc(x.n)}</button>`).join("")}</div>
+  return `<section class="hbk" id="plan">${hd}    <div class="hbk-ch" role="tablist">${L.map(x=>`<button class="hbk-c${x.k===z.k?" on":""}" data-act="hbk" data-k="${x.k}" role="tab" aria-selected="${x.k===z.k}">${esc(x.n)}${x===L[0]&&!fixed?`<i class="hbk-dot" aria-label="Recommended"></i>`:""}</button>`).join("")}</div>
     <div class="hbk-p" data-k="${z.k}">
-      <p class="hbk-n">${fixed?`<b class="hbk-to">${all}%</b><span class="hbk-tag">Fixed</span>`:`<span class="hbk-from">${all}%</span><i aria-hidden="true">→</i><b class="hbk-to">${to}%</b><span class="hbk-tag">+${g}</span>`}</p>
-      <p class="hbk-why">${esc(AREA_LEAD[z.k][z.v>=75?0:z.v>=45?1:2])}</p>
+      <div class="hbk-top"><p class="hbk-n">${fixed?`<b class="hbk-to">${all}%</b><span class="hbk-tag">Fixed</span>`:`<span class="hbk-from">${all}%</span><i aria-hidden="true">→</i><b class="hbk-to">${to}%</b><span class="hbk-tag">+${g}</span>`}</p>${z===L[0]&&!fixed?`<span class="hbk-rec">Recommended area of focus</span>`:""}</div>
+      <div class="hbk-g">${fixed?"":`<div class="hbk-xp"><p class="hbk-xh">Our experts say you’re getting passed over because:</p><ol>${z.pairs.map(y=>`<li>${esc(String(y.gap).replace(/\.$/,""))}</li>`).join("")}</ol></div>`}
+      <div class="hbk-fx"><p class="hbk-xh">${fixed?"":"Fix it:"}</p>
       ${fixed?`<p class="hbk-do">Done. Retake these questions to see your new score.</p>`:""}
-      <ul class="hbk-l">${z.pairs.map(y=>{const f=y.fix,d=!!dn[f.key];return `<li class="${d?"done":""}${jt===f.key&&d?" pop":""}"><button class="hbk-ck" data-act="tick" data-k="${esc(f.key)}" aria-pressed="${d}"><i aria-hidden="true">${d?"✓":""}</i><span>${esc(specTask(taskT(f.t),tc))}</span></button></li>`}).join("")}</ul>
+      <ul class="hbk-l">${z.pairs.map(y=>{const f=y.fix,d=!!dn[f.key];return `<li class="${d?"done":""}${jt===f.key&&d?" pop":""}"><button class="hbk-ck" data-act="tick" data-k="${esc(f.key)}" aria-pressed="${d}"><i aria-hidden="true">${d?"✓":""}</i><span>${esc(specTask(taskT(f.t),tc))}</span></button></li>`}).join("")}</ul></div></div>
       ${fixed?`<button class="btn hbk-re" data-act="recal" data-k="${z.k}">Retake these questions</button>`:""}
     </div></section>`}
 /* where you stand: you on the 0-100 hirable scale, other students as dots. Real scores come from score_spread() (supabase/setup.sql): numbers only, no names */
