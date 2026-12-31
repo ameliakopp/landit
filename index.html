@@ -2836,6 +2836,12 @@ main.home2{flex:1 0 auto;display:flex!important;flex-direction:column!important;
 @media (max-width:600px){main.home2{padding-bottom:calc(64px + env(safe-area-inset-bottom))!important}}
 .stand .sm-box{max-width:none!important;width:100%}
 .stand .sm-box{border:0!important;padding:0!important}
+
+.ff-why .wy-r{display:flex;align-items:center;gap:10px;margin-top:8px}
+.ff-why .wy-r:first-of-type{margin-top:0}
+.ff-why .wy-r .ft-logo{flex:none;width:30px;height:30px}
+.ff-why .wy-r .ff-i{flex:1;min-width:0}
+@media (max-height:700px){.ff-why .wy-r .ff-i{height:40px!important;min-height:40px!important;padding-top:0;padding-bottom:0}.ff-why .wy-r{margin-top:5px}.ff-why .wy-r .ft-logo{width:26px;height:26px}.ff-why .ff-l{margin-bottom:4px!important}.ff-why{margin-bottom:8px!important}}
 </style>
 </head>
 <body>
@@ -4573,16 +4579,17 @@ const FORM=[
   {id:"nt_chatq",k:"pick",l:"Do you know what to ask in a coffee chat?",req:1,o:[["yes","Yes"],["kinda","Kind of"],["no","No"]]},
   {id:"nt_ref",k:"pick",l:"Do you know how to ask for a referral?",req:1,o:[["yes","Yes"],["kinda","Kind of"],["no","No"]]}]},
  {t:"Your strategy",k:"str",f:[
-  {id:"ap_edge",k:"text",l:"What unique perspective do you bring?",req:1,ph:"e.g. I run a 10k-follower skincare TikTok"},
-  {id:"ap_fit",k:"cofit",req:1},
+  {id:"ap_why",k:"whyco",req:1},
   {id:"ap_target",k:"pick",l:"Where are you applying right now?",req:1,auto:1,o:[["focused","Focused list"],["any","Anywhere"],["none","Not yet"]]},
   {id:"ap_team",k:"pick",l:"What types of teams do you look for?",req:1,auto:1,o:[["startup","Startup"],["corp","Corporate"],["agency","Agency"],["any","Any"]]},
   {id:"apps",k:"num",l:"Applications sent",req:1,half:1,min:0,max:9999,ph:"e.g. 10"},
   {id:"ints",k:"num",l:"Interviews",req:1,half:1,min:0,max:999,ph:"e.g. 0"}]}];
 function fState(){const d=S.draft||(S.draft={});return d.form||(d.form={p:0,v:{}})}
 function fVal(id){const v=fState().v,p=S.profile||{};if(id==="name"&&v.name==null)return v.first||p.name||p.first||"";if(id==="age"&&v.age==null&&p.age)return p.age;return v[id]}
+/* one "why should they choose you?" box per dream company (or one general box if none) */
+function whyCos(){const C=fTags("cos");return C.length?C.map((t,j)=>({id:"why_"+j,t,l:`Why should ${t.n} choose you?`})):[{id:"why_0",t:null,l:"Why should a company choose you?"}]}
 function fitOpts(){const C=fTags("cos");return C.length?{multi:1,l:"Which of your dream companies fit that?",o:[...C.map(t=>[t.n,t.n,t]),["none","None"]]}:{l:"Do the companies you want fit that?",o:[["yes","Yes"],["some","Somewhat"],["no","Not really"]]}}
-function fFilled(x){const v=fState().v,p=S.profile||{};if(x.k==="cofit"){const F=fitOpts(),y=v[x.id];return F.multi?Array.isArray(y)&&y.some(n=>F.o.some(o=>o[0]===n)):typeof y==="string"&&F.o.some(o=>o[0]===y)}if(x.alt&&v[x.alt]||x.off&&v[x.off])return true;if(x.k==="tags")return fTags(x.id).length>0||!!((UI.ftTyped||{})[x.id]);if(x.k==="file")return x.doc==="li"?!!(p.li&&!p.li.none):!!p.resume;const y=fVal(x.id);if(y==null||String(y).trim()==="")return false;return x.k!=="num"||(!isNaN(+y)&&+y>=x.min&&+y<=x.max)}
+function fFilled(x){const v=fState().v,p=S.profile||{};if(x.k==="whyco")return whyCos().every(w=>String(v[w.id]||"").trim());if(x.k==="cofit"){const F=fitOpts(),y=v[x.id];return F.multi?Array.isArray(y)&&y.some(n=>F.o.some(o=>o[0]===n)):typeof y==="string"&&F.o.some(o=>o[0]===y)}if(x.alt&&v[x.alt]||x.off&&v[x.off])return true;if(x.k==="tags")return fTags(x.id).length>0||!!((UI.ftTyped||{})[x.id]);if(x.k==="file")return x.doc==="li"?!!(p.li&&!p.li.none):!!p.resume;const y=fVal(x.id);if(y==null||String(y).trim()==="")return false;return x.k!=="num"||(!isNaN(+y)&&+y>=x.min&&+y<=x.max)}
 function fPageOk(i){return FORM[i].f.every(x=>!x.req||fFilled(x))}
 function fStart(fresh){const st=fState();st.p=0;st.recal=null;st.done=0;if(fresh)st.v={};S.journey=null;save()}
 function vCheck(){const st=fState(),i=Math.max(0,Math.min(st.p||0,FORM.length-1)),P=FORM[i],v=st.v,pr=UI.parse||{},p=S.profile||{},last=st.recal||i===FORM.length-1,pc=st.recal?100:Math.round(100*i/FORM.length);
@@ -4590,6 +4597,8 @@ function vCheck(){const st=fState(),i=Math.max(0,Math.min(st.p||0,FORM.length-1)
   const an=UI.fmQuiet?"":" anim-in";UI.fmQuiet=0;
   const fld=x=>{const val=fVal(x.id),dis=x.alt&&v[x.alt]||x.off&&v[x.off]?" disabled":"",lab=`<label class="ff-l" for="ff-${x.id}">${esc(x.l)}${x.req?`<i aria-hidden="true">*</i>`:""}</label>`;let c;
     if(x.k==="sel"){const O=typeof x.o==="function"?x.o():x.o;c=`<select class="ff-i" id="ff-${x.id}" data-ff="${x.id}"${dis}><option value="">Choose</option>${O.map(([a,b])=>`<option value="${a}"${val===a?" selected":""}>${esc(b)}</option>`).join("")}</select>`}
+    else if(x.k==="whyco"){const W=whyCos(),one=W.length===1;
+      return `<div class="ff ff-why"><span class="ff-l">${one?esc(W[0].l):"Why should each company choose you?"}${x.req?`<i aria-hidden="true">*</i>`:""}</span>${W.map((w,j)=>`<div class="wy-r">${w.t?coLogo(w.t):""}<input class="ff-i" data-ff="${w.id}" type="text" aria-label="${esc(w.l)}" placeholder="${esc(w.t?(j?w.t.n+": what do you bring?":"e.g. I run a 10k-follower skincare TikTok"):"e.g. I run a 10k-follower skincare TikTok")}" value="${esc(String(v[w.id]||""))}" autocomplete="off" enterkeyhint="next"></div>`).join("")}</div>`}
     else if(x.k==="cofit"){const F=fitOpts(),sel=Array.isArray(val)?val:[val];
       return `<div class="ff ff-pk"><span class="ff-l" id="fl-${x.id}">${esc(F.l)}${x.req?`<i aria-hidden="true">*</i>`:""}</span><div class="fp${F.multi?" fp-w":""}" role="${F.multi?"group":"radiogroup"}" aria-labelledby="fl-${x.id}">${F.o.map(([a,b,t])=>`<button type="button" class="fp-o${sel.includes(a)?" on":""}" ${F.multi?`aria-pressed="${sel.includes(a)}"`:`role="radio" aria-checked="${sel.includes(a)}"`} data-act="${F.multi?"fmulti":"fpick"}" data-k="${x.id}" data-v="${esc(a)}">${t?coLogo(t):""}${esc(b)}</button>`).join("")}</div></div>`}
     else if(x.k==="pick")return `<div class="ff ff-pk"><span class="ff-l" id="fl-${x.id}">${esc(x.l)}${x.req?`<i aria-hidden="true">*</i>`:""}</span><div class="fp${x.auto?" fp-a":""}" role="radiogroup" aria-labelledby="fl-${x.id}">${x.o.map(([a,b])=>`<button type="button" class="fp-o${val===a?" on":""}" role="radio" aria-checked="${val===a}" data-act="fpick" data-k="${x.id}" data-v="${a}">${esc(b)}</button>`).join("")}</div></div>`;
@@ -4668,7 +4677,9 @@ function fAnswers(){const v=fState().v,n=id=>Math.max(0,Math.round(+v[id]||0)),b
   a.c_resfile=p.resume&&!v.nores?"ok":"none";
   if(v.noli||!(p.li&&!p.li.none))a.c_lishot="none";else a.c_lishot="ok";
   a.c_ref=v.ref;a.c_month=v.how;
-  if(v.ap_target!=null){const C=fTags("cos").map(t=>t.n),F=v.ap_fit;a.c_edge=String(v.ap_edge||"").trim();a.c_target=v.ap_target;a.c_teamtype=v.ap_team;a.c_month={focused:"narrow",any:"all"}[v.ap_target];
+  if(v.ap_target!=null&&v.why_0!=null){const W=whyCos(),A=W.map(w=>String(v[w.id]||"").trim()),sc=A.map(edgeScore),best=sc.indexOf(Math.max(...sc)),good=sc.filter(x=>x>=1.5).length;
+    a.c_edge=A[best]||"";a.c_whys=W.map((w,j)=>[w.t?w.t.n:"Any",A[j]]);a.c_cofit=good>=A.length?"all":good?"some":"none";a.c_target=v.ap_target;a.c_teamtype=v.ap_team;a.c_month={focused:"narrow",any:"all"}[v.ap_target]}
+  else if(v.ap_target!=null){const C=fTags("cos").map(t=>t.n),F=v.ap_fit;a.c_edge=String(v.ap_edge||"").trim();a.c_target=v.ap_target;a.c_teamtype=v.ap_team;a.c_month={focused:"narrow",any:"all"}[v.ap_target];
     if(C.length&&Array.isArray(F)){const n=F.filter(x=>C.includes(x)).length;a.c_cofit=F.includes("none")?"none":n>=C.length?"all":n?"some":null}else a.c_cofit={yes:"all",some:"some",no:"none"}[F]||null}
   if(v.nt_talk!=null){a.c_people=v.nt_talk;delete a.c_ref;a.c_nreach=v.nt_reach;a.c_nreply=v.nt_reply;a.c_nchatq=v.nt_chatq;a.c_nrefask=v.nt_ref}
   else{a.c_people=b(n("people"),[[0,"0"],[2,"1"],[5,"3"],[1e9,"6"]]);a.c_chat=b(n("chats"),[[0,"never"],[1,"once"],[4,"few"],[1e9,"lots"]])}

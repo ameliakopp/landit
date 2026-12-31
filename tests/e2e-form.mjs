@@ -12,7 +12,7 @@ const PAGES = [
   { area: ["mark"], role: ["brand man"], cos: ["Glossier", "seph"], city: "nyc", when: "_first" },
   {},
   { nt_talk: "1", nt_reach: "yes", nt_reply: "some", nt_chatq: "kinda", nt_ref: "no" },
-  { ap_edge: "I run a 10k-follower skincare TikTok", ap_fit: "Glossier", ap_target: "focused", ap_team: "startup", apps: "12", ints: "1" },
+  { why_0: "I run a 10k-follower skincare TikTok", why_1: "idk", ap_target: "focused", ap_team: "startup", apps: "12", ints: "1" },
 ];
 for (const width of [390, 1280]) {
   const pg = await browser.newPage({ viewport: { width, height: width === 390 ? 664 : 900 } });
