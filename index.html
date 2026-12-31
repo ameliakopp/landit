@@ -2431,10 +2431,7 @@ main.trx .trx-next{display:grid;grid-template-columns:1fr;gap:14px}main.trx .trx
 .adm-link{display:flex;flex-direction:column;gap:2px;margin:6px 0 18px;padding:16px 18px;border-radius:14px;background:#2E4AF0;color:#fff;text-decoration:none;max-width:520px}.adm-link span{opacity:.85;font-size:14px}
 .adm-back{margin:0 0 6px}.adm-back a{color:inherit;opacity:.6;text-decoration:none;font-size:14px}
 .adm-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}.adm-tiles>div{border:1px solid #e6e6ea;border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:2px}
-.adm-tiles small{font-size:12px;opacity:.6}.adm-tiles b{font-size:30px;letter-spacing:-.02em}.adm-tiles span{font-size:12px;opacity:.6}
-.adm-ins{background:#EEF1FE;border-radius:14px;padding:16px 20px;margin:0 0 18px}.adm-ins h2{margin:0 0 8px!important}.adm-ins ul{margin:0;padding-left:18px;display:grid;gap:6px}.adm-ins b{color:#2E4AF0}
-.adm-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 22px}.adm-card{border:1px solid #e6e6ea;border-radius:14px;padding:14px 16px}.adm-card h3{margin:0 0 10px;font-size:14px}
-.adm-bar{display:grid;grid-template-columns:minmax(0,1.3fr) 1fr 34px;align-items:center;gap:8px;font-size:13px;margin:5px 0}.adm-bar span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.adm-bar i{display:block;height:8px;border-radius:4px;background:#2E4AF0;min-width:2px}.adm-bar b{text-align:right}
+.adm-tiles small{font-size:12px;opacity:.6}.adm-tiles b{font-size:30px;letter-spacing:-.02em;line-height:1.1}.adm-tiles>div:nth-child(n+3) b{font-size:20px}.adm-tiles span{font-size:12px;opacity:.6}
 .adm-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:stretch;margin:0 0 10px}.adm-tools .btn{width:auto!important;flex:0 0 auto;padding:0 18px!important;min-height:0!important}.adm-tools #adm-q{flex:1;min-width:200px}.adm-tools select{width:auto}
 .adm-row{border:1px solid #e6e6ea;border-radius:14px;margin:0 0 8px;overflow:hidden}.adm-row.on{border-color:#2E4AF0}
 .adm-sum{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:grid;grid-template-columns:1.4fr 1.4fr .8fr 1fr .8fr;gap:12px;align-items:center;padding:12px 16px}
@@ -2444,8 +2441,7 @@ main.trx .trx-next{display:grid;grid-template-columns:1fr;gap:14px}main.trx .trx
 .adm-det{padding:4px 16px 16px;border-top:1px solid #e6e6ea}.adm-det h4{margin:16px 0 6px;font-size:13px}
 .adm-dims{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.adm-dims span{border:1px solid #e6e6ea;border-radius:10px;padding:6px 10px;font-size:12px;display:flex;flex-direction:column}.adm-dims span.weak{border-color:#c2261b}.adm-dims b{font-size:16px}
 .adm-ans{width:100%;border-collapse:collapse;font-size:13px}.adm-ans th{text-align:left;font-weight:500;opacity:.65;width:45%;padding:5px 10px 5px 0;vertical-align:top}.adm-ans td{padding:5px 0}.adm-ans tr+tr{border-top:1px solid #f1f1f3}
-@media(max-width:800px){.adm-tiles{grid-template-columns:1fr 1fr}.adm-grid{grid-template-columns:1fr}.adm-sum{grid-template-columns:1fr auto}.adm-fit,.adm-wk{display:none!important}.adm-ans th{width:50%}}
-.devc{max-width:1200px}.devc h2{margin:28px 0 10px;font-size:18px}.dvc-n{font-size:14px;opacity:.5;font-weight:500}
+@media(max-width:800px){.adm-tiles{grid-template-columns:1fr 1fr}.devc{max-width:1200px}.devc h2{margin:28px 0 10px;font-size:18px}.dvc-n{font-size:14px;opacity:.5;font-weight:500}
 .dvc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
 .dvr-nav{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 18px}.dvr-nav a{font-size:13px;padding:5px 10px;border-radius:999px;background:#F0F0F0;color:#0D0E14;text-decoration:none}.dvr-nav small{color:#2E4AF0;font-weight:600}
 .dvf{scroll-margin-top:60px;margin-top:28px;width:100%;align-self:stretch}.dvr-grid,.dvr-nav{width:100%}.dvf h3{margin:18px 0 8px;font-size:17px}
@@ -5402,17 +5398,6 @@ function admRow(x){const s=x.state||{},p=s.profile||{},r=s.results||{},A=s.answe
 function admRows(){if(!admRows.c||admRows.c.d!==ADM.data)admRows.c={d:ADM.data,rows:((ADM.data||{}).students||[]).map(admRow)};return admRows.c.rows}
 const admPct=(n,d)=>d?Math.round(100*n/d):0,admAvg=L=>L.length?Math.round(L.reduce((x,y)=>x+y,0)/L.length):null;
 function admCount(L){const m={};L.filter(Boolean).forEach(v=>m[v]=(m[v]||0)+1);return Object.entries(m).sort((x,y)=>y[1]-x[1])}
-function admBars(title,L,n){const mx=Math.max(1,...L.map(x=>x[1]));return `<section class="adm-card"><h3>${title}</h3>${L.length?L.slice(0,n||6).map(([k,v])=>`<div class="adm-bar"><span>${esc(k)}</span><i style="width:${Math.round(100*v/mx)}%"></i><b>${v}</b></div>`).join(""):`<p class="dvc-sub">No data yet.</p>`}</section>`}
-/* the few things worth knowing, in plain words */
-function admInsights(R){const out=[],sc=R.filter(r=>r.score!=null),g=R.filter(r=>r.gap!=null),N=R.length;if(!N)return out;
-  const fin=R.filter(r=>r.done===3).length;out.push(`<b>${fin} of ${N}</b> (${admPct(fin,N)}%) finished all 3 checkpoints.`);
-  if(g.length){const over=g.filter(r=>r.gap>=15).length,under=g.filter(r=>r.gap<=-10).length;
-    out.push(`<b>${admPct(over,g.length)}%</b> think they’re more ready than they are (15+ points). ${under?`${admPct(under,g.length)}% sell themselves short.`:""} Average gap: <b>${admAvg(g.map(r=>r.gap))>0?"+":""}${admAvg(g.map(r=>r.gap))} points</b>.`)}
-  const wk=admCount(R.map(r=>r.weak));if(wk.length)out.push(`Weakest area for most students: <b>${esc(ADM_DN[wk[0][0]]||wk[0][0])}</b> (${admPct(wk[0][1],sc.length)}% of those with a score).`);
-  const ar=admCount(R.map(r=>r.area));if(ar.length)out.push(`Most common area: <b>${esc(ar[0][0])}</b> (${ar[0][1]} students)${ar[1]?`, then ${esc(ar[1][0])} (${ar[1][1]})`:""}.`);
-  const no=R.filter(r=>r.done>0&&r.done<3);if(no.length){const at=admCount(no.map(r=>["Checkpoint 1","Checkpoint 2","Checkpoint 3"][r.done]));out.push(`${no.length} started but stopped. Most stopped before <b>${at[0][0]}</b>.`)}
-  const low=sc.filter(r=>r.score<40).length;if(sc.length)out.push(`<b>${low}</b> ${low===1?"student scores":"students score"} under 40%. They need the most help.`);
-  return out}
 /* every answer, with the question in words */
 const ADM_LBL={c_self:"How ready they think they are (%)",c_why:"Why this role (interview answer)",c_tuesday:"What a Tuesday in the job looks like",c_skills:"Skills the postings ask for",c_cowhy:"Why those companies",
   c_env:"Work environment they want",c_best:"Best company for them",c_move:"Would they move for work?",c_pay:"Pay they expect",c_lilink:"LinkedIn link",c_lihead:"LinkedIn headline",c_liprof:"LinkedIn profile complete?",
@@ -5456,19 +5441,12 @@ function vDevStudents(){if(!DEV_ON)return shell(`<main class="screen"><h1>Dev mo
   if(ADM.st==="loading"||ADM.st==="idle")return shell(`<main class="screen devc adm">${top}<p class="dvc-sub">Loading responses…</p></main>`);
   if(ADM.st==="err")return shell(`<main class="screen devc adm">${top}${ADM.err==="noadmin"?`<p><b>${esc(AUTH.user&&AUTH.user.email||"This account")}</b> isn’t an admin.</p><p class="dvc-sub">Add it in Supabase → SQL Editor: <code>insert into public.admins (email) values ('your email');</code> (see supabase/admin.sql).</p>`:/admin_responses|function|schema cache/i.test(ADM.err)?`<p>The admin view isn’t set up yet.</p><p class="dvc-sub">Run <code>supabase/admin.sql</code> in Supabase → SQL Editor, then add your email to <code>public.admins</code>.</p>`:`<p>Couldn’t load responses: ${esc(ADM.err)}</p>`}<button class="btn" data-act="admreload">Try again</button></main>`);
   const R=admRows(),sc=R.filter(r=>r.score!=null),g=R.filter(r=>r.gap!=null),an=+((ADM.data||{}).anon_finished||0),N=R.length;
-  const tiles=[["Students",N,an?`+ ${an} finished without an account`:"with an account"],["Finished all 3",R.filter(r=>r.done===3).length,`${admPct(R.filter(r=>r.done===3).length,N)}%`],
-    ["Avg hirable score",sc.length?admAvg(sc.map(r=>r.score))+"%":"–",`${sc.length} scored`],["Avg “I think”",g.length?admAvg(g.map(r=>r.think))+"%":"–",g.length?`gap ${admAvg(g.map(r=>r.gap))>0?"+":""}${admAvg(g.map(r=>r.gap))}`:""]];
-  const ins=admInsights(R),dimAvg=DIMS.map(d=>[d.n,admAvg(sc.filter(r=>r.dims&&r.dims[d.k]!=null).map(r=>r.dims[d.k]))]).filter(x=>x[1]!=null);
+  const wk=admCount(R.map(r=>r.weak)),ar=admCount(R.map(r=>r.area));
+  const tiles=[["Students",N,an?`+ ${an} without an account`:"with an account"],["Avg hirable score",sc.length?admAvg(sc.map(r=>r.score))+"%":"–",`${sc.length} scored`],
+    ["Weakest area",wk.length?ADM_DN[wk[0][0]]:"–",wk.length?`${wk[0][1]} of ${sc.length} students`:""],["Top industry",ar.length?ar[0][0]:"–",ar.length?`${ar[0][1]} of ${N} students`:""]];
   return shell(`<main class="screen devc adm">${top}
-    <div class="adm-tiles">${tiles.map(([t,v,s])=>`<div><small>${t}</small><b>${v}</b><span>${esc(String(s))}</span></div>`).join("")}</div>
-    ${ins.length?`<section class="adm-ins"><h2>What stands out</h2><ul>${ins.map(x=>`<li>${x}</li>`).join("")}</ul></section>`:`<p class="dvc-sub">No students yet. Responses show up here once students sign in and take the quiz.</p>`}
-    ${N?`<div class="adm-grid">
-      <section class="adm-card"><h3>Average score by area</h3>${dimAvg.map(([k,v])=>`<div class="adm-bar"><span>${esc(k)}</span><i style="width:${v}%"></i><b>${v}%</b></div>`).join("")||`<p class="dvc-sub">No scores yet.</p>`}</section>
-      ${admBars("Weakest area",admCount(R.map(r=>r.weak&&ADM_DN[r.weak])))}
-      ${admBars("Areas",admCount(R.map(r=>r.area)))}
-      ${admBars("Roles",admCount(R.map(r=>r.role||r.field)))}
-      ${admBars("Starting point",admCount(R.map(r=>r.path)))}
-      ${admBars("Checkpoints done",admCount(R.map(r=>r.done+" of 3")).sort((x,y)=>y[0].localeCompare(x[0])))}</div>`:""}
+    <div class="adm-tiles">${tiles.map(([t,v,s])=>`<div><small>${t}</small><b>${esc(String(v))}</b><span>${esc(String(s))}</span></div>`).join("")}</div>
+    ${N?"":`<p class="dvc-sub">No students yet. They show up here once they sign up and take the quiz.</p>`}
     <div class="adm-tools"><input class="in" id="adm-q" placeholder="Search name, email, school, area or role" value="${esc(ADM.q)}">
       <select class="in" id="adm-sort">${[["upd","Last active"],["score","Lowest score"],["gap","Biggest gap"],["name","Name"]].map(([v,l])=>`<option value="${v}"${ADM.sort===v?" selected":""}>${l}</option>`).join("")}</select>
       <button class="btn glass" data-act="admcsv">Download CSV</button><button class="btn glass" data-act="admreload">Refresh</button></div>

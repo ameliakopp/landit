@@ -3,7 +3,7 @@
 //
 // Sample students come from the app's own preview data (the ?skipQuiz=true links), then a fake Supabase
 // serves them through admin_responses() the way supabase/admin.sql does, to a signed-in admin.
-// Checks: summary tiles, "What stands out", charts, one row per student, opening a student shows their
+// Checks: 4 boxes (students, avg score, weakest area, top industry), one row per student, opening a student shows their
 // answers in words, search, sort, CSV download, a non-admin sees no data, and no page errors.
 import http from "node:http";
 import fs from "node:fs";
@@ -78,11 +78,8 @@ for (const width of [1280, 390]) {
   await pg.locator(".adm-link").click();
   await pg.locator(".adm-row").first().waitFor({ timeout: 15000 });
   const t = await pg.evaluate(() => [...document.querySelectorAll(".adm-tiles>div")].map(d => d.innerText.replace(/\s+/g, " ")));
-  check(t.length === 4 && /Students 4/.test(t[0]) && /3 finished without an account/.test(t[0]), `@${width}: tiles (${t.join(" | ")})`);
-  check(/Finished all 3 3/.test(t[1]), `@${width}: 3 of 4 finished all 3 checkpoints`);
-  const ins = await pg.locator(".adm-ins li").allInnerTexts();
-  check(ins.length >= 4 && ins.some(x => /finished all 3/.test(x)) && ins.some(x => /Weakest area/.test(x)) && ins.some(x => /stopped/.test(x)), `@${width}: what stands out (${ins.length} points)`);
-  check(await pg.locator(".adm-card").count() === 6, `@${width}: 6 charts`);
+  check(t.length === 4 && /Students 4/.test(t[0]) && /Avg hirable score \d+%/.test(t[1]) && /Weakest area (Networking|Application Strategy|Career Clarity|Resume & LinkedIn)/.test(t[2]) && /Top industry Marketing/.test(t[3]), `@${width}: 4 boxes (${t.join(" | ")})`);
+  check(!(await pg.locator(".adm-ins, .adm-card").count()), `@${width}: no extra insights or charts`);
   check(await pg.locator(".adm-row").count() === 4, `@${width}: one row per student`);
   if (width === 1280) await pg.screenshot({ path: path.join(root, "tests/out/admin-1280.png"), fullPage: true });
   // open a student
