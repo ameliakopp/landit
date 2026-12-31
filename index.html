@@ -2743,6 +2743,13 @@ main.sc3{justify-content:flex-start!important;padding-top:clamp(20px,4vh,40px)!i
 .ff-pk{margin-bottom:12px}
 .ff-pk .ff-l{margin-bottom:6px}
 @media (max-height:700px){.fp-o{height:36px}.ff-pk{margin-bottom:9px}.ff-pk .ff-l{margin-bottom:5px}}
+
+/* multi-select pills (company fit) */
+.fp.fp-w{flex-wrap:wrap}
+.fp-w .fp-o{flex:0 0 auto;display:inline-flex;align-items:center;gap:8px;padding:0 14px}
+.fp-w .fp-o:has(.ft-logo){padding-left:7px}
+.fp-o .ft-logo{width:24px;height:24px}.fp-o .ft-logo img{inset:2px;width:20px;height:20px}
+.fp-a .fp-o{flex:1 1 auto;padding:0 10px}
 </style>
 </head>
 <body>
@@ -3074,6 +3081,9 @@ function targetDir(a){const p=S.profile||{},t=goalLine(a);if(a&&a.c_mode==="spec
   const ord=[...DIRS.filter(d=>(typeof POLI!=="undefined"&&POLI.has(d.id))||(typeof KW_FIRST!=="undefined"&&KW_FIRST.has(d.id))),...DIRS];return ord.find(d=>DIR_KW[d.id]&&DIR_KW[d.id].test(t))||null}
 const VERBS=/\b(meet|meeting|write|writ|analy|build|call|plan|review|present|email|design|research|pitch|code|edit|coordinat|manag|report|test|interview|sketch|brainstorm|negotiat|spreadsheet|deck|campaign|launch|track|model)\w*/gi;
 function dayScore(t){t=String(t||"").trim();if(!t||/^(idk|i don.?t know|no idea|not sure)/i.test(t)||t.split(/\s+/).length<4)return 0;const v=new Set((t.match(VERBS)||[]).map(x=>x.toLowerCase().slice(0,5))).size;return v>=3?3:v===2?2.5:v===1?1.5:1}
+function edgeScore(t){t=String(t||"").trim().toLowerCase();if(!t||/^(idk|i don.?t know|no idea|not sure|nothing|none|n\/a)/.test(t))return 0;const w=t.split(/\s+/).length;let n=w>=4?1:.5;
+  if(/\d/.test(t))n+=.75;if(/\b(i(’ve|'ve)?\s+(run|ran|built|grew|led|started|founded|worked|interned|speak|grew up|know|made|created|organized|play|played|coach|teach|manage))\b/.test(t))n+=.75;if(w>=8)n+=.5;
+  if(/\b(hard.?working|passionate|team player|creative|detail.oriented|fast learner|motivated|people person|good communicator)\b/.test(t))n-=1;return clamp(Math.round(n*2)/2,0,3)}
 function whyScore(t){t=String(t||"").trim().toLowerCase();if(!t||/^(idk|i don.?t know|no idea|not sure)/.test(t))return 0;const w=t.split(/\s+/).length;let n=w>=8?1:0;
   if(/because|since|so that|that’s why|which is why/.test(t))n+=.75;if(/\b(i (led|built|ran|grew|started|worked|interned|organized|planned|created)|at (my|the) (internship|job|club))/.test(t))n+=.75;if(ROLE_WORDS.test(t))n+=.5;if(/\b(passion|passionate|dream|always wanted|love people|good with people)\b/.test(t))n-=.5;return clamp(Math.round(n*2)/2,0,3)}
 function resumeExp(){const st=(S.profile||{}).resumeStats;if(!st)return null;return st.intern?3:st.roles>=2?2:st.roles===1?1.2:0}
@@ -3100,7 +3110,7 @@ function readiness(a){a=liNorm(a);const P={cla:[],art:[],net:[],str:[]},add=(k,v
   else{add("art",m({none:0,class:1,club:2,real:3},a.c_exp));if(S.profile&&S.profile.noResume)add("art",0)}
   add("art",m({yes:3,mostly:2,no:.5,none:0},a.c_liup));if(a.c_liup==null){add("art",m({none:0,student:.5,kinda:1.5,yes:3},a.c_lihead));add("art",m({neither:0,one:1.5,both:3},a.c_liprof));add("art",m({"0":.5,"100":1.5,"500":3},a.c_liconn));add("art",m({never:0,rare:1,monthly:2.5,weekly:3},a.c_lipost))}{const st=(S.profile||{}).resumeStats;if(st)add("art",st.hasLi?3:0)}
   add("net",m({"0":0,"1":1,"3":2,"6":3},a.c_people));{const Y={yes:3,kinda:1.5,some:1.5,no:0};add("net",m(Y,a.c_nreach));add("net",m(Y,a.c_nreply));add("net",m(Y,a.c_nchatq));add("net",m(Y,a.c_nrefask))}add("net",m({none:0,maybe:1.5,yes:3},a.c_ref));add("net",m({never:0,once:1,few:2,lots:3},a.c_chat));
-  add("str",m({all:0,tweak:1,narrow:2,people:3},a.c_month));add("str",m({cold:0,fair:1.5,ref:3,none:1},a.c_how));add("str",a.c_apps&&a.c_apps!=="0"?m({"0":0,"1":2,"3":3,wait:1},a.c_reply):null);
+  add("str",m({all:0,tweak:1,narrow:2,people:3},a.c_month));if(a.c_edge!=null)add("str",edgeScore(a.c_edge));add("str",m({all:3,some:1.5,none:0},a.c_cofit));add("str",m({startup:3,corp:3,agency:3,any:1},a.c_teamtype));add("str",m({cold:0,fair:1.5,ref:3,none:1},a.c_how));add("str",a.c_apps&&a.c_apps!=="0"?m({"0":0,"1":2,"3":3,wait:1},a.c_reply):null);
   add("str",a.c_why!=null?whyScore(a.c_why):null);
   if(a._short){const ab=a.c_when&&a.c_when!=="unsure"&&applyBy(a),dl=ab?(new Date(ab+"T12:00")-Date.now())/DAY:null;add("str",dl==null?.5:dl>=42?2:dl>=0?1.5:.5)}
   if(isIntl(a)){add("str",m({yes:3,no:0,unsure:.5},a.c_sponsorq));add("str",m({yes:3,some:1.5,no:0},a.c_sponsor));add("str",m({yes:3,some:1.5,no:0},a.c_auth))}
@@ -3994,6 +4004,9 @@ function areaGaps(k,a,p){a=liNorm(a||{});p=p||{};const G=[],Y=[],F=[],W=[],C=[],
     if(none)g(`You’ve sent ${APPS_L[a.c_apps]} applications and gotten 0 interviews.`,"People who send the most applications are 39% less likely to hear back. Fewer, targeted ones work better.",["Stop mass-applying for 2 weeks","Send 3 tailored applications instead."],"tailor");
     else if(mass)g("Your plan is to keep sending lots of applications.","People who send the most applications are 39% less likely to hear back. Fewer, targeted ones work better.",["Pick your 5 best-fit postings","Tailor each one. Skip the rest."],"tailor");
     else if(a.c_month==="people")w("Talk first, then apply");
+    if(a.c_edge!=null){if(edgeScore(a.c_edge)<1.5)g("Your edge isn’t clear yet.","Recruiters remember one specific thing about you. Make it something only you can say.",["Write your edge in one line","Something you’ve done, know or use that most applicants don’t."]);else w("Clear edge")}
+    if(a.c_cofit==="none")g("Your dream companies don’t match your edge.","Companies hire people who already get their world.",["Find 3 companies where your edge matters","Brands, customers or causes you already know."]);else if(a.c_cofit==="some")g("Only some of your target companies fit your edge.","Your edge counts most where it’s relevant.",["Swap one company for one that fits your edge","Then lead with your edge when you apply there."]);else if(a.c_cofit==="all")w("Companies fit your edge");
+    if(a.c_teamtype==="any")g("You’re open to any kind of team.","Knowing the team you want makes your search and your pitch sharper.",["Pick the type of team you want","Startup, corporate or agency. Each hires differently."]);
     if(isIntl(a)){
       if(a.c_sponsorq&&a.c_sponsorq!=="yes")g("You might answer the sponsorship question wrong.","Answer “Yes.” Employers mean long-term, and a “No” can look dishonest when it comes up later.",["Practice your work-authorization answer","Say what you can work now, then that an H-1B petition can extend it."],"intl");
       if(a.c_sponsor==="no"||a.c_sponsor==="some")g("You haven’t checked which companies hire international students.","Some employers never sponsor. Check first so your applications aren’t wasted.",["Look up your target companies on the H-1B Employer Data Hub","Free from USCIS. Search each company name."],"h1b");
@@ -4470,13 +4483,17 @@ const FORM=[
   {id:"nt_reply",k:"pick",l:"Are you able to get responses from people?",req:1,o:[["yes","Yes"],["some","Sometimes"],["no","Not yet"]]},
   {id:"nt_chatq",k:"pick",l:"Do you know what to ask in a coffee chat?",req:1,o:[["yes","Yes"],["kinda","Kind of"],["no","No"]]},
   {id:"nt_ref",k:"pick",l:"Do you know how to ask for a referral?",req:1,o:[["yes","Yes"],["kinda","Kind of"],["no","No"]]}]},
- {t:"How you apply",k:"str",f:[
-  {id:"apps",k:"num",l:"Applications sent so far",req:1,min:0,max:9999,ph:"e.g. 10"},
-  {id:"ints",k:"num",l:"Interviews so far",req:1,min:0,max:999,ph:"e.g. 0"},
-  {id:"how",k:"sel",l:"Next month, you’ll…",req:1,o:[["all","Keep applying to everything"],["tweak","Apply a lot, better resume"],["narrow","Narrow down, apply less"],["people","Talk to people, then apply"]]}]}];
+ {t:"Your strategy",k:"str",f:[
+  {id:"ap_edge",k:"text",l:"What unique perspective do you bring?",req:1,ph:"e.g. I run a 10k-follower skincare TikTok"},
+  {id:"ap_fit",k:"cofit",req:1},
+  {id:"ap_target",k:"pick",l:"Where are you applying right now?",req:1,auto:1,o:[["focused","Focused list"],["any","Anywhere"],["none","Not yet"]]},
+  {id:"ap_team",k:"pick",l:"What types of teams do you look for?",req:1,auto:1,o:[["startup","Startup"],["corp","Corporate"],["agency","Agency"],["any","Any"]]},
+  {id:"apps",k:"num",l:"Applications sent",req:1,half:1,min:0,max:9999,ph:"e.g. 10"},
+  {id:"ints",k:"num",l:"Interviews",req:1,half:1,min:0,max:999,ph:"e.g. 0"}]}];
 function fState(){const d=S.draft||(S.draft={});return d.form||(d.form={p:0,v:{}})}
 function fVal(id){const v=fState().v,p=S.profile||{};if(id==="name"&&v.name==null)return v.first||p.name||p.first||"";if(id==="age"&&v.age==null&&p.age)return p.age;return v[id]}
-function fFilled(x){const v=fState().v,p=S.profile||{};if(x.alt&&v[x.alt]||x.off&&v[x.off])return true;if(x.k==="tags")return fTags(x.id).length>0||!!((UI.ftTyped||{})[x.id]);if(x.k==="file")return x.doc==="li"?!!(p.li&&!p.li.none):!!p.resume;const y=fVal(x.id);if(y==null||String(y).trim()==="")return false;return x.k!=="num"||(!isNaN(+y)&&+y>=x.min&&+y<=x.max)}
+function fitOpts(){const C=fTags("cos");return C.length?{multi:1,l:"Which of your dream companies fit that?",o:[...C.map(t=>[t.n,t.n,t]),["none","None"]]}:{l:"Do the companies you want fit that?",o:[["yes","Yes"],["some","Somewhat"],["no","Not really"]]}}
+function fFilled(x){const v=fState().v,p=S.profile||{};if(x.k==="cofit"){const F=fitOpts(),y=v[x.id];return F.multi?Array.isArray(y)&&y.some(n=>F.o.some(o=>o[0]===n)):typeof y==="string"&&F.o.some(o=>o[0]===y)}if(x.alt&&v[x.alt]||x.off&&v[x.off])return true;if(x.k==="tags")return fTags(x.id).length>0||!!((UI.ftTyped||{})[x.id]);if(x.k==="file")return x.doc==="li"?!!(p.li&&!p.li.none):!!p.resume;const y=fVal(x.id);if(y==null||String(y).trim()==="")return false;return x.k!=="num"||(!isNaN(+y)&&+y>=x.min&&+y<=x.max)}
 function fPageOk(i){return FORM[i].f.every(x=>!x.req||fFilled(x))}
 function fStart(fresh){const st=fState();st.p=0;st.recal=null;st.done=0;if(fresh)st.v={};S.journey=null;save()}
 function vCheck(){const st=fState(),i=Math.max(0,Math.min(st.p||0,FORM.length-1)),P=FORM[i],v=st.v,pr=UI.parse||{},p=S.profile||{},last=st.recal||i===FORM.length-1,pc=st.recal?100:Math.round(100*i/FORM.length);
@@ -4484,7 +4501,9 @@ function vCheck(){const st=fState(),i=Math.max(0,Math.min(st.p||0,FORM.length-1)
   const an=UI.fmQuiet?"":" anim-in";UI.fmQuiet=0;
   const fld=x=>{const val=fVal(x.id),dis=x.alt&&v[x.alt]||x.off&&v[x.off]?" disabled":"",lab=`<label class="ff-l" for="ff-${x.id}">${esc(x.l)}${x.req?`<i aria-hidden="true">*</i>`:""}</label>`;let c;
     if(x.k==="sel"){const O=typeof x.o==="function"?x.o():x.o;c=`<select class="ff-i" id="ff-${x.id}" data-ff="${x.id}"${dis}><option value="">Choose</option>${O.map(([a,b])=>`<option value="${a}"${val===a?" selected":""}>${esc(b)}</option>`).join("")}</select>`}
-    else if(x.k==="pick")return `<div class="ff ff-pk"><span class="ff-l" id="fl-${x.id}">${esc(x.l)}${x.req?`<i aria-hidden="true">*</i>`:""}</span><div class="fp" role="radiogroup" aria-labelledby="fl-${x.id}">${x.o.map(([a,b])=>`<button type="button" class="fp-o${val===a?" on":""}" role="radio" aria-checked="${val===a}" data-act="fpick" data-k="${x.id}" data-v="${a}">${esc(b)}</button>`).join("")}</div></div>`;
+    else if(x.k==="cofit"){const F=fitOpts(),sel=Array.isArray(val)?val:[val];
+      return `<div class="ff ff-pk"><span class="ff-l" id="fl-${x.id}">${esc(F.l)}${x.req?`<i aria-hidden="true">*</i>`:""}</span><div class="fp${F.multi?" fp-w":""}" role="${F.multi?"group":"radiogroup"}" aria-labelledby="fl-${x.id}">${F.o.map(([a,b,t])=>`<button type="button" class="fp-o${sel.includes(a)?" on":""}" ${F.multi?`aria-pressed="${sel.includes(a)}"`:`role="radio" aria-checked="${sel.includes(a)}"`} data-act="${F.multi?"fmulti":"fpick"}" data-k="${x.id}" data-v="${esc(a)}">${t?coLogo(t):""}${esc(b)}</button>`).join("")}</div></div>`}
+    else if(x.k==="pick")return `<div class="ff ff-pk"><span class="ff-l" id="fl-${x.id}">${esc(x.l)}${x.req?`<i aria-hidden="true">*</i>`:""}</span><div class="fp${x.auto?" fp-a":""}" role="radiogroup" aria-labelledby="fl-${x.id}">${x.o.map(([a,b])=>`<button type="button" class="fp-o${val===a?" on":""}" role="radio" aria-checked="${val===a}" data-act="fpick" data-k="${x.id}" data-v="${a}">${esc(b)}</button>`).join("")}</div></div>`;
     else if(x.k==="tags"){const T=fTags(x.id),full=T.length>=x.max;
       c=`${full?"":`<div class="ft-in"><input class="ff-i" id="ff-${x.id}" data-ft="${x.id}" type="text" placeholder="${esc(x.ph||"")}" autocomplete="off" autocapitalize="words" enterkeyhint="done"${dis}><div class="ft-sug" id="fs-${x.id}" hidden></div></div>`}<div class="ft-tags">${T.map((t,j)=>`<span class="ft-t">${x.id==="cos"?coLogo(t):""}<span class="ft-x">${esc(t.n)}</span><button type="button" data-act="ftdel" data-k="${x.id}" data-j="${j}" aria-label="Remove ${esc(t.n)}">×</button></span>`).join("")}</div>`;
       return `<div class="ff ff-tg${full?" ft-full":""}${dis?" ff-dis":""}">${x.alt?`<div class="ff-lr">${lab}<label class="ff-ck"><input type="checkbox" data-ff="${x.alt}"${v[x.alt]?" checked":""}><span>${esc(x.altL)}</span></label></div>`:lab}${c}</div>`}
@@ -4560,6 +4579,8 @@ function fAnswers(){const v=fState().v,n=id=>Math.max(0,Math.round(+v[id]||0)),b
   a.c_resfile=p.resume&&!v.nores?"ok":"none";
   if(v.noli||!(p.li&&!p.li.none))a.c_lishot="none";else a.c_lishot="ok";
   a.c_ref=v.ref;a.c_month=v.how;
+  if(v.ap_target!=null){const C=fTags("cos").map(t=>t.n),F=v.ap_fit;a.c_edge=String(v.ap_edge||"").trim();a.c_target=v.ap_target;a.c_teamtype=v.ap_team;a.c_month={focused:"narrow",any:"all"}[v.ap_target];
+    if(C.length&&Array.isArray(F)){const n=F.filter(x=>C.includes(x)).length;a.c_cofit=F.includes("none")?"none":n>=C.length?"all":n?"some":null}else a.c_cofit={yes:"all",some:"some",no:"none"}[F]||null}
   if(v.nt_talk!=null){a.c_people=v.nt_talk;delete a.c_ref;a.c_nreach=v.nt_reach;a.c_nreply=v.nt_reply;a.c_nchatq=v.nt_chatq;a.c_nrefask=v.nt_ref}
   else{a.c_people=b(n("people"),[[0,"0"],[2,"1"],[5,"3"],[1e9,"6"]]);a.c_chat=b(n("chats"),[[0,"never"],[1,"once"],[4,"few"],[1e9,"lots"]])}
   const ap=n("apps");a.c_apps=b(ap,[[0,"0"],[10,"1"],[50,"11"],[100,"51"],[200,"101"],[1e9,"200"]]);a.c_recent=b(ap,[[0,"0"],[3,"1"],[20,"4"],[1e9,"20"]]);if(ap>0)a.c_reply=b(n("ints"),[[0,"0"],[2,"1"],[1e9,"3"]]);
@@ -5308,6 +5329,9 @@ const ACT={
   edit2:()=>{UI.edit=!UI.edit;render()},
   tick:el=>{const d=S.stepsDone||(S.stepsDone={}),k=el.dataset.k,ak=k.split(":")[0];UI.hbk=ak;d[k]=!d[k];if(d[k]){(S.dayLog||(S.dayLog={}))[TODAY]=1;UI.hop=1;UI.justTicked=k}UI.openArea=ak;save();planSwap()},
   hbk:el=>{UI.hbk=el.dataset.k;planSwap()},
+  fmulti:el=>{const st=fState(),k=el.dataset.k,x=el.dataset.v;let A=Array.isArray(st.v[k])?st.v[k].slice():[];
+    A=x==="none"?(A.includes("none")?[]:["none"]):A.includes(x)?A.filter(n=>n!==x):[...A.filter(n=>n!=="none"),x];st.v[k]=A;save();
+    el.parentNode.querySelectorAll(".fp-o").forEach(b=>{const on=A.includes(b.dataset.v);b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});ftNext()},
   fpick:el=>{const st=fState();st.v[el.dataset.k]=el.dataset.v;save();el.parentNode.querySelectorAll(".fp-o").forEach(b=>{const on=b===el;b.classList.toggle("on",on);b.setAttribute("aria-checked",on)});ftNext()},
   ftadd:el=>{const k=el.dataset.k,o=((UI.ftS||{})[k]||[])[+el.dataset.j];if(o){const i=document.querySelector(`[data-ft="${k}"]`);if(i)i.value="";ftAdd(k,o)}},
   ftdel:el=>{const st=fState(),k=el.dataset.k,T=fTags(k).slice();T.splice(+el.dataset.j,1);st.v[k]=T;save();UI.fmQuiet=1;render();const i=document.querySelector(`[data-ft="${k}"]`);if(i)i.focus()},

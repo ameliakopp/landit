@@ -12,7 +12,7 @@ const PAGES = [
   { area: ["mark"], role: ["brand man"], cos: ["Glossier", "seph"], city: "nyc", when: "_first" },
   {},
   { nt_talk: "1", nt_reach: "yes", nt_reply: "some", nt_chatq: "kinda", nt_ref: "no" },
-  { apps: "12", ints: "1", how: "narrow" },
+  { ap_edge: "I run a 10k-follower skincare TikTok", ap_fit: "Glossier", ap_target: "focused", ap_team: "startup", apps: "12", ints: "1" },
 ];
 for (const width of [390, 1280]) {
   const pg = await browser.newPage({ viewport: { width, height: width === 390 ? 664 : 900 } });
@@ -39,7 +39,7 @@ for (const width of [390, 1280]) {
         }
         continue;
       }
-      const pick = pg.locator(`[data-act="fpick"][data-k="${id}"][data-v="${v}"]`);
+      const pick = pg.locator(`[data-act^="fp"][data-k="${id}"][data-v="${v}"], [data-act="fmulti"][data-k="${id}"][data-v="${v}"]`);
       if (await pick.count()) { await pick.click(); check(await pick.evaluate(e => e.classList.contains("on")), `${tag}: tapping ${id} = ${v} selects it`); continue; }
       const el = pg.locator(`[data-ff="${id}"]`);
       if (await el.evaluate(e => e.tagName) === "SELECT") { const val = v === "_first" ? await el.evaluate(e => e.options[1].value) : v; await el.selectOption(val); }
@@ -60,7 +60,7 @@ for (const width of [390, 1280]) {
   await pg.waitForFunction(() => location.hash === "#r-arch", null, { timeout: 30000 }).catch(() => {});
   check(await pg.evaluate(() => location.hash) === "#r-arch", `${tag}: 5 pages, then the score page`);
   const a = await pg.evaluate(() => S.answers.arch);
-  check(a._form && a.c_self === 75 && a.c_mode === "type" && a.c_people === "1" && a.c_nreach === "yes" && a.c_nreply === "some" && a.c_nchatq === "kinda" && a.c_nrefask === "no" && a.c_apps === "11" && a.c_reply === "1" && a.c_month === "narrow" && a.c_resfile === "none" && a.c_lishot === "none" && a.c_fam === "marketing" && a.c_cos3 === "Glossier, Sephora" && /^Brand management/.test(a.c_roleN), `${tag}: answers map to the scoring keys (${JSON.stringify(a)})`);
+  check(a._form && a.c_self === 75 && a.c_mode === "type" && a.c_people === "1" && a.c_nreach === "yes" && a.c_nreply === "some" && a.c_nchatq === "kinda" && a.c_nrefask === "no" && a.c_apps === "11" && a.c_reply === "1" && a.c_month === "narrow" && a.c_cofit === "some" && a.c_teamtype === "startup" && /TikTok/.test(a.c_edge) && a.c_resfile === "none" && a.c_lishot === "none" && a.c_fam === "marketing" && a.c_cos3 === "Glossier, Sephora" && /^Brand management/.test(a.c_roleN), `${tag}: answers map to the scoring keys (${JSON.stringify(a)})`);
   const P = await pg.evaluate(() => S.profile);
   check(P.name === "Jordan Lee" && P.first === "Jordan" && P.age === 20, `${tag}: full name and age saved (${JSON.stringify({ n: P.name, f: P.first, a: P.age })})`);
   const R = await pg.evaluate(() => readiness(S.answers.arch));
