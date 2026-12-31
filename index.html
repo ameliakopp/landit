@@ -3896,14 +3896,13 @@ function loadSteps(k,a){const p=S.profile||{},out=[],nm=p.first?p.first+"’s":"
     out.push([`Matching you against ${DIRS.length} fields`,"Finding your best fits"]);out.push(["Pulling roles hiring right now","Real internship titles"]);out.push(["Writing your coffee chat plan","Your next move"])}
   return out.slice(0,6)}
 /* ---------- views ---------- */
-const MARK=`<span class="mark orbm" aria-hidden="true"></span>`,WORD=`<a class="word" href="#about">${MARK}hirable</a>`;
+const MARK=`<span class="mark orbm" aria-hidden="true"></span>`,WORD=`<a class="word" href="#home" aria-label="Hirable home">${MARK}hirable</a>`;
 const amb=`<div class="amb" aria-hidden="true"><i></i><i></i><i></i></div>`;
 function ring(val,label){const r=90,c=2*Math.PI*r,off=c*(1-val/100);
   return `<div class="ring"><div class="glow"></div><svg viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0D0E14"/><stop offset="1" stop-color="#0D0E14"/></linearGradient></defs><circle class="trk" cx="100" cy="100" r="${r}"/><circle class="val" cx="100" cy="100" r="${r}" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" style="--full:${c.toFixed(1)}"/></svg>
     <div class="num"><b>${val}<small>%</small></b><span>${label}</span></div></div>`}
 function topbar(right){const p=S.profile,me=p&&p.done;
-  const bk=!/data-act="(qback|spback)"/.test(right||"")&&!["home",""].includes(route())?`<button class="circ tb-back" data-act="navback" aria-label="Back">←</button>`:"";
-  return `<header class="top"><span class="tb-l">${bk}${WORD}</span>${right!=null?right:me?`<a class="circ" href="${location.hash==="#me"?"#setup":"#me"}" aria-label="${location.hash==="#me"?"Your profile":"Your dashboard"}">${p.avatar?`<img src="${esc(p.avatar)}" alt="">`:esc((p.first||"?").charAt(0).toUpperCase())}</a>`:AUTH.user?`<a class="chipc" href="#setup">Profile</a>`:`<a class="chipc" href="#join">Log in</a>`}</header>`}
+  return `<header class="top"><span class="tb-l">${WORD}</span>${right!=null?right:me?`<a class="circ" href="${location.hash==="#me"?"#setup":"#me"}" aria-label="${location.hash==="#me"?"Your profile":"Your dashboard"}">${p.avatar?`<img src="${esc(p.avatar)}" alt="">`:esc((p.first||"?").charAt(0).toUpperCase())}</a>`:AUTH.user?`<a class="chipc" href="#setup">Profile</a>`:`<a class="chipc" href="#join">Log in</a>`}</header>`}
 const TAB_I={me:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 1.8" stroke-linecap="round"/></svg>`,steps:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M5 7h14M5 12h10M5 17h6"/></svg>`,setup:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1.2-3.6 4-5 7-5s5.8 1.4 7 5" stroke-linecap="round"/></svg>`};
 function tabs(cur){const pl=S.answers.arch&&planFor(archR0()),n=pl?pl.all.length-pl.done:0;return `<nav class="tabs" aria-label="Main"><div class="in">${[["me","Dashboard"],["setup","Profile"]].map(([r,l])=>`<a href="#${r}" class="${cur===r?"on":""}">${TAB_I[r]}${l}${r==="steps"&&n?`<b class="badge">${n}</b>`:""}</a>`).join("")}</div></nav>`}
 /* in-app back: remembers the pages visited in this session */
@@ -3938,7 +3937,7 @@ function vStartArea(){if(!CDB){if(!CDB_ERR)cdbLoad().then(()=>{if(route()==="sta
     <h1 class="t1 stq-h">Which area?</h1>
     <div class="jarea">${CDB.families.filter(f=>famFields(f.id).length).map(f=>`<button class="ja-c" data-act="jarea" data-f="${f.id}"><img src="${fimg(f.img)}" alt="" loading="lazy"><b>${esc(f.name)}</b></button>`).join("")}</div></main>`)}
 function vAbout(){return `<div class="aboutpg"><div class="ab-glow" aria-hidden="true"></div>
-  <header class="top"><span class="tb-l"><button class="circ tb-back" data-act="navback" aria-label="Back">←</button>${WORD.replace('href="#about"','href="#home"')}</span><span></span></header>
+  <header class="top"><span class="tb-l">${WORD}</span><span></span></header>
   <main class="ab-main anim-in">
     <div class="ab-txt">
     <h1 class="ab-h"><span class="nw2">Know if you’re hirable.</span> <i class="nw2">Before you apply.</i></h1>
