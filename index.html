@@ -2706,6 +2706,34 @@ main.sc3{justify-content:flex-start!important;padding-top:clamp(20px,4vh,40px)!i
 .sc3 .sc3-k{margin:0 0 clamp(40px,13vh,120px)!important}
 @media (max-height:700px){.sc3 .sc3-k{margin-bottom:24px!important}.sc3-n{font-size:88px;margin-bottom:22px}}
 .sc3 .sc3-note{margin:0 0 24px!important}
+
+/* tag fields (area, role, companies) */
+.ft-in{position:relative}
+.ft-sug{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:40;background:#fff;border:2px solid #E3E5EA;border-radius:14px;box-shadow:0 14px 34px rgba(13,14,20,.14);padding:6px;max-height:252px;overflow:auto}
+.ft-o{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;border-radius:10px;padding:10px 10px;font:inherit;font-size:16px;color:var(--ink);cursor:pointer}
+.ft-o:hover,.ft-o:focus-visible{background:#F3F4F7}
+.ft-tags{display:flex;flex-wrap:wrap;gap:8px}
+.ff-tg:not(.ft-full) .ft-tags:not(:empty){margin-top:8px}
+.ft-t{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 4px 0 14px;border:2px solid var(--blue);background:#EEF1FE;color:var(--blue);border-radius:999px;font-size:15px;font-weight:500;max-width:100%;box-sizing:border-box}
+.ft-t:has(.ft-logo){padding-left:6px}
+.ft-x{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ft-t button{flex:none;width:30px;height:30px;border-radius:50%;border:0;background:transparent;color:inherit;font-size:20px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.ft-t button:hover{background:rgba(46,74,240,.12)}
+.ft-logo{position:relative;flex:none;width:26px;height:26px;border-radius:50%;background:#fff;overflow:hidden;display:inline-grid;place-items:center}
+.ft-logo::before{content:attr(data-l);font-size:13px;font-weight:600;color:var(--blue)}
+.ft-logo img{position:absolute;inset:3px;width:20px;height:20px;object-fit:contain;background:#fff}
+.ft-o .ft-logo{border:1.5px solid #ECEDF1}
+.ff-dis .ft-t,.ff-dis .ff-i{opacity:.45}
+
+/* form: compact header and paired fields */
+.fm-hd{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 14px}
+.fm .fm-hd .fm-h{margin:0!important}
+.fm-hd .fm-req{margin:0;white-space:nowrap;font-size:13px}
+.ff-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ff-row .ff-i{padding-left:12px;padding-right:30px;text-overflow:ellipsis}
+.ff-lr{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.ff-lr .ff-ck{margin:0 0 5px;font-size:14px;white-space:nowrap}
+.ff-lr .ff-ck input{width:18px;height:18px}
 </style>
 </head>
 <body>
@@ -3843,7 +3871,8 @@ function finishQuiz(k){const a=S.draft[k].a;
     if(!isTrack(a)){S.draft[k]={i:0,a:{},stack:[]};save();
       if(J&&J.t==="A")return jFinal();
       const d=handoffArch(S.results.career.pick),pr=specPick(),nm=pr&&d&&pr.p.f===d.id?pr.p.name.toLowerCase():d?fHead(d):"this role";
-      if(!J){const fv=fState().v;if(!fv.role||fv.unsure){fv.role=nm.charAt(0).toUpperCase()+nm.slice(1);fv.unsure=false}save();
+      if(!J){const fv=fState().v;if(!fTags("role").length||fv.unsure){const P0=pr&&d&&pr.p.f===d.id?pr.p:null,F0=P0&&CDB&&CDB.functions[P0.fn],M0=F0&&CDB.families.find(f=>f.id===F0.fam);
+          fv.role=[Object.assign({n:nm.charAt(0).toUpperCase()+nm.slice(1)},P0?{id:"p:"+P0.id}:{})];if(M0)fv.area=[{n:M0.name,id:M0.id}];fv.unsure=false}save();
         return bridge(`Your best match: <b>${esc(nm)}</b>.`,S.results.arch?"It’s on your results.":"Now, how hirable are you for it?",()=>{if(S.results.arch)go("more");else{fStart(false);go("check")}},2600,d?fimg(d.id):null)}
       bridge(`Now, how hirable are you for <b>${esc(nm)}</b>?`,J&&J.t==="C"?"Last checkpoint. 3 quick ones.":"Last checkpoint. We skip what we already know.",()=>go("q-arch"),3000,d?fimg(d.id):null);return}}
   UI.loadSteps=loadSteps(k,a);UI.said=saidQuotes(k,a);S.draft[k]={i:0,a:{},stack:[]};save();UI.loading=k;render();setTimeout(()=>{UI.loading=null;go("r-"+k)},LOAD_MS)}
@@ -4410,14 +4439,15 @@ function selfLabel(v){return v>=85?"“I’m basically ready.”":v>=65?"“I’
    Answers map onto the keys readiness() already scores. The career match is its own quiz. ---------- */
 const FORM=[
  {t:"About you",f:[
-  {id:"first",k:"text",l:"First name",req:1,ph:"e.g. Jordan"},
-  {id:"year",k:"sel",l:"Year in school",req:1,o:[["fr","Freshman"],["so","Sophomore"],["jr","Junior"],["sr","Senior"],["grad","Grad student"],["alum","Recent grad"]]},
-  {id:"self",k:"num",l:"How ready do you feel? (0–100)",req:1,min:0,max:100,ph:"e.g. 70"}]},
+  {id:"name",k:"text",l:"Full name",req:1,ph:"e.g. Jordan Lee"},
+  {id:"age",k:"num",l:"Age",req:1,min:14,max:99,ph:"e.g. 20"},
+  {id:"self",k:"num",l:"Rate how hirable you think you are",req:1,min:0,max:100,ph:"0 to 100"}]},
  {t:"What you want",k:"cla",f:[
-  {id:"role",k:"text",l:"Role you want",req:1,ph:"e.g. Brand marketing intern",alt:"unsure",altL:"Not sure yet"},
-  {id:"cos",k:"text",l:"Top companies (up to 3)",ph:"e.g. Spotify, Nike, Glossier"},
-  {id:"when",k:"sel",l:"When do you want to start?",req:1,o:()=>[...TARGETS().map(t=>[t.v,t.l]),["unsure","Not sure"]]},
-  {id:"city",k:"sel",l:"Where?",req:1,o:CITIES}]},
+  {id:"area",k:"tags",max:1,l:"Area",req:1,ph:"e.g. Marketing",alt:"unsure",altL:"Not sure yet"},
+  {id:"role",k:"tags",max:1,l:"Specific role",req:1,ph:"e.g. Digital marketing",off:"unsure"},
+  {id:"cos",k:"tags",max:3,l:"Dream companies (up to 3)",ph:"e.g. Spotify, Nike, Glossier"},
+  {id:"city",k:"sel",l:"Location",req:1,half:1,o:CITIES},
+  {id:"when",k:"sel",l:"Start date",req:1,half:1,o:()=>[...TARGETS().map(t=>[t.v,t.l]),["unsure","Not sure"]]}]},
  {t:"Resume & LinkedIn",k:"art",f:[
   {id:"resume",k:"file",doc:"resume",l:"Resume (PDF)",req:1,alt:"nores",altL:"I don’t have one yet"},
   {id:"li",k:"file",doc:"li",l:"LinkedIn (screenshot of your profile)",req:1,alt:"noli",altL:"I don’t have one yet"}]},
@@ -4430,19 +4460,24 @@ const FORM=[
   {id:"ints",k:"num",l:"Interviews so far",req:1,min:0,max:999,ph:"e.g. 0"},
   {id:"how",k:"sel",l:"Next month, you’ll…",req:1,o:[["all","Keep applying to everything"],["tweak","Apply a lot, better resume"],["narrow","Narrow down, apply less"],["people","Talk to people, then apply"]]}]}];
 function fState(){const d=S.draft||(S.draft={});return d.form||(d.form={p:0,v:{}})}
-function fVal(id){const v=fState().v;if(id==="first"&&v.first==null)return (S.profile||{}).first||"";return v[id]}
-function fFilled(x){const v=fState().v,p=S.profile||{};if(x.alt&&v[x.alt])return true;if(x.k==="file")return x.doc==="li"?!!(p.li&&!p.li.none):!!p.resume;const y=fVal(x.id);if(y==null||String(y).trim()==="")return false;return x.k!=="num"||(!isNaN(+y)&&+y>=x.min&&+y<=x.max)}
+function fVal(id){const v=fState().v,p=S.profile||{};if(id==="name"&&v.name==null)return v.first||p.name||p.first||"";if(id==="age"&&v.age==null&&p.age)return p.age;return v[id]}
+function fFilled(x){const v=fState().v,p=S.profile||{};if(x.alt&&v[x.alt]||x.off&&v[x.off])return true;if(x.k==="tags")return fTags(x.id).length>0||!!((UI.ftTyped||{})[x.id]);if(x.k==="file")return x.doc==="li"?!!(p.li&&!p.li.none):!!p.resume;const y=fVal(x.id);if(y==null||String(y).trim()==="")return false;return x.k!=="num"||(!isNaN(+y)&&+y>=x.min&&+y<=x.max)}
 function fPageOk(i){return FORM[i].f.every(x=>!x.req||fFilled(x))}
 function fStart(fresh){const st=fState();st.p=0;st.recal=null;st.done=0;if(fresh)st.v={};S.journey=null;save()}
 function vCheck(){const st=fState(),i=Math.max(0,Math.min(st.p||0,FORM.length-1)),P=FORM[i],v=st.v,pr=UI.parse||{},p=S.profile||{},last=st.recal||i===FORM.length-1,pc=st.recal?100:Math.round(100*i/FORM.length);
-  const fld=x=>{const val=fVal(x.id),dis=x.alt&&v[x.alt]?" disabled":"",lab=`<label class="ff-l" for="ff-${x.id}">${esc(x.l)}${x.req?`<i aria-hidden="true">*</i>`:""}</label>`;let c;
+  if(P.k==="cla"&&!CDB)cdbLoad().catch(()=>{});
+  const an=UI.fmQuiet?"":" anim-in";UI.fmQuiet=0;
+  const fld=x=>{const val=fVal(x.id),dis=x.alt&&v[x.alt]||x.off&&v[x.off]?" disabled":"",lab=`<label class="ff-l" for="ff-${x.id}">${esc(x.l)}${x.req?`<i aria-hidden="true">*</i>`:""}</label>`;let c;
     if(x.k==="sel"){const O=typeof x.o==="function"?x.o():x.o;c=`<select class="ff-i" id="ff-${x.id}" data-ff="${x.id}"${dis}><option value="">Choose</option>${O.map(([a,b])=>`<option value="${a}"${val===a?" selected":""}>${esc(b)}</option>`).join("")}</select>`}
+    else if(x.k==="tags"){const T=fTags(x.id),full=T.length>=x.max;
+      c=`${full?"":`<div class="ft-in"><input class="ff-i" id="ff-${x.id}" data-ft="${x.id}" type="text" placeholder="${esc(x.ph||"")}" autocomplete="off" autocapitalize="words" enterkeyhint="done"${dis}><div class="ft-sug" id="fs-${x.id}" hidden></div></div>`}<div class="ft-tags">${T.map((t,j)=>`<span class="ft-t">${x.id==="cos"?coLogo(t):""}<span class="ft-x">${esc(t.n)}</span><button type="button" data-act="ftdel" data-k="${x.id}" data-j="${j}" aria-label="Remove ${esc(t.n)}">×</button></span>`).join("")}</div>`;
+      return `<div class="ff ff-tg${full?" ft-full":""}${dis?" ff-dis":""}">${x.alt?`<div class="ff-lr">${lab}<label class="ff-ck"><input type="checkbox" data-ff="${x.alt}"${v[x.alt]?" checked":""}><span>${esc(x.altL)}</span></label></div>`:lab}${c}</div>`}
     else if(x.k==="file"){const li=x.doc==="li",st=li?(UI.fileSt||{}).fli||{}:pr,has=li?p.li&&!p.li.none:p.resume,nm=has&&(li?p.li.file:p.resume.name);
       c=`<label class="ff-i ff-file${has?" ok":""}" id="ff-${x.id}"><input type="file" accept="${li?"image/*":"application/pdf,.pdf"}" ${li?"data-lifile":"data-resume"} hidden${dis}><span>${st.busy?"Reading…":has?"✓ "+esc(nm||"Added"):li?"Upload screenshot":"Upload PDF"}</span></label>${st.err?`<small class="ff-err">${esc(st.err)}</small>`:""}`}
     else c=`<input class="ff-i" id="ff-${x.id}" data-ff="${x.id}" type="${x.k==="num"?"number":"text"}"${x.k==="num"?` inputmode="numeric" min="${x.min}" max="${x.max}"`:""} placeholder="${esc(x.ph||"")}" value="${esc(val==null?"":String(val))}" autocomplete="off"${dis}>`;
     return `<div class="ff">${lab}${c}${x.alt?`<label class="ff-ck"><input type="checkbox" data-ff="${x.alt}"${v[x.alt]?" checked":""}><span>${esc(x.altL)}</span></label>`:""}</div>`};
   return shell(`<div class="qprog qprog2"><span class="qp-bar"><i style="width:${Math.max(2,pc)}%"></i></span><b class="qp-pc">${pc}%</b></div>
-    <main class="screen fm anim-in" data-p="${i}"><section class="fm-card"><h1 class="fm-h">${esc(P.t)}</h1>${P.f.map(fld).join("")}<p class="fm-req">* Required</p></section></main>
+    <main class="screen fm${an}" data-p="${i}"><section class="fm-card"><div class="fm-hd"><h1 class="fm-h">${esc(P.t)}</h1><span class="fm-req">* Required</span></div>${P.f.map((x,j,F)=>x.half?(j&&F[j-1].half?"":`<div class="ff-row">${fld(x)}${F[j+1]&&F[j+1].half?fld(F[j+1]):""}</div>`):fld(x)).join("")}</section></main>
     <div class="qfoot qz-foot"><div class="in"><span class="qnav"><button class="circ" data-act="fback" aria-label="Back">←</button><button class="circ" data-act="qexit" aria-label="Close">×</button></span><button class="go" data-act="fnext" ${fPageOk(i)?"":"disabled"}>${st.recal?"Update my score":last?"See where I stand":"Next"}<i>→</i></button></div></div>`,{bare:true})}
 async function handleLiForm(file){if(!file)return;const st=UI.fileSt||(UI.fileSt={});
   if(!/^image\//.test(file.type)){st.fli={err:"That’s not an image. Upload a screenshot (PNG or JPG)."};render();return}
@@ -4451,12 +4486,60 @@ async function handleLiForm(file){if(!file)return;const st=UI.fileSt||(UI.fileSt
   render()}
 document.addEventListener("change",e=>{if(e.target&&e.target.matches&&e.target.matches("[data-lifile]"))handleLiForm(e.target.files[0])});
 function fSet(t){const st=fState(),id=t.dataset.ff;st.v[id]=t.type==="checkbox"?t.checked:t.value;save();
-  if(t.type==="checkbox")FORM[st.p].f.forEach(x=>{if(x.alt===id)document.querySelectorAll(`#ff-${x.id},#ff-${x.id} input`).forEach(el=>el.disabled=t.checked)});
+  if(t.type==="checkbox"){if(FORM[st.p].f.some(x=>x.off===id)){UI.fmQuiet=1;render();return}FORM[st.p].f.forEach(x=>{if(x.alt===id)document.querySelectorAll(`#ff-${x.id},#ff-${x.id} input`).forEach(el=>el.disabled=t.checked)})}
   const b=document.querySelector('[data-act="fnext"]');if(b)b.disabled=!fPageOk(st.p)}
 ["input","change"].forEach(ev=>document.addEventListener(ev,e=>{const t=e.target;if(t&&t.matches&&t.matches("[data-ff]"))fSet(t)}));
+/* tag fields: type, pick a suggestion or press Enter, and it becomes a chip below the label */
+const COS=[["Google","google.com"],["Apple","apple.com"],["Microsoft","microsoft.com"],["Amazon","amazon.com"],["Meta","meta.com","facebook"],["Netflix","netflix.com"],["Spotify","spotify.com"],["TikTok","tiktok.com","bytedance"],["Snap","snap.com","snapchat"],["Pinterest","pinterest.com"],["Airbnb","airbnb.com"],["Uber","uber.com"],["Lyft","lyft.com"],["Stripe","stripe.com"],["Salesforce","salesforce.com"],["Adobe","adobe.com"],["Nvidia","nvidia.com"],["OpenAI","openai.com"],["Anthropic","anthropic.com"],["IBM","ibm.com"],["Oracle","oracle.com"],["Shopify","shopify.com"],["LinkedIn","linkedin.com"],["Duolingo","duolingo.com"],["Figma","figma.com"],["Notion","notion.so"],["Canva","canva.com"],["Discord","discord.com"],["Reddit","reddit.com"],["YouTube","youtube.com"],["Instagram","instagram.com"],["Tesla","tesla.com"],["SpaceX","spacex.com"],["DoorDash","doordash.com"],["Instacart","instacart.com"],["Robinhood","robinhood.com"],["Palantir","palantir.com"],["Roblox","roblox.com"],["Electronic Arts","ea.com","ea games"],["Riot Games","riotgames.com"],
+  ["Goldman Sachs","goldmansachs.com"],["JPMorgan Chase","jpmorganchase.com","jp morgan jpm chase"],["Morgan Stanley","morganstanley.com"],["BlackRock","blackrock.com"],["Citi","citi.com","citigroup citibank"],["Bank of America","bankofamerica.com","bofa"],["Wells Fargo","wellsfargo.com"],["Fidelity","fidelity.com"],["Vanguard","vanguard.com"],["American Express","americanexpress.com","amex"],["Visa","visa.com"],["Mastercard","mastercard.com"],["Capital One","capitalone.com"],["Blackstone","blackstone.com"],["Citadel","citadel.com"],["Jane Street","janestreet.com"],["Bloomberg","bloomberg.com"],
+  ["McKinsey","mckinsey.com","mckinsey & company"],["Boston Consulting Group","bcg.com","bcg"],["Bain & Company","bain.com","bain"],["Deloitte","deloitte.com"],["PwC","pwc.com","pricewaterhousecoopers"],["EY","ey.com","ernst & young"],["KPMG","kpmg.com"],["Accenture","accenture.com"],
+  ["Nike","nike.com"],["Adidas","adidas.com"],["Lululemon","lululemon.com"],["Glossier","glossier.com"],["Sephora","sephora.com"],["Ulta Beauty","ulta.com","ulta"],["L’Oréal","loreal.com","loreal l'oreal"],["Estée Lauder","elcompanies.com","estee lauder"],["Rare Beauty","rarebeauty.com"],["Fenty Beauty","fentybeauty.com","fenty"],["Chanel","chanel.com"],["Louis Vuitton","louisvuitton.com","lvmh"],["Gucci","gucci.com"],["Ralph Lauren","ralphlauren.com"],["Zara","zara.com"],["Skims","skims.com"],["Coach","coach.com"],["Patagonia","patagonia.com"],["Procter & Gamble","pg.com","p&g pg"],["Unilever","unilever.com"],["PepsiCo","pepsico.com","pepsi"],["Coca-Cola","coca-cola.com","coke"],["Starbucks","starbucks.com"],["Liquid Death","liquiddeath.com"],["Red Bull","redbull.com"],["Target","target.com"],["Walmart","walmart.com"],["Costco","costco.com"],["Trader Joe’s","traderjoes.com","trader joes"],["Warby Parker","warbyparker.com"],
+  ["Disney","disney.com","walt disney"],["Warner Bros. Discovery","wbd.com","warner bros wbd"],["NBCUniversal","nbcuniversal.com","nbc"],["Paramount","paramount.com"],["Sony","sony.com"],["Universal Music Group","universalmusic.com","umg"],["Warner Music Group","wmg.com"],["Live Nation","livenation.com","ticketmaster"],["The New York Times","nytimes.com","nyt new york times"],["Condé Nast","condenast.com","conde nast"],["Vogue","vogue.com"],["Hearst","hearst.com"],["Vox Media","voxmedia.com"],["BuzzFeed","buzzfeed.com"],["A24","a24films.com"],["HBO","hbo.com"],
+  ["NBA","nba.com"],["NFL","nfl.com"],["Major League Baseball","mlb.com","mlb"],["NHL","nhl.com"],["ESPN","espn.com"],["Major League Soccer","mlssoccer.com","mls"],["WNBA","wnba.com"],
+  ["Ogilvy","ogilvy.com"],["WPP","wpp.com"],["Publicis","publicis.com"],["Omnicom","omnicomgroup.com"],["Edelman","edelman.com"],["Wieden+Kennedy","wk.com","wieden kennedy"],["VaynerMedia","vaynermedia.com"],
+  ["Pfizer","pfizer.com"],["Johnson & Johnson","jnj.com","j&j"],["Moderna","modernatx.com"],["Mayo Clinic","mayoclinic.org"],["NYU Langone","nyulangone.org"],["Kaiser Permanente","kaiserpermanente.org"],["CVS Health","cvshealth.com","cvs"],
+  ["United Nations","un.org","un"],["Teach For America","teachforamerica.org"],["NASA","nasa.gov"],["ACLU","aclu.org"],["American Red Cross","redcross.org","red cross"],["Gates Foundation","gatesfoundation.org"],
+  ["Boeing","boeing.com"],["Lockheed Martin","lockheedmartin.com"],["GE","ge.com","general electric"],["Ford","ford.com"],["General Motors","gm.com","gm"],["Marriott","marriott.com"],["Hilton","hilton.com"],["Delta Air Lines","delta.com","delta"],["JetBlue","jetblue.com"]
+].map(([n,d,al])=>({n,d,k:ftNorm(n),al:ftNorm(al||"")}));
+function ftNorm(t){return String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[’']/g,"").replace(/[^a-z0-9&+]+/g," ").trim()}
+function coDom(n){const k=ftNorm(n),h=COS.find(c=>c.k===k||(" "+c.al+" ").includes(" "+k+" "));return h?h.d:k.replace(/&/g,"and").replace(/[^a-z0-9]/g,"")+".com"}
+const coLogo=t=>`<span class="ft-logo" data-l="${esc((String(t.n||"?").trim().charAt(0)||"?").toUpperCase())}"><img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(t.d||coDom(t.n))}&amp;sz=64" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span>`;
+function fTags(id){const x=fState().v[id];if(Array.isArray(x))return x.filter(t=>t&&t.n);if(typeof x==="string"&&x.trim())return id==="cos"?x.split(/,|\n/).map(t=>t.trim()).filter(Boolean).slice(0,3).map(n=>({n,d:coDom(n)})):[{n:x.trim()}];return []}
+function roleFam(id){if(!CDB||!id)return null;const[t,k]=[id.slice(0,id.indexOf(":")),id.slice(id.indexOf(":")+1)];if(t==="fn")return (CDB.functions[k]||{}).fam||null;const p=CDB.profiles.find(x=>x.id===k);return p&&(CDB.functions[p.fn]||{}).fam||null}
+function ftOpts(k,q){q=ftNorm(q);const W=q.split(" ").filter(Boolean),hit=t=>W.every(w=>t.includes(w)),out=[];
+  if(k!=="cos"&&!CDB){cdbLoad().then(()=>{const el=document.querySelector(`[data-ft="${k}"]`);if(el&&document.activeElement===el)ftSug(el)},()=>{});return []}
+  if(k==="area")CDB.families.forEach(f=>{const t=ftNorm(f.name);if(!q||hit(t))out.push({n:f.name,id:f.id,s:t.startsWith(q)?0:1})});
+  else if(k==="role"){const A=fTags("area")[0],fam=A&&A.id;
+    Object.entries(CDB.functions).forEach(([id,f])=>{if(fam&&f.fam!==fam)return;const t=ftNorm(f.name);if(q?hit(t):fam)out.push({n:f.name,id:"fn:"+id,s:q&&t.startsWith(q)?0:1})});
+    if(q)CDB.profiles.forEach(p=>{const f=CDB.functions[p.fn];if(fam&&(!f||f.fam!==fam))return;const t=ftNorm(p.name);if(hit(t))out.push({n:p.name.replace(/\s*\(.*\)\s*$/,""),id:"p:"+p.id,s:t.startsWith(q)?0:2})})}
+  else if(q)COS.forEach(c=>{if(hit(c.k+" "+c.al))out.push({n:c.n,d:c.d,s:c.k.startsWith(q)||(" "+c.al).includes(" "+q)?0:1})});
+  const have=new Set(fTags(k).map(t=>ftNorm(t.n)));
+  return out.filter(o=>!have.has(ftNorm(o.n))).sort((a,b)=>a.s-b.s).filter((o,i,A)=>A.findIndex(x=>x.n===o.n)===i).slice(0,6)}
+function ftSug(el){const k=el.dataset.ft,L=ftOpts(k,el.value),box=document.getElementById("fs-"+k);UI.ftS=UI.ftS||{};UI.ftS[k]=L;if(!box)return;
+  if(!L.length){box.hidden=true;box.innerHTML="";return}
+  box.innerHTML=L.map((o,j)=>`<button type="button" class="ft-o" data-act="ftadd" data-k="${k}" data-j="${j}">${k==="cos"?coLogo(o):""}<span>${esc(o.n)}</span></button>`).join("");box.hidden=false}
+function ftAdd(k,o,quiet){const st=fState(),x=FORM[st.p].f.find(f=>f.id===k)||{max:3};let T=fTags(k).slice();const n=String(o.n||"").trim().replace(/\s+/g," ");if(!n)return false;
+  if(T.length>=x.max){if(x.max!==1)return false;T=[]}
+  const t={n};if(o.id)t.id=o.id;if(k==="cos")t.d=o.d||coDom(n);T.push(t);st.v[k]=T;(UI.ftTyped||(UI.ftTyped={}))[k]="";
+  if(k==="area"){const r=fTags("role")[0];if(r&&r.id&&t.id&&roleFam(r.id)&&roleFam(r.id)!==t.id)st.v.role=[]}
+  save();if(quiet)return true;
+  UI.fmQuiet=1;render();const nx={area:"role",role:"cos",cos:"cos"}[k],el=nx&&document.querySelector(`[data-ft="${nx}"]`);if(el&&!el.disabled){el.focus();ftSug(el)}return true}
+function ftCommit(el,quiet){const k=el.dataset.ft,q=el.value.trim();if(!q)return false;const L=ftOpts(k,q),nq=ftNorm(q);
+  const pick=L.find(o=>ftNorm(o.n)===nq)||L.find(o=>ftNorm(o.n).startsWith(nq))||(k==="area"&&L.length===1?L[0]:null)||{n:q.charAt(0).toUpperCase()+q.slice(1)};el.value="";return ftAdd(k,pick,quiet)}
+const ftNext=()=>{const b=document.querySelector('[data-act="fnext"]');if(b)b.disabled=!fPageOk(fState().p)};
+document.addEventListener("input",e=>{const t=e.target;if(t&&t.matches&&t.matches("[data-ft]")){(UI.ftTyped||(UI.ftTyped={}))[t.dataset.ft]=t.value.trim();ftSug(t);ftNext()}});
+document.addEventListener("focusin",e=>{const t=e.target;if(t&&t.matches&&t.matches("[data-ft]"))ftSug(t)});
+document.addEventListener("focusout",e=>{const t=e.target;if(!(t&&t.matches&&t.matches("[data-ft]")))return;const k=t.dataset.ft;
+  setTimeout(()=>{if(!t.isConnected||document.activeElement===t)return;const b=document.getElementById("fs-"+k);if(b)b.hidden=true;if(t.value.trim())ftCommit(t)},180)});
+document.addEventListener("keydown",e=>{const t=e.target;if(!(t&&t.matches&&t.matches("[data-ft]")))return;
+  if(e.key==="Enter"||(t.dataset.ft==="cos"&&e.key===",")){e.preventDefault();if(!ftCommit(t)&&e.key==="Enter")t.blur()}
+  else if(e.key==="Escape"){const b=document.getElementById("fs-"+t.dataset.ft);if(b)b.hidden=true}});
+document.addEventListener("mousedown",e=>{if(e.target&&e.target.closest&&e.target.closest(".ft-o"))e.preventDefault()});
 /* form values → the answer keys readiness() scores */
 function fAnswers(){const v=fState().v,n=id=>Math.max(0,Math.round(+v[id]||0)),b=(x,T)=>T.find(t=>x<=t[0])[1],p=S.profile||{},a={_form:1,c_self:Math.min(100,n("self"))};
-  if(v.unsure)a.c_mode="unsure";else{a.c_mode="type";a.c_line=String(v.role||"").trim();a.c_cos3=String(v.cos||"").trim()}
+  const tA=fTags("area")[0],tR=fTags("role")[0],tC=fTags("cos");
+  if(v.unsure)a.c_mode="unsure";else{a.c_mode="type";a.c_line=tR&&tA?`${tR.n} in ${tA.n}`:(tR||tA||{n:""}).n;a.c_cos3=tC.map(t=>t.n).join(", ");
+    if(tA){a.c_areaN=tA.n;if(tA.id)a.c_fam=tA.id}if(tR){a.c_roleN=tR.n;if(tR.id&&tR.id.startsWith("p:"))a.c_prof=tR.id.slice(2);if(tR.id&&tR.id.startsWith("fn:"))a.c_fn=tR.id.slice(3)}}
   if(v.when)a.c_when=v.when;if(v.city)a.c_city=[v.city];
   a.c_resfile=p.resume&&!v.nores?"ok":"none";
   if(v.noli||!(p.li&&!p.li.none))a.c_lishot="none";else a.c_lishot="ok";
@@ -4465,7 +4548,7 @@ function fAnswers(){const v=fState().v,n=id=>Math.max(0,Math.round(+v[id]||0)),b
   const ap=n("apps");a.c_apps=b(ap,[[0,"0"],[10,"1"],[50,"11"],[100,"51"],[200,"101"],[1e9,"200"]]);a.c_recent=b(ap,[[0,"0"],[3,"1"],[20,"4"],[1e9,"20"]]);if(ap>0)a.c_reply=b(n("ints"),[[0,"0"],[2,"1"],[1e9,"3"]]);
   return a}
 function fDone(){const st=fState(),v=st.v,a=fAnswers(),p=S.profile||(S.profile={});
-  if(v.first&&String(v.first).trim()){p.first=String(v.first).trim();if(!p.name||p.name.split(" ")[0]!==p.first)p.name=p.first}if(v.year)p.year=v.year;
+  const nm=String(v.name||v.first||"").trim().replace(/\s+/g," ");if(nm){p.name=nm;p.first=nm.split(" ")[0]}if(v.age)p.age=Math.round(+v.age);
   if(v.nores)p.noResume=true;else if(p.resume)delete p.noResume;
   if(st.recal){a._recal=st.recal;st.recal=null}st.p=0;st.done=1;S.journey=null;
   S.draft.arch={i:QUIZ.arch.qs.length,a,stack:[]};save();finishQuiz("arch")}
@@ -4509,6 +4592,7 @@ function archGlance(R,a){return `<section class="glance"><h2 class="sech">Your r
 function careerGlance(R){return `<details class="more cgd"><summary>Your top matches<span>${esc(R.M[0].d.t)} and ${Math.min(3,R.M.length-1)} more</span></summary><div class="more-in">${R.M.slice(0,4).map((x,i)=>`<div class="cg-r${i?"":" top"}"><span>${esc(x.d.t)}</span><b>${x.pct}%</b><i><em style="width:${x.pct}%"></em></i></div>`).join("")}</div></details>`}
 /* score page: the exact role and the broad field the score is for */
 function scoreTarget(a){const J=jobOf(a);if(J&&(J.short||J.title))return {role:(J.short||J.title)+(J.company?" at "+J.company:""),field:""};
+  if(a&&a._form&&a.c_mode==="type"&&(a.c_roleN||a.c_areaN))return {role:String(a.c_roleN||"").toLowerCase(),field:String(a.c_areaN||"").toLowerCase()};
   if(!CDB&&!CDB_ERR){cdbLoad().then(render,()=>{});return {}}
   const r=jRoleId(),p=r&&CDB.profiles.find(x=>x.id===r),fn=p&&CDB.functions[p.fn],fm=fn&&CDB.families.find(f=>f.id===fn.fam);
   if(p)return {role:p.name.replace(/\s*\(.*\)\s*$/,"").toLowerCase(),field:fm?fm.name.toLowerCase():""};
@@ -5137,7 +5221,7 @@ const ACT={
   sksug:()=>{UI.sksug=true;render()},
   skpick:el=>{const k=route().slice(2),d=S.draft[k],q=QUIZ[k].qs[d.i],pid=el.dataset.pid||q.id;d.a[pid]=el.dataset.v;save();render()},
   begin:el=>{const k=el.dataset.k;if(k==="arch"){fStart(false);return go("check")}startQuiz(k)},
-  fnext:()=>{const st=fState();if(!fPageOk(st.p)||Date.now()-(UI.navT||0)<300)return;UI.navT=Date.now();if(st.recal||st.p>=FORM.length-1)return fDone();st.p++;save();render();window.scrollTo(0,0)},
+  fnext:()=>{const st=fState();document.querySelectorAll("[data-ft]").forEach(el=>{if(el.value.trim())ftCommit(el,true)});UI.ftTyped={};if(!fPageOk(st.p)||Date.now()-(UI.navT||0)<300)return;UI.navT=Date.now();if(st.recal||st.p>=FORM.length-1)return fDone();st.p++;save();render();window.scrollTo(0,0)},
   fback:()=>{const st=fState();if(st.recal||!st.p){st.recal=null;save();return go(S.profile&&S.profile.done?"me":"home")}st.p--;save();render();window.scrollTo(0,0)},
   jt:el=>{const t=el.dataset.t;if(t==="B"){UI.stq="area";render();window.scrollTo(0,0);return}UI.stq=null;jStart(t)},
   jarea:el=>{UI.stq=null;jStart("B",el.dataset.f)},
@@ -5207,6 +5291,8 @@ const ACT={
   edit2:()=>{UI.edit=!UI.edit;render()},
   tick:el=>{const d=S.stepsDone||(S.stepsDone={}),k=el.dataset.k,ak=k.split(":")[0];UI.hbk=ak;d[k]=!d[k];if(d[k]){(S.dayLog||(S.dayLog={}))[TODAY]=1;UI.hop=1;UI.justTicked=k}UI.openArea=ak;save();planSwap()},
   hbk:el=>{UI.hbk=el.dataset.k;planSwap()},
+  ftadd:el=>{const k=el.dataset.k,o=((UI.ftS||{})[k]||[])[+el.dataset.j];if(o){const i=document.querySelector(`[data-ft="${k}"]`);if(i)i.value="";ftAdd(k,o)}},
+  ftdel:el=>{const st=fState(),k=el.dataset.k,T=fTags(k).slice();T.splice(+el.dataset.j,1);st.v[k]=T;save();UI.fmQuiet=1;render();const i=document.querySelector(`[data-ft="${k}"]`);if(i)i.focus()},
   plcx:el=>{const k=el.dataset.k,o=UI.plOpen||(UI.plOpen={});o[k]=!o[k];const c=el.closest(".plc");c.classList.toggle("open",o[k]);el.setAttribute("aria-expanded",o[k])},
   exind:el=>{UI.exind={f:el.dataset.f,v:el.dataset.v||null};const st=window.scrollY;render();window.scrollTo(0,st)},
   recal:el=>{if((S.answers.arch||{})._form){const st=fState(),k=el.dataset.k;st.recal=k;st.p=Math.max(0,FORM.findIndex(P=>P.k===k));save();return go("check")}const k=el.dataset.k,o=S.answers.arch||{},a=JSON.parse(JSON.stringify(o));delete a._j;REC[k].forEach(x=>delete a[x]);a._recal=k;
@@ -5536,7 +5622,7 @@ function vJResume(){const n=jNext(),t=S.journey.t;return shell(`<main class="scr
     <div class="jres-in">${jSteps(n.stage,t)}<h1 class="t1">Finish checkpoint ${jNum(n.stage,t)} of 3.</h1><p class="t2">Your results unlock after all 3.</p>
     <div class="stack"><button class="btn" data-act="jgo">Keep going <i>→</i></button></div></div></main>`)}
 /* what the hirable quiz needs from the checkpoints before it */
-function jRoleId(){try{const pr=specPick();if(pr)return pr.id}catch(e){}const r=(S.results.career||{}).role;return r&&CDB&&CDB.profiles.some(p=>p.id===r)?r:null}
+function jRoleId(){try{const pr=specPick();if(pr)return pr.id}catch(e){}const fp=((S.answers||{}).arch||{}).c_prof;if(fp&&CDB&&CDB.profiles.some(p=>p.id===fp))return fp;const r=(S.results.career||{}).role;return r&&CDB&&CDB.profiles.some(p=>p.id===r)?r:null}
 function jRoleName(a){const r=jRoleId();if(r)return CDB.profiles.find(p=>p.id===r).name.replace(/\s*\(.*\)\s*$/,"");const d=targetDir(a);return d?d.t:"this role"}
 function jFieldName(a){const F=lineFam(a);if(F)return F.name.toLowerCase();const d=targetDir(a);return d?fHead(d):"this field"}
 function jCoType(a){if(!a._from)return null;const e=((S.answers.career||{}).c_kenv||{}).e1;return e==="corp"?"big company":e==="startup"?"small startup":null}
