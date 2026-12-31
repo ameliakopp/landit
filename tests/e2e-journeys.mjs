@@ -171,6 +171,13 @@ async function run(type, width) {
   const stages = [];
   for (const q of seen) { const s = STAGE(q); if (stages[stages.length - 1] !== s) stages.push(s); }
   check(at === "#r-arch", `${tag}: ends on the results (${at}) after ${seen.length} screens`);
+  // results need an account: first the sign-up gate (no score shown), then sign in and the results appear
+  await pg.locator("form[data-auth]").waitFor({ timeout: 8000 }).catch(() => {});
+  const gate = await pg.evaluate(() => ({ form: !!document.querySelector("form[data-auth]"), h: (document.querySelector("h1") || {}).textContent || "", score: !!document.querySelector(".gap-top,.t2-h"), skip: [...document.querySelectorAll("a")].some(a => /Not now/.test(a.textContent)) }));
+  check(gate.form && /results are ready/i.test(gate.h) && !gate.score && !gate.skip, `${tag}: results wait behind a free account ("${gate.h}")`);
+  await pg.evaluate(() => setUser({ id: "00000000-0000-0000-0000-00000000000a", email: "student@nyu.edu", user_metadata: {} }));
+  await pg.locator(".gap-top,.t2-h").first().waitFor({ timeout: 10000 }).catch(() => {});
+  check(await pg.locator(".gap-top,.t2-h").count() > 0, `${tag}: after signing up, the results show`);
   check(JSON.stringify(stages) === JSON.stringify(ORDER[type]), `${tag}: checkpoints in order ${stages.join(" → ")}`);
   // the counter on every screen says which checkpoint it is, and it matches the order
   const badChip = chips.filter(([q, c]) => { const n = ORDER[type].indexOf(STAGE(q)) + 1; return !new RegExp(`Checkpoint ${n} of 3`).test(c); });

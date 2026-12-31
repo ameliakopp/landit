@@ -2600,13 +2600,13 @@ function pickState(loc,cl){return cl&&cl.v==="clocked1"&&!(hasProgress(loc)&&(lo
 function hasProgress(s){const d=s&&s.draft||{};return !!(s&&(s.journey||Object.keys(s.results||{}).length||["arch","career"].some(k=>d[k]&&d[k].a&&Object.keys(d[k].a).some(x=>x[0]!=="_"))))}
 function metaProfile(u){const m=(u&&u.user_metadata)||{},name=m.full_name||m.name||[m.given_name,m.family_name].filter(Boolean).join(" ")||"";
   return {name,first:(m.given_name||name.split(" ")[0]||"").trim(),email:u.email||m.email||"",avatar:m.avatar_url||m.picture||""}}
-async function setUser(u){try{await setUser0(u)}catch(e){console.error(e);S=normS(S);render()}}
+async function setUser(u){AUTH.checked=true;try{await setUser0(u)}catch(e){console.error(e);S=normS(S);render()}}
 async function setUser0(u){const was=AUTH.user&&AUTH.user.id;AUTH.user=u||null;
   if(AUTH.user&&AUTH.user.id!==was){await cloudLoad();const mp=metaProfile(AUTH.user);
     S.profile=Object.assign({},mp,S.profile||{});["name","first","avatar"].forEach(k=>{if(!S.profile[k]&&mp[k])S.profile[k]=mp[k]});if(!S.profile.email)S.profile.email=mp.email;save();
     const r=route(),hh=(location.hash||"").replace(/^#\/?/,"").split(/[?&]/)[0];if(r==="join"||hh==="home"||/access_token|error_description|code=/.test(location.href))go(S.profile.done?(S.pending||"me"):"setup");else render()}
   else render()}
-if(sb){sb.auth.getSession().then(({data})=>setUser(data.session&&data.session.user));
+if(sb){sb.auth.getSession().then(({data})=>setUser(data.session&&data.session.user),()=>{AUTH.checked=true;render()});
   sb.auth.onAuthStateChange((ev,s)=>{if(ev==="SIGNED_OUT"){AUTH.user=null;render()}else if(s&&(!AUTH.user||AUTH.user.id!==s.user.id))setUser(s.user)})}
 async function emailAuth(form){const email=form.querySelector("#au-email").value.trim(),password=form.querySelector("#au-pw").value;
   if(!sb){UI.msg="We couldn’t reach our login service. Check your connection (or turn off any ad blocker) and try again.";render();return}
@@ -3961,18 +3961,20 @@ function vAbout(){return `<div class="aboutpg"><div class="ab-glow" aria-hidden=
         <div class="hs-tabs" style="grid-template-columns:1fr 1fr"><span class="on">Dashboard</span><span>Profile</span><i class="pf-home"></i></div>
       </div></div></div></div>
   </main></div>`}
-function vJoin(){if(AUTH.user)return go("me"),"";const up=UI.mode==="signup";
+/* Results need an account, so every student's results are saved and show up for their coach (admin Students page). */
+function needAcct(r){return !!sb&&!AUTH.user&&!DEV_PREVIEW&&(S.results.arch||S.results.career)&&(["me","why","steps","next","breakdown","r-arch","r-career"].includes(r)||r.startsWith("area-"))}
+function vJoin(gate){if(AUTH.user)return go("me"),"";const up=UI.mode==="signup";
   return shell(`<main class="screen center anim-in">
     <div class="orb sm" aria-hidden="true"></div>
-    <h1 class="t1">${up?"Don’t lose this.":"Welcome back."}</h1>
-    <p class="t2">${up?"Save your score and your next steps so you can come back and tick them off.":"Log in to see your dashboard."}</p>
+    <h1 class="t1">${gate?(up?"Your results are ready.":"Log in to see your results."):up?"Don’t lose this.":"Welcome back."}</h1>
+    <p class="t2">${gate?(up?"Create a free account to see them. Your score and next steps stay saved, so you can come back anytime.":"Use the email and password you signed up with."):up?"Save your score and your next steps so you can come back and tick them off.":"Log in to see your dashboard."}</p>
     <form class="stack" data-auth>
       <input class="in" id="au-email" type="email" autocomplete="email" required placeholder="Email" aria-label="Email" value="${esc((S.profile||{}).email||"")}">
       <input class="in" id="au-pw" type="password" autocomplete="${up?"new-password":"current-password"}" minlength="6" required placeholder="${up?"Password (6+ characters)":"Password"}" aria-label="Password">
       ${UI.msg?`<p class="msg${/check your email/i.test(UI.msg)?"":" err"}" role="status">${esc(UI.msg)}</p>`:""}
-      <button class="btn" type="submit" ${UI.busy?"disabled":""}>${UI.busy?"One sec…":up?"Save my results":"Log in"}</button>
+      <button class="btn" type="submit" ${UI.busy?"disabled":""}>${UI.busy?"One sec…":up?(gate?"See my results":"Save my results"):"Log in"}</button>
       <button class="txt" type="button" data-act="authmode">${up?"Have an account? Log in":"New here? Sign up"}</button>
-      <a class="txt" href="#me">Not now</a>
+      ${gate?"":`<a class="txt" href="#me">Not now</a>`}
     </form></main>`)}
 
 function resumeBlock(p){const an=analyzeResume(p);if(!an)return"";
@@ -4855,6 +4857,7 @@ function render0(){const r=route();let html;
   else if(r==="q-arch"||r==="q-career")html=vQuiz(r.slice(2));
   else if(r==="invite")html=vInvite();
   else if(jNext()&&["me","why","steps","next","breakdown","r-arch","r-career"].includes(r))html=vJResume();
+  else if(needAcct(r))html=AUTH.checked?vJoin(true):shell(`<main class="screen center"><div class="orb busy"></div></main>`,{bare:true});
   else if(r==="careers")html=vCareers();else if(r.startsWith("careers-"))html=vCareers(r.slice(8));
   else if(r==="dev-careers")html=vDevCareers();else if(r==="dev-students")html=vDevStudents();else if(r==="credits")html=vCredits();else if(r==="spec")html=vSpec();else if(r==="spec-r")html=vSpecR();else if(r.startsWith("spec-r-"))html=vSpecR(r.slice(7));else if(r.startsWith("spec-"))html=vSpec(r.slice(5));else if(r.startsWith("sp-"))html=vSpecP(r.slice(3));else if(r==="r-arch")html=vResArch();else if(r==="r-career")html=vCareerHub();else if(r==="r-career2")html=vResCareer2();else if(r==="r-career3")html=vResCareer3();
   else if(r==="next")html=vNext();else if(r==="paths")html=vPaths();else if(r==="compare")html=vCompare();else if(r.startsWith("path-"))html=vPath(r.slice(5));else if(r==="me")html=vMe();else if(r==="why")html=vWhy();else if(r==="steps")html=vSteps();else if(r==="about")html=vAbout();else if(r==="breakdown")html=vBreak();else if(r.startsWith("area-"))html=vArea(r.slice(5));else if(r==="start")html=vStart();else html=vHome();
