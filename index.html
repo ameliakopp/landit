@@ -2782,6 +2782,16 @@ main.sc3{flex:1 0 auto;padding-bottom:calc(20px + env(safe-area-inset-bottom))!i
 .hbk-xp ol{margin:0;padding-left:20px;display:grid;gap:6px;font-size:15px;line-height:1.4}
 .hbk-fx .hbk-xh:empty{display:none}
 @media (min-width:800px){.hbk-g{grid-template-columns:1fr 1fr;align-items:start}}
+
+/* score page spacing v2: no top line, "hirable" under the number, more air between ring, boxes and button */
+.sr-only{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main.sc3{padding-top:clamp(32px,7vh,72px)!important}
+.sc3-ring{grid-template-rows:auto auto;align-content:center;margin-bottom:clamp(40px,8vh,72px)!important}
+.sc3-lbl{margin:2px 0 0;font-size:18px;color:var(--mute);letter-spacing:.01em}
+.sc3 .sc3-cmp{margin-bottom:clamp(32px,6vh,56px)!important}
+@media (max-height:700px){main.sc3{padding-top:20px!important}.sc3-ring{margin-bottom:28px!important}.sc3 .sc3-cmp{margin-bottom:24px!important}}
+/* home: career match link sits well below Start */
+.h2-b .h2-cm{margin-top:clamp(56px,12vh,150px)!important}
 </style>
 </head>
 <body>
@@ -4672,9 +4682,9 @@ function vResArch(){const R=archR0();if(!R)return go("home"),"";const a=S.answer
   tg=T.role||T.field?` for <b>${esc(T.role||T.field)}</b>`:"";
   const an=!UI.sc3Done;UI.sc3Done=1;
   return shell(`<main class="screen center sc3${an?" anim-in sc3-an":""}">
-    <h1 class="sc3-k">Your hirable score${tg}</h1>
+    <h1 class="sr-only">Your hirable score${tg}</h1>
     <div class="sc3-ring" role="img" aria-label="${R.score}% hirable"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="tr" cx="60" cy="60" r="54"/><circle class="pr" cx="60" cy="60" r="54" pathLength="100" style="stroke-dashoffset:${100-R.score}"/></svg>
-      <div class="sc3-n" aria-hidden="true"><span${an?` data-count="${R.score}"`:""}>${an?0:R.score}</span><small>%</small></div></div>
+      <div class="sc3-n" aria-hidden="true"><span${an?` data-count="${R.score}"`:""}>${an?0:R.score}</span><small>%</small></div><p class="sc3-lbl" aria-hidden="true">hirable</p></div>
     ${self!=null?`<div class="sc3-cmp"><div><span>You thought</span><b>${self}%</b></div><div class="on"><span>Reality</span><b>${R.score}%</b></div></div>`:""}
     <a class="btn t2btn sc3-go" href="#why">See why <i aria-hidden="true">→</i></a>
     <p class="rd-note sc3-note">${READY_NOTE}</p>
