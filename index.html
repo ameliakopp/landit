@@ -381,6 +381,10 @@ body{line-height:1.55}
 .orb.hero{width:min(42vw,170px);margin-bottom:30px}
 .hook{font-size:clamp(36px,9.4vw,52px);margin-bottom:12px}
 .hook2{font-size:18px;margin-bottom:28px;color:var(--mute)}
+.home2{min-height:calc(100dvh - 140px);gap:36px;text-align:center}
+.h2-hook{font-size:clamp(44px,12vw,88px);font-weight:800;letter-spacing:-.045em;line-height:.98;margin:0}
+.btn.h2-go{width:auto!important;min-width:180px;padding:16px 40px!important;font-size:18px;text-decoration:none}
+.h2-alt{font-size:15px;color:var(--mute);text-decoration:underline;text-underline-offset:3px;margin-top:-18px}
 .doors{display:flex;flex-direction:column;gap:12px;width:100%;max-width:400px}
 .door{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border-radius:24px;padding:20px 20px;border:1px solid var(--edge);background:var(--glass);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);color:var(--ink);transition:transform .25s var(--ease),background .3s}
 .door:hover{background:var(--glass2)}.door:active{transform:scale(.985)}
@@ -2527,6 +2531,28 @@ main.trx .trx-next{display:grid;grid-template-columns:1fr;gap:14px}main.trx .trx
 .pair .tile,.part .pair .tile{border-radius:18px;min-height:76px;padding:18px 16px;font-size:clamp(17px,1.9vw,19px);font-weight:600;justify-content:center;align-items:center;text-align:center}
 .pair>span{font-size:15px;color:var(--mute);font-weight:500}
 .tiles.mini .tile{font-size:clamp(16px,1.4vw,17.5px);padding:13px 18px}
+
+/* quiz: plain rows like a coach's worksheet; back and close live at the bottom */
+.qfoot .qnav{display:flex;gap:8px;margin-right:auto}
+.qfoot .qnav .circ{width:48px;height:48px;border-radius:50%;border:1.5px solid #E3E4E9;background:#fff;font-size:20px;display:grid;place-items:center;cursor:pointer;color:var(--ink)}
+.cp-foot .in{flex-wrap:nowrap}.cp-foot .cp-no{white-space:nowrap}
+.qz-body .qz-pick{display:block!important;color:#6B7080!important;font-size:15px!important;font-weight:600!important;letter-spacing:0!important;font-weight:600;font-size:15px;margin:0 0 12px}
+.qz-body .plabel{color:#6B7080!important;font-weight:600!important;font-size:15px!important}
+.qz-body .tiles{display:flex!important;flex-direction:column!important;gap:12px!important}
+.qz-body .tiles.many8{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important}
+.qz-body .tiles .tile{width:100%!important;max-width:none!important;justify-content:flex-start!important;text-align:left!important;padding:18px 20px!important;border:2px solid #ECEDF1!important;border-radius:14px!important;background:#fff!important;color:var(--ink)!important;font-size:17px!important;font-weight:400!important;box-shadow:none!important;min-height:0!important;transform:none!important}
+.qz-body .tiles .tile span{text-align:left!important}
+.qz-body .tiles .tile[aria-pressed=true]{border-color:var(--blue)!important;background:#EEF1FE!important}
+.qz-body .tiles .tile .k{display:none!important}
+.stq-rows{display:flex!important;flex-direction:column!important;gap:12px!important;max-width:560px}
+.stq-rows .stq-c{display:flex!important;flex-direction:column!important;align-items:flex-start!important;text-align:left!important;padding:18px 20px!important;border:2px solid #ECEDF1!important;border-radius:14px!important;background:#fff!important;box-shadow:none!important;min-height:0!important;height:auto!important;aspect-ratio:auto!important}
+.stq-rows .stq-c b{font-size:17px!important;font-weight:600!important;color:var(--ink)!important}
+.stq-rows .stq-c small{font-size:14px!important;color:#6B7080!important;margin-top:4px}
+.stq-pick{display:block!important;color:#6B7080!important;font-size:15px!important;font-weight:600!important;margin:8px 0 12px!important}
+.qz-body .qq,.stq .stq-h{font-weight:400!important;letter-spacing:-.01em!important;font-size:28px!important;line-height:1.28!important;color:#2A2D3A!important}
+@media(min-width:900px){.qz-body .qq,.stq .stq-h{font-size:34px!important}}
+.qz-body .tiles .tile span,.qz-body .plabel{font-weight:400!important}
+.cp-n{font-size:14px;color:#6B7080;margin:0 0 10px;text-align:center}
 </style>
 </head>
 <body>
@@ -3461,76 +3487,76 @@ function vResTrack(a){const T=TRACKS[a.c_track],s=trackSub(a),sl=subShort(a),k=T
 const STAGES=[["early","First or second year"],["junior","Third year"],["senior","Final year"],["grad","Graduated recently"]];
 const QUIZ={
   arch:{n:"01",title:"Where do you actually stand?",short:"Readiness",qs:[
-    {id:"q_up",sec:"Start here",kind:"combo",when:a=>!a._from,q:"First, your resume and LinkedIn.",sub:"We read them so you skip questions they already answer.",parts:[{id:"c_resfile",kind:"file",doc:"resume",l:"Your resume (PDF)",none:"I don’t have one yet"},{id:"c_lishot",kind:"file",doc:"li",l:"A screenshot of your LinkedIn profile",none:"I don’t have a LinkedIn"}]},
+    {id:"q_up",sec:"Start here",kind:"combo",when:a=>!a._from,q:"Add your resume.",sub:"We’ll skip anything it already answers.",parts:[{id:"c_resfile",kind:"file",doc:"resume",l:"Resume (PDF)",none:"I don’t have one yet"},{id:"c_lishot",kind:"file",doc:"li",l:"LinkedIn screenshot",none:"I don’t have a LinkedIn"}]},
     {id:"q_track",sec:"What you want",kind:"combo",when:a=>!a._from,q:"What are you going for?",parts:trackParts(false)},
-    {id:"q_self",sec:"Gut check",kind:"combo",q:a=>isTrack(a)?`How ready are you to apply for ${lcw(subShort(a))||TRACKS[a.c_track].t}?`:"How ready are you to land an internship right now?",parts:[{id:"c_self",kind:"slider"}],
+    {id:"q_self",sec:"Gut check",kind:"combo",q:a=>isTrack(a)?`How ready are you to apply for ${lcw(subShort(a))||TRACKS[a.c_track].t}?`:"How ready are you to land an internship?",parts:[{id:"c_self",kind:"slider"}],
       react:a=>+a.c_self>=60?"Noted. Let’s see if the answers agree.":"Noted. Let’s see where you really are."},
-    {id:"q_target",sec:"What you want",kind:"combo",q:a=>a._from?(jRoleId()?`Your role: ${jRoleName(a)}.`:`Your field: ${jRoleName(a)}.`):"How specific is your goal?",sub:a=>{if(a._from)return "Two quick ones about it.";const x=((S.profile||{}).experience||[])[0];return x&&x.title?`Your resume says ${x.title}${x.company?" at "+x.company:""}.`:""},parts:[
-      {id:"c_mode",kind:"one",cols:1,when:a=>!a._from,l:"Pick one",opts:[{v:"spec",l:"One exact job I’m applying to",d:"e.g. Marketing Intern, Summer 2027, at Spotify"},{v:"type",l:"A kind of role, any company",d:"e.g. marketing internships"}]},
+    {id:"q_target",sec:"What you want",kind:"combo",q:a=>a._from?(jRoleId()?`Your role: ${jRoleName(a)}.`:`Your field: ${jRoleName(a)}.`):"What are you aiming for?",sub:a=>{if(a._from)return "Two quick ones about it.";const x=((S.profile||{}).experience||[])[0];return x&&x.title?`Your resume says ${x.title}${x.company?" at "+x.company:""}.`:""},parts:[
+      {id:"c_mode",kind:"one",cols:1,when:a=>!a._from,l:"",opts:[{v:"spec",l:"One specific job",d:"e.g. Marketing Intern at Spotify"},{v:"type",l:"A type of role",d:"e.g. marketing internships"}]},
       {id:"c_jobread",kind:"job",when:a=>a.c_mode==="spec",l:"Paste the job description"},
       {id:"c_jobtype",kind:"one",cols:1,desc:true,when:a=>!!jobOf(a)&&!UI.jdPaste,l:a=>{const t=jobType(a);return t&&a.c_jobtype!=="other"?`From the responsibilities, this reads as ${t.name.toLowerCase()} work. Is that right?`:"What kind of role is this?"},
         opts:a=>{const C=((jobOf(a)||{}).cls||{}).cands||[];return [...C.slice(0,3).map(c=>({v:candKey(c),l:c.name})),{v:"other",l:"Something else"}]}},
       {id:"c_co",kind:"text",short:true,when:a=>!!jobOf(a)&&!jobOf(a).company,l:"We couldn’t find the company name in it. Which company?",ph:"e.g. Spotify"},
       {id:"c_role",kind:"text",short:true,when:a=>!!jobOf(a)&&!jobOf(a).title,l:"And what’s the role called?",ph:"e.g. Product Marketing Intern"},
-      {id:"c_line",kind:"text",when:a=>a.c_mode==="type"&&!a._from,l:"What kind of role? One line, and why.",ph:"e.g. Brand marketing at a beauty company, because I love figuring out why people buy things"},
+      {id:"c_line",kind:"text",when:a=>a.c_mode==="type"&&!a._from,l:"What kind of role, and why?",ph:"e.g. Brand marketing at a beauty company, because I love figuring out why people buy things"},
       {id:"c_sure",kind:"one",when:a=>a.c_mode==="type",l:"How sure are you?",opts:o(["guess","Just a guess"],["lean","Leaning"],["pretty","Pretty sure"],["locked","Locked in"])},
-      {id:"c_recent",kind:"one",when:a=>a.c_mode==="type",l:"Have you applied to this role in the past month?",opts:o(["0","No applications"],["1","1–3"],["4","4–20"],["20","20+"])},
+      {id:"c_recent",kind:"one",when:a=>a.c_mode==="type",l:"Applied to any in the last month?",opts:o(["0","No applications"],["1","1–3"],["4","4–20"],["20","20+"])},
       {id:"c_line2",kind:"text",short:true,optional:true,when:()=>false,l:"Your 2nd kind of role, and why (optional)",ph:"e.g. Social media at a startup, because I already run our club’s TikTok"},
       {id:"c_line3",kind:"text",short:true,optional:true,when:()=>false,l:"A 3rd one? (optional)",ph:"e.g. Partnerships at a music label, because I love connecting people"}]},
     {id:"q_docs",sec:"What you want",kind:"combo",when:a=>a.c_mode==="spec"||(a.c_resfile!=null&&!(S.profile&&S.profile.resumeStats)),q:a=>a.c_mode==="spec"?`Your cover letter for ${coName(a)}.`:"Your experience.",sub:a=>a.c_mode==="spec"?"Upload what you’d actually send. We’ll check it against this job.":"",parts:[
       {id:"c_covfile",kind:"file",doc:"cover",when:a=>a.c_mode==="spec",l:a=>`Your cover letter for ${coName(a)}`,none:"No cover letter for this one"},
-      {id:"c_exp",kind:"one",l:"Have you done anything related to the role you want?",when:a=>a.c_resfile!=null&&!(S.profile&&S.profile.resumeStats),opts:o(["none","Nothing yet"],["class","Class projects"],["club","Club or part-time job"],["real","Internship in it"])}]},
+      {id:"c_exp",kind:"one",l:"Done anything related to it?",when:a=>a.c_resfile!=null&&!(S.profile&&S.profile.resumeStats),opts:o(["none","Nothing yet"],["class","Class projects"],["club","Club or part-time job"],["real","Internship in it"])}]},
     {id:"q_why",sec:"How you apply",kind:"combo",q:a=>isTrack(a)?`Quick test. Why ${lcw(subShort(a))||TRACKS[a.c_track].t}?`:jobOf(a)?`Why are you a strong fit for ${jobRole(a)} at ${coName(a)}?`:a._from?`Quick test. Why ${lcw(jRoleName(a))}?`:"Quick test. Why this role?",
-      sub:a=>{const J=jobOf(a);if(!J)return "Answer like it’s a real interview. Two sentences.";const t=fitReqs(a).slice(0,3).map(r=>r.label.toLowerCase());return `${coName(a)} is looking for ${listJoin(t)}. Answer like it’s the interview: 2–3 sentences, with one thing you actually did.`},parts:[
+      sub:a=>{const J=jobOf(a);if(!J)return "Answer like it’s an interview. Two sentences.";const t=fitReqs(a).slice(0,3).map(r=>r.label.toLowerCase());return `${coName(a)} is looking for ${listJoin(t)}. Answer like it’s the interview: 2–3 sentences, with one thing you actually did.`},parts:[
       {id:"c_why",kind:"text",ph:"e.g. I ran our club’s Instagram and grew it 3x, and I loved testing what made people stop scrolling. That’s brand work."}],
       react:a=>{const n=whyScore(a.c_why),base=n>=2.5?"Strong answer. Specific and real.":n>=1.5?"Decent. Add one thing you actually did.":"Interviewers hear this a lot. We’ll fix it.";if(!jobOf(a))return base;
         const R=fitReqs(a),hit=R.filter(r=>r.answer).map(r=>r.label.toLowerCase()),miss=R.filter(r=>r.must&&!r.shown).slice(0,2).map(r=>r.label.toLowerCase());
         return base+(hit.length?` You showed ${listJoin(hit.slice(0,2))}.`:"")+(miss.length?` Next we’ll check ${listJoin(miss)}.`:"")}},
-    {id:"q_fit",sec:"Your fit",kind:"combo",when:a=>!!jobOf(a),q:a=>`Your fit for ${jobRole(a)}.`,sub:a=>`Straight from the ${coName(a)} posting. An interviewer will ask about these, so be honest.`,parts:[
-      {id:"c_have",kind:"many",desc:true,l:"Which of these can you back up with something you’ve actually done?",opts:a=>[...fitReqs(a).map(r=>({v:r.id,l:r.label,d:r.resume?"We saw this on your resume":r.answer?"You mentioned this in your answer":""})),{v:"none",l:"None of these yet"}]},
+    {id:"q_fit",sec:"Your fit",kind:"combo",when:a=>!!jobOf(a),q:a=>`Your fit for ${jobRole(a)}.`,sub:a=>`From the ${coName(a)} posting. Be honest.`,parts:[
+      {id:"c_have",kind:"many",desc:true,l:"Which have you actually done?",opts:a=>[...fitReqs(a).map(r=>({v:r.id,l:r.label,d:r.resume?"We saw this on your resume":r.answer?"You mentioned this in your answer":""})),{v:"none",l:"None of these yet"}]},
       {id:"c_gap1",kind:"one",when:a=>(a.c_have||[]).length>0&&!!fitGap(a),l:a=>`They list ${fitGap(a).label.toLowerCase()}. What’s the closest you’ve done?`,opts:o(["work","At a job or internship"],["school","In a class, club or side project"],["none","Nothing yet"])},
       {id:"c_lvl",kind:"one",when:a=>(a.c_have||[]).length>0&&!!jobOf(a)&&(jobOf(a).years>=1||!!jobOf(a).degree),l:a=>{const J=jobOf(a);return J.years>=1?`They ask for ${J.years}+ years of experience. Do you have that?`:`They ask for: “${J.degree.replace(/[,;.]?\s*$/,"")}”. Does that describe you?`},opts:o(["yes","Yes"],["close","Close"],["no","No"])}],
       react:a=>{const F=fitCount(a);return F.n?`You can show ${F.ok.length} of the ${F.n} things they ask for most.`+(F.ok.length<F.n?" We’ll turn the rest into steps.":""):null}},
     {id:"q_real",sec:"What you want",kind:"combo",when:a=>!jobOf(a),intro:a=>{if(a._from==="career")return null;const F=lineFam(a);if(F)return {h:`Got it: <b>${esc(F.name.toLowerCase())}</b>.`,img:fimg(F.img)};const d=targetDir(a);return d?{h:`Got it: <b>${esc(lcw(d.t))}</b>.`,img:fimg(d.id)}:null},q:a=>`How well do you know ${tLabel(a)||"this job"}?`,parts:[
-      {id:"c_src",kind:"one",when:a=>a._srcKnown==null&&!didIt(a),l:"Where does your picture of this job come from?",opts:o(["guess","Honestly a guess"],["media","TV or social media"],["read","I’ve read about it"],["talked","Someone who does it told me"],["done","I’ve done some of it"])},
-      {id:"c_skills",kind:"many",when:a=>!!targetDir(a),l:a=>`Which skills do ${tLabel(a)} postings usually ask for? Pick all that apply.`,opts:skillOpts}]},
+      {id:"c_src",kind:"one",when:a=>a._srcKnown==null&&!didIt(a),l:"Where does your picture of it come from?",opts:o(["guess","Honestly a guess"],["media","TV or social media"],["read","I’ve read about it"],["talked","Someone who does it told me"],["done","I’ve done some of it"])},
+      {id:"c_skills",kind:"many",when:a=>!!targetDir(a),l:a=>`Which skills do ${tLabel(a)} jobs ask for?`,opts:skillOpts}]},
     {id:"q_co",sec:"What you want",kind:"combo",q:a=>a.c_mode==="spec"?`Why ${coName(a)}?`:"Which companies?",parts:[
-      {id:"c_whyco",kind:"text",when:a=>a.c_mode==="spec",l:a=>`Why ${coName(a)} and not a competitor? One or two lines.`,ph:"e.g. Their Wrapped campaign is the reason I got into marketing, and I want to work on data-driven brand stories"},
-      {id:"c_team",kind:"one",when:a=>a.c_mode==="spec",l:"Do you know what the team you’d join actually works on?",opts:o(["yes","Yes"],["rough","Roughly"],["no","No"])},
-      {id:"c_news",kind:"one",when:a=>a.c_mode==="spec",l:a=>`Have you read anything ${coName(a)} put out in the last month?`,opts:o(["yes","Yes, and I have a take"],["skim","I skimmed their site"],["no","No"])},
+      {id:"c_whyco",kind:"text",when:a=>a.c_mode==="spec",l:a=>`Why ${coName(a)} and not a competitor?`,ph:"e.g. Their Wrapped campaign is the reason I got into marketing, and I want to work on data-driven brand stories"},
+      {id:"c_team",kind:"one",when:a=>a.c_mode==="spec",l:"Do you know what the team works on?",opts:o(["yes","Yes"],["rough","Roughly"],["no","No"])},
+      {id:"c_news",kind:"one",when:a=>a.c_mode==="spec",l:a=>`Read anything from ${coName(a)} this month?`,opts:o(["yes","Yes, and I have a take"],["skim","I skimmed their site"],["no","No"])},
       {id:"c_insider",kind:"one",when:a=>a.c_mode==="spec"&&!jobOf(a),l:a=>`Do you know anyone at ${coName(a)}?`,opts:o(["talked","Yes, I’ve talked to them"],["find","I could find someone"],["no","No one"])},
-      {id:"c_cos3",kind:"text",short:true,when:a=>a.c_mode==="type",l:"Which specific companies are you interested in?",ph:"e.g. Glossier, Spotify, Nike"},
-      {id:"c_open",kind:"one",when:a=>!jobOf(a),l:"When do applications usually open for this?",opts:o(["early","July–October"],["mid","August–December"],["late","November–March"],["idk","No idea"])}]},
-    {id:"q_where",sec:"Your fit",kind:"combo",q:a=>jobOf(a)?"Location and work authorization.":"Where, when and pay.",parts:[
-      {id:"c_visa",kind:"one",when:a=>!(a._pf&&a._pf.c_visa===2),l:"Will you need a visa to work in the US?",opts:o(["no","No, I’m a US citizen or resident"],["f1","Yes, I’m on an F-1"],["j1","Yes, I’m on a J-1"],["other","Yes, another visa"])},
+      {id:"c_cos3",kind:"text",short:true,when:a=>a.c_mode==="type",l:"Name a few.",ph:"e.g. Glossier, Spotify, Nike"},
+      {id:"c_open",kind:"one",when:a=>!jobOf(a),l:"When do applications open?",opts:o(["early","July–October"],["mid","August–December"],["late","November–March"],["idk","No idea"])}]},
+    {id:"q_where",sec:"Your fit",kind:"combo",q:a=>jobOf(a)?"Where and when?":"Where, when and pay?",parts:[
+      {id:"c_visa",kind:"one",when:a=>!(a._pf&&a._pf.c_visa===2),l:"Do you need a visa to work in the US?",opts:o(["no","No, I’m a US citizen or resident"],["f1","Yes, I’m on an F-1"],["j1","Yes, I’m on a J-1"],["other","Yes, another visa"])},
       {id:"c_locok",kind:"one",when:a=>!!jobOf(a)&&!!jobOf(a).location,l:a=>`This role is based in ${jobOf(a).location}. Does that work for you?`,opts:o(["yes","Yes"],["remote","Only if I could work remotely"],["no","No"])},
-      {id:"c_city",kind:"many",when:a=>!jobOf(a),l:"Where do you want to work? Pick all that apply.",opts:CITIES.map(([v,l])=>({v,l}))},
+      {id:"c_city",kind:"many",when:a=>!jobOf(a),l:"Where do you want to work?",opts:CITIES.map(([v,l])=>({v,l}))},
       {id:"c_when",kind:"one",when:a=>!jobOf(a),l:"When do you want to start?",opts:()=>[...TARGETS().map(t=>({v:t.v,l:t.l})),{v:"unsure",l:"Not sure"}]},
-      {id:"c_pay",kind:"one",when:a=>!jobOf(a),l:a=>{const d=targetDir(a);return `What do ${d?d.t.toLowerCase():"interns in your target role"} interns usually make?`},opts:o(["0","Under $20/hr"],["1","$20–30/hr"],["2","$30–45/hr"],["3","$45+/hr"],["idk","No idea"])}],
+      {id:"c_pay",kind:"one",when:a=>!jobOf(a),l:a=>{const d=targetDir(a);return `What do ${d?d.t.toLowerCase()+" interns":"interns in your role"} usually make?`},opts:o(["0","Under $20/hr"],["1","$20–30/hr"],["2","$30–45/hr"],["3","$45+/hr"],["idk","No idea"])}],
       react:a=>{if(jobOf(a))return jobOf(a).pay?`This one pays ${jobPay(jobOf(a))}.`:null;const d=targetDir(a);if(a.c_pay==="idk")return d?`Rough guide: ${d.t.toLowerCase()} interns make about ${PAY_L[PAY_BAND[d.id]]}. Knowing this helps you negotiate.`:"Knowing this helps you aim and negotiate. We’ll add it to your steps.";if(d&&+a.c_pay!==PAY_BAND[d.id])return `Rough guide: ${d.t.toLowerCase()} interns usually make ${PAY_L[PAY_BAND[d.id]]}.`;return d?"Spot on.":null}},
-    {id:"q_visa",sec:"How you apply",kind:"combo",when:a=>isIntl(a),q:"Working in the US.",sub:"International students search differently. 3 quick ones.",parts:[
+    {id:"q_visa",sec:"How you apply",kind:"combo",when:a=>isIntl(a),q:"Working in the US.",parts:[
       {id:"c_auth",kind:"one",l:a=>a.c_visa==="j1"?"Do you know how Academic Training works for your internship?":"Do you know whether you’ll use CPT or OPT for your internship?",opts:o(["yes","Yes, I know my plan"],["some","Sort of"],["no","Not really"])},
       {id:"c_sponsorq",kind:"one",l:"An application asks: “Will you now or in the future require sponsorship?” You answer…",opts:o(["yes","Yes"],["no","No, I don’t need it for an internship"],["unsure","I’m not sure"])},
-      {id:"c_sponsor",kind:"one",l:"Have you checked which of your target companies hire international students?",opts:o(["yes","Yes, I checked"],["some","A few of them"],["no","Not yet"])}],
+      {id:"c_sponsor",kind:"one",l:"Checked which companies hire international students?",opts:o(["yes","Yes, I checked"],["some","A few of them"],["no","Not yet"])}],
       react:a=>a.c_sponsorq==="yes"?"Right answer. Most employers mean long-term.":"Heads up: the right answer is almost always “Yes.” We’ll show you why."},
-    {id:"q_apps",sec:"How you apply",kind:"combo",when:a=>!jobOf(a),q:"Your track record so far.",parts:[
-      {id:"c_apps",kind:"one",l:"Applications sent",opts:o(["0","None"],["1","1–10"],["11","11–50"],["51","51–100"],["101","101–200"],["200","200+"])},
-      {id:"c_reply",kind:"one",l:"Interviews you got",when:a=>a.c_apps&&a.c_apps!=="0",opts:o(["0","None"],["1","1–2"],["3","3+"],["wait","Waiting"])},
+    {id:"q_apps",sec:"How you apply",kind:"combo",when:a=>!jobOf(a),q:"Your applications so far.",parts:[
+      {id:"c_apps",kind:"one",l:"How many have you sent?",opts:o(["0","None"],["1","1–10"],["11","11–50"],["51","51–100"],["101","101–200"],["200","200+"])},
+      {id:"c_reply",kind:"one",l:"How many interviews?",when:a=>a.c_apps&&a.c_apps!=="0",opts:o(["0","None"],["1","1–2"],["3","3+"],["wait","Waiting"])},
       {id:"c_how",kind:"one",l:"How did most of them go out?",when:()=>false,opts:o(["cold","Online, no contact"],["ref","Through a referral"],["fair","Career fair or event"])},
-      {id:"c_month",kind:"one",l:"Be honest. Next month you’ll…",opts:o(["all","Keep applying to everything"],["tweak","Apply a lot, better resume"],["narrow","Narrow down, apply less"],["people","Talk to people, then apply"])}],
+      {id:"c_month",kind:"one",l:"Next month, you’ll…",opts:o(["all","Keep applying to everything"],["tweak","Apply a lot, better resume"],["narrow","Narrow down, apply less"],["people","Talk to people, then apply"])}],
       react:a=>manyApps(a)&&a.c_reply==="0"?"That’s a lot of silence. It’s the method, not you.":null},
-    {id:"q_appspec",sec:"How you apply",kind:"combo",when:a=>!!jobOf(a),q:a=>`Your application to ${coName(a)}.`,sub:a=>`Just this one: ${jobRole(a)}.`,parts:[
+    {id:"q_appspec",sec:"How you apply",kind:"combo",when:a=>!!jobOf(a),q:a=>`Your application to ${coName(a)}.`,parts:[
       {id:"c_status",kind:"one",l:"Where are you with it?",opts:o(["not","Haven’t applied yet"],["applied","Applied, waiting to hear"],["interview","Interviewing"])},
       {id:"c_route",kind:"one",l:a=>a.c_status==="not"?`How will your application reach ${coName(a)}?`:`How did your application reach ${coName(a)}?`,opts:o(["cold","Online, no contact"],["ref","Through a referral"],["recruiter","A recruiter or someone on the team"],["fair","Career fair or event"])},
-      {id:"c_more",kind:"one",l:"Besides this one, what else are you applying to?",opts:o(["none","Just this role"],["similar","A few similar roles"],["lots","Lots of different roles"])}]},
-    {id:"q_netspec",sec:"Your people",kind:"combo",when:a=>!!jobOf(a),q:a=>`Your people at ${coName(a)}.`,sub:a=>`For the ${jobRole(a)} application.`,parts:[
+      {id:"c_more",kind:"one",l:"What else are you applying to?",opts:o(["none","Just this role"],["similar","A few similar roles"],["lots","Lots of different roles"])}]},
+    {id:"q_netspec",sec:"Your people",kind:"combo",when:a=>!!jobOf(a),q:a=>`Your people at ${coName(a)}.`,parts:[
       {id:"c_insider",kind:"one",l:a=>`Do you know anyone at ${coName(a)}?`,opts:o(["talked","Yes, I’ve talked to them"],["find","I could find someone"],["no","No one"])},
-      {id:"c_rolechat",kind:"one",l:a=>`Have you talked to anyone who does ${(jobType(a)||{name:"this kind of"}).name.toLowerCase()} work, at any company?`,opts:o(["yes","Yes"],["no","Not yet"])},
-      {id:"c_ref2",kind:"one",l:a=>`Could anyone refer you for this role at ${coName(a)}?`,opts:o(["yes","Yes, they’ve offered"],["maybe","Maybe, I’d have to ask"],["none","No one yet"])}]},
-    {id:"q_net",sec:"Your people",kind:"combo",when:a=>!jobOf(a),q:"Who’s in your corner?",parts:[
-      {id:"c_people",kind:"one",l:"People in your target field you’ve talked to in 3 months",opts:o(["0","Zero"],["1","1–2"],["3","3–5"],["6","6+"])},
-      {id:"c_chat",kind:"one",l:"Coffee chats you’ve ever had",opts:o(["never","Never"],["once","One"],["few","A few"],["lots","Lots"])},
-      {id:"c_ref",kind:"one",when:a=>!isTrack(a),l:"Anyone who’d refer you at a company you want?",opts:o(["none","No one"],["maybe","Maybe"],["yes","Yes"])}]},
+      {id:"c_rolechat",kind:"one",l:a=>`Talked to anyone who does ${(jobType(a)||{name:"this kind of"}).name.toLowerCase()} work?`,opts:o(["yes","Yes"],["no","Not yet"])},
+      {id:"c_ref2",kind:"one",l:a=>`Could anyone refer you at ${coName(a)}?`,opts:o(["yes","Yes, they’ve offered"],["maybe","Maybe, I’d have to ask"],["none","No one yet"])}]},
+    {id:"q_net",sec:"Your people",kind:"combo",when:a=>!jobOf(a),q:"Who do you know?",parts:[
+      {id:"c_people",kind:"one",l:"People in your field you’ve talked to lately",opts:o(["0","Zero"],["1","1–2"],["3","3–5"],["6","6+"])},
+      {id:"c_chat",kind:"one",l:"Coffee chats, ever",opts:o(["never","Never"],["once","One"],["few","A few"],["lots","Lots"])},
+      {id:"c_ref",kind:"one",when:a=>!isTrack(a),l:"Anyone who’d refer you?",opts:o(["none","No one"],["maybe","Maybe"],["yes","Yes"])}]},
     {id:"q_s1",sec:"Your fit",kind:"combo",q:"Where do you want to work?",sub:a=>{const t=jCoType(a);return t?`You said ${t}. Now pick a place.`:""},parts:[
       {id:"c_city",kind:"many",l:"Pick all that apply.",opts:CITIES.map(([v,l])=>({v,l}))},
       {id:"c_cotype",kind:"one",when:a=>!jCoType(a),l:"What kind of company?",opts:o(["corp","Big company"],["startup","Small startup"],["any","Either"])}]},
@@ -3542,35 +3568,35 @@ const QUIZ={
       {id:"c_liup",kind:"one",opts:o(["yes","Yes"],["mostly","Mostly"],["no","Not really"],["none","I don’t have one"])}]},
   ]},
   career:{n:"02",title:"What should you go for?",short:"Career",qs:[
-    {id:"k_up",kind:"combo",when:a=>!(a.c_resfile!=null&&a.c_lishot!=null),q:"First, your resume and LinkedIn.",sub:"We read them so your matches fit what you’ve actually done.",parts:[{id:"c_resfile",kind:"file",doc:"resume",l:"Your resume (PDF)",none:"I don’t have one yet"},{id:"c_lishot",kind:"file",doc:"li",l:"A screenshot of your LinkedIn profile",none:"I don’t have a LinkedIn"}]},
-    {id:"k_track",kind:"combo",when:a=>!a._j||a._j==="C",q:"What are you considering?",sub:"We’ll tailor everything to your path.",parts:trackParts(true)},
-    {id:"k_self",kind:"combo",q:"What would your friends and coworkers say your #1 skill is?",parts:[
+    {id:"k_up",kind:"combo",when:a=>!(a.c_resfile!=null&&a.c_lishot!=null),q:"Add your resume.",sub:"We’ll skip anything it already answers.",parts:[{id:"c_resfile",kind:"file",doc:"resume",l:"Resume (PDF)",none:"I don’t have one yet"},{id:"c_lishot",kind:"file",doc:"li",l:"LinkedIn screenshot",none:"I don’t have a LinkedIn"}]},
+    {id:"k_track",kind:"combo",when:a=>!a._j||a._j==="C",q:"What are you considering?",parts:trackParts(true)},
+    {id:"k_self",kind:"combo",q:"What’s your #1 skill?",sub:"What would your friends say?",parts:[
       {id:"c_kgood",kind:"text",short:true,sug:true,ph:"e.g. Turning messy data into a clear story"}]},
     {id:"k_env",kind:"combo",q:"Where do you do your best work?",sub:"Pick the one that’s more you.",parts:[
       {id:"c_kenv",kind:"pairs",pairs:[["e1","corp","Big company","startup","Small startup"],["e2","mission","Mission-driven","biz","Business and growth"],["e3","collab","Collaborative team","heads","Heads-down, on my own"],["e4","remote","Remote or flexible","office","In the office"]]}]},
     {id:"k_strong",kind:"combo",q:"What role do you play on a team?",sub:"Think of your last group project, club or job.",parts:[
       {id:"pairs3",kind:"pairs",pairs:[...ROLE_PAIRS,QPAIRS[2],QPAIRS[0]]}]},
-    {id:"k_energy",kind:"combo",q:"What gives you energy?",sub:a=>{const n=nicheOf(a);return n?`Picked for ${n.name}, ${n.src==="resume"?"based on your resume":"based on what you’re going for"}.`:"Pick everything that sounds like you."},parts:[
-      {id:"sat",kind:"many",l:"On a free Saturday, you’re most likely…",opts:satOpts},
-      {id:"q_8h",kind:"one",l:"Which of those could you do for 8 hours straight?",when:a=>(a.sat||[]).length>1,opts:a=>(a.sat||[]).map(v=>({v,l:satLab(v)}))},
-      {id:"area",kind:"many",l:"Which classes or projects made you lose track of time?",opts:QAREA.map(([v,l])=>({v,l}))}]},
+    {id:"k_energy",kind:"combo",q:"What gives you energy?",sub:a=>{const n=nicheOf(a);return n?`Picked for ${n.name}, ${n.src==="resume"?"based on your resume":"based on what you’re going for"}.`:""},parts:[
+      {id:"sat",kind:"many",l:"On a free Saturday, you’d rather be…",opts:satOpts},
+      {id:"q_8h",kind:"one",l:"Which could you do for 8 hours?",when:a=>(a.sat||[]).length>1,opts:a=>(a.sat||[]).map(v=>({v,l:satLab(v)}))},
+      {id:"area",kind:"many",l:"Which classes do you get lost in?",opts:QAREA.map(([v,l])=>({v,l}))}]},
     {id:"k_days",kind:"combo",q:"What kind of days do you want?",parts:[{id:"pairs2",kind:"pairs",pairs:[QPAIRS[1],...QPAIRS.slice(4)]}]},
-    {id:"rate1",kind:"rate",q:a=>isTrack(a)?`Would you actually enjoy this part of ${TRACKS[a.c_track].t}?`:"Would you actually enjoy doing this at work?",tasks:a=>isTrack(a)?trackTasks(a,1):a._areaF?areaTasks(a):BROAD_TASKS},
-    {id:"rate2",kind:"rate",when:a=>!a._areaF||(a.rate2_t||adaptTasks(a,8,6)).length>=2,q:"Based on that, how about these?",tasks:a=>isTrack(a)?trackTasks(a,2):adaptTasks(a,8,6)},
-    {id:"rate3",kind:"rate",when:a=>!isTrack(a)&&(!a._areaF||(a.rate3_t||adaptTasks(a,4,6)).length>=2),q:"Getting closer. Last few.",tasks:a=>adaptTasks(a,4,6)},
+    {id:"rate1",kind:"rate",q:a=>isTrack(a)?`Would you enjoy this part of ${TRACKS[a.c_track].t}?`:"Would you enjoy doing this?",tasks:a=>isTrack(a)?trackTasks(a,1):a._areaF?areaTasks(a):BROAD_TASKS},
+    {id:"rate2",kind:"rate",when:a=>!a._areaF||(a.rate2_t||adaptTasks(a,8,6)).length>=2,q:"How about these?",tasks:a=>isTrack(a)?trackTasks(a,2):adaptTasks(a,8,6)},
+    {id:"rate3",kind:"rate",when:a=>!isTrack(a)&&(!a._areaF||(a.rate3_t||adaptTasks(a,4,6)).length>=2),q:"Last few.",tasks:a=>adaptTasks(a,4,6)},
     {id:"k_want",kind:"combo",q:"What do you want from your first job?",parts:[
-      {id:"qval",kind:"many",max:2,l:"Pick the 2 that matter most",opts:QVAL.map(([v,l])=>({v,l}))},
-      {id:"q_val1",kind:"one",l:"If you could only have one?",when:a=>(a.qval||[]).length>1,opts:a=>(a.qval||[]).map(v=>({v,l:lab(QVAL,v)}))},
-      {id:"qind",kind:"many",l:"Which industries sound interesting?",opts:QIND.map(([v,l])=>({v,l}))},
-      {id:"qnot",kind:"many",optional:true,l:"Anything you already know you don’t want? (optional)",opts:QNOT.map(([v,l])=>({v,l}))}]},
+      {id:"qval",kind:"many",max:2,l:"Pick 2",opts:QVAL.map(([v,l])=>({v,l}))},
+      {id:"q_val1",kind:"one",l:"Only one?",when:a=>(a.qval||[]).length>1,opts:a=>(a.qval||[]).map(v=>({v,l:lab(QVAL,v)}))},
+      {id:"qind",kind:"many",l:"Which industries interest you?",opts:QIND.map(([v,l])=>({v,l}))},
+      {id:"qnot",kind:"many",optional:true,l:"Anything you don’t want? (optional)",opts:QNOT.map(([v,l])=>({v,l}))}]},
     {id:"k_life",kind:"combo",when:()=>false,q:"Would you move for work?",parts:[
       {id:"k_move",kind:"one",l:"For the right job, would you relocate?",opts:o(["any","Yes, anywhere"],["city","Yes, for the right city"],["near","Only nearby or remote"],["no","No, I’m staying put"])}]},
-    {id:"k_expo",kind:"combo",q:"Have you actually tested any of these?",sub:"Your top matches so far.",parts:[
-      {id:"q_tried",kind:"many",l:"Pick any you’ve talked to someone about, or tried",opts:a=>[...topSoFar(a,5).map(d=>({v:d.id,l:d.t})),{v:"none",l:"None of them yet"}]},
+    {id:"k_expo",kind:"combo",q:"Have you tried any of these?",sub:"Your top matches so far.",parts:[
+      {id:"q_tried",kind:"many",l:"Pick any you’ve tried or asked someone about",opts:a=>[...topSoFar(a,5).map(d=>({v:d.id,l:d.t})),{v:"none",l:"None of them yet"}]},
       {id:"q_people",kind:"one",when:()=>false,l:"How many people do you know who work in any of them?",opts:o(["0","Nobody"],["1","1 or 2"],["3","3 or more"])}]},
-    {id:"k_dream",kind:"combo",when:a=>a._j!=="A",q:"Any job you’ve always been curious about?",sub:"Even if it feels random. We’ll factor it in.",parts:[{id:"dream",kind:"text",optional:true,ph:"e.g. Working at a music label"}]},
-    {id:"k_vs1",kind:"combo",intro:a=>({h:"Now let’s <b>narrow it down</b>.",img:"img/q/figure-out.jpg"}),q:"Which would you rather do?",sub:"This or that.",when:a=>vsPairs(a).length>=3,parts:[{id:"vs1",kind:"pairs",wide:true,pairs:[],make:a=>({pairs:vsPairs(a).slice(0,3)})}]},
-    {id:"k_vs2",kind:"combo",q:"A few more.",sub:"Go with your gut.",when:a=>vsPairs(a).length>=6,parts:[{id:"vs2",kind:"pairs",wide:true,pairs:[],make:a=>({pairs:vsPairs(a).slice(3,6)})}]},
+    {id:"k_dream",kind:"combo",when:a=>a._j!=="A",q:"Any job you’ve always been curious about?",sub:"Even if it feels random.",parts:[{id:"dream",kind:"text",optional:true,ph:"e.g. Working at a music label"}]},
+    {id:"k_vs1",kind:"combo",intro:a=>({h:"Now let’s <b>narrow it down</b>.",img:"img/q/figure-out.jpg"}),q:"Which would you rather do?",when:a=>vsPairs(a).length>=3,parts:[{id:"vs1",kind:"pairs",wide:true,pairs:[],make:a=>({pairs:vsPairs(a).slice(0,3)})}]},
+    {id:"k_vs2",kind:"combo",q:"A few more.",when:a=>vsPairs(a).length>=6,parts:[{id:"vs2",kind:"pairs",wide:true,pairs:[],make:a=>({pairs:vsPairs(a).slice(3,6)})}]},
     {id:"k_cp1",kind:"checkpoint",cp:1,when:a=>!isTrack(a)&&!!cpTop(a),intro:a=>{const t=cpTop(a);return t?{h:a._j==="A"?`Checking your fit for <b>${esc(fHead(t.d))}</b>…`:`Based on your answers, we think you’re built for <b>${esc(fArea(t.d))}</b>.`,ms:2800}:null}},
     ...[1,2,3,4,5,6,7,8].map(n=>({id:"k_sp"+n,kind:"one",intro:n>1?null:a=>{const b=spBase(a);if(!b)return null;const t=a._j==="A"&&!a.k_field&&jSpec(a._ts);return {h:t?`Now, is <b>${esc(t.name.toLowerCase())}</b> your best role?`:`Now let’s find your exact role in <b>${esc(lcw(fTitle(b.field)))}</b>.`,ms:2200}},cols:1,q:a=>(spAt(a,n).q||{}).p||"",sub:"Pick one.",when:a=>!!spAt(a,n).q,opts:a=>spOpts(a,n)})),
     {id:"k_cp2",kind:"checkpoint",cp:2,when:a=>!isTrack(a)&&!!cp2Data(a),intro:()=>({h:"Narrowing it down…",ms:1600})},
@@ -3911,24 +3937,18 @@ const shell=(inner,opt)=>{opt=opt||{};const t=false; // bottom tab bar removed: 
 return `${amb}<div class="app${t?" has-tabs":""}">${opt.bare?"":topbar(opt.top)}${inner}${t?tabs(opt.tabs):""}</div>`};
 const ICON_OK=`<i class="ok">✓</i>`,ICON_NO=`<i class="no">!</i>`;
 
-function vHome(){const ra=S.results.arch,rc=S.results.career;
-  return shell(`<main class="screen center home anim-in">
-    <section class="poster"><img src="img/q/office-fire.jpg" alt="" aria-hidden="true">
-      <div class="poster-in">
-      <h1 class="t1 hook">How <b>hirable</b><br>are you?</h1>
-      </div></section>
-    <div class="doors">
-      ${jNext()?`<button class="door main" data-act="jgo"><span><b>Keep going</b>${(()=>{const n=jNext(),J=S.journey;try{const dr=S.draft[n.k];const pct=dr&&dr.a&&dr.a._j===J.t?qPct(n.k):0;return `<small class="door-sub">Checkpoint ${jNum(n.stage,J.t)} of 3${pct>2?` · ${pct}% through`:""}</small>`}catch(e){return""}})()}</span><i>→</i></button><a class="door" href="#start"><span><b>Start over</b></span><i>→</i></a>`:`<a class="door main" href="#start"><span><b>Start</b></span><i>→</i></a>`}
-    </div>
-        <p class="tiny foot-note">A free tool for students</p>
+function vHome(){const go=jNext();
+  return shell(`<main class="screen center home2 anim-in">
+    <h1 class="h2-hook">How hirable<br>are you?</h1>
+    ${go?`<button class="btn h2-go" data-act="jgo">Keep going</button><a class="h2-alt" href="#start">Start over</a>`:`<a class="btn h2-go" href="#start">Start</a>`}
   </main>`)}
 /* first question: what they came in with. It sets the order of the 3 checkpoints. */
 function vStart(){if(UI.stq==="area")return vStartArea();return shell(`<main class="screen anim-in stq">
     <h1 class="t1 stq-h">Do you know what role you want?</h1>
-    <div class="stq-g stq-3">
-      <button class="stq-c" data-act="jt" data-t="A"><img src="img/q/have-plan.jpg" alt="A man in a suit at his desk, fingers steepled, totally in control"><b>Yes, a specific role</b><small>e.g. Customer Insights Intern</small></button>
-      <button class="stq-c" data-act="jt" data-t="B"><img src="img/q/conspiracy-board.jpg" alt="Charlie pointing at a wall of papers and red string"><b>I know the area</b><small>e.g. something in marketing</small></button>
-      <button class="stq-c" data-act="jt" data-t="C"><img src="img/q/figure-out.jpg" alt="A man in a suit holding his head in his hands"><b>No idea yet</b><small>Help me figure it out</small></button>
+    <p class="qz-pick stq-pick">Choose one</p><div class="stq-g stq-3 stq-rows">
+      <button class="stq-c" data-act="jt" data-t="A"><b>Yes, a specific role</b><small>e.g. Customer Insights Intern</small></button>
+      <button class="stq-c" data-act="jt" data-t="B"><b>I know the area</b><small>e.g. something in marketing</small></button>
+      <button class="stq-c" data-act="jt" data-t="C"><b>No idea yet</b><small>Help me figure it out</small></button>
     </div></main>`)}
 /* type B: which area */
 function vStartArea(){if(!CDB){if(!CDB_ERR)cdbLoad().then(()=>{if(route()==="start")render()},()=>render());return shell(`<main class="screen center"><span class="loadpill"><i></i>Loading areas</span></main>`)}
@@ -3936,27 +3956,6 @@ function vStartArea(){if(!CDB){if(!CDB_ERR)cdbLoad().then(()=>{if(route()==="sta
     <button class="txt stq-back" data-act="stqback">← Back</button>
     <h1 class="t1 stq-h">Which area?</h1>
     <div class="jarea">${CDB.families.filter(f=>famFields(f.id).length).map(f=>`<button class="ja-c" data-act="jarea" data-f="${f.id}"><img src="${fimg(f.img)}" alt="" loading="lazy"><b>${esc(f.name)}</b></button>`).join("")}</div></main>`)}
-function vAbout(){return `<div class="aboutpg"><div class="ab-glow" aria-hidden="true"></div>
-  <header class="top"><span class="tb-l">${WORD}</span><span></span></header>
-  <main class="ab-main anim-in">
-    <div class="ab-txt">
-    <h1 class="ab-h"><span class="nw2">Know if you’re hirable.</span> <i class="nw2">Before you apply.</i></h1>
-        <p class="ab-p">Under 5 minutes. Your score, your gaps, <span style="white-space:nowrap">your next 3 moves.</span></p>
-    <div class="btnzone"><a class="ab-btn" href="#home">Take the quiz <i>↗</i></a></div>
-    </div>
-    <div class="hp-wrap" aria-hidden="true"><div class="pf"><div class="pf-scr"><div class="pf-in">
-        <span class="pf-cam"></span>
-        <div class="mk mk2">
-          <h3 class="mk2-hi">Hi Amelia</h3>
-          <div class="mk2-ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="t"/><circle cx="60" cy="60" r="52" class="v" style="stroke-dasharray:${(2*Math.PI*52*0.49).toFixed(1)} 400"/></svg><b><u>49<small>%</small></u><span>hirable</span></b></div>
-          <p class="mk2-tag">Getting there. A few things to fix.</p>
-          <div class="mk2-list">${[[12,"Networking"],[53,"Application strategy"],[54,"Resume & LinkedIn"],[71,"Self-knowledge"]].map(([v,n],i)=>`<div class="mk2-r"><span>${n}</span><i><em style="width:${v}%"${i?"":` class="lo"`}></em></i><b>${v}%</b></div>`).join("")}</div>
-          <div class="mk2-fix"><small>Fix first</small><b>Get one referral</b></div>
-        </div>
-        <div class="hs-tabs" style="grid-template-columns:1fr 1fr"><span class="on">Dashboard</span><span>Profile</span><i class="pf-home"></i></div>
-      </div></div></div></div>
-  </main></div>`}
-/* Results need an account, so every student's results are saved and show up for their coach (admin Students page). */
 function needAcct(r){return !!sb&&!AUTH.user&&!DEV_PREVIEW&&(S.results.arch||S.results.career)&&(["me","why","steps","next","breakdown","r-arch","r-career"].includes(r)||r.startsWith("area-"))}
 function vJoin(gate){if(AUTH.user)return go("me"),"";const up=UI.mode==="signup";
   return shell(`<main class="screen center anim-in">
@@ -4058,7 +4057,7 @@ function ctl(q,v,a,pid){if(q.kind==="job")return jobCtl(a);const opts=typeof q.o
   if(q.kind==="one"&&opts.some(x=>x.img)){const pic=opts.filter(x=>!x.skip),sk=opts.filter(x=>x.skip);
     return picTiles(pic.map(x=>({v:x.v,l:x.l,img:x.img,on:v===x.v,act:"one",P})))+(sk.length?`<div class="tiles mini pic-skip">${sk.map(x=>`<button class="tile" data-act="one" data-v="${esc(x.v)}"${P} aria-pressed="${v===x.v}"><span>${esc(x.l)}</span></button>`).join("")}</div>`:"")}
   if(q.kind==="one"||q.kind==="many"){const sel=x=>q.kind==="one"?v===x:(v||[]).includes(x),one=!mini&&(q.cols===1||opts.some(x=>x.l.length>30)),box=one&&!q.desc&&opts.length>=4&&opts.some(x=>x.l.length>40);
-    return `<div class="tiles${box?" boxes":one?" one-col":""}${mini?" mini":""}${q.desc?" tdesc":""}">${opts.map((x,i)=>`<button class="tile" data-act="${q.kind}" data-v="${esc(x.v)}"${P} aria-pressed="${sel(x.v)}">${mini?"":`<span class="k">${String(i+1).padStart(2,"0")}</span>`}<span>${esc(x.l)}${x.d?`<small class="t-d">${esc(x.d)}</small>`:""}</span></button>`).join("")}</div>`}
+    return `<div class="tiles${box?" boxes":one?" one-col":""}${mini?" mini":""}${opts.length>6&&!opts.some(x=>x.l.length>22)?" many8":""}${q.desc?" tdesc":""}">${opts.map((x,i)=>`<button class="tile" data-act="${q.kind}" data-v="${esc(x.v)}"${P} aria-pressed="${sel(x.v)}">${mini?"":`<span class="k">${String(i+1).padStart(2,"0")}</span>`}<span>${esc(x.l)}${x.d?`<small class="t-d">${esc(x.d)}</small>`:""}</span></button>`).join("")}</div>`}
   if(q.kind==="slider"){const val=v==null?50:+v;return `<div class="slide"><div class="slide-n"><b id="sl-n">${v==null?"?":val}</b><small>%</small></div><p class="slide-l" id="sl-l">${esc(v==null?"Drag to answer":selfLabel(val))}</p><input type="range" min="0" max="100" step="1" value="${val}" data-slider${P} aria-label="How ready you think you are"><div class="slide-ends"><span>Not at all</span><span>Fully ready</span></div></div>`}
   if(q.kind==="url"){const vv=v==="none"?"":v,co=q.none?"":postingCompany(vv),sr=q.none?"":slugRole(vv);return `<input class="in qlink" type="url" inputmode="url" autocomplete="off" id="qz-text${pid?"-"+pid:""}" data-qtext${P} value="${esc(vv||"")}" placeholder="${esc(q.ph||"Paste a link")}">${co||sr?`<p class="tiny" style="margin:8px 2px 0">Got it: <b style="color:var(--ink);font-weight:500">${esc([sr,co].filter(Boolean).join(" at "))}</b></p>`:""}${q.none?`<div class="tiles mini" style="margin-top:10px"><button class="tile" data-act="one" data-pid="${pid}" data-v="none" aria-pressed="${v==="none"}"><span>${esc(q.none)}</span></button></div>`:""}`}
   if(q.kind==="file"&&q.doc==="li"){const L=(S.profile||{}).li,has=L&&!L.none&&v!=="none",st=(UI.fileSt||{})[pid]||{},cn=L&&L.conns!=null?`${L.conns>=500?"500+":L.conns} connections`:"";
@@ -4162,9 +4161,6 @@ Object.assign(GALT,{hudson:["mbj"],mbj:["hudson"],zendaya:["joey"],joey:["zenday
 function gapMeme(self,v){const d=self-v;return d>=15?"cillian":d<=-15?"hudson":"zendaya"}
 /* crop focus for tall memes whose face sits near the top */
 const IFOC={bean:"center 12%",manifest:"center 14%",dogdesk:"center 30%",zendaya:"center 18%",joey:"center 18%",britney:"center 15%",mbj:"center 40%",crossed:"center 20%"};
-function qFig(k,q,idx){const f=QIMG[q.id];if(!f)return"";
-  if(f.m){const k2=gimg(f.m),fp=IFOC[k2];return `<figure class="memefig${idx%2?" r":""}"><img src="${isrc(f.m)}" alt="${esc(IMG[k2])}"${fp?` style="object-position:${fp}"`:""} loading="eager"></figure>`}
-  return `<figure class="indfig n1"><img src="${isrc(f.i[0])}" alt="${esc(IMG[f.i[0]])}"></figure>`}
 /* section breaks: a small chapter label when the section changes */
 const CSEC={k_vs1:"Part 5 · Your best-fit role",k_track:"Part 1 · Your path",k_self:"Part 1 · You",k_energy:"Part 2 · What you love",rate1:"Part 3 · Try on some jobs",k_want:"Part 4 · What you want"};
 function qSection(k,q,vis,idx){return "";const sec=k==="arch"?q.sec:CSEC[q.id]?CSEC[q.id].split(" · ")[1]:null,prev=idx>0?(k==="arch"?vis[idx-1].sec:null):null;
@@ -4224,6 +4220,7 @@ const TRACK_IMG={med:"scrubs",law:"suits",fellow:"un",grad:"designteam"};
 function resultFig(main,extra,why){return `<section class="resfig"><figure class="rf-main"><img src="${isrc(main)}" alt="${esc(IMG[main])}"></figure>
   <div class="rf-txt"><p class="kick">Why this picture</p><p class="rf-why">${esc(IMG_WHY[main]||"")}</p>${why?`<p class="rf-you">${why}</p>`:""}</div></section>`}
 function scoreMeme(v){return v>=90?["partyhat","Almost there. One last push."]:v<25?["slump","Your job search right now. We’re about to fix that."]:v<50?["panic","Close, but not there yet. Here’s why."]:v<65?["clap","So close. Just a few things to fix."]:["stanley","Future you. Let’s make it real."]}
+function pickLbl(q,sp){const x=q.kind==="combo"?(sp.length===1&&!sp[0].l?sp[0]:null):q;if(!x)return "";const t={one:"Choose one",many:x.max?`Pick ${x.max}`:"Pick all that apply",pairs:"Pick one in each row",rate:"Tap one for each"}[x.kind];return t?`<p class="qz-pick">${t}</p>`:""}
 function vQuiz(k){const Q=QUIZ[k];let d=S.draft[k];if(!d){startQuiz(k);d=S.draft[k]}if(d.i>=Q.qs.length)d.i=0;
   if(k==="career"&&/^k_(sp\d|cp2)$/.test(Q.qs[d.i].id)&&(!CDB||!cqHas(cqState())))return specWait("Finding your matches");resumePrefill(k,d.a);if(Q.qs[d.i].id==="q_li"&&d.a.c_lilink==null&&(S.profile||{}).linkedinUrl)d.a.c_lilink=S.profile.linkedinUrl;
   if(Q.qs[d.i].kind==="checkpoint")return vCheckpoint(k,Q.qs[d.i],d.a);
@@ -4233,18 +4230,18 @@ function vQuiz(k){const Q=QUIZ[k];let d=S.draft[k];if(!d){startQuiz(k);d=S.draft
   const sp=q.kind==="combo"?shownParts(q,a):[],prevN=(UI.partsShown||(UI.partsShown={}))[q.id]||1;if(q.kind==="combo")UI.partsShown[q.id]=sp.length;
   const body=q.kind==="combo"?sp.map((x,pi)=>`<div class="part${pi>=prevN?" pop":""}">${x.l?`<p class="plabel">${esc(V(x.l))}${x.kind==="many"&&x.max?` <span>${(a[x.id]||[]).length}/${x.max}</span>`:""}</p>`:""}${a._pf&&a._pf[x.id]?`<p class="pf-note">✦ Filled in from your resume. Change anything that’s off.</p>`:""}${ctl(x,a[x.id],a,x.id)}</div>`).join(""):ctl(q,a[q.id],a,null);
   const cnt=q.kind==="many"&&q.max?`<span class="cnt">${(a[q.id]||[]).length} of ${q.max}</span>`:"";
-  const fig=qFig(k,q,idx),qt=String(V(q.q)||""),lng=qt.length>70?" long":"";
+  const fig="",qt=String(V(q.q)||""),lng=qt.length>70?" long":"";
   return shell(`${qBar(k)}<main class="screen qz-body anim-in qz-${k}${fig?"":" nofig"}${lng}" data-q="${q.id}"><div class="qz-l">${qSection(k,q,vis,idx)}
       ${k==="arch"&&jobOf(a)&&!["q_track","q_target"].includes(q.id)?`<p class="jobchip">Your application: <b>${esc(jobRole(a))}</b> at <b>${esc(coName(a))}</b>${jobPay(jobOf(a))?` · ${esc(jobPay(jobOf(a)))}`:""}</p>`:""}
       <div class="qhead"><h1 class="qq">${esc(qt)}</h1>${q.sub&&!/^(Pick one|Pick the one that’s more you|This or that|Go with your gut)\.?$/.test(V(q.sub))?`<p class="qsub">${esc(V(q.sub))}</p>`:""}</div>${fig}</div>
-      <div class="qz-r"><p class="qz-pick">Choose your answer</p>${body}</div></main>
-    <div class="qfoot qz-foot"><div class="in">${cnt}<button class="go" data-act="qnext" ${!ok&&!q.optional?"disabled":""}>${!ok&&q.optional?"Skip":last&&k!=="career"?(k==="arch"&&a._recal?"Update my score":k==="arch"&&jT(a)==="A"?"Next checkpoint":"Show me the truth"):"Next"}<i>→</i></button></div></div>`,
-    {top:`<button class="circ" data-act="qback" aria-label="Back">←</button><span class="chipc"></span><button class="circ" data-act="qexit" aria-label="Close">×</button>`}).replace(WORD,"")}
+      <div class="qz-r">${pickLbl(q,sp)}${body}</div></main>
+    <div class="qfoot qz-foot"><div class="in"><span class="qnav"><button class="circ" data-act="qback" aria-label="Back">←</button><button class="circ" data-act="qexit" aria-label="Close">×</button></span>${cnt}<button class="go" data-act="qnext" ${!ok&&!q.optional?"disabled":""}>${!ok&&q.optional?"Skip":last&&k!=="career"?(k==="arch"&&a._recal?"Update my score":k==="arch"&&jT(a)==="A"?"Next checkpoint":"Show me the truth"):"Next"}<i>→</i></button></div></div>`,
+    {bare:true})}
 function selfLabel(v){return v>=85?"“I’m basically ready.”":v>=65?"“I’m pretty close.”":v>=40?"“I’m getting there.”":v>=20?"“I’m behind.”":"“I haven’t started.”"}
 
 /* coach transitions: a short loading screen between stages ("Now let's determine your hirability for…") */
 const fimg=id=>isrc(FIELD_IMG[id]||"lobby");
-function bridge(h,sub,then,ms,img){ms=ms||2600;const tok=UI.bridgeTok=(UI.bridgeTok||0)+1;UI.bridge={h,sub,ms,img};render();window.scrollTo(0,0);
+function bridge(h,sub,then,ms,img){ms=ms||2600;const tok=UI.bridgeTok=(UI.bridgeTok||0)+1;UI.bridge={h,sub,ms,img:null};render();window.scrollTo(0,0);
   setTimeout(()=>{if(UI.bridgeTok!==tok)return;UI.bridge=null;then()},ms)}
 function vBridge(b){return `${amb}<div class="app"><main class="screen brg${b.img?" has-img":""}" style="--T:${b.ms}ms" aria-live="polite">
     ${b.img?`<figure class="brg-fig"><img src="${b.img}" alt=""></figure>`:""}
@@ -4855,7 +4852,7 @@ function render0(){const r=route();let html;
   else if(needAcct(r))html=AUTH.checked?vJoin(true):shell(`<main class="screen center"><div class="orb busy"></div></main>`,{bare:true});
   else if(r==="careers")html=vCareers();else if(r.startsWith("careers-"))html=vCareers(r.slice(8));
   else if(r==="dev-careers")html=vDevCareers();else if(r==="dev-students")html=vDevStudents();else if(r==="credits")html=vCredits();else if(r==="spec")html=vSpec();else if(r==="spec-r")html=vSpecR();else if(r.startsWith("spec-r-"))html=vSpecR(r.slice(7));else if(r.startsWith("spec-"))html=vSpec(r.slice(5));else if(r.startsWith("sp-"))html=vSpecP(r.slice(3));else if(r==="r-arch")html=vResArch();else if(r==="r-career")html=vCareerHub();else if(r==="r-career2")html=vResCareer2();else if(r==="r-career3")html=vResCareer3();
-  else if(r==="next")html=vNext();else if(r==="paths")html=vPaths();else if(r==="compare")html=vCompare();else if(r.startsWith("path-"))html=vPath(r.slice(5));else if(r==="me")html=vMe();else if(r==="why")html=vWhy();else if(r==="steps")html=vSteps();else if(r==="about")html=vAbout();else if(r==="breakdown")html=vBreak();else if(r.startsWith("area-"))html=vArea(r.slice(5));else if(r==="start")html=vStart();else html=vHome();
+  else if(r==="next")html=vNext();else if(r==="paths")html=vPaths();else if(r==="compare")html=vCompare();else if(r.startsWith("path-"))html=vPath(r.slice(5));else if(r==="me")html=vMe();else if(r==="why")html=vWhy();else if(r==="steps")html=vSteps();else if(r==="about"){location.replace("#home");return}else if(r==="breakdown")html=vBreak();else if(r.startsWith("area-"))html=vArea(r.slice(5));else if(r==="start")html=vStart();else html=vHome();
   const vk=UI.loading?"load":r+(r.startsWith("q-")&&S.draft[r.slice(2)]?":"+S.draft[r.slice(2)].i:"");document.body.classList.toggle("still",UI.lastView===vk);UI.lastView=vk;
   const same=UI.lastView===vk&&document.body.classList.contains("still"),y0=window.scrollY;
   const ae=document.activeElement,keep=ae&&ae.id&&/^(pf-|qz-text|au-|help-|paste)/.test(ae.id)?[ae.id,ae.selectionStart]:null;
@@ -5284,7 +5281,7 @@ function jRoleName(a){const r=jRoleId();if(r)return CDB.profiles.find(p=>p.id===
 function jFieldName(a){const F=lineFam(a);if(F)return F.name.toLowerCase();const d=targetDir(a);return d?fHead(d):"this field"}
 function jCoType(a){if(!a._from)return null;const e=((S.answers.career||{}).c_kenv||{}).e1;return e==="corp"?"big company":e==="startup"?"small startup":null}
 function vCheckpoint(k,q,a){const V=cpView(q,a);if(!V&&!CDB&&!CDB_ERR)return specWait("Narrowing it down");if(!V){setTimeout(()=>qNext(k),0);return shell(`<main class="screen center"></main>`)}const open=UI.cpAlt===q.id;
-  return shell(`<main class="screen anim-in crs cpx" data-q="${q.id}">
+  return shell(`<main class="screen anim-in crs cpx" data-q="${q.id}"><p class="qp-n cp-n"><b>Checkpoint ${jNum(q.cp===1?"field":"role",jT(a))} of 3</b></p>
     ${jSteps(q.cp===1?"field":"role",jT(a))}
     <section class="crs-hero cp-hero">
       <div class="crs-txt"><p class="kick crs-kick">${V.kick} <b>${V.pct}%</b></p>
@@ -5295,8 +5292,8 @@ function vCheckpoint(k,q,a){const V=cpView(q,a);if(!V&&!CDB&&!CDB_ERR)return spe
       <figure class="crs-fig"><img src="${V.img}" alt="${esc(V.alt||"")}">${V.cred?`<figcaption class="cp-cred">Photo: <a href="${esc(V.cred[1])}" target="_blank" rel="noopener">${esc(V.cred[0])}</a>, <a href="${esc(V.cred[3])}" target="_blank" rel="noopener">${esc(V.cred[2])}</a></figcaption>`:""}</figure>
     </section>
   </main>
-  <div class="qfoot qz-foot cp-foot"><div class="in">${V.alts.length?`<button class="cp-no" data-act="cpalt" aria-expanded="${open}">${open?"Never mind":"Not quite"}</button>`:"<span></span>"}<button class="go" data-act="qnext">${V.yes}<i>→</i></button></div></div>`,
-  {top:`<button class="circ" data-act="qback" aria-label="Back">←</button><span class="chipc">Checkpoint ${jNum(q.cp===1?"field":"role",jT(a))} of 3</span><button class="circ" data-act="qexit" aria-label="Close">×</button>`}).replace(WORD,"")}
+  <div class="qfoot qz-foot cp-foot"><div class="in"><span class="qnav"><button class="circ" data-act="qback" aria-label="Back">←</button><button class="circ" data-act="qexit" aria-label="Close">×</button></span>${V.alts.length?`<button class="cp-no" data-act="cpalt" aria-expanded="${open}">${open?"Never mind":"Not quite"}</button>`:"<span></span>"}<button class="go" data-act="qnext">${V.yes}<i>→</i></button></div></div>`,
+  {bare:true})}
 /* #r-career is no longer a page: it opens the report, or picks the hirable quiz back up */
 function vCareerHub(){const a=S.answers.career;if(!a)return go("home"),"";if(isTrack(a))return vResTrack(a);if(S.results.arch){UI.rtab=UI.rtab||"why";return go("me"),""}
   const da=S.draft.arch;if(!(da&&da.a&&da.a._from==="career"&&da.i>0)){const rc=S.results.career||{};handoffArch(rc.pick||((rc.top||[])[0]||{}).id)}return go("q-arch"),""}
@@ -5319,8 +5316,8 @@ function vSpec(only){if(!CE())return shell(`<main class="screen center"><h1>Some
     <main class="screen qz-body anim-in spq" data-q="${esc(q.id)}"><div class="qz-l"><p class="sp-sec">Narrowing down · ${esc(st.fields.map(fTitle).join(", "))}</p>
       <div class="qhead"><h1 class="qq">${esc(q.p)}</h1><p class="qsub">Pick the one you’d actually want. There’s no right answer.</p></div></div>
       <div class="qz-r"><p class="qz-pick">Choose your answer</p>${(()=>{const im=chImgs(q);return picTiles(q.ch.map(c=>({v:c.id,q:q.id,l:c.l,img:im[c.id],act:"spans"})))})()}
-      <button class="txt sp-skip" data-act="spans" data-q="${esc(q.id)}" data-v="">Not sure, skip this one</button></div></main>`,
-    {top:`<button class="circ" data-act="spback" aria-label="Back">←</button><span class="chipc"></span><button class="circ" data-act="spexit" aria-label="Close">×</button>`})}
+      <button class="txt sp-skip" data-act="spans" data-q="${esc(q.id)}" data-v="">Not sure, skip this one</button></div></main>
+    <div class="qfoot qz-foot"><div class="in"><span class="qnav"><button class="circ" data-act="spback" aria-label="Back">←</button><button class="circ" data-act="spexit" aria-label="Close">×</button></span><span></span></div></div>`,{bare:true})}
 const CONF_L={high:"Strong match",medium:"Likely match",low:"Early read"};
 const money=v=>v==null?"?":"$"+(v>=1000?Math.round(v/1000)+"k":v);
 const range=r=>r&&r.low!=null&&r.high!=null?`${money(r.low)}–${money(r.high)}`:r&&r.low!=null?`${money(r.low)}+`:null;
