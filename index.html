@@ -2427,6 +2427,24 @@ main.trx .trx-img{margin:0;border-radius:6px;overflow:hidden;box-shadow:var(--cl
   .tfit-r{grid-template-columns:1fr 1fr;gap:32px}}
 main.trx .trx-next{display:grid;grid-template-columns:1fr;gap:14px}main.trx .trx-next .nextcard{margin:0}
 @media (min-width:860px){main.trx .trx-next{grid-template-columns:1.4fr 1fr;align-items:center}}
+/* admin: students */
+.adm-link{display:flex;flex-direction:column;gap:2px;margin:6px 0 18px;padding:16px 18px;border-radius:14px;background:#2E4AF0;color:#fff;text-decoration:none;max-width:520px}.adm-link span{opacity:.85;font-size:14px}
+.adm-back{margin:0 0 6px}.adm-back a{color:inherit;opacity:.6;text-decoration:none;font-size:14px}
+.adm-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}.adm-tiles>div{border:1px solid #e6e6ea;border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:2px}
+.adm-tiles small{font-size:12px;opacity:.6}.adm-tiles b{font-size:30px;letter-spacing:-.02em}.adm-tiles span{font-size:12px;opacity:.6}
+.adm-ins{background:#EEF1FE;border-radius:14px;padding:16px 20px;margin:0 0 18px}.adm-ins h2{margin:0 0 8px!important}.adm-ins ul{margin:0;padding-left:18px;display:grid;gap:6px}.adm-ins b{color:#2E4AF0}
+.adm-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 22px}.adm-card{border:1px solid #e6e6ea;border-radius:14px;padding:14px 16px}.adm-card h3{margin:0 0 10px;font-size:14px}
+.adm-bar{display:grid;grid-template-columns:minmax(0,1.3fr) 1fr 34px;align-items:center;gap:8px;font-size:13px;margin:5px 0}.adm-bar span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.adm-bar i{display:block;height:8px;border-radius:4px;background:#2E4AF0;min-width:2px}.adm-bar b{text-align:right}
+.adm-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:stretch;margin:0 0 10px}.adm-tools .btn{width:auto!important;flex:0 0 auto;padding:0 18px!important;min-height:0!important}.adm-tools #adm-q{flex:1;min-width:200px}.adm-tools select{width:auto}
+.adm-row{border:1px solid #e6e6ea;border-radius:14px;margin:0 0 8px;overflow:hidden}.adm-row.on{border-color:#2E4AF0}
+.adm-sum{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:grid;grid-template-columns:1.4fr 1.4fr .8fr 1fr .8fr;gap:12px;align-items:center;padding:12px 16px}
+.adm-sum>span{display:flex;flex-direction:column;min-width:0}.adm-sum small{font-size:12px;opacity:.6;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.adm-sum b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.adm-sc b{font-size:18px}.adm-sc em{font-style:normal;font-weight:700;opacity:1}.adm-sc em.over{color:#c2261b}.adm-sc em.under{color:#2E4AF0}
+.adm-cp{flex-direction:row!important;align-items:center;gap:4px}.adm-cp i{width:10px;height:10px;border-radius:50%;background:#e6e6ea}.adm-cp i.y{background:#2E4AF0}.adm-cp small{margin-left:6px}
+.adm-det{padding:4px 16px 16px;border-top:1px solid #e6e6ea}.adm-det h4{margin:16px 0 6px;font-size:13px}
+.adm-dims{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.adm-dims span{border:1px solid #e6e6ea;border-radius:10px;padding:6px 10px;font-size:12px;display:flex;flex-direction:column}.adm-dims span.weak{border-color:#c2261b}.adm-dims b{font-size:16px}
+.adm-ans{width:100%;border-collapse:collapse;font-size:13px}.adm-ans th{text-align:left;font-weight:500;opacity:.65;width:45%;padding:5px 10px 5px 0;vertical-align:top}.adm-ans td{padding:5px 0}.adm-ans tr+tr{border-top:1px solid #f1f1f3}
+@media(max-width:800px){.adm-tiles{grid-template-columns:1fr 1fr}.adm-grid{grid-template-columns:1fr}.adm-sum{grid-template-columns:1fr auto}.adm-fit,.adm-wk{display:none!important}.adm-ans th{width:50%}}
 .devc{max-width:1200px}.devc h2{margin:28px 0 10px;font-size:18px}.dvc-n{font-size:14px;opacity:.5;font-weight:500}
 .dvc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
 .dvr-nav{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 18px}.dvr-nav a{font-size:13px;padding:5px 10px;border-radius:999px;background:#F0F0F0;color:#0D0E14;text-decoration:none}.dvr-nav small{color:#2E4AF0;font-weight:600}
@@ -4838,7 +4856,7 @@ function render0(){const r=route();let html;
   else if(r==="invite")html=vInvite();
   else if(jNext()&&["me","why","steps","next","breakdown","r-arch","r-career"].includes(r))html=vJResume();
   else if(r==="careers")html=vCareers();else if(r.startsWith("careers-"))html=vCareers(r.slice(8));
-  else if(r==="dev-careers")html=vDevCareers();else if(r==="credits")html=vCredits();else if(r==="spec")html=vSpec();else if(r==="spec-r")html=vSpecR();else if(r.startsWith("spec-r-"))html=vSpecR(r.slice(7));else if(r.startsWith("spec-"))html=vSpec(r.slice(5));else if(r.startsWith("sp-"))html=vSpecP(r.slice(3));else if(r==="r-arch")html=vResArch();else if(r==="r-career")html=vCareerHub();else if(r==="r-career2")html=vResCareer2();else if(r==="r-career3")html=vResCareer3();
+  else if(r==="dev-careers")html=vDevCareers();else if(r==="dev-students")html=vDevStudents();else if(r==="credits")html=vCredits();else if(r==="spec")html=vSpec();else if(r==="spec-r")html=vSpecR();else if(r.startsWith("spec-r-"))html=vSpecR(r.slice(7));else if(r.startsWith("spec-"))html=vSpec(r.slice(5));else if(r.startsWith("sp-"))html=vSpecP(r.slice(3));else if(r==="r-arch")html=vResArch();else if(r==="r-career")html=vCareerHub();else if(r==="r-career2")html=vResCareer2();else if(r==="r-career3")html=vResCareer3();
   else if(r==="next")html=vNext();else if(r==="paths")html=vPaths();else if(r==="compare")html=vCompare();else if(r.startsWith("path-"))html=vPath(r.slice(5));else if(r==="me")html=vMe();else if(r==="why")html=vWhy();else if(r==="steps")html=vSteps();else if(r==="about")html=vAbout();else if(r==="breakdown")html=vBreak();else if(r.startsWith("area-"))html=vArea(r.slice(5));else if(r==="start")html=vStart();else html=vHome();
   const vk=UI.loading?"load":r+(r.startsWith("q-")&&S.draft[r.slice(2)]?":"+S.draft[r.slice(2)].i:"");document.body.classList.toggle("still",UI.lastView===vk);UI.lastView=vk;
   const same=UI.lastView===vk&&document.body.classList.contains("still"),y0=window.scrollY;
@@ -5076,6 +5094,7 @@ function vDevCareers(){if(!DEV_ON)return shell(`<main class="screen"><h1>Dev mod
       <p class="dvc-go">${(L=>`<a href="${L.cp1}">Checkpoint 1</a> · <a href="${L.cp2}">Checkpoint 2</a> · <a href="${L.rep}">Report</a>`)(devLinks("2",d.id))}</p></article>`};
   const L=devLinks("2"),J=[["Quiz","From the start",base+"#start"],["Score","Your guess vs. your real score",base+"?skipQuiz=true&quiz=arch&result=2#r-arch"],["Report","4 areas + plan, then tabs",L.rep]];
   return shell(`<main class="screen devc"><h1>Dev</h1>
+    <a class="adm-link" href="#dev-students"><b>Students</b><span>Every student’s answers, scores and what stands out →</span></a>
     <p class="dvc-sub">Previews use sample answers and save nothing. Leave the preview link to get your real data back.</p>
     <h2>The journey</h2><ol class="dvj">${J.map(([t,d,u],i)=>`<li><a href="${u}"><span>${i+1}</span><b>${t}</b><small>${d}</small></a></li>`).join("")}</ol>
     <p class="dvc-sub">Reports for each career sample: ${Object.entries(DEV_SAMPLES.career).map(([i,x])=>`<a href="${devLinks(i).rep}">${esc(x.label)}</a>`).join(" · ")}. Each card below opens the journey with that field on top.</p>
@@ -5361,6 +5380,101 @@ function vCareers(fam){if(!CDB)return specWait("Loading careers");
 document.addEventListener("change",e=>{if(e.target.id!=="ex-ind")return;UI.exind={f:e.target.dataset.f,v:e.target.value||null};const st=window.scrollY;render();window.scrollTo(0,st)});
 document.addEventListener("click",e=>{const a=e.target.closest("[data-jump]");if(!a)return;e.preventDefault();const t=document.getElementById(a.dataset.jump);if(t)t.scrollIntoView({behavior:"smooth",block:"start"})});
 document.addEventListener("input",e=>{if(e.target.id!=="ex-q")return;UI.exq=e.target.value;const r=document.getElementById("ex-r"),f=document.querySelector(".ex-fams");if(r)r.innerHTML=exSearch(UI.exq);if(f)f.classList.toggle("hide",UI.exq.trim().length>1)});
+/* ---------- admin: every student's quiz answers and results (#dev-students) ----------
+   The data comes from admin_responses() in supabase/admin.sql: the server only answers for emails in public.admins. */
+const ADM={st:"idle",data:null,err:"",open:null,q:"",sort:"upd"};
+function admLoad(){if(!sb){ADM.st="err";ADM.err="No database connection.";return}if(!AUTH.user){ADM.st="login";return}
+  ADM.st="loading";sb.rpc("admin_responses").then(({data,error})=>{if(error){ADM.st="err";ADM.err=/admin|42501|permission/i.test(error.message+(error.code||""))?"noadmin":error.message}else{ADM.st="ok";ADM.data=data||{students:[]}}if(route()==="dev-students")render()},
+    e=>{ADM.st="err";ADM.err=String(e&&e.message||e);if(route()==="dev-students")render()})}
+const ADM_PATH={A:"Specific role",B:"Knows the area",C:"No idea yet"},ADM_DN=Object.fromEntries(DIMS.map(d=>[d.k,d.n]));
+function admRow(x){const s=x.state||{},p=s.profile||{},r=s.results||{},A=s.answers||{},a=A.arch||{},rc=r.career||{},ra=r.arch||{},j=s.journey||{};
+  const pick=rc.pick||(rc.top&&rc.top[0]&&rc.top[0].id)||null,fl=pick&&CDB&&CDB.fields[pick],fp=pick&&(rc.top||[]).find(t=>t.id===pick);
+  const role=rc.role&&CDB?(CDB.profiles.find(q=>q.id===rc.role)||{}).name||rc.role:"";
+  const dims=ra.dims&&Object.keys(ra.dims).length?ra.dims:null,weak=dims?Object.keys(dims).sort((k1,k2)=>dims[k1]-dims[k2])[0]:null;
+  const dn=j.done||{},done=[dn.field||rc.top,dn.role||rc.role,dn.hire||ra.score!=null].filter(Boolean).length;
+  const think=a.c_self!=null&&!isNaN(a.c_self)?+a.c_self:null,score=ra.score!=null?Math.round(ra.score):null;
+  return {id:x.id,name:p.name||p.first||x.first_name||"",email:x.email||p.email||"",school:p.school||"",major:p.major||"",grad:p.grad||"",
+    path:ADM_PATH[j.t]||"",area:fl?fl.family:"",field:fl?fl.title:(pick||""),fpct:fp?fp.pct:null,role,rpct:rc.rolePct!=null?Math.round(rc.rolePct):null,
+    think,score,gap:think!=null&&score!=null?think-score:null,dims,weak,done,upd:x.updated_at||"",created:x.created_at||"",s}}
+function admRows(){if(!admRows.c||admRows.c.d!==ADM.data)admRows.c={d:ADM.data,rows:((ADM.data||{}).students||[]).map(admRow)};return admRows.c.rows}
+const admPct=(n,d)=>d?Math.round(100*n/d):0,admAvg=L=>L.length?Math.round(L.reduce((x,y)=>x+y,0)/L.length):null;
+function admCount(L){const m={};L.filter(Boolean).forEach(v=>m[v]=(m[v]||0)+1);return Object.entries(m).sort((x,y)=>y[1]-x[1])}
+function admBars(title,L,n){const mx=Math.max(1,...L.map(x=>x[1]));return `<section class="adm-card"><h3>${title}</h3>${L.length?L.slice(0,n||6).map(([k,v])=>`<div class="adm-bar"><span>${esc(k)}</span><i style="width:${Math.round(100*v/mx)}%"></i><b>${v}</b></div>`).join(""):`<p class="dvc-sub">No data yet.</p>`}</section>`}
+/* the few things worth knowing, in plain words */
+function admInsights(R){const out=[],sc=R.filter(r=>r.score!=null),g=R.filter(r=>r.gap!=null),N=R.length;if(!N)return out;
+  const fin=R.filter(r=>r.done===3).length;out.push(`<b>${fin} of ${N}</b> (${admPct(fin,N)}%) finished all 3 checkpoints.`);
+  if(g.length){const over=g.filter(r=>r.gap>=15).length,under=g.filter(r=>r.gap<=-10).length;
+    out.push(`<b>${admPct(over,g.length)}%</b> think they’re more ready than they are (15+ points). ${under?`${admPct(under,g.length)}% sell themselves short.`:""} Average gap: <b>${admAvg(g.map(r=>r.gap))>0?"+":""}${admAvg(g.map(r=>r.gap))} points</b>.`)}
+  const wk=admCount(R.map(r=>r.weak));if(wk.length)out.push(`Weakest area for most students: <b>${esc(ADM_DN[wk[0][0]]||wk[0][0])}</b> (${admPct(wk[0][1],sc.length)}% of those with a score).`);
+  const ar=admCount(R.map(r=>r.area));if(ar.length)out.push(`Most common area: <b>${esc(ar[0][0])}</b> (${ar[0][1]} students)${ar[1]?`, then ${esc(ar[1][0])} (${ar[1][1]})`:""}.`);
+  const no=R.filter(r=>r.done>0&&r.done<3);if(no.length){const at=admCount(no.map(r=>["Checkpoint 1","Checkpoint 2","Checkpoint 3"][r.done]));out.push(`${no.length} started but stopped. Most stopped before <b>${at[0][0]}</b>.`)}
+  const low=sc.filter(r=>r.score<40).length;if(sc.length)out.push(`<b>${low}</b> ${low===1?"student scores":"students score"} under 40%. They need the most help.`);
+  return out}
+/* every answer, with the question in words */
+const ADM_LBL={c_self:"How ready they think they are (%)",c_why:"Why this role (interview answer)",c_tuesday:"What a Tuesday in the job looks like",c_skills:"Skills the postings ask for",c_cowhy:"Why those companies",
+  c_env:"Work environment they want",c_best:"Best company for them",c_move:"Would they move for work?",c_pay:"Pay they expect",c_lilink:"LinkedIn link",c_lihead:"LinkedIn headline",c_liprof:"LinkedIn profile complete?",
+  c_liconn:"LinkedIn connections",c_lipost:"Posts on LinkedIn",c_resfile:"Resume",c_lishot:"LinkedIn screenshot",c_covfile:"Cover letter",c_jobread:"Job description"};
+function admLabels(){if(admLabels.m)return admLabels.m;const m={...ADM_LBL},o={},tx=f=>{try{return typeof f==="function"?String(f({})||""):String(f||"")}catch(e){return""}},gen=/^(Pick (one|all|the)|Be honest|Optional)/i;
+  Object.values(QUIZ).forEach(Q=>Q.qs.forEach(q=>{const t=tx(q.q).replace(/<[^>]+>/g,"");const add=x=>{let l=tx(x.l);if(!l||gen.test(l))l=t;if(l&&!m[x.id])m[x.id]=l;const O=(o[x.id]=o[x.id]||{});
+      if(Array.isArray(x.opts))x.opts.forEach(z=>{if(z&&z.v!=null)O[z.v]=z.l});if(Array.isArray(x.pairs))x.pairs.forEach(([pk,a1,l1,b1,l2])=>{O[a1]=l1;O[b1]=l2})};
+    if(q.parts)q.parts.forEach(add);else add(q)}));admLabels.o=o;return admLabels.m=m}
+function admVal(id,v){const O=admLabels.o[id]||{};if(v==null||v==="")return"";if(Array.isArray(v))return v.map(x=>O[x]||x).join(", ");
+  if(typeof v==="object")return Object.entries(v).map(([k,x])=>`${QT[k]?QT[k][1]:O[k]||k}: ${O[x]||x}`).join(" · ");if(v==="ok")return"Uploaded";if(v==="none")return O[v]||"None";return O[v]||String(v)}
+function admAnswers(a){const M=admLabels();return Object.entries(a||{}).filter(([k,v])=>!k.startsWith("_")&&!k.endsWith("_t")&&v!=null&&v!==""&&!(Array.isArray(v)&&!v.length)).map(([k,v])=>`<tr><th>${esc(M[k]||cap1(k.replace(/^[a-z]{1,2}_/,"").replace(/_/g," ")))}</th><td>${esc(admVal(k,v))}</td></tr>`).join("")}
+function admDetail(r){const s=r.s,p=s.profile||{},A=s.answers||{},xp=(p.experience||[]).slice(0,3);
+  return `<div class="adm-det">
+    ${r.dims?`<div class="adm-dims">${DIMS.map(d=>`<span class="${d.k===r.weak?"weak":""}"><b>${r.dims[d.k]!=null?Math.round(r.dims[d.k]):"–"}%</b>${esc(d.n)}</span>`).join("")}</div>`:""}
+    ${xp.length||p.school?`<p class="dvc-sub">${esc([p.school,p.major,p.grad].filter(Boolean).join(" · "))}${xp.length?` · Resume: ${xp.map(x=>esc([x.title,x.company].filter(Boolean).join(" at "))).join("; ")}`:""}</p>`:""}
+    ${[["Career quiz (Checkpoints 1 and 2)",A.career],["Hirable quiz (Checkpoint 3)",A.arch]].map(([t,a])=>a&&Object.keys(a).length?`<h4>${t}</h4><table class="adm-ans">${admAnswers(a)}</table>`:"").join("")||`<p class="dvc-sub">No answers saved yet.</p>`}
+  </div>`}
+const admDate=d=>d?new Date(d).toLocaleDateString(undefined,{month:"short",day:"numeric"}):"";
+function admSorted(){const q=ADM.q.trim().toLowerCase(),R=admRows().filter(r=>!q||[r.name,r.email,r.school,r.area,r.field,r.role].join(" ").toLowerCase().includes(q)),k=ADM.sort;
+  const v=r=>k==="score"?(r.score??999):k==="gap"?-(r.gap??-999):k==="name"?(r.name||r.email).toLowerCase():-(Date.parse(r.upd)||0);
+  return R.slice().sort((x,y)=>v(x)<v(y)?-1:v(x)>v(y)?1:0)}
+function admTable(){const R=admSorted();if(!R.length)return `<p class="dvc-sub">No students match.</p>`;
+  return R.map(r=>`<div class="adm-row${ADM.open===r.id?" on":""}"><button class="adm-sum" data-act="admopen" data-v="${esc(r.id)}">
+      <span class="adm-who"><b>${esc(r.name||r.email||"No name")}</b><small>${esc(r.email)}${r.school?" · "+esc(r.school):""}</small></span>
+      <span class="adm-fit"><b>${esc(r.role||r.field||"–")}</b><small>${esc(r.area||"")}${r.path?" · "+esc(r.path):""}</small></span>
+      <span class="adm-sc">${r.score!=null?`<b>${r.score}%</b>`:"<b>–</b>"}<small>${r.think!=null?`thinks ${r.think}%`:""}${r.gap!=null&&Math.abs(r.gap)>=15?` <em class="${r.gap>0?"over":"under"}">${r.gap>0?"+":""}${r.gap}</em>`:""}</small></span>
+      <span class="adm-wk"><small>Weakest</small>${esc(r.weak?ADM_DN[r.weak]:"–")}</span>
+      <span class="adm-cp"><i class="${r.done>0?"y":""}"></i><i class="${r.done>1?"y":""}"></i><i class="${r.done>2?"y":""}"></i><small>${admDate(r.upd)}</small></span></button>
+    ${ADM.open===r.id?admDetail(r):""}</div>`).join("")}
+function admCsv(){const R=admSorted(),M=admLabels(),keys=[...new Set(R.flatMap(r=>["career","arch"].flatMap(k=>Object.keys((r.s.answers||{})[k]||{}).filter(x=>!x.startsWith("_")&&!x.endsWith("_t")))))];
+  const head=["Name","Email","School","Major","Grad","Path","Area","Field","Field match %","Role","Role match %","Thinks %","Hirable %","Gap",...DIMS.map(d=>d.n),"Weakest","Checkpoints done","Last active",...keys.map(k=>M[k]||k)];
+  const ans=(r,k)=>{const A=r.s.answers||{};const v=(A.arch||{})[k]??(A.career||{})[k];return admVal(k,v)};
+  const rows=R.map(r=>[r.name,r.email,r.school,r.major,r.grad,r.path,r.area,r.field,r.fpct,r.role,r.rpct,r.think,r.score,r.gap,...DIMS.map(d=>r.dims&&r.dims[d.k]!=null?Math.round(r.dims[d.k]):""),r.weak?ADM_DN[r.weak]:"",r.done,(r.upd||"").slice(0,10),...keys.map(k=>ans(r,k))]);
+  const q=v=>{v=v==null?"":String(v);return /[",\n]/.test(v)?`"${v.replace(/"/g,'""')}"`:v};
+  const blob=new Blob(["\ufeff"+[head,...rows].map(x=>x.map(q).join(",")).join("\n")],{type:"text/csv"}),u=URL.createObjectURL(blob),l=document.createElement("a");
+  l.href=u;l.download=`hirable-students-${TODAY}.csv`;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)}
+function vDevStudents(){if(!DEV_ON)return shell(`<main class="screen"><h1>Dev mode is off</h1><p>Open <code>?devmode=on</code> on this site to turn it on for your browser.</p></main>`);
+  if(!CDB)return specWait("Loading");if(ADM.st==="idle"||(ADM.st==="login"&&AUTH.user))admLoad();
+  const top=`<p class="adm-back"><a href="#dev-careers">← Dev</a></p><h1>Students</h1>`;
+  if(ADM.st==="login")return shell(`<main class="screen devc adm">${top}<p>Log in with your admin email to see student responses.</p><a class="btn" href="#join">Log in</a></main>`);
+  if(ADM.st==="loading"||ADM.st==="idle")return shell(`<main class="screen devc adm">${top}<p class="dvc-sub">Loading responses…</p></main>`);
+  if(ADM.st==="err")return shell(`<main class="screen devc adm">${top}${ADM.err==="noadmin"?`<p><b>${esc(AUTH.user&&AUTH.user.email||"This account")}</b> isn’t an admin.</p><p class="dvc-sub">Add it in Supabase → SQL Editor: <code>insert into public.admins (email) values ('your email');</code> (see supabase/admin.sql).</p>`:/admin_responses|function|schema cache/i.test(ADM.err)?`<p>The admin view isn’t set up yet.</p><p class="dvc-sub">Run <code>supabase/admin.sql</code> in Supabase → SQL Editor, then add your email to <code>public.admins</code>.</p>`:`<p>Couldn’t load responses: ${esc(ADM.err)}</p>`}<button class="btn" data-act="admreload">Try again</button></main>`);
+  const R=admRows(),sc=R.filter(r=>r.score!=null),g=R.filter(r=>r.gap!=null),an=+((ADM.data||{}).anon_finished||0),N=R.length;
+  const tiles=[["Students",N,an?`+ ${an} finished without an account`:"with an account"],["Finished all 3",R.filter(r=>r.done===3).length,`${admPct(R.filter(r=>r.done===3).length,N)}%`],
+    ["Avg hirable score",sc.length?admAvg(sc.map(r=>r.score))+"%":"–",`${sc.length} scored`],["Avg “I think”",g.length?admAvg(g.map(r=>r.think))+"%":"–",g.length?`gap ${admAvg(g.map(r=>r.gap))>0?"+":""}${admAvg(g.map(r=>r.gap))}`:""]];
+  const ins=admInsights(R),dimAvg=DIMS.map(d=>[d.n,admAvg(sc.filter(r=>r.dims&&r.dims[d.k]!=null).map(r=>r.dims[d.k]))]).filter(x=>x[1]!=null);
+  return shell(`<main class="screen devc adm">${top}
+    <div class="adm-tiles">${tiles.map(([t,v,s])=>`<div><small>${t}</small><b>${v}</b><span>${esc(String(s))}</span></div>`).join("")}</div>
+    ${ins.length?`<section class="adm-ins"><h2>What stands out</h2><ul>${ins.map(x=>`<li>${x}</li>`).join("")}</ul></section>`:`<p class="dvc-sub">No students yet. Responses show up here once students sign in and take the quiz.</p>`}
+    ${N?`<div class="adm-grid">
+      <section class="adm-card"><h3>Average score by area</h3>${dimAvg.map(([k,v])=>`<div class="adm-bar"><span>${esc(k)}</span><i style="width:${v}%"></i><b>${v}%</b></div>`).join("")||`<p class="dvc-sub">No scores yet.</p>`}</section>
+      ${admBars("Weakest area",admCount(R.map(r=>r.weak&&ADM_DN[r.weak])))}
+      ${admBars("Areas",admCount(R.map(r=>r.area)))}
+      ${admBars("Roles",admCount(R.map(r=>r.role||r.field)))}
+      ${admBars("Starting point",admCount(R.map(r=>r.path)))}
+      ${admBars("Checkpoints done",admCount(R.map(r=>r.done+" of 3")).sort((x,y)=>y[0].localeCompare(x[0])))}</div>`:""}
+    <div class="adm-tools"><input class="in" id="adm-q" placeholder="Search name, email, school, area or role" value="${esc(ADM.q)}">
+      <select class="in" id="adm-sort">${[["upd","Last active"],["score","Lowest score"],["gap","Biggest gap"],["name","Name"]].map(([v,l])=>`<option value="${v}"${ADM.sort===v?" selected":""}>${l}</option>`).join("")}</select>
+      <button class="btn glass" data-act="admcsv">Download CSV</button><button class="btn glass" data-act="admreload">Refresh</button></div>
+    <div class="adm-list" id="adm-rows">${N?admTable():""}</div>
+  </main>`)}
+Object.assign(ACT,{admopen:el=>{ADM.open=ADM.open===el.dataset.v?null:el.dataset.v;const b=document.getElementById("adm-rows");if(b)b.innerHTML=admTable();else render()},
+  admreload:()=>{ADM.st="idle";ADM.data=null;render()},admcsv:()=>admCsv()});
+document.addEventListener("input",e=>{if(e.target.id!=="adm-q")return;ADM.q=e.target.value;const b=document.getElementById("adm-rows");if(b)b.innerHTML=admTable()});
+document.addEventListener("change",e=>{if(e.target.id!=="adm-sort")return;ADM.sort=e.target.value;const b=document.getElementById("adm-rows");if(b)b.innerHTML=admTable()});
 /* role photos: img/r/<id>.jpg (sources in img/r/manifest.csv). CC BY / BY-SA photos must show their credit. */
 const RCRED={"aviation.air_traffic_control":["Petar Marjanovic","https://commons.wikimedia.org/wiki/File:Air_traffic_controller_Skyguide_at_Airport_Zurich.jpg","CC BY-SA 3.0","https://creativecommons.org/licenses/by-sa/3.0/"],
   "translate.localization":["Bhavabhuthi","https://commons.wikimedia.org/wiki/File:Telugu_Localization_Meetup_22.jpg","CC BY-SA 4.0","https://creativecommons.org/licenses/by-sa/4.0/"],
