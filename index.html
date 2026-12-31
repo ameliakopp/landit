@@ -2792,6 +2792,11 @@ main.sc3{padding-top:clamp(32px,7vh,72px)!important}
 @media (max-height:700px){main.sc3{padding-top:20px!important}.sc3-ring{margin-bottom:28px!important}.sc3 .sc3-cmp{margin-bottom:24px!important}}
 /* home: career match link sits well below Start */
 .h2-b .h2-cm{margin-top:clamp(56px,12vh,150px)!important}
+
+/* back button, bottom left of every screen */
+.bk-fix{position:fixed;left:max(20px,env(safe-area-inset-left));bottom:calc(20px + env(safe-area-inset-bottom));z-index:30;width:52px;height:52px;border-radius:50%;border:2px solid #E3E5EA;background:#fff;color:var(--ink);font-size:22px;display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 18px rgba(13,14,20,.08)}
+.bk-fix:hover{border-color:#C9CCD6}
+.has-bk main{padding-bottom:calc(96px + env(safe-area-inset-bottom))!important}
 </style>
 </head>
 <body>
@@ -4187,7 +4192,10 @@ function tabs(cur){const pl=S.answers.arch&&planFor(archR0()),n=pl?pl.all.length
 /* in-app back: remembers the pages visited in this session */
 const NAV={stack:[],cur:location.hash,skip:false};addEventListener("hashchange",()=>{if(NAV.skip)NAV.skip=false;else if(NAV.cur!==location.hash)NAV.stack.push(NAV.cur||"#home");NAV.cur=location.hash;if(NAV.stack.length>50)NAV.stack.shift()});
 const shell=(inner,opt)=>{opt=opt||{};const t=false; // bottom tab bar removed: the avatar top right opens the profile
-return `${amb}<div class="app${t?" has-tabs":""}">${opt.bare?"":topbar(opt.top)}${inner}${t?tabs(opt.tabs):""}</div>`};
+const bk=!opt.bare&&!opt.noBack&&!["home",""].includes(route());
+return `${amb}<div class="app${t?" has-tabs":""}${bk?" has-bk":""}">${opt.bare?"":topbar(opt.top)}${inner}${bk?`<button class="circ bk-fix" data-act="goback" aria-label="Back">←</button>`:""}${t?tabs(opt.tabs):""}</div>`};
+/* back button on every screen: go back in the app, or home if there's nothing to go back to */
+let NAV_N=0;addEventListener("hashchange",()=>{NAV_N++});
 const ICON_OK=`<i class="ok">✓</i>`,ICON_NO=`<i class="no">!</i>`;
 
 function vHome(){const st=S.draft&&S.draft.form,mid=st&&!st.done&&!st.recal&&(st.p>0||Object.keys(st.v||{}).length>0);
@@ -5382,6 +5390,7 @@ const ACT={
   fmulti:el=>{const st=fState(),k=el.dataset.k,x=el.dataset.v;let A=Array.isArray(st.v[k])?st.v[k].slice():[];
     A=x==="none"?(A.includes("none")?[]:["none"]):A.includes(x)?A.filter(n=>n!==x):[...A.filter(n=>n!=="none"),x];st.v[k]=A;save();
     el.parentNode.querySelectorAll(".fp-o").forEach(b=>{const on=A.includes(b.dataset.v);b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});ftNext()},
+  goback:()=>{if(NAV_N>0&&history.length>1){NAV_N=Math.max(0,NAV_N-2);history.back()}else go("home")},
   fpick:el=>{const st=fState();st.v[el.dataset.k]=el.dataset.v;save();el.parentNode.querySelectorAll(".fp-o").forEach(b=>{const on=b===el;b.classList.toggle("on",on);b.setAttribute("aria-checked",on)});ftNext()},
   ftadd:el=>{const k=el.dataset.k,o=((UI.ftS||{})[k]||[])[+el.dataset.j];if(o){const i=document.querySelector(`[data-ft="${k}"]`);if(i)i.value="";ftAdd(k,o)}},
   ftdel:el=>{const st=fState(),k=el.dataset.k,T=fTags(k).slice();T.splice(+el.dataset.j,1);st.v[k]=T;save();UI.fmQuiet=1;render();const i=document.querySelector(`[data-ft="${k}"]`);if(i)i.focus()},
