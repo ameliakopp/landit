@@ -158,7 +158,7 @@ async function runPath(name, width) {
   const nTasks = await pg.locator(".hbk-ck").count();
   check(nTasks >= 1 && nTasks <= 3, `${tag}: 1 to 3 to-dos for the blocker (${nTasks})`);
   const gainTxt = (await txt(".hbk-n")).trim();
-  check(/^\d+%\s*→\s*\d+%\s*\+\d+$/.test(gainTxt), `${tag}: shows the score now and if fixed ("${gainTxt}")`);
+  check(/^(Recommended area of focus\s*)?\+\d+%$/.test(gainTxt), `${tag}: shows the gain if fixed ("${gainTxt}")`);
   const hero0 = await pg.evaluate(() => parseInt(document.querySelector(".hb-n").textContent));
   await pg.locator(".hbk-ck").first().click(); await pg.waitForTimeout(300);
   const hero1 = await pg.evaluate(() => parseInt(document.querySelector(".hb-n").textContent));

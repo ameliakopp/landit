@@ -2797,6 +2797,43 @@ main.sc3{padding-top:clamp(32px,7vh,72px)!important}
 .bk-fix{position:fixed;left:max(20px,env(safe-area-inset-left));bottom:calc(20px + env(safe-area-inset-bottom));z-index:30;width:52px;height:52px;border-radius:50%;border:2px solid #E3E5EA;background:#fff;color:var(--ink);font-size:22px;display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 18px rgba(13,14,20,.08)}
 .bk-fix:hover{border-color:#C9CCD6}
 .has-bk main{padding-bottom:calc(96px + env(safe-area-inset-bottom))!important}
+
+/* results hero: big hi on the left, score on the right, bar fills on arrival */
+main.rpt .hb-top{flex-direction:row!important;align-items:flex-end!important;justify-content:space-between!important;flex-wrap:nowrap!important;gap:16px!important}
+main.rpt .hb-h{font-size:clamp(36px,7vw,56px)!important;color:var(--ink)!important;font-weight:500!important;letter-spacing:-.02em;margin:0!important}
+main.rpt .hb-rc{margin:0!important;align-items:flex-end!important}
+main.rpt .hb-r{display:flex;align-items:baseline;gap:8px}
+main.rpt .hb-n{font-size:clamp(40px,8vw,64px)!important}
+main.rpt .hb-bar{margin-top:24px!important}
+.hb-an i{animation:hbfill 1.3s cubic-bezier(.33,1,.68,1) .2s both}
+@keyframes hbfill{from{width:0}}
+@media (prefers-reduced-motion: reduce){.hb-an i{animation:none}}
+.hbk .hbk-k{margin:6px 0 20px;font-size:15px}
+.hbk-n{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.hbk-n .hbk-rec{font-size:13px;padding:7px 12px}
+.hbk-n .hbk-tag{font-size:15px;font-weight:600;padding:5px 10px}
+.app .bk-fix{border-radius:50%!important;width:52px!important;height:52px!important;background:#fff!important;background-image:none!important;border:2px solid #E3E5EA!important;box-shadow:0 6px 18px rgba(13,14,20,.1)!important;color:var(--ink)!important}
+
+/* score page v3: ring centered in the screen, See why + back at the bottom, small note under it */
+main.sc3{padding-top:16px!important;padding-bottom:calc(16px + env(safe-area-inset-bottom))!important}
+.sc3-mid{flex:1;display:flex;align-items:center;justify-content:center;width:100%;min-height:260px}
+.sc3-mid .sc3-ring{margin:0!important}
+.sc3-foot{width:100%;max-width:440px;margin:0 auto}
+.sc3-row{display:flex;align-items:center;gap:12px}
+.sc3-row .sc3-go{flex:1;margin:0!important}
+.app .sc3-bk{flex:none;width:44px!important;height:44px!important;border-radius:50%!important;border:2px solid #E3E5EA!important;background:#fff!important;background-image:none!important;font-size:18px;display:grid;place-items:center;color:var(--ink)!important;box-shadow:none!important}
+.sc3 .sc3-note{margin:14px auto 0!important;padding:0!important;font-size:11px!important;line-height:1.35!important;max-width:320px!important}
+/* smaller back arrow everywhere */
+.app .bk-fix{width:42px!important;height:42px!important;font-size:18px!important;left:max(16px,env(safe-area-inset-left))!important;bottom:calc(16px + env(safe-area-inset-bottom))!important}
+
+/* home v3: headline centered in the screen, Start near the bottom, career link at the very bottom */
+.app:has(> main.home2){min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+main.home2{flex:1 0 auto;display:flex!important;flex-direction:column!important;justify-content:flex-start!important;padding-top:0!important;padding-bottom:calc(20px + env(safe-area-inset-bottom))!important}
+.home2 .h2-mid{flex:1;display:flex;align-items:center;justify-content:center;min-height:220px}
+.home2 .h2-hook{margin:0!important}
+.home2 .h2-b{gap:0!important;width:100%}
+.home2 .h2-b .h2-cm,.home2 .h2-b .h2-alt{margin-top:22px!important;font-size:14px}
+@media (max-width:600px){main.home2{padding-bottom:calc(64px + env(safe-area-inset-bottom))!important}}
 </style>
 </head>
 <body>
@@ -4200,9 +4237,9 @@ const ICON_OK=`<i class="ok">✓</i>`,ICON_NO=`<i class="no">!</i>`;
 
 function vHome(){const st=S.draft&&S.draft.form,mid=st&&!st.done&&!st.recal&&(st.p>0||Object.keys(st.v||{}).length>0);
   return shell(`<main class="screen center home2 anim-in">
-    <h1 class="h2-hook">How hirable<br>are you?</h1>
+    <div class="h2-mid"><h1 class="h2-hook">How hirable<br>are you?</h1></div>
     <div class="h2-b">${mid?`<a class="btn h2-go" href="#check">Keep going</a><a class="h2-alt" href="#start">Start over</a>`:`<a class="btn h2-go" href="#start">Start</a>`}
-    <button class="h2-alt h2-cm" data-act="begin" data-k="career">Not sure what you want? Find your career match</button></div>
+    <button class="h2-alt h2-cm" data-act="begin" data-k="career">Not sure what career fits you? Do that first</button></div>
   </main>`)}
 /* first question: what they came in with. It sets the order of the 3 checkpoints. */
 function vStart(){if(UI.stq==="area")return vStartArea();return shell(`<main class="screen anim-in stq">
@@ -4691,17 +4728,16 @@ function vResArch(){const R=archR0();if(!R)return go("home"),"";const a=S.answer
   const an=!UI.sc3Done;UI.sc3Done=1;
   return shell(`<main class="screen center sc3${an?" anim-in sc3-an":""}">
     <h1 class="sr-only">Your hirable score${tg}</h1>
-    <div class="sc3-ring" role="img" aria-label="${R.score}% hirable"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="tr" cx="60" cy="60" r="54"/><circle class="pr" cx="60" cy="60" r="54" pathLength="100" style="stroke-dashoffset:${100-R.score}"/></svg>
-      <div class="sc3-n" aria-hidden="true"><span${an?` data-count="${R.score}"`:""}>${an?0:R.score}</span><small>%</small></div><p class="sc3-lbl" aria-hidden="true">hirable</p></div>
-    ${self!=null?`<div class="sc3-cmp"><div><span>You thought</span><b>${self}%</b></div><div class="on"><span>Reality</span><b>${R.score}%</b></div></div>`:""}
-    <a class="btn t2btn sc3-go" href="#why">See why <i aria-hidden="true">→</i></a>
-    <p class="rd-note sc3-note">${READY_NOTE}</p>
-  </main>`)}
+    <div class="sc3-mid"><div class="sc3-ring" role="img" aria-label="${R.score}% hirable"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="tr" cx="60" cy="60" r="54"/><circle class="pr" cx="60" cy="60" r="54" pathLength="100" style="stroke-dashoffset:${100-R.score}"/></svg>
+      <div class="sc3-n" aria-hidden="true"><span${an?` data-count="${R.score}"`:""}>${an?0:R.score}</span><small>%</small></div><p class="sc3-lbl" aria-hidden="true">hirable</p></div></div>
+    <div class="sc3-foot"><div class="sc3-row"><button class="circ sc3-bk" data-act="goback" aria-label="Back">←</button><a class="btn t2btn sc3-go" href="#why">See why <i aria-hidden="true">→</i></a></div>
+    <p class="rd-note sc3-note">${READY_NOTE}</p></div>
+  </main>`,{noBack:true})}
 /* the score counts up while its ring fills */
 function countUps(){document.querySelectorAll("[data-count]").forEach(el=>{const to=+el.dataset.count;el.removeAttribute("data-count");
   if(matchMedia("(prefers-reduced-motion: reduce)").matches){el.textContent=to;return}
   const t0=performance.now()+150,D=1400,step=t=>{const k=Math.min(1,Math.max(0,(t-t0)/D)),e=1-Math.pow(1-k,3);el.textContent=Math.round(to*e);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)})}
-addEventListener("hashchange",()=>{UI.sc3Done=null});
+addEventListener("hashchange",()=>{UI.sc3Done=null;UI.hbAn=null});
 const VCOL={y:"#0D0E14",a:"#0D0E14",n:"#0D0E14",x:"#0D0E14"};
 function dotbar(v,n){n=n||34;const on=Math.round(n*v/100),c=["#0D0E14"];return `<div class="dbar">${Array.from({length:n},(_,i)=>`<i style="${i<on?`background:${c[Math.min(c.length-1,Math.floor(i/n*c.length))]}`:""}"${i===on-1?' class="me"':""}></i>`).join("")}</div>`}
 function donut(v,c){const r=15,C=2*Math.PI*r;return `<svg class="dn" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="${r}" fill="none" stroke="rgba(13,14,20,.08)" stroke-width="5"/><circle cx="20" cy="20" r="${r}" fill="none" stroke="${VCOL[c]}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${(C*v/100).toFixed(1)} ${C.toFixed(1)}"${v?"":" opacity=\"0\""} transform="rotate(-90 20 20)"/></svg>`}
@@ -4842,12 +4878,12 @@ function holdGain(z){return Math.max(0,Math.round(DIM_W[z.k]*(100-z.prx)))}
 function holdList(areas){return areas.filter(z=>z.pairs.length).sort((x,y)=>holdGain(y)-holdGain(x)||x.v-y.v)}
 function holdSel(areas,all){const L=holdList(areas);if(!L.length)return null;const z=L.find(x=>x.k===UI.hbk)||L[0],g=holdGain(z);return {z,L,g,to:Math.min(100,all+g)}}
 function holdBack(areas,all){const tc=taskCtx(),dn=S.stepsDone||{},jt=UI.justTicked,H=holdSel(areas,all);UI.justTicked=null;
-  const hd=`<p class="hbk-k">Our experts score 4 areas of your job search.</p><h2 class="sech">What’s holding you back?</h2>`;
+  const hd=`<h2 class="sech">Score breakdown</h2><p class="hbk-k">Our experts judge hirability on 4 areas.</p>`;
   if(!H)return `<section class="hbk" id="plan">${hd}<p class="hbk-s">Nothing big. Keep going.</p></section>`;
   const {z,L,g,to}=H,fixed=z.pairs.every(y=>dn[y.fix.key]);
   return `<section class="hbk" id="plan">${hd}    <div class="hbk-ch" role="tablist">${L.map(x=>`<button class="hbk-c${x.k===z.k?" on":""}" data-act="hbk" data-k="${x.k}" role="tab" aria-selected="${x.k===z.k}">${esc(x.n)}${x===L[0]&&!fixed?`<i class="hbk-dot" aria-label="Recommended"></i>`:""}</button>`).join("")}</div>
     <div class="hbk-p" data-k="${z.k}">
-      <div class="hbk-top"><p class="hbk-n">${fixed?`<b class="hbk-to">${all}%</b><span class="hbk-tag">Fixed</span>`:`<span class="hbk-from">${all}%</span><i aria-hidden="true">→</i><b class="hbk-to">${to}%</b><span class="hbk-tag">+${g}</span>`}</p>${z===L[0]&&!fixed?`<span class="hbk-rec">Recommended area of focus</span>`:""}</div>
+      <div class="hbk-top"><p class="hbk-n">${fixed?`<span class="hbk-tag">Fixed</span>`:`${z===L[0]?`<span class="hbk-rec">Recommended area of focus</span>`:""}<span class="hbk-tag" title="Fix these to gain ${g} points">+${g}%</span>`}</p></div>
       <div class="hbk-g">${fixed?"":`<div class="hbk-xp"><p class="hbk-xh">Our experts say you’re getting passed over because:</p><ol>${z.pairs.map(y=>`<li>${esc(String(y.gap).replace(/\.$/,""))}</li>`).join("")}</ol></div>`}
       <div class="hbk-fx"><p class="hbk-xh">${fixed?"":"Fix it:"}</p>
       ${fixed?`<p class="hbk-do">Done. Retake these questions to see your new score.</p>`:""}
@@ -4910,9 +4946,9 @@ function moreTitle(){const a=S.answers.arch||{};if(jobOf(a))return `${jobRole(a)
 function vMore(){if(!archR0())return go("home"),"";return shell(`<main class="screen anim-in ns rpt"><p class="adm-back"><a href="#me">← Your results</a></p>${reportTabs()}</main>`,{tabs:"me"})}
 function board(name,all,areas,demo,plan,bud){const now=demo?new Date("2026-11-24T12:00:00"):new Date(),day=now.toLocaleDateString("en-US",{weekday:"long"}),date=now.toLocaleDateString("en-US",{day:"numeric",month:"long"});
   if(!demo)return `${S.path&&PATHS[S.path]?`<a class="ppl-a pth-sug pth-dash" href="#path-${S.path}"><span class="ppl-i">${PATHS[S.path].em}</span><b>Your ${PATHS[S.path].t.toLowerCase()} plan</b><i>→</i></a>`:""}
-    <section class="hb"><div class="hb-top"><div class="hb-l"><h1 class="hb-h">Hi ${esc(((S.profile||{}).first||(S.profile||{}).name||"there").split(" ")[0])}</h1></div>
+    <section class="hb"${(UI.hbAn=1)?"":""}><div class="hb-top"><div class="hb-l"><h1 class="hb-h">Hi ${esc(((S.profile||{}).first||(S.profile||{}).name||"there").split(" ")[0])}</h1></div>
       <div class="hb-rc"><div class="hb-r"><b class="hb-n">${all}<small>%</small></b><span>hirable</span></div></div></div>
-      <div class="hb-bar" role="progressbar" aria-valuenow="${all}" aria-valuemin="0" aria-valuemax="100" aria-label="Hirable score"><i style="width:${all}%"></i></div></section>
+      <div class="hb-bar${UI.hbAn?"":" hb-an"}" role="progressbar" aria-valuenow="${all}" aria-valuemin="0" aria-valuemax="100" aria-label="Hirable score"><i style="width:${all}%"></i></div></section>
     ${(H=>holdBack(areas,all)+standMap(all,H))(holdSel(areas,all))}
     ${(t=>t?`<a class="more-a" href="#more"><span>More on <b>${esc(t)}</b></span><i aria-hidden="true">→</i></a>`:"")(moreTitle())}
     ${S.results.career?"":`<button class="more-a more-cm" data-act="begin" data-k="career"><span>Find your career match</span><i aria-hidden="true">→</i></button>`}
