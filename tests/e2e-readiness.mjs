@@ -82,12 +82,18 @@ async function runPath(name, width) {
     const chip = await pg.locator(".jobchip").count() ? (await pg.locator(".jobchip").textContent()).trim() : null;
     chips.push([q, chip]);
     const done = new Set();
-    for (let round = 0; round < 30; round++) {
+    for (let round = 0; round < 60; round++) {
       if ((await pg.locator(".qz-body").getAttribute("data-q").catch(() => null)) !== q) break;
       const parts = await scanParts(pg);
       const p = parts.find(x => !done.has(x.pid));
-      if (!p) break;
+      // one thing at a time: when this step is answered, Next shows the next one
+      if (!p) { const st = pg.locator('button.go[data-act="qstep"]'); if (await st.count() && await st.isEnabled()) { await st.click(); await pg.waitForTimeout(300); continue; } break; }
       done.add(p.pid);
+      if (p.pid === "c_jobtype" && !jobType) {
+        const jt = pg.locator(".tile[data-pid=c_jobtype]");
+        jobType = { label: (await pg.locator(".part", { has: jt.first() }).locator(".plabel").textContent()).trim(),
+          picked: ((await pg.locator('.tile[data-pid=c_jobtype][aria-pressed="true"]').textContent().catch(() => "")) || "").trim() };
+      }
       if (process.env.DEBUG) console.log("    part", p.pid, p.kind);
       const v = plan[p.pid];
       if (v === "skip" || (v === undefined && /optional/i.test(p.lab))) continue;
@@ -115,9 +121,6 @@ async function runPath(name, width) {
           await pg.locator(".jobcard:not(.paste)").waitFor({ timeout: 8000 });
           jobCard = (await pg.locator(".jobcard").textContent()).replace(/\s+/g, " ").trim();
           await pg.waitForTimeout(200);
-          const jt = pg.locator(".tile[data-pid=c_jobtype]");
-          jobType = { label: (await pg.locator(".part", { has: jt.first() }).locator(".plabel").textContent()).trim(),
-            picked: (await pg.locator('.tile[data-pid=c_jobtype][aria-pressed="true"]').textContent()).trim() };
           if (width === 1280) await pg.screenshot({ path: path.join(root, `tests/out/readiness-${name}-posting.png`), fullPage: true });
         }
         await pg.waitForTimeout(900); // the next part appears 700ms after typing stops

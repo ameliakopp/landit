@@ -2624,6 +2624,7 @@ main.rpt .rt-b.on{border-color:var(--blue)!important;background:#EEF1FE!importan
 main.rpt .rt-p{border:2px solid #ECEDF1!important;border-radius:14px!important;box-shadow:none!important}
 main.rpt b,main.rpt strong{font-weight:500}
 main.rpt .ns-tag{font-weight:400!important}
+.devbar a.dvb-h{background:none!important;padding-left:0}
 </style>
 </head>
 <body>
@@ -4292,14 +4293,11 @@ const TRACK_IMG={med:"scrubs",law:"suits",fellow:"un",grad:"designteam"};
 function resultFig(main,extra,why){return `<section class="resfig"><figure class="rf-main"><img src="${isrc(main)}" alt="${esc(IMG[main])}"></figure>
   <div class="rf-txt"><p class="kick">Why this picture</p><p class="rf-why">${esc(IMG_WHY[main]||"")}</p>${why?`<p class="rf-you">${why}</p>`:""}</div></section>`}
 function scoreMeme(v){return v>=90?["partyhat","Almost there. One last push."]:v<25?["slump","Your job search right now. We’re about to fix that."]:v<50?["panic","Close, but not there yet. Here’s why."]:v<65?["clap","So close. Just a few things to fix."]:["stanley","Future you. Let’s make it real."]}
-/* one thing at a time: each sub-question, "this or that" row and task to rate is its own step, so a phone never scrolls */
+/* one thing at a time: each sub-question, "this or that" row and task to rate is its own step, so a phone never scrolls. Tapping an answer only selects it; Next moves on. */
 function qItems(q,a){if(q.kind==="rate")return taskList(q,a).map(t=>({t}));if(q.kind!=="combo")return [{x:q,top:true}];
   const out=[];for(const x of shownParts(q,a)){if(x.kind==="pairs")(x.pairs||[]).forEach(pr=>out.push({x,pr}));else out.push({x})}return out}
 function itemDone(it,q,a){if(it.t)return !!(a[q.id]||{})[it.t];if(it.pr)return !!(a[it.x.id]||{})[it.pr[0]];if(it.top)return qOk(q,a);return !!it.x.optional||hasAns(it.x,a[it.x.id])}
 function qStep(q,a){const I=qItems(q,a);let st=UI.qstep;if(!st||st.q!==q.id){let i=I.findIndex(it=>!itemDone(it,q,a));if(i<0)i=I.length-1;st=UI.qstep={q:q.id,i}}if(st.i>I.length-1)st.i=I.length-1;if(st.i<0)st.i=0;return {I,i:st.i,it:I[st.i],last:st.i>=I.length-1}}
-function autoStep(){const r=route();if(!r.startsWith("q-"))return;const k=r.slice(2),d=S.draft[k];if(!d)return;const q=QUIZ[k].qs[d.i];if(!q||q.kind==="checkpoint")return;const S0=qStep(q,d.a),it=S0.it;if(!it||S0.last)return;
-  const kind=it.t?"rate":it.pr?"pair":it.x.kind;if(!["rate","pair","one"].includes(kind)||!itemDone(it,q,d.a))return;const tok=UI.qstep.tok=(UI.qstep.tok||0)+1;
-  setTimeout(()=>{if(UI.qstep&&UI.qstep.tok===tok&&UI.qstep.q===q.id){UI.qstep.i++;render()}},260)}
 function pickLbl(q,sp){const x=q.kind==="combo"?(sp.length===1&&!sp[0].l?sp[0]:null):q;if(!x)return "";const t={one:"Choose one",many:x.max?`Pick ${x.max}`:"Pick all that apply",pairs:"Pick one in each row",rate:"Tap one for each"}[x.kind];return t?`<p class="qz-pick">${t}</p>`:""}
 function vQuiz(k){const Q=QUIZ[k];let d=S.draft[k];if(!d){startQuiz(k);d=S.draft[k]}if(d.i>=Q.qs.length)d.i=0;
   if(k==="career"&&/^k_(sp\d|cp2)$/.test(Q.qs[d.i].id)&&(!CDB||!cqHas(cqState())))return specWait("Finding your matches");resumePrefill(k,d.a);if(Q.qs[d.i].id==="q_li"&&d.a.c_lilink==null&&(S.profile||{}).linkedinUrl)d.a.c_lilink=S.profile.linkedinUrl;
@@ -4957,7 +4955,7 @@ addEventListener("resize",()=>fitHook());
 /* ---------- events ---------- */
 const ACT={
   sksug:()=>{UI.sksug=true;render()},
-  skpick:el=>{const k=route().slice(2),d=S.draft[k],q=QUIZ[k].qs[d.i],pid=el.dataset.pid||q.id;d.a[pid]=el.dataset.v;save();render();autoStep()},
+  skpick:el=>{const k=route().slice(2),d=S.draft[k],q=QUIZ[k].qs[d.i],pid=el.dataset.pid||q.id;d.a[pid]=el.dataset.v;save();render()},
   begin:el=>{const k=el.dataset.k;startQuiz(k)},
   jt:el=>{const t=el.dataset.t;if(t==="B"){UI.stq="area";render();window.scrollTo(0,0);return}UI.stq=null;jStart(t)},
   jarea:el=>{UI.stq=null;jStart("B",el.dataset.f)},
@@ -4982,18 +4980,18 @@ const ACT={
   setupdone:()=>{const p=S.profile||(S.profile={});if(!p.resume)p.noResume=true;if(p.name)p.first=p.name.split(" ")[0];p.done=true;
     if(p.grad&&!(S.draft.arch&&S.draft.arch.stack.length)){const y=+p.grad-YEAR;S.draft.arch={i:0,a:{c_stage:y<=0?"grad":y===1?"senior":y===2?"junior":"early"},stack:[]}}
     const n=S.pending||"q-arch";S.pending=null;save();startQuiz(n.slice(2))},
-  one:el=>{const k=route().slice(2),d=S.draft[k],q=QUIZ[k].qs[d.i],pid=el.dataset.pid||q.id;if(pid==="c_g")(S.profile||(S.profile={})).g=el.dataset.v;if(pid==="c_track"||pid==="c_sub"||pid==="d_sub")["rate1_t","rate2_t","rate3_t","rate1","rate2","rate3"].forEach(x=>delete d.a[x]),part=q.kind==="combo"?q.parts.find(x=>x.id===pid):q;d.a[pid]=el.dataset.v;save();render();autoStep()},
+  one:el=>{const k=route().slice(2),d=S.draft[k],q=QUIZ[k].qs[d.i],pid=el.dataset.pid||q.id;if(pid==="c_g")(S.profile||(S.profile={})).g=el.dataset.v;if(pid==="c_track"||pid==="c_sub"||pid==="d_sub")["rate1_t","rate2_t","rate3_t","rate1","rate2","rate3"].forEach(x=>delete d.a[x]),part=q.kind==="combo"?q.parts.find(x=>x.id===pid):q;d.a[pid]=el.dataset.v;save();render()},
   many:el=>{const k=route().slice(2),d=S.draft[k],q=QUIZ[k].qs[d.i],pid=el.dataset.pid||q.id,part=q.kind==="combo"?q.parts.find(x=>x.id===pid):q;const a=Array.isArray(d.a[pid])?d.a[pid]:(d.a[pid]=[]),v=el.dataset.v,j=a.indexOf(v);if(j>=0)a.splice(j,1);else{a.push(v);if(part.max&&a.length>part.max)a.shift()}if(pid==="c_kenv"){const u=a.indexOf("unsure");if(v==="unsure"&&j<0)a.splice(0,a.length,"unsure");else if(u>=0&&a.length>1)a.splice(u,1)}save();render()},
-  pair:el=>{const k=route().slice(2),d=S.draft[k],q=QUIZ[k].qs[d.i],pid=el.dataset.pid||q.id,part=q.kind==="combo"?q.parts.find(x=>x.id===pid):q;const c=d.a[pid]||(d.a[pid]={});c[el.dataset.p]=el.dataset.v;if(pid==="pairs3")applyRole(d.a);save();render();autoStep()},
-  rate:el=>{const k=route().slice(2),d=S.draft[k],q=QUIZ[k].qs[d.i],cur=d.a[q.id]||(d.a[q.id]={});cur[el.dataset.t]=el.dataset.v;save();render();autoStep()},
-  qnext:el=>{const k0=route().slice(2),bad=depthFail(k0);if(bad){const box=document.getElementById("qz-text-"+bad);if(box){box.classList.remove("shake");void box.offsetWidth;box.classList.add("shake");let pop=box.parentElement.querySelector(".dpop");if(!pop){pop=document.createElement("div");pop.className="dpop";box.insertAdjacentElement("afterend",pop)}(UI.nudged||(UI.nudged={}))[k0+":"+bad]=1;const qs_=DEPTH_MSG[bad].replace(/^Give more detail:\s*/,"").split("?").map(x=>x.trim()).filter(Boolean);pop.innerHTML=`<b>Add a little more. Answer one:</b><ul>${qs_.map(q=>`<li>${esc(q)}?</li>`).join("")}</ul><span>Or just write “I don’t know”, or tap Next again to skip.</span>`;box.scrollIntoView({behavior:"smooth",block:"center"});try{navigator.vibrate&&navigator.vibrate([20,40,20])}catch(e){}}return}
+  pair:el=>{const k=route().slice(2),d=S.draft[k],q=QUIZ[k].qs[d.i],pid=el.dataset.pid||q.id,part=q.kind==="combo"?q.parts.find(x=>x.id===pid):q;const c=d.a[pid]||(d.a[pid]={});c[el.dataset.p]=el.dataset.v;if(pid==="pairs3")applyRole(d.a);save();render()},
+  rate:el=>{const k=route().slice(2),d=S.draft[k],q=QUIZ[k].qs[d.i],cur=d.a[q.id]||(d.a[q.id]={});cur[el.dataset.t]=el.dataset.v;save();render()},
+  qnext:el=>{if(Date.now()-(UI.navT||0)<300)return;UI.navT=Date.now();const k0=route().slice(2),bad=depthFail(k0);if(bad){const box=document.getElementById("qz-text-"+bad);if(box){box.classList.remove("shake");void box.offsetWidth;box.classList.add("shake");let pop=box.parentElement.querySelector(".dpop");if(!pop){pop=document.createElement("div");pop.className="dpop";box.insertAdjacentElement("afterend",pop)}(UI.nudged||(UI.nudged={}))[k0+":"+bad]=1;const qs_=DEPTH_MSG[bad].replace(/^Give more detail:\s*/,"").split("?").map(x=>x.trim()).filter(Boolean);pop.innerHTML=`<b>Add a little more. Answer one:</b><ul>${qs_.map(q=>`<li>${esc(q)}?</li>`).join("")}</ul><span>Or just write “I don’t know”, or tap Next again to skip.</span>`;box.scrollIntoView({behavior:"smooth",block:"center"});try{navigator.vibrate&&navigator.vibrate([20,40,20])}catch(e){}}return}
     const k=route().slice(2),d=S.draft[k],qs=QUIZ[k].qs,before=qVisible(k,d.a),bi=before.indexOf(qs[d.i]),cs=qs[d.i].sec;
     try{const r=el.querySelector("i").getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2)}catch(e){}try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}
     qNext(k);if(UI.loading||route()!=="q-"+k||!S.draft[k]||S.draft[k].i>=qs.length)return;
     const ns=qs[S.draft[k].i].sec,N=before.length;
     },
   qback:()=>{const k=route().slice(2);if(UI.qstep&&UI.qstep.i>0){const d=S.draft[k],q=d&&QUIZ[k].qs[d.i];if(q&&UI.qstep.q===q.id){UI.qstep.i--;UI.qstep.tok=0;render();return}}UI.qstep=null;qBack(k)},
-  qstep:()=>{if(UI.qstep){UI.qstep.i++;UI.qstep.tok=0}render();window.scrollTo(0,0)},
+  qstep:()=>{if(Date.now()-(UI.navT||0)<300)return;UI.navT=Date.now();if(UI.qstep){UI.qstep.i++;UI.qstep.tok=0}render();window.scrollTo(0,0)},
   qexit:()=>go(S.profile&&S.profile.done?"me":"home"),
   stage:el=>{const i=+el.dataset.i,v=el.dataset.v==="1",d=S.stageDone||(S.stageDone={});d[i]=v;
     if(v){(S.dayLog||(S.dayLog={}))[TODAY]=1;UI.hop=1;for(let j=0;j<i;j++)if(d[j]===false)delete d[j];toast(i===3?"You applied. Huge. 🎉":"Step done. On to the next one.")}else{Object.keys(d).forEach(k=>{if(+k>i)delete d[k]})}
@@ -5138,9 +5136,7 @@ function devLinks(n,field,role){const b=location.pathname+"?skipQuiz=true&quiz=c
   return {cp1:b+"&cp=1#q-career",cp2:b+"&cp=2#q-career",hq:b+"&handoff=1#q-arch",rep:b+"&ready=2#me"}}
 function devBar(k,n){const base=location.pathname,bar=document.createElement("div"),Q=x=>DEV_Q.get(x),f=Q("field"),cur=DEV_PREVIEW&&k==="career"?n:"2",L=devLinks(cur,f),
     mode=!DEV_PREVIEW?"":k==="arch"?"score"+n:Q("cp")?"cp"+Q("cp"):Q("handoff")?"hq":Q("ready")?"rep"+n:"",on=x=>mode===x?' class="on"':"";bar.className="devbar";
-  bar.innerHTML=`<b>DEV</b><a href="${base}#dev-careers">Journey</a><a href="${L.cp1}"${on("cp1")}>Checkpoint 1</a><a href="${L.cp2}"${on("cp2")}>Checkpoint 2</a><a href="${L.hq}"${on("hq")}>Hirable quiz</a>
-    ${Object.entries(DEV_SAMPLES.arch).slice(0,1).map(([i,x])=>`<a href="${base}?skipQuiz=true&quiz=arch&result=${i}#r-arch"${on("score"+i)}>Score ${i}: ${esc(x.label)}</a>`).join("")}
-    <a href="${base}?skipQuiz=true&quiz=arch&result=2&checkin=1#me">Check-in</a><a href="${base}#home">Real data</a><a href="${base}?devmode=off#home">Turn off</a>`;
+  bar.innerHTML=`<a class="dvb-h" href="${base}#dev-careers"><b>DEV</b></a><a href="${base}#dev-students">Student data</a><a href="${base}#dev-roles">All roles</a><a href="${devLinks("2").rep}"${mode.startsWith("rep")?' class="on"':""}>Results</a><a href="${base}#start">Quiz</a>`;
   document.body.appendChild(bar);document.body.classList.add("has-devbar")}
 /* DEV: tap through the this-or-that and role questions with the first choice */
 function devCareerFill(a){const P=vsPairs(a),F0=vsFields(a)[0],pf=id=>(CDB.profiles.find(p=>p.id===id)||{}).f;a.vs1={};a.vs2={};
