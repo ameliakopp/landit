@@ -2607,11 +2607,6 @@ main.trx .trx-next{display:grid;grid-template-columns:1fr;gap:14px}main.trx .trx
 .qz-skip{display:block;margin:12px auto 0;background:none;border:0;color:#6B7080;font:inherit;font-size:15px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.qz-skip[aria-pressed=true]{color:var(--blue)}
 .qz-body .tiles.n5 .tile,.qz-body .tiles.many8 .tile{padding:11px 14px!important;font-size:15.5px!important}
 .qz-body .tiles.many8{gap:8px!important}
-.dev4 h1{margin-bottom:24px!important}
-.dev4-l{display:flex;flex-direction:column;gap:12px;max-width:560px;margin:0 0 20px}
-.dev4-r{display:flex!important;align-items:center;gap:12px;padding:18px 20px!important;border:2px solid #ECEDF1!important;border-radius:14px!important;background:#fff!important;color:var(--ink)!important;text-decoration:none;margin:0!important;max-width:none!important}
-.dev4-r span{flex:1;display:flex;flex-direction:column;gap:3px}.dev4-r b{font-size:17px;font-weight:500}.dev4-r small{font-size:14px;color:#6B7080;opacity:1}
-.dev4-r i{font-style:normal;color:#6B7080}.dev4-r:active{background:#EEF1FE!important;border-color:var(--blue)!important}
 /* dashboard in the new look: light text, plain bordered rows, blue for "selected" */
 main.rpt .hb-h{font-weight:400!important;letter-spacing:-.02em!important}
 main.rpt .hb-n,main.rpt .hb-n b{font-weight:500!important}
@@ -2624,7 +2619,7 @@ main.rpt .rt-b.on{border-color:var(--blue)!important;background:#EEF1FE!importan
 main.rpt .rt-p{border:2px solid #ECEDF1!important;border-radius:14px!important;box-shadow:none!important}
 main.rpt b,main.rpt strong{font-weight:500}
 main.rpt .ns-tag{font-weight:400!important}
-.devbar a.dvb-h{background:none!important;padding-left:0}
+.devbar .dvb-h{flex:none;padding:5px 4px 5px 0}
 </style>
 </head>
 <body>
@@ -4933,7 +4928,7 @@ function render0(){const r=route();let html;
   else if(jNext()&&["me","why","steps","next","breakdown","r-arch","r-career"].includes(r))html=vJResume();
   else if(needAcct(r))html=AUTH.checked?vJoin(true):shell(`<main class="screen center"><div class="orb busy"></div></main>`,{bare:true});
   else if(r==="careers")html=vCareers();else if(r.startsWith("careers-"))html=vCareers(r.slice(8));
-  else if(r==="dev-careers")html=vDevCareers();else if(r==="dev-students")html=vDevStudents();else if(r==="dev-roles")html=vDevRoles();else if(r==="credits")html=vCredits();else if(r==="spec")html=vSpec();else if(r==="spec-r")html=vSpecR();else if(r.startsWith("spec-r-"))html=vSpecR(r.slice(7));else if(r.startsWith("spec-"))html=vSpec(r.slice(5));else if(r.startsWith("sp-"))html=vSpecP(r.slice(3));else if(r==="r-arch")html=vResArch();else if(r==="r-career")html=vCareerHub();else if(r==="r-career2")html=vResCareer2();else if(r==="r-career3")html=vResCareer3();
+  else if(r==="dev-careers"){location.replace("#dev-students");return}else if(r==="dev-students")html=vDevStudents();else if(r==="dev-roles")html=vDevRoles();else if(r==="credits")html=vCredits();else if(r==="spec")html=vSpec();else if(r==="spec-r")html=vSpecR();else if(r.startsWith("spec-r-"))html=vSpecR(r.slice(7));else if(r.startsWith("spec-"))html=vSpec(r.slice(5));else if(r.startsWith("sp-"))html=vSpecP(r.slice(3));else if(r==="r-arch")html=vResArch();else if(r==="r-career")html=vCareerHub();else if(r==="r-career2")html=vResCareer2();else if(r==="r-career3")html=vResCareer3();
   else if(r==="next")html=vNext();else if(r==="paths")html=vPaths();else if(r==="compare")html=vCompare();else if(r.startsWith("path-"))html=vPath(r.slice(5));else if(r==="me")html=vMe();else if(r==="why")html=vWhy();else if(r==="steps")html=vSteps();else if(r==="about"){location.replace("#home");return}else if(r==="breakdown")html=vBreak();else if(r.startsWith("area-"))html=vArea(r.slice(5));else if(r==="start")html=vStart();else html=vHome();
   const vk=UI.loading?"load":r+(r.startsWith("q-")&&S.draft[r.slice(2)]?":"+S.draft[r.slice(2)].i:"");document.body.classList.toggle("still",UI.lastView===vk);UI.lastView=vk;
   const same=UI.lastView===vk&&document.body.classList.contains("still"),y0=window.scrollY;
@@ -5136,7 +5131,7 @@ function devLinks(n,field,role){const b=location.pathname+"?skipQuiz=true&quiz=c
   return {cp1:b+"&cp=1#q-career",cp2:b+"&cp=2#q-career",hq:b+"&handoff=1#q-arch",rep:b+"&ready=2#me"}}
 function devBar(k,n){const base=location.pathname,bar=document.createElement("div"),Q=x=>DEV_Q.get(x),f=Q("field"),cur=DEV_PREVIEW&&k==="career"?n:"2",L=devLinks(cur,f),
     mode=!DEV_PREVIEW?"":k==="arch"?"score"+n:Q("cp")?"cp"+Q("cp"):Q("handoff")?"hq":Q("ready")?"rep"+n:"",on=x=>mode===x?' class="on"':"";bar.className="devbar";
-  bar.innerHTML=`<a class="dvb-h" href="${base}#dev-careers"><b>DEV</b></a><a href="${base}#dev-students">Student data</a><a href="${base}#dev-roles">All roles</a><a href="${devLinks("2").rep}"${mode.startsWith("rep")?' class="on"':""}>Results</a><a href="${base}#start">Quiz</a>`;
+  bar.innerHTML=`<span class="dvb-h"><b>DEV</b></span><a href="${base}#dev-students">Student data</a><a href="${base}#dev-roles">All roles</a><a href="${devLinks("2").rep}"${mode.startsWith("rep")?' class="on"':""}>Results</a><a href="${base}#start">Quiz</a>`;
   document.body.appendChild(bar);document.body.classList.add("has-devbar")}
 /* DEV: tap through the this-or-that and role questions with the first choice */
 function devCareerFill(a){const P=vsPairs(a),F0=vsFields(a)[0],pf=id=>(CDB.profiles.find(p=>p.id===id)||{}).f;a.vs1={};a.vs2={};
@@ -5159,12 +5154,6 @@ function devJourney(a){const Q=x=>DEV_Q.get(x),qs=QUIZ.career.qs,seen=Object.fro
   if(!location.hash)location.hash=Q("cp")?"q-career":Q("handoff")?"q-arch":"me"}
 
 /* DEV ONLY: every career field on one page, with both photos and a link to its result page */
-function vDevCareers(){if(!DEV_ON)return shell(`<main class="screen"><h1>Dev mode is off</h1><p>Open <code>?devmode=on</code> on this site to turn it on for your browser.</p></main>`);if(!CDB)return specWait("Loading roles");
-  const base=location.pathname;
-  const L=devLinks("2"),rows=[["Student data","Every student’s answers and scores","#dev-students"],["All roles",`${CDB.profiles.length} roles, with previews`,"#dev-roles"],["Results","A sample results page",L.rep],["Quiz","Start from the first question",base+"#start"]];
-  return shell(`<main class="screen devc dev4"><h1>Dev</h1>
-    <nav class="dev4-l">${rows.map(([t,d,u],i)=>`<a class="dev4-r" href="${u}"><span><b>${t}</b><small>${d}</small></span><i>→</i></a>`).join("")}</nav>
-    <p class="dvc-sub">Results and role previews use sample answers and save nothing.</p></main>`)}
 /* DEV: all roles on their own page, plus the field cover photos */
 function vDevRoles(){if(!DEV_ON)return shell(`<main class="screen"><h1>Dev mode is off</h1></main>`);if(!CDB)return specWait("Loading roles");
   const src=(k,g)=>{const o=S.profile&&S.profile.g;S.profile=S.profile||{};S.profile.g=g;const u=isrc(k);S.profile.g=o;return u},groups={};
@@ -5175,7 +5164,7 @@ function vDevRoles(){if(!DEV_ON)return shell(`<main class="screen"><h1>Dev mode 
       <p class="dvc-sub">${PAY_L[PAY_BAND[d.id]??1]} · hours ${HOURS[d.id]||1}/3${FIELD_EXP[d.id]?" · "+FIELD_EXP[d.id]:""}</p>
       <p class="dvc-sk">${(FIELD_SKILLS[d.id]||[]).map(esc).join(", ")}</p>
       <p class="dvc-go">${(L=>`<a href="${L.cp1}">Checkpoint 1</a> · <a href="${L.cp2}">Checkpoint 2</a> · <a href="${L.rep}">Report</a>`)(devLinks("2",d.id))}</p></article>`};
-  return shell(`<main class="screen devc"><p class="adm-back"><a href="#dev-careers">← Dev</a></p>
+  return shell(`<main class="screen devc">
     ${devRoles()}
     <details class="dvc-fields"><summary><h2>Field cover photos <span class="dvc-n">${DIRS.length}</span></h2></summary>
     <p class="dvc-sub">The photo women and men see for each broad field.</p>
@@ -5186,7 +5175,7 @@ function devRoles(){const P=CDB.profiles,ph=new Set(CDB.ph||[]),fns=CDB.function
   const role=p=>{const L=devLinks("2",p.f,p.id);return `<article class="dvr"><a class="dvr-i" href="#sp-${esc(p.id)}">${ph.has(p.id)?`<img src="img/r/${esc(p.id)}.jpg" alt="" loading="lazy">`:`<span>No photo yet</span>`}</a>
     <h4><a href="#sp-${esc(p.id)}">${esc(p.name)}</a>${p.status==="emerging"?` <em>emerging</em>`:""}</h4><p class="dvc-sub">${esc(p.id)} · ${esc(fTitle(p.f))}</p>
     <p class="dvc-go dvr-go"><a href="${L.cp1}">Checkpoint 1</a><a href="${L.cp2}">Checkpoint 2</a><a href="${L.rep}">Report</a></p></article>`};
-  return `<h2>All roles <span class="dvc-n">${n}</span></h2>
+  return `<h1>All roles <span class="dvc-n">${n}</span></h1>
     <p class="dvc-sub">Grouped by area, then kind of work. ${fams.length} areas · ${Object.keys(byFn).length} kinds of work · ${n-np} with a photo, ${np} still need one. Tap a kind of work to open it, and a role to open its page. Checkpoint 1, Checkpoint 2 and Report open with that exact role as the match.</p>
     <nav class="dvr-nav">${fams.map(({f,L})=>`<a href="#" data-act="devjump" data-to="dvf-${esc(f.id)}">${esc(f.name)} <small>${L.reduce((t,k)=>t+byFn[k].length,0)}</small></a>`).join("")}</nav>
     ${fams.map(({f,L})=>`<section class="dvf" id="dvf-${esc(f.id)}"><h2>${esc(f.name)} <span class="dvc-n">${L.reduce((t,k)=>t+byFn[k].length,0)} roles</span></h2>
@@ -5515,7 +5504,7 @@ function admCsv(){const R=admSorted(),M=admLabels(),keys=[...new Set(R.flatMap(r
   l.href=u;l.download=`hirable-students-${TODAY}.csv`;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)}
 function vDevStudents(){if(!DEV_ON)return shell(`<main class="screen"><h1>Dev mode is off</h1><p>Open <code>?devmode=on</code> on this site to turn it on for your browser.</p></main>`);
   if(!CDB)return specWait("Loading");if(ADM.st==="idle"||(ADM.st==="login"&&AUTH.user))admLoad();
-  const top=`<p class="adm-back"><a href="#dev-careers">← Dev</a></p><h1>Students</h1>`;
+  const top=`<h1>Student data</h1>`;
   if(ADM.st==="login")return shell(`<main class="screen devc adm">${top}<p>Log in with your admin email to see student responses.</p><a class="btn" href="#join">Log in</a></main>`);
   if(ADM.st==="loading"||ADM.st==="idle")return shell(`<main class="screen devc adm">${top}<p class="dvc-sub">Loading responses…</p></main>`);
   if(ADM.st==="err")return shell(`<main class="screen devc adm">${top}${ADM.err==="noadmin"?`<p><b>${esc(AUTH.user&&AUTH.user.email||"This account")}</b> isn’t an admin.</p><p class="dvc-sub">Add it in Supabase → SQL Editor: <code>insert into public.admins (email) values ('your email');</code> (see supabase/admin.sql).</p>`:/admin_responses|function|schema cache/i.test(ADM.err)?`<p>The admin view isn’t set up yet.</p><p class="dvc-sub">Run <code>supabase/admin.sql</code> in Supabase → SQL Editor, then add your email to <code>public.admins</code>.</p>`:`<p>Couldn’t load responses: ${esc(ADM.err)}</p>`}<button class="btn" data-act="admreload">Try again</button></main>`);

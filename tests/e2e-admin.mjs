@@ -72,10 +72,11 @@ for (const width of [1280, 390]) {
   await pg.route("**/sw.js", r => r.abort());
   await pg.route("**/supabase.min.js", r => r.fulfill({ contentType: "text/javascript", body: stub(true) }));
   ADMIN = true;
+  // the old dev page address now opens Student data; the dark dev bar is the menu
   await pg.goto(`http://localhost:${port}/?devmode=on#dev-careers`);
-  await pg.locator('a[href="#dev-students"]').waitFor({ timeout: 15000 });
-  check(true, `@${width}: dev page links to Students`);
-  await pg.locator('a[href="#dev-students"]').click();
+  await pg.waitForFunction(() => location.hash === "#dev-students", null, { timeout: 15000 });
+  const bar = await pg.evaluate(() => [...document.querySelectorAll(".devbar a")].map(a => a.textContent.trim()).join("|"));
+  check(bar === "Student data|All roles|Results|Quiz", `@${width}: dev bar is the 4 dev screens (${bar})`);
   await pg.locator(".adm-row").first().waitFor({ timeout: 15000 });
   const t = await pg.evaluate(() => [...document.querySelectorAll(".adm-tiles>div")].map(d => d.innerText.replace(/\s+/g, " ")));
   check(t.length === 4 && /Students 4/.test(t[0]) && /Avg hirable score \d+%/.test(t[1]) && /Weakest area (Networking|Application Strategy|Career Clarity|Resume & LinkedIn)/.test(t[2]) && /Top industry Marketing/.test(t[3]), `@${width}: 4 boxes (${t.join(" | ")})`);
