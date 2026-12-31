@@ -2445,7 +2445,7 @@ main.trx .trx-next{display:grid;grid-template-columns:1fr;gap:14px}main.trx .trx
 .adm-det{padding:4px 16px 16px;border-top:1px solid #e6e6ea}.adm-det h4{margin:16px 0 6px;font-size:13px}
 .adm-dims{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.adm-dims span{border:1px solid #e6e6ea;border-radius:10px;padding:6px 10px;font-size:12px;display:flex;flex-direction:column}.adm-dims span.weak{border-color:#c2261b}.adm-dims b{font-size:16px}
 .adm-ans{width:100%;border-collapse:collapse;font-size:13px}.adm-ans th{text-align:left;font-weight:500;opacity:.65;width:45%;padding:5px 10px 5px 0;vertical-align:top}.adm-ans td{padding:5px 0}.adm-ans tr+tr{border-top:1px solid #f1f1f3}
-@media(max-width:800px){.adm-tiles{grid-template-columns:1fr 1fr}.devc{max-width:1200px}.devc h2{margin:28px 0 10px;font-size:18px}.dvc-n{font-size:14px;opacity:.5;font-weight:500}
+@media(max-width:800px){.adm-tiles{grid-template-columns:1fr 1fr}}.devc{max-width:1200px}.devc h2{margin:28px 0 10px;font-size:18px}.dvc-n{font-size:14px;opacity:.5;font-weight:500}
 .dvc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
 .dvr-nav{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 18px}.dvr-nav a{font-size:13px;padding:5px 10px;border-radius:999px;background:#F0F0F0;color:#0D0E14;text-decoration:none}.dvr-nav small{color:#2E4AF0;font-weight:600}
 .dvf{scroll-margin-top:60px;margin-top:28px;width:100%;align-self:stretch}.dvr-grid,.dvr-nav{width:100%}.dvf h3{margin:18px 0 8px;font-size:17px}
@@ -2533,7 +2533,7 @@ main.trx .trx-next{display:grid;grid-template-columns:1fr;gap:14px}main.trx .trx
 .tiles.mini .tile{font-size:clamp(16px,1.4vw,17.5px);padding:13px 18px}
 
 /* quiz: plain rows like a coach's worksheet; back and close live at the bottom */
-.qfoot .qnav{display:flex;gap:8px;margin-right:auto}
+.qfoot .qnav{display:flex;gap:8px;margin-right:auto;pointer-events:auto}
 .qfoot .qnav .circ{width:48px;height:48px;border-radius:50%;border:1.5px solid #E3E4E9;background:#fff;font-size:20px;display:grid;place-items:center;cursor:pointer;color:var(--ink)}
 .cp-foot .in{flex-wrap:nowrap}.cp-foot .cp-no{white-space:nowrap}
 .qz-body .qz-pick{display:block!important;color:#6B7080!important;font-size:15px!important;font-weight:600!important;letter-spacing:0!important;font-weight:600;font-size:15px;margin:0 0 12px}
@@ -2651,6 +2651,25 @@ main.rpt .hbk,main.rpt .stand{margin:36px 0 8px}
 .sm-cap{font-size:13px;color:var(--mute);margin:10px 2px 0}
 .more-a{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:32px 0 8px;padding:18px 20px;border:2px solid #ECEDF1;border-radius:14px;color:var(--ink);text-decoration:none;font-size:16px}.more-a b{font-weight:600}.more-a i{font-style:normal;color:var(--blue);font-size:20px}
 .sm-svg .sm-g{font-weight:500}
+
+/* the hirable check form */
+.fm{max-width:560px;margin:0 auto;padding:clamp(4px,1.5vh,20px) 0 92px}
+.fm-card{border:2px solid #ECEDF1;border-radius:18px;padding:18px 16px 12px;background:#FAFAFB}
+.fm .fm-h{font-size:22px;font-weight:500!important;letter-spacing:-.01em;margin:0 0 14px}
+.ff{margin:0 0 12px}
+.ff-l{display:block;font-size:15px;line-height:1.35;color:var(--ink);margin:0 0 5px}.ff-l i{color:var(--blue);font-style:normal;margin-left:3px}
+.ff-i{display:flex;align-items:center;width:100%;box-sizing:border-box;height:46px;padding:0 14px;border:2px solid #E3E5EA;border-radius:12px;background:#fff;font:inherit;font-size:17px;color:var(--ink);-webkit-appearance:none;appearance:none;margin:0}
+.ff-i:focus{outline:none;border-color:var(--blue)}.ff-i::placeholder{color:rgba(13,14,20,.35)}
+select.ff-i{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%230D0E14' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 16px center;padding-right:40px}
+.ff-i:disabled,.ff-file:has(input:disabled){opacity:.4}
+.ff-file{cursor:pointer;color:var(--blue);font-weight:500}.ff-file.ok{color:var(--ink);font-weight:400}.ff-file span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ff-ck{display:flex;align-items:center;gap:8px;margin-top:7px;font-size:15px;color:var(--mute);cursor:pointer}.ff-ck input{width:18px;height:18px;margin:0;accent-color:#2E4AF0}
+.ff-err{display:block;color:#C62828;font-size:13px;margin-top:6px}
+.fm-req{font-size:13px;color:var(--mute);text-align:center;margin:4px 0 0}
+.h2-b{display:flex;flex-direction:column;align-items:center;gap:14px}.h2-cm{background:none;border:0;font:inherit;cursor:pointer;margin-top:8px}
+.h2-b .h2-alt{margin-top:0!important}.more-cm{width:100%;background:none;font:inherit;font-size:16px;cursor:pointer;text-align:left;margin-top:12px}
+.qfoot .qnav,.qfoot .qnav .circ,.qfoot .go{pointer-events:auto!important}
+.stand .sm-box{max-width:620px}
 </style>
 </head>
 <body>
@@ -2990,7 +3009,7 @@ const liNorm=a=>{if(!a)return a;if(a.c_lilink==="none")return Object.assign({},a
   if(a.c_lishot==="none")return Object.assign({},a,{c_liup:"none"});const L=(S.profile||{}).li;if(!L||L.none)return a;const x={};
   if(a.c_lihead==null){const h=liHeadKind(L.headline,a);if(h)x.c_lihead=h}if(a.c_liconn==null&&L.conns!=null)x.c_liconn=L.conns>=500?"500":L.conns>=100?"100":"0";return Object.assign({},a,x)};
 function readiness(a){a=liNorm(a);const P={cla:[],art:[],net:[],str:[]},add=(k,v)=>{if(v!=null&&!isNaN(v))P[k].push(v)},m=(map,v)=>v==null||Array.isArray(v)?null:map[v];
-  add("cla",a.c_mode==="spec"?null:(a["c_line"]!=null?lineScore(a["c_line"]):null));
+  add("cla",a.c_mode==="spec"?null:a.c_mode==="unsure"?.5:(a["c_line"]!=null?lineScore(a["c_line"]):null));
   if(a.c_skills)add("cla",knowScore(a.c_skills));if(a.c_title){const t=a.c_title;add("cla",t.includes("idk")?0:clamp(1.5*t.filter(v=>v[0]==="r").length-1.5*t.filter(v=>v[0]==="f").length,0,3))}
   if(a.c_hard!=null)add("cla",String(a.c_hard).trim().split(/\s+/).length>=4?2:0);
   if(a.c_mode==="type"&&a.c_cos3!=null)add("cla",cosCount(a.c_cos3)?2:0);if(a.c_mode==="type"&&a.c_cowhy!=null)add("cla",whyScore(a.c_cowhy));add("str",m({yes:3,some:1.5,no:0},a.c_cofind));
@@ -3788,6 +3807,8 @@ function finishQuiz(k){const a=S.draft[k].a;
     if(!isTrack(a)){S.draft[k]={i:0,a:{},stack:[]};save();
       if(J&&J.t==="A")return jFinal();
       const d=handoffArch(S.results.career.pick),pr=specPick(),nm=pr&&d&&pr.p.f===d.id?pr.p.name.toLowerCase():d?fHead(d):"this role";
+      if(!J){const fv=fState().v;if(!fv.role||fv.unsure){fv.role=nm.charAt(0).toUpperCase()+nm.slice(1);fv.unsure=false}save();
+        return bridge(`Your best match: <b>${esc(nm)}</b>.`,S.results.arch?"It’s on your results.":"Now, how hirable are you for it?",()=>{if(S.results.arch)go("more");else{fStart(false);go("check")}},2600,d?fimg(d.id):null)}
       bridge(`Now, how hirable are you for <b>${esc(nm)}</b>?`,J&&J.t==="C"?"Last checkpoint. 3 quick ones.":"Last checkpoint. We skip what we already know.",()=>go("q-arch"),3000,d?fimg(d.id):null);return}}
   UI.loadSteps=loadSteps(k,a);UI.said=saidQuotes(k,a);S.draft[k]={i:0,a:{},stack:[]};save();UI.loading=k;render();setTimeout(()=>{UI.loading=null;go("r-"+k)},Math.max(4,(UI.said||[]).length)*1500+900)}
 
@@ -4035,10 +4056,11 @@ const shell=(inner,opt)=>{opt=opt||{};const t=false; // bottom tab bar removed: 
 return `${amb}<div class="app${t?" has-tabs":""}">${opt.bare?"":topbar(opt.top)}${inner}${t?tabs(opt.tabs):""}</div>`};
 const ICON_OK=`<i class="ok">✓</i>`,ICON_NO=`<i class="no">!</i>`;
 
-function vHome(){const go=jNext();
+function vHome(){const st=S.draft&&S.draft.form,mid=st&&!st.done&&!st.recal&&(st.p>0||Object.keys(st.v||{}).length>0);
   return shell(`<main class="screen center home2 anim-in">
     <h1 class="h2-hook">How hirable<br>are you?</h1>
-    ${go?`<button class="btn h2-go" data-act="jgo">Keep going</button><a class="h2-alt" href="#start">Start over</a>`:`<a class="btn h2-go" href="#start">Start</a>`}
+    <div class="h2-b">${mid?`<a class="btn h2-go" href="#check">Keep going</a><a class="h2-alt" href="#start">Start over</a>`:`<a class="btn h2-go" href="#start">Start</a>`}
+    <button class="h2-alt h2-cm" data-act="begin" data-k="career">Not sure what you want? Find your career match</button></div>
   </main>`)}
 /* first question: what they came in with. It sets the order of the 3 checkpoints. */
 function vStart(){if(UI.stq==="area")return vStartArea();return shell(`<main class="screen anim-in stq">
@@ -4347,6 +4369,62 @@ function vQuiz(k){const Q=QUIZ[k];let d=S.draft[k];if(!d){startQuiz(k);d=S.draft
     {bare:true})}
 function selfLabel(v){return v>=85?"“I’m basically ready.”":v>=65?"“I’m pretty close.”":v>=40?"“I’m getting there.”":v>=20?"“I’m behind.”":"“I haven’t started.”"}
 
+/* ---------- the hirable check: 5 short pages of fill-in fields, like a college calculator.
+   Answers map onto the keys readiness() already scores. The career match is its own quiz. ---------- */
+const FORM=[
+ {t:"About you",f:[
+  {id:"first",k:"text",l:"First name",req:1,ph:"e.g. Jordan"},
+  {id:"year",k:"sel",l:"Year in school",req:1,o:[["fr","Freshman"],["so","Sophomore"],["jr","Junior"],["sr","Senior"],["grad","Grad student"],["alum","Recent grad"]]},
+  {id:"self",k:"num",l:"How ready do you feel? (0–100)",req:1,min:0,max:100,ph:"e.g. 70"}]},
+ {t:"What you want",k:"cla",f:[
+  {id:"role",k:"text",l:"Role you want",req:1,ph:"e.g. Brand marketing intern",alt:"unsure",altL:"Not sure yet"},
+  {id:"cos",k:"text",l:"Top companies (up to 3)",ph:"e.g. Spotify, Nike, Glossier"},
+  {id:"when",k:"sel",l:"When do you want to start?",req:1,o:()=>[...TARGETS().map(t=>[t.v,t.l]),["unsure","Not sure"]]},
+  {id:"city",k:"sel",l:"Where?",req:1,o:CITIES}]},
+ {t:"Your experience",k:"art",f:[
+  {id:"resume",k:"file",l:"Resume (PDF)",alt:"nores",altL:"I don’t have one yet"},
+  {id:"jobs",k:"num",l:"Internships or jobs so far",req:1,min:0,max:30,ph:"e.g. 1"},
+  {id:"li",k:"sel",l:"Is your LinkedIn up to date?",req:1,o:[["yes","Yes"],["mostly","Mostly"],["no","Not really"],["none","I don’t have one"]]}]},
+ {t:"Your people",k:"net",f:[
+  {id:"people",k:"num",l:"People in your field you’ve talked to lately",req:1,min:0,max:999,ph:"e.g. 2"},
+  {id:"chats",k:"num",l:"Coffee chats you’ve had",req:1,min:0,max:999,ph:"e.g. 1"},
+  {id:"ref",k:"sel",l:"Anyone who’d refer you?",req:1,o:[["none","No one"],["maybe","Maybe"],["yes","Yes"]]}]},
+ {t:"How you apply",k:"str",f:[
+  {id:"apps",k:"num",l:"Applications sent so far",req:1,min:0,max:9999,ph:"e.g. 10"},
+  {id:"ints",k:"num",l:"Interviews so far",req:1,min:0,max:999,ph:"e.g. 0"},
+  {id:"how",k:"sel",l:"Next month, you’ll…",req:1,o:[["all","Keep applying to everything"],["tweak","Apply a lot, better resume"],["narrow","Narrow down, apply less"],["people","Talk to people, then apply"]]}]}];
+function fState(){const d=S.draft||(S.draft={});return d.form||(d.form={p:0,v:{}})}
+function fVal(id){const v=fState().v;if(id==="first"&&v.first==null)return (S.profile||{}).first||"";return v[id]}
+function fFilled(x){const v=fState().v;if(x.alt&&v[x.alt])return true;if(x.k==="file")return !!(S.profile||{}).resume;const y=fVal(x.id);if(y==null||String(y).trim()==="")return false;return x.k!=="num"||(!isNaN(+y)&&+y>=x.min&&+y<=x.max)}
+function fPageOk(i){return FORM[i].f.every(x=>!x.req||fFilled(x))}
+function fStart(fresh){const st=fState();st.p=0;st.recal=null;st.done=0;if(fresh)st.v={};S.journey=null;save()}
+function vCheck(){const st=fState(),i=Math.max(0,Math.min(st.p||0,FORM.length-1)),P=FORM[i],v=st.v,pr=UI.parse||{},p=S.profile||{},last=st.recal||i===FORM.length-1,pc=st.recal?100:Math.round(100*i/FORM.length);
+  const fld=x=>{const val=fVal(x.id),dis=x.alt&&v[x.alt]?" disabled":"",lab=`<label class="ff-l" for="ff-${x.id}">${esc(x.l)}${x.req?`<i aria-hidden="true">*</i>`:""}</label>`;let c;
+    if(x.k==="sel"){const O=typeof x.o==="function"?x.o():x.o;c=`<select class="ff-i" id="ff-${x.id}" data-ff="${x.id}"${dis}><option value="">Choose</option>${O.map(([a,b])=>`<option value="${a}"${val===a?" selected":""}>${esc(b)}</option>`).join("")}</select>`}
+    else if(x.k==="file")c=`<label class="ff-i ff-file${p.resume?" ok":""}" id="ff-${x.id}"><input type="file" accept="application/pdf,.pdf" data-resume hidden${dis}><span>${pr.busy?"Reading…":p.resume?"✓ "+esc(p.resume.name):"Upload PDF"}</span></label>${pr.err?`<small class="ff-err">${esc(pr.err)}</small>`:""}`;
+    else c=`<input class="ff-i" id="ff-${x.id}" data-ff="${x.id}" type="${x.k==="num"?"number":"text"}"${x.k==="num"?` inputmode="numeric" min="${x.min}" max="${x.max}"`:""} placeholder="${esc(x.ph||"")}" value="${esc(val==null?"":String(val))}" autocomplete="off"${dis}>`;
+    return `<div class="ff">${lab}${c}${x.alt?`<label class="ff-ck"><input type="checkbox" data-ff="${x.alt}"${v[x.alt]?" checked":""}><span>${esc(x.altL)}</span></label>`:""}</div>`};
+  return shell(`<div class="qprog qprog2"><span class="qp-bar"><i style="width:${Math.max(2,pc)}%"></i></span><b class="qp-pc">${pc}%</b></div>
+    <main class="screen fm anim-in" data-p="${i}"><section class="fm-card"><h1 class="fm-h">${esc(P.t)}</h1>${P.f.map(fld).join("")}<p class="fm-req">* Required</p></section></main>
+    <div class="qfoot qz-foot"><div class="in"><span class="qnav"><button class="circ" data-act="fback" aria-label="Back">←</button><button class="circ" data-act="qexit" aria-label="Close">×</button></span><button class="go" data-act="fnext" ${fPageOk(i)?"":"disabled"}>${st.recal?"Update my score":last?"See where I stand":"Next"}<i>→</i></button></div></div>`,{bare:true})}
+function fSet(t){const st=fState(),id=t.dataset.ff;st.v[id]=t.type==="checkbox"?t.checked:t.value;save();
+  if(t.type==="checkbox")FORM[st.p].f.forEach(x=>{if(x.alt===id)document.querySelectorAll(`#ff-${x.id},#ff-${x.id} input`).forEach(el=>el.disabled=t.checked)});
+  const b=document.querySelector('[data-act="fnext"]');if(b)b.disabled=!fPageOk(st.p)}
+["input","change"].forEach(ev=>document.addEventListener(ev,e=>{const t=e.target;if(t&&t.matches&&t.matches("[data-ff]"))fSet(t)}));
+/* form values → the answer keys readiness() scores */
+function fAnswers(){const v=fState().v,n=id=>Math.max(0,Math.round(+v[id]||0)),b=(x,T)=>T.find(t=>x<=t[0])[1],p=S.profile||{},a={_form:1,c_self:Math.min(100,n("self"))};
+  if(v.unsure)a.c_mode="unsure";else{a.c_mode="type";a.c_line=String(v.role||"").trim();a.c_cos3=String(v.cos||"").trim()}
+  if(v.when)a.c_when=v.when;if(v.city)a.c_city=[v.city];
+  a.c_resfile=p.resume&&!v.nores?"ok":"none";if(a.c_resfile==="none")a.c_exp=n("jobs")>=1?"real":"none";
+  a.c_liup=v.li;a.c_ref=v.ref;a.c_month=v.how;
+  a.c_people=b(n("people"),[[0,"0"],[2,"1"],[5,"3"],[1e9,"6"]]);a.c_chat=b(n("chats"),[[0,"never"],[1,"once"],[4,"few"],[1e9,"lots"]]);
+  const ap=n("apps");a.c_apps=b(ap,[[0,"0"],[10,"1"],[50,"11"],[100,"51"],[200,"101"],[1e9,"200"]]);a.c_recent=b(ap,[[0,"0"],[3,"1"],[20,"4"],[1e9,"20"]]);if(ap>0)a.c_reply=b(n("ints"),[[0,"0"],[2,"1"],[1e9,"3"]]);
+  return a}
+function fDone(){const st=fState(),v=st.v,a=fAnswers(),p=S.profile||(S.profile={});
+  if(v.first&&String(v.first).trim()){p.first=String(v.first).trim();if(!p.name||p.name.split(" ")[0]!==p.first)p.name=p.first}if(v.year)p.year=v.year;
+  if(v.nores)p.noResume=true;else if(p.resume)delete p.noResume;
+  if(st.recal){a._recal=st.recal;st.recal=null}st.p=0;st.done=1;S.journey=null;
+  S.draft.arch={i:QUIZ.arch.qs.length,a,stack:[]};save();finishQuiz("arch")}
 /* coach transitions: a short loading screen between stages ("Now let's determine your hirability for…") */
 const fimg=id=>isrc(FIELD_IMG[id]||"lobby");
 function bridge(h,sub,then,ms,img){ms=ms||2600;const tok=UI.bridgeTok=(UI.bridgeTok||0)+1;UI.bridge={h,sub,ms,img:null};render();window.scrollTo(0,0);
@@ -4615,7 +4693,8 @@ function board(name,all,areas,demo,plan,bud){const now=demo?new Date("2026-11-24
       <div class="hb-bar" role="progressbar" aria-valuenow="${all}" aria-valuemin="0" aria-valuemax="100" aria-label="Hirable score"><i style="width:${all}%"></i></div></section>
     ${(H=>holdBack(areas,all)+standMap(all,H))(holdSel(areas,all))}
     ${(t=>t?`<a class="more-a" href="#more"><span>More on <b>${esc(t)}</b></span><i aria-hidden="true">→</i></a>`:"")(moreTitle())}
-    <button class="txt rpt-retake" data-act="${S.journey?"jretake":"begin"}" data-k="arch">Retake the diagnostic</button>
+    ${S.results.career?"":`<button class="more-a more-cm" data-act="begin" data-k="career"><span>Find your career match</span><i aria-hidden="true">→</i></button>`}
+    <button class="txt rpt-retake" data-act="begin" data-k="arch">Update your answers</button>
     ${shareReady()?`<button class="btn hb-share hb-share-end" data-act="sendf"><span>Send the quiz to a friend</span><i>↗</i></button>`:""}`;
   return `<div class="ns-left"><p class="ns-d"><b>${day}</b><span>${date}</span></p>
     <div class="ns-scorerow"><div class="ns-big">${all}<small>%</small></div>${bud||""}</div>
@@ -4993,7 +5072,7 @@ function render0(){const r=route();let html;
   else if(needAcct(r))html=AUTH.checked?vJoin(true):shell(`<main class="screen center"><div class="orb busy"></div></main>`,{bare:true});
   else if(r==="careers")html=vCareers();else if(r.startsWith("careers-"))html=vCareers(r.slice(8));
   else if(r==="dev-careers"){location.replace("#dev-students");return}else if(r==="more")html=vMore();else if(r==="dev-students")html=vDevStudents();else if(r==="dev-roles")html=vDevRoles();else if(r==="credits")html=vCredits();else if(r==="spec")html=vSpec();else if(r==="spec-r")html=vSpecR();else if(r.startsWith("spec-r-"))html=vSpecR(r.slice(7));else if(r.startsWith("spec-"))html=vSpec(r.slice(5));else if(r.startsWith("sp-"))html=vSpecP(r.slice(3));else if(r==="r-arch")html=vResArch();else if(r==="r-career")html=vCareerHub();else if(r==="r-career2")html=vResCareer2();else if(r==="r-career3")html=vResCareer3();
-  else if(r==="next")html=vNext();else if(r==="paths")html=vPaths();else if(r==="compare")html=vCompare();else if(r.startsWith("path-"))html=vPath(r.slice(5));else if(r==="me")html=vMe();else if(r==="why")html=vWhy();else if(r==="steps")html=vSteps();else if(r==="about"){location.replace("#home");return}else if(r==="breakdown")html=vBreak();else if(r.startsWith("area-"))html=vArea(r.slice(5));else if(r==="start")html=vStart();else html=vHome();
+  else if(r==="next")html=vNext();else if(r==="paths")html=vPaths();else if(r==="compare")html=vCompare();else if(r.startsWith("path-"))html=vPath(r.slice(5));else if(r==="me")html=vMe();else if(r==="why")html=vWhy();else if(r==="steps")html=vSteps();else if(r==="about"){location.replace("#home");return}else if(r==="breakdown")html=vBreak();else if(r.startsWith("area-"))html=vArea(r.slice(5));else if(r==="start"){fStart(true);location.replace("#check");return}else if(r==="check")html=vCheck();else html=vHome();
   const vk=UI.loading?"load":r+(r.startsWith("q-")&&S.draft[r.slice(2)]?":"+S.draft[r.slice(2)].i:"");document.body.classList.toggle("still",UI.lastView===vk);UI.lastView=vk;
   const same=UI.lastView===vk&&document.body.classList.contains("still"),y0=window.scrollY;
   const ae=document.activeElement,keep=ae&&ae.id&&/^(pf-|qz-text|au-|help-|paste)/.test(ae.id)?[ae.id,ae.selectionStart]:null;
@@ -5015,7 +5094,9 @@ addEventListener("resize",()=>fitHook());
 const ACT={
   sksug:()=>{UI.sksug=true;render()},
   skpick:el=>{const k=route().slice(2),d=S.draft[k],q=QUIZ[k].qs[d.i],pid=el.dataset.pid||q.id;d.a[pid]=el.dataset.v;save();render()},
-  begin:el=>{const k=el.dataset.k;startQuiz(k)},
+  begin:el=>{const k=el.dataset.k;if(k==="arch"){fStart(false);return go("check")}startQuiz(k)},
+  fnext:()=>{const st=fState();if(!fPageOk(st.p)||Date.now()-(UI.navT||0)<300)return;UI.navT=Date.now();if(st.recal||st.p>=FORM.length-1)return fDone();st.p++;save();render();window.scrollTo(0,0)},
+  fback:()=>{const st=fState();if(st.recal||!st.p){st.recal=null;save();return go(S.profile&&S.profile.done?"me":"home")}st.p--;save();render();window.scrollTo(0,0)},
   jt:el=>{const t=el.dataset.t;if(t==="B"){UI.stq="area";render();window.scrollTo(0,0);return}UI.stq=null;jStart(t)},
   jarea:el=>{UI.stq=null;jStart("B",el.dataset.f)},
   stqback:()=>{UI.stq=null;render()},
@@ -5086,7 +5167,7 @@ const ACT={
   hbk:el=>{UI.hbk=el.dataset.k;planSwap()},
   plcx:el=>{const k=el.dataset.k,o=UI.plOpen||(UI.plOpen={});o[k]=!o[k];const c=el.closest(".plc");c.classList.toggle("open",o[k]);el.setAttribute("aria-expanded",o[k])},
   exind:el=>{UI.exind={f:el.dataset.f,v:el.dataset.v||null};const st=window.scrollY;render();window.scrollTo(0,st)},
-  recal:el=>{const k=el.dataset.k,o=S.answers.arch||{},a=JSON.parse(JSON.stringify(o));delete a._j;REC[k].forEach(x=>delete a[x]);a._recal=k;
+  recal:el=>{if((S.answers.arch||{})._form){const st=fState(),k=el.dataset.k;st.recal=k;st.p=Math.max(0,FORM.findIndex(P=>P.k===k));save();return go("check")}const k=el.dataset.k,o=S.answers.arch||{},a=JSON.parse(JSON.stringify(o));delete a._j;REC[k].forEach(x=>delete a[x]);a._recal=k;
     const qs=QUIZ.arch.qs;let i=0;while(i<qs.length&&qs[i].when&&!qs[i].when(a))i++;if(i>=qs.length)return toast("Nothing to re-ask here yet.");S.draft.arch={i,a,stack:[],seen:{}};save();go("q-arch")},
   aqsel:el=>{UI.openArea=el.dataset.k;planSwap();if(el.classList.contains("aq-next")){const q=$(".aq");if(q)q.scrollIntoView({block:"start",behavior:"smooth"})}},
   rtab:el=>{UI.rtab=el.dataset.k;swapIn(".rtabs",reportTabs())},
