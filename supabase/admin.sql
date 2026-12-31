@@ -22,9 +22,14 @@ $$;
 -- Plus how many people finished the hirable quiz without an account (no names: random browser ids).
 create or replace function public.admin_responses()
 returns jsonb language plpgsql stable security definer set search_path = public as $$
+declare anon int := 0;
 begin
   if not public.is_admin() then
     raise exception 'not an admin' using errcode = '42501';
+  end if;
+  -- outcome_snaps comes from supabase/outcomes.sql, which is optional
+  if to_regclass('public.outcome_snaps') is not null then
+    execute 'select count(distinct sid) from public.outcome_snaps where kind = ''quiz''' into anon;
   end if;
   return jsonb_build_object(
     'students', coalesce((
@@ -33,7 +38,7 @@ begin
                'created_at', s.created_at, 'updated_at', s.updated_at, 'state', s.state)
              order by s.updated_at desc)
       from public.students s left join auth.users u on u.id = s.id), '[]'::jsonb),
-    'anon_finished', (select count(distinct sid) from public.outcome_snaps where kind = 'quiz')
+    'anon_finished', anon
   );
 end $$;
 
