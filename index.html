@@ -4582,7 +4582,7 @@ const FORM=[
   {id:"ap_why",k:"whyco",req:1},
   {id:"ap_target",k:"pick",l:"Where are you applying right now?",req:1,auto:1,o:[["focused","Focused list"],["any","Anywhere"],["none","Not yet"]]},
   {id:"ap_team",k:"pick",l:"What types of teams do you look for?",req:1,auto:1,o:[["startup","Startup"],["corp","Corporate"],["agency","Agency"],["any","Any"]]},
-  {id:"apps",k:"num",l:"Applications sent",req:1,half:1,min:0,max:9999,ph:"e.g. 10"},
+  {id:"apps",k:"num",l:"How many have you sent?",req:1,half:1,min:0,max:9999,ph:"e.g. 10"},
   {id:"ints",k:"num",l:"Interviews",req:1,half:1,min:0,max:999,ph:"e.g. 0"}]}];
 function fState(){const d=S.draft||(S.draft={});return d.form||(d.form={p:0,v:{}})}
 function fVal(id){const v=fState().v,p=S.profile||{};if(id==="name"&&v.name==null)return v.first||p.name||p.first||"";if(id==="age"&&v.age==null&&p.age)return p.age;return v[id]}
